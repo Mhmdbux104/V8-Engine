@@ -16,6 +16,24 @@
       "message": "I tried to change this to a Mutex, but did not succeed after a while and thus deferred it for now. I hope it does not fall off the radar with the TODO, but I am also not sure how to fix it long-term. Reason (2) for the RecursiveMutex (nested NativeModuleModificationScopes) can be fixed by removing the innermost scope, if there always is an outer one present. However, I am not sure how to fix Reason (1), other than by introducing a separate Mutex for the write permission; but then we are potentially back to the deadlock  problem.",
       "revId": "2ab95d8b25d44c6686f14dbc56c5b9948b20d7ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df7f5e7_9fe73547",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 1,
+      "message": "Ack, leaving the TODO for now is fine. Getting rid of the RecursiveMutex can easily require other ugly hacks elsewhere; I think we can address this in a follow-up by either requiring to hold the lock while the NativeModuleModificationScope is open, or by having something like the OptionalLock again. Both are not nice, we will have to try which solution works better.",
+      "parentUuid": "5b295967_37e5d696",
+      "revId": "2ab95d8b25d44c6686f14dbc56c5b9948b20d7ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

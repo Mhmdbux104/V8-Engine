@@ -16,6 +16,24 @@
       "message": "This DCHECK (and similar ones below) always fail with a RecursiveMutex, because locking it twice is actually possible. Is there another way to check if the lock is currently held, other than TryLock() returning false? If not, is it OK to remove them (even though you just added some more earlier)?",
       "revId": "ca42a5b86d221174c85105735ffa83e7ceee21de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ff1efa_48e68333",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 0,
+      "message": "In debug builds, the mutexes keep track of how often they are locked currently (in the {level_} field). I think we should just give {RecursiveMutex} an {AssertHeld} method similar to {Mutex}, see src/base/platform/mutex.h. It should be small enough to just include it in this CL.",
+      "parentUuid": "576cdec3_0f4ee17b",
+      "revId": "ca42a5b86d221174c85105735ffa83e7ceee21de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

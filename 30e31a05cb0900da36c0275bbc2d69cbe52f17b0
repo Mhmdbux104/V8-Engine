@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a7836f_8756e3c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5c109892_179b7d84",
@@ -14,6 +37,63 @@
       "writtenOn": "2021-04-20T07:12:20Z",
       "side": 1,
       "message": "Hi Clemens, PTAL 😊\nI also added two comments on where I am not sure how to proceed and to ask whether it is fine to leave it in this state for now.",
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d90434_9163c721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 1,
+      "message": "Thanks, looking good! Some minor comments.",
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b42aed_5d5059a2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 1,
+      "message": "I think it would be simpler to restructure this a bit:\nif (writable) {\n  if (++writers_count_ \u003e 1) return;\n} else {\n  DCHECK_LE(1, writers_count_);\n  if (--writers_count_ \u003e 0) return;\n}\nbool writable \u003d writers_count_ \u003e 0;",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 50
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2d9e9c_48732768",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T08:49:25Z",
+      "side": 1,
+      "message": "Uh, this was an oversight in my refactoring CL. Can you merge this with the mutex guard above?",
       "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
