@@ -722,8 +722,9 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
   CHECK(name->IsUniqueName());
 
   base::SharedMutexGuardIf<base::kShared> mutex_guard(
-      isolate()->map_updater_access(), should_lock_mutex());
-  MapUpdaterMutexDepthScope mumd_scope(this);
+      isolate()->map_updater_access(),
+      broker()->should_lock_map_updater_mutex());
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
 
   if (access_mode == AccessMode::kHas && !map->IsJSReceiverMap()) {
     return Invalid();
@@ -863,8 +864,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     }
 
     // Walk up the prototype chain.
-    ObjectData* d = broker()->TryGetOrCreateData(
-        map, false, ObjectRef::BackgroundSerialization::kAllowed);
+    ObjectData* d = broker()->TryGetOrCreateData(map);
     if (d == nullptr) return Invalid();
 
     if (!MapRef(broker(), d).TrySerializePrototype()) {
