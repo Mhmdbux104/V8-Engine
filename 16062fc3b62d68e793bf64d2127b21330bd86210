@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19112a91_b8b57867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-20T08:49:54Z",
+      "side": 1,
+      "message": "Hmm, I wasn\u0027t so sure about making also compilation a default. I was first talking about the checkout. We could still keep the compilation optional and enable it on one bot only.\n\nBut now that you\u0027re at it: @mlippautz: How much is the overhead? Is it fast to compile those targets? Then we could just compile by default just like we do with e.g. libfuzzer smoke tests.",
+      "revId": "16062fc3b62d68e793bf64d2127b21330bd86210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
