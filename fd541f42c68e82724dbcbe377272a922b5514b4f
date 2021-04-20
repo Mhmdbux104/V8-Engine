@@ -16,6 +16,24 @@
       "message": "I\u0027d appreciate some guidance about how one can test wasm code in our api tests.",
       "revId": "fd541f42c68e82724dbcbe377272a922b5514b4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b1a7b99_47679269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-20T17:39:54Z",
+      "side": 1,
+      "message": "Not sure if those are really close to what we want, but they use the WasmRunner test helper, which might be useful in this case too: https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d26808?q\u003dtest-api.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F. Those seem pretty specific, but I think we should be able to use the WasmRunner builder to create some Wasm code that calls into JavaScript and then make this JS call into an \"embedder\" defined test function, such as in the FastApiCalls cctest.\n\nIt is also possible to stick to mjsunit tests only, where Wasm shouldn\u0027t be an issue, right?",
+      "parentUuid": "d5640399_5c96510d",
+      "revId": "fd541f42c68e82724dbcbe377272a922b5514b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
