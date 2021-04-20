@@ -38,6 +38,8 @@ class Foreign : public TorqueGeneratedForeign<Foreign, HeapObject> {
 
   class BodyDescriptor;
 
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
+
  private:
   friend class Factory;
   friend class SerializerDeserializer;

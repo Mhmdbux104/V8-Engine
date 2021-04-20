@@ -464,6 +464,9 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
     DCHECK(InstanceTypeChecker::IsStrongDescriptorArray(instance_type));
     Handle<DescriptorArray> descriptors = Handle<DescriptorArray>::cast(obj);
     new_descriptor_arrays_.push_back(descriptors);
+  } else if (obj->IsNativeContext()) {
+    NativeContext context = NativeContext::cast(*obj);
+    context.AllocateExternalPointerEntries(isolate());
   }
 
   // Check alignment.
