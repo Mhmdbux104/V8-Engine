@@ -16,6 +16,24 @@
       "message": "gn no like:\n\nERROR at //BUILD.gn:337:10: Left side of || operator is not a boolean.\n  assert(v8_code_comments || v8_code_comments \u003d\u003d \"\",\n         ^---------------\nType is \"string\" instead.\n",
       "revId": "b477f366290506e527158e6cb337b5ef5c1f7b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "362161a1_4f04697b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-20T12:41:06Z",
+      "side": 1,
+      "message": "ugh, sorry, fix on the way.",
+      "parentUuid": "11bf7cdf_ef896bd8",
+      "revId": "b477f366290506e527158e6cb337b5ef5c1f7b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
