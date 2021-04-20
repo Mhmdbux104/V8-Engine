@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "389d228f_cb8a0ac0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-20T09:53:16Z",
+      "side": 1,
+      "message": "We could add cctests similar to [1] and also use the machinery available in d8 [2] to write mjsunit tests.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:v8/test/cctest/test-api.cc;l\u003d1?q\u003dtest-api.cc\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n[2] https://source.chromium.org/chromium/chromium/src/+/master:v8/src/d8/d8-test.cc",
+      "parentUuid": "09e22902_edc10c94",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f799c1e3_d6ce6433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-20T09:53:16Z",
+      "side": 1,
+      "message": "Thanks for working on this, Gus! The CL overall looks good to me, but indeed please add tests to it.",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13e1b4fe_7717cd48",
@@ -54,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc34e217_d9d80c9a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-20T09:53:16Z",
+      "side": 1,
+      "message": "+1 to this, although the JS compilation for the fast C API does the same (effect-control-linearizer.cc includes the public header).\n\nFor instance, I\u0027m thinking if we could split the header so that CFunction is public and exported, while CFunctionInfo (which is used almost exclusively internally) and the other definitions from `namespace internal` could be moved to an internal header file, what do you both think? We could do this as a separate CL (I can take it), either as a prerequisite or a follow-up of this one.",
+      "parentUuid": "13e1b4fe_7717cd48",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de1f9a80_be01d66b",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 3
@@ -65,6 +118,24 @@
       "writtenOn": "2021-04-19T08:33:24Z",
       "side": 1,
       "message": "Not sure if an external reference is the right thing here. I would have expected an IntPtrConstant instead. Maya, can you help here?",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7c3c51_7747f603",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7127,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-20T09:53:16Z",
+      "side": 1,
+      "message": "The JS codegen in FastApiCallReducerAssembler does the same. I think the reason for this is that we just want to store the address of the C function, for which ExternalReference seemed appropriate. It\u0027s possible that IntPtrConstant could be used as well, though I\u0027m not sure if we have the machinery at the backend to generate calls to such (although this might not be important at all, if we treat ExternalConstant and IntPtrConstant in a similar way).",
+      "parentUuid": "de1f9a80_be01d66b",
       "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
