@@ -33,6 +33,24 @@
       "message": "Hi Brice,\n\nLately we are seeing the same test case intermittently fail on PPC64 debug builds as well, I was wondering what is issue-174 referring to?",
       "revId": "ffd9e82dd5dd314bad48ab602517bd378b6d2184",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48c16039_e468852e",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 20
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-20T19:22:58Z",
+      "side": 1,
+      "message": "I think I found the ticket: https://github.com/riscv/v8/issues/174, i have left a comment on this issue in another CL: https://chromium-review.googlesource.com/c/v8/v8/+/2135737",
+      "parentUuid": "a2832475_f1e98eb0",
+      "revId": "ffd9e82dd5dd314bad48ab602517bd378b6d2184",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
