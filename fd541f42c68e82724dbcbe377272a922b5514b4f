@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5640399_5c96510d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-04-20T17:02:42Z",
+      "side": 1,
+      "message": "I\u0027d appreciate some guidance about how one can test wasm code in our api tests.",
+      "revId": "fd541f42c68e82724dbcbe377272a922b5514b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
