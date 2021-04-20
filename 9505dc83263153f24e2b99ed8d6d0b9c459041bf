@@ -87,6 +87,24 @@
       "parentUuid": "bff192a5_9a15b660",
       "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c03c23_c6d25914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2021-04-20T11:24:43Z",
+      "side": 1,
+      "message": "It seems to work properly on v8 level if you create a second session from a different context group. I am not sure what exactly happens in blink on navigation and if that can be tested in V8? Perhaps Benedikt knows?",
+      "parentUuid": "29058e99_b969f0c4",
+      "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
