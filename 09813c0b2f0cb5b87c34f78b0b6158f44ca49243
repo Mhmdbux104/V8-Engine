@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5c6e47_b711608c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-20T06:30:26Z",
+      "side": 1,
+      "message": "Looks like the other revert https://chromium.googlesource.com/v8/v8/+/cc53371605d632f41b8a944f7cc408fa4e1a342c was solving this issue. So this was innocent and can reland?",
+      "revId": "09813c0b2f0cb5b87c34f78b0b6158f44ca49243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
