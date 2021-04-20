@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aadb3ecc_58ef008a",
+        "filename": "include/cppgc/source-location.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-20T19:20:53Z",
+      "side": 1,
+      "message": "Hello,\n\nSorry for using this old CL for this discussion;\nWe have recently upgraded ppc and s390 native build bots to gcc 8.4 and seeing a test a failure on ppc64 debug builds. It seems like the same test was also failing on the newly added riscv64 builds: \nhttps://github.com/riscv/v8/issues/174\n\non s390 it seems like the test isn\u0027t even running as \"__has_builtin\" is defined and during __has_builtin checks a false is returned. __has_builtin is a gcc 10 feature and seems to be defined somewhere in V8 (it shouldn\u0027t be defined by default for us). It isn\u0027t defined on ppc builds and as such gcc level gets checked in this line and test gets executed and our level is now above 7.\n\nis gcc-7 proper to have for source location support as gcc 8 seems to be failing too?",
+      "revId": "17032a348c0596cc23b7257ddfe11e44193b87fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
