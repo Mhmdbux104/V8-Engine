@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2284b4_6f8fc53b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T13:54:25Z",
+      "side": 1,
+      "message": "PTAL. Michael, is this what you had in mind?\n\nThis will only land once we actually pass all tests in the new variant (the linux64 release fyi bot is added to the CQ explicitly).",
+      "revId": "c2b0e2b0741f88b03beec6d840560f6d9a5af89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
