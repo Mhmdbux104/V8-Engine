@@ -16,6 +16,23 @@
       "message": "Georg PTAL at src/compiler\nUlan PTAL src/heap",
       "revId": "bc4054b9ff6e986845efac9f2ab96ec69d0e61db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33b2b53_bda722e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-20T16:00:21Z",
+      "side": 1,
+      "message": "Could you please add justification of why it is safe to iterate the native context list concurrently in the CL description or in code comment?  (The list always grows and shrinks only in GC).\n\nDon\u0027t we need acquire/release here: e.g. if the main thread allocates a fresh native context and sets it as the head of the list. Without acquire/release the background thread could see uninitialized fields of the native context?\n\n",
+      "revId": "bc4054b9ff6e986845efac9f2ab96ec69d0e61db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
