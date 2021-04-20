@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b558d02_cc2b1430",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T11:38:32Z",
+      "side": 1,
+      "message": "Refactoring in a separate CL, either before or after this one, sounds good.",
+      "parentUuid": "dc34e217_d9d80c9a",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de1f9a80_be01d66b",
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "The JS codegen in FastApiCallReducerAssembler does the same. I think the reason for this is that we just want to store the address of the C function, for which ExternalReference seemed appropriate. It\u0027s possible that IntPtrConstant could be used as well, though I\u0027m not sure if we have the machinery at the backend to generate calls to such (although this might not be important at all, if we treat ExternalConstant and IntPtrConstant in a similar way).",
       "parentUuid": "de1f9a80_be01d66b",
+      "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1c81f1_124ba1b9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7127,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T11:38:32Z",
+      "side": 1,
+      "message": "In Wasm we already use IntPtrConstant to embed fixed (non-relocatable) pointers in the code. I think ExternalReference is not really meant to be used this way. It would not be part of the ExternalReferenceTable for example, and ExternalReferenceEncode and ExternalReferenceDecoder have no idea how to encode them.\nCan we try switching to IntPtrConstant here?",
+      "parentUuid": "7a7c3c51_7747f603",
       "revId": "f4ae21d40c6c3ffce8651a4d8f699a03192035c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
