@@ -64,7 +64,7 @@ void ContextDeserializer::SetupOffHeapArrayBufferBackingStores() {
     buffer->AllocateExternalPointerEntries(isolate());
     SharedFlag shared =
         bs && bs->is_shared() ? SharedFlag::kShared : SharedFlag::kNotShared;
-    buffer->Setup(shared, bs);
+    buffer->Setup(shared, ResizableFlag::kNotResizable, bs);
   }
 }
 
