@@ -50,6 +50,24 @@
       "message": "optional: This common case almost seems worth a helper in VLQ to avoid the lambda, same below.",
       "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5d9b16_e153f6af",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-20T12:06:09Z",
+      "side": 1,
+      "message": "Is this a common case? The lambda will get inlined away anyway, so it\u0027s just a question of code style.",
+      "parentUuid": "406b9dce_da3743a6",
+      "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
