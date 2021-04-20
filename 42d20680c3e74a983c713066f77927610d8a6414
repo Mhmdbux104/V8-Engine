@@ -286,6 +286,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cae34192_51309418",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T08:41:33Z",
+      "side": 1,
+      "message": "Yes, good point; given the use patterns `ObjectRef(holder.ToHandle())`, the PAI should probably hold a `ObjectData* maybe_holder` instead of a MaybeHandle. A non-nullptr value would guarantee that Ref construction is possible.\n\nI\u0027d like to split this off into an immediate follow-up to not stall this CL and to make a more contained change; wdyt?",
+      "parentUuid": "fc458344_6c6b79e5",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c972db51_9dd99e48",
         "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
         "patchSetId": 10
