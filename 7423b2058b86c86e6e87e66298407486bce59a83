@@ -68,6 +68,24 @@
       "parentUuid": "406b9dce_da3743a6",
       "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1a5932_e03bfad0",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-20T12:07:49Z",
+      "side": 1,
+      "message": "Sure this is just a style point.\n\nLooks very much like a common case anyways (having a running ptr do encode to/decode from).",
+      "parentUuid": "ec5d9b16_e153f6af",
+      "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
