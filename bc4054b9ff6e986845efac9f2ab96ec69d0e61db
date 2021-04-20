@@ -33,6 +33,24 @@
       "message": "Could you please add justification of why it is safe to iterate the native context list concurrently in the CL description or in code comment?  (The list always grows and shrinks only in GC).\n\nDon\u0027t we need acquire/release here: e.g. if the main thread allocates a fresh native context and sets it as the head of the list. Without acquire/release the background thread could see uninitialized fields of the native context?\n\n",
       "revId": "bc4054b9ff6e986845efac9f2ab96ec69d0e61db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f733bb_88c51c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-20T16:24:19Z",
+      "side": 1,
+      "message": "We access the native context list via IsAnyInitialArrayPrototype https://source.chromium.org/chromium/chromium/src/+/master:v8/src/compiler/js-heap-broker.cc;l\u003d1324;drc\u003d2871e05cc323c5fcaa0bf5a817d9c39a53d40239 which disallows the GC. Will add this to the description.\n\nI think you are right about release/acquire instead of relaxed.",
+      "parentUuid": "e33b2b53_bda722e1",
+      "revId": "bc4054b9ff6e986845efac9f2ab96ec69d0e61db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
