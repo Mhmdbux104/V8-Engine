@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "87e244f0_f2205a40",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-20T16:42:52Z",
+      "side": 1,
+      "message": "6x or 7x? ))",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "4523d057f69690703fdbb5357dccfdc77c52b0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7403f542_cabe8fa8",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-04-20T14:57:17Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "4523d057f69690703fdbb5357dccfdc77c52b0d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc77f927_75480f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-20T16:42:52Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "4523d057f69690703fdbb5357dccfdc77c52b0d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
