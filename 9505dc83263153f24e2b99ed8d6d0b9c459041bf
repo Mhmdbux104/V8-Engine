@@ -33,6 +33,24 @@
       "message": "While this change LGTM from a technical point of view, it still has the problem described in the bug.\nThe problem should be reproducible with the following steps:\n1. Navigate to a page - a new default execution context with the id 1 will be created.\n2. Add a binding with a given name to this specific execution context id\n3. Call the binding from within the page\n4. Navigate to another page - a new default execution context with the id 1 will again be created.\n5. Add a binding with a given name to this specific execution context id\n6. Call the binding from within the page\n\nWhile 3 will succeed, 6 will not because the code that installs the binding is not executed:\n\nv8::Maybe\u003cbool\u003e success \u003d global-\u003eSet(localContext, v8Name, functionValue);\n",
       "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be241b91_b840f8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2021-04-20T11:14:56Z",
+      "side": 1,
+      "message": "Ah I see. The bug does not mention the reload scenario. Should not v8\u0027s runtime agent get cleared in that case?",
+      "parentUuid": "dbdf66dd_441a00e9",
+      "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
