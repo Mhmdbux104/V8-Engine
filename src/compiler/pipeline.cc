@@ -1616,6 +1616,73 @@ struct TypedLoweringPhase {
   }
 };
 
+struct MidTierJSLoweringPhase {
+  DECL_PIPELINE_PHASE_CONSTANTS(MidTierJSLowering)
+
+  void Run(PipelineData* data, Zone* temp_zone) {
+    GraphReducer graph_reducer(
+        temp_zone, data->graph(), &data->info()->tick_counter(), data->broker(),
+        data->jsgraph()->Dead(), data->observe_node_manager());
+    DeadCodeElimination dead_code_elimination(&graph_reducer, data->graph(),
+                                              data->common(), temp_zone);
+
+    JSCallReducer::Flags call_reducer_flags = JSCallReducer::kNoFlags;
+    if (data->info()->bailout_on_uninitialized()) {
+      call_reducer_flags |= JSCallReducer::kBailoutOnUninitialized;
+    }
+    if (FLAG_turbo_inline_js_wasm_calls && data->info()->inlining()) {
+      call_reducer_flags |= JSCallReducer::kInlineJSToWasmCalls;
+    }
+    JSCallReducer call_reducer(&graph_reducer, data->jsgraph(), data->broker(),
+                               temp_zone, call_reducer_flags,
+                               data->dependencies());
+    JSCreateLowering create_lowering(&graph_reducer, data->dependencies(),
+                                     data->jsgraph(), data->broker(),
+                                     temp_zone);
+
+    JSNativeContextSpecialization::Flags flags =
+        JSNativeContextSpecialization::kNoFlags;
+    if (data->info()->bailout_on_uninitialized()) {
+      flags |= JSNativeContextSpecialization::kBailoutOnUninitialized;
+    }
+    JSIntrinsicLowering intrinsic_lowering(&graph_reducer, data->jsgraph(),
+                                           data->broker());
+    // Passing the OptimizedCompilationInfo's shared zone here as
+    // JSNativeContextSpecialization allocates out-of-heap objects
+    // that need to live until code generation.
+    JSNativeContextSpecialization native_context_specialization(
+        &graph_reducer, data->jsgraph(), data->broker(), flags,
+        data->dependencies(), temp_zone, data->info()->zone());
+    JSTypedLowering typed_lowering(&graph_reducer, data->jsgraph(),
+                                   data->broker(), temp_zone);
+    TypedOptimization typed_optimization(&graph_reducer, data->dependencies(),
+                                         data->jsgraph(), data->broker());
+    SimplifiedOperatorReducer simple_reducer(&graph_reducer, data->jsgraph(),
+                                             data->broker());
+    CheckpointElimination checkpoint_elimination(&graph_reducer);
+    CommonOperatorReducer common_reducer(&graph_reducer, data->graph(),
+                                         data->broker(), data->common(),
+                                         data->machine(), temp_zone);
+
+    DCHECK(!data->info()->IsNativeContextIndependent());
+    AddReducer(data, &graph_reducer, &dead_code_elimination);
+    AddReducer(data, &graph_reducer, &create_lowering);
+    AddReducer(data, &graph_reducer, &native_context_specialization);
+    AddReducer(data, &graph_reducer, &call_reducer);
+    AddReducer(data, &graph_reducer, &intrinsic_lowering);
+    AddReducer(data, &graph_reducer, &typed_lowering);
+    AddReducer(data, &graph_reducer, &typed_optimization);
+    AddReducer(data, &graph_reducer, &simple_reducer);
+    AddReducer(data, &graph_reducer, &checkpoint_elimination);
+    AddReducer(data, &graph_reducer, &common_reducer);
+
+    // JSCreateLowering, JSTypedLowering, JSNativeContextSpecialization and
+    // TypedOptimization access the heap.
+    UnparkedScopeIfNeeded scope(data->broker());
+
+    graph_reducer.ReduceGraph();
+  }
+};
 
 struct EscapeAnalysisPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(EscapeAnalysis)
@@ -2667,14 +2734,6 @@ bool PipelineImpl::CreateGraph() {
   Run<GraphBuilderPhase>();
   RunPrintAndVerify(GraphBuilderPhase::phase_name(), true);
 
-  // Perform function context specialization and inlining (if enabled).
-  Run<InliningPhase>();
-  RunPrintAndVerify(InliningPhase::phase_name(), true);
-
-  // Remove dead->live edges from the graph.
-  Run<EarlyGraphTrimmingPhase>();
-  RunPrintAndVerify(EarlyGraphTrimmingPhase::phase_name(), true);
-
   // Determine the Typer operation flags.
   {
     SharedFunctionInfoRef shared_info(data->broker(), info()->shared_info());
@@ -2687,6 +2746,26 @@ bool PipelineImpl::CreateGraph() {
       // Class constructors cannot be [[Call]]ed.
       data->AddTyperFlag(Typer::kNewTargetIsReceiver);
     }
+  }
+
+  if (!data->broker()->is_turboprop()) {
+    // Perform function context specialization and inlining (if enabled).
+    Run<InliningPhase>();
+    RunPrintAndVerify(InliningPhase::phase_name(), true);
+
+    // Remove dead->live edges from the graph.
+    Run<EarlyGraphTrimmingPhase>();
+    RunPrintAndVerify(EarlyGraphTrimmingPhase::phase_name(), true);
+  } else if (!data->broker()->is_concurrent_inlining()) {
+    // For TurboProp, the only time we aren't concurrent inlining is when we are
+    // non-concurrently compiling. In these cases, run the typer and mid-tier JS
+    // lowering before initializing the heap broker.
+    // TODO(7790): Remove this once we no longer serialize
+    Run<TyperPhase>(data->CreateTyper());
+    RunPrintAndVerify(TyperPhase::phase_name());
+
+    Run<MidTierJSLoweringPhase>();
+    RunPrintAndVerify(MidTierJSLoweringPhase::phase_name());
   }
 
   // Run the type-sensitive lowerings and optimizations on the graph.
@@ -2829,13 +2908,15 @@ bool PipelineImpl::OptimizeGraphForMidTier(Linkage* linkage) {
 
   data->BeginPhaseKind("V8.TFLowering");
 
-  // Type the graph and keep the Typer running such that new nodes get
-  // automatically typed when they are created.
-  Run<TyperPhase>(data->CreateTyper());
-  RunPrintAndVerify(TyperPhase::phase_name());
+  if (data->broker()->is_concurrent_inlining()) {
+    // Type the graph and keep the Typer running such that new nodes get
+    // automatically typed when they are created.
+    Run<TyperPhase>(data->CreateTyper());
+    RunPrintAndVerify(TyperPhase::phase_name());
 
-  Run<TypedLoweringPhase>();
-  RunPrintAndVerify(TypedLoweringPhase::phase_name());
+    Run<MidTierJSLoweringPhase>();
+    RunPrintAndVerify(MidTierJSLoweringPhase::phase_name());
+  }
 
   // TODO(9684): Consider rolling this into the preceeding phase or not creating
   // LoopExit nodes at all.

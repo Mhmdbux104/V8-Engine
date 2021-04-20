@@ -2484,7 +2484,8 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 
 bool ObjectRef::ShouldHaveBeenSerialized() const {
   return broker()->mode() == JSHeapBroker::kSerialized &&
-         data()->kind() == kSerializedHeapObject;
+         (data()->kind() == kSerializedHeapObject ||
+          data()->kind() == kBackgroundSerializedHeapObject);
 }
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
@@ -3188,8 +3189,9 @@ ObjectRef JSObjectRef::RawFastPropertyAt(FieldIndex index) const {
 bool AllocationSiteRef::IsFastLiteral() const {
   if (data_->should_access_heap()) {
     CHECK_NE(data_->kind(), ObjectDataKind::kNeverSerializedHeapObject);
-    return IsInlinableFastLiteral(
-        handle(object()->boilerplate(), broker()->isolate()));
+    return object()->PointsToLiteral() &&
+           IsInlinableFastLiteral(
+               handle(object()->boilerplate(), broker()->isolate()));
   }
   return data()->AsAllocationSite()->IsFastLiteral();
 }
