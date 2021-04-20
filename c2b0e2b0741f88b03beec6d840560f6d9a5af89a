@@ -56,6 +56,24 @@
       "message": "LGTM % redness (one of the failures looks like it needs addressing).\n\nIf we were considering merging variants (to save bot resources), the \"experimental_regexp\" variant would seem like a good target, as it\u0027s likely sufficiently disconnected from Wasm code spaces that any failure is easily attributable to either the one or the other experimental flag.",
       "revId": "c2b0e2b0741f88b03beec6d840560f6d9a5af89a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db93898_c15ad423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-20T15:16:39Z",
+      "side": 1,
+      "message": "Ack, that\u0027s fixed in PS4.",
+      "parentUuid": "86e8148c_9c46285e",
+      "revId": "c2b0e2b0741f88b03beec6d840560f6d9a5af89a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
