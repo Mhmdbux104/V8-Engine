@@ -1398,6 +1398,7 @@ class RepresentationSelector {
     return jsgraph_->simplified();
   }
 
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
   void LowerToCheckedInt32Mul(Node* node, Truncation truncation,
                               Type input0_type, Type input1_type) {
     // If one of the inputs is positive and/or truncation is being applied,
@@ -1409,6 +1410,33 @@ class RepresentationSelector {
             ? CheckForMinusZeroMode::kDontCheckForMinusZero
             : CheckForMinusZeroMode::kCheckForMinusZero;
     NodeProperties::ChangeOp(node, simplified()->CheckedInt32Mul(mz_mode));
+=======
+  template <Phase T>
+  void VisitForCheckedInt32Mul(Node* node, Truncation truncation,
+                               Type input0_type, Type input1_type,
+                               UseInfo input_use) {
+    DCHECK_EQ(node->opcode(), IrOpcode::kSpeculativeNumberMultiply);
+    // A -0 input is impossible or will cause a deopt.
+    DCHECK(BothInputsAre(node, Type::Signed32()) ||
+           !input_use.truncation().IdentifiesZeroAndMinusZero());
+
+    CheckForMinusZeroMode mz_mode;
+    Type restriction;
+    if (IsSomePositiveOrderedNumber(input0_type) ||
+        IsSomePositiveOrderedNumber(input1_type)) {
+      mz_mode = CheckForMinusZeroMode::kDontCheckForMinusZero;
+      restriction = Type::Signed32();
+    } else if (truncation.IdentifiesZeroAndMinusZero()) {
+      mz_mode = CheckForMinusZeroMode::kDontCheckForMinusZero;
+      restriction = Type::Signed32OrMinusZero();
+    } else {
+      mz_mode = CheckForMinusZeroMode::kCheckForMinusZero;
+      restriction = Type::Signed32();
+    }
+
+    VisitBinop<T>(node, input_use, MachineRepresentation::kWord32, restriction);
+    if (lower<T>()) ChangeOp(node, simplified()->CheckedInt32Mul(mz_mode));
+>>>>>>> CHANGE (97ad04 Merged: Reland "[compiler] Fix more truncation bugs in Simpl)
   }
 
   void ChangeToInt32OverflowOp(Node* node) {
@@ -1600,12 +1628,22 @@ class RepresentationSelector {
         VisitBinop<T>(node, lhs_use, rhs_use, MachineRepresentation::kWord32);
         if (lower<T>()) DeferReplacement(node, lowering->Int32Mod(node));
       } else if (BothInputsAre(node, Type::Unsigned32OrMinusZeroOrNaN())) {
+        Type const restriction =
+            truncation.IdentifiesZeroAndMinusZero() &&
+                    TypeOf(node->InputAt(0)).Maybe(Type::MinusZero())
+                ? Type::Unsigned32OrMinusZero()
+                : Type::Unsigned32();
         VisitBinop<T>(node, lhs_use, rhs_use, MachineRepresentation::kWord32,
-                      Type::Unsigned32());
+                      restriction);
         if (lower<T>()) ChangeToUint32OverflowOp(node);
       } else {
+        Type const restriction =
+            truncation.IdentifiesZeroAndMinusZero() &&
+                    TypeOf(node->InputAt(0)).Maybe(Type::MinusZero())
+                ? Type::Signed32OrMinusZero()
+                : Type::Signed32();
         VisitBinop<T>(node, lhs_use, rhs_use, MachineRepresentation::kWord32,
-                      Type::Signed32());
+                      restriction);
         if (lower<T>()) ChangeToInt32OverflowOp(node);
       }
       return;
@@ -2163,6 +2201,7 @@ class RepresentationSelector {
         // (but an overflow check is needed on the output).
         if (BothInputsAre(node, Type::Signed32())) {
           // If both inputs and feedback are int32, use the overflow op.
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
           if (hint == NumberOperationHint::kSignedSmall ||
               hint == NumberOperationHint::kSigned32) {
             VisitBinop<T>(node, UseInfo::TruncatingWord32(),
@@ -2171,10 +2210,17 @@ class RepresentationSelector {
               LowerToCheckedInt32Mul(node, truncation, input0_type,
                                      input1_type);
             }
+=======
+          if (hint == NumberOperationHint::kSignedSmall) {
+            VisitForCheckedInt32Mul<T>(node, truncation, input0_type,
+                                       input1_type,
+                                       UseInfo::TruncatingWord32());
+>>>>>>> CHANGE (97ad04 Merged: Reland "[compiler] Fix more truncation bugs in Simpl)
             return;
           }
         }
 
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
         if (hint == NumberOperationHint::kSignedSmall ||
             hint == NumberOperationHint::kSigned32) {
           VisitBinop<T>(node, CheckedUseInfoAsWord32FromHint(hint),
@@ -2182,6 +2228,11 @@ class RepresentationSelector {
           if (lower<T>()) {
             LowerToCheckedInt32Mul(node, truncation, input0_type, input1_type);
           }
+=======
+        if (hint == NumberOperationHint::kSignedSmall) {
+          VisitForCheckedInt32Mul<T>(node, truncation, input0_type, input1_type,
+                                     CheckedUseInfoAsWord32FromHint(hint));
+>>>>>>> CHANGE (97ad04 Merged: Reland "[compiler] Fix more truncation bugs in Simpl)
           return;
         }
 
@@ -3900,7 +3951,6 @@ template <>
 void RepresentationSelector::SetOutput<RETYPE>(
     Node* node, MachineRepresentation representation, Type restriction_type) {
   NodeInfo* const info = GetInfo(node);
-  DCHECK(info->restriction_type().Is(restriction_type));
   DCHECK(restriction_type.Is(info->restriction_type()));
   info->set_output(representation);
 }
@@ -3910,7 +3960,6 @@ void RepresentationSelector::SetOutput<LOWER>(
     Node* node, MachineRepresentation representation, Type restriction_type) {
   NodeInfo* const info = GetInfo(node);
   DCHECK_EQ(info->representation(), representation);
-  DCHECK(info->restriction_type().Is(restriction_type));
   DCHECK(restriction_type.Is(info->restriction_type()));
   USE(info);
 }
