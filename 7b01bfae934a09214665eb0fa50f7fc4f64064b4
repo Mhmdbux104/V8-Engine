@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e2acd8_8260d992",
+        "filename": "gni/v8.gni",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-20T18:22:55Z",
+      "side": 1,
+      "message": "Hmm, let\u0027s try this differently. Chromium and node have problems if we use this by default. Since we don\u0027t need it there, let\u0027s keep it as False, but instead set it to True in mb_config.py in a config that is used on most builders. E.g. add it to the mixins of debug_bot and release_bot.",
+      "range": {
+        "startLine": 87,
+        "startChar": 31,
+        "endLine": 87,
+        "endChar": 38
+      },
+      "revId": "7b01bfae934a09214665eb0fa50f7fc4f64064b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
