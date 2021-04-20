@@ -532,9 +532,7 @@ const Instr kLdrStrInstrTypeMask = 0xFFFF0000;
 Assembler::Assembler(const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)),
-      pending_32_bit_constants_(),
       scratch_register_list_(ip.bit()) {
-  pending_32_bit_constants_.reserve(kMinNumPendingConstants);
   reloc_info_writer.Reposition(buffer_start_ + buffer_->size(), pc_);
   next_buffer_check_ = 0;
   const_pool_blocked_nesting_ = 0;
@@ -572,7 +570,7 @@ void Assembler::GetCode(Isolate* isolate, CodeDesc* desc,
 
   // Emit constant pool if necessary.
   CheckConstPool(true, false);
-  DCHECK(pending_32_bit_constants_.empty());
+  DCHECK_EQ(num_pending_32_bit_constants_, 0);
 
   int code_comments_size = WriteCodeComments();
 
@@ -5197,7 +5195,7 @@ void Assembler::GrowBuffer() {
 void Assembler::db(uint8_t data) {
   // db is used to write raw data. The constant pool should be emitted or
   // blocked before using db.
-  DCHECK(is_const_pool_blocked() || pending_32_bit_constants_.empty());
+  DCHECK(is_const_pool_blocked() || num_pending_32_bit_constants_ == 0);
   CheckBuffer();
   *reinterpret_cast<uint8_t*>(pc_) = data;
   pc_ += sizeof(uint8_t);
@@ -5206,7 +5204,7 @@ void Assembler::db(uint8_t data) {
 void Assembler::dd(uint32_t data, RelocInfo::Mode rmode) {
   // dd is used to write raw data. The constant pool should be emitted or
   // blocked before using dd.
-  DCHECK(is_const_pool_blocked() || pending_32_bit_constants_.empty());
+  DCHECK(is_const_pool_blocked() || num_pending_32_bit_constants_ == 0);
   CheckBuffer();
   if (!RelocInfo::IsNone(rmode)) {
     DCHECK(RelocInfo::IsDataEmbeddedObject(rmode));
@@ -5219,7 +5217,7 @@ void Assembler::dd(uint32_t data, RelocInfo::Mode rmode) {
 void Assembler::dq(uint64_t value, RelocInfo::Mode rmode) {
   // dq is used to write raw data. The constant pool should be emitted or
   // blocked before using dq.
-  DCHECK(is_const_pool_blocked() || pending_32_bit_constants_.empty());
+  DCHECK(is_const_pool_blocked() || num_pending_32_bit_constants_ == 0);
   CheckBuffer();
   if (!RelocInfo::IsNone(rmode)) {
     DCHECK(RelocInfo::IsDataEmbeddedObject(rmode));
@@ -5246,8 +5244,8 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
   bool sharing_ok = RelocInfo::IsShareableRelocMode(rmode) ||
                     (rmode == RelocInfo::CODE_TARGET && value != 0) ||
                     (RelocInfo::IsEmbeddedObjectMode(rmode) && value != 0);
-  DCHECK_LT(pending_32_bit_constants_.size(), kMaxNumPending32Constants);
-  if (pending_32_bit_constants_.empty()) {
+  DCHECK_LT(num_pending_32_bit_constants_, kMaxNumPending32Constants);
+  if (num_pending_32_bit_constants_ == 0) {
     first_const_pool_32_use_ = position;
   }
   ConstantPoolEntry entry(position, value, sharing_ok, rmode);
@@ -5255,7 +5253,7 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
   bool shared = false;
   if (sharing_ok) {
     // Merge the constant, if possible.
-    for (size_t i = 0; i < pending_32_bit_constants_.size(); i++) {
+    for (size_t i = 0; i < num_pending_32_bit_constants_; i++) {
       ConstantPoolEntry& current_entry = pending_32_bit_constants_[i];
       if (!current_entry.sharing_ok()) continue;
       if (entry.value() == current_entry.value() &&
@@ -5267,7 +5265,7 @@ void Assembler::ConstantPoolAddEntry(int position, RelocInfo::Mode rmode,
     }
   }
 
-  pending_32_bit_constants_.push_back(entry);
+  pending_32_bit_constants_[num_pending_32_bit_constants_++] = entry;
 
   // Make sure the constant pool is not emitted in place of the next
   // instruction for which we just recorded relocation info.
@@ -5285,7 +5283,7 @@ void Assembler::BlockConstPoolFor(int instructions) {
     // Max pool start (if we need a jump and an alignment).
 #ifdef DEBUG
     int start = pc_limit + kInstrSize + 2 * kPointerSize;
-    DCHECK(pending_32_bit_constants_.empty() ||
+    DCHECK(num_pending_32_bit_constants_ == 0 ||
            (start < first_const_pool_32_use_ + kMaxDistToIntPool));
 #endif
     no_const_pool_before_ = pc_limit;
@@ -5307,7 +5305,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
   }
 
   // There is nothing to do if there are no pending constant pool entries.
-  if (pending_32_bit_constants_.empty()) {
+  if (num_pending_32_bit_constants_ == 0) {
     // Calculate the offset of the next check.
     next_buffer_check_ = pc_offset() + kCheckPoolInterval;
     return;
@@ -5319,7 +5317,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
   int jump_instr = require_jump ? kInstrSize : 0;
   int size_up_to_marker = jump_instr + kInstrSize;
   int estimated_size_after_marker =
-      pending_32_bit_constants_.size() * kPointerSize;
+      num_pending_32_bit_constants_ * kPointerSize;
   int estimated_size = size_up_to_marker + estimated_size_after_marker;
 
   // We emit a constant pool when:
@@ -5331,7 +5329,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
   //  * the instruction doesn't require a jump after itself to jump over the
   //    constant pool, and we're getting close to running out of range.
   if (!force_emit) {
-    DCHECK(!pending_32_bit_constants_.empty());
+    DCHECK_NE(num_pending_32_bit_constants_, 0);
     bool need_emit = false;
     int dist32 = pc_offset() + estimated_size - first_const_pool_32_use_;
     if ((dist32 >= kMaxDistToIntPool - kCheckPoolInterval) ||
@@ -5344,7 +5342,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
   // Deduplicate constants.
   int size_after_marker = estimated_size_after_marker;
 
-  for (size_t i = 0; i < pending_32_bit_constants_.size(); i++) {
+  for (size_t i = 0; i < num_pending_32_bit_constants_; i++) {
     ConstantPoolEntry& entry = pending_32_bit_constants_[i];
     if (entry.is_merged()) size_after_marker -= kPointerSize;
   }
@@ -5375,7 +5373,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
          EncodeConstantPoolLength(size_after_marker / kPointerSize));
 
     // Emit 32-bit constant pool entries.
-    for (size_t i = 0; i < pending_32_bit_constants_.size(); i++) {
+    for (size_t i = 0; i < num_pending_32_bit_constants_; i++) {
       ConstantPoolEntry& entry = pending_32_bit_constants_[i];
       Instr instr = instr_at(entry.position());
 
@@ -5409,7 +5407,7 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
       }
     }
 
-    pending_32_bit_constants_.clear();
+    num_pending_32_bit_constants_ = 0;
 
     first_const_pool_32_use_ = -1;
 
@@ -5436,7 +5434,7 @@ PatchingAssembler::PatchingAssembler(const AssemblerOptions& options,
 
 PatchingAssembler::~PatchingAssembler() {
   // Check that we don't have any pending constant pools.
-  DCHECK(pending_32_bit_constants_.empty());
+  DCHECK_EQ(num_pending_32_bit_constants_, 0);
 
   // Check that the code was patched as expected.
   DCHECK_EQ(pc_, buffer_start_ + buffer_->size() - kGap);

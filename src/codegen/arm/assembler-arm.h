@@ -310,7 +310,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
 
   ~Assembler() override;
 
-  void AbortedCodeGeneration() override { pending_32_bit_constants_.clear(); }
+  void AbortedCodeGeneration() override { num_pending_32_bit_constants_ = 0; }
 
   // GetCode emits any pending (non-emitted) code and fills the descriptor desc.
   static constexpr int kNoHandlerTable = 0;
@@ -1206,7 +1206,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
       // Max pool start (if we need a jump and an alignment).
       int start = pc_offset() + kInstrSize + 2 * kPointerSize;
       // Check the constant pool hasn't been blocked for too long.
-      DCHECK(pending_32_bit_constants_.empty() ||
+      DCHECK(num_pending_32_bit_constants_ == 0 ||
              (start < first_const_pool_32_use_ + kMaxDistToIntPool));
 #endif
       // Two cases:
@@ -1258,7 +1258,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // pending relocation entry per instruction.
 
   // The buffers of pending constant pool entries.
-  std::vector<ConstantPoolEntry> pending_32_bit_constants_;
+  ConstantPoolEntry pending_32_bit_constants_[kMaxNumPending32Constants];
+  size_t num_pending_32_bit_constants_ = 0;
 
   // Scratch registers available for use by the Assembler.
   RegList scratch_register_list_;
