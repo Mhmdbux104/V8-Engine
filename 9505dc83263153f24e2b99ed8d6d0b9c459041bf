@@ -123,6 +123,24 @@
       "parentUuid": "d4c03c23_c6d25914",
       "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f685f1_20ec298c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368273
+      },
+      "writtenOn": "2021-04-20T12:03:37Z",
+      "side": 1,
+      "message": "Sorry, I got confused there.\nThe code seems to be working fine as is. I tested it with the following snippet:\n```\nconst puppeteer \u003d require(\u0027puppeteer\u0027);\n\n(async () \u003d\u003e {\n  const browser \u003d await puppeteer.launch({\n    executablePath: \u0027../dev/chromium/src/out/Default/chrome\u0027,\n  });\n\n  const page \u003d await browser.newPage();\n\n  try {\n    await page.goto(\u0027data:text/html,\u0027);\n    await page.goto(\u0027http://localhost:8000\u0027);\n    const executionContext1 \u003d await page.mainFrame().executionContext();\n    console.log(\u00271\u0027, executionContext1._contextId);\n    await page._client.send(\u0027Runtime.addBinding\u0027, {name: \u0027test\u0027, executionContextId: executionContext1._contextId});\n    page._client.once(\u0027Runtime.bindingCalled\u0027, (e) \u003d\u003e console.log(\u00271\u0027, \u0027Runtime.bindingCalled\u0027, e));\n    await page.evaluate(\u0027window.test(\"Hello World!\")\u0027);\n  \n    await page.goto(\u0027data:text/html,\u0027);\n    await page.goto(\u0027http://localhost:8000\u0027);\n    const executionContext2 \u003d await page.mainFrame().executionContext();\n    console.log(\u00272\u0027, executionContext2._contextId);\n    await page._client.send(\u0027Runtime.addBinding\u0027, {name: \u0027test\u0027, executionContextId: executionContext1._contextId});\n    page._client.once(\u0027Runtime.bindingCalled\u0027, (e) \u003d\u003e console.log(\u00272\u0027, \u0027Runtime.bindingCalled\u0027, e));\n    await page.evaluate(\u0027window.test(\"Hello World!\")\u0027);\n    \n  } finally {\n    await browser.close();\n  }\n})();\n\nOutput:\n1 1\n1 Runtime.bindingCalled { name: \u0027test\u0027, payload: \u0027Hello World!\u0027, executionContextId: 1 }\n2 1\n2 Runtime.bindingCalled { name: \u0027test\u0027, payload: \u0027Hello World!\u0027, executionContextId: 1 }\n\n```\n\nThe problem I ran into in https://github.com/puppeteer/puppeteer/pull/6775 was that puppeteer did not add the binding again because it did not consider the fact that the executionContextId is not unique.",
+      "parentUuid": "a1d3cd3c_e36995b2",
+      "revId": "9505dc83263153f24e2b99ed8d6d0b9c459041bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
