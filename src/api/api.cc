@@ -9928,6 +9928,30 @@ const CTypeInfo& CFunctionInfo::ArgumentInfo(unsigned int index) const {
   return arg_info_[index];
 }
 
+i::MachineType CTypeInfo::GetMachineType() const {
+  switch (GetType()) {
+    case CTypeInfo::Type::kVoid:
+      return i::MachineType::AnyTagged();
+    case CTypeInfo::Type::kBool:
+      return i::MachineType::Bool();
+    case CTypeInfo::Type::kInt32:
+      return i::MachineType::Int32();
+    case CTypeInfo::Type::kUint32:
+      return i::MachineType::Uint32();
+    case CTypeInfo::Type::kInt64:
+      return i::MachineType::Int64();
+    case CTypeInfo::Type::kUint64:
+      return i::MachineType::Uint64();
+    case CTypeInfo::Type::kFloat32:
+      return i::MachineType::Float32();
+    case CTypeInfo::Type::kFloat64:
+      return i::MachineType::Float64();
+    case CTypeInfo::Type::kV8Value:
+    case CTypeInfo::Type::kApiObject:
+      return i::MachineType::AnyTagged();
+  }
+}
+
 RegisterState::RegisterState()
     : pc(nullptr), sp(nullptr), fp(nullptr), lr(nullptr) {}
 RegisterState::~RegisterState() = default;
