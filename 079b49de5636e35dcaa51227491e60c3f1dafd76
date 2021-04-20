@@ -34,6 +34,24 @@
       "parentUuid": "58b58085_07472984",
       "revId": "079b49de5636e35dcaa51227491e60c3f1dafd76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fc13b7_cd51366d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-20T14:31:42Z",
+      "side": 1,
+      "message": "I think it also failed previously, this is why returning the variable made it pass on the previous patch",
+      "parentUuid": "9e778fc0_0fba0ce3",
+      "revId": "079b49de5636e35dcaa51227491e60c3f1dafd76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
