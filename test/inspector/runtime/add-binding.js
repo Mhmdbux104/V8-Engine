@@ -87,6 +87,24 @@ InspectorTest.runAsyncTestSuite([
     await session.Protocol.Runtime.evaluate({expression, contextId: contextId3});
   },
 
+  async function testAddBindingToMultipleContextsById() {
+    const {contextGroup, sessions: [session]} = setupSessions(1);
+    const contextId1 = (await session.Protocol.Runtime.onceExecutionContextCreated()).params.context.id;
+
+    contextGroup.createContext();
+    const contextId2 = (await session.Protocol.Runtime.onceExecutionContextCreated()).params.context.id;
+
+    await session.Protocol.Runtime.addBinding({name: 'frobnicate', executionContextId: contextId1});
+    await session.Protocol.Runtime.addBinding({name: 'frobnicate', executionContextId: contextId2});
+    const expression = `frobnicate('message')`;
+
+    InspectorTest.log('Call binding in default context (binding should be exposed)');
+    await session.Protocol.Runtime.evaluate({expression});
+
+    InspectorTest.log('Call binding in target context (binding should be exposed)');
+    await session.Protocol.Runtime.evaluate({expression, contextId: contextId2});
+  },
+
   async function testAddBindingToContextByName() {
     const {contextGroup, sessions: [session]} = setupSessions(1);
     const defaultContext = (await session.Protocol.Runtime.onceExecutionContextCreated()).params.context.id;
