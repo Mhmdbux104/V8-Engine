@@ -84,6 +84,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "896d5f84_a7145a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-20T13:38:11Z",
+      "side": 1,
+      "message": "LGTM with the USE comment resolved.\nThanks!",
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0279c217_e4d0d89e",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 2
@@ -189,6 +206,30 @@
       "side": 1,
       "message": "Yes it\u0027s because we also need single-writer-multiple-reader functionality (called kExclusive/kShared in base:: terms). I don\u0027t think there\u0027s a lock that\u0027s both SWMR and recursive.",
       "parentUuid": "277b8766_32a7f99b",
+      "range": {
+        "startLine": 476,
+        "startChar": 5,
+        "endLine": 476,
+        "endChar": 30
+      },
+      "revId": "6ea743a4f8554a5f857a99a34ee674817b242b20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b52442_7ab7cee5",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-20T13:38:11Z",
+      "side": 1,
+      "message": "Argh true. It would have to be a recursive \u0026 shared Mutex.",
+      "parentUuid": "1a2f24e8_1e1eeb33",
       "range": {
         "startLine": 476,
         "startChar": 5,
