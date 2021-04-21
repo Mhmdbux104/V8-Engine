@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f71a85_9ae61aa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-21T06:01:21Z",
+      "side": 1,
+      "message": "Hi Jakob, thanks for noticing the failure! The test is incompatible with stress_snapshot, so I should have disabled it there initially.",
+      "revId": "9a51ddee8d6718853f8015344026b390442beb30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
