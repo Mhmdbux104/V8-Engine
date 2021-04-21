@@ -16,6 +16,276 @@
       "message": "ptal\n\nmlippautz: memory management\nishell: ICs\nsyg: correctness from the spec POV\njkummerow: everything else\n",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7199fb9c_b7c3a963",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "Comments on the production code (haven\u0027t looked at tests yet).\n\nGood work! Most of my comments are minor (with the exception of the detachedness check).",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f165ff2f_e1129fbc",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "This can execute JavaScript, which can detach the array buffer. I think you\u0027ll have to swap the order of checks here, or if necessary repeat the detachedness check. (FWIW, this looks like a spec bug; I can see that the implementation follows the current proposal text.)",
+      "range": {
+        "startLine": 391,
+        "startChar": 37,
+        "endLine": 391,
+        "endChar": 54
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69b245af_df416e8d",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "Dupe of lines 176/177.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc63e780_fc9439eb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13716,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "nit: of",
+      "range": {
+        "startLine": 13716,
+        "startChar": 71,
+        "endLine": 13716,
+        "endChar": 74
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0df156_14554809",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "This seems weird. I thought RABs weren\u0027t shared? Am I confused? Did you mean s/\u0026\u0026/||/?",
+      "range": {
+        "startLine": 2675,
+        "startChar": 6,
+        "endLine": 2675,
+        "endChar": 49
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018e13f7_1e3e8384",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "nit: for consistency, please stick with the   `s t y l e`   of other classes (to ease grepping in this file). Or drop the spaces everywhere :-)",
+      "range": {
+        "startLine": 3289,
+        "startChar": 8,
+        "endLine": 3289,
+        "endChar": 28
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42061c56_44bd2654",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "Suggestion: move lines 347-350 here, then you can drop the CHECK_LE without loss of safety.",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 74
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ec1158_8ff1e3b9",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "I see that you\u0027re following the precedent set by surrounding code here, so this is more of a future-cleanup idea than a review comment: if you defined\n\n  enum class ResizableFlag : bool { kNotResizable \u003d false, kResizable \u003d true};\n\nthen at usage sites you could skip explicit comparisons like `resizable \u003d\u003d ResizableFlag::kResizable` and simply write `if (resizable)` etc instead.\n(We have precedent of that pattern too, e.g. in libplatform.h, mutex.h, wasm-compiler.h.)",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d626a4a_49f456fd",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "nit: weird indentation (did clang-format produce this?)",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288c9b3e_220f5afd",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "I don\u0027t see that class below",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0082f1_2d08d273",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "I guess this can\u0027t overflow because we wouldn\u0027t have been able to allocate the array otherwise? Maybe add a comment to document this reasoning.",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318859ce_758ad0c4",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T12:42:10Z",
+      "side": 1,
+      "message": "Why is this unreachable? Should this be UNIMPLEMENTED with a TODO(11111)?",
+      "range": {
+        "startLine": 4233,
+        "startChar": 8,
+        "endLine": 4233,
+        "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
