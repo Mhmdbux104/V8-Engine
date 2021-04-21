@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92411eb8_c11c9252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "Comments on the tests.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f165ff2f_e1129fbc",
@@ -324,6 +341,236 @@
         "startChar": 8,
         "endLine": 4233,
         "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa90735_d03173db",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "along these lines, how about a few \"stress tests\":\n\n  rab.resize({valueOf: () \u003d\u003e {rab.resize(20); return 10;}});\n\n  rab.resize({valueOf: () \u003d\u003e {%ArrayBufferDetach(rab); return 10;}});",
+      "range": {
+        "startLine": 227,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 31
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f2a6da_ce38023c",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 358,
+        "startChar": 80,
+        "endLine": 358,
+        "endChar": 83
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b781fd_6be2e5eb",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "After this, maybe also add `assertEquals(gsab.byteLength, i8a.length)` just to make it obvious that the array should be length-tracking, and the second half of the loop below isn\u0027t just OOB reads (which would return undefined rather than 0, but I had to look that up because I keep getting confused about it).",
+      "range": {
+        "startLine": 360,
+        "startChar": 7,
+        "endLine": 360,
+        "endChar": 11
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503bd648_7eddd316",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "`let ctor` to avoid creating a global property. (Again many times below, also in the other tests.) Maybe add \"use strict;\" at the top to find all occurrences?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795da354_fa28dbcc",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "In addition to ensuring feedback vectors, wouldn\u0027t it make sense to run all the *WithFeedback tests (here and in the other files) in loops, e.g.:\n\n  for (int i \u003d 0; i \u003c 3; i++) assertEquals(2, ReadElement2(i8a));\n\nto test not only the execution that configures the IC, but also the one that executes an initialized IC?",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 34
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a272b2_f631d791",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "What is this comment trying to tell me? What would be an abnormal write?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22a947eb_c1144802",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 79,
+        "endChar": 91
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "496f4f25_1e6f8032",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "Why not 19? :-)",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51504d29_3d4ac654",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "maybe include explanation: \"if the RAB isn\u0027t large enough to fit the entire TypedArray, then the latter\u0027s length is treated as 0.\"",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 13
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d994fc19_67ff7df1",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-21T17:48:09Z",
+      "side": 1,
+      "message": "whoa, really? Truncating and then re-growing the RAB doesn\u0027t zero out the values? That seems surprising.",
+      "range": {
+        "startLine": 419,
+        "startChar": 15,
+        "endLine": 419,
+        "endChar": 16
       },
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
