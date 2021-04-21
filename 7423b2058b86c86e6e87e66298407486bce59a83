@@ -122,6 +122,24 @@
       "parentUuid": "2b1b282c_9be7cce5",
       "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d009a3cc_f26dbad6",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-21T08:03:51Z",
+      "side": 1,
+      "message": "Ah, I tried something like this at first too (by passing an iterator instead of a lambda), but this case is unusual since it a) decrements, and b) pre-decrements rather than post-decrementing.",
+      "parentUuid": "18b8bb0b_1e92faca",
+      "revId": "7423b2058b86c86e6e87e66298407486bce59a83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
