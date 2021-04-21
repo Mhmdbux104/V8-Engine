@@ -129,7 +129,7 @@ enum class RefSerializationKind {
   V(TemplateObjectDescription, RefSerializationKind::kNeverSerialized)    \
   V(JSReceiver, RefSerializationKind::kSerialized)                        \
   /* Subtypes of Object */                                                \
-  V(HeapObject, RefSerializationKind::kSerialized)
+  V(HeapObject, RefSerializationKind::kBackgroundSerialized)
 
 class CompilationDependencies;
 struct FeedbackSource;
