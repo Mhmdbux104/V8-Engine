@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe8af6f_165432e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T06:33:41Z",
+      "side": 1,
+      "message": "PTAL, here\u0027s a CL to simplify our configurations.",
+      "revId": "d750d6b7e94121595c9536e0aea3ce5053c9fd33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
