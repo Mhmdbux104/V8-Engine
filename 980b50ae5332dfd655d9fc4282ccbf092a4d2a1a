@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4084ad26_f845b267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-21T12:49:04Z",
+      "side": 1,
+      "message": "Thanks for having a look!",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f165ff2f_e1129fbc",
@@ -117,6 +134,30 @@
       "writtenOn": "2021-04-21T12:42:10Z",
       "side": 1,
       "message": "This seems weird. I thought RABs weren\u0027t shared? Am I confused? Did you mean s/\u0026\u0026/||/?",
+      "range": {
+        "startLine": 2675,
+        "startChar": 6,
+        "endLine": 2675,
+        "endChar": 49
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7a4299_c321b7e3",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-21T12:49:04Z",
+      "side": 1,
+      "message": "This probably should be \nraw.set_is_backed_by_rab(!buffer-\u003eis_shared() \u0026\u0026 buffer-\u003eis_resizable());\n\n-\u003e I\u0027ll need to investigate why this bug wasn\u0027t caught by the tests.",
+      "parentUuid": "7c0df156_14554809",
       "range": {
         "startLine": 2675,
         "startChar": 6,
