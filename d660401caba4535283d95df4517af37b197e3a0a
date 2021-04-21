@@ -56,6 +56,30 @@
       },
       "revId": "d660401caba4535283d95df4517af37b197e3a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc05bae4_dbdbcc4c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T10:51:44Z",
+      "side": 1,
+      "message": "Stumbled across the sentence as well, will fix before landing.",
+      "parentUuid": "2cc7d8dd_dd3930e6",
+      "range": {
+        "startLine": 2759,
+        "startChar": 28,
+        "endLine": 2760,
+        "endChar": 38
+      },
+      "revId": "d660401caba4535283d95df4517af37b197e3a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
