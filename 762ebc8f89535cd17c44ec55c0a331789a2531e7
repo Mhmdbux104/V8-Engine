@@ -16,6 +16,64 @@
       "message": "The test from the issue is very slow so I didn\u0027t add it. Let me know if you think it\u0027s worth crafting a test for this.",
       "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0187b4df_c8ab5509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-21T08:04:14Z",
+      "side": 1,
+      "message": "I would be okay landing this without the test since it fixes DCHECK.",
+      "parentUuid": "b4991f88_916a4ccf",
+      "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d50fe8a9_0cc4192f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-21T08:04:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d160a8_834c4c93",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-21T08:04:14Z",
+      "side": 1,
+      "message": "Can we use IsThinString here?",
+      "range": {
+        "startLine": 1035,
+        "startChar": 45,
+        "endLine": 1035,
+        "endChar": 53
+      },
+      "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
