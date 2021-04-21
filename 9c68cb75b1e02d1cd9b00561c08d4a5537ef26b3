@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6772e68b_54c586a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-21T12:44:34Z",
+      "side": 1,
+      "message": "Thanks for the comments! I added fixes and disabled the test for the variants with which it\u0027s incompatible. Could you PTAL again?",
+      "revId": "9c68cb75b1e02d1cd9b00561c08d4a5537ef26b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
