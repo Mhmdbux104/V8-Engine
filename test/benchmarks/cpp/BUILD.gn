@@ -9,7 +9,7 @@ group("gn_all") {
 
   deps = []
 
-  if (v8_enable_google_benchmark) {
+  if (is_linux) {
     deps += [
       ":empty_benchmark",
       "cppgc:gn_all",
@@ -17,7 +17,7 @@ group("gn_all") {
   }
 }
 
-if (v8_enable_google_benchmark) {
+if (is_linux) {
   v8_executable("empty_benchmark") {
     testonly = true
 

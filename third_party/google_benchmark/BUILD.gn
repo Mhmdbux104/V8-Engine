@@ -3,8 +3,9 @@
 # found in the LICENSE file.
 
 import("//build/config/gclient_args.gni")
+import("../../gni/v8.gni")
 
-if (checkout_google_benchmark) {
+if (is_linux) {
   config("benchmark_config") {
     include_dirs = [ "src/include" ]
   }
