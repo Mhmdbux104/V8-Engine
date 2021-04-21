@@ -62,7 +62,8 @@ function assertConversionError(bytes, imports, msg) {
   assertCompileError(
       builder().addFunction('f', kSig_i_v).addBody([kExprReturn])
           .end().toBuffer(),
-      f_error('expected 1 elements on the stack for return, found 0 @+24'));
+      f_error(
+          'expected 1 elements on the stack for return, found 0 @+24'));
   assertCompileError(builder().addFunction('f', kSig_v_v).addBody([
     kExprLocalGet, 0
   ]).end().toBuffer(), f_error('invalid local index: 0 @+24'));
