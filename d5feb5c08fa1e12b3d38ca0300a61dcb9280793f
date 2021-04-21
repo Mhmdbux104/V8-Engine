@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8111f7_897b0974",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-04-21T19:28:33Z",
+      "side": 1,
+      "message": "Hello, got an error on gcc on this:\n\nIn file included from ../../include/v8-internal.h:14,\n                 from ../../src/common/globals.h:14,\n                 from ../../src/objects/lookup.h:8,\n                 from ../../src/objects/lookup.cc:5:\n../../src/objects/lookup.cc: In member function \u0027void v8::internal::LookupIterator::WriteDataValue(v8::internal::Handle\u003cv8::internal::Object\u003e, bool)\u0027:\n../../src/objects/lookup.cc:1035:57: error: suggest parentheses around \u0027\u0026\u0026\u0027 within \u0027||\u0027 [-Werror\u003dparentheses]\n            cell.value().IsString() \u0026\u0026 value-\u003eIsString() \u0026\u0026\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~\n                String::cast(cell.value()).Equals(String::cast(*value)));\n                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n../../include/v8config.h:440:54: note: in definition of macro \u0027V8_UNLIKELY\u0027\n # define V8_UNLIKELY(condition) (__builtin_expect(!!(condition), 0))\n                                                      ^~~~~~~~~\n../../src/base/logging.h:93:27: note: in expansion of macro \u0027DCHECK_WITH_MSG\u0027\n #define DCHECK(condition) DCHECK_WITH_MSG(condition, #condition)\n                           ^~~~~~~~~~~~~~~\n../../src/objects/lookup.cc:1034:5: note: in expansion of macro \u0027DCHECK\u0027\n     DCHECK(cell.value() \u003d\u003d *value ||\n     ^~~~~~\ncc1plus: all warnings being treated as errors\n[213/956] CXX obj/v8_base_without_compiler/swiss-name-dictionary.o\nninja: build stopped: subcommand failed.",
+      "range": {
+        "startLine": 1034,
+        "startChar": 4,
+        "endLine": 1036,
+        "endChar": 72
+      },
+      "revId": "d5feb5c08fa1e12b3d38ca0300a61dcb9280793f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
