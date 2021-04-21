@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33fa077_dc4713b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-21T10:46:43Z",
+      "side": 1,
+      "message": "Hi Jakob, could you PTAL again? Thanks!",
+      "revId": "d0e28bcc2f0a864d42c59b8d63f58f2f804165a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
