@@ -84,6 +84,24 @@
       "message": "It seems you could have used the kContinueMask instead.",
       "revId": "c5707f622493c8dd0674f02451e2a2688cf9ffb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d2c4b6_48a28faf",
+        "filename": "src/base/vlq.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-21T08:01:05Z",
+      "side": 1,
+      "message": "I\u0027ll get rid of kContinueMask then (it\u0027s always awkward distinguishing between a \u0027mask\u0027 and a \u0027bit\u0027)",
+      "parentUuid": "ae85210e_7edeee94",
+      "revId": "c5707f622493c8dd0674f02451e2a2688cf9ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
