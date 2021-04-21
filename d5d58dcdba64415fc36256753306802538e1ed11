@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af592b0_fdeb4200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-21T07:33:45Z",
+      "side": 1,
+      "message": "Thanks, Camillo! Added one more repro case from a duplicate issue.",
+      "revId": "d5d58dcdba64415fc36256753306802538e1ed11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
