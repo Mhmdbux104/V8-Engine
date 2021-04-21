@@ -74,6 +74,30 @@
       },
       "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346e0113_73b1ff2d",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1035,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:06:03Z",
+      "side": 1,
+      "message": "Could it also have been a cons-string subject to shortcutting?",
+      "parentUuid": "42d160a8_834c4c93",
+      "range": {
+        "startLine": 1035,
+        "startChar": 45,
+        "endLine": 1035,
+        "endChar": 53
+      },
+      "revId": "762ebc8f89535cd17c44ec55c0a331789a2531e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
