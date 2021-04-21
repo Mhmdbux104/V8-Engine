@@ -28,7 +28,7 @@
 // Flags: --allow-natives-syntax
 // Flags: --concurrent-recompilation --block-concurrent-recompilation
 // Flags: --nostress-opt --no-always-opt
-// Flags: --no-turbo-direct-heap-access
+// Flags: --no-concurrent-inlining
 // Flags: --no-turbo-concurrent-get-property-access-info
 
 // --nostress-opt is in place because this particular optimization
