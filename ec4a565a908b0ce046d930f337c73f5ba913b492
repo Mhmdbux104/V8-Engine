@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6f37e3_767d5e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "As discussed offline:\n\n- I changed the flag back to default \u0027false\u0027.\n- A couple of TODOs are tracked through bugs, will address those after the CL chain lands.\n- The remaining comments addressed.\n\nPTAL again.",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

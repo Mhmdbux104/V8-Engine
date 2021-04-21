@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78badac_2d96d2d1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6523380_73c15fd1",
+      "range": {
+        "startLine": 387,
+        "startChar": 14,
+        "endLine": 387,
+        "endChar": 15
+      },
+      "revId": "f102b40db4137c0950948d58aae8e3b44f0d92c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c173768e_a06b126b",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-04-21T08:36:33Z",
       "side": 1,
       "message": "Can we also clear the dependencies that were recorded so far? I believe they must have come from ComputePropertyAccessInfo (but not 100% sure).",
+      "revId": "f102b40db4137c0950948d58aae8e3b44f0d92c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e148fe3a_88b07a92",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "c173768e_a06b126b",
       "revId": "f102b40db4137c0950948d58aae8e3b44f0d92c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "Please leave that out of the CL.",
       "revId": "b9325542aac137c26138a0cc6c5bebf253b3b558",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26e96dc_c889f915",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 0,
+      "message": "Sure; it was necessary because BUILD.gn was broken on TOT in the meantime.",
+      "parentUuid": "a7131202_ff163be5",
+      "revId": "b9325542aac137c26138a0cc6c5bebf253b3b558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -178,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fa658e_85222f5f",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Discussed offline: \u0027Hoping the lock protects\u0027 wasn\u0027t the plan, but in order to make progress I\u0027d like to land this without major modifications, and do the rest as follow-ups. I\u0027ve already filed crbug.com/v8/11670 to make sure this doesn\u0027t get lost, and I will do it as soon as this CL chain has landed.",
+      "parentUuid": "2686446d_52d28ab8",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d1283c9_17225447",
@@ -191,6 +209,24 @@
       "writtenOn": "2021-04-21T08:36:33Z",
       "side": 1,
       "message": "Couldn\u0027t holder\u0027s map have changed in the meantime?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627e5766_767e3e54",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Yes. This is what Leszek mentioned yesterday as needing a migration-lock. It\u0027s tracked in crbug.com/v8/11672.",
+      "parentUuid": "6d1283c9_17225447",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a702b6a_859317f7",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Filed crbug.com/v8/11677.",
+      "parentUuid": "7a0e23d4_18e98be2",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f46a570f_37371e68",
@@ -229,6 +283,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b19f4b_48964bd3",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "f46a570f_37371e68",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df28aaf_a619fb69",
@@ -242,6 +314,24 @@
       "writtenOn": "2021-04-21T08:36:33Z",
       "side": 1,
       "message": "Are all these lookups thread-safe?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "294f244a_a40565a0",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Also in crbug.com/v8/11677.",
+      "parentUuid": "3df28aaf_a619fb69",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -371,6 +461,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9645571_ec5737a0",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Discussed offline: sticking with TryFoo since the methods are simple (TryFoo() ~ Foo() but with bailout paths) and all of this is intended to be temporary until the serialization phase is removed. Fwiw I started going in the direction of passing SerializationPolicy around, but that involved threading the arg through in quite a few spots - didn\u0027t seem simpler than the current approach.",
+      "parentUuid": "4d83b40f_e6ae6069",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d394c2ed_53ee3a05",
@@ -384,6 +492,24 @@
       "writtenOn": "2021-04-21T08:36:33Z",
       "side": 1,
       "message": "I assume the lock guarantees that this is the same prototype that we read in line 891?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da8f3f6_852e2dfa",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Map::prototype is immutable after initialization. A JS prototype change always involves a map change.",
+      "parentUuid": "d394c2ed_53ee3a05",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -437,6 +563,24 @@
       "side": 1,
       "message": "I don\u0027t think you need to refactor anything, just change the code back to what it was, i.e. use the JSObjectRef constructor. (ObjectData is supposed to be an implementation detail of ObjectRef.)",
       "parentUuid": "cae34192_51309418",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a75ce2_ad7aa081",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-21T12:35:04Z",
+      "side": 1,
+      "message": "Discussed offline: it *does* happen that Ref construction is impossible here (for objects that haven\u0027t been serialized). Changing the code back would trigger CHECK failures. As discussed, I changed this back to the original code (with CHECK failures), and will fix the general issue in a followup.",
+      "parentUuid": "cb7a7413_eee10f08",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
