@@ -180,6 +180,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d1283c9_17225447",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:36:33Z",
+      "side": 1,
+      "message": "Couldn\u0027t holder\u0027s map have changed in the meantime?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a0e23d4_18e98be2",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:36:33Z",
+      "side": 1,
+      "message": "Is this operation thread-safe?\n\nIs the value it returns safe-to-read? (Are we guaranteed to read the same value as before?)",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f46a570f_37371e68",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 656,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:36:33Z",
+      "side": 1,
+      "message": "Couldn\u0027t holder\u0027s map have changed in the meantime?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df28aaf_a619fb69",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:36:33Z",
+      "side": 1,
+      "message": "Are all these lookups thread-safe?",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "455669ac_38020489",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 10
@@ -299,6 +367,23 @@
       "side": 1,
       "message": "I\u0027d like to keep it simple and only support the first two modes. Making MapRef etc. background-serializable can be discussed separately.\n\nI think you can do something like this:\n\nif (policy \u003d\u003d kSerializeIfNeeded) {\n  map.SerializePrototype();\n} else if (!map.serialized_prototype()) {\n  TRACE_BROKER_MISSING(...);\n  return Invalid();\n}\n\nwhere policy is what is already given to GetPropertyAccessInfo.",
       "parentUuid": "c7c0db8a_530a4517",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d394c2ed_53ee3a05",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T08:36:33Z",
+      "side": 1,
+      "message": "I assume the lock guarantees that this is the same prototype that we read in line 891?",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
