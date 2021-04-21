@@ -16,6 +16,24 @@
       "message": "Hi Camillo,\n\nThis test is timing out on ppc64 simulator, takes close to 3 min to run (seems to be timing out on Arm64 android as well).\n\nI see that it\u0027s already marked as slow here, do we need to skip it at this point?",
       "revId": "615255dd4ed3fb0e2d0da12ab0a62cd03f5cc12e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55f5d19_da84f10c",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-21T17:29:39Z",
+      "side": 1,
+      "message": "Thanks for the comment.\nlet\u0027s skip on anything but release x64. I\u0027ll prepare a CL",
+      "parentUuid": "71e855fb_442f6c1a",
+      "revId": "615255dd4ed3fb0e2d0da12ab0a62cd03f5cc12e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
