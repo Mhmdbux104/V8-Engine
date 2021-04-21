@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6523380_73c15fd1",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T07:44:32Z",
+      "side": 1,
+      "message": "\"data\", here and elsewhere.",
+      "range": {
+        "startLine": 387,
+        "startChar": 14,
+        "endLine": 387,
+        "endChar": 15
+      },
+      "revId": "f102b40db4137c0950948d58aae8e3b44f0d92c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

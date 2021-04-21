@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7131202_ff163be5",
+        "filename": "BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T07:44:32Z",
+      "side": 0,
+      "message": "Please leave that out of the CL.",
+      "revId": "b9325542aac137c26138a0cc6c5bebf253b3b558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

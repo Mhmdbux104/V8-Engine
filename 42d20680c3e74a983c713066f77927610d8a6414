@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2686446d_52d28ab8",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T07:44:32Z",
+      "side": 1,
+      "message": "I\u0027m not comfortable with hoping that the lock protects against it without having any safeguards. Can you please change the dependency creation method (e.g. FieldRepresentationDependencyOffTheRecord) to take the owner map explicitly and CHECK the result of its own FindFieldOwner lookup against that (or use the given owner map directly).",
+      "parentUuid": "0b47605b_0b173de4",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "455669ac_38020489",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 10
@@ -269,6 +287,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d83b40f_e6ae6069",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T07:44:32Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it simple and only support the first two modes. Making MapRef etc. background-serializable can be discussed separately.\n\nI think you can do something like this:\n\nif (policy \u003d\u003d kSerializeIfNeeded) {\n  map.SerializePrototype();\n} else if (!map.serialized_prototype()) {\n  TRACE_BROKER_MISSING(...);\n  return Invalid();\n}\n\nwhere policy is what is already given to GetPropertyAccessInfo.",
+      "parentUuid": "c7c0db8a_530a4517",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc458344_6c6b79e5",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 10
@@ -298,6 +334,24 @@
       "side": 1,
       "message": "Yes, good point; given the use patterns `ObjectRef(holder.ToHandle())`, the PAI should probably hold a `ObjectData* maybe_holder` instead of a MaybeHandle. A non-nullptr value would guarantee that Ref construction is possible.\n\nI\u0027d like to split this off into an immediate follow-up to not stall this CL and to make a more contained change; wdyt?",
       "parentUuid": "fc458344_6c6b79e5",
+      "revId": "42d20680c3e74a983c713066f77927610d8a6414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7a7413_eee10f08",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2466,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-21T07:44:32Z",
+      "side": 1,
+      "message": "I don\u0027t think you need to refactor anything, just change the code back to what it was, i.e. use the JSObjectRef constructor. (ObjectData is supposed to be an implementation detail of ObjectRef.)",
+      "parentUuid": "cae34192_51309418",
       "revId": "42d20680c3e74a983c713066f77927610d8a6414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
