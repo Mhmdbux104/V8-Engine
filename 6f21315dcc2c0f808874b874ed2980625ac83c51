@@ -63,6 +63,30 @@
       },
       "revId": "6f21315dcc2c0f808874b874ed2980625ac83c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b7ea4a_9f12c580",
+        "filename": "test/benchmarks/cpp/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-21T12:17:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2b890931_e92f8426",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "6f21315dcc2c0f808874b874ed2980625ac83c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
