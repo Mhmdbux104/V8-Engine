@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5734b0f_7128abcf",
+        "filename": "src/codegen/riscv64/interface-descriptors-riscv64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-04-21T08:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89bf5da_28dabcc0",
+      "revId": "e417b41d45e73afa8ac83138828b643bd3edb907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb98c8c8_a429a33d",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-04-21T08:30:40Z",
       "side": 1,
       "message": "According to the original cc file， this should be a3.",
+      "revId": "e417b41d45e73afa8ac83138828b643bd3edb907",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f8df4f_bc350dc7",
+        "filename": "src/codegen/riscv64/interface-descriptors-riscv64-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-04-21T08:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb98c8c8_a429a33d",
       "revId": "e417b41d45e73afa8ac83138828b643bd3edb907",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
