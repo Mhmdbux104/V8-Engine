@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d277130_b518f00e",
+        "filename": "test/benchmarks/cpp/BUILD.gn",
+        "patchSetId": 21
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-21T09:50:44Z",
+      "side": 1,
+      "message": "skipped because these tests fail on Windows, let us know if you don\u0027t want them to be skipped.",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 43
+      },
+      "revId": "6f21315dcc2c0f808874b874ed2980625ac83c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
