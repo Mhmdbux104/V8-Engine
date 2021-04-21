@@ -16,6 +16,46 @@
       "message": "At a high level I like this overall, assuming the bots go green.",
       "revId": "d660401caba4535283d95df4517af37b197e3a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60e871b_bd72e753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-21T10:47:46Z",
+      "side": 1,
+      "message": "drive-by nit",
+      "revId": "d660401caba4535283d95df4517af37b197e3a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc7d8dd_dd3930e6",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2760,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-21T10:47:46Z",
+      "side": 1,
+      "message": "nit: this sentence doesn\u0027t make sense now. The original intent was to only keep the if (FLAG_turbo_direct_heap_access) case and remove the other one (`else if (mode() \u003d\u003d kSerializing)`). When I wrote that comment we also didn\u0027t have the `CHECK(!crash_on_error);` which it is a path I think we might keep.\nTaking this into account, WDYT about changing the comment to:\n\n\u003e Remove the `(mode() \u003d\u003d kSerializing)` case in this macro when all classes skip serialization. Same for the other macros if we end up keeping them.\n\n?",
+      "range": {
+        "startLine": 2759,
+        "startChar": 28,
+        "endLine": 2760,
+        "endChar": 38
+      },
+      "revId": "d660401caba4535283d95df4517af37b197e3a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
