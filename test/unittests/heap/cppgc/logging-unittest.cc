@@ -59,7 +59,7 @@ TEST(LoggingTest, Message) {
                             ContainsRegex("failed.*5 == 7"));
 }
 
-#if CPPGC_SUPPORTS_SOURCE_LOCATION
+#if CPPGC_SUPPORTS_SOURCE_LOCATION && defined(__clang__)
 TEST(LoggingTest, SourceLocation) {
   using ::testing::AllOf;
   using ::testing::HasSubstr;
@@ -71,7 +71,7 @@ TEST(LoggingTest, SourceLocation) {
                             AllOf(HasSubstr(loc.FileName()),
                                   HasSubstr(std::to_string(loc.Line() + 6))));
 }
-#endif  // CPPGC_SUPPORTS_SOURCE_LOCATION
+#endif  // CPPGC_SUPPORTS_SOURCE_LOCATION && defined(__clang__)
 
 #endif  // DEBUG
 
