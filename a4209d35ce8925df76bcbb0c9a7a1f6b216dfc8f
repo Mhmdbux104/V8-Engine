@@ -68,6 +68,24 @@
       "message": "moving syg@ to CC again.",
       "revId": "a4209d35ce8925df76bcbb0c9a7a1f6b216dfc8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffedda5_d6e1846f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2021-04-22T15:54:33Z",
+      "side": 1,
+      "message": "Nope, it\u0027s fine. I was just getting started on it and wasn\u0027t sure yet what was going on, then I got the email notification about this, tried it out, and it fixed my problem. 😄",
+      "parentUuid": "795bb964_dc66be65",
+      "revId": "a4209d35ce8925df76bcbb0c9a7a1f6b216dfc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
