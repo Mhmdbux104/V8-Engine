@@ -82,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53e72ae_22722c8a",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-22T10:53:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1d04112_f2fcce15",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86874b51_8f7d6a96",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-22T10:53:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d1d04112_f2fcce15",
+      "range": {
+        "startLine": 47,
+        "startChar": 17,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c628e461_e58a6756",
@@ -129,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c357b6c4_ba2a0351",
+        "filename": "generated/realms.cfg",
+        "patchSetId": 8
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-22T10:53:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "697061dd_c5d32b26",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 46
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05dba8b3_d864f18f",
@@ -142,6 +214,30 @@
       "writtenOn": "2021-03-25T02:22:42Z",
       "side": 1,
       "message": "machenbach@ is right -- this should be mdb/v8-infra.",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 34
+      },
+      "revId": "c3894d43a01c55ef7f4f02c0db2d037d2c112ecb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c728203a_ba8ab0ef",
+        "filename": "main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-22T10:53:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05dba8b3_d864f18f",
       "range": {
         "startLine": 89,
         "startChar": 4,
