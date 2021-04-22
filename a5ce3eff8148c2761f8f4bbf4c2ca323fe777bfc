@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cc23cc_35a20fd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-04-22T16:43:09Z",
+      "side": 1,
+      "message": "Ross, PTAL -- Jakob brought up that it\u0027s confusing that LocalIsolate is used as both class name and template param, and I agreed, so I worked a bit of sed magic to get this.",
+      "revId": "a5ce3eff8148c2761f8f4bbf4c2ca323fe777bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
