@@ -69,6 +69,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b4d548_778c1c1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "Quite a change :) ",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90000e23_895b3374",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "If we add AlignUp() [1], we could just have \n\n  bytes_wanted \u003d AlignUp(byte_length, page_size)\n  if (bytes_wanted \u003e max_allowed_byte_length)\n    return false\n  *pages \u003d bytes_wanted / pages_size\n  return true\n\nwdyt?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/master:base/bits.h;l\u003d54?q\u003dAlignUp\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f165ff2f_e1129fbc",
@@ -210,6 +250,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c90eec6_567c28ee",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "I see that\n-  is_resizable \u003d\u003e !custom_deleter\n-  is_resizable \u003d\u003e !free_on_destruct\n?\n\nCan we add those to the ctor?\n\n(The code is correct as it has an early return here)",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42061c56_44bd2654",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 17
@@ -226,6 +289,29 @@
         "startChar": 2,
         "endLine": 376,
         "endChar": 74
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f5a6a53_3ed9af6b",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "I assume this can be called by multiple threads (because CAS for changing the length).\n\nWhat happens with \n  T1: ResizeInPlace(, 2K);\n  T2: ResizeInPlace(, 4K);\n\nIf T2 -\u003e T1 we would try to shrink even though T2 requested some larger size.\n\nI was expecting something along the lines of\n\n  do {\n    old_byte_length \u003d byte_length_.load(acquire)\n    if (new_byte_length \u003c\u003d old_byte_length) {\n      return true;  // Size request fullfilled.\n    }\n    // SetPermissions\n   } while (byte_length_.compare_exchange_weak(old_byte_length, new_byte_length,\n                                           release);\n\nIn particular:\n- old length should be read in the loop\n- Acq/rel should be good enough? If it\u0027s not why?\n- What would happen if we shrink because of a race?",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 24
       },
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -249,6 +335,53 @@
         "startChar": 27,
         "endLine": 25,
         "endChar": 34
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1225cb_3d00e0a7",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "TIL, thanks Jakob.",
+      "parentUuid": "48ec1158_8ff1e3b9",
+      "range": {
+        "startLine": 25,
+        "startChar": 27,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94bea730_0703867d",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T12:29:51Z",
+      "side": 1,
+      "message": "DCHECK_IMPLIES?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 10
       },
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
