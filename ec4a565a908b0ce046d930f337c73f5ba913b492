@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4c7595_f41776f5",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-22T10:16:03Z",
+      "side": 1,
+      "message": "Offline discussion: the problem was null handles; fixed that, and updated to use templated methods + an explicit CanonicalPersistentHandle call.",
+      "parentUuid": "0486118a_73892019",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9aca760f_e06e8076",
