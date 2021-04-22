@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ffd17f_b3771b3a",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001213
+      },
+      "writtenOn": "2021-04-22T22:36:44Z",
+      "side": 1,
+      "message": "Are you sure this can\u0027t be hit by a valid wasm program? In other words, is it impossible to have replace(xmm1, xmm1, xmm1, 0)? Which would be a no-op.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "6a420351e445d683d822f246305255da5ab85482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
