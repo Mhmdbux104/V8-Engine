@@ -592,7 +592,8 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler, Handle<Name> name) {
 
   // TODO(gsathya): This is also created in IC::ComputeHandler, find a way to
   // reuse it here.
-  CallOptimization call_optimization(isolate(), accessor_obj);
+  CallOptimization call_optimization(
+      isolate(), accessor_obj, [&](Object o) { return handle(o, isolate()); });
 
   // Check if accessor is an API function
   if (!call_optimization.is_simple_api_call()) return false;
@@ -943,7 +944,8 @@ Handle<Object> LoadIC::ComputeHandler(LookupIterator* lookup) {
 
         Handle<Smi> smi_handler;
 
-        CallOptimization call_optimization(isolate(), getter);
+        CallOptimization call_optimization(
+            isolate(), getter, [&](Object o) { return handle(o, isolate()); });
         if (call_optimization.is_simple_api_call()) {
           CallOptimization::HolderLookup holder_lookup;
           Handle<JSObject> api_holder =
@@ -1805,7 +1807,8 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
           return MaybeObjectHandle(StoreHandler::StoreSlow(isolate()));
         }
 
-        CallOptimization call_optimization(isolate(), setter);
+        CallOptimization call_optimization(
+            isolate(), setter, [&](Object o) { return handle(o, isolate()); });
         if (call_optimization.is_simple_api_call()) {
           CallOptimization::HolderLookup holder_lookup;
           Handle<JSObject> api_holder =
