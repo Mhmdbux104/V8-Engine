@@ -117,7 +117,7 @@ enum class RefSerializationKind {
   V(DescriptorArray, RefSerializationKind::kNeverSerialized)              \
   V(FeedbackCell, RefSerializationKind::kNeverSerialized)                 \
   V(FeedbackVector, RefSerializationKind::kNeverSerialized)               \
-  V(FixedArrayBase, RefSerializationKind::kSerialized)                    \
+  V(FixedArrayBase, RefSerializationKind::kBackgroundSerialized)          \
   V(FunctionTemplateInfo, RefSerializationKind::kNeverSerialized)         \
   V(HeapNumber, RefSerializationKind::kPossiblyBackgroundSerialized)      \
   V(Map, RefSerializationKind::kBackgroundSerialized)                     \
@@ -127,9 +127,9 @@ enum class RefSerializationKind {
   V(SharedFunctionInfo, RefSerializationKind::kNeverSerialized)           \
   V(SourceTextModule, RefSerializationKind::kSerialized)                  \
   V(TemplateObjectDescription, RefSerializationKind::kNeverSerialized)    \
-  V(JSReceiver, RefSerializationKind::kSerialized)                        \
+  V(JSReceiver, RefSerializationKind::kBackgroundSerialized)              \
   /* Subtypes of Object */                                                \
-  V(HeapObject, RefSerializationKind::kSerialized)
+  V(HeapObject, RefSerializationKind::kBackgroundSerialized)
 
 class CompilationDependencies;
 struct FeedbackSource;
