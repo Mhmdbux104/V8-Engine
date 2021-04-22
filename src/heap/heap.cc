@@ -5532,6 +5532,15 @@ void Heap::SetEmbedderHeapTracer(EmbedderHeapTracer* tracer) {
   // Setting a tracer is only supported when CppHeap is not used.
   DCHECK_IMPLIES(tracer, !cpp_heap_);
   local_embedder_heap_tracer()->SetRemoteTracer(tracer);
+  SetNonTracingGCHandler(tracer);
+}
+
+void Heap::SetNonTracingGCHandler(NonTracingGCHandler* handler) {
+  non_tracing_gc_handler_ = handler;
+}
+
+NonTracingGCHandler* Heap::GetNonTracingGCHandler() const {
+  return non_tracing_gc_handler_;
 }
 
 EmbedderHeapTracer* Heap::GetEmbedderHeapTracer() const {
