@@ -30,6 +30,7 @@
 // Resources: test/mjsunit/tools/tickprocessor-test.func-info
 // Resources: test/mjsunit/tools/tickprocessor-test.gc-state
 // Resources: test/mjsunit/tools/tickprocessor-test.ignore-unknown
+// Resources: test/mjsunit/tools/tickprocessor-test.log.symbols.json
 // Resources: test/mjsunit/tools/tickprocessor-test.log
 // Resources: test/mjsunit/tools/tickprocessor-test.only-summary
 // Resources: test/mjsunit/tools/tickprocessor-test.separate-ic
