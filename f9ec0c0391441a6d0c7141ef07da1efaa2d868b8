@@ -16,6 +16,23 @@
       "message": "Hi Igor/, ptal at ic/",
       "revId": "f9ec0c0391441a6d0c7141ef07da1efaa2d868b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d17e70_59f0fffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-22T09:33:23Z",
+      "side": 1,
+      "message": "src/ic/* lgtm",
+      "revId": "f9ec0c0391441a6d0c7141ef07da1efaa2d868b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
