@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "921e6dd6_eb90d896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-22T23:35:11Z",
+      "side": 1,
+      "message": "Wow, very nice cleanup, LGTM! (ack on the future clean-up)",
+      "revId": "64b9217a8f5ef34944e9da4c2a753d3762bf3fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1b0a5c4_60716745",
