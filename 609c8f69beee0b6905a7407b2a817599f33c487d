@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc208aa4_4a84c774",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-22T12:28:35Z",
+      "side": 1,
+      "message": "LGTM. It would be helpful for inferring the function entry address when debugging in a crashed function body(although t6 would be clobbered by other code).\nMIPS\u0027s \"jalr t9\" is a similar example. Here in RISC-V we use \"jalr t6\".",
+      "revId": "609c8f69beee0b6905a7407b2a817599f33c487d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
