@@ -16,6 +16,57 @@
       "message": "As discussed offline:\n\n- I changed the flag back to default \u0027false\u0027.\n- A couple of TODOs are tracked through bugs, will address those after the CL chain lands.\n- The remaining comments addressed.\n\nPTAL again.",
       "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1214d941_5a69672d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-22T06:42:24Z",
+      "side": 1,
+      "message": "Thanks! lgtm modulo two comments",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02edeefe_9eb9d4f3",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-22T06:42:24Z",
+      "side": 1,
+      "message": "I think we care only about one handle on the background, namely the one returned by LookupHolderOfExpectedType. So I\u0027d prefer to do the analogue to what we did in many other places: templatize the CallOptimization constructor over the isolate (going to be either Isolate or LocalIsolate). The handle creation then stays the way it was before. And when calling LookupHolderOfExpectedType, explicitly convert the result into a CanonicalPersisistentHandle here.",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aca760f_e06e8076",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-22T06:42:24Z",
+      "side": 1,
+      "message": "As pointed out, this isn\u0027t quite true.",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
