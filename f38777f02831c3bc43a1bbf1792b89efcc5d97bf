@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59e2b31_7cef567c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T11:39:47Z",
+      "side": 1,
+      "message": "ptal, refactoring code to reuse the existing optimization with the library",
+      "revId": "f38777f02831c3bc43a1bbf1792b89efcc5d97bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5283e6a_2393f401",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T11:39:47Z",
+      "side": 1,
+      "message": "This allows for removing a branch in the Blink-side handler.",
+      "range": {
+        "startLine": 1258,
+        "startChar": 48,
+        "endLine": 1258,
+        "endChar": 57
+      },
+      "revId": "f38777f02831c3bc43a1bbf1792b89efcc5d97bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9160a8c_c22ac0e4",
+        "filename": "src/handles/global-handles.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1270,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T11:39:47Z",
+      "side": 1,
+      "message": "Ideally we would check node\u0027s class_id against known values (which could be stored on NonTracingGCHandler) which would save even more cycles. I don\u0027t see a nice way though as a bitmask doesn\u0027t work which would require iterating through \"valid\" class ids.",
+      "range": {
+        "startLine": 1270,
+        "startChar": 14,
+        "endLine": 1270,
+        "endChar": 15
+      },
+      "revId": "f38777f02831c3bc43a1bbf1792b89efcc5d97bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
