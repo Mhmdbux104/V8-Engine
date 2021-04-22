@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0486118a_73892019",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-22T08:00:16Z",
+      "side": 1,
+      "message": "So I tried several approaches here and none were really satisfactory. Ultimately the point where I got stuck was:\n\n- creating non-canonical-persistent handles in CO and only calling CanonicalPersistentHandle(LookupHolderOfExpectedType) fails since CanonicalPersistentHandle(Handle) dereferences the handle, and that\u0027s disallowed here.\n\nMaybe you have ideas how to fix this. If so I can make the changes in a followup. (Otherwise IMO the current solution using MakeHandle is pretty decent and in some ways preferable to a template-based solution.)",
+      "parentUuid": "02edeefe_9eb9d4f3",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9aca760f_e06e8076",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 13
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-22T06:42:24Z",
       "side": 1,
       "message": "As pointed out, this isn\u0027t quite true.",
+      "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108789e5_a05405e6",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-22T08:00:16Z",
+      "side": 1,
+      "message": "Thanks, right - this was leftover from before my updated understanding.",
+      "parentUuid": "9aca760f_e06e8076",
       "revId": "ec4a565a908b0ce046d930f337c73f5ba913b492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
