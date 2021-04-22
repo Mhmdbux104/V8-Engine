@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a437523d_7c192842",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-22T12:17:07Z",
+      "side": 1,
+      "message": "This is not very meaningful outside the EmbedderHeapTracer context: it is not clear what \"non-tracing\" means. Scavenger is also a tracing GC, but it is not participating in embedder heap tracing.\n\nThere is another way to proceed here:\n1) Make the class a nested class of EmbedderHeapTracer\n2) Provide a default instance that redirects to the corresponding EmbedderHeapTracer methods.\n3) Mark the EmbedderHeapTracer methods as DEPRECATE_SOON.\n4) Change Blink to provide its own instance of this class.\n5) Deprecate the EmbedderHeapTracer methods after the next V8 release.\n\nI would be fine with either option, just wanted to let you know about the alternative.",
+      "range": {
+        "startLine": 7938,
+        "startChar": 16,
+        "endLine": 7938,
+        "endChar": 35
+      },
+      "revId": "453efbb188bc2cb6243484ecc2dca9cac9031227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
