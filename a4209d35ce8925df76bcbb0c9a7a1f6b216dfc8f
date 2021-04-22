@@ -16,6 +16,24 @@
       "message": "Heh. I was just in the middle of debugging this exact issue, but you beat me to the fix. 👍",
       "revId": "a4209d35ce8925df76bcbb0c9a7a1f6b216dfc8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "795bb964_dc66be65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-22T08:18:34Z",
+      "side": 1,
+      "message": "Oh sorry, I should have been more verbal about this.\nI implicitly assumed it\u0027s clear since I marked the issue as \"started\". 😞\n\nI hope you didn\u0027t waste too much time.",
+      "parentUuid": "ea4064dc_3baf8274",
+      "revId": "a4209d35ce8925df76bcbb0c9a7a1f6b216dfc8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
