@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1743e7d5_6a687a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-22T13:55:27Z",
+      "side": 1,
+      "message": "I am not understanding why we need to add the explicit kind in the XXXData() constructors. For example, BytecodeArrayData has been working fine without the explicit kNeverSerialized being passed down",
+      "revId": "147d9d68d5e82d05db4e41d06b0809befbdde461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af2aa26_8ed7e8f5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-22T13:55:27Z",
+      "side": 1,
+      "message": "\", kind\" missing?",
+      "range": {
+        "startLine": 373,
+        "startChar": 46,
+        "endLine": 373,
+        "endChar": 47
+      },
+      "revId": "147d9d68d5e82d05db4e41d06b0809befbdde461",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
