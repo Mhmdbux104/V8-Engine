@@ -16,6 +16,24 @@
       "message": "lgtm! (I can\u0027t really +1 in v8 land :-))",
       "revId": "99c399deafc4e22380dae2b1542a60159f6d12d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568cd4c1_c50a7c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-04-22T15:33:59Z",
+      "side": 1,
+      "message": "You seem to be an owner though?",
+      "parentUuid": "e69aac8c_96c8ab6b",
+      "revId": "99c399deafc4e22380dae2b1542a60159f6d12d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
