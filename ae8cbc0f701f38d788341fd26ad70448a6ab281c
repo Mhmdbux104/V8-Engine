@@ -51,6 +51,23 @@
       "message": "LGTM",
       "revId": "ae8cbc0f701f38d788341fd26ad70448a6ab281c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07758906_1e03e347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-22T13:18:25Z",
+      "side": 1,
+      "message": "Can you rebase this to resolve the failing RISC-V build?",
+      "revId": "ae8cbc0f701f38d788341fd26ad70448a6ab281c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
