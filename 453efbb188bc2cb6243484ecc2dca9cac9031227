@@ -22,6 +22,30 @@
       },
       "revId": "453efbb188bc2cb6243484ecc2dca9cac9031227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95ad8a3_63ac9f98",
+        "filename": "include/v8.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 7938,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-22T13:42:38Z",
+      "side": 1,
+      "message": "\u003e This is not very meaningful outside the EmbedderHeapTracer context: it is not clear what \"non-tracing\" means. Scavenger is also a tracing GC, but it is not participating in embedder heap tracing.\n\u003e \n\u003e There is another way to proceed here:\n\u003e 1) Make the class a nested class of EmbedderHeapTracer\n\nKept it outside of EmbedderTracer as it generally does not relate to tracing.\n\n\u003e 2) Provide a default instance that redirects to the corresponding EmbedderHeapTracer methods.\n\u003e 3) Mark the EmbedderHeapTracer methods as DEPRECATE_SOON.\n\u003e 4) Change Blink to provide its own instance of this class.\n\u003e 5) Deprecate the EmbedderHeapTracer methods after the next V8 release.\n\u003e \n\u003e I would be fine with either option, just wanted to let you know about the alternative.\n\nImplemented 2)-5).\n\nBlink can easily switch over immediately which would also recorder a potential regression for the double-indirection.",
+      "parentUuid": "a437523d_7c192842",
+      "range": {
+        "startLine": 7938,
+        "startChar": 16,
+        "endLine": 7938,
+        "endChar": 35
+      },
+      "revId": "453efbb188bc2cb6243484ecc2dca9cac9031227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
