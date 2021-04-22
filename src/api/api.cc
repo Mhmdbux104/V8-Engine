@@ -8136,6 +8136,11 @@ EmbedderHeapTracer* Isolate::GetEmbedderHeapTracer() {
   return isolate->heap()->GetEmbedderHeapTracer();
 }
 
+void Isolate::SetNonTracingGCHandler(NonTracingGCHandler* handler) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->heap()->SetNonTracingGCHandler(handler);
+}
+
 void Isolate::AttachCppHeap(CppHeap* cpp_heap) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->heap()->AttachCppHeap(cpp_heap);
@@ -9906,17 +9911,17 @@ void EmbedderHeapTracer::IterateTracedGlobalHandles(
   isolate->global_handles()->IterateTracedNodes(visitor);
 }
 
-bool EmbedderHeapTracer::IsRootForNonTracingGC(
+bool NonTracingGCHandler::IsRootForNonTracingGC(
     const v8::TracedReference<v8::Value>& handle) {
   return true;
 }
 
-bool EmbedderHeapTracer::IsRootForNonTracingGC(
+bool NonTracingGCHandler::IsRootForNonTracingGC(
     const v8::TracedGlobal<v8::Value>& handle) {
   return true;
 }
 
-void EmbedderHeapTracer::ResetHandleInNonTracingGC(
+void NonTracingGCHandler::ResetHandleInNonTracingGC(
     const v8::TracedReference<v8::Value>& handle) {
   UNREACHABLE();
 }
