@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a695f5b_0fbec6e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-22T13:44:23Z",
+      "side": 1,
+      "message": "Still LGTM % comments",
+      "revId": "1f5ca4257a7a23a5d485649d85c3a264864f2ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b005368_093fdff0",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-22T13:44:23Z",
+      "side": 1,
+      "message": "From a quick look it looks fine to skip the Protectors::IsNoElementsIntact call.\nIt is also used in other places such as CanInlineArrayIteratingBuiltin. Have you checked other call sites other than MapData?",
+      "range": {
+        "startLine": 1310,
+        "startChar": 41,
+        "endLine": 1310,
+        "endChar": 75
+      },
+      "revId": "1f5ca4257a7a23a5d485649d85c3a264864f2ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b1510d_d5e1d6cf",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-22T13:44:23Z",
+      "side": 1,
+      "message": "Why are we adding the \"OrObject\" here?",
+      "range": {
+        "startLine": 1316,
+        "startChar": 24,
+        "endLine": 1316,
+        "endChar": 32
+      },
+      "revId": "1f5ca4257a7a23a5d485649d85c3a264864f2ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
