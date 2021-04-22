@@ -34,6 +34,24 @@
       "parentUuid": "576cdec3_0f4ee17b",
       "revId": "ca42a5b86d221174c85105735ffa83e7ceee21de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defbde10_c023e9b2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 0,
+      "message": "Thanks for the suggestion! I added {RecursiveMutex::AssertHeld()} and changed the DCHECKs to use that method.",
+      "parentUuid": "30ff1efa_48e68333",
+      "revId": "ca42a5b86d221174c85105735ffa83e7ceee21de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a61104a_a43dc90a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04a7836f_8756e3c3",
+      "range": {
+        "startLine": 17,
+        "startChar": 27,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c109892_179b7d84",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a93b016_b0dd4fec",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, I changed it but have two questions:\n1. I would replace `DCHECK_LE(1, writers_count_)` with `DCHECK_GT(writers_count_, 0)` such that it is the same operand order and comparison operation as in the if condition below it. Or is there a reason to prefer the constant as the first argument in a DCHECK_*(a, b)?\n2. I thought the code would be easier to read if modifying the writers_count_ (increment/decrement) is decoupled from checking it (reading current value); and in general trying to avoid increment/decrement inside expressions. Is there some guideline on this?",
+      "parentUuid": "a8b42aed_5d5059a2",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 50
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a2d9e9c_48732768",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 7
@@ -94,6 +142,24 @@
       "writtenOn": "2021-04-20T08:49:25Z",
       "side": 1,
       "message": "Uh, this was an oversight in my refactoring CL. Can you merge this with the mutex guard above?",
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be687ad_4a870bf9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2d9e9c_48732768",
       "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

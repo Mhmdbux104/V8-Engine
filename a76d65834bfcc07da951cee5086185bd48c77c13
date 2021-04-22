@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "435d6847_d4fb9a86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 1,
+      "message": "Thanks for the comments, I addressed them and added two questions.",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76feb2f7_bfd1ebd8",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-22T16:10:11Z",
+      "side": 1,
+      "message": "With the new method, these comments seem a bit redundant; should I remove them?",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
