@@ -16,8 +16,8 @@ namespace internal {
   bool Protectors::Is##name##Intact(Isolate* isolate) {                  \
     PropertyCell cell =                                                  \
         PropertyCell::cast(isolate->root(RootIndex::k##root_index));     \
-    return cell.value().IsSmi() &&                                       \
-           Smi::ToInt(cell.value()) == kProtectorValid;                  \
+    Object value = cell.value(kAcquireLoad);                             \
+    return value.IsSmi() && Smi::ToInt(value) == kProtectorValid;        \
   }
 DECLARED_PROTECTORS_ON_ISOLATE(DEFINE_PROTECTOR_ON_ISOLATE_CHECK)
 #undef DEFINE_PROTECTORS_ON_ISOLATE_CHECK
