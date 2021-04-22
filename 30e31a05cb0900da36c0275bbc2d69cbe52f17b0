@@ -131,6 +131,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02fb51fa_a79c6101",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-22T16:54:53Z",
+      "side": 1,
+      "message": "See comment above for question 1. It\u0027s not a \"rule\", mostly preference.\nRe 2: I am not aware of explicit guidelines, do whatever reads easiest. I often find compact code easier to read, so I accept some added complexity for saved lines of code. Others would probably decide differently, so again mostly a matter of taste.\nYou could also go back to the previous version, and replace the five lines (if .. else ..) by:\n  writers_count_ +\u003d writable ? 1 : -1;\n\nPick one version you like.",
+      "parentUuid": "0a93b016_b0dd4fec",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 50
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a2d9e9c_48732768",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 7

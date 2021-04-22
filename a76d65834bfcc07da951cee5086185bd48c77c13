@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d4ad47d_ea1839f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-22T16:54:53Z",
+      "side": 1,
+      "message": "Nice CL! LGTM, feel free to land after addressing the comments.",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d844d45e_a6e428f6",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-22T16:54:53Z",
+      "side": 1,
+      "message": "It\u0027s probably mostly a matter of taste, but I prefer to put the constants first. It reads similar to DCHECK_NULL or DCHECK_NOT_NULL then, and also matches the usual order in {assertEquals} and friends: The expected value goes first, the actual value second. Feel free to change to {DCHECK_LT(0, level_)} if that sounds reasonable to you, or ignore it otherwise. This is certainly not done consistently in the code base anyway ;)",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76feb2f7_bfd1ebd8",
@@ -31,6 +65,24 @@
       "writtenOn": "2021-04-22T16:10:11Z",
       "side": 1,
       "message": "With the new method, these comments seem a bit redundant; should I remove them?",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22c1d72_69f515b9",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-22T16:54:53Z",
+      "side": 1,
+      "message": "Yeah, sounds good. The new code is pretty self-explanatory (in contrast to the previous {DCHECK(!...TryLock())}.",
+      "parentUuid": "76feb2f7_bfd1ebd8",
       "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
