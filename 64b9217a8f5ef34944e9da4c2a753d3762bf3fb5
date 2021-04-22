@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1b0a5c4_60716745",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7873,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-04-22T23:22:40Z",
+      "side": 1,
+      "message": "There\u0027s more cleanup here, which I\u0027ll be following up with - removing the env variable for now.",
+      "revId": "64b9217a8f5ef34944e9da4c2a753d3762bf3fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
