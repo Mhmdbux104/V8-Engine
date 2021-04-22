@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed17ba2_9c1c5088",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-22T06:07:28Z",
+      "side": 1,
+      "message": "Thanks and sorry for the hassle! An identical CL is already on its way.",
+      "revId": "eb48505b04fe4edb23debba4a5bfd7510054f2d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
