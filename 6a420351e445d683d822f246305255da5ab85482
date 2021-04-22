@@ -22,6 +22,30 @@
       },
       "revId": "6a420351e445d683d822f246305255da5ab85482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5abda68_1bf4bd85",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-04-22T23:44:13Z",
+      "side": 1,
+      "message": "\u003e replace(xmm1, xmm1, xmm1, 0)\nIn this example we wouldn\u0027t enter this clause, since dst \u003d\u003d src.\n\nThis case is handling:\nreplace(xmm1, xmm2, REP)\nwe want dst !\u003d rep, otherwise movaps(xmm1, xmm2) overwrites rep.\n\nWe could use a scratch to handle this case, making it more robust. For now the various instruction-selector and liftoff-compiler makes sure we rep doesn\u0027t alias dst.",
+      "parentUuid": "d2ffd17f_b3771b3a",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 61
+      },
+      "revId": "6a420351e445d683d822f246305255da5ab85482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
