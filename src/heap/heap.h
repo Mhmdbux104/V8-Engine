@@ -1155,6 +1155,14 @@ class Heap {
   v8::CppHeap* cpp_heap() const { return cpp_heap_; }
 
   // ===========================================================================
+  // Non-tracing GC optimizations. =============================================
+  // ===========================================================================
+
+  V8_EXPORT_PRIVATE void SetNonTracingGCHandler(NonTracingGCHandler* handler);
+
+  NonTracingGCHandler* GetNonTracingGCHandler() const;
+
+  // ===========================================================================
   // External string table API. ================================================
   // ===========================================================================
 
@@ -2260,6 +2268,8 @@ class Heap {
 
   // The embedder owns the C++ heap.
   v8::CppHeap* cpp_heap_ = nullptr;
+
+  NonTracingGCHandler* non_tracing_gc_handler_ = nullptr;
 
   StrongRootsEntry* strong_roots_head_ = nullptr;
   base::Mutex strong_roots_mutex_;
