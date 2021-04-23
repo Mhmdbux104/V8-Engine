@@ -33,6 +33,23 @@
       "message": "Michael: look like you forgot to +1 :) ",
       "revId": "ceea96443535565be5a89225f3f160d9c473a709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c734b1c6_cf2d5fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T12:39:40Z",
+      "side": 1,
+      "message": "lgtm, +1, +2, +3, +4: )",
+      "revId": "ceea96443535565be5a89225f3f160d9c473a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
