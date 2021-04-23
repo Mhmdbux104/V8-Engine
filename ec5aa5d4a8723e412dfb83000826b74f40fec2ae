@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9244e7e_61b59433",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "Could this one be removed since we specialized all cases below?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1e2333_fb975cf2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "Not sure if this adds anything since we have `kind_ \u003d\u003d kSerializedHeapObject` below.\n\nI think this can be turned into\n\n CHECK_IMPLIES(Kind \u003d\u003d RefSerializationKind::kNeverSerialized, kind_ \u003d\u003d kSerializedHeapObject);\n\nTo keep in line with the previous macro. Maybe we can move it up closer to the other IMPLIES macro in line 2236",
+      "range": {
+        "startLine": 2239,
+        "startChar": 10,
+        "endLine": 2240,
+        "endChar": 42
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5740b21c_7296105e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "Redundant `(` and its match",
+      "range": {
+        "startLine": 2241,
+        "startChar": 10,
+        "endLine": 2241,
+        "endChar": 11
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f54d734a_9f7675f4",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "nit: WDYT about using entry_out here and below?",
+      "range": {
+        "startLine": 2728,
+        "startChar": 6,
+        "endLine": 2728,
+        "endChar": 27
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1da396a_d84f9e2b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "nit: `\u0026(entry-\u003evalue)`? The operator precedence means it works but it could help readabilty.",
+      "range": {
+        "startLine": 2730,
+        "startChar": 18,
+        "endLine": 2730,
+        "endChar": 31
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d679a163_b81bc294",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d26edf_1cd198e2",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T09:41:32Z",
+      "side": 1,
+      "message": "nit: move up between HeapNumber and Map to preserve alphabetical order",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 75
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
