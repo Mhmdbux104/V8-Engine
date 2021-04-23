@@ -34,6 +34,24 @@
       "parentUuid": "9cf782fa_1c89a647",
       "revId": "41fb9f9724bc2c8f18310f7a0b471dd64fd941bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a54a1b7e_4781085f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-23T18:46:03Z",
+      "side": 1,
+      "message": "If I target mac on linux, this doesn\u0027t build. And conceptually that makes sense: we should build things for macos if the current toolchain is for macos, not if the target toolchain is macos. (In linux-\u003emac, you don\u0027t want to build mac stuff in the linux host toolchain, for example).\n\nFor that error: Is V8_OS_MACOSX true in the ios toolchain? If so, maybe just adding `\u0026\u0026 !V8_OS_IOS` does the trick for that?",
+      "parentUuid": "566a6e2b_e364b726",
+      "revId": "41fb9f9724bc2c8f18310f7a0b471dd64fd941bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
