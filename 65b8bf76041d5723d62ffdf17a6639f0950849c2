@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81b82c4_d0247881",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Added a few tests and cleaned the code a little.\n\nHowever, I think that this optimization still works only in a limited number of cases, namely when the target function is identified at compile-time by a HeapConstant for as JSFunction or JSBoundFunction or by a CreateClosure/CheckClosure. \nIn many cases this is not sufficient. For example, Emscripten\u0027s Embind generates many binding calls like:\n\n  Module[\u0027asm\u0027][\u0027foo\u0027].apply(null, arguments);\n\nand in this case the target function for the apply call is often identified by a {JSLoadNamed} node in TF (at least, in the Inlining/JsCallReducer phase). I am not very familiar with how FeedbackVectors work and could not find a way to determine what is the actual JSFunction that is being called as a target of apply (assuming that we are always monomorphically targeting the same function \u0027foo\u0027).\nIn theory, the interpreter could have stored this information somewhere, I think.",
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d09afd03_053f340d",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Here I am only testing that the code still works, though, not that it is actually optimized. For that should I write cctests with %ObserveNode, maybe?",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

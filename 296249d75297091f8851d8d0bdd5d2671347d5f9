@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ce284a_9e35f081",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "This doesn\u0027t work, probably there is something I am missing.  With code like:\n\n  function foo_bind() {\n    return function (a, b, c) {\n      return this.x + a + b + c;\n    }.bind({ x: 0 });\n  }\n  function foo(val) {\n    return foo_bind().apply(null, [val % 999, val % 999, val]);\n  }\n\nI see that the target to the apply call is a JSCreateBoundFunction node, but CreateBoundFunctionParametersOf(target-\u003eop()).arity()) in this case returns zero. Is there another way to find the number of args of the target functions?",
+      "range": {
+        "startLine": 3940,
+        "startChar": 10,
+        "endLine": 3940,
+        "endChar": 41
+      },
+      "revId": "296249d75297091f8851d8d0bdd5d2671347d5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1a3b2d_c4f28625",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3812,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a598fd_7e1c4948",
+      "range": {
+        "startLine": 3812,
+        "startChar": 2,
+        "endLine": 3812,
+        "endChar": 52
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "587323a2_76a3bf79",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-14T10:44:08Z",
       "side": 1,
       "message": "Did you consider moving this check out of this function and remove the argument? I think this would make more sense, especially since we are calling it with kAllowSpeculation half of the time anyway.",
+      "range": {
+        "startLine": 3814,
+        "startChar": 2,
+        "endLine": 3816,
+        "endChar": 3
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb7e420_1debb780",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587323a2_76a3bf79",
       "range": {
         "startLine": 3814,
         "startChar": 2,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8cd885_027a1fb2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3830,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f578ba_06195631",
+      "range": {
+        "startLine": 3830,
+        "startChar": 2,
+        "endLine": 3830,
+        "endChar": 5
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af747d0_1d5cdb0e",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b37f363_6c4c3e68",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3869,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af747d0_1d5cdb0e",
+      "range": {
+        "startLine": 3869,
+        "startChar": 7,
+        "endLine": 3869,
+        "endChar": 33
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ef2de87_2255b418",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-04-14T10:44:08Z",
       "side": 1,
       "message": "nit: Can you move the two ReplaceEffectInput from both branches in front of the branch?",
+      "range": {
+        "startLine": 3889,
+        "startChar": 4,
+        "endLine": 3889,
+        "endChar": 53
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4865d27_eb47d0e2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Having these ReplaceEffectInput duplicated keeps the code simpler because before ChangeOp the node inputs don\u0027t match the operator parameters, so ReplaceEffectInput acts on the wrong input.",
+      "parentUuid": "3ef2de87_2255b418",
       "range": {
         "startLine": 3889,
         "startChar": 4,
@@ -197,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efc9c01_e2b2f56d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf82296b_ad694602",
+      "range": {
+        "startLine": 3901,
+        "startChar": 7,
+        "endLine": 3901,
+        "endChar": 74
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0320da_a0115358",
@@ -233,6 +377,30 @@
       "writtenOn": "2021-04-19T06:28:24Z",
       "side": 1,
       "message": "\u0026",
+      "range": {
+        "startLine": 238,
+        "startChar": 12,
+        "endLine": 238,
+        "endChar": 26
+      },
+      "revId": "0d3710bafa0e751765da3a10eaba14b34640a2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4954617_ab36f5e4",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fea9237f_83559143",
       "range": {
         "startLine": 238,
         "startChar": 12,

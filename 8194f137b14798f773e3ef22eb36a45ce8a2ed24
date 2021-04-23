@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379ff396_eed06f7c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3924,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "What JavaScript code should I use to test this case?",
+      "range": {
+        "startLine": 3924,
+        "startChar": 13,
+        "endLine": 3924,
+        "endChar": 56
+      },
+      "revId": "8194f137b14798f773e3ef22eb36a45ce8a2ed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c662fd_a35781f5",
+        "filename": "test/mjsunit/compiler/inline-function-apply.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "This function tries to test the case where the target function is represented by a JSCreateBoundFunction node. However this doesn\u0027t work because method arity of CreateBoundFunctionParameters does not return the value I would expect, for example in this case it returns 0, not 3.",
+      "range": {
+        "startLine": 182,
+        "startChar": 33,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "8194f137b14798f773e3ef22eb36a45ce8a2ed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

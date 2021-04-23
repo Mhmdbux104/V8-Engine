@@ -99,6 +99,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f8ba4ef_05f6bad8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T05:24:47Z",
+      "side": 1,
+      "message": "Added code for CreateClosure and CheckClosure (but I am struggling to test the latter). Also tried to handle CreateBoundFunction but I cannot find the expected number of arguments of the target function.",
+      "parentUuid": "269e1901_65c2cb88",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
