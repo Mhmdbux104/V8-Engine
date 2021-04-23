@@ -16,6 +16,46 @@
       "message": "Jakob, PTAL.\nDo you see any chance that we will ever have a memory \u003e2GB on 32-bit? In that case we would need to explicitly forbid this (at initial allocation and when growing).",
       "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "572615b6_f2796f04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-23T15:29:36Z",
+      "side": 1,
+      "message": "LGTM, with a question.",
+      "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4dac68c_54a7e3a4",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-23T15:29:36Z",
+      "side": 1,
+      "message": "Any particular reason to prefer the bit fiddling over:\n\n  uintptr_t{std::numeric_limits\u003cintptr_t\u003e::max()}\n\nor (to match the comment):\n\n  (std::numeric_limits\u003cuintptr_t\u003e::max() / 2)\n\n?",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
