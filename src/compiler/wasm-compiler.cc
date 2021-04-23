@@ -6,6 +6,8 @@
 
 #include <memory>
 
+#include "include/v8-fast-api-calls.h"
+#include "src/api/api-inl.h"
 #include "src/base/optional.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/platform.h"
@@ -7062,6 +7064,62 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     if (ContainsInt64(sig_)) LowerInt64(kCalledFromWasm);
   }
 
+  void BuildJSFastApiCallWrapper(Handle<JSFunction> target) {
+    SharedFunctionInfo shared = target->shared();
+    FunctionTemplateInfo api_func_data = shared.get_api_func_data();
+    const Address c_address =
+        v8::ToCData<Address>(api_func_data.GetCFunction());
+    const v8::CFunctionInfo* c_signature =
+        v8::ToCData<v8::CFunctionInfo*>(api_func_data.GetCSignature());
+    int c_arg_count = c_signature->ArgumentCount();
+
+    BuildModifyThreadInWasmFlag(false);
+
+    MachineSignature::Builder builder(graph()->zone(), 1, c_arg_count);
+    builder.AddReturn(c_signature->ReturnInfo().GetMachineType());
+    for (int i = 0; i < c_arg_count; i += 1) {
+      builder.AddParam(c_signature->ArgumentInfo(i).GetMachineType());
+    }
+
+    base::SmallVector<Node*, 16> args(c_arg_count + 3);
+    int pos = 0;
+
+    args[pos++] = mcgraph()->IntPtrConstant(c_address);
+    args[pos++] = UndefinedValue();  // receiver
+    for (int i = 1; i < c_arg_count; i += 1) {
+      switch (c_signature->ArgumentInfo(i).GetType()) {
+        case CTypeInfo::Type::kV8Value: {
+          int kAlign = alignof(uintptr_t);
+          int kSize = sizeof(uintptr_t);
+          Node* stack_slot = gasm_->StackSlot(kSize, kAlign);
+
+          gasm_->Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                           kNoWriteBarrier),
+                       stack_slot, 0, Param(i));
+
+          args[pos++] = stack_slot;
+          break;
+        }
+        default:
+          args[pos++] = Param(i);
+          break;
+      }
+    }
+    DCHECK(!c_signature->HasOptions());
+    args[pos++] = effect();
+    args[pos++] = control();
+
+    auto call_descriptor =
+        Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
+    call_descriptor->SetCFunctionInfo(c_signature);
+
+    Node* call = gasm_->Call(call_descriptor, pos, args.begin());
+
+    BuildModifyThreadInWasmFlag(true);
+
+    Return(call);
+  }
+
   void BuildJSToJSWrapper() {
     int wasm_count = static_cast<int>(sig_->parameter_count());
 
@@ -7331,6 +7389,52 @@ std::pair<WasmImportCallKind, Handle<JSReceiver>> ResolveWasmImportCall(
     Handle<SharedFunctionInfo> shared(function->shared(),
                                       function->GetIsolate());
 
+    auto is_supported_sig = [expected_sig](const CFunctionInfo* info) {
+      // Options are not supported yet
+      if (info->HasOptions()) {
+        return false;
+      }
+      // C functions only have one return value
+      if (expected_sig->return_count() > 1) {
+        return false;
+      }
+      CTypeInfo return_info = info->ReturnInfo();
+      // Unsupported if return type doesn't match
+      if (expected_sig->return_count() == 0 &&
+          return_info.GetType() != CTypeInfo::Type::kVoid) {
+        return false;
+      }
+      // Unsupported if return type doesn't match
+      if (expected_sig->return_count() == 1) {
+        if (return_info.GetType() == CTypeInfo::Type::kVoid) {
+          return false;
+        }
+        if (return_info.GetMachineType().representation() !=
+            expected_sig->GetReturn(0).machine_type().representation()) {
+          return false;
+        }
+      }
+      // Unsupported if arity doesn't match
+      if (expected_sig->parameter_count() != info->ArgumentCount() - 1) {
+        return false;
+      }
+      // Unsupported if any argument types don't match
+      for (unsigned int i = 0; i < expected_sig->parameter_count(); i += 1) {
+        if (info->ArgumentInfo(i + 1).GetMachineType().representation() !=
+            expected_sig->GetParam(i).machine_type().representation()) {
+          return false;
+        }
+      }
+      return true;
+    };
+
+    if (FLAG_turbo_fast_api_calls && shared->IsApiFunction() &&
+        shared->get_api_func_data().GetCFunction() != Smi::zero() &&
+        is_supported_sig(ToCData<CFunctionInfo*>(
+            shared->get_api_func_data().GetCSignature()))) {
+      return std::make_pair(WasmImportCallKind::kWasmToJSFastApi, callable);
+    }
+
 // Check for math intrinsics.
 #define COMPARE_SIG_FOR_BUILTIN(name)                                     \
   {                                                                       \
@@ -7516,6 +7620,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     bool source_positions, int expected_arity) {
   DCHECK_NE(WasmImportCallKind::kLinkError, kind);
   DCHECK_NE(WasmImportCallKind::kWasmToWasm, kind);
+  DCHECK_NE(WasmImportCallKind::kWasmToJSFastApi, kind);
 
   // Check for math intrinsics first.
   if (FLAG_wasm_math_intrinsics &&
@@ -7615,6 +7720,57 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine* wasm_engine,
       result.tagged_parameter_slots,
       result.protected_instructions_data.as_vector(),
       result.source_positions.as_vector(), wasm::WasmCode::kWasmToCapiWrapper,
+      wasm::ExecutionTier::kNone, wasm::kNoDebugging);
+  return native_module->PublishCode(std::move(wasm_code));
+}
+
+wasm::WasmCode* CompileWasmJSFastCallWrapper(wasm::WasmEngine* wasm_engine,
+                                             wasm::NativeModule* native_module,
+                                             const wasm::FunctionSig* sig,
+                                             Handle<JSFunction> target) {
+  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.wasm.detailed"),
+               "wasm.CompileWasmJSFastCallWrapper");
+
+  Zone zone(wasm_engine->allocator(), ZONE_NAME, kCompressGraphZone);
+
+  // TODO(jkummerow): Extract common code into helper method.
+  SourcePositionTable* source_positions = nullptr;
+  MachineGraph* mcgraph = zone.New<MachineGraph>(
+      zone.New<Graph>(&zone), zone.New<CommonOperatorBuilder>(&zone),
+      zone.New<MachineOperatorBuilder>(
+          &zone, MachineType::PointerRepresentation(),
+          InstructionSelector::SupportedMachineOperatorFlags(),
+          InstructionSelector::AlignmentRequirements()));
+
+  WasmWrapperGraphBuilder builder(
+      &zone, mcgraph, sig, native_module->module(), nullptr, source_positions,
+      StubCallMode::kCallWasmRuntimeStub, native_module->enabled_features());
+
+  // Set up the graph start.
+  int param_count = static_cast<int>(sig->parameter_count()) +
+                    1 /* offset for first parameter index being -1 */ +
+                    1 /* Wasm instance */ + 1 /* kExtraCallableParam */;
+  builder.Start(param_count);
+  builder.BuildJSFastApiCallWrapper(target);
+
+  // Run the compiler pipeline to generate machine code.
+  CallDescriptor* call_descriptor =
+      GetWasmCallDescriptor(&zone, sig, WasmGraphBuilder::kNoRetpoline,
+                            WasmCallKind::kWasmImportWrapper);
+  if (mcgraph->machine()->Is32()) {
+    call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
+  }
+
+  const char* debug_name = "WasmJSFastApiCall";
+  wasm::WasmCompilationResult result = Pipeline::GenerateCodeForWasmNativeStub(
+      wasm_engine, call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION,
+      wasm::WasmCode::kWasmToJsWrapper, debug_name, WasmStubAssemblerOptions(),
+      source_positions);
+  std::unique_ptr<wasm::WasmCode> wasm_code = native_module->AddCode(
+      wasm::kAnonymousFuncIndex, result.code_desc, result.frame_slot_count,
+      result.tagged_parameter_slots,
+      result.protected_instructions_data.as_vector(),
+      result.source_positions.as_vector(), wasm::WasmCode::kWasmToJsWrapper,
       wasm::ExecutionTier::kNone, wasm::kNoDebugging);
   return native_module->PublishCode(std::move(wasm_code));
 }
