@@ -33,6 +33,24 @@
       "message": "Looks great! No comments.",
       "revId": "7454584812aa9977d44dedc54607b6daa7eea5b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fed4d2_8dc775e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-23T12:06:09Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "parentUuid": "e98b780e_97327c29",
+      "revId": "7454584812aa9977d44dedc54607b6daa7eea5b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
