@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76890bf9_e567ae2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T13:28:25Z",
+      "side": 1,
+      "message": "Clemens ptal as an owner of base. ",
+      "revId": "bc34b934e62a027bf4c5d0b384c884487c104cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56868b39_2daffe2a",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T13:28:25Z",
+      "side": 1,
+      "message": "All green lines are copied from the std file without any changes.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 18
+      },
+      "revId": "bc34b934e62a027bf4c5d0b384c884487c104cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
