@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2179666_975f5754",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-23T14:29:04Z",
+      "side": 1,
+      "message": "Jakob, PTAL.\nDo you see any chance that we will ever have a memory \u003e2GB on 32-bit? In that case we would need to explicitly forbid this (at initial allocation and when growing).",
+      "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
