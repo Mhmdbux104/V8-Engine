@@ -56,6 +56,30 @@
       },
       "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e6edc1_f2ba7a09",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-23T15:46:28Z",
+      "side": 1,
+      "message": "That would limit us to one page less than 2GB, no? I think we can safely allow exactly 2GB (and hence offsets up to 2GB-1).\nWe could add a \"+ 1\" to one of the proposed computations, but I found that more confusing than just hard-coding it.",
+      "parentUuid": "d4dac68c_54a7e3a4",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 58
+      },
+      "revId": "60e4c7d05737a760817e44beccd08d7fbb9612e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
