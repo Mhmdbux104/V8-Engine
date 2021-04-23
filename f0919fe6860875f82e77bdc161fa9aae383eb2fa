@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2f418b_57643583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-23T16:56:54Z",
+      "side": 1,
+      "message": "Note this breaks our iOS bot:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20iOS%20-%20sim/12057\n\nIt has an opt-in trybot.",
+      "revId": "f0919fe6860875f82e77bdc161fa9aae383eb2fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
