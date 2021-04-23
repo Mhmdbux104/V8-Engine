@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb22e27_22e8d646",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2970,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T16:12:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "d3ae8bc4_fa3e4fd2",
+      "range": {
+        "startLine": 2969,
+        "startChar": 2,
+        "endLine": 2970,
+        "endChar": 49
+      },
+      "revId": "01bbc53438f1f5391120689a04d59e59d3d211e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa4d44da_b42373e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T15:07:18Z",
       "side": 0,
       "message": "VerifySlotRangeHasNoRecordedSlots supports LargePages thanks to Dominik\u0027s refactoring of the slot-set.",
+      "range": {
+        "startLine": 3065,
+        "startChar": 32,
+        "endLine": 3065,
+        "endChar": 56
+      },
+      "revId": "01bbc53438f1f5391120689a04d59e59d3d211e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bea6ea6_201ab1ff",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3065,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T16:12:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "fa4d44da_b42373e7",
       "range": {
         "startLine": 3065,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b88584f_350ba3b6",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2666,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T16:12:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f5252785_338abe14",
+      "range": {
+        "startLine": 2666,
+        "startChar": 4,
+        "endLine": 2666,
+        "endChar": 53
+      },
+      "revId": "01bbc53438f1f5391120689a04d59e59d3d211e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a42336_8ac8750a",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-23T15:07:18Z",
       "side": 0,
       "message": "Stale TODO because concurrent marker now marks code objects.",
+      "range": {
+        "startLine": 355,
+        "startChar": 13,
+        "endLine": 355,
+        "endChar": 61
+      },
+      "revId": "01bbc53438f1f5391120689a04d59e59d3d211e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49139be0_d949f81e",
+        "filename": "src/heap/sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T16:12:18Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "58a42336_8ac8750a",
       "range": {
         "startLine": 355,
         "startChar": 13,
