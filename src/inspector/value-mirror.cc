@@ -195,22 +195,10 @@ String16 descriptionForPrimitiveType(v8::Local<v8::Context> context,
   return String16();
 }
 
-String16 descriptionForRegExp(v8::Isolate* isolate,
+String16 descriptionForRegExp(v8::Local<v8::Context> context,
                               v8::Local<v8::RegExp> value) {
-  String16Builder description;
-  description.append('/');
-  description.append(toProtocolString(isolate, value->GetSource()));
-  description.append('/');
-  v8::RegExp::Flags flags = value->GetFlags();
-  if (flags & v8::RegExp::Flags::kHasIndices) description.append('d');
-  if (flags & v8::RegExp::Flags::kGlobal) description.append('g');
-  if (flags & v8::RegExp::Flags::kIgnoreCase) description.append('i');
-  if (flags & v8::RegExp::Flags::kLinear) description.append('l');
-  if (flags & v8::RegExp::Flags::kMultiline) description.append('m');
-  if (flags & v8::RegExp::Flags::kDotAll) description.append('s');
-  if (flags & v8::RegExp::Flags::kUnicode) description.append('u');
-  if (flags & v8::RegExp::Flags::kSticky) description.append('y');
-  return description.toString();
+  v8::Isolate* isolate = context->GetIsolate();
+  return toProtocolString(isolate, value->ToString(context).ToLocalChecked());
 }
 
 enum class ErrorType { kNative, kClient };
@@ -1605,7 +1593,7 @@ std::unique_ptr<ValueMirror> ValueMirror::create(v8::Local<v8::Context> context,
   if (value->IsRegExp()) {
     return std::make_unique<ObjectMirror>(
         value, RemoteObject::SubtypeEnum::Regexp,
-        descriptionForRegExp(isolate, value.As<v8::RegExp>()));
+        descriptionForRegExp(context, value.As<v8::RegExp>()));
   }
   if (value->IsProxy()) {
     return std::make_unique<ObjectMirror>(
