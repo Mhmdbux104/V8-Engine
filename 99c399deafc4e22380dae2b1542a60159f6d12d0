@@ -52,6 +52,23 @@
       "parentUuid": "568cd4c1_c50a7c29",
       "revId": "99c399deafc4e22380dae2b1542a60159f6d12d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c5ef7a_e9ff1e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2021-04-23T06:17:50Z",
+      "side": 1,
+      "message": "Benedikt, could you please take a look as an owner for js_protocol.pdl? ",
+      "revId": "99c399deafc4e22380dae2b1542a60159f6d12d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
