@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5d95620_7fc7d466",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 778,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T13:07:02Z",
+      "side": 0,
+      "message": "The TODO doesn\u0027t make much sense here.",
+      "range": {
+        "startLine": 778,
+        "startChar": 2,
+        "endLine": 778,
+        "endChar": 60
+      },
+      "revId": "9c7aa9680cff3a7d32701dca77baa3a9280ebd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
