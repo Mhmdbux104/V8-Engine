@@ -338,6 +338,11 @@ FUNCTION_REFERENCE(new_deoptimizer_function, Deoptimizer::New)
 FUNCTION_REFERENCE(compute_output_frames_function,
                    Deoptimizer::ComputeOutputFrames)
 
+// Where to place the method to call?
+// Also, if we are going to do this only for x64. Is it okay for this method to
+// be here? Maybe with an ifdef?
+FUNCTION_REFERENCE(dummy_empty_function, Deoptimizer::DummyEmptyFunction)
+
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_trunc, wasm::f32_trunc_wrapper)
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_floor, wasm::f32_floor_wrapper)
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_ceil, wasm::f32_ceil_wrapper)

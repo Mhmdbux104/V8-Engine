@@ -459,6 +459,9 @@ void Deoptimizer::ComputeOutputFrames(Deoptimizer* deoptimizer) {
   deoptimizer->DoComputeOutputFrames();
 }
 
+// Only for prototype, move to the correct place
+void Deoptimizer::DummyEmptyFunction() {}
+
 const char* Deoptimizer::MessageFor(DeoptimizeKind kind, bool reuse_code) {
   DCHECK_IMPLIES(reuse_code, kind == DeoptimizeKind::kSoft);
   switch (kind) {
