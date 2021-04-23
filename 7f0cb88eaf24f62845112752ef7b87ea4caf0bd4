@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7f0cb88eaf24f62845112752ef7b87ea4caf0bd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfad3084_3577bb74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-23T13:13:36Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "7f0cb88eaf24f62845112752ef7b87ea4caf0bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00171744_eea8bd90",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-23T13:13:36Z",
+      "side": 1,
+      "message": "nit: Two whitespaces",
+      "range": {
+        "startLine": 932,
+        "startChar": 64,
+        "endLine": 932,
+        "endChar": 66
+      },
+      "revId": "7f0cb88eaf24f62845112752ef7b87ea4caf0bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
