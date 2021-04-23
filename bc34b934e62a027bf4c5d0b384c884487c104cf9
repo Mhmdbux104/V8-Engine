@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3018f1ba_a1681c83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-23T13:52:50Z",
+      "side": 1,
+      "message": "Wow, cool that we can finally get rid of that old stuff. The next step would be to actually use {std::atomic} wherever possible (to avoid the UB on the cast). But I guess there are APIs where we can\u0027t easily switch (I remember something around tracing)...",
+      "revId": "bc34b934e62a027bf4c5d0b384c884487c104cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56868b39_2daffe2a",
