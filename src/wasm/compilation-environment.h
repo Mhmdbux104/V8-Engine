@@ -66,11 +66,19 @@ struct CompilationEnv {
   // Features enabled for this compilation.
   const WasmFeatures enabled_features;
 
+<<<<<<< HEAD   (e51c16 Version 9.1.269.17)
   const LowerSimd lower_simd;
 
   static constexpr uint32_t kMaxMemoryPagesAtRuntime =
       std::min(kV8MaxWasmMemoryPages,
                std::numeric_limits<uintptr_t>::max() / kWasmPageSize);
+=======
+  // We assume that memories of size >= half of the virtual address space
+  // cannot be allocated (see https://crbug.com/1201340).
+  static constexpr uint32_t kMaxMemoryPagesAtRuntime = std::min(
+      kV8MaxWasmMemoryPages,
+      (uintptr_t{1} << (kSystemPointerSize == 4 ? 31 : 63)) / kWasmPageSize);
+>>>>>>> CHANGE (7ad5b9 [liftoff] Fix >=2GB memory accesses on 32-bit)
 
   constexpr CompilationEnv(const WasmModule* module,
                            UseTrapHandler use_trap_handler,
