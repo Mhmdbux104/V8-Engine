@@ -107,7 +107,7 @@ try_builder(
 try_builder(
     name = "v8_linux_blink_rel",
     bucket = "try",
-    cq_properties = {"experiment_percentage": 10, "cancel_stale": False},
+    cq_properties = {"experiment_percentage": 5, "cancel_stale": False},
     executable = "recipe:chromium_trybot",
     dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
     execution_timeout = 4400,
@@ -130,7 +130,7 @@ try_builder(
 try_builder(
     name = "v8_linux_gcc_compile_rel",
     bucket = "try",
-    cq_properties = {"experiment_percentage": 100, "cancel_stale": False},
+    cq_properties = {"experiment_percentage": 5, "cancel_stale": False},
     dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
     execution_timeout = 2700,
     properties = {"default_targets": ["d8"]},
