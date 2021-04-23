@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb0c898_f68afde0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-23T19:21:26Z",
+      "side": 1,
+      "message": "Interesting!!! Exactly what I was looking for! Would it be possible to get access to the doc https://docs.google.com/document/d/1AJKCWDMpugu31_mor3dd55UMO9oJ-85nyL5M748Zevc/edit?usp\u003dsharing?",
+      "parentUuid": "0b64bbb5_28fea4b1",
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09afd03_053f340d",
