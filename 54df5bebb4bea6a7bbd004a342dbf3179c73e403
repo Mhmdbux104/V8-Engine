@@ -33,6 +33,23 @@
       "message": "mlippautz, could you owners stamp for src/libplatform/ ?\n\n(gerrit claimed delphick would be sufficient)",
       "revId": "54df5bebb4bea6a7bbd004a342dbf3179c73e403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d0f0a98_1ccc455d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T13:49:42Z",
+      "side": 1,
+      "message": "sure, lgtm",
+      "revId": "54df5bebb4bea6a7bbd004a342dbf3179c73e403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
