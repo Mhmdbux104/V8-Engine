@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b967338_3de588cd",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-23T17:04:52Z",
+      "side": 1,
+      "message": "The analogy to DHECK_NULL and assertEquals makes sense, changed 😊",
+      "parentUuid": "d844d45e_a6e428f6",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76feb2f7_bfd1ebd8",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "Yeah, sounds good. The new code is pretty self-explanatory (in contrast to the previous {DCHECK(!...TryLock())}.",
       "parentUuid": "76feb2f7_bfd1ebd8",
+      "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f1b355_fad778a0",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-23T17:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e22c1d72_69f515b9",
       "revId": "a76d65834bfcc07da951cee5086185bd48c77c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

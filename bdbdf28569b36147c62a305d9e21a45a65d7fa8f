@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47320ab_fdea5dcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-23T17:04:52Z",
+      "side": 1,
+      "message": "I fixed the small comments and will set to CQ+2 after the tests ran again (even though there should not be any difference to before.)",
+      "revId": "bdbdf28569b36147c62a305d9e21a45a65d7fa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fc5f58_18836ea1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-23T17:04:52Z",
+      "side": 1,
+      "message": "Thanks for the explanations; I left it now as in the Patchset 9.",
+      "parentUuid": "02fb51fa_a79c6101",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 710,
+        "endChar": 50
+      },
+      "revId": "30e31a05cb0900da36c0275bbc2d69cbe52f17b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a2d9e9c_48732768",
