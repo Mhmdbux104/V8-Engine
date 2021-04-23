@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712fa77e_5e46f504",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T15:20:59Z",
+      "side": 1,
+      "message": "ptal\n\nLooks like I forgot to restore this check 7 years and one compiler ago. :)",
+      "revId": "d178e2876d6d1164fa364f1310da1e6abd3f6d42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
