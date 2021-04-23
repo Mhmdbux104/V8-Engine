@@ -35,6 +35,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6c2b86_15301ab2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T14:14:26Z",
+      "side": 1,
+      "message": "Let\u0027s see. I hope the CL sticks :)\n\nIt should be possible to switch most of the use cases.",
+      "parentUuid": "3018f1ba_a1681c83",
+      "revId": "bc34b934e62a027bf4c5d0b384c884487c104cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f343cf_88f7d9f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T14:14:26Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bc34b934e62a027bf4c5d0b384c884487c104cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56868b39_2daffe2a",
