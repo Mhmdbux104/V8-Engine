@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44436d3e_555451cb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:57:38Z",
+      "side": 1,
+      "message": "Nit: maybe [class]?",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd1d3817_2a4bb4f3",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -52,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "514c464e_2842e5a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:57:38Z",
+      "side": 1,
+      "message": "Happy to defer the IC and interpreter review to others, mostly looking at this with an eye for correctness.",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1172d33_79ec53e3",
@@ -94,6 +128,63 @@
         "endLine": 96,
         "endChar": 67
       },
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd43491d_c583ef3f",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:57:38Z",
+      "side": 1,
+      "message": "I don\u0027t love this name (or DefineKeyedProperty) because it sounds pretty broad in scope.\n\nThis is currently only for defining class fields, right? Can this be DefineClassField?",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53ea7b8_97eeeaa5",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:57:38Z",
+      "side": 1,
+      "message": "Is this checking for #-name redefinitions? When can this happen? If it is, a var redeclaration error message seems wrong.",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2032b19_30c4e0f8",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:57:38Z",
+      "side": 1,
+      "message": "This change speeds up public fields w/ initializers too, so a public field microbenchmark would be good too.",
       "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
