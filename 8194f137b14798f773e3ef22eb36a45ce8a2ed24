@@ -45,6 +45,30 @@
       },
       "revId": "8194f137b14798f773e3ef22eb36a45ce8a2ed24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaae2dd_6e1e59d2",
+        "filename": "test/mjsunit/compiler/inline-function-apply.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-23T14:04:47Z",
+      "side": 1,
+      "message": "Without looking closely I would guess that 0 excludes the receiver and thus means that you are binding the function to 0 arguments besides the receiver. If you want to know how many parameters the function that is being bound has, then you need to look at the first input to CreateBoundFunction.",
+      "parentUuid": "01c662fd_a35781f5",
+      "range": {
+        "startLine": 182,
+        "startChar": 33,
+        "endLine": 182,
+        "endChar": 54
+      },
+      "revId": "8194f137b14798f773e3ef22eb36a45ce8a2ed24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
