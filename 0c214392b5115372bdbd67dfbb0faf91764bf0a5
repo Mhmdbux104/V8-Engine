@@ -16,6 +16,23 @@
       "message": "Maya, PTAL, nice easy negative LoC cleanup",
       "revId": "0c214392b5115372bdbd67dfbb0faf91764bf0a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd9edbb_2d027c57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-23T15:01:11Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "0c214392b5115372bdbd67dfbb0faf91764bf0a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
