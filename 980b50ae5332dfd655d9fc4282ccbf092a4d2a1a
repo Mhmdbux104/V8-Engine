@@ -508,6 +508,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20bbb16_e7ed2c5f",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-23T08:05:31Z",
+      "side": 1,
+      "message": "Thanks, agree to all of the above. Inlining a few things for completeness.\n\n\u003e Thanks for finding the spec bug here and all the discussion.\n\u003e \n\u003e The fix [1] is kind of hard to read because of spec memory model arcana, so I\u0027ll explain the intention here:\n\n[1] was assuming that a raceful update must work and is the standard pattern to do so. The restrictions below should indeed make this much simpler.\n\n\u003e \n\u003e - Load-link/store-conditional archs are expected to use LL/SC directly, so compare_exchange_weak should be used as Michael expected above.\n\u003e - The spec requires seq_cst on CAS success, but doesn\u0027t require seq_cst on CAS failure, so the failure order can be relaxed if you want. Probably easier to just keep both seq_cst.\n\u003e - The old_byte_length read can be a relaxed read, but can also be made stronger. I *think* it\u0027s better to also keep it a seq_cst read so there\u0027re fewer chances of spurious failure, but that\u0027s all really kind of moot because the expectation is that racing grows to be rare or a sign of a bug.\n\nI think I\u0027ve seen two sets of people now working on Chromium dealing with memory models:\n1. Always just use seq_cst and be generally fine.\n2. Always use the most relaxed model that\u0027s possible for best performance.\n\n1. seems to be okay here.\n\n\u003e - A failed CAS should throw, and no loop is needed.\n\nYay!\n\n\u003e - New memory must be zeroed. To do this atomically without a lock requires virtual memory pages be zero-filled-on-demand. I think V8 already depends on this and all modern OSes (mmap MAP_UNINITIALIZED is an explicit opt-in, and VirtualAlloc already zeros) already do this, but worth documenting.\n\u003e \n\nV8 indeed depends on this for all initializations. Dependong on how Shrink() is implemented at some point we may still need to clear something here.\n\n\u003e Spurious failures are possible on LL/SC archs, which makes this method not particularly ergonomic, but again, you know, don\u0027t race your grows.\n\u003e \n\u003e [1] https://github.com/tc39/proposal-resizablearraybuffer/pull/42",
+      "parentUuid": "b226bb46_ae6ce852",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 24
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "48ec1158_8ff1e3b9",
