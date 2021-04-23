@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "ceea96443535565be5a89225f3f160d9c473a709",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b63e6f2e_afa130bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T12:38:16Z",
+      "side": 1,
+      "message": "Michael: look like you forgot to +1 :) ",
+      "revId": "ceea96443535565be5a89225f3f160d9c473a709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
