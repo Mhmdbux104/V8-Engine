@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa28610f_d4b5a94d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3623,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-23T14:57:15Z",
+      "side": 1,
+      "message": "This one uses the instance_size for some calculation so I\u0027m taking the safe side and dealing with GetInObjectProperties() in a follow-up CL.",
+      "range": {
+        "startLine": 3623,
+        "startChar": 12,
+        "endLine": 3623,
+        "endChar": 33
+      },
+      "revId": "ed91120ee85646e05b405d3b50dddd4a239ea3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
