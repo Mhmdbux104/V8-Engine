@@ -86,6 +86,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5ba0e1_db6fa13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Not yet done reading the tests, but publishing the comments I have so far.\n\nDespite its colossal size, I found this CL very readable. Great job, Marja.\n\nSemantically this looks very good. The main issues are spec bugs (mea culpa) that other reviewers uncovered, with some small nits around memory order being stronger than needed in some places.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90000e23_895b3374",
@@ -134,6 +151,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fe8bcf9_681d040b",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Nice catch, this is a spec bug. Fix is here: https://github.com/tc39/proposal-resizablearraybuffer/pull/41",
+      "parentUuid": "f165ff2f_e1129fbc",
+      "range": {
+        "startLine": 391,
+        "startChar": 37,
+        "endLine": 391,
+        "endChar": 54
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "018ba1e0_453bea37",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Nit: HostResizeArrayBuffer is the Wasm integration point, I\u0027d add a TODO: here with that effect. The ResizeInPlace call can be considered part of the default implementation.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69b245af_df416e8d",
         "filename": "src/builtins/builtins-typed-array-gen.cc",
         "patchSetId": 17
@@ -157,6 +215,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b81b72de_db2bdeaa",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13662,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Comment nit: ES #sec-integerindexedobjectlength",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc63e780_fc9439eb",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 17
@@ -174,6 +249,40 @@
         "endLine": 13716,
         "endChar": 74
       },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd9d1ddf_b6c1278a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Comment nit: Comment nit: ES #sec-integerindexedobjectbytelength",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1e1320_a7026bbc",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13777,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "I love this switch.",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -227,6 +336,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d97c4a4_c4272ccf",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "The implementation here is chef\u0027s kiss in terms of readability.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "018e13f7_1e3e8384",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 17
@@ -244,6 +370,47 @@
         "endLine": 3289,
         "endChar": 28
       },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ee1167_ca9406eb",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "FWIW due to some new developments on a fight over where to put these new global constructors, the current tack is to just extend ArrayBuffer/SharedArrayBuffer constructors with an options bag, so most of this code will go away.\n\nThe proposal spec is updated, but I\u0027m happy to not ask for any changes for this CL. The API shuffling is all surface and can wait for a followup. Apologies for the churn.",
+      "parentUuid": "018e13f7_1e3e8384",
+      "range": {
+        "startLine": 3289,
+        "startChar": 8,
+        "endLine": 3289,
+        "endChar": 28
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b244e884_79db31e1",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Wasm memory is meant to be resizable (it can grow on the wasm side, certainly), but the integration should certainly be done in a follow up CL. A TODO comment would be good.",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -307,6 +474,30 @@
       "writtenOn": "2021-04-22T12:29:51Z",
       "side": 1,
       "message": "I assume this can be called by multiple threads (because CAS for changing the length).\n\nWhat happens with \n  T1: ResizeInPlace(, 2K);\n  T2: ResizeInPlace(, 4K);\n\nIf T2 -\u003e T1 we would try to shrink even though T2 requested some larger size.\n\nI was expecting something along the lines of\n\n  do {\n    old_byte_length \u003d byte_length_.load(acquire)\n    if (new_byte_length \u003c\u003d old_byte_length) {\n      return true;  // Size request fullfilled.\n    }\n    // SetPermissions\n   } while (byte_length_.compare_exchange_weak(old_byte_length, new_byte_length,\n                                           release);\n\nIn particular:\n- old length should be read in the loop\n- Acq/rel should be good enough? If it\u0027s not why?\n- What would happen if we shrink because of a race?",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 24
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b226bb46_ae6ce852",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Thanks for finding the spec bug here and all the discussion.\n\nThe fix [1] is kind of hard to read because of spec memory model arcana, so I\u0027ll explain the intention here:\n\n- Load-link/store-conditional archs are expected to use LL/SC directly, so compare_exchange_weak should be used as Michael expected above.\n- The spec requires seq_cst on CAS success, but doesn\u0027t require seq_cst on CAS failure, so the failure order can be relaxed if you want. Probably easier to just keep both seq_cst.\n- The old_byte_length read can be a relaxed read, but can also be made stronger. I *think* it\u0027s better to also keep it a seq_cst read so there\u0027re fewer chances of spurious failure, but that\u0027s all really kind of moot because the expectation is that racing grows to be rare or a sign of a bug.\n- A failed CAS should throw, and no loop is needed.\n- New memory must be zeroed. To do this atomically without a lock requires virtual memory pages be zero-filled-on-demand. I think V8 already depends on this and all modern OSes (mmap MAP_UNINITIALIZED is an explicit opt-in, and VirtualAlloc already zeros) already do this, but worth documenting.\n\nSpurious failures are possible on LL/SC archs, which makes this method not particularly ergonomic, but again, you know, don\u0027t race your grows.\n\n[1] https://github.com/tc39/proposal-resizablearraybuffer/pull/42",
+      "parentUuid": "7f5a6a53_3ed9af6b",
       "range": {
         "startLine": 628,
         "startChar": 9,
@@ -458,6 +649,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d4c0b11_0663f926",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "It\u0027d be good to guard against misuse and rename this to LengthUnchecked() and make it private. There can be a fast-path public length() getter that does a DCHECK(!is_length_tracking() \u0026\u0026 !is_backed_by_rab()).",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c82d8c6_4d1e48ae",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "How come this was put into a runtime call, seems better off in CSA for speed.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "752a9e4b_90076020",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "I see that this function is used for bounds checking, in which case seq_cst is stronger than needed. The spec only requires seq_cst for explicit accesses to .length, .byteLength, resizes, and grows. Bounds checking can be relaxed reads for speed.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318859ce_758ad0c4",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 17
@@ -469,6 +711,30 @@
       "writtenOn": "2021-04-21T12:42:10Z",
       "side": 1,
       "message": "Why is this unreachable? Should this be UNIMPLEMENTED with a TODO(11111)?",
+      "range": {
+        "startLine": 4233,
+        "startChar": 8,
+        "endLine": 4233,
+        "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2806ac87_446b34e6",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "I think this should have the same logic as above, except using the GetLength() method.",
+      "parentUuid": "318859ce_758ad0c4",
       "range": {
         "startLine": 4233,
         "startChar": 8,
@@ -550,6 +816,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "750de2e4_9aa01ebf",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Should add a key enumeration test to test the UNREACHABLE() in HasEnumerableElements above.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "503bd648_7eddd316",
         "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
         "patchSetId": 17
@@ -613,6 +896,23 @@
         "endLine": 248,
         "endChar": 17
       },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4ea905_f2341e46",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T02:09:21Z",
+      "side": 1,
+      "message": "Should add a key enumeration test to hit the UNREACHABLE() in HasEnumerableElements above.",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
