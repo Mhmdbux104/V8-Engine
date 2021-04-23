@@ -532,6 +532,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c713847b_fa5a3afa",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "\u003e - The spec requires seq_cst on CAS success, but doesn\u0027t require seq_cst on CAS failure, so the failure order can be relaxed if you want. Probably easier to just keep both seq_cst.\n\nAn amendment to this bullet point. Conrad and I iterated some more on the spec fix. Instead of being special here, both the success and failure orders are now seq_cst like Atomics.compareExchange.\n\n\u003e I think I\u0027ve seen two sets of people now working on Chromium dealing with memory models:\n\u003e 1. Always just use seq_cst and be generally fine.\n\u003e 2. Always use the most relaxed model that\u0027s possible for best performance.\n\n\u003e 1. seems to be okay here.\n\nFor grow in particular, seq_cst is definitely the right choice given it\u0027s a rare operation. But I do think the bounds checks should switch to relaxed.\n\nI\u0027m still _mostly_ in (1) but am recalibrating as more signs point to ARM\u0027s dominance for the future. In an x86-TSO-dominated future, that made sense. But who knows, maybe some future ARM will end up being TSO too.",
+      "parentUuid": "a20bbb16_e7ed2c5f",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 24
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "48ec1158_8ff1e3b9",
@@ -794,6 +818,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b28751ef_17a965c9",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "1aa90735_d03173db",
+      "range": {
+        "startLine": 227,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 31
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986efef6_50948b69",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "The more interesting case would be to write some non-zeros, shrink past the stuff that was written, then re-grow. But maybe this can be folded into the shrink-then-regrow tests below.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40f2a6da_ce38023c",
         "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
         "patchSetId": 17
@@ -926,6 +991,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e340dba_648f230b",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "This would be a good place to put some of the \"sneaky detach\" (e.g. via valueOf) cases that Jakob brought up above.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d4ea905_f2341e46",
         "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
         "patchSetId": 17
@@ -960,6 +1042,40 @@
         "endLine": 79,
         "endChar": 91
       },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a61fe48_6dfe0db1",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "Nit: Here and below, OutOfBounds would be a better name than OutOfScope",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765cb553_d665fedd",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "These should be for (let too.",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1023,6 +1139,30 @@
       "writtenOn": "2021-04-21T17:48:09Z",
       "side": 1,
       "message": "whoa, really? Truncating and then re-growing the RAB doesn\u0027t zero out the values? That seems surprising.",
+      "range": {
+        "startLine": 419,
+        "startChar": 15,
+        "endLine": 419,
+        "endChar": 16
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3edc908_296c3963",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-04-23T21:29:14Z",
+      "side": 1,
+      "message": "I think we discussed this in chat, but confirming here that shrinking then regrowing *should* zero.",
+      "parentUuid": "d994fc19_67ff7df1",
       "range": {
         "startLine": 419,
         "startChar": 15,
