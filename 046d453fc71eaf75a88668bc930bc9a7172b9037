@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "875040f0_def5c8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-23T13:02:37Z",
+      "side": 1,
+      "message": "ptal\n\nThis is speculative simplification to see if the age check makes any difference on performance.",
+      "revId": "046d453fc71eaf75a88668bc930bc9a7172b9037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
