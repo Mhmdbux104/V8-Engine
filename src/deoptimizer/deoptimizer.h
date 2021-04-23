@@ -91,6 +91,8 @@ class Deoptimizer : public Malloced {
 
   static void ComputeOutputFrames(Deoptimizer* deoptimizer);
 
+  static void DummyEmptyFunction();
+
   // Returns the builtin that will perform a check and either eagerly deopt with
   // |reason| or resume execution in the optimized code.
   V8_EXPORT_PRIVATE static Builtins::Name GetDeoptWithResumeBuiltin(

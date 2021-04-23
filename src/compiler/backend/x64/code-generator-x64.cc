@@ -1178,6 +1178,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kArchStoreWithWriteBarrier: {
+      {
+        int number_of_args = 0;
+        // Is this FrameScope needed / correct?
+        FrameScope scope(tasm(), StackFrame::INTERNAL);
+        __ PrepareCallCFunction(number_of_args);
+        __ CallCFunction(ExternalReference::dummy_empty_function(),
+                         number_of_args);
+      }
+
       RecordWriteMode mode =
           static_cast<RecordWriteMode>(MiscField::decode(instr->opcode()));
       Register object = i.InputRegister(0);

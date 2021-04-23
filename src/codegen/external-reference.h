@@ -127,6 +127,7 @@ class StatsCounter;
   V(check_object_type, "check_object_type")                                    \
   V(compute_integer_hash, "ComputeSeededHash")                                 \
   V(compute_output_frames_function, "Deoptimizer::ComputeOutputFrames()")      \
+  V(dummy_empty_function, "Deoptimizer::DummyEmptyFunction()")                 \
   V(copy_fast_number_jsarray_elements_to_typed_array,                          \
     "copy_fast_number_jsarray_elements_to_typed_array")                        \
   V(copy_typed_array_elements_slice, "copy_typed_array_elements_slice")        \
