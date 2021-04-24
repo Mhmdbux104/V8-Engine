@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d353341_61fac468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-24T22:15:09Z",
+      "side": 1,
+      "message": "I don\u0027t have access to a macbook atm (or xcode), so would it be possible for someone else to check that this passes linux-mac xplat builds? Thanks :)",
+      "revId": "4eff831cd52c75c596557ef85a75f3a7d331a011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
