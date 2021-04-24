@@ -16,6 +16,40 @@
       "message": "I don\u0027t have access to a macbook atm (or xcode), so would it be possible for someone else to check that this passes linux-mac xplat builds? Thanks :)",
       "revId": "4eff831cd52c75c596557ef85a75f3a7d331a011",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72fc3e00_84105004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-24T23:06:00Z",
+      "side": 1,
+      "message": "the cross build still works with this.\n\ni believe the gn change is effectively a no-op and just makes things look more complicated:",
+      "revId": "4eff831cd52c75c596557ef85a75f3a7d331a011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80406730_ac326e89",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-24T23:06:00Z",
+      "side": 1,
+      "message": "This is redundant. In gn files, is_ios does not imply is_mac: https://source.chromium.org/chromium/chromium/src/+/master:build/config/BUILDCONFIG.gn;l\u003d289?q\u003dis_ios%5C%20%3D%20file:%5C.gn\u0026ss\u003dchromium",
+      "revId": "4eff831cd52c75c596557ef85a75f3a7d331a011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
