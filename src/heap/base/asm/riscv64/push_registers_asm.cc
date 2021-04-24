@@ -15,11 +15,13 @@ asm(".global PushAllRegistersAndIterateStack             \n"
     ".hidden PushAllRegistersAndIterateStack             \n"
     "PushAllRegistersAndIterateStack:                    \n"
     // Push all callee-saved registers and save return address.
-    "  addi sp, sp, -96                                  \n"
-    "  sd ra, 88(sp)                                     \n"
-    "  sd s8, 80(sp)                                     \n"
-    "  sd sp, 72(sp)                                     \n"
-    "  sd gp, 64(sp)                                     \n"
+    "  addi sp, sp, -112                                  \n"
+    "  sd ra, 104(sp)                                     \n"
+    "  sd sp, 96(sp)                                     \n"
+    "  sd s11, 88(sp)                                     \n"
+    "  sd s10, 80(sp)                                     \n"
+    "  sd s9, 72(sp)                                     \n"
+    "  sd s8, 64(sp)                                     \n"
     "  sd s7, 56(sp)                                     \n"
     "  sd s6, 48(sp)                                     \n"
     "  sd s5, 40(sp)                                     \n"
@@ -28,18 +30,19 @@ asm(".global PushAllRegistersAndIterateStack             \n"
     "  sd s2, 16(sp)                                     \n"
     "  sd s1,  8(sp)                                     \n"
     "  sd s0,  0(sp)                                     \n"
-    // Maintain frame pointer.
-    "  mv s8, sp                                         \n"
+    // Maintain frame pointer.(fp is s0)
+    "  mv s0, sp                                         \n"
     // Pass 1st parameter (a0) unchanged (Stack*).
     // Pass 2nd parameter (a1) unchanged (StackVisitor*).
-    // Save 3rd parameter (a2; IterateStackCallback).
+    // Save the original 3rd parameter (a2; IterateStackCallback) to a3
     "  mv a3, a2                                         \n"
+    // Pass 3rd parameter as sp (stack pointer).
     "  mv a2, sp                                         \n"
     // Call the callback.
     "  jalr a3                                           \n"
     // Load return address.
-    "  ld ra, 88(sp)                                     \n"
+    "  ld ra, 104(sp)                                     \n"
     // Restore frame pointer.
-    "  ld s8, 80(sp)                                     \n"
-    "  addi sp, sp, 96                                   \n"
+    "  ld s0, 0(sp)                                     \n"
+    "  addi sp, sp, 112                                   \n"
     "  jr ra                                             \n");
