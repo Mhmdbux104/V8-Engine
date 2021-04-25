@@ -16,6 +16,24 @@
       "message": "This ifdef was here because without it we get an unused variable error when not compiled in debug mode (because the DCHECK disappears).",
       "revId": "89af05e756b66b1561264861116b18d559346154",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81efde4e_da770e1b",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2979,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-25T07:58:18Z",
+      "side": 0,
+      "message": "Remove the DCHECK， change it to a normal \u0026\u0026 statement.",
+      "parentUuid": "1cc79ea3_a4983ca3",
+      "revId": "89af05e756b66b1561264861116b18d559346154",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
