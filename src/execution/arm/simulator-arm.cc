@@ -2482,8 +2482,17 @@ void Simulator::DecodeType01(Instruction* instr) {
       }
 
       case RSC: {
-        Format(instr, "rsc'cond's 'rd, 'rn, 'shift_rm");
-        Format(instr, "rsc'cond's 'rd, 'rn, 'imm");
+        // Format(instr, "rsc'cond's 'rd, 'rn, 'shift_rm");
+        // Format(instr, "rsc'cond's 'rd, 'rn, 'imm");
+        alu_out = base::SubWithWraparound(
+            base::SubWithWraparound(shifter_operand, rn_val),
+            (GetCarry() ? 0 : 1));
+        set_register(rd, alu_out);
+        if (instr->HasS()) {
+          SetNZFlags(alu_out);
+          SetCFlag(!BorrowFrom(shifter_operand, rn_val, GetCarry()));
+          SetVFlag(OverflowFrom(alu_out, shifter_operand, rn_val, false));
+        }
         break;
       }
 
