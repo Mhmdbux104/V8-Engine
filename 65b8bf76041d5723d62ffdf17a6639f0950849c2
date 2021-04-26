@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e50d92_ab7b0c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-26T04:54:13Z",
+      "side": 1,
+      "message": "Thanks! Then once that CL lands we could extend this code to get the function.apply() receiver from the feedback vector when not immediately known.",
+      "parentUuid": "9eb0c898_f68afde0",
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09afd03_053f340d",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "You could. I think it\u0027d be easier to test it here, using tricks like doing assertUnoptimized or %TurbofanStaticAssert or !%IsBeingInterpreted that would fail if the optimization hadn\u0027t successesfully been applied.\n\nSimple example relying on inlining of sum_js3, which is only possible with your optimization:\n\n  var sum_js3_got_interpreted \u003d true;\n  function sum_js3(a, b, c) {\n    sum_js3_got_interpreted \u003d %IsBeingInterpreted();\n    return a + b + c;\n  }\n  function foo(val) {\n    return sum_js3.apply(null, [val % 999, val % 999, val]);\n  }\n\n  %PrepareFunctionForOptimization(sum_js3);\n  %PrepareFunctionForOptimization(foo);\n  assertEquals(126, foo(42));\n  assertEquals(126, foo(42));\n  %OptimizeFunctionOnNextCall(foo);\n  assertTrue(sum_js3_got_interpreted);\n  assertEquals(126, foo(42));\n  assertFalse(sum_js3_got_interpreted);\n  assertOptimized(foo);",
       "parentUuid": "d09afd03_053f340d",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021eced2_ffaa061d",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-26T04:54:13Z",
+      "side": 1,
+      "message": "Thanks, this is very useful to know!\nHowever my question was imprecise; I would like not just to check that the function is optimized and not interpreted, but I would like also to verify that the call to JSCallWithArrayLike (or similar) is \"inlined\" as a JSCall loading the arguments from the array. For that probably I should use %ObserveNode, I think.",
+      "parentUuid": "1b3cdd50_18a1c1db",
       "range": {
         "startLine": 7,
         "startChar": 3,

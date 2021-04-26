@@ -147,6 +147,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f46ec4_4db0e5f7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-26T04:54:13Z",
+      "side": 1,
+      "message": "Thanks! I am trying to understand how this works; I see that the feedback is modified by CollectCallFeedback (ic-callable.tq) and that with this code the slot changes from a monomorphic JSFunction into a polymorphic FeedbackCell.\nBut I was unable to write test code that uses this feedback in a Function.prototype.apply and produces a {CheckClosure} node.",
+      "parentUuid": "a4cc8147_72cbda06",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
