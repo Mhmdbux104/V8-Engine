@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce3df5fd_406e6f9c",
+        "filename": "src/base/sanitizer/lsan-page-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-26T15:22:02Z",
+      "side": 1,
+      "message": "Yeah, I think v8-platform.h is an exception already for quite some time.\n\n- At the top of my head: src/base/page-allocator.h was there since at least 2017\n- include/v8config.h is a similar, arguably only for \"config\"-related things.",
+      "parentUuid": "2389b263_c79c274b",
+      "revId": "a8038c7dd4c8fa53e4f71c06bf876fe04dd7def2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05debcc1_10a7fc4a",
         "filename": "src/heap/cppgc/heap-base.cc",
         "patchSetId": 1
