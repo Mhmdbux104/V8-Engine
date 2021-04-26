@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9254b51c_6b2e0538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "This is not about mprotect any more. I think that issue can be closed as Fixed, and we can open a new one for PKU (and reference it here).",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b6ba41da_a9686637",
@@ -18,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2dc5240_34ad5b57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "Thanks, looking good! Just some minor comments.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a5f89bb_35f1a838",
@@ -31,6 +65,91 @@
       "writtenOn": "2021-04-26T17:38:05Z",
       "side": 1,
       "message": "Interestingly, V8_GLIBC_PREREQ(2, 27) evaluted to false on my machine (and thus did not compile with the PKU support code below). In my local sysroot __GLIBC_MINOR_ was set to 17, even though at runtime ldd --version gave me 2.31. I am not sure why my __GLIBC_MINOR_ version is set \"too low\", but since this is an issue on my end, the code here still checks for the correct version number, and I patched my local sysroot to have 31 as __GLIBC_MINOR_.\n\nHowever, I am not sure with which glibc version (at compile time) Chromium/V8 is usually built, and if this means people won\u0027t get PKU support unless building it themselves. Depending on how Chromium/V8 is built, this also means if we check for glibc 2.27 at compile time and thus compile with {pkey_alloc} etc., that this will now require a glibc 2.27 dynamically loaded at runtime (see TODO above). This is more severe, because it could regress real clients.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04b5e98_c295787b",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "Can you put these two functions in an anonymous namespace? They will be moved out anyway, but for now that\u0027s cleaner.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6af457_b4834bd3",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "Can we also \"CHECK_EQ(0, ...)\"? That would be more specific IMO.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753bb5f4_51b1ea16",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "You can make this const and skip the initialization here. This forces us to initialize it in the constructor. The initialization would have to happen in the existing initializer list then.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eeb5b5d_bf7d7319",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "nit: This would be a nice place for an \"auto*\". Additional benefit: It saves a line ;)",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7df07e4_6f985c30",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T17:40:37Z",
+      "side": 1,
+      "message": "I am not sure if we would ever want to address this TODO. Should we just drop it?",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
