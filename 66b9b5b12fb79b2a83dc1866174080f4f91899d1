@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff222e4e_3075bf87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Can you add some description about this CL? What it\u0027s doing, what the motivation is, how complete support is, what is being tested.\nSee https://chromium.googlesource.com/chromium/src/+/master/docs/contributing.md#uploading-a-change-for-review for more information on good commit messages.",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "213e242c_f96955ac",
@@ -32,6 +49,125 @@
       "side": 1,
       "message": "Oh, this was probably the reason to use external references: They automatically get registered with the simulator (in ExternalReference::Create), such that the simulator just calls the C function directly.\nIn that case, please go back to ExternalReference and add a little comment to say that we do this for simulator redirects.",
       "parentUuid": "213e242c_f96955ac",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a081d35_2e8f412f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Wasm changes generally LGTM. Maya, can you take a look at the tests and the d8 changes?",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f328e5ad_da206b42",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "This is another layering violation. The API object should not return an internal object.\nMaya, what would be a good place to put such CTypeInfo -\u003e MachineType translation?",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d679d047_5fc42d7a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 7393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Please also add proper punctuation to these comments.",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334ec0c1_caea2fee",
+        "filename": "src/compiler/wasm-compiler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Please end all comments with a dot. We generally use full sentences with proper punctuation, except for very small in-line comments.\nAlso, it\u0027s \"Wasm\", not \"WASM\".",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc26fcd9_b506b75c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "I guess Maya will take a deeper look at these changes, but can you add a little comment to say why this check is needed?",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a3b898_5617a1f9",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Why this change?",
+      "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4989ec6_4d8243f2",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T13:05:39Z",
+      "side": 1,
+      "message": "Missing punctuation (also below).",
       "revId": "66b9b5b12fb79b2a83dc1866174080f4f91899d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
