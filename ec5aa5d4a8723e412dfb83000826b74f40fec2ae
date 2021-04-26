@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1865192_f0dead90",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "No, a non-specialized version must be defined for specializations to become valid.",
+      "parentUuid": "b9244e7e_61b59433",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b1e2333_fb975cf2",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-23T09:41:32Z",
       "side": 1,
       "message": "Not sure if this adds anything since we have `kind_ \u003d\u003d kSerializedHeapObject` below.\n\nI think this can be turned into\n\n CHECK_IMPLIES(Kind \u003d\u003d RefSerializationKind::kNeverSerialized, kind_ \u003d\u003d kSerializedHeapObject);\n\nTo keep in line with the previous macro. Maybe we can move it up closer to the other IMPLIES macro in line 2236",
+      "range": {
+        "startLine": 2239,
+        "startChar": 10,
+        "endLine": 2240,
+        "endChar": 42
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b06081a_4116f42e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b1e2333_fb975cf2",
       "range": {
         "startLine": 2239,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a99d02e_3ed83a22",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5740b21c_7296105e",
+      "range": {
+        "startLine": 2241,
+        "startChar": 10,
+        "endLine": 2241,
+        "endChar": 11
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f54d734a_9f7675f4",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-04-23T09:41:32Z",
       "side": 1,
       "message": "nit: WDYT about using entry_out here and below?",
+      "range": {
+        "startLine": 2728,
+        "startChar": 6,
+        "endLine": 2728,
+        "endChar": 27
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89b5ebd_f9d32f5e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2728,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "I added the extra local since entry_out would force the ugly \u0026(*entry_out)-\u003evalue syntax below.",
+      "parentUuid": "f54d734a_9f7675f4",
       "range": {
         "startLine": 2728,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a20caa_1d54c39e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2730,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "I removed these specifically because the () hurt readability imo. They imply something special is going on, yet it\u0027s really just `\u0026a-\u003eb` (a standard pattern).",
+      "parentUuid": "b1da396a_d84f9e2b",
+      "range": {
+        "startLine": 2730,
+        "startChar": 18,
+        "endLine": 2730,
+        "endChar": 31
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d679a163_b81bc294",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee70e158_fe45fbf4",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "Nah just a joke, can remove it though ;)",
+      "parentUuid": "d679a163_b81bc294",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 5
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3d26edf_1cd198e2",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-04-23T09:41:32Z",
       "side": 1,
       "message": "nit: move up between HeapNumber and Map to preserve alphabetical order",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 75
+      },
+      "revId": "ec5aa5d4a8723e412dfb83000826b74f40fec2ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77328391_5aed74ff",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:53:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d26edf_1cd198e2",
       "range": {
         "startLine": 130,
         "startChar": 0,
