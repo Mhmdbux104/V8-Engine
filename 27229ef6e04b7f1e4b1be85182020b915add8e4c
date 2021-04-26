@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c897b62e_84867d1c",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-26T10:58:54Z",
+      "side": 1,
+      "message": "If you do:\n  __ SaveRegisters(kCallerSaved); \nhere, and \n  __ RestoreRegisters(kCallerSaved); \nafter CallCFunction, does that help?",
+      "revId": "27229ef6e04b7f1e4b1be85182020b915add8e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
