@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea40111_8abcab51",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-26T13:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b89f0d7d_c6967b36",
+      "range": {
+        "startLine": 16,
+        "startChar": 44,
+        "endLine": 16,
+        "endChar": 57
+      },
+      "revId": "549a5d075b131e140296dd5ca232f196890cc49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d84f8f4_6c7cd189",
