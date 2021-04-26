@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01196a6_b8ed0596",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-26T15:21:29Z",
+      "side": 1,
+      "message": "As you have apparently figured out by now: if you simply run `git cl upload` again on an existing local git branch, it\u0027ll upload a new patch set to the existing codereview issue. \n\nIf you do fancy things with your local branches (or work across several computers), you can use `git cl issue 0` to reset a branch\u0027s associated codereview issue (so `git cl upload` will create a new issue, as happened here), or `git cl issue 2784696` to associate a fresh branch with an existing issue. Needing to use `git cl issue` is very rare in my experience; usually `git cl upload` just does the right thing.",
+      "revId": "77bb7f8a0f2a7aab4dff2547521c4d5df26374ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
