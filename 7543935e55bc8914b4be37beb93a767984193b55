@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9899d3_8e41067e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-26T15:34:27Z",
+      "side": 1,
+      "message": "lgtm % lsan for non-caged heap.",
+      "revId": "7543935e55bc8914b4be37beb93a767984193b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77613ae1_fca3f964",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-26T15:34:27Z",
+      "side": 1,
+      "message": "I think we should have lsan support even without caged heap.\nUnfortunately that means 4 distinct cases, but I think it\u0027s needed.\n\nYou could add a PageAllocator* field to HeapBase that would hold either platform_-\u003eGetPageAllocator() or lsan_page_allocator_.get() and then use that field to initialize page_backend_. That would make it 2 separate #if blocks instead of nested blocks, but I\u0027m not sure how much more readable it will be.",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 69
+      },
+      "revId": "7543935e55bc8914b4be37beb93a767984193b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52577921_55bd53e5",
+        "filename": "test/unittests/heap/cppgc/sanitizer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-26T15:34:27Z",
+      "side": 1,
+      "message": "TestWithHeap has a GetAllocationHandle method. You don\u0027t need \"GetHeap()-\u003e\".",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "7543935e55bc8914b4be37beb93a767984193b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
