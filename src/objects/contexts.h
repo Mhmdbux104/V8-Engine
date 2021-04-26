@@ -652,6 +652,7 @@ class NativeContext : public Context {
   // TODO(neis): Move some stuff from Context here.
 
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntry(Isolate* isolate);
 
   // [microtask_queue]: pointer to the MicrotaskQueue object.
   DECL_GETTER(microtask_queue, MicrotaskQueue*)
