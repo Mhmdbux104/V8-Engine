@@ -16,6 +16,23 @@
       "message": "Could you take a look, Clemens? 😊\nExecuting on a machine with HW support for PKUs shows 1 for t:V8.WasmMemoryProtectionKeysSupport when running with --dump-counters, so the behavior looks good on that machine (we don\u0027t have bots with PKU support, do we?)",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5f89bb_35f1a838",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-26T17:38:05Z",
+      "side": 1,
+      "message": "Interestingly, V8_GLIBC_PREREQ(2, 27) evaluted to false on my machine (and thus did not compile with the PKU support code below). In my local sysroot __GLIBC_MINOR_ was set to 17, even though at runtime ldd --version gave me 2.31. I am not sure why my __GLIBC_MINOR_ version is set \"too low\", but since this is an issue on my end, the code here still checks for the correct version number, and I patched my local sysroot to have 31 as __GLIBC_MINOR_.\n\nHowever, I am not sure with which glibc version (at compile time) Chromium/V8 is usually built, and if this means people won\u0027t get PKU support unless building it themselves. Depending on how Chromium/V8 is built, this also means if we check for glibc 2.27 at compile time and thus compile with {pkey_alloc} etc., that this will now require a glibc 2.27 dynamically loaded at runtime (see TODO above). This is more severe, because it could regress real clients.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
