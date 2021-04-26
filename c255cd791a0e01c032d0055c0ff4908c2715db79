@@ -87,6 +87,24 @@
       "parentUuid": "23fa6a27_5ab766e5",
       "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f970f026_ade41d56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509863
+      },
+      "writtenOn": "2021-04-26T15:09:17Z",
+      "side": 1,
+      "message": "\u003e (It works fine if you do `python2 ./configure`, which is NodeJS\u0027s workaround for this at the moment, but then we don\u0027t find Python 3 errors!)\n\n Minor correction -- The actual workaround is:\n\n`python2 ./configure.py`. (Note the `.py` -- that is a different file.)\n\n(`configure` is a shell script that then runs `configure.py`. Running `configure.py` directly skips the validation in `configure` that tries to enforce Python 3. NodeJS\u0027s CI uses `python2 ./configure.py` to set up the Makefile to use Python 2.)",
+      "parentUuid": "69cfff68_a780dede",
+      "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
