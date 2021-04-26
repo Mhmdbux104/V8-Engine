@@ -28,7 +28,6 @@
 // Flags: --allow-natives-syntax
 // Flags: --concurrent-recompilation --block-concurrent-recompilation
 // Flags: --nostress-opt --no-always-opt
-// Flags: --no-turboprop
 // Flags: --no-concurrent-inlining
 // Flags: --no-turbo-concurrent-get-property-access-info
 
