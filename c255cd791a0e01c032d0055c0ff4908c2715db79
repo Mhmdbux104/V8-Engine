@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "08e03378_693feaf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1509863
+      },
+      "writtenOn": "2021-04-26T13:59:03Z",
+      "side": 1,
+      "message": "Sure, commit message updated. (Good to know about the tracking bug!)",
+      "parentUuid": "2fae696f_147c6f2e",
+      "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "beb1fed8_362b4d56",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "Hey, is this script called anywhere by node.js infrastructure? We use MB in V8 to map our bots to their compile configs. But any P2-\u003e3 changes are welcome!",
       "parentUuid": "beb1fed8_362b4d56",
+      "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69cfff68_a780dede",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509863
+      },
+      "writtenOn": "2021-04-26T13:59:03Z",
+      "side": 1,
+      "message": "\u003e is this script called anywhere by node.js infrastructure?\n\nYep, `mb.py` is indirectly called during the V8 tests at NodeJS.\n\nFrom a tester\u0027s perspective, steps to reproduce any Python 2-specific errors would be:\n- Clone https://github.com/nodejs/node\n- cd into the repo and do `python3 ./configure`\n- Do `make test-v8`\n\n(It works fine if you do `python2 ./configure`, which is NodeJS\u0027s workaround for this at the moment, but then we don\u0027t find Python 3 errors!)\n\nFrom a NodeJS maintainer\u0027s perspective, this Makefile target `test-v8` is apparently run as part of a `node-test-commit-v8-linux` CI job, which is run during any pull requests of new V8 versions into NodeJS.\nReal example:\n- https://github.com/nodejs/node/pull/38333#issuecomment-824180062\n\nBut I suppose from a V8 maintainer\u0027s perspective, looking at NodeJS\u0027s scripts more closely to zero in on a minimal reproducer, `mb.py` is run by V8\u0027s `tools/dev/v8gen.py`:\n- https://github.com/nodejs/node/blob/v16.0.0/tools/make-v8.sh#L40\n\nExample error output, from doing `make test-v8` at the NodeJS repo:\n\n```\n[...]\n+ PATH\u003d[...] tools/dev/v8gen.py x64.release --no-goma\nTraceback (most recent call last):\n  File \"/home/[user]/node/deps/v8/tools/dev/v8gen.py\", line 57, in \u003cmodule\u003e\n    import mb\n  File \"/home/[user]/node/deps/v8/tools/mb/mb.py\", line 30, in \u003cmodule\u003e\n    import urllib2\nModuleNotFoundError: No module named \u0027urllib2\u0027\nmake: *** [Makefile:277: v8] Error 1\n```",
+      "parentUuid": "23fa6a27_5ab766e5",
       "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
