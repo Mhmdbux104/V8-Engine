@@ -763,6 +763,12 @@
 }],  # 'arch == mips64el or arch == mips64'
 
 ##############################################################################
+['arch == mips64el or arch == mipsel', {
+  # Mips unsupport sparkplug now.
+  'regress/regress-1132': [SKIP],
+}], #'arch == mips64el or arch == mipsel'
+
+##############################################################################
 ['arch == riscv64', {
 
   # Slow tests which times out in debug mode.
