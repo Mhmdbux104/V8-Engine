@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f641857_1dd3b218",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-26T19:08:22Z",
+      "side": 1,
+      "message": "Indeed, that needs to be supported.\n\nAdded a page_allocator() getter that returns the proper PageAllocator.",
+      "parentUuid": "77613ae1_fca3f964",
+      "range": {
+        "startLine": 76,
+        "startChar": 40,
+        "endLine": 76,
+        "endChar": 69
+      },
+      "revId": "7543935e55bc8914b4be37beb93a767984193b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52577921_55bd53e5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-26T15:34:27Z",
       "side": 1,
       "message": "TestWithHeap has a GetAllocationHandle method. You don\u0027t need \"GetHeap()-\u003e\".",
+      "range": {
+        "startLine": 28,
+        "startChar": 39,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "7543935e55bc8914b4be37beb93a767984193b55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca5b408_049ca8f2",
+        "filename": "test/unittests/heap/cppgc/sanitizer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-26T19:08:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52577921_55bd53e5",
       "range": {
         "startLine": 28,
         "startChar": 39,
