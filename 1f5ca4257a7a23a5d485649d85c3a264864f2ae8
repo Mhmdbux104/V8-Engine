@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d681c47b_aed23479",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:07:43Z",
+      "side": 1,
+      "message": "Yep I did check callsites, and skipping it at setup is fine because callsites have to take the protector themselves anyways (it will be added to compilation deps).",
+      "parentUuid": "0b005368_093fdff0",
+      "range": {
+        "startLine": 1310,
+        "startChar": 41,
+        "endLine": 1310,
+        "endChar": 75
+      },
+      "revId": "1f5ca4257a7a23a5d485649d85c3a264864f2ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24b1510d_d5e1d6cf",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-04-22T13:44:23Z",
       "side": 1,
       "message": "Why are we adding the \"OrObject\" here?",
+      "range": {
+        "startLine": 1316,
+        "startChar": 24,
+        "endLine": 1316,
+        "endChar": 32
+      },
+      "revId": "1f5ca4257a7a23a5d485649d85c3a264864f2ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913ca17e_af1970b0",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-26T05:07:43Z",
+      "side": 1,
+      "message": "The broker doesn\u0027t distinguish between array/object prototypes. That\u0027s fine for our purposes since we just checked the instance type above in L1315.",
+      "parentUuid": "24b1510d_d5e1d6cf",
       "range": {
         "startLine": 1316,
         "startChar": 24,
