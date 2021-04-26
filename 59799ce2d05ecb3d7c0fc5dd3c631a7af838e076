@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nNot sure why GCMole is complaining about test/cctest/test-api.cc (which wasn\u0027t touched in this CL), but it looks like it\u0027s making a valid point...",
       "revId": "59799ce2d05ecb3d7c0fc5dd3c631a7af838e076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf29b632_7eaaed72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-26T12:58:45Z",
+      "side": 1,
+      "message": "Fixed the issue, but it is indeed strange that GCMole couldn\u0027t see it before.",
+      "parentUuid": "e7ee4319_a3aa7cfd",
+      "revId": "59799ce2d05ecb3d7c0fc5dd3c631a7af838e076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
