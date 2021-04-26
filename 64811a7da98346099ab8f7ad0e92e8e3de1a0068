@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39473a1b_15f91658",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-26T20:09:21Z",
+      "side": 1,
+      "message": "LGTM from my side, adding Michael to rubber stamp it",
+      "revId": "64811a7da98346099ab8f7ad0e92e8e3de1a0068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
