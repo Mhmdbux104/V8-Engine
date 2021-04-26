@@ -4,9 +4,8 @@
 
 #include "third_party/google_benchmark/src/include/benchmark/benchmark.h"
 
-static void BM_Empty(benchmark::State& state) {
-  for (auto _ : state) {
-  }
-}
-// Register the function as a benchmark
+static void BM_Empty(benchmark::State&) {}
+
+// Register the function as a benchmark. The empty benchmark ensures that the
+// framework compiles and links as expected.
 BENCHMARK(BM_Empty);
