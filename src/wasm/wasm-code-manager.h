@@ -843,13 +843,15 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   explicit WasmCodeManager(size_t max_committed);
   WasmCodeManager(const WasmCodeManager&) = delete;
   WasmCodeManager& operator=(const WasmCodeManager&) = delete;
+  ~WasmCodeManager();
 
-#ifdef DEBUG
-  ~WasmCodeManager() {
-    // No more committed code space.
-    DCHECK_EQ(0, total_committed_code_space_.load());
-  }
-#endif
+  // Sentinel value if there is no PKU support or allocation of a key failed.
+  // This is also the return value on an error of pkey_alloc() and has the
+  // benefit that calling pkey_mprotect() with -1 behaves the same as regular
+  // mprotect().
+  // TODO(clemensb): Move to base/platform/platform.h {OS} (lower-level
+  // functions) and {base::PageAllocator} (exported API).
+  static constexpr int kNoMemoryProtectionKey = -1;
 
 #if defined(V8_OS_WIN64)
   bool CanRegisterUnwindInfoForNonABICompliantCodeRange() const;
@@ -904,6 +906,8 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   // currently committed space plus 50% of the available code space on creation
   // and updated after each GC.
   std::atomic<size_t> critical_committed_code_space_;
+
+  int memory_protection_key_{kNoMemoryProtectionKey};
 
   mutable base::Mutex native_modules_mutex_;
 
