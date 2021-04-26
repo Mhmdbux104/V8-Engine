@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78369fc_4e3be83e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-04-26T08:39:13Z",
+      "side": 1,
+      "message": "FWIW, I’ve filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d11693 to follow up on the issue that v8::RegExp::GetSource doesn’t escape the slash.",
+      "revId": "50be01b2b8654cde68ee6b1497a6f62f9eceea7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
