@@ -18971,6 +18971,11 @@ TEST(RegExp) {
   CHECK_EQ(v8::RegExp::kGlobal | v8::RegExp::kMultiline,
            static_cast<int>(re->GetFlags()));
 
+  re = CompileRun("RegExp('foo/bar')").As<v8::RegExp>();
+  CHECK(
+      re->GetSource()->Equals(context.local(), v8_str("foo\\/bar")).FromJust());
+  CHECK_EQ(v8::RegExp::kNone, re->GetFlags());
+
   // Override the RegExp constructor and check the API constructor
   // still works.
   CompileRun("RegExp = function() {}");
