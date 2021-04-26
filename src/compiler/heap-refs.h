@@ -78,7 +78,7 @@ enum class RefSerializationKind {
 };
 
 // This list is sorted such that subtypes appear before their supertypes.
-// DO NOT VIOLATE THIS PROPERTY!
+// PULEASE DO NOT VIOLATE THIS PROPERTY!
 #define HEAP_BROKER_OBJECT_LIST(V)                                        \
   /* Subtypes of JSObject */                                              \
   V(JSArray, RefSerializationKind::kSerialized)                           \
@@ -117,10 +117,9 @@ enum class RefSerializationKind {
   V(DescriptorArray, RefSerializationKind::kNeverSerialized)              \
   V(FeedbackCell, RefSerializationKind::kNeverSerialized)                 \
   V(FeedbackVector, RefSerializationKind::kNeverSerialized)               \
-  V(FixedArrayBase, RefSerializationKind::kSerialized)                    \
+  V(FixedArrayBase, RefSerializationKind::kBackgroundSerialized)          \
   V(FunctionTemplateInfo, RefSerializationKind::kNeverSerialized)         \
   V(HeapNumber, RefSerializationKind::kPossiblyBackgroundSerialized)      \
-  V(JSReceiver, RefSerializationKind::kSerialized)                        \
   V(Map, RefSerializationKind::kBackgroundSerialized)                     \
   V(Name, RefSerializationKind::kNeverSerialized)                         \
   V(PropertyCell, RefSerializationKind::kBackgroundSerialized)            \
@@ -128,8 +127,9 @@ enum class RefSerializationKind {
   V(SharedFunctionInfo, RefSerializationKind::kNeverSerialized)           \
   V(SourceTextModule, RefSerializationKind::kSerialized)                  \
   V(TemplateObjectDescription, RefSerializationKind::kNeverSerialized)    \
+  V(JSReceiver, RefSerializationKind::kBackgroundSerialized)              \
   /* Subtypes of Object */                                                \
-  V(HeapObject, RefSerializationKind::kSerialized)
+  V(HeapObject, RefSerializationKind::kBackgroundSerialized)
 
 class CompilationDependencies;
 struct FeedbackSource;
