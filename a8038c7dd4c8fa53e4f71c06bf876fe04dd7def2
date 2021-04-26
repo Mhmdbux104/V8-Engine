@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2389b263_c79c274b",
+        "filename": "src/base/sanitizer/lsan-page-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T15:11:27Z",
+      "side": 1,
+      "message": "Hm, I see that including v8-platform.h is explicitly allowed by DEPS, but it still confuses me. I always thought of src/base as stuff that is totally independent of V8. Is that not the case?",
+      "parentUuid": "abccf8b7_ec1f1089",
+      "revId": "a8038c7dd4c8fa53e4f71c06bf876fe04dd7def2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05debcc1_10a7fc4a",
         "filename": "src/heap/cppgc/heap-base.cc",
         "patchSetId": 1
