@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d8773b_289d51f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2021-04-26T22:40:37Z",
+      "side": 1,
+      "message": "Ah, nice. I wasn\u0027t quite sure of the relationship between JSFunction and Callable. Looks like a good change. 😊",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
