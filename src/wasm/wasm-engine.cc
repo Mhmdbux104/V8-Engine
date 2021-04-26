@@ -954,6 +954,23 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
   DCHECK_EQ(0, isolates_.count(isolate));
   isolates_.emplace(isolate, std::make_unique<IsolateInfo>(isolate));
 
+  // Record memory protection key support.
+  Histogram* histogram =
+      isolate->counters()->wasm_memory_protection_keys_support();
+  if (code_manager()->memory_protection_key_ !=
+      WasmCodeManager::kNoMemoryProtectionKey) {
+    histogram->AddSample(1);
+  } else {
+    // TODO(dlehmann): Be more specfic why allocating the protection key failed.
+    // We could discern different errno values after {pkey_alloc()} failed, e.g.
+    // 1 == EINVAL
+    // 2 == ENOSPC
+    // 3 == ENOSYS
+    // See manpages and glibc manual (authorative source):
+    // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
+    histogram->AddSample(0);
+  }
+
   // Install sampling GC callback.
   // TODO(v8:7424): For now we sample module sizes in a GC callback. This will
   // bias samples towards apps with high memory pressure. We should switch to
