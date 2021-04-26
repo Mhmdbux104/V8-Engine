@@ -174,6 +174,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b5e1d22_0dc6bfc5",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-26T17:49:04Z",
+      "side": 1,
+      "message": "This is the current upstream behaviour --- You can reproduce this with the following script:\n\n```\nclass C {\n  constructor(O) { return O; }\n}\n\nclass B extends C { #X }\n\nnew B(new B);\n```\n\nIt\u0027s reported statically in Parser::CreatePrivateNameVariable(), but it can also occur at runtime in cases like that above.\n\nI do agree the name is weird, but I\u0027d prefer to change the message to something better in a separate patch if possible",
+      "parentUuid": "a53ea7b8_97eeeaa5",
+      "range": {
+        "startLine": 520,
+        "startChar": 0,
+        "endLine": 526,
+        "endChar": 3
+      },
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2032b19_30c4e0f8",
         "filename": "test/js-perf-test/ClassFields/define-private-field.js",
         "patchSetId": 4
