@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fae696f_147c6f2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-26T12:22:22Z",
+      "side": 1,
+      "message": "nit: Please associate bug https://crbug.com/v8/9871 i.e. add a line here:\n\nBug: v8:9871",
+      "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "beb1fed8_362b4d56",
@@ -14,6 +31,24 @@
       "writtenOn": "2021-04-23T23:21:53Z",
       "side": 1,
       "message": "Hi folks. This is my first try with contributing to V8.\n\nI am submitting this patch, because NodeJS is moving away from Python 2, but it has became apparent that some parts of V8\u0027s code-base are not ready for Python 3. I would like to help ensure NodeJS (and therefore to some extent V8) is ready for Python 3.\n\nIn that vein, I am trying to find parts of V8 that prevent NodeJS from running its V8 test suite with Python 3. That seems to be the last remaining area of V8 that requires Python 2, from a NodeJS contributor\u0027s perspective.\n\nThank you for any feedback or review. I intend to submit more of these patches in the future if this goes well, but I wanted to start small.\n\n(P.S.: I am willing to try and do more of these Python 3 fixes together in one set, if reviewers prefer that over multiple smaller, separate review requests.)",
+      "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fa6a27_5ab766e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-26T12:22:22Z",
+      "side": 1,
+      "message": "Hey, is this script called anywhere by node.js infrastructure? We use MB in V8 to map our bots to their compile configs. But any P2-\u003e3 changes are welcome!",
+      "parentUuid": "beb1fed8_362b4d56",
       "revId": "c255cd791a0e01c032d0055c0ff4908c2715db79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
