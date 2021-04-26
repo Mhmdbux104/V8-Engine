@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a2f6a6_3568f972",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-26T09:14:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d15f0e8_84d3303e",
+      "revId": "83b76975fe566aafedab6602cb9a8a90c15e022c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adb82c52_a692fe74",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-04-26T07:16:17Z",
       "side": 1,
       "message": "Could this be moved into LowerToMachineSchedule? Looks like all callsites use the same logic deriving mask_array_index from poison_level.",
+      "revId": "83b76975fe566aafedab6602cb9a8a90c15e022c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab9b47d_5dc31a1b",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2022,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-26T09:14:41Z",
+      "side": 1,
+      "message": "I had to also move it for LinearizeEffectControl, but I do think that\u0027s a bit cleaner so done.",
+      "parentUuid": "adb82c52_a692fe74",
       "revId": "83b76975fe566aafedab6602cb9a8a90c15e022c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
