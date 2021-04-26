@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbe06f25_61783b5b",
+        "filename": "src/base/sanitizer/lsan-page-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-26T15:31:14Z",
+      "side": 1,
+      "message": "fwiw, not saying that this is ideal; merely observing the current state :) \n\nIt\u0027s actually already problematic sometimes as v8-platform.h requires a forward define of Isolate.\n\nFor the concrete use case of cppgc it\u0027s okay as platforms are right now shared. (This was a requirement: cppgc should run with a V8 platform.)\n\nI think I would accept it for sake of avoiding code duplication, as otherwise also BoundedPageAllocator and PageAllocator would need to go.",
+      "parentUuid": "ce3df5fd_406e6f9c",
+      "revId": "a8038c7dd4c8fa53e4f71c06bf876fe04dd7def2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "05debcc1_10a7fc4a",
         "filename": "src/heap/cppgc/heap-base.cc",
         "patchSetId": 1
