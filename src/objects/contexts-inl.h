@@ -251,6 +251,13 @@ void NativeContext::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kMicrotaskQueueOffset, isolate);
 }
 
+inline void NativeContext::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kMicrotaskQueueOffset));
+#endif
+}
+
 void NativeContext::set_microtask_queue(Isolate* isolate,
                                         MicrotaskQueue* microtask_queue) {
   WriteExternalPointerField(kMicrotaskQueueOffset, isolate,
