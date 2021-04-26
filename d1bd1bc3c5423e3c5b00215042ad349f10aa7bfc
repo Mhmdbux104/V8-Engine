@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cdc254_c2c26b02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-26T10:23:33Z",
+      "side": 1,
+      "message": "Hello, everyone 👋👋👋\n\nInstead of cleaning up the reviewer mess, let me just land the CL :) ",
+      "revId": "d1bd1bc3c5423e3c5b00215042ad349f10aa7bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
