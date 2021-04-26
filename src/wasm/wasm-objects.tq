@@ -109,12 +109,20 @@ extern class WasmTypeInfo extends Foreign {
   subtypes: ArrayList;
 }
 
-@generateCppClass
-extern class WasmStruct extends HeapObject {
+// WasmJSObject corresponds to Wasm objects that are also objects in
+// the JS sense.
+@abstract
+extern class WasmJSObject extends JSReceiver {
 }
 
 @generateCppClass
-extern class WasmArray extends HeapObject {
+@highestInstanceTypeWithinParentClassRange
+extern class WasmStruct extends WasmJSObject {
+}
+
+@generateCppClass
+@lowestInstanceTypeWithinParentClassRange
+extern class WasmArray extends WasmJSObject {
   length: uint32;
 
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
