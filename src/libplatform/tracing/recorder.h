@@ -9,7 +9,7 @@
 
 #include "include/libplatform/v8-tracing.h"
 
-#ifdef V8_OS_MACOSX
+#if V8_OS_MACOSX && !V8_OS_IOS
 #if !defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
 #error V8_ENABLE_SYSTEM_INSTRUMENTATION is not defined
 #endif
@@ -33,9 +33,9 @@ namespace platform {
 namespace tracing {
 
 // This class serves as a base class for emitting events to system event
-// controllers: ETW for Windows, Signposts on Mac (to be implemented). It is
-// enabled by turning on both the ENABLE_SYSTEM_INSTRUMENTATION build flag and
-// the --enable-system-instrumentation command line flag. When enabled, it is
+// controllers: ETW for Windows, Signposts on Mac. It is enabled by turning on
+// both the ENABLE_SYSTEM_INSTRUMENTATION build flag and the
+// --enable-system-instrumentation command line flag. When enabled, it is
 // called from within SystemInstrumentationTraceWriter and replaces the
 // JSONTraceWriter for event-tracing.
 class V8_PLATFORM_EXPORT Recorder {
@@ -49,7 +49,7 @@ class V8_PLATFORM_EXPORT Recorder {
   void AddEvent(TraceObject* trace_event);
 
  private:
-#ifdef V8_OS_MACOSX
+#if V8_OS_MACOSX && !V8_OS_IOS
   os_log_t v8Provider;
 #endif
 };
@@ -58,7 +58,7 @@ class V8_PLATFORM_EXPORT Recorder {
 }  // namespace platform
 }  // namespace v8
 
-#ifdef V8_OS_MACOSX
+#if V8_OS_MACOSX && !V8_OS_IOS
 #pragma clang diagnostic pop
 #endif
 
