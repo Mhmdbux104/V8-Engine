@@ -16,6 +16,23 @@
       "message": "Thanks for the review!",
       "revId": "6834b57b9ae01dab06e38aa282d6ed8844cec6f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5db6f9_165f2f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509863
+      },
+      "writtenOn": "2021-04-26T14:23:35Z",
+      "side": 1,
+      "message": "If I understand the process correctly, I can submit this to the Commit Queue now?\n\nIn case I\u0027m not understanding the etiquette, and to give more time for reviewers to comment on this if needed, I\u0027ll wait until this afternoon to submit this.\n\n(I\u0027m planning to set the Auto-Submit flag to +1, but it looks like that will put it on the Commit Queue right away, since this change has Code-Review +1 already).\n\nThanks again!",
+      "revId": "6834b57b9ae01dab06e38aa282d6ed8844cec6f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
