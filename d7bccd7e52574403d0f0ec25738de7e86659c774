@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83e35dc_9dee55ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-26T15:17:50Z",
+      "side": 1,
+      "message": "Quick note on using codereview effectively: you can reply to comments. For the most common situation, which is having taken care of a comment that suggested a change, simply click DONE under a comment to auto-generate a reply saying \"Done.\" If you have more to say, click the REPLY button to show a text field; when done, click SAVE. Saved replies are drafts which you can still edit. When you\u0027re happy, click the blue REPLY button at the top of the page to publish your draft comments/replies. Comment conversations also have a tracking bit \"resolved\" to indicate whether they are resolved, which helps both you and your reviewer(s) maintain an overview of the state of the CL (e.g. for the comment about enforcing validation requirements, you could type a custom reply like \"still working on this\" and leave it unresolved).",
+      "revId": "d7bccd7e52574403d0f0ec25738de7e86659c774",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
