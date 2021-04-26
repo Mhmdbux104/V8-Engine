@@ -50,6 +50,23 @@
       "message": "Oops just noticed I wasn\u0027t reviewer ;)",
       "revId": "a5ce3eff8148c2761f8f4bbf4c2ca323fe777bfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83ddc44_b4001753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-04-26T09:06:39Z",
+      "side": 1,
+      "message": "LGTM thanks for the cleanup!",
+      "revId": "a5ce3eff8148c2761f8f4bbf4c2ca323fe777bfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
