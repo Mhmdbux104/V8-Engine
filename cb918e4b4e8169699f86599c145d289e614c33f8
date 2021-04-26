@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cb74df_6e1d29b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-04-26T07:58:44Z",
+      "side": 1,
+      "message": "I am a bit confused. The test you are skipping is unrelated to Sparkplug.\n\nMaybe you want to skip debugger/regress/regress-crbug-1199681? Just guessing because I added this test and it is only working with Sparkplug enabled and should be skipped for other architectures. If this is the case, I already uploaded a CL to fix the issue (https://crrev.com/c/2850635).\n\nIf there are other reasons you want to skip the test added with this CL, please briefly explain why.",
+      "revId": "cb918e4b4e8169699f86599c145d289e614c33f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
