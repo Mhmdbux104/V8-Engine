@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "250f40e3_d8dbd7be",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-26T13:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d84f8f4_6c7cd189",
+      "range": {
+        "startLine": 772,
+        "startChar": 0,
+        "endLine": 775,
+        "endChar": 7
+      },
+      "revId": "549a5d075b131e140296dd5ca232f196890cc49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db10bf3a_788b50cf",
@@ -84,6 +108,30 @@
       "writtenOn": "2021-04-26T08:00:00Z",
       "side": 1,
       "message": "I expect no change in this file.",
+      "range": {
+        "startLine": 263,
+        "startChar": 2,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "549a5d075b131e140296dd5ca232f196890cc49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baef15f6_a9a3f5e6",
+        "filename": "generated/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-26T13:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db10bf3a_788b50cf",
       "range": {
         "startLine": 263,
         "startChar": 2,
