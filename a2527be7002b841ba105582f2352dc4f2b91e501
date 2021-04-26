@@ -16,6 +16,24 @@
       "message": "PTAL",
       "revId": "a2527be7002b841ba105582f2352dc4f2b91e501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cceee269_0259fa21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1498403
+      },
+      "writtenOn": "2021-04-26T18:59:45Z",
+      "side": 1,
+      "message": "LGTM. Thanks again for cleaning up my messes here. 😞\n\nI also tracked down some related \"correctness\" issues while looking into this.\n\nOne I\u0027m a bit unsure about: currently `RunContextPromiseHookResolve(promise)` is triggered in `FulfillPromise` and `RejectPromise` macros, which results in a promise always having _one_ resolve event. However, in the _native_ promise hook interface, it is triggered in `ResolvePromise` which actually will produce _multiple_ resolve events for the same promise, in some cases. I\u0027m unsure if the \"correct\" thing to do here would be to make context promise hooks behave more like the native one or the other way around. To _me_ it seems like only triggering resolve _once_ is the more correct thing. This only impacts awaiting a thenable, as far as I can tell. You can reproduce it with:\n\n  async function main () {\n    await { then (cb) { cb() } };\n  }\n  main();\n\nThe other is that `Runtime_AwaitPromisesInitOld` should be using `RunPromiseHook(...)` rather than `RunAllPromiseHooks(...)` as the corresponding context init for that is happening in the generated code. If both hooks are used at the same time it would duplicate the init event.",
+      "parentUuid": "7df17260_c31380c4",
+      "revId": "a2527be7002b841ba105582f2352dc4f2b91e501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
