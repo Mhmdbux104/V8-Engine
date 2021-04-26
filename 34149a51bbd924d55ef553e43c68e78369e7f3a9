@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "34149a51bbd924d55ef553e43c68e78369e7f3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2adf21a6_09b14fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368273
+      },
+      "writtenOn": "2021-04-26T08:45:21Z",
+      "side": 1,
+      "message": "Unfortunately, I\u0027m not a v8 contributor and can not +1 on this change.",
+      "revId": "34149a51bbd924d55ef553e43c68e78369e7f3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
