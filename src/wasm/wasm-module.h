@@ -166,11 +166,17 @@ enum class WasmCompilationHintTier : uint8_t {
   kOptimized = 2,
 };
 
+enum class WasmCompilationHintSimdWidth : uint8_t {
+  kDefault = 0,
+  kWiden = 1,
+};
+
 // Static representation of a wasm compilation hint
 struct WasmCompilationHint {
   WasmCompilationHintStrategy strategy;
   WasmCompilationHintTier baseline_tier;
   WasmCompilationHintTier top_tier;
+  WasmCompilationHintSimdWidth simd_width;
 };
 
 enum ModuleOrigin : uint8_t {
@@ -344,6 +350,8 @@ struct V8_EXPORT_PRIVATE WasmModule {
   // Asm.js source position information. Only available for modules compiled
   // from asm.js.
   std::unique_ptr<AsmJsOffsetInformation> asm_js_offset_information;
+
+  int vector_width_global_index = -1;
 
   explicit WasmModule(std::unique_ptr<Zone> signature_zone = nullptr);
   WasmModule(const WasmModule&) = delete;
