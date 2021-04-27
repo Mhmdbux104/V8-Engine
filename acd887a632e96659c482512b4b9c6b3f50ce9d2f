@@ -158,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7804b6e3_abafca33",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T12:31:57Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of the implicit context passing either :P.\nIt\u0027s maybe ok to rely on the load elimination of the native context if we have a comment in NativeContextSlot (then again, adding this param explicitly doesn\u0027t seem so bad).\nAnd I\u0027d probably be fine with passing ctx along everywhere if needed (Will feel a lot more like using the Canvas in JS https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API/Tutorial/Drawing_text) 😜.",
+      "parentUuid": "bb943631_7967ddb8",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6f47fdf_6bbe8f23",
