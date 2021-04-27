@@ -11,6 +11,7 @@
 #include <atomic>
 
 #include "src/base/build_config.h"
+#include "src/base/sanitizer/asan.h"
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 
