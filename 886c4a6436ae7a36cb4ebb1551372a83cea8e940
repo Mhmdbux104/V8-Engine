@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d4a7f6_4b8aef9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-04-27T14:50:42Z",
+      "side": 1,
+      "message": "Hi Ulan \u0026 Dominik, the CODE_LO_SPACE check is fixed. I added a comment in test-factory.cc to explain the problem. Could you please take a look at the CL again? Thanks!",
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba4fba4_6a18c87c",
+        "filename": "test/cctest/test-factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-04-27T14:50:42Z",
+      "side": 1,
+      "message": "When enabling TPH, Heap::MaxRegularHeapObjectSize with kCode will not call MemoryChunkLayout::MaxRegularCodeObjectSize() to get the code object size threshold. Instead, it returns kMaxRegularHeapObjectSize directly, which is usually different (larger) than the value MemoryChunkLayout::MaxRegularCodeObjectSize.\n\nSo it is able to ensure TPH will allocate into large code space by calling the correct bottleneck function (Heap::MaxRegularHeapObjectSize) here.\n\nSame as the tests in test-heap.cc.",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
