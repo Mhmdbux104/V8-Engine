@@ -21,6 +21,7 @@
 
 // TODO(gc): There is one more include to remove in order to no longer
 // leak heap internals to users of this interface!
+#include "src/base/sanitizer/msan.h"
 #include "src/execution/isolate-data.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-object-registry.h"
@@ -45,7 +46,6 @@
 #include "src/objects/slots-inl.h"
 #include "src/objects/struct-inl.h"
 #include "src/profiler/heap-profiler.h"
-#include "src/sanitizer/msan.h"
 #include "src/strings/string-hasher.h"
 #include "src/zone/zone-list-inl.h"
 
