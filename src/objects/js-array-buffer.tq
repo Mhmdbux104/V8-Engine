@@ -13,7 +13,7 @@ bitfield struct JSArrayBufferFlags extends uint32 {
 @generateCppClass
 extern class JSArrayBuffer extends JSObject {
   byte_length: uintptr;
-  backing_store: ExternalPointer;
+  backing_store: RawPtr;
   extension: RawPtr;
   bit_field: JSArrayBufferFlags;
   // Pads header size to be a multiple of kTaggedSize.
@@ -44,7 +44,7 @@ extern class JSArrayBufferView extends JSObject {
 @generateCppClass
 extern class JSTypedArray extends JSArrayBufferView {
   length: uintptr;
-  external_pointer: ExternalPointer;
+  external_pointer: RawPtr;
   base_pointer: ByteArray|Smi;
 }
 
