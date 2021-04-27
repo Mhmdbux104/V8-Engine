@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47653e47_c3299e80",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-27T15:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc48c0b_c924c8c6",
+      "range": {
+        "startLine": 1097,
+        "startChar": 20,
+        "endLine": 1097,
+        "endChar": 23
+      },
+      "revId": "75cf3462b9e551b63166da24b2054cc4bacacdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a71787_d7a21f98",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-04-27T13:17:03Z",
       "side": 1,
       "message": "We could add a little note that {val} is a JS double, so it will only have 53 bits of precision.",
+      "revId": "75cf3462b9e551b63166da24b2054cc4bacacdc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d2a1d2_24d48527",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-04-27T15:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a71787_d7a21f98",
       "revId": "75cf3462b9e551b63166da24b2054cc4bacacdc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
