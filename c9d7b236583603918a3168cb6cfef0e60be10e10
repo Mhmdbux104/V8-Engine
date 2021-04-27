@@ -34,6 +34,24 @@
       "parentUuid": "1ad9f5b0_0f1e82b7",
       "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0151fa44_666e6518",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-27T14:21:21Z",
+      "side": 1,
+      "message": "For sure, how would you recommend a fix here? would using the above code snippet be ok? (i.e passing stack_state and StackState::kNoHeapPointers).",
+      "parentUuid": "40e1b023_2bcae1e8",
+      "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
