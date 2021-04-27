@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00014e4f_07948135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T08:13:03Z",
+      "side": 1,
+      "message": "Thanks a lot! I will enque this in the CQ for you now.",
+      "revId": "5c78e3dc3e167bb2b1d384d0692a07639fba6c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
