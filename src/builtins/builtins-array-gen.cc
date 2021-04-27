@@ -1348,14 +1348,14 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
                        Int32Constant(static_cast<int>(IterationKind::kValues))),
            &allocate_iterator_result);
 
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResultForEntry(context, index, var_value.value());
     Return(result);
   }
 
   BIND(&allocate_iterator_result);
   {
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
     Return(result);
   }

@@ -532,8 +532,10 @@ const SKIP_WRITE_BARRIER:
 const UNSAFE_SKIP_WRITE_BARRIER:
     constexpr WriteBarrierMode generates 'UNSAFE_SKIP_WRITE_BARRIER';
 
+extern class JSIteratorResult extends JSObject;
+
 extern transitioning macro AllocateJSIteratorResult(implicit context: Context)(
-    JSAny, Boolean): JSObject;
+    JSAny, Boolean): JSIteratorResult;
 
 extern class Filler extends HeapObject generates 'TNode<HeapObject>';
 
