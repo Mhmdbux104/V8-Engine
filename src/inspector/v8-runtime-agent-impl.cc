@@ -244,6 +244,30 @@ V8RuntimeAgentImpl::V8RuntimeAgentImpl(
 
 V8RuntimeAgentImpl::~V8RuntimeAgentImpl() = default;
 
+bool V8RuntimeAgentImpl::withInjectedScriptScope(
+    bool includeCommandLineAPI, int executionContextId,
+    const std::function<void(void)>& callback) {
+  int contextId = 0;
+  Response response = ensureContext(m_inspector, m_session->contextGroupId(),
+                                    Maybe<int>(executionContextId),
+                                    Maybe<String16>(), &contextId);
+  if (!response.IsSuccess()) {
+    return false;
+  }
+
+  InjectedScript::ContextScope scope(m_session, contextId);
+  response = scope.initialize();
+  if (!response.IsSuccess()) {
+    return false;
+  }
+
+  if (includeCommandLineAPI) scope.installCommandLineAPI();
+
+  callback();
+
+  return true;
+}
+
 void V8RuntimeAgentImpl::evaluate(
     const String16& expression, Maybe<String16> objectGroup,
     Maybe<bool> includeCommandLineAPI, Maybe<bool> silent,
