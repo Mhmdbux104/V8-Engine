@@ -357,7 +357,6 @@ Node* MemoryLowering::DecodeExternalPointer(
   // __ DebugBreak();
 
   // Decode loaded external pointer.
-  STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
   Node* external_pointer_table_address = __ ExternalConstant(
       ExternalReference::external_pointer_table_address(isolate()));
   Node* table = __ Load(MachineType::Pointer(), external_pointer_table_address,

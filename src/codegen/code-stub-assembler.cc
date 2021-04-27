@@ -1504,18 +1504,6 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
   }
 }
 
-TNode<ExternalPointerT> CodeStubAssembler::ChangeUint32ToExternalPointer(
-    TNode<Uint32T> value) {
-  STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  return ReinterpretCast<ExternalPointerT>(ChangeUint32ToWord(value));
-}
-
-TNode<Uint32T> CodeStubAssembler::ChangeExternalPointerToUint32(
-    TNode<ExternalPointerT> value) {
-  STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  return Unsigned(TruncateWordToInt32(ReinterpretCast<UintPtrT>(value)));
-}
-
 void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
                                                        TNode<IntPtrT> offset) {
 #ifdef V8_HEAP_SANDBOX
@@ -1603,8 +1591,9 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
                       entry_offset.value(),
                       UintPtrConstant(kExternalPointerEmptyEntryTag));
 
+  STATIC_ASSERT(kExternalPointerSize == kTaggedSize);
   TNode<ExternalPointerT> encoded =
-      ChangeUint32ToExternalPointer(index.value());
+      ReinterpretCast<ExternalPointerT>(index.value());
   StoreObjectFieldNoWriteBarrier<ExternalPointerT>(object, offset, encoded);
 #endif
 }
@@ -1621,7 +1610,7 @@ TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
-  TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
+  TNode<Word32T> index = ReinterpretCast<Word32T>(encoded);
   // TODO(v8:10391, saelo): bounds check if table is not caged
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
@@ -1649,7 +1638,7 @@ void CodeStubAssembler::StoreExternalPointerToObject(
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
-  TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
+  TNode<Word32T> index = ReinterpretCast<Word32T>(encoded);
   // TODO(v8:10391, saelo): bounds check if table is not caged
   TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
       ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);

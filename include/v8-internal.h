@@ -126,7 +126,11 @@ constexpr bool HeapSandboxIsEnabled() {
 #endif
 }
 
+#ifdef V8_HEAP_SANDBOX
+using ExternalPointer_t = uint32_t;
+#else
 using ExternalPointer_t = Address;
+#endif
 
 // If the heap sandbox is enabled, these tag values will be ORed with the
 // external pointers in the external pointer table to prevent use of pointers of

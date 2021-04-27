@@ -202,7 +202,9 @@ int Deserializer::WriteExternalPointer(TSlot dest, Address value,
                                        ExternalPointerTag tag) {
   DCHECK(!next_reference_is_weak_);
   InitExternalPointerField(dest.address(), isolate(), value, tag);
-  STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
+  // TODO(saelo) this can't currenty be a static assert, unfortunately.
+  DCHECK_EQ(TSlot::kSlotDataSize, kTaggedSize);
+  // STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
   return (kExternalPointerSize / TSlot::kSlotDataSize);
 }
 

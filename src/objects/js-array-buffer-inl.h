@@ -261,7 +261,9 @@ void JSTypedArray::RemoveExternalPointerCompensationForSerialization(
 #ifdef V8_HEAP_SANDBOX
   // Write decompensated offset directly to the external pointer field, thus
   // allowing the offset to be propagated through serialization-deserialization.
-  WriteField<ExternalPointer_t>(kExternalPointerOffset, offset);
+  DCHECK(offset == static_cast<uint32_t>(offset));
+  WriteField<ExternalPointer_t>(kExternalPointerOffset,
+                                static_cast<uint32_t>(offset));
 #else
   set_external_pointer(isolate, offset);
 #endif
