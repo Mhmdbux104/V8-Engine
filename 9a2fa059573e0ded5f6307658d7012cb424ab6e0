@@ -16,6 +16,57 @@
       "message": "If this looks good, can Nico please run the cross build? Thanks 😊",
       "revId": "9a2fa059573e0ded5f6307658d7012cb424ab6e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5c80f7_adcc6920",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-27T13:43:04Z",
+      "side": 1,
+      "message": "again: is_mac implies !is_ios in gn files. So just `is_win || is_mac` is sufficient and means the same thing.",
+      "revId": "9a2fa059573e0ded5f6307658d7012cb424ab6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a7e12f2_791f5277",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4833,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-27T13:43:04Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "9a2fa059573e0ded5f6307658d7012cb424ab6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce80dba9_55a3809a",
+        "filename": "src/libplatform/tracing/recorder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-27T13:43:04Z",
+      "side": 1,
+      "message": "If I understood cbruni right, the suggestion was to guard all includes of this file by a check for V8_ENABLE_SYSTEM_INSTRUMENTATION. Then the changes in this file shouldn\u0027t be necessary (the comment fix is fine of course)",
+      "revId": "9a2fa059573e0ded5f6307658d7012cb424ab6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
