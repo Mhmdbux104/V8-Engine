@@ -1943,14 +1943,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<PropertyArray> AllocatePropertyArray(TNode<IntPtrT> capacity);
 
   // TODO(v8:9722): Return type should be JSIteratorResult
-  TNode<JSObject> AllocateJSIteratorResult(TNode<Context> context,
-                                           TNode<Object> value,
-                                           TNode<Oddball> done);
+  TNode<JSIteratorResult> AllocateJSIteratorResult(TNode<Context> context,
+                                                   TNode<Object> value,
+                                                   TNode<Oddball> done);
 
   // TODO(v8:9722): Return type should be JSIteratorResult
-  TNode<JSObject> AllocateJSIteratorResultForEntry(TNode<Context> context,
-                                                   TNode<Object> key,
-                                                   TNode<Object> value);
+  TNode<JSIteratorResult> AllocateJSIteratorResultForEntry(
+      TNode<Context> context, TNode<Object> key, TNode<Object> value);
 
   TNode<JSReceiver> ArraySpeciesCreate(TNode<Context> context,
                                        TNode<Object> originalArray,

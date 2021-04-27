@@ -143,6 +143,7 @@ class ZoneForwardList;
   V(JSGeneratorObject)                         \
   V(JSGlobalObject)                            \
   V(JSGlobalProxy)                             \
+  V(JSIteratorResult)                          \
   V(JSMap)                                     \
   V(JSMapIterator)                             \
   V(JSMessageObject)                           \

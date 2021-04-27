@@ -13,6 +13,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-collection.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/roots/roots.h"
 
@@ -2129,7 +2130,7 @@ TF_BUILTIN(MapIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
 
   BIND(&return_value);
   {
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
     Return(result);
   }
@@ -2336,14 +2337,14 @@ TF_BUILTIN(SetIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
 
   BIND(&return_entry);
   {
-    TNode<JSObject> result = AllocateJSIteratorResultForEntry(
+    TNode<JSIteratorResult> result = AllocateJSIteratorResultForEntry(
         context, var_value.value(), var_value.value());
     Return(result);
   }
 
   BIND(&return_value);
   {
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
     Return(result);
   }
