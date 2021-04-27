@@ -264,12 +264,15 @@ class V8_EXPORT_PRIVATE LookupIterator final {
                                                    Configuration configuration,
                                                    Handle<Name> name);
 
+  // TODO(marja): Remove name_for_debugging.
   static Handle<JSReceiver> GetRootForNonJSReceiver(
       Isolate* isolate, Handle<Object> lookup_start_object,
-      size_t index = kInvalidIndex);
-  static inline Handle<JSReceiver> GetRoot(Isolate* isolate,
-                                           Handle<Object> lookup_start_object,
-                                           size_t index = kInvalidIndex);
+      size_t index = kInvalidIndex,
+      Handle<Name> name_for_debugging = Handle<Name>());
+  static inline Handle<JSReceiver> GetRoot(
+      Isolate* isolate, Handle<Object> lookup_start_object,
+      size_t index = kInvalidIndex,
+      Handle<Name> name_for_debugging = Handle<Name>());
 
   State NotFound(JSReceiver const holder) const;
 

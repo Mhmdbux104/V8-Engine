@@ -59,7 +59,7 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
 template <bool is_element>
 void LookupIterator::Start() {
   // GetRoot might allocate if lookup_start_object_ is a string.
-  holder_ = GetRoot(isolate_, lookup_start_object_, index_);
+  holder_ = GetRoot(isolate_, lookup_start_object_, index_, name_);
 
   {
     DisallowGarbageCollection no_gc;
@@ -131,9 +131,85 @@ void LookupIterator::RestartInternal(InterceptorState interceptor_state) {
 template void LookupIterator::RestartInternal<true>(InterceptorState);
 template void LookupIterator::RestartInternal<false>(InterceptorState);
 
+namespace {
+
+// Debug code for debugging crbug.com/1201120 in the wild. TODO(marja): Remove
+// after debugging.
+void WriteDebugInfo(char* stack, Handle<Object> object, size_t index,
+                    Handle<Name> name) {
+  AllowHandleDereference allow_scope;
+  // With this marker region, it's easier to find the interesting data from the
+  // stack.
+  for (int i = 0; i < 20; ++i) {
+    *stack++ = 'A';
+  }
+  *stack++ = 'D';
+  *stack++ = 'B';
+  *stack++ = 'U';
+  *stack++ = 'G';
+  {
+    uintptr_t* stack2 = reinterpret_cast<uintptr_t*>(stack);
+    *stack2++ = index;
+    stack = reinterpret_cast<char*>(stack2);
+  }
+  if (name.is_null()) {
+    *stack++ = 'O';
+    *stack++ = 'O';
+    *stack++ = 'O';
+    *stack++ = 'O';
+    uintptr_t* stack2 = reinterpret_cast<uintptr_t*>(stack);
+    *stack2++ = 0;
+    stack = reinterpret_cast<char*>(stack2);
+  } else {
+    *stack++ = 'N';
+    *stack++ = 'N';
+    *stack++ = 'N';
+    *stack++ = 'N';
+    ScopedVector<char> name_buffer(60);
+    name->NameShortPrint(name_buffer);
+    memcpy(stack, name_buffer.data(), name_buffer.size());
+    stack += name_buffer.size();
+  }
+
+  if (object->IsSmi()) {
+    *stack++ = 'S';
+    *stack++ = 'S';
+    *stack++ = 'S';
+    *stack++ = 'S';
+  } else if (object->IsJSReceiver()) {
+    *stack++ = 'R';
+    *stack++ = 'R';
+    *stack++ = 'R';
+    *stack++ = 'R';
+  } else {
+    *stack++ = 'H';
+    *stack++ = 'H';
+    *stack++ = 'H';
+    *stack++ = 'H';
+    HeapObject heap_object = HeapObject::cast(*object);
+    uintptr_t* stack2 = reinterpret_cast<uintptr_t*>(stack);
+    *stack2++ = heap_object.map().GetConstructorFunctionIndex();
+    stack = reinterpret_cast<char*>(stack2);
+  }
+  uintptr_t* stack2 = reinterpret_cast<uintptr_t*>(stack);
+  *stack2++ = object->ptr();
+  if (object->IsHeapObject()) {
+    HeapObject heap_object = HeapObject::cast(*object);
+    int size = heap_object.Size();
+    *stack2++ = size;
+    stack = reinterpret_cast<char*>(stack2);
+    CHECK_LE(size, 900);
+    memcpy(stack, reinterpret_cast<const void*>(heap_object.address()), size);
+    stack += size;
+  }
+}
+
+}  // namespace
+
 // static
 Handle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
-    Isolate* isolate, Handle<Object> lookup_start_object, size_t index) {
+    Isolate* isolate, Handle<Object> lookup_start_object, size_t index,
+    Handle<Name> name_for_debugging) {
   // Strings are the only objects with properties (only elements) directly on
   // the wrapper. Hence we can skip generating the wrapper for all other cases.
   if (lookup_start_object->IsString(isolate) &&
@@ -150,6 +226,10 @@ Handle<JSReceiver> LookupIterator::GetRootForNonJSReceiver(
       lookup_start_object->GetPrototypeChainRootMap(isolate).prototype(isolate),
       isolate);
   if (root->IsNull(isolate)) {
+    // Debug code for debugging crbug.com/1201120 in the wild. TODO(marja):
+    // Remove after debugging. Also remove the name_for_debugging parameter.
+    char* stack = reinterpret_cast<char*>(alloca(1024));
+    WriteDebugInfo(stack, lookup_start_object, index, name_for_debugging);
     isolate->PushStackTraceAndDie(
         reinterpret_cast<void*>(lookup_start_object->ptr()));
   }
