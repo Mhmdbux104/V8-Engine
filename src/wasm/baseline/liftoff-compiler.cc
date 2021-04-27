@@ -1978,13 +1978,33 @@ class LiftoffCompiler {
 
   enum ForceCheck : bool { kDoForceCheck = true, kDontForceCheck = false };
 
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
   // Returns true if the memory access is statically known to be out of bounds
   // (a jump to the trap was generated then); return false otherwise.
   bool BoundsCheckMem(FullDecoder* decoder, uint32_t access_size,
                       uint32_t offset, Register index, LiftoffRegList pinned,
                       ForceCheck force_check) {
+=======
+  // Returns {no_reg} if the memory access is statically known to be out of
+  // bounds (a jump to the trap was generated then); return the GP {index}
+  // register otherwise (holding the ptrsized index).
+  Register BoundsCheckMem(FullDecoder* decoder, uint32_t access_size,
+                          uint64_t offset, LiftoffRegister index,
+                          LiftoffRegList pinned, ForceCheck force_check) {
+>>>>>>> CHANGE (e784d4 Merged: [liftoff] Fix >=2GB memory accesses on 32-bit)
     const bool statically_oob =
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
         !base::IsInBounds<uint64_t>(offset, access_size, env_->max_memory_size);
+=======
+        !base::IsInBounds<uintptr_t>(offset, access_size,
+                                     env_->max_memory_size);
+
+    // After bounds checking, we know that the index must be ptrsize, hence only
+    // look at the lower word on 32-bit systems (the high word is bounds-checked
+    // further down).
+    Register index_ptrsize =
+        kNeedI64RegPair && index.is_gp_pair() ? index.low_gp() : index.gp();
+>>>>>>> CHANGE (e784d4 Merged: [liftoff] Fix >=2GB memory accesses on 32-bit)
 
     if (!force_check && !statically_oob &&
         (!FLAG_wasm_bounds_checks || env_->use_trap_handler)) {

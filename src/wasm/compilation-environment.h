@@ -63,6 +63,15 @@ struct CompilationEnv {
 
   const LowerSimd lower_simd;
 
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
+=======
+  // We assume that memories of size >= half of the virtual address space
+  // cannot be allocated (see https://crbug.com/1201340).
+  static constexpr uint32_t kMaxMemoryPagesAtRuntime = std::min(
+      kV8MaxWasmMemoryPages,
+      (uintptr_t{1} << (kSystemPointerSize == 4 ? 31 : 63)) / kWasmPageSize);
+
+>>>>>>> CHANGE (e784d4 Merged: [liftoff] Fix >=2GB memory accesses on 32-bit)
   constexpr CompilationEnv(const WasmModule* module,
                            UseTrapHandler use_trap_handler,
                            RuntimeExceptionSupport runtime_exception_support,
