@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8d1c4d_ddea6691",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-27T16:33:02Z",
+      "side": 1,
+      "message": "This also needs StartupSerializerTwice which also fails.",
+      "range": {
+        "startLine": 731,
+        "startChar": 18,
+        "endLine": 731,
+        "endChar": 49
+      },
+      "revId": "336673f4fcc9ff6673529bda9b0c380ae2155121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
