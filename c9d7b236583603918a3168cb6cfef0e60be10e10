@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad9f5b0_0f1e82b7",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-27T03:57:29Z",
+      "side": 1,
+      "message": "Hello,\n\nSorry for using this old CL for a discussion.\n\nAfter this CL https://crrev.com/c/2850700 our test bots are failing with a number of these error messages:\n```\nthird_party/googletest/src/googletest/include/gtest/gtest-matchers.h:302:54: error: \u0027\u003canonymous\u003e.testing::internal::MatcherBase\u003ccppgc::internal::GarbageCollector::Config\u003e::buffer_\u0027 is used uninitialized in this function [-Werror\u003duninitialized]\n       : vtable_(other.vtable_), buffer_(other.buffer_) {\n```\n\nA new version of \"gtest-matchers.h\" is being pulled with the above CL hence these errors are being thrown on our gcc 8 compilers.\n\nErrors seem to be related to all the `EXPECT_CALL()` calls and how `CollectGarbage(::testing::_)` is passed in this file. \n\nLooking at other similar test files, this code snippet seems to be compiling fine:\n```\nEXPECT_CALL(gc, CollectGarbage(::testing::Field(\n                    \u0026GarbageCollector::Config::stack_state,\n                    GarbageCollector::Config::StackState::kNoHeapPointers)));\n```\n\nDo we need to update the EXPECT_CALLs in this file to make sure uninitialized values are not being passed?",
+      "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
