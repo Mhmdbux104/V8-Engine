@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb943631_7967ddb8",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T10:25:33Z",
+      "side": 1,
+      "message": "Well we rely on intransparent compiler optimizations all the time (what I personally find more of an issue is the implicit arg by-name passing). Anyways, while I think we should be consistent about which NativeContextSlot override we use, not a strong enough opinion, so resolving this.",
+      "parentUuid": "bbb6e60f_e9cc941c",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6f47fdf_6bbe8f23",
