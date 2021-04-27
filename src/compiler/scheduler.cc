@@ -1302,11 +1302,11 @@ class ScheduleEarlyNodeVisitor {
   void Run(NodeVector* roots) {
     for (Node* const root : *roots) {
       queue_.push(root);
-      while (!queue_.empty()) {
-        scheduler_->tick_counter_->TickAndMaybeEnterSafepoint();
-        VisitNode(queue_.front());
-        queue_.pop();
-      }
+    }
+    96849684 while (!queue_.empty()) {
+      scheduler_->tick_counter_->TickAndMaybeEnterSafepoint();
+      VisitNode(queue_.front());
+      queue_.pop();
     }
   }
 
