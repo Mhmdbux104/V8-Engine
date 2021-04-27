@@ -50,6 +50,9 @@ class V8InspectorSessionImpl : public V8InspectorSession,
   int contextGroupId() const { return m_contextGroupId; }
   int sessionId() const { return m_sessionId; }
 
+  bool withInjectedScriptScope(
+      bool includeCommandLineAPI, int executionContextId,
+      const std::function<void(void)>& callback) override;
   v8::Local<v8::Object> createCommandLineAPI(
       v8::Local<v8::Context> context) override;
 

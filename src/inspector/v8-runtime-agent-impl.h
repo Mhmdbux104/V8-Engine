@@ -73,6 +73,9 @@ class V8RuntimeAgentImpl : public protocol::Runtime::Backend {
                 Maybe<bool> replMode, Maybe<bool> allowUnsafeEvalBlockedByCSP,
                 Maybe<String16> uniqueContextId,
                 std::unique_ptr<EvaluateCallback>) override;
+  bool withInjectedScriptScope(bool includeCommandLineAPI,
+                               int executionContextId,
+                               const std::function<void(void)>& run);
   void awaitPromise(const String16& promiseObjectId, Maybe<bool> returnByValue,
                     Maybe<bool> generatePreview,
                     std::unique_ptr<AwaitPromiseCallback>) override;

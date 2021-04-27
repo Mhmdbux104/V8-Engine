@@ -163,6 +163,9 @@ class V8_EXPORT V8InspectorSession {
 
   virtual v8::Local<v8::Object> createCommandLineAPI(
       v8::Local<v8::Context> context) = 0;
+  virtual bool withInjectedScriptScope(
+      bool includeCommandLineAPI, int executionContextId,
+      const std::function<void()>& callback) = 0;
 
   // Debugger actions.
   virtual void schedulePauseOnNextStatement(StringView breakReason,

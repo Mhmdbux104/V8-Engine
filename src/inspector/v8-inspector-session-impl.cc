@@ -155,6 +155,13 @@ V8InspectorSessionImpl::~V8InspectorSessionImpl() {
   m_inspector->disconnect(this);
 }
 
+bool V8InspectorSessionImpl::withInjectedScriptScope(
+    bool includeCommandLineAPI, int executionContextId,
+    const std::function<void(void)>& callback) {
+  return runtimeAgent()->withInjectedScriptScope(includeCommandLineAPI,
+                                                 executionContextId, callback);
+}
+
 v8::Local<v8::Object> V8InspectorSessionImpl::createCommandLineAPI(
     v8::Local<v8::Context> context) {
   return inspector()->console()->createCommandLineAPI(context, sessionId());
