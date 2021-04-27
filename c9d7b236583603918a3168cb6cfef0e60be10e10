@@ -52,6 +52,24 @@
       "parentUuid": "40e1b023_2bcae1e8",
       "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56952568_8538a6e2",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T14:23:17Z",
+      "side": 1,
+      "message": "Yeah, except that the test actually should expect a conservative GC (kHeapPointersOnStack) :)",
+      "parentUuid": "0151fa44_666e6518",
+      "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
