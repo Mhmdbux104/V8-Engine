@@ -33,6 +33,24 @@
       "message": "(alternatively could wrap the whole file in `#if defined(ENA_SYS_INSTR)`)",
       "revId": "fd5a957997a97e430964f929101feec2235db203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e722c1e3_bd62a5a4",
+        "filename": "src/libplatform/tracing/recorder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T15:58:37Z",
+      "side": 1,
+      "message": "Current solution looks good: I guess this is a compile-level early return :P",
+      "parentUuid": "5444e8a6_9520cbbd",
+      "revId": "fd5a957997a97e430964f929101feec2235db203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
