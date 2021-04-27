@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a5c3cb_67bbae3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-04-27T12:40:44Z",
+      "side": 1,
+      "message": "Hi Clemens, could you PTAL at yet another test disabling? Thanks!",
+      "revId": "715297de61159a087c4fc2e81e61a87a5735defc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
