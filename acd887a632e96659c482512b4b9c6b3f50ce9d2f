@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0d8bdd_f196b2c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T07:58:39Z",
+      "side": 1,
+      "message": "From the linked bug it sounds like this is a bugfix because typecasts were too narrow? Please mention that briefly in the description.",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "55d8773b_289d51f3",
@@ -14,6 +31,74 @@
       "writtenOn": "2021-04-26T22:40:37Z",
       "side": 1,
       "message": "Ah, nice. I wasn\u0027t quite sure of the relationship between JSFunction and Callable. Looks like a good change. 😊",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407cc0be_1c672050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T07:58:39Z",
+      "side": 1,
+      "message": "Thanks, lgtm with comments.",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504f6b7a_26cd4b4f",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T07:58:39Z",
+      "side": 1,
+      "message": "nit: leftover",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd1ee2e8_108e9916",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T07:58:39Z",
+      "side": 1,
+      "message": "Why pass nativeContext explicitly? NativeContextSlot already calls LoadNativeContext internally. And optimizations should/might eliminate the duplicate load.",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f47fdf_6bbe8f23",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-27T07:58:39Z",
+      "side": 1,
+      "message": "leftover",
       "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
