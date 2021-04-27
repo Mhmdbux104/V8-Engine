@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6127d2da_0fb73709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-04-27T14:14:35Z",
+      "side": 1,
+      "message": "I sketched what I think is the alternative suggestin in https://chromium-review.googlesource.com/c/v8/v8/+/2852039",
+      "revId": "9a2fa059573e0ded5f6307658d7012cb424ab6e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce5c80f7_adcc6920",
