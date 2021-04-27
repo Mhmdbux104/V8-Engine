@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb0776a_cc89f419",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-27T03:09:37Z",
+      "side": 1,
+      "message": "I did mean to link the CL; that\u0027s where the discussion about the ios-sim break is located.",
+      "parentUuid": "d9ae3830_780a0a56",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 58
+      },
+      "revId": "9c33c57affb9ba6e2b27f1ce34ffa64c6bc1a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3671d828_9b8c43e8",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "Oh, I see. This makes sense to me from a distance 😊",
       "parentUuid": "955baf1d_28aa26dc",
+      "range": {
+        "startLine": 4149,
+        "startChar": 48,
+        "endLine": 4149,
+        "endChar": 70
+      },
+      "revId": "9c33c57affb9ba6e2b27f1ce34ffa64c6bc1a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8cd76a2_949d0c6b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4149,
+      "author": {
+        "id": 1418022
+      },
+      "writtenOn": "2021-04-27T03:09:37Z",
+      "side": 1,
+      "message": "Just to clarify, even if we disable the build flag in BUILD.gn, we still need the additional !V8_OS_IOS guard in recorder.h or else we hit the #error.",
+      "parentUuid": "f2f0892e_e191c89d",
       "range": {
         "startLine": 4149,
         "startChar": 48,
