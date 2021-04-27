@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "063fcb84_2a48bef8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T12:40:56Z",
+      "side": 1,
+      "message": "Thanks all. Will do the other suggested changes in a follow up.",
+      "revId": "c93b4a5699ac47110e94e0a560653172d68ccd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78a3f3db_6e1c1791",
@@ -65,6 +82,30 @@
       "writtenOn": "2021-04-27T12:30:28Z",
       "side": 1,
       "message": "The header for lsan is at src/base. Can you move that one to src/base/sanitizer as well?\n(Followup is also ok)",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "c93b4a5699ac47110e94e0a560653172d68ccd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d296507a_538b9ad9",
+        "filename": "src/base/sanitizer/asan.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T12:40:56Z",
+      "side": 1,
+      "message": "Will create a follow up.",
+      "parentUuid": "78a3f3db_6e1c1791",
       "range": {
         "startLine": 7,
         "startChar": 8,
