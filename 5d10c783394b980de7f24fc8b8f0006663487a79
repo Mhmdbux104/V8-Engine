@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c4c4ec_d2b5d174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T18:19:29Z",
+      "side": 1,
+      "message": "ptal, IMHO this seems reasonable as we mostly have clang anyways.",
+      "revId": "5d10c783394b980de7f24fc8b8f0006663487a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
