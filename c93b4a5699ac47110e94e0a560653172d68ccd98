@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084d55c8_dea96732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-27T12:17:04Z",
+      "side": 1,
+      "message": "+some OWNERS\n\ncbruni: src/profiler*\nleszeks: src/snapshot/*",
+      "revId": "c93b4a5699ac47110e94e0a560653172d68ccd98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
