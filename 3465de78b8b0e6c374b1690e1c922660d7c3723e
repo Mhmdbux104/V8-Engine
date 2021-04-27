@@ -16,6 +16,24 @@
       "message": "lgtm, thanks for digging into this",
       "revId": "3465de78b8b0e6c374b1690e1c922660d7c3723e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b3e393_3211ef65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-27T18:08:54Z",
+      "side": 1,
+      "message": "Not a problem, thanks for helping on it.",
+      "parentUuid": "0a0ac8fc_686de02a",
+      "revId": "3465de78b8b0e6c374b1690e1c922660d7c3723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
