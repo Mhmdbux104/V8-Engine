@@ -70,6 +70,24 @@
       "parentUuid": "0151fa44_666e6518",
       "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70676928_1900b36c",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-04-27T15:12:00Z",
+      "side": 1,
+      "message": "Thank you. I assume you meant \"kMayContainHeapPointers\" ? I have created this CL: https://chromium-review.googlesource.com/c/v8/v8/+/2854278",
+      "parentUuid": "56952568_8538a6e2",
+      "revId": "c9d7b236583603918a3168cb6cfef0e60be10e10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
