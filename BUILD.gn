@@ -41,7 +41,7 @@ declare_args() {
   v8_enable_future = false
 
   # Sets -DSYSTEM_INSTRUMENTATION. Enables OS-dependent event tracing
-  v8_enable_system_instrumentation = true
+  v8_enable_system_instrumentation = is_win || (is_mac && !is_ios)
 
   # Sets the GUID for the ETW provider
   v8_etw_guid = ""
@@ -4830,7 +4830,7 @@ v8_component("v8_libplatform") {
   } else if (is_win) {
     sources -= [ "src/libplatform/tracing/recorder-default.cc" ]
     sources += [ "src/libplatform/tracing/recorder-win.cc" ]
-  } else if (is_mac) {
+  } else if (is_mac && !is_ios) {
     sources -= [ "src/libplatform/tracing/recorder-default.cc" ]
     sources += [ "src/libplatform/tracing/recorder-mac.cc" ]
   }

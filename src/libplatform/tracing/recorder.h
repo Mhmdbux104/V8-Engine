@@ -33,9 +33,9 @@ namespace platform {
 namespace tracing {
 
 // This class serves as a base class for emitting events to system event
-// controllers: ETW for Windows, Signposts on Mac (to be implemented). It is
-// enabled by turning on both the ENABLE_SYSTEM_INSTRUMENTATION build flag and
-// the --enable-system-instrumentation command line flag. When enabled, it is
+// controllers: ETW for Windows, Signposts on Mac. It is enabled by turning on
+// both the ENABLE_SYSTEM_INSTRUMENTATION build flag and the
+// --enable-system-instrumentation command line flag. When enabled, it is
 // called from within SystemInstrumentationTraceWriter and replaces the
 // JSONTraceWriter for event-tracing.
 class V8_PLATFORM_EXPORT Recorder {
