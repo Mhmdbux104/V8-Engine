@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6fc616d8_d9ffe710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T10:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0d8bdd_f196b2c5",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "55d8773b_289d51f3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b06bace_da86afcf",
+        "filename": "src/builtins/promise-misc.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T10:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504f6b7a_26cd4b4f",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1ee2e8_108e9916",
@@ -88,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbb6e60f_e9cc941c",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T10:00:37Z",
+      "side": 1,
+      "message": "I strongly prefer the explicit version here (seems like some places have it and others don\u0027t).\n\nIt\u0027s quite intransparent if and how load eliminiation works (the static_assert also just adds to the confusion here).",
+      "parentUuid": "fd1ee2e8_108e9916",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6f47fdf_6bbe8f23",
         "filename": "src/builtins/promise-resolve.tq",
         "patchSetId": 3
@@ -99,6 +153,24 @@
       "writtenOn": "2021-04-27T07:58:39Z",
       "side": 1,
       "message": "leftover",
+      "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c827fb_7c0b5e37",
+        "filename": "src/builtins/promise-resolve.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-27T10:00:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f47fdf_6bbe8f23",
       "revId": "acd887a632e96659c482512b4b9c6b3f50ce9d2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
