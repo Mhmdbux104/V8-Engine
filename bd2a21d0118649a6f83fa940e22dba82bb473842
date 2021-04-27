@@ -171,6 +171,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6faf88ce_0fddbbfb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-27T15:27:05Z",
+      "side": 1,
+      "message": "The following example will basically inline mkFoo() into gaga based on the FeedbackCell (i.e. the graph for gaga will contain a CheckClosure).\n\nfunction mkFoo() { return function foo() {} }               \nfunction gaga(f) { f(); }                                   \n                                                            \nconst dummy \u003d mkFoo();                                      \n%PrepareFunctionForOptimization(dummy);                     \n                                                            \n%PrepareFunctionForOptimization(gaga);                      \ngaga(mkFoo());                                              \n%DebugPrint(gaga);  // feedback is JSFunction               \ngaga(mkFoo());                                              \n%DebugPrint(gaga);  // feedback is FeedbackCell             \n                                                            \n%OptimizeFunctionOnNextCall(gaga);                          \ngaga(mkFoo());",
+      "parentUuid": "18f46ec4_4db0e5f7",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
