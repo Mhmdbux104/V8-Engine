@@ -56,6 +56,30 @@
       },
       "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc28c8d0_7ac63da2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-28T08:46:36Z",
+      "side": 1,
+      "message": "For clarification: I\u0027m not sure which one is actually the case (or even both), just wanted to point out that, in either case, this is not doing what\u0027s expected.",
+      "parentUuid": "098b5eaa_4bf756c8",
+      "range": {
+        "startLine": 1104,
+        "startChar": 4,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
