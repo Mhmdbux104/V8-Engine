@@ -2129,7 +2129,7 @@ TF_BUILTIN(MapIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
 
   BIND(&return_value);
   {
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
     Return(result);
   }
@@ -2336,14 +2336,14 @@ TF_BUILTIN(SetIteratorPrototypeNext, CollectionsBuiltinsAssembler) {
 
   BIND(&return_entry);
   {
-    TNode<JSObject> result = AllocateJSIteratorResultForEntry(
+    TNode<JSIteratorResult> result = AllocateJSIteratorResultForEntry(
         context, var_value.value(), var_value.value());
     Return(result);
   }
 
   BIND(&return_value);
   {
-    TNode<JSObject> result =
+    TNode<JSIteratorResult> result =
         AllocateJSIteratorResult(context, var_value.value(), var_done.value());
     Return(result);
   }
