@@ -104,6 +104,30 @@
       },
       "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6df6c43f_5ed1920a",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-28T09:52:43Z",
+      "side": 1,
+      "message": "To elaborate further, it\u0027s not enough to establish a happens-before terminating at `length`, the happens-before would have to terminate at the point where the BigInt pointer is published. For cases where this is hard (like this one) the alternative is to use the IsPendingAllocation predicate.",
+      "parentUuid": "e57886a3_efc7c377",
+      "range": {
+        "startLine": 1104,
+        "startChar": 4,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
