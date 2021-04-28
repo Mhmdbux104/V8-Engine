@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d9c3d4_e8ed79db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-28T10:56:17Z",
+      "side": 1,
+      "message": "One question. Also +machenbach.",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e073cc0f_230ba9e5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-28T10:56:17Z",
+      "side": 1,
+      "message": "I don\u0027t know much about gn, but don\u0027t we have to include this source set somewhere in order to actually compile the source files?",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
