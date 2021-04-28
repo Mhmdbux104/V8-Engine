@@ -52,6 +52,24 @@
       "parentUuid": "f2d2a5e8_1998e416",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452ab2d4_2aef21c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-04-28T14:51:59Z",
+      "side": 1,
+      "message": "Because for non-trap-handler code it does not matter, but for the trap-handler it does. Our security reviewers were very strict about what we include, and what kind of code runs in the trap handler. That\u0027s why there is the additional guard with the DEPS file.\n\nThat\u0027s why I think it\u0027s better to keep it as is without adding additional includes because of a cleanup.\n\nI was wrong about the macros.h include. I thought the include was there because of the DISABLE_ASAN, but actually it was already included indirectly before.",
+      "parentUuid": "e3950b09_361afd87",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
