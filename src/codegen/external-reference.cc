@@ -196,6 +196,10 @@ ExternalReference ExternalReference::external_pointer_table_address(
     Isolate* isolate) {
   return ExternalReference(isolate->external_pointer_table_address());
 }
+ExternalReference ExternalReference::external_pointer_table_base(
+    Isolate* isolate) {
+  return ExternalReference(reinterpret_cast<Address>(isolate) - 8);
+}
 #endif
 
 ExternalReference ExternalReference::interpreter_dispatch_table_address(

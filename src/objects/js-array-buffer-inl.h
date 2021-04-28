@@ -37,6 +37,7 @@ void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
 void JSArrayBuffer::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
   isolate->external_pointer_table().mark(
+      reinterpret_cast<Address>(isolate),
       ReadField<uint32_t>(kBackingStoreOffset));
 #endif
 }
@@ -203,6 +204,7 @@ void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
 void JSTypedArray::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
   isolate->external_pointer_table().mark(
+      reinterpret_cast<Address>(isolate),
       ReadField<uint32_t>(kExternalPointerOffset));
 #endif
 }
@@ -348,6 +350,7 @@ void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
 void JSDataView::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
   isolate->external_pointer_table().mark(
+      reinterpret_cast<Address>(isolate),
       ReadField<uint32_t>(kDataPointerOffset));
 #endif
 }

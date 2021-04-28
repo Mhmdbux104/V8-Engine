@@ -169,8 +169,7 @@ class IsolateData final {
   V(kSize, 0)
 
 #ifdef V8_HEAP_SANDBOX
-#define FIELDS_HEAP_SANDBOX(V) \
-  V(kExternalPointerTableOffset, kSystemPointerSize * 3)
+#define FIELDS_HEAP_SANDBOX(V) V(kExternalPointerTableOffset, kUInt32Size * 3)
 #else
 #define FIELDS_HEAP_SANDBOX(V)
 #endif  // V8_HEAP_SANDBOX

@@ -3015,8 +3015,6 @@ void Isolate::CheckIsolateLayout() {
            Internals::kIsolateRootsOffset);
 
 #ifdef V8_HEAP_SANDBOX
-  CHECK_EQ(static_cast<int>(OFFSET_OF(ExternalPointerTable, buffer_)),
-           Internals::kExternalPointerTableBufferOffset);
   CHECK_EQ(static_cast<int>(OFFSET_OF(ExternalPointerTable, length_)),
            Internals::kExternalPointerTableLengthOffset);
   CHECK_EQ(static_cast<int>(OFFSET_OF(ExternalPointerTable, capacity_)),
