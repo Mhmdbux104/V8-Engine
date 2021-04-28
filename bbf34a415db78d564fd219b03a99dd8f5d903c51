@@ -16,6 +16,23 @@
       "message": "Really great, thx. LGTM from my side.",
       "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b7d91a_23a741b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-28T08:14:20Z",
+      "side": 1,
+      "message": "Unsetting cq to give jkummerow a chance to review, I was too eager with Auto-Submit.",
+      "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
