@@ -33,6 +33,24 @@
       "message": "I don\u0027t know much about gn, but don\u0027t we have to include this source set somewhere in order to actually compile the source files?",
       "revId": "af2982376d507ba573a100df1b3110e274629c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb34875_09eff0a9",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5100,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-28T11:05:24Z",
+      "side": 1,
+      "message": "You\u0027d think so, wouldn\u0027t you!\n\nBut it turns out v8_source_sets are always compiled so long as they\u0027re included via something on the command line. Since our buildbots don\u0027t specify a target, they just build the :all implicit target, which then builds this. \n\nHere\u0027s the build log for this run:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8848715911696722176/+/u/build/compile/stdout\nwhich contains lines like:\n[835/2511] CXX obj/check_headers/test-include-src-compiler-machine-graph-verifier.o",
+      "parentUuid": "e073cc0f_230ba9e5",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
