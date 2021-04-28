@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71337ebc_ef1cf51c",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2980,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-04-28T13:20:13Z",
+      "side": 1,
+      "message": "No,we don\u0027t need check the second instruction. I add the \"second check\" because I met a DCHECK failure before adding the full checking condition for the first load instruction. After retry, I am sure we just need check the first one. \nSorry for that mistake.",
+      "parentUuid": "23157d29_ab8240c3",
+      "revId": "f8363668811894cede606a7b98d088ca5f2cc600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f0d58c6_97f853b0",
