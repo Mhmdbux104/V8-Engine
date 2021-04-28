@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5adc0d_2b61dd5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-28T16:40:35Z",
+      "side": 1,
+      "message": "ptal, this improves handling but does not yet fix the issue with verification stack not matching the marking stack",
+      "revId": "3400ab2aa90bc01f86941f2f896791fc754c2786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
