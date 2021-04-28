@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a063d6_9e0094cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-04-28T13:44:58Z",
+      "side": 1,
+      "message": "Is it really worth doing this change, and adding another include (#include \u003csanitizer/asan_interface.h\u003e) to the trap handler? ASAN may not be a problem because it\u0027s not part of production code, but it\u0027s still better to keep the includes minimal. Maybe even including macros.h was a mistake.",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
