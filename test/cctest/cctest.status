@@ -125,10 +125,6 @@
   'test-strings/StringOOM*': [PASS, ['mode == debug', SKIP]],
   'test-serialize/CustomSnapshotDataBlobImmortalImmovableRoots': [PASS, ['mode == debug', SKIP]],
   'test-parsing/ObjectRestNegativeTestSlow': [PASS, ['mode == debug', SKIP]],
-
-  # Reader-writer-mutexes combined with signals are broken on Mac
-  # (https://crbug.com/v8/11399).
-  'mutexes-and-sampling/SamplingPlusSharedMutexes': [PASS, ['system == macos', SKIP]],
 }],  # ALWAYS
 
 ##############################################################################
