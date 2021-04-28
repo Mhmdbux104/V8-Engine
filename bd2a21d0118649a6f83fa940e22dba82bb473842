@@ -195,6 +195,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a8956b_1de952e7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-28T03:14:54Z",
+      "side": 1,
+      "message": "Thanks, with this code I see a CheckClosure node to be created. But I am trying without success to modify the code to call via apply().\n\nFor example, with this code:\n\n// Test apply on JSCheckClosure.\n(function () {\n  \"use strict\";\n  function mkFoo() { return function foo() { } }\n  function gaga(f) {\n    f.apply(null, []);\n  }\n\n  const dummy \u003d mkFoo();\n  %PrepareFunctionForOptimization(dummy);\n  %PrepareFunctionForOptimization(gaga);\n  gaga(mkFoo());\n  %DebugPrint(gaga);  // feedback is JSFunction\n  gaga(mkFoo());\n  %DebugPrint(gaga);  // feedback is FeedbackCell\n\n  %OptimizeFunctionOnNextCall(gaga);\n  gaga(mkFoo());\n})();\n\nthen obviously the feedback is still a JSFunction call to apply:\n - slot #3 Call MONOMORPHIC {\n     [3]: [weak] 0x01dc082c3535 \u003cJSFunction apply (sfi \u003d 000001DC082488B1)\u003e\n     [4]: 4\n\nThere must be a way...",
+      "parentUuid": "6faf88ce_0fddbbfb",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

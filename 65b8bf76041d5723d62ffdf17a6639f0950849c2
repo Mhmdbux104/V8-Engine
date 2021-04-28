@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4c65844_90613926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-28T03:14:54Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a8877b2e_80d30a09",
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d09afd03_053f340d",
@@ -174,6 +192,30 @@
       "side": 1,
       "message": "The point is that\n    assertFalse(sum_js3_got_interpreted);\nwill only pass if sum_js3 got inlined, which in turn can only happen if your optimization triggered.",
       "parentUuid": "021eced2_ffaa061d",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd4c975_44df8063",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-28T03:14:54Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t get that, thanks!\nI modified the tests accordingly. However, it doesn\u0027t work for JSCreateBoundFunction, it cannot call:\n\n  function foo_bind() {\n    return function (a, b, c) {\n      sum_got_interpreted \u003d %IsBeingInterpreted();\n      return this.x + a + b + c;\n    }.bind({ x: 0 });\n  }  \n  const dummy \u003d foo_bind();\n  %PrepareFunctionForOptimization(dummy);\n\nbecause the arg to %PrepareFunctionForOptimization in this case is a JSBoundFunction. All the other test cases work well in msjunit.\nI also wrote them as cctests with %ObserveNode (which proves to also be useful).",
+      "parentUuid": "aed8234d_217fb94f",
       "range": {
         "startLine": 7,
         "startChar": 3,
