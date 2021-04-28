@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace84efd_329aab5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-28T16:25:32Z",
+      "side": 1,
+      "message": "PTAL.\n\nUlan for src/heap/ and visiting code in src/objects/. Is there a more elegant alternative to manually specifying BodyDescriptors for objects that inherit from `Foreign`?\n\nManos for everything else.",
+      "revId": "b6b8049eff79de8f27e04eddcc90d91ff6daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
