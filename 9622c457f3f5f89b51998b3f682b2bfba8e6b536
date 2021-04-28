@@ -16,6 +16,24 @@
       "message": "Michael: FWIW, this shouldn\u0027t be necessary either -- folks should go through code review. Maybe this can be cleaned up alongside some future migraiton.",
       "revId": "9622c457f3f5f89b51998b3f682b2bfba8e6b536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6787247c_45405e08",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2021-04-28T21:38:01Z",
+      "side": 0,
+      "message": "+1 we\u0027ll need to remove this as mandatory code review comes to v8.",
+      "parentUuid": "e9eefc47_82c4d349",
+      "revId": "9622c457f3f5f89b51998b3f682b2bfba8e6b536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
