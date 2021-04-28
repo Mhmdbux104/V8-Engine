@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4654581b_f3f56b79",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-28T17:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44436d3e_555451cb",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd1d3817_2a4bb4f3",
@@ -109,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0229212f_9486a112",
+        "filename": "src/codegen/code-factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-28T17:31:52Z",
+      "side": 1,
+      "message": "I\u0027ve added one, however as mentioned elsewhere, I\u0027m not entirely sure how to test both the case where we need the trampoline, and the case where we\u0027re fine without it.",
+      "parentUuid": "d1172d33_79ec53e3",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 67
+      },
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c95e610a_d28e6b19",
@@ -145,6 +187,24 @@
       "writtenOn": "2021-04-23T21:57:38Z",
       "side": 1,
       "message": "I don\u0027t love this name (or DefineKeyedProperty) because it sounds pretty broad in scope.\n\nThis is currently only for defining class fields, right? Can this be DefineClassField?",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e303b5_717e3ac4",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-28T17:31:52Z",
+      "side": 1,
+      "message": "I\u0027ve renamed the runtime functions --- the bytecodes still have their original name, at least for now. Given that there are 2 bytecodes in use for class fields, it didn\u0027t seem to make a whole lot of sense to only rename the one used for private fields as \"DefineClassField\", I\u0027m sure there\u0027s a sensible way to do this but it seemed fine as-is for now, from my perspective.",
+      "parentUuid": "fd43491d_c583ef3f",
       "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
