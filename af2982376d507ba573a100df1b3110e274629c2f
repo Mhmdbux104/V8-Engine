@@ -69,6 +69,41 @@
       "parentUuid": "fdb34875_09eff0a9",
       "revId": "af2982376d507ba573a100df1b3110e274629c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dc7479_fd41be23",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T11:42:32Z",
+      "side": 1,
+      "message": "That\u0027s indeed implicit in V8. There\u0027s also the target gn_all, which on Chromium, some builders explicitly use. Maybe for consistency you could add this new target to the deps there, guarded by the v8_check_header_includes condition.",
+      "parentUuid": "0b3d2cc7_8a29e704",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115919fe_dc04dbe5",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5357,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T11:42:32Z",
+      "side": 1,
+      "message": "My comment above refers to this.",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
