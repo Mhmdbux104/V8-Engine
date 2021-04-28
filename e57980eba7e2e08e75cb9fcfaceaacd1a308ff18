@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96fbdd99_bb498bd0",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T14:20:10Z",
+      "side": 1,
+      "message": "Rather use debug_bot. And also reuse it on the trybot.",
+      "range": {
+        "startLine": 544,
+        "startChar": 7,
+        "endLine": 544,
+        "endChar": 19
+      },
+      "revId": "e57980eba7e2e08e75cb9fcfaceaacd1a308ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3ebbcc_b8ae3de8",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T14:20:10Z",
+      "side": 1,
+      "message": "nit: alpha sort.",
+      "range": {
+        "startLine": 843,
+        "startChar": 5,
+        "endLine": 843,
+        "endChar": 27
+      },
+      "revId": "e57980eba7e2e08e75cb9fcfaceaacd1a308ff18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
