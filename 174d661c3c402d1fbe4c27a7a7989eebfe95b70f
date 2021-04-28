@@ -16,6 +16,24 @@
       "message": "nit: move to the LTS failing tests section above.\n\nIt will make it easier to see what we disabled.",
       "revId": "174d661c3c402d1fbe4c27a7a7989eebfe95b70f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c55f8e6_2e592249",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2021-04-28T11:24:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9f725553_72a6dee7",
+      "revId": "174d661c3c402d1fbe4c27a7a7989eebfe95b70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
