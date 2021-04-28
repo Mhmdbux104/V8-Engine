@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775f71d6_cc8b7bb8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-28T08:51:53Z",
+      "side": 1,
+      "message": "It was already in base ;)",
+      "revId": "16aeae33b879c0a0dfd89fa568d8e1bb1c79111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb05e829_af0863f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-28T08:51:53Z",
+      "side": 1,
+      "message": "Thanks, LGTM (with one comment :) )",
+      "revId": "16aeae33b879c0a0dfd89fa568d8e1bb1c79111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
