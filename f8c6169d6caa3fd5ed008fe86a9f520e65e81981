@@ -16,6 +16,23 @@
       "message": "not ready yet it seems",
       "revId": "f8c6169d6caa3fd5ed008fe86a9f520e65e81981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b65e99_efbe3e0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T17:06:56Z",
+      "side": 1,
+      "message": "ok, I\u0027ll wait with review until bots are happy",
+      "revId": "f8c6169d6caa3fd5ed008fe86a9f520e65e81981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
