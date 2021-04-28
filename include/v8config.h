@@ -462,7 +462,10 @@ path. Add it with -I<path> to the command line
 // or apply to just one constructor like:
 //   V8_NODISCARD Foo() { ... };
 // [[nodiscard]] comes in C++17 but supported in clang with -std >= c++11.
-#if V8_HAS_CPP_ATTRIBUTE_NODISCARD
+//
+// TODO(v8:11707): Re-enable nodiscard for gcc when it is supported in
+// combination with visibility attribute used in e.g V8_EXPORT_PRIVATE.
+#if V8_HAS_CPP_ATTRIBUTE_NODISCARD && defined(__clang__)
 #define V8_NODISCARD [[nodiscard]]
 #else
 #define V8_NODISCARD /* NOT SUPPORTED */
