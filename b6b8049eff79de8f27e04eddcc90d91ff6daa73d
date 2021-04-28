@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nUlan for src/heap/ and visiting code in src/objects/. Is there a more elegant alternative to manually specifying BodyDescriptors for objects that inherit from `Foreign`?\n\nManos for everything else.",
       "revId": "b6b8049eff79de8f27e04eddcc90d91ff6daa73d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f11caf_d0da0872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T16:48:06Z",
+      "side": 1,
+      "message": "heap/visitors lgtm\n\nThere is @generateBodyDescriptor attribute in Torque that may work here and reduce the boilerplate (I am not familiar with Torque enough to say what are the actual requirements for that attribute)",
+      "revId": "b6b8049eff79de8f27e04eddcc90d91ff6daa73d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
