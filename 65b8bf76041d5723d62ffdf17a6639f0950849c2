@@ -224,6 +224,30 @@
       },
       "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267ef7a5_5f89b925",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-28T17:58:47Z",
+      "side": 1,
+      "message": "I think it would work if you extract the function that you are binding (the anonymous function in your example) and call %Prepare... on that one.",
+      "parentUuid": "ccd4c975_44df8063",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "65b8bf76041d5723d62ffdf17a6639f0950849c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
