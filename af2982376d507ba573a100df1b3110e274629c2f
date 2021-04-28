@@ -51,6 +51,24 @@
       "parentUuid": "e073cc0f_230ba9e5",
       "revId": "af2982376d507ba573a100df1b3110e274629c2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3d2cc7_8a29e704",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 5100,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-28T11:07:41Z",
+      "side": 1,
+      "message": "Ah, I could have checked myself, sorry for my laziness. Thanks for educating me! :D",
+      "parentUuid": "fdb34875_09eff0a9",
+      "revId": "af2982376d507ba573a100df1b3110e274629c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
