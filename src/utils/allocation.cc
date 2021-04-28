@@ -330,6 +330,8 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
          IsAligned(params.base_bias_size, allocate_page_size)));
   CHECK_LE(params.base_bias_size, params.reservation_size);
 
+  size_t kExternalPointerTableSize = 100 * 1024 * 1024;
+
   Address hint = RoundDown(params.requested_start_hint,
                            RoundUp(params.base_alignment, allocate_page_size)) -
                  RoundUp(params.base_bias_size, allocate_page_size);
@@ -337,12 +339,15 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
   if (params.base_alignment == ReservationParams::kAnyBaseAlignment) {
     // When the base doesn't need to be aligned, the virtual memory reservation
     // fails only due to OOM.
-    VirtualMemory reservation(params.page_allocator, params.reservation_size,
-                              reinterpret_cast<void*>(hint));
+    VirtualMemory reservation(
+        params.page_allocator,
+        params.reservation_size + kExternalPointerTableSize,
+        reinterpret_cast<void*>(hint));
     if (!reservation.IsReserved()) return false;
 
     reservation_ = std::move(reservation);
-    base_ = reservation_.address() + params.base_bias_size;
+    base_ = reservation_.address() + kExternalPointerTableSize +
+            params.base_bias_size;
     CHECK_EQ(reservation_.size(), params.reservation_size);
   } else {
     // Otherwise, we need to try harder by first overreserving
@@ -388,18 +393,21 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
         // of reserved address space regions.
         padded_reservation.Free();
 
-        VirtualMemory reservation(params.page_allocator,
-                                  params.reservation_size,
-                                  reinterpret_cast<void*>(address));
+        VirtualMemory reservation(
+            params.page_allocator,
+            params.reservation_size + kExternalPointerTableSize,
+            reinterpret_cast<void*>(address - kExternalPointerTableSize));
         if (!reservation.IsReserved()) return false;
 
         // The reservation could still be somewhere else but we can accept it
         // if it has the required alignment.
-        Address address = VirtualMemoryCageStart(reservation.address(), params);
-        if (reservation.address() == address) {
+        Address address = VirtualMemoryCageStart(
+            reservation.address() + kExternalPointerTableSize, params);
+        if (reservation.address() + kExternalPointerTableSize == address) {
           reservation_ = std::move(reservation);
           base_ = address + params.base_bias_size;
-          CHECK_EQ(reservation_.size(), params.reservation_size);
+          CHECK_EQ(reservation_.size(),
+                   params.reservation_size + kExternalPointerTableSize);
           break;
         }
       }
@@ -407,6 +415,12 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
   }
   CHECK_NE(base_, kNullAddress);
   CHECK(IsAligned(base_, params.base_alignment));
+
+  // Make external pointer table memory RW
+  bool success = reservation_.SetPermissions(base_ - kExternalPointerTableSize,
+                                             kExternalPointerTableSize,
+                                             PageAllocator::kReadWrite);
+  CHECK(success);
 
   const Address allocatable_base = RoundUp(base_, params.page_size);
   const size_t allocatable_size =

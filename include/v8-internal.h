@@ -128,21 +128,31 @@ constexpr bool HeapSandboxIsEnabled() {
 
 using ExternalPointer_t = Address;
 
-// If the heap sandbox is enabled, these tag values will be XORed with the
+// If the heap sandbox is enabled, these tag values will be ORed with the
 // external pointers in the external pointer table to prevent use of pointers of
-// the wrong type.
-enum ExternalPointerTag : Address {
-  kExternalPointerNullTag = static_cast<Address>(0ULL),
-  kArrayBufferBackingStoreTag = static_cast<Address>(1ULL << 48),
-  kTypedArrayExternalPointerTag = static_cast<Address>(2ULL << 48),
-  kDataViewDataPointerTag = static_cast<Address>(3ULL << 48),
-  kExternalStringResourceTag = static_cast<Address>(4ULL << 48),
-  kExternalStringResourceDataTag = static_cast<Address>(5ULL << 48),
-  kForeignForeignAddressTag = static_cast<Address>(6ULL << 48),
-  kNativeContextMicrotaskQueueTag = static_cast<Address>(7ULL << 48),
-  // TODO(v8:10391, saelo): Currently has to be zero so that raw zero values are
-  // also nullptr
-  kEmbedderDataSlotPayloadTag = static_cast<Address>(0ULL << 48),
+// the wrong type. When a pointer is loaded, it is ANDed with the inverse of the
+// expected type's tag. The tags are constructed in a way that guarantees that a
+// failed type check will result in one or more of the top bits of the pointer
+// to be set, rendering the pointer inacessible.
+// Besides the type tag (bits 48 through 62), the tags also have the GC mark bit
+// (bit 63 - MSB) set, so that the bit is automatically set when a pointer is
+// written (in which case it is clearly alive) and is cleared when the pointer
+// is loaded. The exception to this is the free entry tag, which doesn't have
+// the mark bit set, as the entry is not alive. This construction allows
+// performing the type check and removing GC marking bits (the MSB) from the
+// pointer at the same time.
+enum ExternalPointerTag : uint64_t {
+  kExternalPointerNullTag = 0x0000000000000000,
+  kExternalPointerFreeEntryTag = 0x7f80000000000000,     // 0b0111111110000000
+  kExternalPointerEmptyEntryTag = 0xff40000000000000,    // 0b1111111101000000
+  kArrayBufferBackingStoreTag = 0x80ff000000000000,      // 0b1000000011111111
+  kTypedArrayExternalPointerTag = 0x817f000000000000,    // 0b1000000101111111
+  kDataViewDataPointerTag = 0x81bf000000000000,          // 0b1000000110111111
+  kExternalStringResourceTag = 0x81df000000000000,       // 0b1000000111011111
+  kExternalStringResourceDataTag = 0x81ef000000000000,   // 0b1000000111101111
+  kForeignForeignAddressTag = 0x81f7000000000000,        // 0b1000000111110111
+  kNativeContextMicrotaskQueueTag = 0x81fb000000000000,  // 0b1000000111111011
+  kEmbedderDataSlotPayloadTag = 0x81fd000000000000,      // 0b1000000111111101
 };
 
 #ifdef V8_31BIT_SMIS_ON_64BIT_ARCH
@@ -234,11 +244,11 @@ class Internals {
   static const int kIsolateRootsOffset =
       kIsolateStackGuardOffset + 7 * kApiSystemPointerSize;
 
-  static const int kExternalPointerTableBufferOffset = 0;
-  static const int kExternalPointerTableLengthOffset =
-      kExternalPointerTableBufferOffset + kApiSystemPointerSize;
+  static const int kExternalPointerTableLengthOffset = 0;
   static const int kExternalPointerTableCapacityOffset =
       kExternalPointerTableLengthOffset + kApiInt32Size;
+  static const int kExternalPointerTableFreelistHeadOffset =
+      kExternalPointerTableCapacityOffset + kApiInt32Size;
 
   static const int kUndefinedValueRootIndex = 4;
   static const int kTheHoleValueRootIndex = 5;
