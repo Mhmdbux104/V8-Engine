@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fec4b0_2f484efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657b7296_b3f871ed",
+        "filename": "test/cctest/heap/test-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6444,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "Maybe skip this test because it tests V8\u0027s remembered set",
+      "range": {
+        "startLine": 6444,
+        "startChar": 5,
+        "endLine": 6444,
+        "endChar": 29
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dba4fba4_6a18c87c",
@@ -36,6 +76,99 @@
         "startChar": 12,
         "endLine": 64,
         "endChar": 36
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6031a836_8f7281d4",
+        "filename": "test/cctest/test-factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dba4fba4_6a18c87c",
+      "range": {
+        "startLine": 64,
+        "startChar": 12,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6f03e7_78c1243e",
+        "filename": "test/cctest/test-weakmaps.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "Maybe skip this test completely because it tests the evacuation logic of V8.",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 231,
+        "endChar": 17
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8cb098_a2203e7b",
+        "filename": "test/cctest/test-weaksets.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 165,
+        "startChar": 5,
+        "endLine": 165,
+        "endChar": 25
+      },
+      "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f5de2cf_f911b28c",
+        "filename": "test/cctest/test-weaksets.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-28T10:11:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 205,
+        "startChar": 5,
+        "endLine": 205,
+        "endChar": 25
       },
       "revId": "886c4a6436ae7a36cb4ebb1551372a83cea8e940",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
