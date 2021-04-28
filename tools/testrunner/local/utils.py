@@ -97,6 +97,50 @@ def GuessOS():
     return None
 
 
+# Returns power processor version. Only useful if arch is ppc64
+def GuessPowerProcessorVersion():
+  import ctypes, ctypes.util
+  os = platform.system()
+  if os == 'Linux':
+    cpuinfo = open('/proc/cpuinfo', 'r').read()
+    i = cpuinfo.find('POWER')
+    if i == -1 or i+5 >= len(cpuinfo):
+      raise Exception('Unable to guess power processor version')
+    if '6' == cpuinfo[i+5]:
+      return 6
+    if '7' == cpuinfo[i+5]:
+      return 7
+    elif '8' == cpuinfo[i+5]:
+      return 8
+    elif '9' == cpuinfo[i+5]:
+      return 9
+    else:
+      raise Exception('Unable to guess power processor version')
+  elif os in ['AIX', 'OS400']:
+    RTLD_MEMBER = 0x00040000
+    _LIBC = ctypes.CDLL(ctypes.util.find_library('c'),
+                        ctypes.DEFAULT_MODE | RTLD_MEMBER)
+    class _system_configuration(ctypes.Structure):
+      _fields_ = [
+        ('architecture', ctypes.c_int),
+        ('implementation', ctypes.c_int),
+      ]
+    cfg = _system_configuration.in_dll(_LIBC, '_system_configuration')
+    # Values found in sys/systemcfg.h
+    if cfg.implementation == 0x4000:
+      return 6
+    elif cfg.implementation == 0x8000:
+      return 7
+    elif cfg.implementation == 0x10000:
+      return 8
+    elif cfg.implementation == 0x20000:
+      return 9
+    else:
+      raise Exception('Unable to guess power processor version')
+  else:
+    raise Exception('Unable to guess power processor version')
+
+
 def UseSimulator(arch):
   machine = platform.machine()
   return (machine and
