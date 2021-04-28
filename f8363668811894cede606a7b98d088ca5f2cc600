@@ -51,6 +51,24 @@
       "message": "We should not use `#if 0`. It is better to delete these lines if they should be removed. Can you explain the reason for not leaving `#ifdef DEBUG` as it is?",
       "revId": "f8363668811894cede606a7b98d088ca5f2cc600",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4999668a_e9f6bbab",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2983,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-04-28T17:54:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0d58c6_97f853b0",
+      "revId": "f8363668811894cede606a7b98d088ca5f2cc600",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
