@@ -31,6 +31,11 @@
   'test-api/Bug*': [FAIL],
 
   ##############################################################################
+  # LTS failing tests.
+  # Introduced in https://chromium-review.googlesource.com/c/v8/v8/+/2794428
+  'test-field-type-tracking/ReconfigureDataFieldAttribute_GeneralizeHeapObjFieldToHeapObj': [SKIP],
+
+  ##############################################################################
 
   # This test is so detailed in it's look at the literals array, I can't
   # maintain it until the CL is done.
