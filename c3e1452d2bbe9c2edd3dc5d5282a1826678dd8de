@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80695380_acbbb4f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T16:17:23Z",
+      "side": 1,
+      "message": "Great work! Nice milestone! You could also do this, or a similar change in chrome\u0027s .gn file, where V8 is also excluded.",
+      "revId": "c3e1452d2bbe9c2edd3dc5d5282a1826678dd8de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
