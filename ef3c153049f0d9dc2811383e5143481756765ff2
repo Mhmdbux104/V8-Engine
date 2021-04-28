@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fb8744_35a8194e",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T19:34:52Z",
+      "side": 1,
+      "message": "Maybe also guard with:\nnot self.build_config.simulator_run\n\nSo that GuessPowerProcessorVersion is not called on simulator builds.",
+      "range": {
+        "startLine": 661,
+        "startChar": 4,
+        "endLine": 665,
+        "endChar": 0
+      },
+      "revId": "ef3c153049f0d9dc2811383e5143481756765ff2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
