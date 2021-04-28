@@ -231,6 +231,13 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
 
   bool IsBuiltinOrApiFunction(JSFunctionRef target_ref) const;
 
+  Reduction InlineCallOrConstructWithArrayLikeOrSpread(
+      Node* node, const CallFrequency& call_frequency,
+      const FeedbackSource& feedback_source, SpeculationMode speculation_mode,
+      Node* target, Node* arguments_list, Effect effect, Control control);
+  void CheckIfConstructor(Node* call);
+  int GetArityFromTarget(Node* node, Node* target);
+
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
   JSHeapBroker* broker() const { return broker_; }
