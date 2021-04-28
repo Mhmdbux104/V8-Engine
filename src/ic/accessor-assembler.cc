@@ -236,6 +236,7 @@ void AccessorAssembler::HandleLoadCallbackProperty(
   TNode<AccessorInfo> accessor_info =
       CAST(LoadDescriptorValue(LoadMap(holder), descriptor));
 
+  Print("HandleLoadCallbackProperty: accessor_info: ", accessor_info);
   exit_point->ReturnCallStub(callable, p->context(), p->receiver(), holder,
                              accessor_info);
 }
@@ -277,6 +278,7 @@ void AccessorAssembler::HandleLoadAccessor(
   Goto(&load);
 
   BIND(&load);
+  Print("HandleLoadAccessor: call_handler_info: ", call_handler_info);
   TNode<IntPtrT> argc = IntPtrConstant(0);
   exit_point->Return(CallApiCallback(context, callback, argc, data,
                                      api_holder.value(), p->receiver()));
@@ -1057,6 +1059,7 @@ void AccessorAssembler::HandleStoreICNativeDataProperty(
   TNode<AccessorInfo> accessor_info =
       CAST(LoadDescriptorValue(LoadMap(holder), descriptor));
 
+  Print("HandleStoreICNativeDataProperty: accessor_info: ", accessor_info);
   TailCallRuntime(Runtime::kStoreCallbackProperty, p->context(), p->receiver(),
                   holder, accessor_info, p->name(), p->value());
 }
