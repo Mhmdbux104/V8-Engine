@@ -110,7 +110,7 @@ enum class RefSerializationKind {
   V(AccessorInfo, RefSerializationKind::kNeverSerialized)                 \
   V(AllocationSite, RefSerializationKind::kSerialized)                    \
   V(ArrayBoilerplateDescription, RefSerializationKind::kNeverSerialized)  \
-  V(BigInt, RefSerializationKind::kPossiblyBackgroundSerialized)          \
+  V(BigInt, RefSerializationKind::kBackgroundSerialized)                  \
   V(CallHandlerInfo, RefSerializationKind::kNeverSerialized)              \
   V(Cell, RefSerializationKind::kNeverSerialized)                         \
   V(Code, RefSerializationKind::kNeverSerialized)                         \
@@ -635,7 +635,7 @@ class BigIntRef : public HeapObjectRef {
 
   Handle<BigInt> object() const;
 
-  uint64_t AsUint64() const;
+  base::Optional<uint64_t> TryAsUint64() const;
 };
 
 class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {

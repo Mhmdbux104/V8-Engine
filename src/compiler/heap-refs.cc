@@ -1098,14 +1098,8 @@ class AllocationSiteData : public HeapObjectData {
 class BigIntData : public HeapObjectData {
  public:
   BigIntData(JSHeapBroker* broker, ObjectData** storage, Handle<BigInt> object,
-             ObjectDataKind kind = ObjectDataKind::kSerializedHeapObject)
-      : HeapObjectData(broker, storage, object, kind),
-        as_uint64_(object->AsUint64(nullptr)) {}
-
-  uint64_t AsUint64() const { return as_uint64_; }
-
- private:
-  const uint64_t as_uint64_;
+             ObjectDataKind kind)
+      : HeapObjectData(broker, storage, object, kind) {}
 };
 
 // Only used in JSNativeContextSpecialization.
@@ -3350,8 +3344,6 @@ BIMODAL_ACCESSOR_C(AllocationSite, bool, PointsToLiteral)
 BIMODAL_ACCESSOR_C(AllocationSite, ElementsKind, GetElementsKind)
 BIMODAL_ACCESSOR_C(AllocationSite, AllocationType, GetAllocationType)
 
-BIMODAL_ACCESSOR_C(BigInt, uint64_t, AsUint64)
-
 BIMODAL_ACCESSOR_C(BytecodeArray, int, register_count)
 BIMODAL_ACCESSOR_C(BytecodeArray, int, parameter_count)
 BIMODAL_ACCESSOR_C(BytecodeArray, interpreter::Register,
@@ -3615,6 +3607,12 @@ base::Optional<FeedbackVectorRef> FeedbackCellRef::value() const {
   }
   ObjectData* vector = ObjectRef::data()->AsFeedbackCell()->value();
   return FeedbackVectorRef(broker(), vector->AsFeedbackVector());
+}
+
+base::Optional<uint64_t> BigIntRef::TryAsUint64() const {
+  if (broker()->ObjectMayBeUninitialized(object())) return {};
+  // BigInts are immutable after initialization.
+  return object()->AsUint64(nullptr);
 }
 
 base::Optional<ObjectRef> MapRef::GetStrongValue(
