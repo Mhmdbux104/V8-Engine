@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff662d90_2deda5c2",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-04-28T13:58:17Z",
+      "side": 1,
+      "message": "let me know if this is the correct email to notify",
+      "range": {
+        "startLine": 152,
+        "startChar": 17,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "991c00ac48d9539165ffc26689b429ee5e99fc73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
