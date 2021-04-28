@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0226e82e_a45f6ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2021-04-28T17:21:00Z",
+      "side": 1,
+      "message": "Hi,\n\nPTAL at CL with test disable.",
+      "revId": "15139a2f58214c4a38e0f3c9e46e2b3dfd0de2b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
