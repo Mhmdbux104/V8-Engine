@@ -235,6 +235,24 @@
       "message": "This change speeds up public fields w/ initializers too, so a public field microbenchmark would be good too.",
       "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c6ed9d_c73ed305",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-28T16:50:04Z",
+      "side": 1,
+      "message": "Done --- A basic run:\n\n```\n~/s/v8 (DefineOwnIC)\u003e v8 perf -o out -o out_without_patch ClassFields\n2021-04-28 12:45:27,063 INFO      \u003e\u003e\u003e Running suite: JSTests/ClassFields/DefinePrivate\n2021-04-28 12:45:28,073 INFO      \u003e\u003e\u003e Stdout (#1):\nDefinePrivate-Simple-ClassFields(Score): 1653050 (mean: undefined)\n\n2021-04-28 12:45:29,082 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\nDefinePrivate-Simple-ClassFields(Score): 200910 (mean: undefined)\n\n2021-04-28 12:45:30,091 INFO      \u003e\u003e\u003e Stdout (#2):\nDefinePrivate-Simple-ClassFields(Score): 1637870 (mean: undefined)\n\n2021-04-28 12:45:31,100 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\nDefinePrivate-Simple-ClassFields(Score): 196860 (mean: undefined)\n\n2021-04-28 12:45:32,109 INFO      \u003e\u003e\u003e Stdout (#3):\nDefinePrivate-Simple-ClassFields(Score): 1638840 (mean: undefined)\n\n2021-04-28 12:45:33,119 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\nDefinePrivate-Simple-ClassFields(Score): 201180 (mean: undefined)\n\n2021-04-28 12:45:33,119 INFO      \u003e\u003e\u003e Running suite: JSTests/ClassFields/DefinePublic\n2021-04-28 12:45:34,128 INFO      \u003e\u003e\u003e Stdout (#1):\nDefinePublic-Simple-ClassFields(Score): 26778480 (mean: undefined)\n\n2021-04-28 12:45:35,138 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\nDefinePublic-Simple-ClassFields(Score): 152370 (mean: undefined)\n\n2021-04-28 12:45:36,147 INFO      \u003e\u003e\u003e Stdout (#2):\nDefinePublic-Simple-ClassFields(Score): 27236810 (mean: undefined)\n\n2021-04-28 12:45:37,157 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\nDefinePublic-Simple-ClassFields(Score): 152350 (mean: undefined)\n\n2021-04-28 12:45:38,166 INFO      \u003e\u003e\u003e Stdout (#3):\nDefinePublic-Simple-ClassFields(Score): 27062560 (mean: undefined)\n\n2021-04-28 12:45:39,177 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\nDefinePublic-Simple-ClassFields(Score): 152490 (mean: undefined)\n```\n\nwith higher --confidence-levels, I haven\u0027t managed to complete a run (takes forever!), but the deltas are similar across all runs for a given test",
+      "parentUuid": "c2032b19_30c4e0f8",
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
