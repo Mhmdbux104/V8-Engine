@@ -70,6 +70,24 @@
       "parentUuid": "e3950b09_361afd87",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8fe27d2_bd8b2acf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-28T14:58:52Z",
+      "side": 1,
+      "message": "I don\u0027t think trap handler should dictate what is in base/macros.h just because it once chose to include that file and doesn\u0027t want anything else.",
+      "parentUuid": "452ab2d4_2aef21c8",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
