@@ -16,6 +16,69 @@
       "message": "ptal, this one finishes the FixedArrayBase sub-hierarchy.",
       "revId": "809c89a3191d75ca1521f68da184eba47f0db7d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc021e4_03c917da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-28T12:22:34Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "809c89a3191d75ca1521f68da184eba47f0db7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93493855_842d1b8d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-28T12:22:34Z",
+      "side": 1,
+      "message": "Is there a reason for this static assert? If we are creating an ObjectBoilerplateDescriptionData, we are not kNeverSerialized by definition.",
+      "range": {
+        "startLine": 1698,
+        "startChar": 0,
+        "endLine": 1699,
+        "endChar": 58
+      },
+      "revId": "809c89a3191d75ca1521f68da184eba47f0db7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86df8ebe_5dc8761b",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-28T12:22:34Z",
+      "side": 1,
+      "message": "nit: WDYT about adding `or are background serialized`?",
+      "range": {
+        "startLine": 769,
+        "startChar": 74,
+        "endLine": 769,
+        "endChar": 75
+      },
+      "revId": "809c89a3191d75ca1521f68da184eba47f0db7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
