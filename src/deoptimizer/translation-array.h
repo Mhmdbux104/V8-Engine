@@ -8,8 +8,11 @@
 #include "src/codegen/register-arch.h"
 #include "src/deoptimizer/translation-opcode.h"
 #include "src/objects/fixed-array.h"
+#include "src/zone/zone-containers.h"
+
+#if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/value-type.h"
-#include "src/zone/zone-chunk-list.h"
+#endif  // V8_ENABLE_WEBASSEMBLY
 
 namespace v8 {
 namespace internal {
@@ -36,15 +39,15 @@ class TranslationArrayIterator {
   }
 
  private:
+  std::vector<int32_t> uncompressed_contents_;
   TranslationArray buffer_;
   int index_;
 };
 
 class TranslationArrayBuilder {
  public:
-  explicit TranslationArrayBuilder(Zone* zone) : contents_(zone), zone_(zone) {}
-
-  int Size() const { return static_cast<int>(contents_.size()); }
+  explicit TranslationArrayBuilder(Zone* zone)
+      : contents_(zone), contents_for_compression_(zone), zone_(zone) {}
 
   Handle<TranslationArray> ToTranslationArray(Factory* factory);
 
@@ -68,9 +71,11 @@ class TranslationArrayBuilder {
                                unsigned height);
   void BeginBuiltinContinuationFrame(BytecodeOffset bailout_id, int literal_id,
                                      unsigned height);
+#if V8_ENABLE_WEBASSEMBLY
   void BeginJSToWasmBuiltinContinuationFrame(
       BytecodeOffset bailout_id, int literal_id, unsigned height,
-      base::Optional<wasm::ValueType::Kind> return_type);
+      base::Optional<wasm::ValueKind> return_kind);
+#endif  // V8_ENABLE_WEBASSEMBLY
   void BeginJavaScriptBuiltinContinuationFrame(BytecodeOffset bailout_id,
                                                int literal_id, unsigned height);
   void BeginJavaScriptBuiltinContinuationWithCatchFrame(
@@ -101,9 +106,21 @@ class TranslationArrayBuilder {
   void Add(int32_t value);
   void Add(TranslationOpcode opcode) { Add(static_cast<int32_t>(opcode)); }
 
+  int Size() const {
+    return V8_UNLIKELY(FLAG_turbo_compress_translation_arrays)
+               ? static_cast<int>(contents_for_compression_.size())
+               : static_cast<int>(contents_.size());
+  }
+  int SizeInBytes() const {
+    return V8_UNLIKELY(FLAG_turbo_compress_translation_arrays)
+               ? Size() * kInt32Size
+               : Size();
+  }
+
   Zone* zone() const { return zone_; }
 
-  ZoneChunkList<uint8_t> contents_;
+  ZoneVector<uint8_t> contents_;
+  ZoneVector<int32_t> contents_for_compression_;
   Zone* const zone_;
 };
 

@@ -94,7 +94,7 @@ Callable CodeFactory::StoreOwnIC(Isolate* isolate) {
 Callable CodeFactory::StoreOwnICInOptimizedCode(Isolate* isolate) {
   // TODO(ishell): Currently we use StoreOwnIC only for storing properties that
   // already exist in the boilerplate therefore we can use StoreIC.
-  return Builtins::CallableFor(isolate, Builtins::kStoreIC);
+  return Builtins::CallableFor(isolate, Builtins::kStoreOwnIC);
 }
 
 Callable CodeFactory::KeyedStoreIC_SloppyArguments(Isolate* isolate,
@@ -402,6 +402,13 @@ Callable CodeFactory::InterpreterCEntry(Isolate* isolate, int result_size) {
 Callable CodeFactory::InterpreterOnStackReplacement(Isolate* isolate) {
   return Builtins::CallableFor(isolate,
                                Builtins::kInterpreterOnStackReplacement);
+}
+
+// static
+Callable CodeFactory::InterpreterOnStackReplacement_ToBaseline(
+    Isolate* isolate) {
+  return Builtins::CallableFor(
+      isolate, Builtins::kInterpreterOnStackReplacement_ToBaseline);
 }
 
 // static
