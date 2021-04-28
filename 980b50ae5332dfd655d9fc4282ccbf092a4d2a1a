@@ -215,6 +215,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0c89fa41_a451ff9a",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-28T17:08:27Z",
+      "side": 1,
+      "message": "As discussed off-line this complex condition will probably become a boolean value computation that\u0027ll be passed to GetDerivedMap.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f0b95de_54a9ee6b",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-04-28T17:08:27Z",
+      "side": 1,
+      "message": "I think this approach will not work for TypedArray subclassing (we\u0027ll hit unreachable case below).",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b81b72de_db2bdeaa",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 17
