@@ -39,6 +39,10 @@ class WebSnapshotSerializerDeserializer {
   const char* error_message() const { return error_message_; }
 
   enum ValueType : uint8_t {
+    K_FALSE,
+    K_TRUE,
+    K_NULL,
+    K_UNDEFINED,
     INTEGER,
     DOUBLE,
     STRING_ID,
