@@ -33,6 +33,29 @@
       "message": "Unsetting cq to give jkummerow a chance to review, I was too eager with Auto-Submit.",
       "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098b5eaa_4bf756c8",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1105,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-04-28T08:33:21Z",
+      "side": 1,
+      "message": "This does not have any effect, in particular this is not doing any synchronization.\n\nThere are two scenarios:\n1) BigInts are in general visible to TurboFan only once they are fully initialized, then synchronization is not necessary here.\n\n2) BigInts may not be fully initialized when TurboFan can reach this point, then this is not sufficient. The only guarantee synchronized_length gives here is that it is no following read is reordered before it, so neither compiler nor CPU can reorder those two instructions. However, the object still not be fully initialized. So in order to get some what you want here, you need to condition on the lenght. E.g.\nif(object-\u003esynchronized_length \u003e\u003d 1) as_uint64_ \u003d object-\u003eAsUint64(nullptr);\nThis way, the first digit (through AsUint64) is accessed only when the other thread has set the length to \u003e\u003d 1, which is its means to say that the digits [0,length-1] are initialized.",
+      "range": {
+        "startLine": 1104,
+        "startChar": 4,
+        "endLine": 1105,
+        "endChar": 43
+      },
+      "revId": "bbf34a415db78d564fd219b03a99dd8f5d903c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
