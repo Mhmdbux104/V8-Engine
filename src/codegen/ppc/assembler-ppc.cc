@@ -82,7 +82,8 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {
     supported_ |= (1u << FPR_GPR_MOV);
   }
   // V8 PPC Simd implementations need P9 at a minimum.
-  if (cpu.part() == base::CPU::kPPCPower9) {
+  if (cpu.part() == base::CPU::kPPCPower9 ||
+      cpu.part() == base::CPU::kPPCPower10) {
     supported_ |= (1u << SIMD);
   }
 #endif
