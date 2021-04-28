@@ -51,6 +51,24 @@
       "message": "you add here: \n  lint_checks \u003d [\"default\"],\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#formatting_linting",
       "revId": "ae20b3c91b65efed2438e7a0ef8dee2d9cd17399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e13d722_e2d5cb17",
+        "filename": "main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T11:32:21Z",
+      "side": 1,
+      "message": "@Liviu, could you add that at some point?",
+      "parentUuid": "3cd945f9_6078311d",
+      "revId": "ae20b3c91b65efed2438e7a0ef8dee2d9cd17399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
