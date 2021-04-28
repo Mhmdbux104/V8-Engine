@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f3162f_fea07838",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-04-28T09:43:59Z",
+      "side": 1,
+      "message": "Maybe add a new function \"MarkExternalPointerField\" in common/external-pointer.h to do this?",
+      "revId": "fa2e1048b8b4dde0c44fa84b5e3526240e9dec6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
