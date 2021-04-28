@@ -16,6 +16,24 @@
       "message": "Is it really worth doing this change, and adding another include (#include \u003csanitizer/asan_interface.h\u003e) to the trap handler? ASAN may not be a problem because it\u0027s not part of production code, but it\u0027s still better to keep the includes minimal. Maybe even including macros.h was a mistake.",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d2a5e8_1998e416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-28T13:59:13Z",
+      "side": 1,
+      "message": "\u003e Is it really worth doing this change, and adding another include (#include \u003csanitizer/asan_interface.h\u003e) to the trap handler? \n\nFor non-trap-handler code: Why would we include ASAN specific functionality in base/macros.h? \n\nIf some file wants to avoid ASAN support, then I think it\u0027s fair to have one more include that pulls in ASAN support.\n\n\u003e ASAN may not be a problem because it\u0027s not part of production code, but it\u0027s still better to keep the includes minimal. Maybe even including macros.h was a mistake.\n\nWhat\u0027s the concrete suggestion? Directly adding __attribute__((no_sanitize_address))? \n\nmacros.h is needed to check for build configurations. I don\u0027t think it\u0027s feasiable to pack everything trap handler needs in macros.h :)",
+      "parentUuid": "e4a063d6_9e0094cd",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
