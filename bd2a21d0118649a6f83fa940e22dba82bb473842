@@ -243,6 +243,30 @@
       },
       "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210da670_7015ef1b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3302,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-04-28T20:45:12Z",
+      "side": 1,
+      "message": "Good to know, no need to worry about optimizing that specific case then.",
+      "parentUuid": "a336c39a_0f69eddc",
+      "range": {
+        "startLine": 3302,
+        "startChar": 6,
+        "endLine": 3302,
+        "endChar": 27
+      },
+      "revId": "bd2a21d0118649a6f83fa940e22dba82bb473842",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
