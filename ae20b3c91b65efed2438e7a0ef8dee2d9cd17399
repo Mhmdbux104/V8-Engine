@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d2f99a_a8417d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-28T10:20:06Z",
+      "side": 1,
+      "message": "This is fine, can we now ensure in PRESUBMIT that it stays formatted at all times?",
+      "revId": "ae20b3c91b65efed2438e7a0ef8dee2d9cd17399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
