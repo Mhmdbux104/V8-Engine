@@ -22,6 +22,30 @@
       },
       "revId": "669132a469c69da4d816b324947ca9aeba68570d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b2f7da_82bb7c89",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-28T22:33:22Z",
+      "side": 0,
+      "message": "I figured now that you probably moved the CHECk because for on-stack references you want to output a more detailed message (hence the call to VerifyMarked in line 60).\nIs that correct? Why not output the detailed message for on-heap references as well?",
+      "parentUuid": "1141c213_685b97e4",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "669132a469c69da4d816b324947ca9aeba68570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
