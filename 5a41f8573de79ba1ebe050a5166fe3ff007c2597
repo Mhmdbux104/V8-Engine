@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5a41f8573de79ba1ebe050a5166fe3ff007c2597",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d291cc24_07c5fc6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-04-28T19:39:47Z",
+      "side": 1,
+      "message": "Did not realized how many places are there where this dimension is repeated. Looks so painful. We need to extract this soon.",
+      "revId": "5a41f8573de79ba1ebe050a5166fe3ff007c2597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
