@@ -926,6 +926,12 @@ void MarkCompactCollector::Finish() {
   CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
   weak_objects_.next_ephemerons.Clear();
 
+  // TODO(v8:10391, saelo) is this the right place?
+#ifdef V8_HEAP_SANDBOX
+  heap_->isolate()->external_pointer_table().sweep(
+      reinterpret_cast<Address>(heap_->isolate()));
+#endif
+
   sweeper()->StartSweeperTasks();
   sweeper()->StartIterabilityTasks();
 

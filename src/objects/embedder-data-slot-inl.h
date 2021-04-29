@@ -31,12 +31,26 @@ void EmbedderDataSlot::AllocateExternalPointerEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
   // TODO(v8:10391, saelo): Use InitExternalPointerField() once
   // ExternalPointer_t is 4-bytes.
-  uint32_t index = isolate->external_pointer_table().allocate();
+  uint32_t index = isolate->external_pointer_table().allocate(
+      reinterpret_cast<Address>(isolate));
   // Object slots don't support storing raw values, so we just "reinterpret
   // cast" the index value to Object.
   Object index_as_object(index);
   ObjectSlot(address() + kRawPayloadOffset).Relaxed_Store(index_as_object);
   ObjectSlot(address() + kTaggedPayloadOffset).Relaxed_Store(Smi::zero());
+#endif
+}
+
+void EmbedderDataSlot::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  Address raw_value =
+      base::ReadUnalignedValue<uint32_t>(address() + kRawPayloadOffset);
+  uint32_t index = static_cast<uint32_t>(raw_value);
+  if (isolate->external_pointer_table().is_valid_index(
+          reinterpret_cast<Address>(isolate), index)) {
+    isolate->external_pointer_table().mark(reinterpret_cast<Address>(isolate),
+                                           index);
+  }
 #endif
 }
 
@@ -74,8 +88,7 @@ void EmbedderDataSlot::store_tagged(JSObject object, int embedder_field_index,
       .Relaxed_Store(value);
   WRITE_BARRIER(object, slot_offset + kTaggedPayloadOffset, value);
 #ifdef V8_COMPRESS_POINTERS
-  // See gc_safe_store() for the reasons behind two stores and why the second is
-  // only done if !V8_HEAP_SANDBOX_BOOL
+  // See gc_safe_store() for the reasons behind two stores.
   ObjectSlot(FIELD_ADDR(object, slot_offset + kRawPayloadOffset))
       .Relaxed_Store(Smi::zero());
 #endif
@@ -90,8 +103,9 @@ bool EmbedderDataSlot::ToAlignedPointer(Isolate* isolate,
   Address raw_value;
 #ifdef V8_HEAP_SANDBOX
   uint32_t index = base::Memory<uint32_t>(address() + kRawPayloadOffset);
-  raw_value = isolate->external_pointer_table().get(index) ^
-              kEmbedderDataSlotPayloadTag;
+  raw_value = isolate->external_pointer_table().get(
+                  reinterpret_cast<Address>(isolate), index) &
+              ~kEmbedderDataSlotPayloadTag;
 #else
   if (COMPRESS_POINTERS_BOOL) {
     // TODO(ishell, v8:8875): When pointer compression is enabled 8-byte size
@@ -112,9 +126,11 @@ bool EmbedderDataSlot::ToAlignedPointerSafe(Isolate* isolate,
 #ifdef V8_HEAP_SANDBOX
   uint32_t index = base::Memory<uint32_t>(address() + kRawPayloadOffset);
   Address raw_value;
-  if (isolate->external_pointer_table().is_valid_index(index)) {
-    raw_value = isolate->external_pointer_table().get(index) ^
-                kEmbedderDataSlotPayloadTag;
+  if (isolate->external_pointer_table().is_valid_index(
+          reinterpret_cast<Address>(isolate), index)) {
+    raw_value = isolate->external_pointer_table().get(
+                    reinterpret_cast<Address>(isolate), index) &
+                ~kEmbedderDataSlotPayloadTag;
     *out_pointer = reinterpret_cast<void*>(raw_value);
     return true;
   }
@@ -135,8 +151,9 @@ bool EmbedderDataSlot::store_aligned_pointer(Isolate* isolate, void* ptr) {
     Object index_as_object =
         ObjectSlot(address() + kRawPayloadOffset).Relaxed_Load();
     uint32_t index = static_cast<uint32_t>(index_as_object.ptr());
-    isolate->external_pointer_table().set(index,
-                                          value ^ kEmbedderDataSlotPayloadTag);
+    isolate->external_pointer_table().set(reinterpret_cast<Address>(isolate),
+                                          index,
+                                          value | kEmbedderDataSlotPayloadTag);
     return true;
   }
 #endif
