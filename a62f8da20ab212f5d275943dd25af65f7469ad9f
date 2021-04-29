@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ceb79f4_3efd3e8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-29T07:06:37Z",
+      "side": 1,
+      "message": "Can this just land like this? Is the old chrome-commit-bot already not in use anymore - or would we need a transition period where be have both types of access to not disrupt anybody?",
+      "revId": "a62f8da20ab212f5d275943dd25af65f7469ad9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
