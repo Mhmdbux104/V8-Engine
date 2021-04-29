@@ -614,13 +614,20 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   // Always use this to migrate an object to a new map.
   // |expected_additional_properties| is only used for fast-to-slow transitions
   // and ignored otherwise.
+  // A note on concurrency: MigrateToMap must be protected by the
+  // Isolate::map_migration_access mutex. Unfortunately, protecting
+  // MigrateToMap alone is not enough, since callers also mutate object state
+  // in relevant ways (setting elements, properties, ...). Therefore the current
+  // pattern is to lock the mutex in callers of this function.
+  // TODO(jgruber): Ideally we would have a single bottleneck to encapsulate the
+  // above, but as of now it's unclear if that's possible in an elegant way.
   V8_EXPORT_PRIVATE static void MigrateToMap(
       Isolate* isolate, Handle<JSObject> object, Handle<Map> new_map,
       int expected_additional_properties = 0);
 
   // Forces a prototype without any of the checks that the regular SetPrototype
   // would do.
-  static void ForceSetPrototype(Handle<JSObject> object,
+  static void ForceSetPrototype(Isolate* isolate, Handle<JSObject> object,
                                 Handle<HeapObject> proto);
 
   // Convert the object to use the canonical dictionary
