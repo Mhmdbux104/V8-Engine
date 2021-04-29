@@ -69,6 +69,24 @@
       "parentUuid": "b50c2ffa_f51c4df5",
       "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79fc2a1d_c362f03e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-29T16:41:15Z",
+      "side": 1,
+      "message": "Done. There was another spot with a similar loop (SerializeForElementStore) so I changed that one too.",
+      "parentUuid": "643b4906_0f562902",
+      "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
