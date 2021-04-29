@@ -34,6 +34,24 @@
       "parentUuid": "e9eefc47_82c4d349",
       "revId": "9622c457f3f5f89b51998b3f682b2bfba8e6b536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2277626e_2e3bce90",
+        "filename": "project.config",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-04-29T07:03:32Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "6787247c_45405e08",
+      "revId": "9622c457f3f5f89b51998b3f682b2bfba8e6b536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
