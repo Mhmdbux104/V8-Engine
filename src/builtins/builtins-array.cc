@@ -264,6 +264,11 @@ BUILTIN(ArrayPrototypeFill) {
   MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
       isolate, length, GetLengthProperty(isolate, receiver));
 
+  if (length < 0.0 || length > FixedArray::kMaxLength) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewRangeError(MessageTemplate::kInvalidArrayLength));
+  }
+
   // 3. Let relativeStart be ? ToInteger(start).
   // 4. If relativeStart < 0, let k be max((len + relativeStart), 0);
   //    else let k be min(relativeStart, len).
