@@ -16,6 +16,24 @@
       "message": "Can this just land like this? Is the old chrome-commit-bot already not in use anymore - or would we need a transition period where be have both types of access to not disrupt anybody?",
       "revId": "a62f8da20ab212f5d275943dd25af65f7469ad9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d707dc6_5621328f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-04-29T11:38:18Z",
+      "side": 1,
+      "message": "Yes, it can land. This CL keeps permissions of the legacy commit-bot@.",
+      "parentUuid": "6ceb79f4_3efd3e8e",
+      "revId": "a62f8da20ab212f5d275943dd25af65f7469ad9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
