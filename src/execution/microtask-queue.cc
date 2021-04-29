@@ -140,6 +140,7 @@ class SetIsRunningMicrotasks {
 }  // namespace
 
 int MicrotaskQueue::RunMicrotasks(Isolate* isolate) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   if (!size()) {
     OnCompleted(isolate);
     return 0;
@@ -243,6 +244,7 @@ void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
 void MicrotaskQueue::FireMicrotasksCompletedCallback(Isolate* isolate) const {
   std::vector<CallbackWithData> callbacks(microtasks_completed_callbacks_);
   for (auto& callback : callbacks) {
+    API_SCOPE_WITH_ISOLATE(isolate);
     callback.first(reinterpret_cast<v8::Isolate*>(isolate), callback.second);
   }
 }

@@ -13,6 +13,11 @@
 #include "v8-version.h"  // NOLINT(build/include_directory)
 #include "v8config.h"    // NOLINT(build/include_directory)
 
+#define API_SCOPE v8::internal::DummyUnparkedScope dummy_unparked_scope
+#define API_SCOPE_WITH_ISOLATE(isolate)                  \
+  v8::internal::DummyUnparkedScope dummy_unparked_scope( \
+      reinterpret_cast<v8::internal::Isolate*>(isolate))
+
 namespace v8 {
 
 class Context;
@@ -497,6 +502,15 @@ V8_INLINE void PerformCastCheck(T* data) {
 // A base class for backing stores, which is needed due to vagaries of
 // how static casts work with std::shared_ptr.
 class BackingStoreBase {};
+
+class DummyUnparkedScope {
+  Isolate* isolate_;
+
+ public:
+  V8_EXPORT explicit DummyUnparkedScope(Isolate* isolate = nullptr);
+  V8_EXPORT explicit DummyUnparkedScope(v8::Isolate* isolate);
+  V8_EXPORT ~DummyUnparkedScope();
+};
 
 }  // namespace internal
 }  // namespace v8
