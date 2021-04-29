@@ -14,6 +14,7 @@
 #include "include/cppgc/custom-space.h"
 #include "include/v8-cppgc.h"
 #include "include/v8-fast-api-calls.h"
+#include "include/v8-internal.h"
 #include "include/v8-profiler.h"
 #include "include/v8-unwinder-state.h"
 #include "include/v8-util.h"
@@ -964,6 +965,7 @@ bool Data::IsContext() const { return Utils::OpenHandle(this)->IsContext(); }
 void Context::Enter() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
+  i::DummyUnparkedScope dummy_unparked_scope(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
   impl->EnterContext(*env);
@@ -974,6 +976,7 @@ void Context::Enter() {
 void Context::Exit() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
+  i::DummyUnparkedScope dummy_unparked_scope(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
   if (!Utils::ApiCheck(impl->LastEnteredContextWas(*env), "v8::Context::Exit()",
@@ -1913,6 +1916,7 @@ Local<Value> UnboundScript::GetSourceMappingURL() {
 
 MaybeLocal<Value> Script::Run(Local<Context> context) {
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
+  API_SCOPE_WITH_ISOLATE(isolate);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Script, Run, MaybeLocal<Value>(),
            InternalEscapableScope);
@@ -1984,6 +1988,7 @@ Local<UnboundScript> Script::GetUnboundScript() {
 
 // static
 Local<PrimitiveArray> PrimitiveArray::New(Isolate* v8_isolate, int length) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   Utils::ApiCheck(length >= 0, "v8::PrimitiveArray::New",
@@ -1993,12 +1998,14 @@ Local<PrimitiveArray> PrimitiveArray::New(Isolate* v8_isolate, int length) {
 }
 
 int PrimitiveArray::Length() const {
+  API_SCOPE;
   i::Handle<i::FixedArray> array = Utils::OpenHandle(this);
   return array->length();
 }
 
 void PrimitiveArray::Set(Isolate* v8_isolate, int index,
                          Local<Primitive> item) {
+  API_SCOPE_WITH_ISOLATE(v8_isolate);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::FixedArray> array = Utils::OpenHandle(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -2011,6 +2018,7 @@ void PrimitiveArray::Set(Isolate* v8_isolate, int index,
 }
 
 Local<Primitive> PrimitiveArray::Get(Isolate* v8_isolate, int index) {
+  API_SCOPE_WITH_ISOLATE(v8_isolate);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   i::Handle<i::FixedArray> array = Utils::OpenHandle(this);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -2023,11 +2031,13 @@ Local<Primitive> PrimitiveArray::Get(Isolate* v8_isolate, int index) {
 }
 
 int FixedArray::Length() const {
+  API_SCOPE;
   i::Handle<i::FixedArray> self = Utils::OpenHandle(this);
   return self->length();
 }
 
 Local<Data> FixedArray::Get(Local<Context> context, int i) const {
+  API_SCOPE;
   i::Handle<i::FixedArray> self = Utils::OpenHandle(this);
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   CHECK_LT(i, self->length());
@@ -2339,6 +2349,7 @@ i::Compiler::ScriptDetails GetScriptDetails(
 MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
     Isolate* v8_isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
+  API_SCOPE_WITH_ISOLATE(v8_isolate);
   auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   ENTER_V8_NO_SCRIPT(isolate, v8_isolate->GetCurrentContext(), ScriptCompiler,
@@ -2376,6 +2387,7 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
 MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundScript(
     Isolate* v8_isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
+  API_SCOPE;
   Utils::ApiCheck(
       !source->GetResourceOptions().IsModule(),
       "v8::ScriptCompiler::CompileUnboundScript",
@@ -2387,6 +2399,7 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
                                            Source* source,
                                            CompileOptions options,
                                            NoCacheReason no_cache_reason) {
+  API_SCOPE;
   Utils::ApiCheck(
       !source->GetResourceOptions().IsModule(), "v8::ScriptCompiler::Compile",
       "v8::ScriptCompiler::CompileModule must be used to compile modules");
@@ -2402,6 +2415,7 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Isolate* isolate, Source* source, CompileOptions options,
     NoCacheReason no_cache_reason) {
+  API_SCOPE;
   Utils::ApiCheck(options == kNoCompileOptions || options == kConsumeCodeCache,
                   "v8::ScriptCompiler::CompileModule",
                   "Invalid CompileOptions");
@@ -2447,6 +2461,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
     Local<Object> context_extensions[], CompileOptions options,
     NoCacheReason no_cache_reason,
     Local<ScriptOrModule>* script_or_module_out) {
+  API_SCOPE;
   Local<Function> result;
 
   {
@@ -2537,6 +2552,7 @@ ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreamingScript(
 ScriptCompiler::ScriptStreamingTask* ScriptCompiler::StartStreaming(
     Isolate* v8_isolate, StreamedSource* source, v8::ScriptType type) {
   if (!i::FLAG_script_streaming) return nullptr;
+  API_SCOPE_WITH_ISOLATE(v8_isolate);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ASSERT_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::ScriptStreamingData* data = source->impl();
@@ -2566,6 +2582,7 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
                                            StreamedSource* v8_source,
                                            Local<String> full_source_string,
                                            const ScriptOrigin& origin) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, ScriptCompiler, Compile, Script);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -2586,6 +2603,7 @@ MaybeLocal<Script> ScriptCompiler::Compile(Local<Context> context,
 MaybeLocal<Module> ScriptCompiler::CompileModule(
     Local<Context> context, StreamedSource* v8_source,
     Local<String> full_source_string, const ScriptOrigin& origin) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, ScriptCompiler, Compile, Module);
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.ScriptCompiler");
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
@@ -2620,6 +2638,7 @@ ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCache(
 // static
 ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCache(
     Local<UnboundModuleScript> unbound_module_script) {
+  API_SCOPE;
   i::Handle<i::SharedFunctionInfo> shared =
       i::Handle<i::SharedFunctionInfo>::cast(
           Utils::OpenHandle(*unbound_module_script));
@@ -2630,6 +2649,7 @@ ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCache(
 
 ScriptCompiler::CachedData* ScriptCompiler::CreateCodeCacheForFunction(
     Local<Function> function) {
+  API_SCOPE;
   auto js_function =
       i::Handle<i::JSFunction>::cast(Utils::OpenHandle(*function));
   i::Handle<i::SharedFunctionInfo> shared(js_function->shared(),
@@ -2661,6 +2681,7 @@ v8::TryCatch::TryCatch(v8::Isolate* isolate)
       capture_message_(true),
       rethrow_(false),
       has_terminated_(false) {
+  API_SCOPE_WITH_ISOLATE(isolate_);
   ResetInternal();
   // Special handling for simulators which have a separate JS stack.
   js_stack_comparable_address_ = reinterpret_cast<void*>(
@@ -2669,6 +2690,7 @@ v8::TryCatch::TryCatch(v8::Isolate* isolate)
 }
 
 v8::TryCatch::~TryCatch() {
+  API_SCOPE_WITH_ISOLATE(isolate_);
   if (rethrow_) {
     v8::Isolate* isolate = reinterpret_cast<Isolate*>(isolate_);
     v8::HandleScope scope(isolate);
@@ -3049,6 +3071,7 @@ bool StackFrame::IsUserJavaScript() const {
 
 MaybeLocal<Value> JSON::Parse(Local<Context> context,
                               Local<String> json_string) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, JSON, Parse, Value);
   i::Handle<i::String> string = Utils::OpenHandle(*json_string);
   i::Handle<i::String> source = i::String::Flatten(isolate, string);
@@ -3065,6 +3088,7 @@ MaybeLocal<Value> JSON::Parse(Local<Context> context,
 MaybeLocal<String> JSON::Stringify(Local<Context> context,
                                    Local<Value> json_object,
                                    Local<String> gap) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, JSON, Stringify, String);
   i::Handle<i::Object> object = Utils::OpenHandle(*json_object);
   i::Handle<i::Object> replacer = isolate->factory()->undefined_value();
@@ -3338,20 +3362,28 @@ bool Value::FullIsNull() const {
 }
 
 bool Value::IsTrue() const {
+  API_SCOPE;
   i::Object object = *Utils::OpenHandle(this);
   if (object.IsSmi()) return false;
   return object.IsTrue();
 }
 
 bool Value::IsFalse() const {
+  API_SCOPE;
   i::Object object = *Utils::OpenHandle(this);
   if (object.IsSmi()) return false;
   return object.IsFalse();
 }
 
-bool Value::IsFunction() const { return Utils::OpenHandle(this)->IsCallable(); }
+bool Value::IsFunction() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsCallable();
+}
 
-bool Value::IsName() const { return Utils::OpenHandle(this)->IsName(); }
+bool Value::IsName() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsName();
+}
 
 bool Value::FullIsString() const {
   bool result = Utils::OpenHandle(this)->IsString();
@@ -3360,27 +3392,35 @@ bool Value::FullIsString() const {
 }
 
 bool Value::IsSymbol() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsPublicSymbol();
 }
 
-bool Value::IsArray() const { return Utils::OpenHandle(this)->IsJSArray(); }
+bool Value::IsArray() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSArray();
+}
 
 bool Value::IsArrayBuffer() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSArrayBuffer()) return false;
   return !i::JSArrayBuffer::cast(obj).is_shared();
 }
 
 bool Value::IsArrayBufferView() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSArrayBufferView();
 }
 
 bool Value::IsTypedArray() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSTypedArray();
 }
 
 #define VALUE_IS_TYPED_ARRAY(Type, typeName, TYPE, ctype)                   \
   bool Value::Is##Type##Array() const {                                     \
+    API_SCOPE;                                                              \
     i::Handle<i::Object> obj = Utils::OpenHandle(this);                     \
     return obj->IsJSTypedArray() &&                                         \
            i::JSTypedArray::cast(*obj).type() == i::kExternal##Type##Array; \
@@ -3391,25 +3431,40 @@ TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
 #undef VALUE_IS_TYPED_ARRAY
 
 bool Value::IsDataView() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSDataView();
 }
 
 bool Value::IsSharedArrayBuffer() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSArrayBuffer()) return false;
   return i::JSArrayBuffer::cast(obj).is_shared();
 }
 
-bool Value::IsObject() const { return Utils::OpenHandle(this)->IsJSReceiver(); }
+bool Value::IsObject() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSReceiver();
+}
 
-bool Value::IsNumber() const { return Utils::OpenHandle(this)->IsNumber(); }
+bool Value::IsNumber() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsNumber();
+}
 
-bool Value::IsBigInt() const { return Utils::OpenHandle(this)->IsBigInt(); }
+bool Value::IsBigInt() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsBigInt();
+}
 
-bool Value::IsProxy() const { return Utils::OpenHandle(this)->IsJSProxy(); }
+bool Value::IsProxy() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSProxy();
+}
 
 #define VALUE_IS_SPECIFIC_TYPE(Type, Check)             \
   bool Value::Is##Type() const {                        \
+    API_SCOPE;                                          \
     i::Handle<i::Object> obj = Utils::OpenHandle(this); \
     return obj->Is##Check();                            \
   }
@@ -3438,6 +3493,7 @@ VALUE_IS_SPECIFIC_TYPE(WeakSet, JSWeakSet)
 bool Value::IsBoolean() const { return Utils::OpenHandle(this)->IsBoolean(); }
 
 bool Value::IsExternal() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsHeapObject()) return false;
   i::HeapObject heap_obj = i::HeapObject::cast(obj);
@@ -3451,6 +3507,7 @@ bool Value::IsExternal() const {
 }
 
 bool Value::IsInt32() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) return true;
   if (obj.IsNumber()) {
@@ -3460,6 +3517,7 @@ bool Value::IsInt32() const {
 }
 
 bool Value::IsUint32() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return i::Smi::ToInt(*obj) >= 0;
   if (obj->IsNumber()) {
@@ -3471,15 +3529,18 @@ bool Value::IsUint32() const {
 }
 
 bool Value::IsNativeError() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSError();
 }
 
 bool Value::IsRegExp() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   return obj->IsJSRegExp();
 }
 
 bool Value::IsAsyncFunction() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSFunction()) return false;
   i::JSFunction func = i::JSFunction::cast(obj);
@@ -3487,6 +3548,7 @@ bool Value::IsAsyncFunction() const {
 }
 
 bool Value::IsGeneratorFunction() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSFunction()) return false;
   i::JSFunction func = i::JSFunction::cast(obj);
@@ -3495,24 +3557,32 @@ bool Value::IsGeneratorFunction() const {
 }
 
 bool Value::IsGeneratorObject() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSGeneratorObject();
 }
 
 bool Value::IsMapIterator() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSMapIterator();
 }
 
 bool Value::IsSetIterator() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSSetIterator();
 }
 
-bool Value::IsPromise() const { return Utils::OpenHandle(this)->IsJSPromise(); }
+bool Value::IsPromise() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSPromise();
+}
 
 bool Value::IsModuleNamespaceObject() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSModuleNamespace();
 }
 
 MaybeLocal<String> Value::ToString(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsString()) return ToApiHandle<String>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToString, String);
@@ -3524,6 +3594,7 @@ MaybeLocal<String> Value::ToString(Local<Context> context) const {
 }
 
 MaybeLocal<String> Value::ToDetailString(Local<Context> context) const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsString()) return ToApiHandle<String>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToDetailString, String);
@@ -3534,6 +3605,7 @@ MaybeLocal<String> Value::ToDetailString(Local<Context> context) const {
 }
 
 MaybeLocal<Object> Value::ToObject(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsJSReceiver()) return ToApiHandle<Object>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToObject, Object);
@@ -3545,6 +3617,7 @@ MaybeLocal<Object> Value::ToObject(Local<Context> context) const {
 }
 
 MaybeLocal<BigInt> Value::ToBigInt(Local<Context> context) const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsBigInt()) return ToApiHandle<BigInt>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToBigInt, BigInt);
@@ -3556,11 +3629,13 @@ MaybeLocal<BigInt> Value::ToBigInt(Local<Context> context) const {
 }
 
 bool Value::BooleanValue(Isolate* v8_isolate) const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->BooleanValue(
       reinterpret_cast<i::Isolate*>(v8_isolate));
 }
 
 Local<Boolean> Value::ToBoolean(Isolate* v8_isolate) const {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ASSERT_NO_SCRIPT_NO_EXCEPTION(isolate);
   return ToApiHandle<Boolean>(
@@ -3568,6 +3643,7 @@ Local<Boolean> Value::ToBoolean(Isolate* v8_isolate) const {
 }
 
 MaybeLocal<Number> Value::ToNumber(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsNumber()) return ToApiHandle<Number>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToNumber, Number);
@@ -3579,6 +3655,7 @@ MaybeLocal<Number> Value::ToNumber(Local<Context> context) const {
 }
 
 MaybeLocal<Integer> Value::ToInteger(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Integer>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToInteger, Integer);
@@ -3590,6 +3667,7 @@ MaybeLocal<Integer> Value::ToInteger(Local<Context> context) const {
 }
 
 MaybeLocal<Int32> Value::ToInt32(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Int32>(obj);
   Local<Int32> result;
@@ -3601,6 +3679,7 @@ MaybeLocal<Int32> Value::ToInt32(Local<Context> context) const {
 }
 
 MaybeLocal<Uint32> Value::ToUint32(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Uint32>(obj);
   Local<Uint32> result;
@@ -4726,12 +4805,14 @@ Maybe<bool> v8::Object::HasRealNamedCallbackProperty(Local<Context> context,
 }
 
 bool v8::Object::HasNamedLookupInterceptor() const {
+  API_SCOPE;
   auto self = *Utils::OpenHandle(this);
   if (self.IsJSObject()) return false;
   return i::JSObject::cast(self).HasNamedInterceptor();
 }
 
 bool v8::Object::HasIndexedLookupInterceptor() const {
+  API_SCOPE;
   auto self = *Utils::OpenHandle(this);
   if (self.IsJSObject()) return false;
   return i::JSObject::cast(self).HasIndexedInterceptor();
@@ -4739,6 +4820,7 @@ bool v8::Object::HasIndexedLookupInterceptor() const {
 
 MaybeLocal<Value> v8::Object::GetRealNamedPropertyInPrototypeChain(
     Local<Context> context, Local<Name> key) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, Object, GetRealNamedPropertyInPrototypeChain,
                         Value);
   i::Handle<i::JSReceiver> self = Utils::OpenHandle(this);
@@ -4761,6 +4843,7 @@ MaybeLocal<Value> v8::Object::GetRealNamedPropertyInPrototypeChain(
 Maybe<PropertyAttribute>
 v8::Object::GetRealNamedPropertyAttributesInPrototypeChain(
     Local<Context> context, Local<Name> key) {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   ENTER_V8(isolate, context, Object,
            GetRealNamedPropertyAttributesInPrototypeChain,
@@ -4786,6 +4869,7 @@ v8::Object::GetRealNamedPropertyAttributesInPrototypeChain(
 
 MaybeLocal<Value> v8::Object::GetRealNamedProperty(Local<Context> context,
                                                    Local<Name> key) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, Object, GetRealNamedProperty, Value);
   i::Handle<i::JSReceiver> self = Utils::OpenHandle(this);
   i::Handle<i::Name> key_obj = Utils::OpenHandle(*key);
@@ -4801,6 +4885,7 @@ MaybeLocal<Value> v8::Object::GetRealNamedProperty(Local<Context> context,
 
 Maybe<PropertyAttribute> v8::Object::GetRealNamedPropertyAttributes(
     Local<Context> context, Local<Name> key) {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   ENTER_V8(isolate, context, Object, GetRealNamedPropertyAttributes,
            Nothing<PropertyAttribute>(), i::HandleScope);
@@ -4821,6 +4906,7 @@ Maybe<PropertyAttribute> v8::Object::GetRealNamedPropertyAttributes(
 }
 
 Local<v8::Object> v8::Object::Clone() {
+  API_SCOPE;
   auto self = i::Handle<i::JSObject>::cast(Utils::OpenHandle(this));
   auto isolate = self->GetIsolate();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -4840,17 +4926,20 @@ Local<v8::Context> CreationContextImpl(i::Handle<i::JSReceiver> self) {
 }  // namespace
 
 Local<v8::Context> v8::Object::CreationContext() {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   return CreationContextImpl(self);
 }
 
 Local<v8::Context> v8::Object::CreationContext(
     const PersistentBase<Object>& object) {
+  API_SCOPE;
   auto self = Utils::OpenHandle(object.val_);
   return CreationContextImpl(self);
 }
 
 MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   i::Handle<i::Context> context;
   if (self->GetCreationContext().ToHandle(&context)) {
@@ -4870,21 +4959,25 @@ int v8::Object::GetIdentityHash() {
 }
 
 bool v8::Object::IsCallable() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   return self->IsCallable();
 }
 
 bool v8::Object::IsConstructor() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   return self->IsConstructor();
 }
 
 bool v8::Object::IsApiWrapper() const {
+  API_SCOPE;
   auto self = i::Handle<i::JSObject>::cast(Utils::OpenHandle(this));
   return self->IsApiWrapper();
 }
 
 bool v8::Object::IsUndetectable() const {
+  API_SCOPE;
   auto self = i::Handle<i::JSObject>::cast(Utils::OpenHandle(this));
   return self->IsUndetectable();
 }
@@ -4892,6 +4985,7 @@ bool v8::Object::IsUndetectable() const {
 MaybeLocal<Value> Object::CallAsFunction(Local<Context> context,
                                          Local<Value> recv, int argc,
                                          Local<Value> argv[]) {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Object, CallAsFunction, MaybeLocal<Value>(),
@@ -4910,6 +5004,7 @@ MaybeLocal<Value> Object::CallAsFunction(Local<Context> context,
 
 MaybeLocal<Value> Object::CallAsConstructor(Local<Context> context, int argc,
                                             Local<Value> argv[]) {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Object, CallAsConstructor, MaybeLocal<Value>(),
@@ -4929,6 +5024,7 @@ MaybeLocal<Function> Function::New(Local<Context> context,
                                    FunctionCallback callback, Local<Value> data,
                                    int length, ConstructorBehavior behavior,
                                    SideEffectType side_effect_type) {
+  API_SCOPE;
   i::Isolate* isolate = Utils::OpenHandle(*context)->GetIsolate();
   LOG_API(isolate, Function, New);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
@@ -4940,6 +5036,7 @@ MaybeLocal<Function> Function::New(Local<Context> context,
 
 MaybeLocal<Object> Function::NewInstance(Local<Context> context, int argc,
                                          v8::Local<v8::Value> argv[]) const {
+  API_SCOPE;
   return NewInstanceWithSideEffectType(context, argc, argv,
                                        SideEffectType::kHasSideEffect);
 }
@@ -4947,6 +5044,7 @@ MaybeLocal<Object> Function::NewInstance(Local<Context> context, int argc,
 MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
     Local<Context> context, int argc, v8::Local<v8::Value> argv[],
     SideEffectType side_effect_type) const {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Function, NewInstance, MaybeLocal<Object>(),
@@ -4996,6 +5094,7 @@ MaybeLocal<Object> Function::NewInstanceWithSideEffectType(
 MaybeLocal<v8::Value> Function::Call(Local<Context> context,
                                      v8::Local<v8::Value> recv, int argc,
                                      v8::Local<v8::Value> argv[]) {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
   TRACE_EVENT_CALL_STATS_SCOPED(isolate, "v8", "V8.Execute");
   ENTER_V8(isolate, context, Function, Call, MaybeLocal<Value>(),
@@ -5015,6 +5114,7 @@ MaybeLocal<v8::Value> Function::Call(Local<Context> context,
 }
 
 void Function::SetName(v8::Local<v8::String> name) {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) return;
   auto func = i::Handle<i::JSFunction>::cast(self);
@@ -5023,6 +5123,7 @@ void Function::SetName(v8::Local<v8::String> name) {
 }
 
 Local<Value> Function::GetName() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   i::Isolate* isolate = self->GetIsolate();
   if (self->IsJSBoundFunction()) {
@@ -5041,6 +5142,7 @@ Local<Value> Function::GetName() const {
 }
 
 Local<Value> Function::GetInferredName() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) {
     return ToApiHandle<Primitive>(
@@ -5052,6 +5154,7 @@ Local<Value> Function::GetInferredName() const {
 }
 
 Local<Value> Function::GetDebugName() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) {
     return ToApiHandle<Primitive>(
@@ -5063,6 +5166,7 @@ Local<Value> Function::GetDebugName() const {
 }
 
 ScriptOrigin Function::GetScriptOrigin() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   auto isolate = reinterpret_cast<v8::Isolate*>(self->GetIsolate());
   if (!self->IsJSFunction()) return v8::ScriptOrigin(isolate, Local<Value>());
@@ -5078,6 +5182,7 @@ ScriptOrigin Function::GetScriptOrigin() const {
 const int Function::kLineOffsetNotFound = -1;
 
 int Function::GetScriptLineNumber() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) {
     return kLineOffsetNotFound;
@@ -5092,6 +5197,7 @@ int Function::GetScriptLineNumber() const {
 }
 
 int Function::GetScriptColumnNumber() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (!self->IsJSFunction()) {
     return kLineOffsetNotFound;
@@ -5106,6 +5212,7 @@ int Function::GetScriptColumnNumber() const {
 }
 
 int Function::ScriptId() const {
+  API_SCOPE;
   i::JSReceiver self = *Utils::OpenHandle(this);
   if (!self.IsJSFunction()) return v8::UnboundScript::kNoScriptId;
   auto func = i::JSFunction::cast(self);
@@ -5114,6 +5221,7 @@ int Function::ScriptId() const {
 }
 
 Local<v8::Value> Function::GetBoundFunction() const {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   if (self->IsJSBoundFunction()) {
     auto bound_function = i::Handle<i::JSBoundFunction>::cast(self);
@@ -5125,6 +5233,7 @@ Local<v8::Value> Function::GetBoundFunction() const {
 }
 
 MaybeLocal<String> v8::Function::FunctionProtoToString(Local<Context> context) {
+  API_SCOPE;
   PREPARE_FOR_EXECUTION(context, Function, FunctionProtoToString, String);
   auto self = Utils::OpenHandle(this);
   Local<Value> result;
@@ -5137,16 +5246,19 @@ MaybeLocal<String> v8::Function::FunctionProtoToString(Local<Context> context) {
 }
 
 int Name::GetIdentityHash() {
+  API_SCOPE;
   auto self = Utils::OpenHandle(this);
   return static_cast<int>(self->EnsureHash());
 }
 
 int String::Length() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   return str->length();
 }
 
 bool String::IsOneByte() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   return str->IsOneByteRepresentation();
 }
@@ -5262,6 +5374,7 @@ class ContainsOnlyOneByteHelper {
 };
 
 bool String::ContainsOnlyOneByte() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   if (str->IsOneByteRepresentation()) return true;
   ContainsOnlyOneByteHelper helper;
@@ -5269,6 +5382,7 @@ bool String::ContainsOnlyOneByte() const {
 }
 
 int String::Utf8Length(Isolate* isolate) const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   str = i::String::Flatten(reinterpret_cast<i::Isolate*>(isolate), str);
   int length = str->length();
@@ -5422,6 +5536,7 @@ static int WriteUtf8Impl(i::Vector<const Char> string, char* write_start,
 
 int String::WriteUtf8(Isolate* v8_isolate, char* buffer, int capacity,
                       int* nchars_ref, int options) const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   LOG_API(isolate, String, WriteUtf8);
@@ -5471,22 +5586,26 @@ int String::Write(Isolate* isolate, uint16_t* buffer, int start, int length,
 }
 
 bool v8::String::IsExternal() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   return i::StringShape(*str).IsExternal();
 }
 
 bool v8::String::IsExternalTwoByte() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   return i::StringShape(*str).IsExternalTwoByte();
 }
 
 bool v8::String::IsExternalOneByte() const {
+  API_SCOPE;
   i::Handle<i::String> str = Utils::OpenHandle(this);
   return i::StringShape(*str).IsExternalOneByte();
 }
 
 void v8::String::VerifyExternalStringResource(
     v8::String::ExternalStringResource* value) const {
+  API_SCOPE;
   i::DisallowGarbageCollection no_gc;
   i::String str = *Utils::OpenHandle(this);
   const v8::String::ExternalStringResource* expected;
@@ -5506,6 +5625,7 @@ void v8::String::VerifyExternalStringResource(
 
 void v8::String::VerifyExternalStringResourceBase(
     v8::String::ExternalStringResourceBase* value, Encoding encoding) const {
+  API_SCOPE;
   i::DisallowGarbageCollection no_gc;
   i::String str = *Utils::OpenHandle(this);
   const v8::String::ExternalStringResourceBase* expected;
@@ -5533,6 +5653,7 @@ void v8::String::VerifyExternalStringResourceBase(
 }
 
 String::ExternalStringResource* String::GetExternalStringResourceSlow() const {
+  API_SCOPE;
   i::DisallowGarbageCollection no_gc;
   using I = internal::Internals;
   i::String str = *Utils::OpenHandle(this);
@@ -5596,6 +5717,7 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBaseSlow(
 
 const v8::String::ExternalOneByteStringResource*
 v8::String::GetExternalOneByteStringResource() const {
+  API_SCOPE;
   i::DisallowGarbageCollection no_gc;
   i::String str = *Utils::OpenHandle(this);
   if (i::StringShape(str).IsExternalOneByte()) {
@@ -5610,6 +5732,7 @@ v8::String::GetExternalOneByteStringResource() const {
 }
 
 Local<Value> Symbol::Description() const {
+  API_SCOPE;
   i::Handle<i::Symbol> sym = Utils::OpenHandle(this);
 
   i::Isolate* isolate;
@@ -5632,6 +5755,7 @@ Local<Value> Symbol::Description() const {
 }
 
 Local<Value> Symbol::Description(Isolate* isolate) const {
+  API_SCOPE;
   i::Handle<i::Symbol> sym = Utils::OpenHandle(this);
   i::Handle<i::Object> description(sym->description(),
                                    reinterpret_cast<i::Isolate*>(isolate));
@@ -5648,16 +5772,19 @@ Local<Value> Private::Name() const {
 }
 
 double Number::Value() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   return obj->Number();
 }
 
 bool Boolean::Value() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   return obj->IsTrue();
 }
 
 int64_t Integer::Value() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) {
     return i::Smi::ToInt(obj);
@@ -5667,6 +5794,7 @@ int64_t Integer::Value() const {
 }
 
 int32_t Int32::Value() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) {
     return i::Smi::ToInt(obj);
@@ -5676,6 +5804,7 @@ int32_t Int32::Value() const {
 }
 
 uint32_t Uint32::Value() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) {
     return i::Smi::ToInt(obj);
@@ -10187,6 +10316,24 @@ void InvokeFinalizationRegistryCleanupFromTask(
           .is_null()) {
     call_depth_scope.Escape();
   }
+}
+
+DummyUnparkedScope::DummyUnparkedScope(Isolate* isolate) : isolate_(isolate) {
+  if (isolate_ == nullptr) {
+    isolate_ = Isolate::TryGetCurrent();
+    CHECK_NOT_NULL(isolate_);
+  }
+
+  int expected = 1;
+  isolate_->current_state_.compare_exchange_strong(expected, 2);
+}
+
+DummyUnparkedScope::DummyUnparkedScope(v8::Isolate* isolate)
+    : DummyUnparkedScope(reinterpret_cast<Isolate*>(isolate)) {}
+
+DummyUnparkedScope::~DummyUnparkedScope() {
+  int expected = 2;
+  isolate_->current_state_.compare_exchange_strong(expected, 1);
 }
 
 // Undefine macros for jumbo build.

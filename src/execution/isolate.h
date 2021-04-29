@@ -2106,6 +2106,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   std::unique_ptr<LocalIsolate> main_thread_local_isolate_;
 
+  std::atomic<int> current_state_{1};
+
   v8::Isolate::AbortOnUncaughtExceptionCallback
       abort_on_uncaught_exception_callback_ = nullptr;
 
@@ -2153,6 +2155,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Isolate::Delete() are used for Isolate creation and deletion.
   void* operator new(size_t, void* ptr) { return ptr; }
 
+  friend class DummyUnparkedScope;
   friend class heap::HeapTester;
   friend class TestSerializer;
 };
