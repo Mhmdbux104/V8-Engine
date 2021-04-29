@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "67b47a581f4dbfe89fa7139903e5d5210f67f5bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b3bdd6_36ef5360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T15:27:14Z",
+      "side": 1,
+      "message": "LGTM... and if you could move the code back into the .cc file, it would look even better.\n\nThanks for fixing this!",
+      "revId": "67b47a581f4dbfe89fa7139903e5d5210f67f5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1a087c_186bc855",
+        "filename": "src/wasm/wasm-subtyping.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T15:27:14Z",
+      "side": 1,
+      "message": "To keep the public interface lean, would it be possible to expose a single method `void DeleteCachedTypeJudgements(const WasmModule* module)` here, and keep the entire implementation (including the mutex guard) in the .cc file?",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "67b47a581f4dbfe89fa7139903e5d5210f67f5bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
