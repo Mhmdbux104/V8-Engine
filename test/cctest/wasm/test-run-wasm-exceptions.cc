@@ -574,6 +574,36 @@ WASM_EXEC_TEST(TryCatchTrapRemByZero) {
   TestTrapNotCaught(code, arraysize(code), execution_tier);
 }
 
+WASM_EXEC_TEST(TestStackOverflowNotCaught) {
+  TestSignatures sigs;
+  EXPERIMENTAL_FLAG_SCOPE(eh);
+  WasmRunner<uint32_t> r(execution_tier, nullptr, "main",
+                         kRuntimeExceptionSupport);
+  r.builder().AddMemory(kWasmPageSize);
+  constexpr uint32_t kResultSuccess = 23;
+  constexpr uint32_t kResultCaught = 47;
+
+  // Build a function that calls itself until stack overflow.
+  WasmFunctionCompiler& stack_overflow = r.NewFunction(sigs.v_v());
+  byte stack_overflow_code[] = {kExprCallFunction, 0};
+  stack_overflow.Build(stack_overflow_code,
+                       stack_overflow_code + arraysize(stack_overflow_code));
+
+  // Build the main test function.
+  BUILD(r, WASM_TRY_CATCH_ALL_T(
+               kWasmI32,
+               WASM_STMTS(WASM_I32V(kResultSuccess), kExprCallFunction,
+                          stack_overflow.function_index()),
+               WASM_STMTS(WASM_I32V(kResultCaught))));
+
+  if (execution_tier != TestExecutionTier::kInterpreter) {
+    // Need to call through JS to allow for creation of stack traces.
+    r.CheckCallViaJSTraps();
+  } else {
+    r.CallInterpreter();
+  }
+}
+
 TEST(Regress1180457) {
   TestSignatures sigs;
   EXPERIMENTAL_FLAG_SCOPE(eh);

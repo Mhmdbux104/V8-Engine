@@ -263,6 +263,26 @@ load("test/mjsunit/wasm/exceptions-utils.js");
   assertInstanceof(caught.__proto__, WebAssembly.RuntimeError);
 })();
 
+(function TestStackOverflowNotCaught() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  builder.addFunction('stack_overflow', kSig_v_v)
+      .addBody([
+        kExprCallFunction, 0,
+      ]).exportFunc();
+  builder.addFunction('try_stack_overflow', kSig_v_v)
+      .addBody([
+        kExprTry, kWasmVoid,
+          kExprCallFunction, 0,
+        kExprCatchAll,
+        kExprEnd
+      ]).exportFunc();
+  let instance = builder.instantiate();
+
+  assertThrows(() => instance.exports.try_stack_overflow(),
+      RangeError, "Maximum call stack size exceeded");
+})();
+
 // Test that we can distinguish which exception was thrown by using a cascaded
 // sequence of nested try blocks with a single catch block each.
 (function TestCatchComplex1() {
