@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec627f17_ebd7ccd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T14:26:59Z",
+      "side": 1,
+      "message": "LGTM.\n\nThe module decoder is pretty complicated logic as you said, but I don\u0027t see a good way to simplify the implementation.\n\nLooks like wasm-value.h needs to include value-type.h. (Running the \"header includes\" check locally isn\u0027t hard, I think putting `v8_check_header_includes \u003d true` into args.gn is all it takes.)",
+      "revId": "e879b55460828254b70a68d1ae9eb7236786fa1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
