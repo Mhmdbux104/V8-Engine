@@ -51,6 +51,24 @@
       "parentUuid": "31d87899_8627928a",
       "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643b4906_0f562902",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T16:17:39Z",
+      "side": 1,
+      "message": "Oh you\u0027re right. I think this code is wrong.\n\nCould you change the condition to:\n\nif (!prototype_map.IsJSObjectMap() || !prototype_map.is_stable() ||\n...",
+      "parentUuid": "b50c2ffa_f51c4df5",
+      "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
