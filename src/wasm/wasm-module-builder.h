@@ -296,6 +296,7 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
   FunctionSig* GetExceptionType(int index) {
     return types_[exceptions_[index]].sig;
   }
+  V8_EXPORT_PRIVATE static const uint32_t kNullIndex;
 
  private:
   struct Type {
