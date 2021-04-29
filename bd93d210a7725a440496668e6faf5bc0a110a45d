@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0aa3c7_a3d695d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1410814
+      },
+      "writtenOn": "2021-04-29T13:25:34Z",
+      "side": 1,
+      "message": "Hi Yang, PTAL. I have updated the CL according to our discussion.",
+      "revId": "bd93d210a7725a440496668e6faf5bc0a110a45d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
