@@ -33,6 +33,24 @@
       "message": "prototype_map is overwritten at the end of each iteration. All we know from the loop condition is that it\u0027s not the map of null, but it could still be the map of a JSProxy.",
       "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50c2ffa_f51c4df5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-29T16:07:10Z",
+      "side": 1,
+      "message": "`prototype_map` is being overwritten but that\u0027s only changing the local variable to be able to iterate through the prototype\u0027s maps right?\nIn tip of tree right now the `prototype().IsJSObject()` always refers to the original (i.e. `this-\u003eprototype()`) and not the one in the iteration.",
+      "parentUuid": "31d87899_8627928a",
+      "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
