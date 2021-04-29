@@ -86,6 +86,23 @@
       "message": "Sry I missed this one.",
       "revId": "a2527be7002b841ba105582f2352dc4f2b91e501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa91958_e2c3ab0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-04-29T07:20:13Z",
+      "side": 1,
+      "message": "thanks 😊",
+      "revId": "a2527be7002b841ba105582f2352dc4f2b91e501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
