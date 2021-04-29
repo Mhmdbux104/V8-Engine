@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f4ddddc_c9b38662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T17:11:00Z",
+      "side": 1,
+      "message": "PTAL. I hope this file was not auto-generated (otherwise we would have to fix the script that generated it).\nThe CL was created by removing all \"// NOLINT\" and then running clang-format.",
+      "revId": "f865c9ffa397c258a3de253942676119fc582c93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
