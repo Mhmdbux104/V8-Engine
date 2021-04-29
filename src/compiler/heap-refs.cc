@@ -2970,8 +2970,10 @@ bool MapRef::HasOnlyStablePrototypesWithFastElements(
     ZoneVector<MapRef>* prototype_maps) {
   DCHECK_NOT_NULL(prototype_maps);
   MapRef prototype_map = prototype().map();
+  const bool is_js_obj = prototype_map.IsJSObjectMap();
   while (prototype_map.oddball_type() != OddballType::kNull) {
-    if (!prototype().IsJSObject() || !prototype_map.is_stable() ||
+    DCHECK_EQ(is_js_obj, prototype().IsJSObject());
+    if (!is_js_obj || !prototype_map.is_stable() ||
         !IsFastElementsKind(prototype_map.elements_kind())) {
       return false;
     }
