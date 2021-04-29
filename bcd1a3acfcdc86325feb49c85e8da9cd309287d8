@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa78d9c_285fdd90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:34:27Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "bcd1a3acfcdc86325feb49c85e8da9cd309287d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "033d97f6_8b7072c6",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-04-28T22:14:38Z",
       "side": 1,
       "message": "Please take a look! Thanks.",
+      "revId": "bcd1a3acfcdc86325feb49c85e8da9cd309287d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b2ad27b_c78ebb54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:34:27Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
       "revId": "bcd1a3acfcdc86325feb49c85e8da9cd309287d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
