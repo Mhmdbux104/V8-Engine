@@ -20,12 +20,21 @@ MarkingVerifierBase::MarkingVerifierBase(
       verification_state_(verification_state),
       visitor_(std::move(visitor)) {}
 
-void MarkingVerifierBase::Run(Heap::Config::StackState stack_state) {
+void MarkingVerifierBase::Run(Heap::Config::StackState stack_state,
+                              uintptr_t stack_end) {
   Traverse(&heap_.raw_heap());
   if (stack_state == Heap::Config::StackState::kMayContainHeapPointers) {
     in_construction_objects_ = &in_construction_objects_stack_;
-    heap_.stack()->IteratePointers(this);
+    heap_.stack()->IteratePointersUnsafe(this, stack_end);
+    // The following check may be off in the case that the object is only
+    // held alive from callee-saved registers and have never been saved onto the
+    // stack.
+#if defined(__has_feature)
+// IteratePointersUnsafe() doesn't support SafeStack.
+#if !__has_feature(safe_stack)
     CHECK_EQ(in_construction_objects_stack_, in_construction_objects_heap_);
+#endif  // !__has_feature(safe_stack)
+#endif  // defined(__has_feature)
   }
 }
 
