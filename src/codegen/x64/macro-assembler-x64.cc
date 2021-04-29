@@ -382,8 +382,8 @@ void TurboAssembler::LoadExternalPointerField(Register destination,
   movl(destination, field_operand);
   movq(destination, Operand(kScratchRegister, destination, times_8, 0));
   if (tag != 0) {
-    movq(kScratchRegister, Immediate64(tag));
-    xorq(destination, kScratchRegister);
+    movq(kScratchRegister, Immediate64(~tag));
+    andq(destination, kScratchRegister);
   }
 #else
   movq(destination, field_operand);
