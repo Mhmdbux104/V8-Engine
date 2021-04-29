@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e81533c_88e27d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2021-04-29T13:31:07Z",
+      "side": 1,
+      "message": "Hi folks,\n\nPTAL at the the LTS reland. Now tests pass.\n\nChanges from original CL are shown in commit message.",
+      "revId": "074b9d874994f28ad647c6ea14fc6a722a1d4e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
