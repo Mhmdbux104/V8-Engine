@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaad5676_27228506",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "There are two typos (mjsunitt, epxrs), a stray \".\" after init, and the line is too long.",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96d483c_fbe32789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "Please add some general description before this list.",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f6ec56_5124708b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "Thanks, this looks reasonable overall. Some comments though.",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb5691e_1bdfad32",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "Why is this needed? Can we avoid this?",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8a27f8_1cf9a25f",
+        "filename": "test/mjsunit/wasm/bulk-memory.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "\"isGlobal\" is set to false three lines above.",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a3cf01f_021d4713",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1184,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "I think this needs !\u003d\u003d to check exactly for undefined. Same below (\u003d\u003d\u003d instead of \u003d\u003d).",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ed0725_9ffed8d6",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "Is anyone using this returned value? It seems a bit non-intuitive to me. I would propose dropping the return, or just returning \"this\" as most other methods (to allow function call chaining).",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96f813a9_2cc247b2",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T11:46:19Z",
+      "side": 1,
+      "message": "Don\u0027t you think it would be simpler to hard-code each of the eight cases?\nI.e.\nif (segment.table \u003d 0 \u0026\u0026 ...) {\n  section.emit_u8(0x00);\n  section.emit...\n...\n} else if (...) {\n  section.emit_u8(0x01);\n  ...\n}\n\n[emit elements]\n\nIn the current implementation I have a hard time mapping this to the spec (I am looking at https://webassembly.github.io/spec/core/binary/modules.html#element-section).",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 11
+      },
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
