@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0657adf4_a5f03684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T12:45:25Z",
+      "side": 1,
+      "message": "Wdyt? If we decide to go this way, we could hide the current Ref ctors once refactoring is complete. The access-info changes are semantics no-ops, and just demonstrate use of the new factory functions.",
+      "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
