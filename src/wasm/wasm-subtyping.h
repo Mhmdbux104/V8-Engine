@@ -10,6 +10,7 @@
 #define V8_WASM_WASM_SUBTYPING_H_
 
 #include "src/wasm/value-type.h"
+#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
@@ -92,6 +93,62 @@ V8_INLINE bool IsHeapSubtypeOf(uint32_t subtype_index, uint32_t supertype_index,
   return IsSubtypeOf(ValueType::Ref(subtype_index, kNonNullable),
                      ValueType::Ref(supertype_index, kNonNullable), module);
 }
+
+using CacheKey =
+    std::tuple<uint32_t, uint32_t, const WasmModule*, const WasmModule*>;
+
+struct CacheKeyHasher {
+  size_t operator()(CacheKey key) const;
+};
+
+// Singleton class. Provides a global cache for typing judgements (subtyping and
+// type equivalence) that is needed to compute subtyping for equirecursive
+// types. All operations provided are non-thread-safe: A caller needs to obtain
+// {type_cache_mutex()} to ensure thread safety.
+class TypeJudgementCache {
+ public:
+  // This should not be called directly. Use {instance()} to obtain the
+  // singleton instance for this class.
+  TypeJudgementCache();
+  // Return the singleton instance for this class.
+  static TypeJudgementCache* instance();
+
+  base::RecursiveMutex* type_cache_mutex();
+
+  bool is_cached_subtype(uint32_t subtype, uint32_t supertype,
+                         const WasmModule* sub_module,
+                         const WasmModule* super_module) const;
+  void cache_subtype(uint32_t subtype, uint32_t supertype,
+                     const WasmModule* sub_module,
+                     const WasmModule* super_module);
+  void uncache_subtype(uint32_t subtype, uint32_t supertype,
+                       const WasmModule* sub_module,
+                       const WasmModule* super_module);
+  bool is_cached_equivalent_type(uint32_t type1, uint32_t type2,
+                                 const WasmModule* module1,
+                                 const WasmModule* module2) const;
+  void cache_type_equivalence(uint32_t type1, uint32_t type2,
+                              const WasmModule* module1,
+                              const WasmModule* module2);
+  void uncache_type_equivalence(uint32_t type1, uint32_t type2,
+                                const WasmModule* module1,
+                                const WasmModule* module2);
+  // Remove all references to {module} from the cache. Call this at the end of
+  // {module}'s lifecycle.
+  void delete_module(const WasmModule* module);
+
+ private:
+  Zone zone_;
+  ZoneUnorderedSet<CacheKey, CacheKeyHasher>
+      // Cache for discovered subtyping pairs.
+      subtyping_cache_,
+      // Cache for discovered equivalent type pairs.
+      // Indexes and modules are stored in increasing order.
+      type_equivalence_cache_;
+  // The above two caches are used from background compile jobs, so they
+  // must be protected from concurrent modifications:
+  base::RecursiveMutex type_cache_mutex_;
+};
 
 }  // namespace wasm
 }  // namespace internal
