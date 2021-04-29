@@ -31,13 +31,13 @@ RELEASE_ACQUIRE_ACCESSORS(JSTypedArray, base_pointer, Object,
                           kBasePointerOffset)
 
 void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kBackingStoreOffset, isolate);
+  // InitExternalPointerField(kBackingStoreOffset, isolate);
 }
 
 void JSArrayBuffer::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
-  isolate->external_pointer_table().mark(
-      ReadField<uint32_t>(kBackingStoreOffset));
+// isolate->external_pointer_table().mark(
+//    ReadField<uint32_t>(kBackingStoreOffset));
 #endif
 }
 
@@ -50,26 +50,19 @@ void JSArrayBuffer::set_byte_length(size_t value) {
 }
 
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  Address value = ReadExternalPointerField(kBackingStoreOffset, isolate,
-                                           kArrayBufferBackingStoreTag);
-  return reinterpret_cast<void*>(value);
+  return reinterpret_cast<void*>(ReadField<Address>(kBackingStoreOffset));
 }
 
 void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value) {
-  WriteExternalPointerField(kBackingStoreOffset, isolate,
-                            reinterpret_cast<Address>(value),
-                            kArrayBufferBackingStoreTag);
+  WriteField<Address>(kBackingStoreOffset, reinterpret_cast<Address>(value));
 }
 
 uint32_t JSArrayBuffer::GetBackingStoreRefForDeserialization() const {
-  return static_cast<uint32_t>(
-      ReadField<ExternalPointer_t>(kBackingStoreOffset));
+  return ReadField<uint32_t>(kBackingStoreOffset);
 }
 
 void JSArrayBuffer::SetBackingStoreRefForSerialization(uint32_t ref) {
-  WriteField<ExternalPointer_t>(kBackingStoreOffset,
-                                static_cast<ExternalPointer_t>(ref));
+  WriteField<uint32_t>(kBackingStoreOffset, ref);
 }
 
 ArrayBufferExtension* JSArrayBuffer::extension() const {
@@ -197,13 +190,13 @@ bool JSArrayBufferView::WasDetached() const {
 }
 
 void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kExternalPointerOffset, isolate);
+  // InitExternalPointerField(kExternalPointerOffset, isolate);
 }
 
 void JSTypedArray::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
-  isolate->external_pointer_table().mark(
-      ReadField<uint32_t>(kExternalPointerOffset));
+// isolate->external_pointer_table().mark(
+//    ReadField<uint32_t>(kExternalPointerOffset));
 #endif
 }
 
@@ -214,9 +207,7 @@ void JSTypedArray::set_length(size_t value) {
 }
 
 DEF_GETTER(JSTypedArray, external_pointer, Address) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  return ReadExternalPointerField(kExternalPointerOffset, isolate,
-                                  kTypedArrayExternalPointerTag);
+  return ReadField<Address>(kExternalPointerOffset);
 }
 
 DEF_GETTER(JSTypedArray, external_pointer_raw, ExternalPointer_t) {
@@ -224,8 +215,7 @@ DEF_GETTER(JSTypedArray, external_pointer_raw, ExternalPointer_t) {
 }
 
 void JSTypedArray::set_external_pointer(Isolate* isolate, Address value) {
-  WriteExternalPointerField(kExternalPointerOffset, isolate, value,
-                            kTypedArrayExternalPointerTag);
+  WriteField<Address>(kExternalPointerOffset, value);
 }
 
 Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
@@ -239,14 +229,12 @@ Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
 
 uint32_t JSTypedArray::GetExternalBackingStoreRefForDeserialization() const {
   DCHECK(!is_on_heap());
-  return static_cast<uint32_t>(
-      ReadField<ExternalPointer_t>(kExternalPointerOffset));
+  return ReadField<uint32_t>(kExternalPointerOffset);
 }
 
 void JSTypedArray::SetExternalBackingStoreRefForSerialization(uint32_t ref) {
   DCHECK(!is_on_heap());
-  WriteField<ExternalPointer_t>(kExternalPointerOffset,
-                                static_cast<ExternalPointer_t>(ref));
+  WriteField<uint32_t>(kExternalPointerOffset, ref);
 }
 
 void JSTypedArray::RemoveExternalPointerCompensationForSerialization(
@@ -336,26 +324,22 @@ MaybeHandle<JSTypedArray> JSTypedArray::Validate(Isolate* isolate,
 }
 
 DEF_GETTER(JSDataView, data_pointer, void*) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  return reinterpret_cast<void*>(ReadExternalPointerField(
-      kDataPointerOffset, isolate, kDataViewDataPointerTag));
+  return reinterpret_cast<void*>(ReadField<Address>(kDataPointerOffset));
 }
 
 void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kDataPointerOffset, isolate);
+  // InitExternalPointerField(kDataPointerOffset, isolate);
 }
 
 void JSDataView::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
-  isolate->external_pointer_table().mark(
-      ReadField<uint32_t>(kDataPointerOffset));
+  // isolate->external_pointer_table().mark(
+  //    ReadField<uint32_t>(kDataPointerOffset));
 #endif
 }
 
 void JSDataView::set_data_pointer(Isolate* isolate, void* value) {
-  WriteExternalPointerField(kDataPointerOffset, isolate,
-                            reinterpret_cast<Address>(value),
-                            kDataViewDataPointerTag);
+  WriteField(kDataPointerOffset, reinterpret_cast<Address>(value));
 }
 
 }  // namespace internal
