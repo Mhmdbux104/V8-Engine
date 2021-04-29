@@ -33,6 +33,23 @@
       "message": "LGTM thanks",
       "revId": "224e36882c3732acf0cc6dfb01d4ba75f9779f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc056863_df7f5242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-04-29T12:26:56Z",
+      "side": 1,
+      "message": "Michael, friendly ping",
+      "revId": "224e36882c3732acf0cc6dfb01d4ba75f9779f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
