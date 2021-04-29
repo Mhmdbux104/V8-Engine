@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c503b66_42b11362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1116032
+      },
+      "writtenOn": "2021-04-29T13:11:48Z",
+      "side": 1,
+      "message": "Thanks for the quick fix! Non-owner LGTM.",
+      "revId": "f343b00aad70b265f99b78dc2cfe53e9daf01d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
