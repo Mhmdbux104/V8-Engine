@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cca6775_bdb66084",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T17:35:45Z",
+      "side": 1,
+      "message": "Inherited from the base class, Foreign. See src/objects/foreign.tq.",
+      "parentUuid": "750a368c_cb97bb6d",
+      "revId": "98546bf8bb6657639862c5e40d549a0529cad701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2848abdc_46af246b",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-04-29T05:00:28Z",
       "side": 1,
       "message": "Please add a comment explaining what this field is for every type of function, and when it is an instance vs. a pair.",
+      "revId": "98546bf8bb6657639862c5e40d549a0529cad701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f438ee29_0cf7cf5e",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T17:35:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2848abdc_46af246b",
       "revId": "98546bf8bb6657639862c5e40d549a0529cad701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
