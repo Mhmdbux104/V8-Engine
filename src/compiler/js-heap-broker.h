@@ -11,6 +11,7 @@
 #include "src/compiler/access-info.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/globals.h"
+#include "src/compiler/heap-refs.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/compiler/refs-map.h"
 #include "src/compiler/serializer-hints.h"
@@ -556,6 +557,43 @@ class V8_NODISCARD UnparkedScopeIfNeeded {
  private:
   base::Optional<UnparkedScope> unparked_scope;
 };
+
+// A convenience wrapper to emulate MaybeHandle patterns for Ref classes.
+template <class T>
+class MaybeRef {
+ private:
+  using RefType = typename ref_type<T>::type;
+
+ public:
+  explicit MaybeRef(base::Optional<RefType> maybe_ref)
+      : maybe_ref_(maybe_ref) {}
+
+  bool ToRef(RefType* ref_out) const {
+    if (!maybe_ref_.has_value()) return false;
+    *ref_out = maybe_ref_.value();
+    return true;
+  }
+
+  RefType ToRefChecked() const { return maybe_ref_.value(); }
+
+ private:
+  const base::Optional<RefType> maybe_ref_;
+};
+
+// Usage:
+//
+// FooRef ref;
+// if (!TryMakeRef(broker, o).ToRef(&ref)) return {};  // bailout
+//
+// or
+//
+// FooRef ref = TryMakeRef(broker, o).ToRefChecked();
+template <class T>
+V8_WARN_UNUSED_RESULT MaybeRef<T> TryMakeRef(JSHeapBroker* broker, T object) {
+  ObjectData* data = broker->TryGetOrCreateData(object);
+  if (data == nullptr) return MaybeRef<T>{base::nullopt};
+  return MaybeRef<T>{typename ref_type<T>::type(broker, data)};
+}
 
 }  // namespace compiler
 }  // namespace internal

@@ -384,11 +384,9 @@ AccessInfoFactory::AccessInfoFactory(JSHeapBroker* broker,
 
 base::Optional<ElementAccessInfo> AccessInfoFactory::ComputeElementAccessInfo(
     Handle<Map> map, AccessMode access_mode) const {
-  ObjectData* data = broker()->TryGetOrCreateData(map);
-  if (data == nullptr) return {};
-
   // Check if it is safe to inline element access for the {map}.
-  MapRef map_ref(broker(), data);
+  MapRef map_ref;
+  if (!TryMakeRef(broker(), *map).ToRef(&map_ref)) return {};
   if (!CanInlineElementAccess(map_ref)) return base::nullopt;
   ElementsKind const elements_kind = map_ref.elements_kind();
   return ElementAccessInfo({{map}, zone()}, elements_kind, zone());
@@ -448,9 +446,8 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
   Type field_type = Type::NonInternal();
   MaybeHandle<Map> field_map;
 
-  ObjectData* data = broker()->TryGetOrCreateData(map);
-  if (data == nullptr) return Invalid();
-  MapRef map_ref(broker(), data);
+  MapRef map_ref;
+  if (!TryMakeRef(broker(), *map).ToRef(&map_ref)) return Invalid();
 
   ZoneVector<CompilationDependency const*> unrecorded_dependencies(zone());
   if (!map_ref.TrySerializeOwnDescriptor(descriptor)) {
@@ -488,9 +485,9 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
       // Remember the field map, and try to infer a useful type.
       Handle<Map> map = broker()->CanonicalPersistentHandle(
           descriptors_field_type->AsClass());
-      ObjectData* data = broker()->TryGetOrCreateData(map);
-      if (data == nullptr) return Invalid();
-      field_type = Type::For(MapRef(broker(), data));
+      MapRef maybe_ref;
+      if (TryMakeRef(broker(), *map).ToRef(&map_ref)) return Invalid();
+      field_type = Type::For(maybe_ref);
       field_map = MaybeHandle<Map>(map);
     }
   } else {
@@ -864,12 +861,9 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     }
 
     // Walk up the prototype chain.
-    ObjectData* data = broker()->TryGetOrCreateData(map, false);
-    if (data == nullptr) return Invalid();
-
-    if (!MapRef(broker(), data).TrySerializePrototype()) {
-      return Invalid();
-    }
+    MapRef map_ref;
+    if (!TryMakeRef(broker(), *map).ToRef(&map_ref)) return Invalid();
+    if (!map_ref.TrySerializePrototype()) return Invalid();
 
     // Acquire synchronously the map's prototype's map to guarantee that every
     // time we use it, we use the same Map.
@@ -1022,19 +1016,17 @@ base::Optional<ElementAccessInfo> AccessInfoFactory::ConsolidateElementLoad(
   if (feedback.transition_groups().empty()) return base::nullopt;
 
   DCHECK(!feedback.transition_groups().front().empty());
-  ObjectData* data = broker()->TryGetOrCreateData(
-      feedback.transition_groups().front().front());
-  if (data == nullptr) return {};
-  MapRef first_map(broker(), data);
-  InstanceType instance_type = first_map.instance_type();
-  ElementsKind elements_kind = first_map.elements_kind();
+  Handle<Map> first_map = feedback.transition_groups().front().front();
+  MapRef first_map_ref;
+  if (!TryMakeRef(broker(), *first_map).ToRef(&first_map_ref)) return {};
+  InstanceType instance_type = first_map_ref.instance_type();
+  ElementsKind elements_kind = first_map_ref.elements_kind();
 
   ZoneVector<Handle<Map>> maps(zone());
   for (auto const& group : feedback.transition_groups()) {
     for (Handle<Map> map_handle : group) {
-      ObjectData* data = broker()->TryGetOrCreateData(map_handle);
-      if (data == nullptr) return {};
-      MapRef map(broker(), data);
+      MapRef map;
+      if (!TryMakeRef(broker(), *map_handle).ToRef(&map)) return {};
       if (map.instance_type() != instance_type ||
           !CanInlineElementAccess(map)) {
         return base::nullopt;
@@ -1119,9 +1111,10 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
   Type field_type = Type::NonInternal();
   MaybeHandle<Map> field_map;
 
-  ObjectData* data = broker()->TryGetOrCreateData(transition_map);
-  if (data == nullptr) return Invalid();
-  MapRef transition_map_ref(broker(), data);
+  MapRef transition_map_ref;
+  if (!TryMakeRef(broker(), *transition_map).ToRef(&transition_map_ref)) {
+    return Invalid();
+  }
 
   ZoneVector<CompilationDependency const*> unrecorded_dependencies(zone());
   if (details_representation.IsSmi()) {
@@ -1162,19 +1155,14 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
       // Remember the field map, and try to infer a useful type.
       Handle<Map> map = broker()->CanonicalPersistentHandle(
           descriptors_field_type->AsClass());
-      ObjectData* data = broker()->TryGetOrCreateData(map);
-      if (data == nullptr) return Invalid();
-      field_type = Type::For(MapRef(broker(), data));
-      field_map = MaybeHandle<Map>(map);
+      MapRef map_ref;
+      if (!TryMakeRef(broker(), *map).ToRef(&map_ref)) return Invalid();
+      field_type = Type::For(map_ref);
+      field_map = map;
     }
   }
-  {
-    ObjectData* data = broker()->TryGetOrCreateData(transition_map);
-    if (data == nullptr) return Invalid();
-    unrecorded_dependencies.push_back(
-        dependencies()->TransitionDependencyOffTheRecord(
-            MapRef(broker(), data)));
-  }
+  unrecorded_dependencies.push_back(
+      dependencies()->TransitionDependencyOffTheRecord(transition_map_ref));
   transition_map_ref.SerializeBackPointer();  // For BuildPropertyStore.
   // Transitioning stores *may* store to const fields. The resulting
   // DataConstant access infos can be distinguished from later, i.e. redundant,
