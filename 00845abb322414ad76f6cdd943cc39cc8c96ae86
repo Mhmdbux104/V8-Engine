@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1206db1_1bfc61b8",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T10:12:30Z",
+      "side": 0,
+      "message": "If easily possible: here we could do a pass that iterates the heap and ensure no references to placeholders remain. Just just be for extra safety; no worries if it\u0027s not possible.",
+      "revId": "00845abb322414ad76f6cdd943cc39cc8c96ae86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

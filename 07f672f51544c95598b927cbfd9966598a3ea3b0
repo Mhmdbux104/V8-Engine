@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "07f672f51544c95598b927cbfd9966598a3ea3b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2868c3d8_8cbc07b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T10:12:30Z",
+      "side": 1,
+      "message": "Thanks, lgtm.",
+      "revId": "07f672f51544c95598b927cbfd9966598a3ea3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60bbf4d5_092f41af",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T10:12:30Z",
+      "side": 1,
+      "message": "can we remove this now?",
+      "revId": "07f672f51544c95598b927cbfd9966598a3ea3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d60f173e_2a6f3c90",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T10:12:30Z",
+      "side": 1,
+      "message": "Please update: \u0027from all builtin code objects\u0027",
+      "revId": "07f672f51544c95598b927cbfd9966598a3ea3b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
