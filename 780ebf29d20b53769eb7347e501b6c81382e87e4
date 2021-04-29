@@ -22,6 +22,30 @@
       },
       "revId": "780ebf29d20b53769eb7347e501b6c81382e87e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc8cb20a_099b9f66",
+        "filename": "src/heap/cppgc/marking-verifier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T10:08:27Z",
+      "side": 1,
+      "message": "Done, thanks. Getting this wrong means the wrong error message (CHECK failure instead of FATAL).",
+      "parentUuid": "388c8a5d_ca2ba4fd",
+      "range": {
+        "startLine": 25,
+        "startChar": 40,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "780ebf29d20b53769eb7347e501b6c81382e87e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

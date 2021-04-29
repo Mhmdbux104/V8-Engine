@@ -46,6 +46,30 @@
       },
       "revId": "669132a469c69da4d816b324947ca9aeba68570d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687ca156_81e6695f",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T10:08:27Z",
+      "side": 0,
+      "message": "For on-heap reference the branch is in the caller: If the object would not be marked we would not process it -- it\u0027s a precondition in that sense. I adjusted the comment.",
+      "parentUuid": "60b2f7da_82bb7c89",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "669132a469c69da4d816b324947ca9aeba68570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
