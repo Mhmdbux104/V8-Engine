@@ -240,6 +240,7 @@ class Local {
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
     if (a == nullptr) return b == nullptr;
     if (b == nullptr) return false;
+    API_SCOPE;
     return *a == *b;
   }
 
@@ -249,6 +250,7 @@ class Local {
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
     if (a == nullptr) return b == nullptr;
     if (b == nullptr) return false;
+    API_SCOPE;
     return *a == *b;
   }
 
@@ -10876,16 +10878,19 @@ class V8_EXPORT Unwinder {
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, Local<T> that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, that.val_);
 }
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, const PersistentBase<T>& that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, that.val_);
 }
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, const BasicTracedReference<T>& that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, *that);
 }
 
@@ -11703,6 +11708,7 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBase(
 
 
 bool Value::IsUndefined() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsUndefined();
 #else
@@ -11721,6 +11727,7 @@ bool Value::QuickIsUndefined() const {
 
 
 bool Value::IsNull() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsNull();
 #else
@@ -11738,6 +11745,7 @@ bool Value::QuickIsNull() const {
 }
 
 bool Value::IsNullOrUndefined() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsNull() || FullIsUndefined();
 #else
@@ -11756,6 +11764,7 @@ bool Value::QuickIsNullOrUndefined() const {
 }
 
 bool Value::IsString() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsString();
 #else
