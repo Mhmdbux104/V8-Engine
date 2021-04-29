@@ -155,6 +155,13 @@ V8InspectorSessionImpl::~V8InspectorSessionImpl() {
   m_inspector->disconnect(this);
 }
 
+std::unique_ptr<V8InspectorSession::InjectedScriptContextScope>
+V8InspectorSessionImpl::createInjectedScriptContextScope(
+    int executionContextId) {
+  return std::make_unique<InjectedScript::ContextScope>(this,
+                                                        executionContextId);
+}
+
 v8::Local<v8::Object> V8InspectorSessionImpl::createCommandLineAPI(
     v8::Local<v8::Context> context) {
   return inspector()->console()->createCommandLineAPI(context, sessionId());
