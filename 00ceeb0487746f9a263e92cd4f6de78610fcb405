@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82f5421_811e7ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Thanks for your comments. I addressed most of them in the newest patch set, but will open a new CL which only adds pkey_alloc etc. wrappers to base/platform. There, I will try to use dlsym, such that it does not add a requirement to need a glibc version \u003e\u003d2.27.",
+      "revId": "00ceeb0487746f9a263e92cd4f6de78610fcb405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

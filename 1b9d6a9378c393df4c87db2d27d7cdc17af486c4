@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "28a8a097_bdc93783",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Good point, added a new issue and changed here.",
+      "parentUuid": "9254b51c_6b2e0538",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b6ba41da_a9686637",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -107,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "412479af_00def735",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "ACK on adding this all behind a new flag, and also TODO on not using pkey_alloc directly (and thus adding a runtime glibc version \u003e\u003d 2.27 requirement during dynamic linking). Instead, I will use dlsym to check if those functions are present (separate CL).",
+      "parentUuid": "34a22772_a222fe60",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e04b5e98_c295787b",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
@@ -118,6 +154,24 @@
       "writtenOn": "2021-04-26T17:40:37Z",
       "side": 1,
       "message": "Can you put these two functions in an anonymous namespace? They will be moved out anyway, but for now that\u0027s cleaner.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2b9a13_4a665144",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Good point, this will be fixed in the new CL (which uses dlsym for pkey_alloc etc.), where those functions are added to base/platform instead of here.",
+      "parentUuid": "e04b5e98_c295787b",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d29aaf_d6a11879",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1707,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Absolutely, good catch!",
+      "parentUuid": "4b6af457_b4834bd3",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "753bb5f4_51b1ea16",
@@ -152,6 +224,24 @@
       "writtenOn": "2021-04-26T17:40:37Z",
       "side": 1,
       "message": "You can make this const and skip the initialization here. This forces us to initialize it in the constructor. The initialization would have to happen in the existing initializer list then.",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4334d9_39f4bc93",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Thanks again, good point and fixed.",
+      "parentUuid": "753bb5f4_51b1ea16",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3c41f6_bb5f9184",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eeb5b5d_bf7d7319",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7df07e4_6f985c30",
@@ -186,6 +294,24 @@
       "writtenOn": "2021-04-26T17:40:37Z",
       "side": 1,
       "message": "I am not sure if we would ever want to address this TODO. Should we just drop it?",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0d995a9_6caa735e",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 964,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-29T13:57:03Z",
+      "side": 1,
+      "message": "Good point. I removed the TODO here and moved the explanation that different errors can be distinguished by errno to the pkey_alloc call.",
+      "parentUuid": "f7df07e4_6f985c30",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
