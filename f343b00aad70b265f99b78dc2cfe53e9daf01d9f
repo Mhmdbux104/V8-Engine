@@ -16,6 +16,24 @@
       "message": "Thanks for the quick fix! Non-owner LGTM.",
       "revId": "f343b00aad70b265f99b78dc2cfe53e9daf01d9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc14513e_c63668b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-29T13:13:29Z",
+      "side": 1,
+      "message": "We haven\u0027t turned on \"gn check\" yet so nothing was actually broken. But fingers crossed, I\u0027ll turn it on straight after this lands.",
+      "parentUuid": "3c503b66_42b11362",
+      "revId": "f343b00aad70b265f99b78dc2cfe53e9daf01d9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
