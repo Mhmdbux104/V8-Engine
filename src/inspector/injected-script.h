@@ -65,6 +65,13 @@ class EvaluateCallback {
   virtual ~EvaluateCallback() = default;
 };
 
+class InjectedScriptScopeInitializeResponse : public protocol::Response {
+ public:
+  using protocol::Response::Response;
+  explicit InjectedScriptScopeInitializeResponse(const Response& response)
+      : protocol::Response(response) {}
+};
+
 class InjectedScript final {
  public:
   InjectedScript(InspectedContext*, int sessionId);
@@ -173,9 +180,14 @@ class InjectedScript final {
     int m_sessionId;
   };
 
-  class ContextScope : public Scope {
+  class ContextScope : public Scope,
+                       public V8InspectorSession::InjectedScriptContextScope {
    public:
     ContextScope(V8InspectorSessionImpl*, int executionContextId);
+    void installCommandLineAPI() override { Scope::installCommandLineAPI(); }
+    InjectedScriptScopeInitializeResponse initialize() override {
+      return InjectedScriptScopeInitializeResponse(Scope::initialize());
+    }
     ~ContextScope() override;
     ContextScope(const ContextScope&) = delete;
     ContextScope& operator=(const ContextScope&) = delete;
