@@ -954,6 +954,15 @@ void WasmEngine::AddIsolate(Isolate* isolate) {
   DCHECK_EQ(0, isolates_.count(isolate));
   isolates_.emplace(isolate, std::make_unique<IsolateInfo>(isolate));
 
+  // Record memory protection key support.
+  auto* histogram = isolate->counters()->wasm_memory_protection_keys_support();
+  if (code_manager()->memory_protection_key_ !=
+      WasmCodeManager::kNoMemoryProtectionKey) {
+    histogram->AddSample(1);
+  } else {
+    histogram->AddSample(0);
+  }
+
   // Install sampling GC callback.
   // TODO(v8:7424): For now we sample module sizes in a GC callback. This will
   // bias samples towards apps with high memory pressure. We should switch to

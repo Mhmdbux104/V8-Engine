@@ -6,6 +6,23 @@
 
 #include <iomanip>
 
+// For now, we support memory protection keys/PKEYs/PKU only for Linux on x64
+// using glibc functions like {pkey_alloc()}, which are available since glibc
+// version 2.27:
+// https://man7.org/linux/man-pages/man2/pkey_alloc.2.html
+// An alternative to checking the glibc version is directly checking availablity
+// of PKEY-related names, e.g., #if defined(PKEY_DISABLE_ACCESS).
+// TODO(dlehmann): Use dlsym() for pkey_alloc etc., instead of adding
+// requiring always a newer glibc (>=2.27) during loading due to the include
+// here.
+// TODO(dlehmann): Move this import and freestanding functions below to
+// base/platform/platform.h {OS} (lower-level functions) and
+// {base::PageAllocator} (exported API).
+#if defined(V8_OS_LINUX) && defined(V8_HOST_ARCH_X64) && V8_GLIBC_PREREQ(2, 27)
+#include <sys/mman.h>
+#undef MAP_TYPE  // Conflicts with MAP_TYPE in Torque-generated instance-types.h
+#endif
+
 #include "src/base/build_config.h"
 #include "src/base/iterator.h"
 #include "src/base/macros.h"
@@ -1665,10 +1682,52 @@ NativeModule::~NativeModule() {
   import_wrapper_cache_.reset();
 }
 
+// TODO(dlehmann): Move {AllocateMemoryProtectionKey} and
+// {FreeMemoryProtectionKey} to base/platform/platform.h {OS} (lower-level
+// functions) and {base::PageAllocator} (exported API).
+int AllocateMemoryProtectionKey() {
+// See comment on the import on feature testing for PKEY support.
+#if defined(V8_OS_LINUX) && defined(V8_HOST_ARCH_X64) && V8_GLIBC_PREREQ(2, 27)
+  return pkey_alloc(/* flags, unused */ 0, PKEY_DISABLE_ACCESS);
+  // Different reasons for why {pkey_alloc()} failed can be checked with errno,
+  // e.g., EINVAL vs ENOSPC vs ENOSYS. See manpages and glibc manual (the latter
+  // is the authorative source):
+  // https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
+#else
+  return WasmCodeManager::kNoMemoryProtectionKey;
+#endif
+}
+
+// Free the given memory protection key, to make it available again for the
+// next call to {AllocateMemoryProtectionKey()}. Note that this does NOT
+// invalidate access rights to pages that are still tied to that key. That is,
+// if the key is reused and pages with that key are still accessable, this might
+// be a security issue. See
+// https://www.gnu.org/software/libc/manual/html_mono/libc.html#Memory-Protection-Keys
+void FreeMemoryProtectionKey(int key) {
+#if defined(V8_OS_LINUX) && defined(V8_HOST_ARCH_X64) && V8_GLIBC_PREREQ(2, 27)
+  // Only free the if one was allocated.
+  if (key != WasmCodeManager::kNoMemoryProtectionKey) {
+    CHECK_EQ(/* success */ 0, pkey_free(key));
+  }
+#else
+  // Without compile-time support, no key should have been allocated.
+  CHECK_EQ(WasmCodeManager::kNoMemoryProtectionKey, key);
+#endif
+}
+
 WasmCodeManager::WasmCodeManager(size_t max_committed)
     : max_committed_code_space_(max_committed),
-      critical_committed_code_space_(max_committed / 2) {
+      critical_committed_code_space_(max_committed / 2),
+      memory_protection_key_(AllocateMemoryProtectionKey()) {
   DCHECK_LE(max_committed, FLAG_wasm_max_code_space * MB);
+}
+
+WasmCodeManager::~WasmCodeManager() {
+  // No more committed code space.
+  DCHECK_EQ(0, total_committed_code_space_.load());
+
+  FreeMemoryProtectionKey(memory_protection_key_);
 }
 
 #if defined(V8_OS_WIN64)
