@@ -964,6 +964,7 @@ bool Data::IsContext() const { return Utils::OpenHandle(this)->IsContext(); }
 void Context::Enter() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
+  i::DummyUnparkedScope dummy_unparked_scope(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
   impl->EnterContext(*env);
@@ -974,6 +975,7 @@ void Context::Enter() {
 void Context::Exit() {
   i::Handle<i::Context> env = Utils::OpenHandle(this);
   i::Isolate* isolate = env->GetIsolate();
+  i::DummyUnparkedScope dummy_unparked_scope(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
   i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
   if (!Utils::ApiCheck(impl->LastEnteredContextWas(*env), "v8::Context::Exit()",
@@ -3338,20 +3340,28 @@ bool Value::FullIsNull() const {
 }
 
 bool Value::IsTrue() const {
+  API_SCOPE;
   i::Object object = *Utils::OpenHandle(this);
   if (object.IsSmi()) return false;
   return object.IsTrue();
 }
 
 bool Value::IsFalse() const {
+  API_SCOPE;
   i::Object object = *Utils::OpenHandle(this);
   if (object.IsSmi()) return false;
   return object.IsFalse();
 }
 
-bool Value::IsFunction() const { return Utils::OpenHandle(this)->IsCallable(); }
+bool Value::IsFunction() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsCallable();
+}
 
-bool Value::IsName() const { return Utils::OpenHandle(this)->IsName(); }
+bool Value::IsName() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsName();
+}
 
 bool Value::FullIsString() const {
   bool result = Utils::OpenHandle(this)->IsString();
@@ -3360,27 +3370,35 @@ bool Value::FullIsString() const {
 }
 
 bool Value::IsSymbol() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsPublicSymbol();
 }
 
-bool Value::IsArray() const { return Utils::OpenHandle(this)->IsJSArray(); }
+bool Value::IsArray() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSArray();
+}
 
 bool Value::IsArrayBuffer() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSArrayBuffer()) return false;
   return !i::JSArrayBuffer::cast(obj).is_shared();
 }
 
 bool Value::IsArrayBufferView() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSArrayBufferView();
 }
 
 bool Value::IsTypedArray() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSTypedArray();
 }
 
 #define VALUE_IS_TYPED_ARRAY(Type, typeName, TYPE, ctype)                   \
   bool Value::Is##Type##Array() const {                                     \
+    API_SCOPE;                                                              \
     i::Handle<i::Object> obj = Utils::OpenHandle(this);                     \
     return obj->IsJSTypedArray() &&                                         \
            i::JSTypedArray::cast(*obj).type() == i::kExternal##Type##Array; \
@@ -3391,25 +3409,40 @@ TYPED_ARRAYS(VALUE_IS_TYPED_ARRAY)
 #undef VALUE_IS_TYPED_ARRAY
 
 bool Value::IsDataView() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSDataView();
 }
 
 bool Value::IsSharedArrayBuffer() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSArrayBuffer()) return false;
   return i::JSArrayBuffer::cast(obj).is_shared();
 }
 
-bool Value::IsObject() const { return Utils::OpenHandle(this)->IsJSReceiver(); }
+bool Value::IsObject() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSReceiver();
+}
 
-bool Value::IsNumber() const { return Utils::OpenHandle(this)->IsNumber(); }
+bool Value::IsNumber() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsNumber();
+}
 
-bool Value::IsBigInt() const { return Utils::OpenHandle(this)->IsBigInt(); }
+bool Value::IsBigInt() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsBigInt();
+}
 
-bool Value::IsProxy() const { return Utils::OpenHandle(this)->IsJSProxy(); }
+bool Value::IsProxy() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSProxy();
+}
 
 #define VALUE_IS_SPECIFIC_TYPE(Type, Check)             \
   bool Value::Is##Type() const {                        \
+    API_SCOPE;                                          \
     i::Handle<i::Object> obj = Utils::OpenHandle(this); \
     return obj->Is##Check();                            \
   }
@@ -3438,6 +3471,7 @@ VALUE_IS_SPECIFIC_TYPE(WeakSet, JSWeakSet)
 bool Value::IsBoolean() const { return Utils::OpenHandle(this)->IsBoolean(); }
 
 bool Value::IsExternal() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsHeapObject()) return false;
   i::HeapObject heap_obj = i::HeapObject::cast(obj);
@@ -3451,6 +3485,7 @@ bool Value::IsExternal() const {
 }
 
 bool Value::IsInt32() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (obj.IsSmi()) return true;
   if (obj.IsNumber()) {
@@ -3460,6 +3495,7 @@ bool Value::IsInt32() const {
 }
 
 bool Value::IsUint32() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return i::Smi::ToInt(*obj) >= 0;
   if (obj->IsNumber()) {
@@ -3471,15 +3507,18 @@ bool Value::IsUint32() const {
 }
 
 bool Value::IsNativeError() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSError();
 }
 
 bool Value::IsRegExp() const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   return obj->IsJSRegExp();
 }
 
 bool Value::IsAsyncFunction() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSFunction()) return false;
   i::JSFunction func = i::JSFunction::cast(obj);
@@ -3487,6 +3526,7 @@ bool Value::IsAsyncFunction() const {
 }
 
 bool Value::IsGeneratorFunction() const {
+  API_SCOPE;
   i::Object obj = *Utils::OpenHandle(this);
   if (!obj.IsJSFunction()) return false;
   i::JSFunction func = i::JSFunction::cast(obj);
@@ -3495,24 +3535,32 @@ bool Value::IsGeneratorFunction() const {
 }
 
 bool Value::IsGeneratorObject() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSGeneratorObject();
 }
 
 bool Value::IsMapIterator() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSMapIterator();
 }
 
 bool Value::IsSetIterator() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSSetIterator();
 }
 
-bool Value::IsPromise() const { return Utils::OpenHandle(this)->IsJSPromise(); }
+bool Value::IsPromise() const {
+  API_SCOPE;
+  return Utils::OpenHandle(this)->IsJSPromise();
+}
 
 bool Value::IsModuleNamespaceObject() const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->IsJSModuleNamespace();
 }
 
 MaybeLocal<String> Value::ToString(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsString()) return ToApiHandle<String>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToString, String);
@@ -3524,6 +3572,7 @@ MaybeLocal<String> Value::ToString(Local<Context> context) const {
 }
 
 MaybeLocal<String> Value::ToDetailString(Local<Context> context) const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsString()) return ToApiHandle<String>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToDetailString, String);
@@ -3534,6 +3583,7 @@ MaybeLocal<String> Value::ToDetailString(Local<Context> context) const {
 }
 
 MaybeLocal<Object> Value::ToObject(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsJSReceiver()) return ToApiHandle<Object>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToObject, Object);
@@ -3545,6 +3595,7 @@ MaybeLocal<Object> Value::ToObject(Local<Context> context) const {
 }
 
 MaybeLocal<BigInt> Value::ToBigInt(Local<Context> context) const {
+  API_SCOPE;
   i::Handle<i::Object> obj = Utils::OpenHandle(this);
   if (obj->IsBigInt()) return ToApiHandle<BigInt>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToBigInt, BigInt);
@@ -3556,11 +3607,13 @@ MaybeLocal<BigInt> Value::ToBigInt(Local<Context> context) const {
 }
 
 bool Value::BooleanValue(Isolate* v8_isolate) const {
+  API_SCOPE;
   return Utils::OpenHandle(this)->BooleanValue(
       reinterpret_cast<i::Isolate*>(v8_isolate));
 }
 
 Local<Boolean> Value::ToBoolean(Isolate* v8_isolate) const {
+  API_SCOPE;
   auto isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   ASSERT_NO_SCRIPT_NO_EXCEPTION(isolate);
   return ToApiHandle<Boolean>(
@@ -3568,6 +3621,7 @@ Local<Boolean> Value::ToBoolean(Isolate* v8_isolate) const {
 }
 
 MaybeLocal<Number> Value::ToNumber(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsNumber()) return ToApiHandle<Number>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToNumber, Number);
@@ -3579,6 +3633,7 @@ MaybeLocal<Number> Value::ToNumber(Local<Context> context) const {
 }
 
 MaybeLocal<Integer> Value::ToInteger(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Integer>(obj);
   PREPARE_FOR_EXECUTION(context, Object, ToInteger, Integer);
@@ -3590,6 +3645,7 @@ MaybeLocal<Integer> Value::ToInteger(Local<Context> context) const {
 }
 
 MaybeLocal<Int32> Value::ToInt32(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Int32>(obj);
   Local<Int32> result;
@@ -3601,6 +3657,7 @@ MaybeLocal<Int32> Value::ToInt32(Local<Context> context) const {
 }
 
 MaybeLocal<Uint32> Value::ToUint32(Local<Context> context) const {
+  API_SCOPE;
   auto obj = Utils::OpenHandle(this);
   if (obj->IsSmi()) return ToApiHandle<Uint32>(obj);
   Local<Uint32> result;
@@ -10187,6 +10244,24 @@ void InvokeFinalizationRegistryCleanupFromTask(
           .is_null()) {
     call_depth_scope.Escape();
   }
+}
+
+DummyUnparkedScope::DummyUnparkedScope(Isolate* isolate) : isolate_(isolate) {
+  if (isolate_ == nullptr) {
+    isolate_ = Isolate::TryGetCurrent();
+    CHECK_NOT_NULL(isolate_);
+  }
+
+  int expected = 1;
+  isolate_->current_state_.compare_exchange_strong(expected, 2);
+}
+
+DummyUnparkedScope::DummyUnparkedScope(v8::Isolate* isolate)
+    : DummyUnparkedScope(reinterpret_cast<Isolate*>(isolate)) {}
+
+DummyUnparkedScope::~DummyUnparkedScope() {
+  int expected = 2;
+  isolate_->current_state_.compare_exchange_strong(expected, 1);
 }
 
 // Undefine macros for jumbo build.
