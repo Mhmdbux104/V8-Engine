@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0ee5e8_42acfef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T16:11:40Z",
+      "side": 1,
+      "message": "ptal, this is the discussed fix for the verifier, it\u0027s only midly exciting",
+      "revId": "e289a701e569d9303de82d9e34040afdb55194fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98544156_f864c0b3",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T16:11:40Z",
+      "side": 1,
+      "message": "Not sure whether we should keep this check. I think it\u0027s generally highly valuable but there\u0027s 2 corner cases (callee-saved registers and SafeStack) where I can see how it can break.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e289a701e569d9303de82d9e34040afdb55194fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
