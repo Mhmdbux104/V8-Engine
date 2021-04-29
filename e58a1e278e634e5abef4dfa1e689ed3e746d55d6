@@ -16,6 +16,23 @@
       "message": "Georg PTAL",
       "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d87899_8627928a",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2975,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:59:45Z",
+      "side": 1,
+      "message": "prototype_map is overwritten at the end of each iteration. All we know from the loop condition is that it\u0027s not the map of null, but it could still be the map of a JSProxy.",
+      "revId": "e58a1e278e634e5abef4dfa1e689ed3e746d55d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
