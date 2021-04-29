@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92337e84_7e4d5b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T18:39:04Z",
+      "side": 1,
+      "message": "I think I misunderstood you: I was thinking you just disable Windows TSAN because that\u0027s where it failed, which was not the case.\n\nWouldn\u0027t we gain more coverage by just disabling the test on TSAN and keeping Windows?",
+      "revId": "f8f3e269459f1cc05eb7434ce5b53156e07158a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d402484_8488ed99",
