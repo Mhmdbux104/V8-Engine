@@ -173,9 +173,15 @@ class InjectedScript final {
     int m_sessionId;
   };
 
-  class ContextScope : public Scope {
+  class ContextScope : public Scope,
+                       public V8InspectorSession::InjectedScriptContextScope {
    public:
     ContextScope(V8InspectorSessionImpl*, int executionContextId);
+    void installCommandLineAPI() override { Scope::installCommandLineAPI(); }
+    bool checkInitialize() override {
+      auto response = initialize();
+      return response.IsSuccess();
+    }
     ~ContextScope() override;
     ContextScope(const ContextScope&) = delete;
     ContextScope& operator=(const ContextScope&) = delete;
