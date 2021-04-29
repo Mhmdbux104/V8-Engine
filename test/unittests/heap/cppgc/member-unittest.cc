@@ -113,6 +113,38 @@ TEST_F(MemberTest, Empty) {
 }
 
 template <template <typename> class MemberType>
+void AtomicCtorTest(cppgc::Heap* heap) {
+  {
+    GCed* gced = MakeGarbageCollected<GCed>(heap->GetAllocationHandle());
+    ASSERT_NE(nullptr, gced);
+    MemberType<GCed> member(typename MemberType<GCed>::AtomicCtorTag(), gced);
+    EXPECT_EQ(gced, member.Get());
+  }
+  {
+    GCed gced;
+    MemberType<GCed> member(typename MemberType<GCed>::AtomicCtorTag(), gced);
+    EXPECT_EQ(&gced, member.Get());
+  }
+  {
+    MemberType<GCed> member(typename MemberType<GCed>::AtomicCtorTag(),
+                            nullptr);
+    EXPECT_FALSE(member.Get());
+  }
+  {
+    MemberType<GCed> member(typename MemberType<GCed>::AtomicCtorTag(),
+                            nullptr);
+    EXPECT_EQ(nullptr, member.Get());
+  }
+}
+
+TEST_F(MemberTest, AtomicCtor) {
+  cppgc::Heap* heap = GetHeap();
+  AtomicCtorTest<Member>(heap);
+  AtomicCtorTest<WeakMember>(heap);
+  AtomicCtorTest<UntracedMember>(heap);
+}
+
+template <template <typename> class MemberType>
 void ClearTest(cppgc::Heap* heap) {
   MemberType<GCed> member =
       MakeGarbageCollected<GCed>(heap->GetAllocationHandle());

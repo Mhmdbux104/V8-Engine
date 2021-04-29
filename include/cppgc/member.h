@@ -24,8 +24,11 @@ namespace internal {
 // BasicMember on casting to the right type as needed.
 class MemberBase {
  protected:
+  enum class AtomicCtorTag { Atomic };
+
   MemberBase() = default;
   explicit MemberBase(const void* value) : raw_(value) {}
+  MemberBase(AtomicCtorTag, const void* value) { SetRawAtomic(value); }
 
   const void** GetRawSlot() const { return &raw_; }
   const void* GetRaw() const { return raw_; }
@@ -61,6 +64,19 @@ class BasicMember final : private MemberBase, private CheckingPolicy {
     this->CheckPointer(Get());
   }
   BasicMember(T& raw) : BasicMember(&raw) {}  // NOLINT
+  // Atomic ctor. Using the AtomicCtorTag forces BasicMember to initialize
+  // using atomic assignments. This is required for preventing data races with
+  // concurrent marking.
+  using AtomicCtorTag = MemberBase::AtomicCtorTag;
+  BasicMember(AtomicCtorTag atomic, std::nullptr_t)
+      : MemberBase(atomic, nullptr) {}
+  BasicMember(AtomicCtorTag atomic, SentinelPointer s)
+      : MemberBase(atomic, s) {}
+  BasicMember(AtomicCtorTag atomic, T* raw) : MemberBase(atomic, raw) {
+    InitializingWriteBarrier();
+    this->CheckPointer(Get());
+  }
+  BasicMember(AtomicCtorTag atomic, T& raw) : BasicMember(atomic, &raw) {}
   // Copy ctor.
   BasicMember(const BasicMember& other) : BasicMember(other.Get()) {}
   // Allow heterogeneous construction.
