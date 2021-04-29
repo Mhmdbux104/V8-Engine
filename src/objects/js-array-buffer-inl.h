@@ -34,6 +34,13 @@ void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kBackingStoreOffset, isolate);
 }
 
+void JSArrayBuffer::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kBackingStoreOffset));
+#endif
+}
+
 size_t JSArrayBuffer::byte_length() const {
   return ReadField<size_t>(kByteLengthOffset);
 }
@@ -193,6 +200,13 @@ void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kExternalPointerOffset, isolate);
 }
 
+void JSTypedArray::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kExternalPointerOffset));
+#endif
+}
+
 size_t JSTypedArray::length() const { return ReadField<size_t>(kLengthOffset); }
 
 void JSTypedArray::set_length(size_t value) {
@@ -329,6 +343,13 @@ DEF_GETTER(JSDataView, data_pointer, void*) {
 
 void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
   InitExternalPointerField(kDataPointerOffset, isolate);
+}
+
+void JSDataView::MarkExternalPointerTableEntry(Isolate* isolate) {
+#ifdef V8_HEAP_SANDBOX
+  isolate->external_pointer_table().mark(
+      ReadField<uint32_t>(kDataPointerOffset));
+#endif
 }
 
 void JSDataView::set_data_pointer(Isolate* isolate, void* value) {
