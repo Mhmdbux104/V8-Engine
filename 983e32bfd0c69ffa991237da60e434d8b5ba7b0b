@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "061635ad_74a12932",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-29T06:32:14Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "983e32bfd0c69ffa991237da60e434d8b5ba7b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3cf3fb9_b519427d",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-04-29T06:32:14Z",
+      "side": 1,
+      "message": "Nit: I\u0027d drop the K_ prefix here; you got that from the coding style (kSomeConstant), right? I don\u0027t see a reason to have it here, let\u0027s try to keep the format description as engine agnostic as possible. So just TRUE or TRUE_CONSTANT or such.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "983e32bfd0c69ffa991237da60e434d8b5ba7b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
