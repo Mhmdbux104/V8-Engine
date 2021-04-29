@@ -152,6 +152,12 @@ class V8_EXPORT V8InspectorSession {
     virtual v8::Local<v8::Value> get(v8::Local<v8::Context>) = 0;
     virtual ~Inspectable() = default;
   };
+  class V8_EXPORT InjectedScriptContextScope {
+   public:
+    virtual bool checkInitialize() = 0;
+    virtual void installCommandLineAPI() = 0;
+    virtual ~InjectedScriptContextScope() = default;
+  };
   virtual void addInspectedObject(std::unique_ptr<Inspectable>) = 0;
 
   // Dispatching protocol messages.
@@ -163,6 +169,8 @@ class V8_EXPORT V8InspectorSession {
 
   virtual v8::Local<v8::Object> createCommandLineAPI(
       v8::Local<v8::Context> context) = 0;
+  virtual std::unique_ptr<V8InspectorSession::InjectedScriptContextScope>
+  createInjectedScriptContextScope(int executionContextId) = 0;
 
   // Debugger actions.
   virtual void schedulePauseOnNextStatement(StringView breakReason,
