@@ -2959,7 +2959,7 @@ void MapData::SerializeForElementStore(JSHeapBroker* broker) {
     prototype_map.SerializePrototype();
     prototype_map = prototype_map.prototype().map();
     if (prototype_map.oddball_type() == OddballType::kNull ||
-        !map.prototype().IsJSObject() || !prototype_map.is_stable() ||
+        !prototype_map.IsJSObjectMap() || !prototype_map.is_stable() ||
         !IsFastElementsKind(prototype_map.elements_kind())) {
       return;
     }
@@ -2971,7 +2971,7 @@ bool MapRef::HasOnlyStablePrototypesWithFastElements(
   DCHECK_NOT_NULL(prototype_maps);
   MapRef prototype_map = prototype().map();
   while (prototype_map.oddball_type() != OddballType::kNull) {
-    if (!prototype().IsJSObject() || !prototype_map.is_stable() ||
+    if (!prototype_map.IsJSObjectMap() || !prototype_map.is_stable() ||
         !IsFastElementsKind(prototype_map.elements_kind())) {
       return false;
     }
