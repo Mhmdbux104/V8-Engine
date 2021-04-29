@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305b503e_f2c68217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T13:34:01Z",
+      "side": 1,
+      "message": "lgtm, thanks for debugging\n\nCompiler also disagrees with you :) ",
+      "revId": "8244148afd28d4b4a9aa6ccd74ef22a529693374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbde0dd_c9cd36db",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T13:34:01Z",
+      "side": 1,
+      "message": "nit: I\u0027d add the following to make this explicit: \"The compiler is free to clobber the register which makes the test fail.\"",
+      "range": {
+        "startLine": 346,
+        "startChar": 59,
+        "endLine": 346,
+        "endChar": 69
+      },
+      "revId": "8244148afd28d4b4a9aa6ccd74ef22a529693374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
