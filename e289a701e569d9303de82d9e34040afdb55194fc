@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49a7e5b_503d11a2",
+        "filename": "src/heap/base/stack.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T18:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff84641e_28afcb80",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "e289a701e569d9303de82d9e34040afdb55194fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98544156_f864c0b3",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Can we use a subset check here instead of equality? (That would be consistent with verifier checking a subset of pointers on the stack until stack_end)",
       "parentUuid": "98544156_f864c0b3",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "e289a701e569d9303de82d9e34040afdb55194fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ee67476_09ebb747",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-29T18:47:50Z",
+      "side": 1,
+      "message": "Done, it\u0027s a shame as for almost all cases the exact check should work.",
+      "parentUuid": "fb3d7ee4_3ec66d5a",
       "range": {
         "startLine": 35,
         "startChar": 4,
