@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 #if !defined(_WIN32) && !defined(_WIN64)
-#include <unistd.h>  // NOLINT
+#include <unistd.h>
 #endif               // !defined(_WIN32) && !defined(_WIN64)
 
 #include <locale.h>
