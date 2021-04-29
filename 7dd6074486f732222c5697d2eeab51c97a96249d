@@ -16,6 +16,23 @@
       "message": "Jakob, PTAL as src/execution owner.",
       "revId": "7dd6074486f732222c5697d2eeab51c97a96249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ef33d4_c95cc4bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-29T16:02:02Z",
+      "side": 1,
+      "message": "LGTM.\n\nHow fast are the included tests? If they\u0027re slow, you could run them with --stack-size\u003d100 or so, to trigger stack overflow detection sooner (value is in KB, default is ~900, too small values won\u0027t work; mjsunit would need its own file with a `// Flags: ...` line).",
+      "revId": "7dd6074486f732222c5697d2eeab51c97a96249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
