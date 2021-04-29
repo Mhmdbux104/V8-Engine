@@ -176,6 +176,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb013daf_145f2ac8",
+        "filename": "src/codegen/code-factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-04-29T21:31:45Z",
+      "side": 1,
+      "message": "I\u0027m not entirely sure what to change this to --- It is probably misleading for CodeFactory::StoreOwnICInOptimizedCode to use the StoreOwnIC builtin, while the other variant of StoreOwnIC uses the StoreIC builtin.\n\nI\u0027ve changed the turbofan code to not reference these CodeFactory methods in the first place, too --- so maybe we\u0027re better off just removing this. What do you think?",
+      "parentUuid": "c95e610a_d28e6b19",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "e25b696fce49f32df99fedf4a93488db0e7a1162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd43491d_c583ef3f",
         "filename": "src/runtime/runtime-object.cc",
         "patchSetId": 4
