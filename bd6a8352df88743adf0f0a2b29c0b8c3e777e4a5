@@ -1,0 +1,339 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47166b1b_c70f0743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "I\u0027m afraid this doesn\u0027t work in general: you\u0027re assuming that the arguments array length is greater or equal the function arity.\n\nI think you\u0027ll have to restrict yourself to arrays whose length, or a lower bound of that, is known at compile time. That\u0027s mainly literals. I believe your motivating usecase was indeed using literals.\n\nYou could also speculate on the array length and do a check before the call, possibly deopting. But the performance impact of that is unclear.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "339a0d9a_ce1a54b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Please move these short descriptions to the header (and add one for GetArityFromTarget, esp. its negative return value).",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3ec560_53a2f2ca",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "This comment now feels out of place. Can you move it to the call site or merge it into the method description?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152ea266_f6590c1c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3904,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Please add an explanation why we can\u0027t handle this case.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3a2fe1_9da8edbe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right. I think you need to (recursively) unroll the bound function so that you get a target that is a JSFunction and subtract the total number of bound arguments from that JSFunction\u0027s arity. Please add a test that fails with the current implementation.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc6346e_5754ef97",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3919,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "To get the exact arity you need to subtract the CreateBoundFunctionParameters\u0027s arity from this.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a2857ac_4353af59",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "It\u0027s odd to talk about \"apply\" here since we take this path also for spread calls.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9efe2a14_31cc573a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3942,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "There\u0027s no entity called \"receiver\" in this code.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa80e2f_b925b78f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "They have nothing to do with the receiver, let\u0027s call this arguments_list_maps or similar.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f395ce37_30548056",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Was this a concious choice? You could also use RelyOnMapsPreferStability, which would disable speculation on map-check deopt.",
+      "range": {
+        "startLine": 3953,
+        "startChar": 17,
+        "endLine": 3953,
+        "endChar": 39
+      },
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d795b5_eccf155a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "This looks wrong, it should be the last argument. Please add a test where the spread is preceded by other arguments.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4220f8af_6ede5fe5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3969,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Unfortunately this will read out-of-bounds when arity is larger than the array length.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691178fe_a059f0fd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4791,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Could you integrate this into ReduceCallOrConstructWithArrayLikeOrSpread so that you don\u0027t need to do it at all call-sites of ReduceCallOrConstructWithArrayLikeOrSpread? Here it\u0027s also hard to understand the condition of the middle-if.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb04c4a_0b9475c3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be n.LastArgument()?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d783c36_bdc8a115",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "n.LastArgument()?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae3215c_0da05c51",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "n.LastArgument()?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd7c8e9_63137bae",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "Let\u0027s make that true by default, at least until the CL is ready to land.",
+      "range": {
+        "startLine": 819,
+        "startChar": 34,
+        "endLine": 819,
+        "endChar": 39
+      },
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b36f8ca_2bc5cf1f",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "What\u0027s the significance of the modulus operations?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a2ca43_7822872c",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-29T15:47:03Z",
+      "side": 1,
+      "message": "You could add a variant of this using Reflect.apply.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
