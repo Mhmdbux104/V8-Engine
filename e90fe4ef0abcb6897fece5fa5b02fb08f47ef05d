@@ -106,6 +106,24 @@
       "parentUuid": "f8fe27d2_bd8b2acf",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76f749a_cef9e72f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-04-29T07:54:35Z",
+      "side": 1,
+      "message": "We are not talking here about the trap handler dictating what is in base/macros.h. \nWe are just talking about this CL. This CL is purely cosmetic. Neither will it make the code compile faster, nor will it make it more discoverable. So for a purely cosmetic CL you want to change a file, protected even by a DEPS file, where we were told to avoid changes as much as possible.\n\nIf you insist on this CL, I will LGTM it, because as you say, most likely it will not have any effect on the trap handler, and because I don\u0027t care enough about it. I still think we should not land this CL.",
+      "parentUuid": "1452ff17_55d0a861",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
