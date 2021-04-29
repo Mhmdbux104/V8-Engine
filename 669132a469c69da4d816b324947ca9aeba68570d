@@ -70,6 +70,30 @@
       },
       "revId": "669132a469c69da4d816b324947ca9aeba68570d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31f1d488_807ffe99",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-29T12:46:13Z",
+      "side": 0,
+      "message": "I was referring mostly to why the CHECK should not be applied to on stack references as well, but I gather from you reply that my theory above is correct.",
+      "parentUuid": "687ca156_81e6695f",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "669132a469c69da4d816b324947ca9aeba68570d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
