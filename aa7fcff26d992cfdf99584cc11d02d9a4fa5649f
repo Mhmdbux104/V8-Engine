@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "aa7fcff26d992cfdf99584cc11d02d9a4fa5649f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea24a2f6_f73b1a6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-04-29T07:38:20Z",
+      "side": 1,
+      "message": "Disabling AS off after looking at more potential use sites. Given the complex use patterns and possible interactions between the map_updater and map_migration locks, I\u0027m worried about deadlock issues. I wonder if the map_updater and map_migration locks should be combined into a single recursive lock.",
+      "revId": "aa7fcff26d992cfdf99584cc11d02d9a4fa5649f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
