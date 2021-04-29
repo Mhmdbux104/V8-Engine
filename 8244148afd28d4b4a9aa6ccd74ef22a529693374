@@ -39,6 +39,30 @@
       },
       "revId": "8244148afd28d4b4a9aa6ccd74ef22a529693374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55029db_ce229e5f",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-04-29T13:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fbde0dd_c9cd36db",
+      "range": {
+        "startLine": 346,
+        "startChar": 59,
+        "endLine": 346,
+        "endChar": 69
+      },
+      "revId": "8244148afd28d4b4a9aa6ccd74ef22a529693374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
