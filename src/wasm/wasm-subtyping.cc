@@ -6,104 +6,112 @@
 
 #include "src/base/platform/mutex.h"
 #include "src/wasm/wasm-module.h"
-#include "src/zone/zone-containers.h"
 
 namespace v8 {
 namespace internal {
 namespace wasm {
 
+size_t CacheKeyHasher::operator()(CacheKey key) const {
+  static constexpr size_t large_prime = 14887;
+  return std::get<0>(key) + (std::get<1>(key) * large_prime) +
+         (reinterpret_cast<size_t>(std::get<2>(key)) *
+          (large_prime * large_prime)) +
+         (reinterpret_cast<size_t>(std::get<3>(key)) *
+          (large_prime * large_prime * large_prime));
+}
+
+TypeJudgementCache::TypeJudgementCache()
+    : zone_(new AccountingAllocator(), "type judgement zone"),
+      subtyping_cache_(&zone_),
+      type_equivalence_cache_(&zone_) {}
+
+// static
+TypeJudgementCache* TypeJudgementCache::instance() {
+  static base::LazyInstance<TypeJudgementCache>::type instance_ =
+      LAZY_INSTANCE_INITIALIZER;
+  return instance_.Pointer();
+}
+
+base::RecursiveMutex* TypeJudgementCache::type_cache_mutex() {
+  return &type_cache_mutex_;
+}
+
+bool TypeJudgementCache::is_cached_subtype(
+    uint32_t subtype, uint32_t supertype, const WasmModule* sub_module,
+    const WasmModule* super_module) const {
+  return subtyping_cache_.count(std::make_tuple(subtype, supertype, sub_module,
+                                                super_module)) == 1;
+}
+
+void TypeJudgementCache::cache_subtype(uint32_t subtype, uint32_t supertype,
+                                       const WasmModule* sub_module,
+                                       const WasmModule* super_module) {
+  subtyping_cache_.emplace(subtype, supertype, sub_module, super_module);
+}
+
+void TypeJudgementCache::uncache_subtype(uint32_t subtype, uint32_t supertype,
+                                         const WasmModule* sub_module,
+                                         const WasmModule* super_module) {
+  subtyping_cache_.erase(
+      std::make_tuple(subtype, supertype, sub_module, super_module));
+}
+
+bool TypeJudgementCache::is_cached_equivalent_type(
+    uint32_t type1, uint32_t type2, const WasmModule* module1,
+    const WasmModule* module2) const {
+  if (type1 > type2) std::swap(type1, type2);
+  if (reinterpret_cast<uintptr_t>(module1) >
+      reinterpret_cast<uintptr_t>(module2)) {
+    std::swap(module1, module2);
+  }
+  return type_equivalence_cache_.count(
+             std::make_tuple(type1, type2, module1, module2)) == 1;
+}
+
+void TypeJudgementCache::cache_type_equivalence(uint32_t type1, uint32_t type2,
+                                                const WasmModule* module1,
+                                                const WasmModule* module2) {
+  if (type1 > type2) std::swap(type1, type2);
+  if (reinterpret_cast<uintptr_t>(module1) >
+      reinterpret_cast<uintptr_t>(module2)) {
+    std::swap(module1, module2);
+  }
+  type_equivalence_cache_.emplace(type1, type2, module1, module2);
+}
+
+void TypeJudgementCache::uncache_type_equivalence(uint32_t type1,
+                                                  uint32_t type2,
+                                                  const WasmModule* module1,
+                                                  const WasmModule* module2) {
+  if (type1 > type2) std::swap(type1, type2);
+  if (reinterpret_cast<uintptr_t>(module1) >
+      reinterpret_cast<uintptr_t>(module2)) {
+    std::swap(module1, module2);
+  }
+  type_equivalence_cache_.erase(
+      std::make_tuple(type1, type2, module1, module2));
+}
+
+void TypeJudgementCache::delete_module(const WasmModule* module) {
+  for (auto iterator = type_equivalence_cache_.begin();
+       iterator != type_equivalence_cache_.end();) {
+    if (std::get<2>(*iterator) == module || std::get<3>(*iterator) == module) {
+      iterator = type_equivalence_cache_.erase(iterator);
+    } else {
+      iterator++;
+    }
+  }
+  for (auto iterator = subtyping_cache_.begin();
+       iterator != subtyping_cache_.end();) {
+    if (std::get<2>(*iterator) == module || std::get<3>(*iterator) == module) {
+      iterator = subtyping_cache_.erase(iterator);
+    } else {
+      iterator++;
+    }
+  }
+}
+
 namespace {
-
-using CacheKey =
-    std::tuple<uint32_t, uint32_t, const WasmModule*, const WasmModule*>;
-
-struct CacheKeyHasher {
-  size_t operator()(CacheKey key) const {
-    static constexpr size_t large_prime = 14887;
-    return std::get<0>(key) + (std::get<1>(key) * large_prime) +
-           (reinterpret_cast<size_t>(std::get<2>(key)) * large_prime *
-            large_prime) +
-           (reinterpret_cast<size_t>(std::get<3>(key)) * large_prime *
-            large_prime * large_prime);
-  }
-};
-
-class TypeJudgementCache {
- public:
-  TypeJudgementCache()
-      : zone_(new AccountingAllocator(), "type judgement zone"),
-        subtyping_cache_(&zone_),
-        type_equivalence_cache_(&zone_) {}
-
-  static TypeJudgementCache* instance() {
-    static base::LazyInstance<TypeJudgementCache>::type instance_ =
-        LAZY_INSTANCE_INITIALIZER;
-    return instance_.Pointer();
-  }
-
-  base::RecursiveMutex* type_cache_mutex() { return &type_cache_mutex_; }
-  bool is_cached_subtype(uint32_t subtype, uint32_t supertype,
-                         const WasmModule* sub_module,
-                         const WasmModule* super_module) const {
-    return subtyping_cache_.count(std::make_tuple(
-               subtype, supertype, sub_module, super_module)) == 1;
-  }
-  void cache_subtype(uint32_t subtype, uint32_t supertype,
-                     const WasmModule* sub_module,
-                     const WasmModule* super_module) {
-    subtyping_cache_.emplace(subtype, supertype, sub_module, super_module);
-  }
-  void uncache_subtype(uint32_t subtype, uint32_t supertype,
-                       const WasmModule* sub_module,
-                       const WasmModule* super_module) {
-    subtyping_cache_.erase(
-        std::make_tuple(subtype, supertype, sub_module, super_module));
-  }
-  bool is_cached_equivalent_type(uint32_t type1, uint32_t type2,
-                                 const WasmModule* module1,
-                                 const WasmModule* module2) const {
-    if (type1 > type2) std::swap(type1, type2);
-    if (reinterpret_cast<uintptr_t>(module1) >
-        reinterpret_cast<uintptr_t>(module2)) {
-      std::swap(module1, module2);
-    }
-    return type_equivalence_cache_.count(
-               std::make_tuple(type1, type2, module1, module2)) == 1;
-  }
-  void cache_type_equivalence(uint32_t type1, uint32_t type2,
-                              const WasmModule* module1,
-                              const WasmModule* module2) {
-    if (type1 > type2) std::swap(type1, type2);
-    if (reinterpret_cast<uintptr_t>(module1) >
-        reinterpret_cast<uintptr_t>(module2)) {
-      std::swap(module1, module2);
-    }
-    type_equivalence_cache_.emplace(type1, type2, module1, module2);
-  }
-  void uncache_type_equivalence(uint32_t type1, uint32_t type2,
-                                const WasmModule* module1,
-                                const WasmModule* module2) {
-    if (type1 > type2) std::swap(type1, type2);
-    if (reinterpret_cast<uintptr_t>(module1) >
-        reinterpret_cast<uintptr_t>(module2)) {
-      std::swap(module1, module2);
-    }
-    type_equivalence_cache_.erase(
-        std::make_tuple(type1, type2, module1, module2));
-  }
-
- private:
-  Zone zone_;
-  ZoneUnorderedSet<CacheKey, CacheKeyHasher>
-      // Cache for discovered subtyping pairs.
-      subtyping_cache_,
-      // Cache for discovered equivalent type pairs.
-      // Indexes and modules are stored in increasing order.
-      type_equivalence_cache_;
-  // The above two caches are used from background compile jobs, so they
-  // must be protected from concurrent modifications:
-  base::RecursiveMutex type_cache_mutex_;
-};
 
 bool ArrayEquivalentIndices(uint32_t type_index_1, uint32_t type_index_2,
                             const WasmModule* module1,
