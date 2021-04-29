@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0ea573_1342703a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T14:12:53Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one comment (removing the mjsunit.js include from inspector tests).",
+      "revId": "b1b5fa91633e80bbf25eb8f764a0c21ea8b9968c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

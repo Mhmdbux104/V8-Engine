@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1bbab881_b20f64cd",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T14:12:53Z",
+      "side": 1,
+      "message": "inspector tests generally do not use the mjsunit utils. They work by having an \"expected output\" file, and comparing against that. Of course any mjsunit error will also change the output, but usually inspector tests don\u0027t check for expected values but just print what they see.\nThe module builder has several places where we just throw errors (look for \"throw new Error\" in wasm-module-builder.js). I think we should keep that style to avoid unnecessary dependencies.\n\nIdeally, the wasm-module-builder.js would not even live in the mjsunit directory, since it\u0027s used from other places as well, but I don\u0027t know of a better place (test/common only contains C++ code so far...).",
+      "parentUuid": "94ed1fef_cb303887",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db8a27f8_1cf9a25f",
         "filename": "test/mjsunit/wasm/bulk-memory.js",
         "patchSetId": 4
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "I was using the same structure as the original code, but I can simplify.",
       "parentUuid": "db8a27f8_1cf9a25f",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e13e543_2d05bbac",
+        "filename": "test/mjsunit/wasm/bulk-memory.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T14:12:53Z",
+      "side": 1,
+      "message": "I guess the intend of the original code was just do give a name to the otherwise \"anonymous\" false value. This is not needed any more now. Thanks for simplifying.",
+      "parentUuid": "974aa43d_0cdfe584",
       "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -228,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "950de242_212cae24",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1455,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T14:12:53Z",
+      "side": 1,
+      "message": "Ah, I see. I overlooked that the returned value can be used as the \"segment index\" in generated code. LGTM then.",
+      "parentUuid": "087ffb55_79910e14",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f813a9_2cc247b2",
@@ -265,6 +319,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "96f813a9_2cc247b2",
+      "range": {
+        "startLine": 1699,
+        "startChar": 0,
+        "endLine": 1732,
+        "endChar": 11
+      },
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b7e797c_39aa0bd3",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1732,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-29T14:12:53Z",
+      "side": 1,
+      "message": "Nice, this make it a lot easier to follow what is going on!",
+      "parentUuid": "4d878c59_d96bc82a",
       "range": {
         "startLine": 1699,
         "startChar": 0,
