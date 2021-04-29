@@ -122,11 +122,11 @@ function wasmRefType(index) {
 let kWasmI31Ref = 0x6a;
 let kWasmRttWithDepth = 0x69;
 function wasmRtt(index, depth) {
-  return { opcode: kWasmRttWithDepth, index: index, depth: depth };
+  return {opcode: kWasmRttWithDepth, index: index, depth: depth};
 }
 let kWasmRtt = 0x68;
 function wasmRttNoDepth(index) {
-  return { opcode: kWasmRtt, index: index };
+  return {opcode: kWasmRtt, index: index};
 }
 let kWasmDataRef = 0x67;
 
@@ -824,18 +824,18 @@ let kTrapElemSegmentDropped = 10;
 let kTrapRethrowNull = 11;
 
 let kTrapMsgs = [
-  'unreachable',
-  'memory access out of bounds',
-  'divide by zero',
-  'divide result unrepresentable',
-  'remainder by zero',
-  'float unrepresentable in integer range',
-  'table index is out of bounds',
-  'null function or function signature mismatch',
-  'operation does not support unaligned accesses',
-  'data segment has been dropped',
-  'element segment has been dropped',
-  'rethrowing null value'
+  'unreachable',                                    // --
+  'memory access out of bounds',                    // --
+  'divide by zero',                                 // --
+  'divide result unrepresentable',                  // --
+  'remainder by zero',                              // --
+  'float unrepresentable in integer range',         // --
+  'table index is out of bounds',                   // --
+  'null function or function signature mismatch',   // --
+  'operation does not support unaligned accesses',  // --
+  'data segment has been dropped',                  // --
+  'element segment has been dropped',               // --
+  'rethrowing null value'                           // --
 ];
 
 function assertTraps(trap, code) {
@@ -940,7 +940,7 @@ class Binary {
   }
 
   emit_init_expr(expr) {
-    switch (expr.type) {
+    switch (expr.kind) {
       case kExprGlobalGet:
         this.emit_u8(kExprGlobalGet);
         this.emit_u32v(expr.value);
@@ -1070,28 +1070,28 @@ class WasmFunctionBuilder {
 
 class WasmInitExpr {
   static I32Const(value) {
-    return {type: kExprI32Const, value: value};
+    return {kind: kExprI32Const, value: value};
   }
   static I64Const(value) {
-    return {type: kExprI64Const, value: value};
+    return {kind: kExprI64Const, value: value};
   }
   static F32Const(value) {
-    return {type: kExprF32Const, value: value};
+    return {kind: kExprF32Const, value: value};
   }
   static F64Const(value) {
-    return {type: kExprF64Const, value: value};
+    return {kind: kExprF64Const, value: value};
   }
   static S128Const(value) {
-    return {type: kSimdPrefix, value: value};
+    return {kind: kSimdPrefix, value: value};
   }
   static GlobalGet(index) {
-    return {type: kExprGlobalGet, value: index};
+    return {kind: kExprGlobalGet, value: index};
   }
   static RefFunc(index) {
-    return {type: kExprRefFunc, value: index};
+    return {kind: kExprRefFunc, value: index};
   }
   static RefNull(type) {
-    return {type: kExprRefNull, value: type};
+    return {kind: kExprRefNull, value: type};
   }
 
   static defaultFor(type) {
@@ -1130,14 +1130,14 @@ class WasmGlobalBuilder {
 }
 
 class WasmTableBuilder {
-  constructor(module, type, initial_size, max_size, init_func_index) {
+  constructor(module, type, initial_size, max_size, init_expr) {
     this.module = module;
     this.type = type;
     this.initial_size = initial_size;
-    this.has_max = max_size != undefined;
+    this.has_max = max_size !== undefined;
     this.max_size = max_size;
-    this.init_func_index = init_func_index;
-    this.has_init = init_func_index != undefined;
+    this.init_expr = init_expr;
+    this.has_init = init_expr !== undefined;
   }
 
   exportAs(name) {
@@ -1163,6 +1163,37 @@ class WasmStruct {
 class WasmArray {
   constructor(type) {
     this.type = type;
+  }
+}
+
+class WasmElemSegment {
+  constructor(table, offset, type, elements, is_decl) {
+    this.table = table;
+    this.offset = offset;
+    this.type = type;
+    this.elements = elements;
+    this.is_decl = is_decl;
+    // Invariant check.
+    assertEquals(table === undefined, offset === undefined);
+    if (elements.length > 0) {
+      assertEquals((typeof elements[0]) == 'number', type === undefined);
+    }
+  }
+
+  is_active() {
+    return this.table !== undefined;
+  }
+
+  is_passive() {
+    return this.table === undefined && !this.is_decl;
+  }
+
+  is_declarative() {
+    return this.table === undefined && this.is_decl;
+  }
+
+  expressions_as_elements() {
+    return this.type !== undefined;
   }
 }
 
@@ -1259,7 +1290,7 @@ class WasmModuleBuilder {
   }
 
   addGlobal(type, mutable, init) {
-    if (init == undefined) init = WasmInitExpr.defaultFor(type);
+    if (init === undefined) init = WasmInitExpr.defaultFor(type);
     let glob = new WasmGlobalBuilder(this, type, mutable, init);
     glob.index = this.globals.length + this.num_imported_globals;
     this.globals.push(glob);
@@ -1267,13 +1298,13 @@ class WasmModuleBuilder {
   }
 
   addTable(
-      type, initial_size, max_size = undefined, init_func_index = undefined) {
+      type, initial_size, max_size = undefined, init_expr = undefined) {
     if (type == kWasmI32 || type == kWasmI64 || type == kWasmF32 ||
         type == kWasmF64 || type == kWasmS128 || type == kWasmVoid) {
       throw new Error('Tables must be of a reference type');
     }
     let table = new WasmTableBuilder(
-        this, type, initial_size, max_size, init_func_index);
+        this, type, initial_size, max_size, init_expr);
     table.index = this.tables.length + this.num_imported_tables;
     this.tables.push(table);
     return table;
@@ -1379,7 +1410,7 @@ class WasmModuleBuilder {
   }
 
   addExportOfKind(name, kind, index) {
-    if (index == undefined && kind != kExternalTable &&
+    if (index === undefined && kind != kExternalTable &&
         kind != kExternalMemory) {
       throw new Error(
           'Index for exports other than tables/memories must be provided');
@@ -1415,28 +1446,29 @@ class WasmModuleBuilder {
     this.exports.push({name: name, kind: kExternalMemory, index: 0});
   }
 
-  addElementSegment(table, base, is_global, array) {
-    this.element_segments.push({
-      table: table,
-      base: base,
-      is_global: is_global,
-      array: array,
-      is_active: true,
-      is_declarative: false
-    });
-    return this;
+  // {offset} is an initializer expression.
+  // If {type} is undefined, then {elements} are function indices. Otherwise,
+  // they are initializer expressions.
+  addActiveElementSegment(table, offset, elements, type) {
+    this.element_segments.push(
+        new WasmElemSegment(table, offset, type, elements, false));
+    return this.element_segments.length - 1;
   }
 
-  addPassiveElementSegment(array) {
+  // If {type} is undefined, then {elements} are function indices. Otherwise,
+  // they are initializer expressions.
+  addPassiveElementSegment(elements, type) {
     this.element_segments.push(
-        {array: array, is_active: false, is_declarative: false});
-    return this;
+      new WasmElemSegment(undefined, undefined, type, elements, false));
+    return this.element_segments.length - 1;
   }
 
-  addDeclarativeElementSegment(array) {
+  // If {type} is undefined, then {elements} are function indices. Otherwise,
+  // they are initializer expressions.
+  addDeclarativeElementSegment(elements, type) {
     this.element_segments.push(
-        {array: array, is_active: false, is_declarative: true});
-    return this;
+      new WasmElemSegment(undefined, undefined, type, elements, true));
+    return this.element_segments.length - 1;
   }
 
   appendToTable(array) {
@@ -1455,7 +1487,7 @@ class WasmModuleBuilder {
     if (table.has_max && table_size > table.max_size) {
       table.max_size = table_size;
     }
-    return this.addElementSegment(0, base, false, array);
+    return this.addActiveElementSegment(0, WasmInitExpr.I32Const(base), array);
   }
 
   setTableBounds(min, max = undefined) {
@@ -1572,9 +1604,7 @@ class WasmModuleBuilder {
           section.emit_u32v(table.initial_size);
           if (table.has_max) section.emit_u32v(table.max_size);
           if (table.has_init) {
-            section.emit_u8(kExprRefFunc);
-            section.emit_u32v(table.init_func_index);
-            section.emit_u8(kExprEnd);
+            section.emit_init_expr(table.init_expr);
           }
         }
       });
@@ -1662,62 +1692,65 @@ class WasmModuleBuilder {
     if (wasm.element_segments.length > 0) {
       if (debug) print('emitting element segments @ ' + binary.length);
       binary.emit_section(kElementSectionCode, section => {
-        var inits = wasm.element_segments;
-        section.emit_u32v(inits.length);
+        var segments = wasm.element_segments;
+        section.emit_u32v(segments.length);
 
-        for (let init of inits) {
-          if (init.is_active) {
-            // Active segment.
-            if (init.table == 0) {
-              section.emit_u32v(kActiveNoIndex);
+        for (let segment of segments) {
+          // Emit flag and header.
+          // Each case below corresponds to a flag from
+          // https://webassembly.github.io/spec/core/binary/modules.html#element-section
+          // (not in increasing order).
+          if (segment.is_active()) {
+            if (segment.table == 0 && segment.type === undefined) {
+              if (segment.expressions_as_elements()) {
+                section.emit_u8(0x04);
+                section.emit_init_expr(segment.offset);
+              } else {
+                section.emit_u8(0x00)
+                section.emit_init_expr(segment.offset);
+              }
             } else {
-              section.emit_u32v(kActiveWithIndex);
-              section.emit_u32v(init.table);
-            }
-            if (init.is_global) {
-              section.emit_u8(kExprGlobalGet);
-            } else {
-              section.emit_u8(kExprI32Const);
-            }
-            section.emit_u32v(init.base);
-            section.emit_u8(kExprEnd);
-            if (init.table != 0) {
-              section.emit_u8(kExternalFunction);
-            }
-            section.emit_u32v(init.array.length);
-            for (let index of init.array) {
-              section.emit_u32v(index);
-            }
-          } else if (
-              init.is_declarative &&
-              init.array.every(index => index !== null)) {
-            section.emit_u8(kDeclarative);
-            section.emit_u8(kExternalFunction);
-            section.emit_u32v(init.array.length);
-            for (let index of init.array) {
-              section.emit_u32v(index);
+              if (segment.expressions_as_elements()) {
+                section.emit_u8(0x06);
+                section.emit_u32v(segment.table);
+                section.emit_init_expr(segment.offset);
+                section.emit_type(segment.type);
+              } else {
+                section.emit_u8(0x02);
+                section.emit_u32v(segment.table);
+                section.emit_init_expr(segment.offset);
+                section.emit_u8(kExternalFunction);
+              }
             }
           } else {
-            // Passive or declarative segment with elements.
-            section.emit_u8(
-                init.is_declarative ? kDeclarativeWithElements :
-                                      kPassiveWithElements);  // flags
-            section.emit_u8(kWasmAnyFunc);
-            section.emit_u32v(init.array.length);
-            for (let index of init.array) {
-              if (index === null) {
-                section.emit_u8(kExprRefNull);
-                section.emit_u8(kWasmAnyFunc);
-                section.emit_u8(kExprEnd);
+            if (segment.expressions_as_elements()) {
+              if (segment.is_passive()) {
+                section.emit_u8(0x05);
               } else {
-                section.emit_u8(kExprRefFunc);
-                section.emit_u32v(index);
-                section.emit_u8(kExprEnd);
+                section.emit_u8(0x07);
               }
+              section.emit_type(segment.type);
+            } else {
+              if (segment.is_passive()) {
+                section.emit_u8(0x01);
+              } else {
+                section.emit_u8(0x03);
+              }
+              section.emit_u8(kExternalFunction);
+            }
+          }
+
+          // Emit elements.
+          section.emit_u32v(segment.elements.length);
+          for (let element of segment.elements) {
+            if (segment.expressions_as_elements()) {
+              section.emit_init_expr(element);
+            } else {
+              section.emit_u32v(element);
             }
           }
         }
-      });
+      })
     }
 
     // If there are any passive data segments, add the DataCount section.
