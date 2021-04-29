@@ -278,21 +278,7 @@ TEST_F(GCStackTest, IteratePointersFindsParameterNesting8) {
 // to verify that the stack-scanning trampoline pushes callee-saved registers.
 //
 // The test uses a macro loop as asm() can only be passed string literals.
-#ifdef __clang__
-#ifdef V8_TARGET_ARCH_X64
-#ifdef V8_OS_WIN
-
-// Excluded from test: rbp
-#define FOR_ALL_CALLEE_SAVED_REGS(V) \
-  V("rdi")                           \
-  V("rsi")                           \
-  V("rbx")                           \
-  V("r12")                           \
-  V("r13")                           \
-  V("r14")                           \
-  V("r15")
-
-#else  // !V8_OS_WIN
+#if defined(__clang__) && defined(V8_TARGET_ARCH_X64) && !defined(V8_OS_WIN)
 
 // Excluded from test: rbp
 #define FOR_ALL_CALLEE_SAVED_REGS(V) \
@@ -302,11 +288,15 @@ TEST_F(GCStackTest, IteratePointersFindsParameterNesting8) {
   V("r14")                           \
   V("r15")
 
-#endif  // !V8_OS_WIN
-#endif  // V8_TARGET_ARCH_X64
-#endif  // __clang__
-
-#ifdef FOR_ALL_CALLEE_SAVED_REGS
+namespace {
+#if !defined(V8_OS_WIN)
+__attribute__((visibility("hidden")))
+#endif
+extern "C" void
+IteratePointersNoMangling(Stack* stack, StackVisitor* visitor) {
+  stack->IteratePointers(visitor);
+}
+}  // namespace
 
 TEST_F(GCStackTest, IteratePointersFindsCalleeSavedRegisters) {
   auto scanner = std::make_unique<StackScanner>();
@@ -329,21 +319,28 @@ TEST_F(GCStackTest, IteratePointersFindsCalleeSavedRegisters) {
 // (Ignoring implementation-dependent dirty registers/stack.)
 #define KEEP_ALIVE_FROM_CALLEE_SAVED(reg)                                \
   local_scanner->Reset();                                                \
-  /* This moves the temporary into the calee-saved register. */          \
-  asm("mov %0, %%" reg : : "r"(local_scanner->needle()) : reg);          \
-  /* Register is unprotected from here till the actual invocation. */    \
-  local_stack->IteratePointers(local_scanner);                           \
+  [local_stack, local_scanner]() V8_NOINLINE {                           \
+    asm volatile("   mov %0, %%" reg                                     \
+                 "\n mov %1, %%rdi"                                      \
+                 "\n mov %2, %%rsi"                                      \
+                 "\n call %P3"                                           \
+                 "\n mov $0, %%" reg                                     \
+                 :                                                       \
+                 : "r"(local_scanner->needle()), "r"(local_stack),       \
+                   "r"(local_scanner), "i"(IteratePointersNoMangling)    \
+                 : "memory", reg, "rdi", "rsi", "cc");                   \
+  }();                                                                   \
   EXPECT_TRUE(local_scanner->found())                                    \
       << "pointer in callee-saved register not found. register: " << reg \
-      << std::endl;                                                      \
-  /* Clear out the register again */                                     \
-  asm("mov $0, %%" reg : : : reg);
+      << std::endl;
 
   FOR_ALL_CALLEE_SAVED_REGS(KEEP_ALIVE_FROM_CALLEE_SAVED)
 #undef KEEP_ALIVE_FROM_CALLEE_SAVED
 #undef FOR_ALL_CALLEE_SAVED_REGS
 }
-#endif  // FOR_ALL_CALLEE_SAVED_REGS
+
+#endif  // defined(__clang__) && defined(V8_TARGET_ARCH_X64) &&
+        // !defined(V8_OS_WIN)
 
 #if V8_OS_LINUX && (V8_HOST_ARCH_IA32 || V8_HOST_ARCH_X64)
 class CheckStackAlignmentVisitor final : public StackVisitor {
