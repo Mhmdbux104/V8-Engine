@@ -40,7 +40,12 @@ struct WasmModule;
 
 namespace compiler {
 
+class CompilationDependencies;
+struct FeedbackSource;
+class JSHeapBroker;
 class ObjectData;
+class PerIsolateCompilerCache;
+class PropertyAccessInfo;
 
 // Whether we are loading a property or storing to a property.
 // For a store during literal creation, do not walk up the prototype chain.
@@ -131,15 +136,21 @@ enum class RefSerializationKind {
   /* Subtypes of Object */                                                \
   V(HeapObject, RefSerializationKind::kBackgroundSerialized)
 
-class CompilationDependencies;
-struct FeedbackSource;
-class JSHeapBroker;
-class ObjectData;
-class PerIsolateCompilerCache;
-class PropertyAccessInfo;
 #define FORWARD_DECL(Name, ...) class Name##Ref;
 HEAP_BROKER_OBJECT_LIST(FORWARD_DECL)
 #undef FORWARD_DECL
+
+template <class T>
+struct ref_traits;
+
+#define REF_TRAITS(Name, Kind)                                           \
+  template <>                                                            \
+  struct ref_traits<Name> {                                              \
+    using ref_type = Name##Ref;                                          \
+    static constexpr RefSerializationKind ref_serialization_kind = Kind; \
+  };
+HEAP_BROKER_OBJECT_LIST(REF_TRAITS)
+#undef REF_TYPE
 
 class V8_EXPORT_PRIVATE ObjectRef {
  public:
@@ -197,6 +208,10 @@ class V8_EXPORT_PRIVATE ObjectRef {
 #endif  // DEBUG
 
  protected:
+  // The empty ObjectRef is needed for convenient construction patterns when
+  // construction is not guaranteed to succeed (see TryMakeRef).
+  ObjectRef() : data_(nullptr), broker_(nullptr) {}
+
   JSHeapBroker* broker() const;
   ObjectData* data() const;
   ObjectData* data_;  // Should be used only by object() getters.
@@ -253,6 +268,7 @@ class HeapObjectType {
 // Constructors are carefully defined such that we do a type check on
 // the outermost Ref class in the inheritance chain only.
 #define DEFINE_REF_CONSTRUCTOR(name, base)                                  \
+  name##Ref() : base() {}                                                   \
   name##Ref(JSHeapBroker* broker, Handle<Object> object,                    \
             BackgroundSerialization background_serialization =              \
                 BackgroundSerialization::kDisallowed,                       \
