@@ -16,6 +16,23 @@
       "message": "rubber-stamp LGTM",
       "revId": "748f8232d834950b5f09c795b258f079ce4c0f8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d4c2fe_3e3ebbdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-04-29T10:00:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "748f8232d834950b5f09c795b258f079ce4c0f8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
