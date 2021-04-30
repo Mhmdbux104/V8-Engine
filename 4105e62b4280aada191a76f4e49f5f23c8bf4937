@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35091327_a502704c",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-30T09:53:28Z",
+      "side": 1,
+      "message": "nit: Add a suffix like \"for_verifier_\" to clarify how/where this is used.",
+      "range": {
+        "startLine": 245,
+        "startChar": 12,
+        "endLine": 245,
+        "endChar": 36
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e598f3_b518d0e5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-30T09:53:28Z",
+      "side": 1,
+      "message": "Can we move this to CppHeap::EnterFinalPause?\nThe verifier would need to scan an additional frame, but it would align CppHeap with the standalone Heap and I think it would be better to have it contained within cppgc(-js)",
+      "range": {
+        "startLine": 1700,
+        "startChar": 12,
+        "endLine": 1700,
+        "endChar": 34
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
