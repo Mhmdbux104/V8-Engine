@@ -854,6 +854,10 @@ DEFINE_DEBUG_BOOL(trace_wasm_native_heap, false,
                   "trace wasm native heap events")
 DEFINE_BOOL(wasm_write_protect_code_memory, false,
             "write protect code memory on the wasm native heap")
+DEFINE_BOOL(wasm_memory_protection_keys, false,
+            "use memory protection keys (also known as PKEYs and PKU) for "
+            "write protection of wasm code memory (needs --wasm-write-protect"
+            "-code-memory also passed)")
 DEFINE_DEBUG_BOOL(trace_wasm_serialization, false,
                   "trace serialization/deserialization")
 DEFINE_BOOL(wasm_async_compilation, true,
