@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38e7fb48_940d1d5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-30T08:34:46Z",
+      "side": 1,
+      "message": "Ah I think a problem with that one is that it will result in the wrong value for arguments.length in the callee on under-application, which is probably a show-stopper.",
+      "parentUuid": "ef03510d_116392b2",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "339a0d9a_ce1a54b6",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
