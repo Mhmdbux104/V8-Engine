@@ -33,6 +33,42 @@
       "message": "Could you also please share performance results?",
       "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c2f81b_d244c8f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-04-30T09:46:56Z",
+      "side": 1,
+      "message": "We use ApacheBench(https://httpd.apache.org/docs/2.4/programs/ab.html) to measure the performance of ghost.js. \nFollowing is the 11-round performance result(after removing max-2 and min-2 values from 15-round result to discard the abnormal result) of \"Time Taken for Tests\" metric by ApacheBench in Intel Cascade Lake(CLX - Xeon Gold 6252N@2.30GHz) Server with Ubuntu 20.04_LTS_x64 OS. (Lower is Better)\ndefault(in seconds): 95.186, 94.817, 94.918, 94.827, 95.139, 94.859, 94.953, 95.214, 94.624, 94.726, 94.679.\nWith this patch and enabling hugepage(default is OFF): 87.827, 88.077, 87.622, 87.658, 87.452, 87.569, 87.63, 87.657, 87.594, 87.811, 89.798.",
+      "parentUuid": "5dabb86e_72328b1a",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84ef4e68_fa28b2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-04-30T09:46:56Z",
+      "side": 1,
+      "message": "\u003e Could you please add in the CL description how the patch works? (e.g. what is the hugepages_map_ etc)\n\nThis CL will call madvise(MADV_HUGEPAGE) to the kernel for the suitable memory block when it is allocated by mmap(), and add each 2MB memory block\u0027s base address in variable hugepages_map_. When the memory block is freed by munmap(), this CL will delete the corresponding entry from hugepages_map_.\n\nWe will have May holiday during May.1st-5th, so I might give slow response in next 5 days.",
+      "parentUuid": "3f90d707_3e21a23f",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
