@@ -984,6 +984,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<ExternalPointerT> ChangeUint32ToExternalPointer(TNode<Uint32T> value);
   TNode<Uint32T> ChangeExternalPointerToUint32(TNode<ExternalPointerT> value);
+  TNode<IntPtrT> ExternalPointerToOffset(TNode<Uint32T> value);
 
   // Initialize an external pointer field in an object.
   void InitializeExternalPointerField(TNode<HeapObject> object, int offset) {
@@ -1056,15 +1057,20 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<RawPtrT> LoadJSTypedArrayExternalPointerPtr(
       TNode<JSTypedArray> holder) {
-    return LoadExternalPointerFromObject(holder,
-                                         JSTypedArray::kExternalPointerOffset,
-                                         kTypedArrayExternalPointerTag);
+    // return LoadExternalPointerFromObject(holder,
+    //                                     JSTypedArray::kExternalPointerOffset,
+    //                                     kTypedArrayExternalPointerTag);
+    return LoadObjectField<RawPtrT>(holder,
+                                    JSTypedArray::kExternalPointerOffset);
   }
 
   void StoreJSTypedArrayExternalPointerPtr(TNode<JSTypedArray> holder,
                                            TNode<RawPtrT> value) {
-    StoreExternalPointerToObject(holder, JSTypedArray::kExternalPointerOffset,
-                                 value, kTypedArrayExternalPointerTag);
+    // StoreExternalPointerToObject(holder,
+    // JSTypedArray::kExternalPointerOffset,
+    //                             value, kTypedArrayExternalPointerTag);
+    StoreObjectFieldNoWriteBarrier<RawPtrT>(
+        holder, JSTypedArray::kExternalPointerOffset, value);
   }
 
   // Load value from current parent frame by given offset in bytes.

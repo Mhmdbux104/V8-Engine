@@ -595,7 +595,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   // Loads a field containing off-heap pointer and does necessary decoding
   // if V8 heap sandbox is enabled.
   void LoadExternalPointerField(Register destination, Operand field_operand,
-                                ExternalPointerTag tag);
+                                ExternalPointerTag tag, Register scratch,
+                                bool isolatePointerAlreadyInScratchReg = false);
 
  protected:
   static const int kSmiShift = kSmiTagSize + kSmiShiftSize;

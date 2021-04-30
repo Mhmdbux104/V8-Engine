@@ -292,7 +292,8 @@ declare_args() {
 
   # Enable V8 heap sandbox experimental feature.
   # Sets -DV8_HEAP_SANDBOX.
-  v8_enable_heap_sandbox = ""
+  #v8_enable_heap_sandbox = ""
+  v8_enable_heap_sandbox = true  # TODO revert before landing
 
   # Experimental feature for collecting per-class zone memory stats.
   # Requires use_rtti = true

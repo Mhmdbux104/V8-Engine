@@ -819,6 +819,7 @@ class ExternalString : public String {
       kResourceOffset + FIELD_SIZE(kResourceOffset);
 
   inline void AllocateExternalPointerEntries(Isolate* isolate);
+  inline void MarkExternalPointerTableEntries(Isolate* isolate);
 
   // Return whether the external string data pointer is not cached.
   inline bool is_uncached() const;

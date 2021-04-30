@@ -3121,9 +3121,24 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
     Node* function_data) {
+  // TODO(saelo) move this code into a common LoadExternalPointer routine?
+#ifdef V8_HEAP_SANDBOX
+  Node* index = gasm_->LoadFromObject(
+      MachineType::Pointer(), function_data,
+      wasm::ObjectAccess::ToTagged(WasmFunctionData::kForeignAddressOffset));
+
+  Node* isolate_root = BuildLoadIsolateRoot();
+  Node* offset = gasm_->Int32Mul(index, gasm_->Int32Constant(-8));
+  offset = gasm_->Int32Sub(offset, gasm_->Int32Constant(8));
+  offset = gasm_->ChangeInt32ToInt64(offset);
+  Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), isolate_root, offset);
+  Node* tag = gasm_->IntPtrConstant(~kForeignForeignAddressTag);
+  return gasm_->WordAnd(decoded_ptr, tag);
+#else
   return gasm_->LoadFromObject(
       MachineType::Pointer(), function_data,
       wasm::ObjectAccess::ToTagged(WasmFunctionData::kForeignAddressOffset));
+#endif
 }
 
 // TODO(9495): Support CAPI function refs.
