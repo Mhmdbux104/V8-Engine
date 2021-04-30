@@ -41,6 +41,9 @@
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/utils/random-number-generator.h"
+#if ENABLE_HUGEPAGE
+#include "src/base/hashmap.h"
+#endif
 
 #ifdef V8_FAST_TLS_SUPPORTED
 #include <atomic>
@@ -161,12 +164,60 @@ int GetFlagsForMemoryPermission(OS::MemoryPermission access,
   return flags;
 }
 
+#if ENABLE_HUGEPAGE
+static const size_t kReservedCodeRegionSize = size_t(1) << 27;
+static const uint32_t kHugePageBits = 21;
+static const uint64_t kHugePageSize = ((1UL) << kHugePageBits);
+static const uint64_t kHugePageMask = (~(kHugePageSize - 1));
+static const uint32_t kMaxHugePagesPerAlloc = 1;
+static const uint32_t kMaxHugePagesTotal = 200;
+static base::HashMap hugepages_map_;
+static void Remove_Hugepages_map_entry(void* address, const size_t size) {
+  uintptr_t sa = reinterpret_cast<uintptr_t>(address) & kHugePageMask;
+  while (sa < reinterpret_cast<uintptr_t>(address) + size) {
+    if (hugepages_map_.Lookup(reinterpret_cast<void*>(sa),
+                              static_cast<uint32_t>(sa >> kHugePageBits)) !=
+        nullptr) {
+      hugepages_map_.Remove(reinterpret_cast<void*>(sa),
+                            static_cast<uint32_t>(sa >> kHugePageBits));
+    }
+    sa += kHugePageSize;
+  }
+}
+#endif
+
 void* Allocate(void* hint, size_t size, OS::MemoryPermission access,
                PageType page_type) {
   int prot = GetProtectionFromMemoryPermission(access);
   int flags = GetFlagsForMemoryPermission(access, page_type);
   void* result = mmap(hint, size, prot, flags, kMmapFd, kMmapFdOffset);
   if (result == MAP_FAILED) return nullptr;
+#if ENABLE_HUGEPAGE
+  if (result != nullptr && size >= kHugePageSize &&
+      size <= kReservedCodeRegionSize) {
+    uintptr_t huge_start, huge_end;
+    huge_start =
+        (reinterpret_cast<uintptr_t>(result) + ~kHugePageMask) & kHugePageMask;
+    huge_end = (reinterpret_cast<uintptr_t>(result) + size) & kHugePageMask;
+    if (huge_end > huge_start) {
+      unsigned int i = 0;
+      uintptr_t sa = 0;
+      for (i = 0, sa = huge_start; i < kMaxHugePagesPerAlloc; i++) {
+        if (sa >= huge_end) break;
+        if (hugepages_map_.occupancy() >= kMaxHugePagesTotal) break;
+        hugepages_map_.LookupOrInsert(
+            reinterpret_cast<void*>(sa),
+            static_cast<uint32_t>(sa >> kHugePageBits));
+        sa += kHugePageSize;
+      }
+      if (i > 0) {
+        madvise(reinterpret_cast<void*>(huge_start), i << kHugePageBits,
+                MADV_HUGEPAGE);
+      }
+    }
+  }
+#endif
+
   return result;
 }
 
@@ -402,6 +453,9 @@ void* OS::AllocateShared(size_t size, MemoryPermission access) {
 bool OS::Free(void* address, const size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % AllocatePageSize());
   DCHECK_EQ(0, size % AllocatePageSize());
+#if ENABLE_HUGEPAGE
+  base::Remove_Hugepages_map_entry(address, size);
+#endif
   return munmap(address, size) == 0;
 }
 
@@ -409,6 +463,9 @@ bool OS::Free(void* address, const size_t size) {
 bool OS::Release(void* address, size_t size) {
   DCHECK_EQ(0, reinterpret_cast<uintptr_t>(address) % CommitPageSize());
   DCHECK_EQ(0, size % CommitPageSize());
+#if ENABLE_HUGEPAGE
+  base::Remove_Hugepages_map_entry(address, size);
+#endif
   return munmap(address, size) == 0;
 }
 
