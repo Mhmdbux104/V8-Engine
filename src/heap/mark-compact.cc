@@ -3187,7 +3187,8 @@ class PageEvacuationJob : public v8::JobTask {
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
-    const size_t kItemsPerWorker = MB / Page::kPageSize;
+    const size_t divisor = MB / Page::kPageSize;
+    const size_t kItemsPerWorker = (divisor == 0 ? 1 : divisor);
     // Ceiling division to ensure enough workers for all
     // |remaining_evacuation_items_|
     const size_t wanted_num_workers =
