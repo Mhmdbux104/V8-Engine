@@ -45,6 +45,30 @@
       },
       "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a79688_f21afe1f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-04-30T15:45:04Z",
+      "side": 1,
+      "message": "No, we cannot. EnterFinalPause ends up being the same frame for the marker/verifier, so it may be altered in between those calls. (And it actually does on the repro.)",
+      "parentUuid": "f8e598f3_b518d0e5",
+      "range": {
+        "startLine": 1700,
+        "startChar": 12,
+        "endLine": 1700,
+        "endChar": 34
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
