@@ -1085,6 +1085,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
 
   // Abort if the value input does not inhabit the given type
   const Operator* AssertType(Type type);
+  const Operator* VerifyType();
 
   const Operator* DateNow();
 

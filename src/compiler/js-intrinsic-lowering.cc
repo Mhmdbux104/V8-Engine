@@ -33,6 +33,9 @@ Reduction JSIntrinsicLowering::Reduce(Node* node) {
   if (f->function_id == Runtime::kTurbofanStaticAssert) {
     return ReduceTurbofanStaticAssert(node);
   }
+  if (f->function_id == Runtime::kVerifyType) {
+    return ReduceVerifyType(node);
+  }
   if (f->function_id == Runtime::kIsBeingInterpreted) {
     return ReduceIsBeingInterpreted(node);
   }
@@ -286,6 +289,10 @@ Reduction JSIntrinsicLowering::ReduceTurbofanStaticAssert(Node* node) {
     ReplaceWithValue(node, node, assert, nullptr);
   }
   return Changed(jsgraph_->UndefinedConstant());
+}
+
+Reduction JSIntrinsicLowering::ReduceVerifyType(Node* node) {
+  return Change(node, simplified()->VerifyType());
 }
 
 Reduction JSIntrinsicLowering::ReduceIsBeingInterpreted(Node* node) {
