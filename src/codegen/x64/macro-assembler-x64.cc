@@ -371,19 +371,25 @@ void TurboAssembler::SaveRegisters(RegList registers) {
   }
 }
 
-void TurboAssembler::LoadExternalPointerField(Register destination,
-                                              Operand field_operand,
-                                              ExternalPointerTag tag) {
+void TurboAssembler::LoadExternalPointerField(
+    Register destination, Operand field_operand, ExternalPointerTag tag,
+    Register scratch, bool isolatePointerAlreadyInScratchReg) {
 #ifdef V8_HEAP_SANDBOX
-  LoadAddress(kScratchRegister,
-              ExternalReference::external_pointer_table_address(isolate()));
-  movq(kScratchRegister,
-       Operand(kScratchRegister, Internals::kExternalPointerTableBufferOffset));
+  if (!isolatePointerAlreadyInScratchReg) {
+    LoadAddress(scratch,
+                ExternalReference::external_pointer_table_address(isolate()));
+    movq(scratch,
+         Operand(scratch, Internals::kExternalPointerTableBufferOffset));
+  } else {
+    movq(scratch,
+         Operand(scratch, Isolate::external_pointer_table_offset() +
+                              Internals::kExternalPointerTableBufferOffset));
+  }
   movl(destination, field_operand);
-  movq(destination, Operand(kScratchRegister, destination, times_8, 0));
+  movq(destination, Operand(scratch, destination, times_8, 0));
   if (tag != 0) {
-    movq(kScratchRegister, Immediate64(tag));
-    xorq(destination, kScratchRegister);
+    movq(scratch, Immediate64(tag));
+    xorq(destination, scratch);
   }
 #else
   movq(destination, field_operand);
