@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ace254b_c109d041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-04-30T09:05:30Z",
+      "side": 1,
+      "message": "Looks like the reland has stuck so time to expand the list of checked files:)",
+      "revId": "aea6a817ffaff0023137e58fb4bcf9e3e96f1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
