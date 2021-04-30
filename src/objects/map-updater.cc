@@ -206,19 +206,8 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
   if (old_details.constness() == PropertyConstness::kConst &&
       old_details.location() == kField &&
       old_details.attributes() != new_attributes_) {
-    // Ensure we'll be updating constness of the up-to-date version of old_map_.
-    Handle<Map> old_map = UpdateMapNoLock(isolate_, old_map_);
-    PropertyDetails details =
-        old_map->instance_descriptors(isolate_).GetDetails(descriptor);
-    Handle<FieldType> field_type(
-        old_map->instance_descriptors(isolate_).GetFieldType(descriptor),
-        isolate_);
-    GeneralizeField(isolate_, old_map, descriptor, PropertyConstness::kMutable,
-                    details.representation(), field_type);
-    DCHECK_EQ(PropertyConstness::kMutable,
-              old_map->instance_descriptors(isolate_)
-                  .GetDetails(descriptor)
-                  .constness());
+    GeneralizeFieldToMutable(isolate_, old_map_, modified_descriptor_);
+
     // The old_map_'s property must become mutable.
     // Note, that the {old_map_} and {old_descriptors_} are not expected to be
     // updated by the generalization if the map is already deprecated.
@@ -1051,6 +1040,8 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
                                  PropertyConstness new_constness,
                                  Representation new_representation,
                                  Handle<FieldType> new_field_type) {
+  DCHECK(!map->is_deprecated());
+
   // Check if we actually need to generalize the field type at all.
   Handle<DescriptorArray> old_descriptors(map->instance_descriptors(isolate),
                                           isolate);
@@ -1116,6 +1107,50 @@ void MapUpdater::GeneralizeField(Isolate* isolate, Handle<Map> map,
         descriptors->GetDetails(modify_index).representation(), old_constness,
         new_constness, old_field_type, MaybeHandle<Object>(), new_field_type,
         MaybeHandle<Object>());
+  }
+}
+
+// TODO(jgruber): Lock the map-updater mutex.
+// static
+void MapUpdater::GeneralizeFieldToMutable(Isolate* isolate, Handle<Map> map,
+                                          InternalIndex modify_index) {
+  PropertyDetails old_details =
+      map->instance_descriptors(isolate).GetDetails(modify_index);
+  CHECK_EQ(old_details.kind(), PropertyKind::kData);
+
+  const PropertyConstness new_constness = PropertyConstness::kMutable;
+
+  // Return if the property in current map is already mutable.
+  if (old_details.constness() == new_constness) return;
+
+  // Determine the field owner.
+  Handle<Map> field_owner(map->FindFieldOwner(isolate, modify_index), isolate);
+  Handle<DescriptorArray> descriptors(
+      field_owner->instance_descriptors(isolate), isolate);
+
+  PropertyDetails details = descriptors->GetDetails(modify_index);
+  Representation representation = details.representation();
+  Handle<FieldType> field_type(descriptors->GetFieldType(modify_index),
+                               isolate);
+
+  Handle<Name> name(descriptors->GetKey(modify_index), isolate);
+
+  MaybeObjectHandle wrapped_type(Map::WrapFieldType(isolate, field_type));
+  // The only aspect we are changing here is constness.
+  UpdateFieldType(isolate, field_owner, modify_index, name, new_constness,
+                  representation, wrapped_type);
+
+  field_owner->dependent_code().DeoptimizeDependentCodeGroup(
+      DependentCode::kFieldConstGroup);
+
+  if (FLAG_trace_generalization) {
+    PrintGeneralization(
+        isolate, map, stdout, "field type generalization", modify_index,
+        map->NumberOfOwnDescriptors(), map->NumberOfOwnDescriptors(), false,
+        details.representation(),
+        descriptors->GetDetails(modify_index).representation(),
+        details.constness(), new_constness, field_type, MaybeHandle<Object>(),
+        field_type, MaybeHandle<Object>());
   }
 }
 

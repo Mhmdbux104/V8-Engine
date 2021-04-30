@@ -160,11 +160,8 @@ bool DeleteObjectPropertyFast(Isolate* isolate, Handle<JSReceiver> receiver,
   // assignment.
   if (details.constness() == PropertyConstness::kConst &&
       details.location() == kField) {
-    Handle<FieldType> field_type(descriptors->GetFieldType(descriptor),
-                                 isolate);
-    MapUpdater::GeneralizeField(isolate, receiver_map, descriptor,
-                                PropertyConstness::kMutable,
-                                details.representation(), field_type);
+    MapUpdater::GeneralizeFieldToMutable(isolate, receiver_map, descriptor);
+
     DCHECK_EQ(PropertyConstness::kMutable,
               descriptors->GetDetails(descriptor).constness());
   }
