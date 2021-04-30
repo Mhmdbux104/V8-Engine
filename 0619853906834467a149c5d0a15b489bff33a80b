@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b74d2fd1_5fb751b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-30T13:12:26Z",
+      "side": 1,
+      "message": "ptal.\n\nBlink CL: crrev.com/c/2859941",
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b08885e_d7399331",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-04-30T13:12:26Z",
+      "side": 1,
+      "message": "These 2 atomic ctors didn\u0027t exist in Blink, but I think it makes sense to have them in the library to support more use cases.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
