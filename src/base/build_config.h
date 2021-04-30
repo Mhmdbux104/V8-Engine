@@ -223,6 +223,9 @@ constexpr int kReturnAddressStackSlotCount =
 #if defined(V8_TARGET_ARCH_PPC) || defined(V8_TARGET_ARCH_PPC64)
 // PPC has large (64KB) physical pages.
 const int kPageSizeBits = 19;
+#elif defined(ENABLE_HUGEPAGE)
+// when enabling memory huge page, increase v8 page size for better performance
+const int kPageSizeBits = 21;
 #else
 // Arm64 supports up to 64k OS pages on Linux, however 4k pages are more common
 // so we keep the V8 page size at 256k. Nonetheless, we need to make sure we
