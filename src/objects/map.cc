@@ -2204,7 +2204,7 @@ bool Map::EquivalentToForNormalization(const Map other,
              JSObject::GetEmbedderFieldCount(other);
 }
 
-static void GetMinInobjectSlack(Map map, void* data) {
+static void GetMinInobjectSlack(Isolate* isolate, Map map, void* data) {
   int slack = map.UnusedPropertyFields();
   if (*reinterpret_cast<int*>(data) > slack) {
     *reinterpret_cast<int*>(data) = slack;
@@ -2222,20 +2222,27 @@ int Map::ComputeMinObjectSlack(Isolate* isolate) {
   return slack;
 }
 
-static void ShrinkInstanceSize(Map map, void* data) {
+static void ShrinkInstanceSize(Isolate* isolate, Map map, void* data) {
   int slack = *reinterpret_cast<int*>(data);
   DCHECK_GE(slack, 0);
 #ifdef DEBUG
   int old_visitor_id = Map::GetVisitorId(map);
   int new_unused = map.UnusedPropertyFields() - slack;
 #endif
-  map.set_instance_size(map.InstanceSizeFromSlack(slack));
-  map.set_construction_counter(Map::kNoSlackTracking);
+
+  {
+    base::SharedMutexGuard<base::kExclusive> mutex_guard(
+        isolate->map_updater_access());
+    map.set_instance_size(map.InstanceSizeFromSlack(slack));
+    map.set_construction_counter(Map::kNoSlackTracking);
+  }
   DCHECK_EQ(old_visitor_id, Map::GetVisitorId(map));
   DCHECK_EQ(new_unused, map.UnusedPropertyFields());
 }
 
-static void StopSlackTracking(Map map, void* data) {
+static void StopSlackTracking(Isolate* isolate, Map map, void* data) {
+  base::SharedMutexGuard<base::kExclusive> mutex_guard(
+      isolate->map_updater_access());
   map.set_construction_counter(Map::kNoSlackTracking);
 }
 

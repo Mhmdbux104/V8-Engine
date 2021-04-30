@@ -518,7 +518,7 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
       break;
     }
   }
-  callback(map_, data);
+  callback(isolate_, map_, data);
 }
 
 #ifdef DEBUG
