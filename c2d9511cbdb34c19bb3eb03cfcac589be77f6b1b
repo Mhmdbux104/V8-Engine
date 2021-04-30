@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ba1dc6_dafe560d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-30T16:22:55Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis speeds up NoBreakOnStackOverflow from 1.1s to 0.3s in Debug mode. Unfortunately, I can\u0027t think of a way to verify directly that the StackGuard is using the right value (in the case at hand, Thibaud just so happened to notice that it didn\u0027t).",
+      "revId": "c2d9511cbdb34c19bb3eb03cfcac589be77f6b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
