@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22fe65b3_89dbfe05",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T16:19:34Z",
+      "side": 1,
+      "message": "You could append an \"(under development)\" to the description for now, to make it clear that this is not expected to work yet. I would aim to keep the description short, as for the other flags. Exact interactions can either be documented in a blog post or people have to read code or just try.",
+      "parentUuid": "bb93a225_06dc8bbd",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec09720a_a29bcbae",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "I had made it const but needed to revert because I check for the PKU-support flag inside the constructor, which does not work if it is const (cannot conditionally initialize).\n\nIt could be made const again if the flag is checked inside {AllocateMemoryProtectionKey()}, but I didn\u0027t like attempting to allocate if we already know the flag is not set to true. Not sure which way is better?",
       "parentUuid": "ec09720a_a29bcbae",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b54344_8ac3be7c",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T16:19:34Z",
+      "side": 1,
+      "message": "You can still check the flag at the assignment:\n  memory_protection_key_(FLAG_wasm_memory_protection_keys\n    ? AllocateMemoryProtectionKey()\n    : kNoMemoryProtectionKey),",
+      "parentUuid": "156b6a2b_00bc95bc",
       "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

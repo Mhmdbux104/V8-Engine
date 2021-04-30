@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37d7601_c02c3ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T16:19:34Z",
+      "side": 1,
+      "message": "Nice, LGTM from my side, with some last (minor) comments.",
+      "revId": "0de65a14ecf4e2d53d327a506477bddd39dff021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143397c2_5ad35222",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 962,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T16:19:34Z",
+      "side": 1,
+      "message": "nit: This is an unnecessary negation, making the code slightly harder to read. But I think you should refactor anyway to have exactly one call to histogram-\u003eAddSample, like so:\n\nbool has_mpk \u003d code_manager()-\u003ememory_protection_key_ !\u003d kNoMemoryProtectionKey;\nhistogram-\u003eAddSample(has_mpk ? 1 : 0);",
+      "revId": "0de65a14ecf4e2d53d327a506477bddd39dff021",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
