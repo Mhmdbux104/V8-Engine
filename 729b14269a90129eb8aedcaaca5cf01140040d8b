@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb93a225_06dc8bbd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-30T14:12:40Z",
+      "side": 1,
+      "message": "Sounds good. I am just not sure where to document this relatively complex interaction. Here at the flag definition?\n\nAlso, currently passing just --wasm-memory-protection-keys does not have the effect of protecting anything, this will only be added later. Is this confusing if it is already documented to do so?",
+      "parentUuid": "07f39fd4_41c54502",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec09720a_a29bcbae",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "writtenOn": "2021-04-30T14:02:02Z",
       "side": 1,
       "message": "Didn\u0027t you want to make this const, and skip the initialization here?",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156b6a2b_00bc95bc",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-30T14:12:40Z",
+      "side": 1,
+      "message": "I had made it const but needed to revert because I check for the PKU-support flag inside the constructor, which does not work if it is const (cannot conditionally initialize).\n\nIt could be made const again if the flag is checked inside {AllocateMemoryProtectionKey()}, but I didn\u0027t like attempting to allocate if we already know the flag is not set to true. Not sure which way is better?",
+      "parentUuid": "ec09720a_a29bcbae",
       "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
