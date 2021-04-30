@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ddc8be_db0a62dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T16:31:09Z",
+      "side": 1,
+      "message": "PTAL. Sorry for the delay, it took a while to verify that this is the only compile failure on GCC 7.4.",
+      "revId": "289200c17909fd44b81808b99c1464213e138e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
