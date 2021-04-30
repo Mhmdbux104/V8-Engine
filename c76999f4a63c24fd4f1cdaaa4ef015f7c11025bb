@@ -16,6 +16,23 @@
       "message": "Hi Ulan \u0026 Dominik, this CL skips two more failed tests (I think they are introduced just recently). Could you please take a look? Thanks!",
       "revId": "c76999f4a63c24fd4f1cdaaa4ef015f7c11025bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fe34da_83404563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-04-30T07:28:08Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c76999f4a63c24fd4f1cdaaa4ef015f7c11025bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
