@@ -139,6 +139,7 @@ class V8_NODISCARD CallDepthScope {
   CallDepthScope(i::Isolate* isolate, Local<Context> context)
       : isolate_(isolate),
         context_(context),
+        context_was_empty_(context.IsEmpty()),
         escaped_(false),
         safe_for_termination_(isolate->next_v8_call_is_safe_for_termination()),
         interrupts_scope_(isolate_, i::StackGuard::TERMINATE_EXECUTION,
@@ -149,7 +150,7 @@ class V8_NODISCARD CallDepthScope {
                               : i::InterruptsScope::kNoop) {
     isolate_->thread_local_top()->IncrementCallDepth(this);
     isolate_->set_next_v8_call_is_safe_for_termination(false);
-    if (!context.IsEmpty()) {
+    if (!context_was_empty_) {
       i::Handle<i::Context> env = Utils::OpenHandle(*context);
       i::HandleScopeImplementer* impl = isolate->handle_scope_implementer();
       if (!isolate->context().is_null() &&
@@ -164,12 +165,12 @@ class V8_NODISCARD CallDepthScope {
   }
   ~CallDepthScope() {
     i::MicrotaskQueue* microtask_queue = isolate_->default_microtask_queue();
+    if (!context_was_empty_) {
+      microtask_queue = isolate_->context().native_context().microtask_queue();
+    }
     if (!context_.IsEmpty()) {
       i::HandleScopeImplementer* impl = isolate_->handle_scope_implementer();
       isolate_->set_context(impl->RestoreContext());
-
-      i::Handle<i::Context> env = Utils::OpenHandle(*context_);
-      microtask_queue = env->native_context().microtask_queue();
     }
     if (!escaped_) isolate_->thread_local_top()->DecrementCallDepth(this);
     if (do_callback) isolate_->FireCallCompletedCallback(microtask_queue);
@@ -213,9 +214,9 @@ class V8_NODISCARD CallDepthScope {
 
   i::Isolate* const isolate_;
   Local<Context> context_;
-  bool escaped_;
-  bool do_callback_;
-  bool safe_for_termination_;
+  bool context_was_empty_ : 1;
+  bool escaped_ : 1;
+  bool safe_for_termination_ : 1;
   i::InterruptsScope interrupts_scope_;
   i::Address previous_stack_height_;
 
