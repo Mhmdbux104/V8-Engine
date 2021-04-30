@@ -1122,16 +1122,7 @@ void TestReconfigureDataFieldAttribute_GeneralizeField(
   CHECK(!map2->is_stable());
   CHECK(!map2->is_deprecated());
   CHECK_NE(*map2, *new_map);
-  // If the "source" property was const then update constness expectations for
-  // "source" map and ensure the deoptimization dependency was triggered.
-  if (to.constness == PropertyConstness::kConst) {
-    expectations2.SetDataField(kSplitProp, READ_ONLY,
-                               PropertyConstness::kMutable, to.representation,
-                               to.type);
-    CHECK(code_src_field_const->marked_for_deoptimization());
-  } else {
-    CHECK(!code_src_field_const->marked_for_deoptimization());
-  }
+  CHECK(!code_src_field_const->marked_for_deoptimization());
   CHECK(expectations2.Check(*map2));
 
   for (int i = kSplitProp; i < kPropCount; i++) {

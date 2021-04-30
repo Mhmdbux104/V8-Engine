@@ -80,6 +80,12 @@ class V8_EXPORT_PRIVATE MapUpdater {
                               Representation new_representation,
                               Handle<FieldType> new_field_type);
 
+  // Marks property at |descriptor| as mutable. Unlike GeneralizeField() it
+  // doesn't try to change representation/field type and therefore it also works
+  // properly if |map| is deprecated.
+  static void GeneralizeFieldToMutable(Isolate* isolate, Handle<Map> map,
+                                       InternalIndex descriptor);
+
  private:
   enum State {
     kInitialized,
