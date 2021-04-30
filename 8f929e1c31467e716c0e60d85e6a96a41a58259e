@@ -16,6 +16,40 @@
       "message": "ptal\n\nFix for node-ci here: https://github.com/v8/node/pull/127",
       "revId": "8f929e1c31467e716c0e60d85e6a96a41a58259e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c529ac_f087ed01",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-04-30T12:05:30Z",
+      "side": 1,
+      "message": "what about adding a bool did_enter_context_ instead of setting context_ to null so we can still get the microtask queue from it later? That would use a bit less stack space and presumably is a bit more efficient?",
+      "revId": "8f929e1c31467e716c0e60d85e6a96a41a58259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed3488f_fb776ad7",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-04-30T12:05:30Z",
+      "side": 1,
+      "message": "these could be packed together with\nbool escaped_ : 1;\nbool do_callback_ : 1;\n...",
+      "revId": "8f929e1c31467e716c0e60d85e6a96a41a58259e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
