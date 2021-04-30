@@ -16,6 +16,24 @@
       "message": "Wdyt? If we decide to go this way, we could hide the current Ref ctors once refactoring is complete. The access-info changes are semantics no-ops, and just demonstrate use of the new factory functions.",
       "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ae9cc2_1b87525b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-30T10:21:13Z",
+      "side": 1,
+      "message": "We already have lots of methods that use base::optional\u003cFooRef\u003e when it\u0027s not guaranteed that they can return an object due to incomplete data or some unfortunate concurrency situation. So for me the most natural way to proceed would be to have TryMakeRef return base::optional\u003cFooRef\u003e.\n\nRegarding hiding the Ref constructors: makes sense, if TryMakeRef is the bottleneck that checks the GC predicate and we want to require that for everything.",
+      "parentUuid": "0657adf4_a5f03684",
+      "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
