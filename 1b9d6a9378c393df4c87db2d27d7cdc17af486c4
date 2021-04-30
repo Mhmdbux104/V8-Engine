@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f9753e5_cd32d84c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-04-30T12:14:42Z",
+      "side": 1,
+      "message": "Recording \"offline\" discussion with Daniel:\n- for compiling, we certainly have to support whatever we get from the bundled sysroot; which means checking for `defined(PKEY_DISABLE_ACCESS) is apparently better than V8_GLIBC_PREREQ. We should also support the non-standard workflow of building against the current system.\n- at run time, we must support running (at all) on older systems, so we\u0027ll need dynamic detection of a new-enough glibc there.\n- it may be worth exploring what it would take to get rid of the glibc dependency for PKU support. How much extra work/complexity would it be to call the syscalls ourselves? (Of course, we\u0027ll still have to handle too-old kernels gracefully then.)\n\nRegarding the question of Chrome: `ldd /opt/google/chrome/chrome | grep libc` says it\u0027s using /lib64/libc.so.6, so it does use the system-installed library.\n\n+1 to introducing a flag.",
+      "parentUuid": "412479af_00def735",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e04b5e98_c295787b",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 3
