@@ -376,10 +376,9 @@ void TurboAssembler::LoadExternalPointerField(Register destination,
                                               ExternalPointerTag tag) {
 #ifdef V8_HEAP_SANDBOX
   LoadAddress(kScratchRegister,
-              ExternalReference::external_pointer_table_address(isolate()));
-  movq(kScratchRegister,
-       Operand(kScratchRegister, Internals::kExternalPointerTableBufferOffset));
+              ExternalReference::external_pointer_table_base(isolate()));
   movl(destination, field_operand);
+  negq(destination);
   movq(destination, Operand(kScratchRegister, destination, times_8, 0));
   if (tag != 0) {
     movq(kScratchRegister, Immediate64(~tag));

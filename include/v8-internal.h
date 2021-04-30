@@ -244,9 +244,7 @@ class Internals {
   static const int kIsolateRootsOffset =
       kIsolateStackGuardOffset + 7 * kApiSystemPointerSize;
 
-  static const int kExternalPointerTableBufferOffset = 0;
-  static const int kExternalPointerTableLengthOffset =
-      kExternalPointerTableBufferOffset + kApiSystemPointerSize;
+  static const int kExternalPointerTableLengthOffset = 0;
   static const int kExternalPointerTableCapacityOffset =
       kExternalPointerTableLengthOffset + kApiInt32Size;
   static const int kExternalPointerTableFreelistHeadOffset =

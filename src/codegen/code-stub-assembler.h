@@ -984,6 +984,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<ExternalPointerT> ChangeUint32ToExternalPointer(TNode<Uint32T> value);
   TNode<Uint32T> ChangeExternalPointerToUint32(TNode<ExternalPointerT> value);
+  TNode<IntPtrT> ExternalPointerToOffset(TNode<Uint32T> value);
 
   // Initialize an external pointer field in an object.
   void InitializeExternalPointerField(TNode<HeapObject> object, int offset) {

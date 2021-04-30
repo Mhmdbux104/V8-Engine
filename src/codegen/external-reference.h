@@ -89,6 +89,9 @@ class StatsCounter;
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_HEAP_SANDBOX(V) \
   V(external_pointer_table_address,                          \
     "Isolate::external_pointer_table_address("               \
+    ")")                                                     \
+  V(external_pointer_table_base,                             \
+    "Isolate::external_pointer_table_base("                  \
     ")")
 #else
 #define EXTERNAL_REFERENCE_LIST_WITH_ISOLATE_HEAP_SANDBOX(V)
