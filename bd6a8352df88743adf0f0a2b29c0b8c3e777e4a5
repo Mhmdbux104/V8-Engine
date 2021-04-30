@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef03510d_116392b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-30T08:27:19Z",
+      "side": 1,
+      "message": "Yet another approach worth looking into would be to generate high-level JSLoadProperty operations for the arguments, relying on that resulting in \u0027undefined\u0027 for out-of-bounds indices.",
+      "parentUuid": "47166b1b_c70f0743",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "339a0d9a_ce1a54b6",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
