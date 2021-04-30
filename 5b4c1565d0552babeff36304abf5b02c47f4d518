@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdaea085_4126156b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-04-30T02:56:50Z",
+      "side": 1,
+      "message": "Hi Ulan, comments addressed. Could you please take a look before submitting to CQ? Thanks!",
+      "revId": "5b4c1565d0552babeff36304abf5b02c47f4d518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
