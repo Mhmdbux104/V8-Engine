@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644e3a57_7063f74a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-30T13:43:43Z",
+      "side": 1,
+      "message": "Thanks for the recording of our discussion.\n\nI now tried to clarify the downsides of statically checking against PKEY support (either with PKEY_DISABLE_ACCESS or V8_GLIBC_PREREQ) in the newest patchset (see comment on the import). Thus, the newest patchset does not import mman.h at all (hence not introducing any runtime incompatibility), and only checks via dlsym at runtime for support.\n\nRegarding the flag: added, see comment there for question.",
+      "parentUuid": "0f9753e5_cd32d84c",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04b5e98_c295787b",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "Good point, this will be fixed in the new CL (which uses dlsym for pkey_alloc etc.), where those functions are added to base/platform instead of here.",
       "parentUuid": "e04b5e98_c295787b",
+      "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b1ce5c_8a55ea51",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1688,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-04-30T13:43:43Z",
+      "side": 1,
+      "message": "I moved those functions into an anonymous namespace now until we decide whether to really move already into base/platform.",
+      "parentUuid": "0e2b9a13_4a665144",
       "revId": "1b9d6a9378c393df4c87db2d27d7cdc17af486c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
