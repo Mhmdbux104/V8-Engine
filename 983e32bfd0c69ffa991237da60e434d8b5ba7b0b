@@ -39,6 +39,30 @@
       },
       "revId": "983e32bfd0c69ffa991237da60e434d8b5ba7b0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c7b715_b2ed3b85",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-04-30T13:36:46Z",
+      "side": 1,
+      "message": "I changed the `K_` prefix to a `_CONSTANT` suffix.",
+      "parentUuid": "a3cf3fb9_b519427d",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 6
+      },
+      "revId": "983e32bfd0c69ffa991237da60e434d8b5ba7b0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
