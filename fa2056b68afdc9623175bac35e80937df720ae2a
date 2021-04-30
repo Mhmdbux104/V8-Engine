@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5381b483_e96596e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-30T08:53:19Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "fa2056b68afdc9623175bac35e80937df720ae2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae09314b_efcb8e8b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2966,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-04-30T08:53:19Z",
+      "side": 1,
+      "message": "Let\u0027s simplify this code a little:\n\nMapRef map(broker, this);\ndo {\n  map.SerializePrototype();\n  map \u003d prototype_map.prototype().map();\n} while (map.IsJSObjectMap() \u0026\u0026 map.is_stable() \u0026\u0026\n         IsFastElementsKind(map.elements_kind()));\n\n(A JSObject map can\u0027t be also a map of null.)",
+      "revId": "fa2056b68afdc9623175bac35e80937df720ae2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
