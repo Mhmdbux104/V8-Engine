@@ -377,15 +377,12 @@ void TurboAssembler::LoadExternalPointerField(
 #ifdef V8_HEAP_SANDBOX
   if (!isolatePointerAlreadyInScratchReg) {
     LoadAddress(scratch,
-                ExternalReference::external_pointer_table_address(isolate()));
-    movq(scratch,
-         Operand(scratch, Internals::kExternalPointerTableBufferOffset));
+                ExternalReference::external_pointer_table_base(isolate()));
   } else {
-    movq(scratch,
-         Operand(scratch, Isolate::external_pointer_table_offset() +
-                              Internals::kExternalPointerTableBufferOffset));
+    subq(scratch, Immediate(8));
   }
   movl(destination, field_operand);
+  negq(destination);
   movq(destination, Operand(scratch, destination, times_8, 0));
   if (tag != 0) {
     movq(scratch, Immediate64(~tag));

@@ -3128,12 +3128,10 @@ Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
       wasm::ObjectAccess::ToTagged(WasmFunctionData::kForeignAddressOffset));
 
   Node* isolate_root = BuildLoadIsolateRoot();
-  Node* table =
-      gasm_->LoadFromObject(MachineType::Pointer(), isolate_root,
-                            Isolate::external_pointer_table_offset() +
-                                Internals::kExternalPointerTableBufferOffset);
-  Node* offset = gasm_->Int32Mul(index, gasm_->Int32Constant(8));
-  Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), table, offset);
+  Node* offset = gasm_->Int32Mul(index, gasm_->Int32Constant(-8));
+  offset = gasm_->Int32Sub(offset, gasm_->Int32Constant(8));
+  offset = gasm_->ChangeInt32ToInt64(offset);
+  Node* decoded_ptr = gasm_->Load(MachineType::Pointer(), isolate_root, offset);
   Node* tag = gasm_->IntPtrConstant(~kForeignForeignAddressTag);
   return gasm_->WordAnd(decoded_ptr, tag);
 #else

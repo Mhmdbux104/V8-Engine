@@ -254,6 +254,7 @@ void NativeContext::AllocateExternalPointerEntries(Isolate* isolate) {
 inline void NativeContext::MarkExternalPointerTableEntry(Isolate* isolate) {
 #ifdef V8_HEAP_SANDBOX
   isolate->external_pointer_table().mark(
+      reinterpret_cast<Address>(isolate),
       ReadField<uint32_t>(kMicrotaskQueueOffset));
 #endif
 }

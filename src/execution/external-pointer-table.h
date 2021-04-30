@@ -15,99 +15,111 @@ namespace internal {
 
 class V8_EXPORT_PRIVATE ExternalPointerTable {
  public:
-  static const int kExternalPointerTableInitialCapacity = 1024;
   static const Address kExternalPointerMarkBit =
       static_cast<Address>(1ULL << 63);
 
   ExternalPointerTable()
-      : buffer_(reinterpret_cast<Address*>(base::Calloc(
-            kExternalPointerTableInitialCapacity, sizeof(Address)))),
-        length_(1),  // Index 0 is reserved for nullptr
-        capacity_(kExternalPointerTableInitialCapacity),
+      : length_(1),  // Index 0 is reserved for nullptr
+        capacity_(100 * 1024 * 1024 / 8),
         freelist_head_(0) {
     // Explicitly set up the invalid nullptr entry.
     STATIC_ASSERT(kNullExternalPointer == 0);
-    buffer_[kNullExternalPointer] = kNullAddress;
+    // buffer_[kNullExternalPointer] = kNullAddress;
   }
 
-  ~ExternalPointerTable() { base::Free(buffer_); }
+  ~ExternalPointerTable() {}
 
-  Address get(uint32_t index) const {
-    CHECK_LT(index, length_);
-    DCHECK(!is_free(index));
-    return buffer_[index];
+  Address get(Address table_base, uint32_t index) const {
+    DCHECK_LT(index, length_);
+    DCHECK(!is_free(table_base, index));
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    return *entry;
   }
 
-  void set(uint32_t index, Address value) {
-    CHECK_LT(index, length_);
+  void set(Address table_base, uint32_t index, Address value) {
+    DCHECK_LT(index, length_);
     DCHECK_NE(kNullExternalPointer, index);
-    DCHECK(!is_free(index));
-    buffer_[index] = value;
+    DCHECK(!is_free(table_base, index));
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    *entry = value;
   }
 
   // Called on the GC thread, so has to CAS to avoid races with the mutator.
-  void mark(uint32_t index) {
-    CHECK_LT(index, length_);
-    base::AtomicWord* entry =
-        reinterpret_cast<base::AtomicWord*>(&buffer_[index]);
+  void mark(Address table_base, uint32_t index) {
+    DCHECK_LT(index, length_);
+    base::AtomicWord* entry = reinterpret_cast<base::AtomicWord*>(
+        table_base - (index + 1) * sizeof(Address));
     base::AtomicWord old_val, new_val, cur_val;
     do {
-      old_val = buffer_[index];
+      old_val = *entry;
       new_val = old_val | kExternalPointerMarkBit;
       cur_val = base::Relaxed_CompareAndSwap(entry, old_val, new_val);
     } while (old_val != cur_val);
   }
 
-  void unmark(uint32_t index) {
+  void unmark(Address table_base, uint32_t index) {
     DCHECK_LT(index, length_);
-    buffer_[index] &= ~kExternalPointerMarkBit;
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    *entry &= ~kExternalPointerMarkBit;
   }
 
-  bool is_marked(uint32_t index) const {
+  bool is_marked(Address table_base, uint32_t index) const {
     DCHECK_LT(index, length_);
-    return (buffer_[index] & kExternalPointerMarkBit) ==
-           kExternalPointerMarkBit;
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    return (*entry & kExternalPointerMarkBit) == kExternalPointerMarkBit;
   }
 
-  void free(uint32_t index, uint32_t next_free) {
+  void free(Address table_base, uint32_t index, uint32_t next_free) {
     DCHECK_LT(index, length_);
     Address value = next_free;
-    buffer_[index] = value | kExternalPointerFreeEntryTag;
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    *entry = value | kExternalPointerFreeEntryTag;
   }
 
-  bool is_free(uint32_t index) const {
+  bool is_free(Address table_base, uint32_t index) const {
     DCHECK_LT(index, length_);
-    return (buffer_[index] & kExternalPointerFreeEntryTag) ==
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    return (*entry & kExternalPointerFreeEntryTag) ==
            kExternalPointerFreeEntryTag;
   }
 
-  uint32_t allocate() {
-    uint32_t idx;
+  uint32_t allocate(Address table_base) {
+    uint32_t index;
     if (freelist_head_) {
       // Take from freelist
-      idx = freelist_head_;
-      DCHECK(idx < length_);
+      index = freelist_head_;
+      DCHECK(index < length_);
       // The next free element is stored in the lower 32 bits of the entry.
-      freelist_head_ = static_cast<uint32_t>(buffer_[idx]);
+      Address* entry = reinterpret_cast<Address*>(
+          table_base - (index + 1) * sizeof(Address));
+      freelist_head_ = static_cast<uint32_t>(*entry);
     } else {
       // Free list is empty, so take from the end and grow table if necessary.
-      idx = length_++;
-      if (idx >= capacity_) {
+      index = length_++;
+      if (index >= capacity_) {
         GrowTable(this);
       }
     }
 
     // Set the entry to the empty entry value. This also marks the entry alive.
-    buffer_[idx] = static_cast<Address>(kExternalPointerEmptyEntryTag);
+    Address* entry =
+        reinterpret_cast<Address*>(table_base - (index + 1) * sizeof(Address));
+    *entry = static_cast<Address>(kExternalPointerEmptyEntryTag);
 
-    return idx;
+    return index;
   }
 
-  void sweep();
+  void sweep(Address table_base);
 
   // Returns true if the entry exists and isn't free.
-  bool is_valid_index(uint32_t index) const {
-    return index < length_ && !is_free(index);
+  bool is_valid_index(Address table_base, uint32_t index) const {
+    return index < length_ && !is_free(table_base, index);
   }
 
   uint32_t size() const { return length_; }
@@ -117,7 +129,6 @@ class V8_EXPORT_PRIVATE ExternalPointerTable {
  private:
   friend class Isolate;
 
-  Address* buffer_;
   uint32_t length_;
   uint32_t capacity_;
   uint32_t freelist_head_;

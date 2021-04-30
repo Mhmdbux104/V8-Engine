@@ -1516,6 +1516,14 @@ TNode<Uint32T> CodeStubAssembler::ChangeExternalPointerToUint32(
   return Unsigned(TruncateWordToInt32(ReinterpretCast<UintPtrT>(value)));
 }
 
+TNode<IntPtrT> CodeStubAssembler::ExternalPointerToOffset(
+    TNode<Uint32T> value) {
+  TNode<Uint32T> neg =
+      ReinterpretCast<Uint32T>(Int32Sub(Uint32Constant(0), value));
+  return ElementOffsetFromIndex(ChangeInt32ToIntPtr(neg),
+                                SYSTEM_POINTER_ELEMENTS, 0);
+}
+
 void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
                                                        TNode<IntPtrT> offset) {
 #ifdef V8_HEAP_SANDBOX
@@ -1525,9 +1533,8 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
 
   TNode<ExternalReference> external_pointer_table_address = ExternalConstant(
       ExternalReference::external_pointer_table_address(isolate()));
-  table = UncheckedCast<RawPtrT>(
-      Load(MachineType::Pointer(), external_pointer_table_address,
-           UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
+  table = ExternalConstant(
+      ExternalReference::external_pointer_table_base(isolate()));
   TNode<Uint32T> freelist_head = UncheckedCast<Uint32T>(Load(
       MachineType::Uint32(), external_pointer_table_address,
       UintPtrConstant(Internals::kExternalPointerTableFreelistHeadOffset)));
@@ -1538,8 +1545,7 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
 
   BIND(&take_from_freelist);
   {
-    entry_offset = ElementOffsetFromIndex(ChangeUint32ToWord(freelist_head),
-                                          SYSTEM_POINTER_ELEMENTS, 0);
+    entry_offset = ExternalPointerToOffset(freelist_head);
     TNode<Uint32T> next_freelist_elem = UncheckedCast<Uint32T>(
         Load(MachineType::Uint32(), table.value(), entry_offset.value()));
 
@@ -1574,10 +1580,6 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
                     std::make_pair(MachineType::Pointer(),
                                    external_pointer_table_address));
 
-      // Have to reload the table pointer now, it's used below.
-      table = UncheckedCast<RawPtrT>(
-          Load(MachineType::Pointer(), external_pointer_table_address,
-               UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
       Goto(&update_table_length);
     }
     BIND(&update_table_length);
@@ -1590,8 +1592,7 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
         new_table_length);
 
     index = table_length;
-    entry_offset = ElementOffsetFromIndex(ChangeUint32ToWord(index.value()),
-                                          SYSTEM_POINTER_ELEMENTS, 0);
+    entry_offset = ExternalPointerToOffset(index.value());
 
     Goto(&done);
   }
@@ -1613,18 +1614,14 @@ TNode<RawPtrT> CodeStubAssembler::LoadExternalPointerFromObject(
     TNode<HeapObject> object, TNode<IntPtrT> offset,
     ExternalPointerTag external_pointer_tag) {
 #ifdef V8_HEAP_SANDBOX
-  TNode<ExternalReference> external_pointer_table_address = ExternalConstant(
-      ExternalReference::external_pointer_table_address(isolate()));
-  TNode<RawPtrT> table = UncheckedCast<RawPtrT>(
-      Load(MachineType::Pointer(), external_pointer_table_address,
-           UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::external_pointer_table_base(isolate()));
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
-  TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
+  TNode<Uint32T> index = ChangeExternalPointerToUint32(encoded);
   // TODO(v8:10391, saelo): bounds check if table is not caged
-  TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
-      ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
+  TNode<IntPtrT> table_offset = ExternalPointerToOffset(index);
 
   TNode<UintPtrT> entry = Load<UintPtrT>(table, table_offset);
   if (external_pointer_tag != 0) {
@@ -1641,18 +1638,15 @@ void CodeStubAssembler::StoreExternalPointerToObject(
     TNode<HeapObject> object, TNode<IntPtrT> offset, TNode<RawPtrT> pointer,
     ExternalPointerTag external_pointer_tag) {
 #ifdef V8_HEAP_SANDBOX
-  TNode<ExternalReference> external_pointer_table_address = ExternalConstant(
-      ExternalReference::external_pointer_table_address(isolate()));
-  TNode<RawPtrT> table = UncheckedCast<RawPtrT>(
-      Load(MachineType::Pointer(), external_pointer_table_address,
-           UintPtrConstant(Internals::kExternalPointerTableBufferOffset)));
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::external_pointer_table_base(isolate()));
 
   TNode<ExternalPointerT> encoded =
       LoadObjectField<ExternalPointerT>(object, offset);
   TNode<Word32T> index = ChangeExternalPointerToUint32(encoded);
   // TODO(v8:10391, saelo): bounds check if table is not caged
-  TNode<IntPtrT> table_offset = ElementOffsetFromIndex(
-      ChangeUint32ToWord(index), SYSTEM_POINTER_ELEMENTS, 0);
+  TNode<IntPtrT> table_offset =
+      ExternalPointerToOffset(ReinterpretCast<Uint32T>(index));
 
   TNode<UintPtrT> value = UncheckedCast<UintPtrT>(pointer);
   if (external_pointer_tag != 0) {

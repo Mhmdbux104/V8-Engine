@@ -358,14 +358,13 @@ Node* MemoryLowering::DecodeExternalPointer(
 
   // Decode loaded external pointer.
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  Node* external_pointer_table_address = __ ExternalConstant(
-      ExternalReference::external_pointer_table_address(isolate()));
-  Node* table = __ Load(MachineType::Pointer(), external_pointer_table_address,
-                        Internals::kExternalPointerTableBufferOffset);
+  Node* table = __ ExternalConstant(
+      ExternalReference::external_pointer_table_base(isolate()));
   // TODO(v8:10391, saelo): bounds check if table is not caged
+  index = __ Int32Sub(__ Int32Constant(0), index);
   Node* offset = __ Int32Mul(index, __ Int32Constant(sizeof(Address)));
   Node* decoded_ptr =
-      __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
+      __ Load(MachineType::Pointer(), table, __ ChangeInt32ToInt64(offset));
   if (external_pointer_tag != 0) {
     Node* tag = __ IntPtrConstant(~external_pointer_tag);
     decoded_ptr = __ WordAnd(decoded_ptr, tag);
