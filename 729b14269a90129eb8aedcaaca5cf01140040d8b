@@ -33,6 +33,41 @@
       "message": "I think we should keep --wasm-memory-protection-keys orthogonal to --wasm-write-protect-code-memory, i.e., not use DEFINE_IMPLICATION. This way we can check for PKU support when --wasm-memory-protection-keys is true, even when --wasm-write-protect-code-memory is false, e.g., for collecting statistics on PKU support in the wild. Does that sound reasonable?",
       "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f39fd4_41c54502",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T14:02:02Z",
+      "side": 1,
+      "message": "Sounds good. The description does not match what I would have expected though. What about this setup:\n--wasm-write-protect-code-memory: always use mprotect\n--wasm-memory-protection-keys: enable memory protection if we have PKU support, but keep it disabled otherwise\n--wasm-write-protect-code-memory --wasm-memory-protection-keys: use PKU if available, mprotect otherwise\n\nThose configuration would allow us to test / finch all interesting configurations in chrome.",
+      "parentUuid": "92d53eaf_51dd5a2c",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec09720a_a29bcbae",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-04-30T14:02:02Z",
+      "side": 1,
+      "message": "Didn\u0027t you want to make this const, and skip the initialization here?",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
