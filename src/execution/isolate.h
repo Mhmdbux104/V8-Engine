@@ -1763,6 +1763,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   };
 
   void UseAsSharedIsolate() {
+    // Allocating in a shared Isolate currently requires having a shared RO
+    // heap. Otherwise a shared allocation requested by a client Isolate could
+    // point to an e.g. RO map in the client Isolate whose pages gets unmapped
+    // when it is disposed.
+    CHECK(V8_SHARED_RO_HEAP_BOOL);
     DCHECK(!is_shared_);
     DCHECK_NULL(shared_isolate_);
     is_shared_ = true;
