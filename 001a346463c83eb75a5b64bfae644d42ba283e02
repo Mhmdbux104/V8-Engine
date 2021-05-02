@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda078a0_6b7b4020",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-02T08:36:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "001a346463c83eb75a5b64bfae644d42ba283e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "904e2921_61153c1c",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-02T08:36:02Z",
+      "side": 1,
+      "message": "nit: maybe \"needle_register\", or \"needle_reg\" ?",
+      "range": {
+        "startLine": 337,
+        "startChar": 34,
+        "endLine": 337,
+        "endChar": 37
+      },
+      "revId": "001a346463c83eb75a5b64bfae644d42ba283e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
