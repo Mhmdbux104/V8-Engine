@@ -39,6 +39,30 @@
       },
       "revId": "b03c81601bd33e7c8a2a6a4fb2adddc43e4d576d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bd4d01_47505c6c",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-03T15:21:43Z",
+      "side": 1,
+      "message": "Agreed, added those methods to Heap.",
+      "parentUuid": "a03972f5_ff2a05e1",
+      "range": {
+        "startLine": 4914,
+        "startChar": 27,
+        "endLine": 4914,
+        "endChar": 62
+      },
+      "revId": "b03c81601bd33e7c8a2a6a4fb2adddc43e4d576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
