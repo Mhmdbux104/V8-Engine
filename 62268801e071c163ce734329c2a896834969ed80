@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5904cb61_afd41eea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "maybe? typo: \u0027storing defining\u0027.\n\nPlease briefly describe what the term \u0027define\u0027 means, especially how it\u0027s different to \u0027store\u0027. Leszek has pointed out these are spec terms, but a 1-2 sentence summary in the CL msg would still be very helpful.\n\nAlso, a list of changed/added ICs, bytecodes, and TF operators would be very useful here before you add more details about them below.",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa770aa_9f595b05",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "What\u0027s the relation of StaKeyedPropertyAsDefine and StoreOwnIC to the DefineOwn mentioned in the CL title? One is a bytecode, the other is an IC operation? I\u0027m having a bit of difficulty understanding the CL description..",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9475e4_dea164c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "Without background context I don\u0027t understand this. An IC op is a replacement for a runtime function?",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fe391447_4bcf4b99",
@@ -14,6 +65,91 @@
       "writtenOn": "2021-04-30T08:51:05Z",
       "side": 1,
       "message": "+jgruber for compiler/",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aca44e78_097f3e27",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "For my understanding, all the changes in compiler/ were made s.t. we ultimately end up at this lowering. \n\nFrom your comments it sounds like we don\u0027t know if native-context-spec for Define does anything; and if it does something, we don\u0027t know if it behaves correctly. \n\nIf so, I\u0027d prefer we keep it simple for the first CL and remove native-context-spec logic.",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a2b1ec_d28d333d",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "alpha-sort please",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7ded27_46f18914",
+        "filename": "src/compiler/opcodes.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "nit: this list is alpha-sorted.",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64c29beb_579b86b6",
+        "filename": "src/compiler/operator-properties.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "alpha-sort here and below",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46298765_733cd5c1",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1185,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:12:39Z",
+      "side": 1,
+      "message": "alpha-sort",
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
