@@ -33,6 +33,40 @@
       "message": "PTAL",
       "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd19fdc6_d6e3019c",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-03T08:37:00Z",
+      "side": 1,
+      "message": "This variable is a constant (never set to false).\nCould it be removed?",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6690b91_7010999b",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-03T08:37:00Z",
+      "side": 1,
+      "message": "I am not sure if I understand this correctly. An update is only scheduled, if there is an update pending already?",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
