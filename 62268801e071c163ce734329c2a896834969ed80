@@ -106,6 +106,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de3b63ea_958a7d54",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T13:02:07Z",
+      "side": 1,
+      "message": "If there is no difference between kStoreInLiteral and kDefine as far as the compiler is concerned, then I\u0027m fine with using kStoreInLiteral (but we should rename it to something more general).\n\nI assume you\u0027re not planning to support any of the special class semantics in TF?",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aca44e78_097f3e27",
         "filename": "src/compiler/js-generic-lowering.cc",
         "patchSetId": 8
@@ -168,6 +185,29 @@
       "writtenOn": "2021-05-03T09:12:39Z",
       "side": 1,
       "message": "alpha-sort here and below",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d482ea59_f7a15a79",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3539,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T13:02:07Z",
+      "side": 1,
+      "message": "kDefine/kStoreInLiteral",
+      "range": {
+        "startLine": 3539,
+        "startChar": 62,
+        "endLine": 3539,
+        "endChar": 68
+      },
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
