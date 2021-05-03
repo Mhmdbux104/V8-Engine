@@ -34,6 +34,24 @@
       "parentUuid": "0657adf4_a5f03684",
       "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7faeb5_dc7f3708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T05:15:59Z",
+      "side": 1,
+      "message": "\u003e Optional\u003cFooRef\u003e\n\nThe pattern I propose has two real advantages over plain old Optional use:\n\n - With ToRef(), one doesn\u0027t have to come up with an artificial name for the temporary Optional variable. (That is the one thing I really miss with base::Optional.)\n - Same ergonomics as Handles.\n\nSince optional refs will likely become much more common now, it\u0027d be a good time to introduce a convenient pattern.",
+      "parentUuid": "38ae9cc2_1b87525b",
+      "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
