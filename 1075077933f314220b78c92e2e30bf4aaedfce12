@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8baca9c_0d0dbc8f",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-03T12:33:51Z",
+      "side": 1,
+      "message": "Please remove the piece _compile from the name, now that it\u0027s not compile-only.",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "1075077933f314220b78c92e2e30bf4aaedfce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
