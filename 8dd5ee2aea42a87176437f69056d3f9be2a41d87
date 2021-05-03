@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5ff1b9c_851d561d",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-03T09:15:41Z",
+      "side": 1,
+      "message": "Uh right, I planned some additional fixes that deemed to be to complex. Will remove.",
+      "parentUuid": "cd19fdc6_d6e3019c",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6690b91_7010999b",
         "filename": "tools/system-analyzer/view/helper.mjs",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-03T08:37:00Z",
       "side": 1,
       "message": "I am not sure if I understand this correctly. An update is only scheduled, if there is an update pending already?",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c350103_7a1bb96a",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-03T09:15:41Z",
+      "side": 1,
+      "message": "Yes, you \"mark\" something for later updating with the `update()` function. \nBut we only actually update the component if it\u0027s visible (or becomes visible and hasn\u0027t been updated yet).\n\nI don\u0027t particularly like the method names either :/",
+      "parentUuid": "c6690b91_7010999b",
       "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
