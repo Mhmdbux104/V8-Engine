@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd048007_40e15a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-05-03T12:21:44Z",
+      "side": 1,
+      "message": "While propagating the exception thrown by AddDataElement, I\u0027ve found that that this function is dead code. PTAL.",
+      "revId": "570baee088146423b9c91b7cd67fefa4e5f45e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
