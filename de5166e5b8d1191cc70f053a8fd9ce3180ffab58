@@ -70,6 +70,24 @@
       "parentUuid": "0d7faeb5_dc7f3708",
       "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ed45b6d_77f8c93d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T10:39:34Z",
+      "side": 1,
+      "message": "Okay I\u0027ll walk the path of less resistance then, but personally I\u0027m still convinced the ToRef() pattern is strictly better.\n\nRe 1) sure it\u0027s possible but it\u0027s ugly and adds confusion (am I holding a real value or not?), plus one needs to type `base::Optional` everywhere. \nRe 2) this is a theoretical issue; it\u0027s not been a real problem with Handle types either and they\u0027ve been around since forever. \nRe 2.5) non-Ref types would continue to use base::Optional ofc.",
+      "parentUuid": "271f89f0_1a5bad60",
+      "revId": "de5166e5b8d1191cc70f053a8fd9ce3180ffab58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
