@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4a8d180_fbba5e66",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-03T08:12:10Z",
+      "side": 1,
+      "message": "OK, I shortened the description a little bit and added (under development).",
+      "parentUuid": "22fe65b3_89dbfe05",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec09720a_a29bcbae",
@@ -138,6 +156,24 @@
       "side": 1,
       "message": "You can still check the flag at the assignment:\n  memory_protection_key_(FLAG_wasm_memory_protection_keys\n    ? AllocateMemoryProtectionKey()\n    : kNoMemoryProtectionKey),",
       "parentUuid": "156b6a2b_00bc95bc",
+      "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ca8d8c0_0508d42e",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-03T08:12:10Z",
+      "side": 1,
+      "message": "Ah, good idea! DONE.",
+      "parentUuid": "78b54344_8ac3be7c",
       "revId": "729b14269a90129eb8aedcaaca5cf01140040d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
