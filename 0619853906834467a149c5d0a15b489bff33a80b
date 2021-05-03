@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab80babc_6f9a476f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-03T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4d36ce_dc1f5874",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bead619_0025547f",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-03T11:47:24Z",
       "side": 1,
       "message": "Can we reverse the order and put the tag at the end? (I think std lib mostly has tags at the end)",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5192c68_9bf06ee2",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-03T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bead619_0025547f",
       "range": {
         "startLine": 71,
         "startChar": 14,
@@ -141,6 +189,30 @@
       "writtenOn": "2021-05-03T11:47:24Z",
       "side": 1,
       "message": "I don\u0027t think we would ever be able to observe a nullptr here :)",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa8fad4_e51962b9",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-03T14:44:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca3dc151_bf35a4e2",
       "range": {
         "startLine": 119,
         "startChar": 4,
