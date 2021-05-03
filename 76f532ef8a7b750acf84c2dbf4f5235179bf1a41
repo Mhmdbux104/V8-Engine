@@ -16,6 +16,23 @@
       "message": "Michael, PTAL\nRoss, FYI\nMarja, FYI re: disabled web snapshot tests.",
       "revId": "76f532ef8a7b750acf84c2dbf4f5235179bf1a41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adda353a_b7a693a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-03T12:30:37Z",
+      "side": 1,
+      "message": "CC Mythri, who I think added the previous variant.",
+      "revId": "76f532ef8a7b750acf84c2dbf4f5235179bf1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
