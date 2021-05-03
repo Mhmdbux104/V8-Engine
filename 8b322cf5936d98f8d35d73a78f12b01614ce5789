@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09318ade_b4b2bf9b",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T06:13:46Z",
+      "side": 1,
+      "message": "Let\u0027s make that a switch.",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e8e80c_b76931b4",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3949,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T06:13:46Z",
+      "side": 1,
+      "message": "I\u0027m not sure silently making the %VerifyType pass when the type can\u0027t be checked is a good idea. How about having a CHECK(inputType.IsRange()) instead?\n\nBTW, I\u0027m generalizing this condition a bit. We should introduce a CanBeAsserted predicate.",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6c7521d_478a3617",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T06:13:46Z",
+      "side": 1,
+      "message": "Please add a separate comment.",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1af7333_05745ca5",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T06:13:46Z",
+      "side": 1,
+      "message": "Are you sure this is guaranteed? I vaguely remember that I didn\u0027t check anything for AssertType because the obvious property didn\u0027t always hold for some subtle reason.",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
