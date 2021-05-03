@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nHow fast are the included tests? If they\u0027re slow, you could run them with --stack-size\u003d100 or so, to trigger stack overflow detection sooner (value is in KB, default is ~900, too small values won\u0027t work; mjsunit would need its own file with a `// Flags: ...` line).",
       "revId": "7dd6074486f732222c5697d2eeab51c97a96249d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ad71a5_97be69ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-05-03T11:03:42Z",
+      "side": 1,
+      "message": "Thanks for helping me with the FLAG_stack_size cctest issue. I uploaded patchset 4 which uses the new UNINITIALIZED_WASM_EXEC_TEST() to correctly set the stack size, and also throws a stack overflow exception explicitly in the JS test. Please take another look.",
+      "parentUuid": "20ef33d4_c95cc4bf",
+      "revId": "7dd6074486f732222c5697d2eeab51c97a96249d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
