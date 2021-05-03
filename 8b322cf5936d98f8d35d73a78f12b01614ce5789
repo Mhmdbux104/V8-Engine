@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f33843e2_7a3e6302",
+        "filename": "src/compiler/js-intrinsic-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-03T11:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09318ade_b4b2bf9b",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e8e80c_b76931b4",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2691264c_6f6ea22d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3949,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-03T11:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47dca0d9_c075d032",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6c7521d_478a3617",
@@ -70,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c127f2_17c0f424",
+        "filename": "src/compiler/simplified-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1088,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-03T11:06:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6c7521d_478a3617",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1af7333_05745ca5",
@@ -83,6 +137,24 @@
       "writtenOn": "2021-05-03T06:13:46Z",
       "side": 1,
       "message": "Are you sure this is guaranteed? I vaguely remember that I didn\u0027t check anything for AssertType because the obvious property didn\u0027t always hold for some subtle reason.",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8549c497_053ef54c",
+        "filename": "src/compiler/verifier.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1509,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-03T11:06:53Z",
+      "side": 1,
+      "message": "Just noticed that I\u0027m not even checking anything. Should use the result of Equals. I\u0027ll add a CHECK and rerun tests to see if this is violated in tests already. But either way, my intuition is that this should hold, but I\u0027m not sure at all. Do you think we should remove it?",
+      "parentUuid": "d1af7333_05745ca5",
       "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
