@@ -1241,10 +1241,12 @@ MaybeHandle<Code> GetOptimizedCode(
 // addition to non-concurrent compiles to increase coverage in mjsunit tests
 // (where most interesting compiles are non-concurrent). The result of the
 // compilation is thrown out.
-void SpawnDuplicateConcurrentJobForStressTesting(Handle<JSFunction> function,
+void SpawnDuplicateConcurrentJobForStressTesting(Isolate* isolate,
+                                                 Handle<JSFunction> function,
                                                  ConcurrencyMode mode,
                                                  CodeKind code_kind) {
-  DCHECK(FLAG_stress_concurrent_inlining && FLAG_concurrent_recompilation &&
+  DCHECK(FLAG_stress_concurrent_inlining &&
+         isolate->concurrent_recompilation_enabled() &&
          mode == ConcurrencyMode::kNotConcurrent);
   USE(GetOptimizedCode(function, ConcurrencyMode::kConcurrent, code_kind,
                        BytecodeOffset::None(), nullptr,
@@ -1967,11 +1969,12 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
     const CodeKind code_kind = CodeKindForTopTier();
     const ConcurrencyMode concurrency_mode = ConcurrencyMode::kNotConcurrent;
 
-    if (FLAG_stress_concurrent_inlining && FLAG_concurrent_recompilation &&
+    if (FLAG_stress_concurrent_inlining &&
+        isolate->concurrent_recompilation_enabled() &&
         concurrency_mode == ConcurrencyMode::kNotConcurrent &&
         isolate->node_observer() == nullptr) {
-      SpawnDuplicateConcurrentJobForStressTesting(function, concurrency_mode,
-                                                  code_kind);
+      SpawnDuplicateConcurrentJobForStressTesting(isolate, function,
+                                                  concurrency_mode, code_kind);
     }
 
     Handle<Code> maybe_code;
@@ -2072,10 +2075,12 @@ bool Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   DCHECK(AllowCompilation::IsAllowed(isolate));
 
-  if (FLAG_stress_concurrent_inlining && FLAG_concurrent_recompilation &&
+  if (FLAG_stress_concurrent_inlining &&
+      isolate->concurrent_recompilation_enabled() &&
       mode == ConcurrencyMode::kNotConcurrent &&
       isolate->node_observer() == nullptr) {
-    SpawnDuplicateConcurrentJobForStressTesting(function, mode, code_kind);
+    SpawnDuplicateConcurrentJobForStressTesting(isolate, function, mode,
+                                                code_kind);
   }
 
   Handle<Code> code;
