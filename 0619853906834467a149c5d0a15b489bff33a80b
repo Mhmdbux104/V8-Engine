@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ccf579_69c7df40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T11:47:24Z",
+      "side": 1,
+      "message": "Sorry, I forgot to publish",
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d4d36ce_dc1f5874",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T11:47:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d switch this to the regular tag dispatch pattern which just uses empty structs (and avoids the word tag):\n\n  struct AtomicInitializerTag{};",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 38
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bead619_0025547f",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T11:47:24Z",
+      "side": 1,
+      "message": "Can we reverse the order and put the tag at the end? (I think std lib mostly has tags at the end)",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b08885e_d7399331",
@@ -36,6 +99,53 @@
         "startChar": 2,
         "endLine": 74,
         "endChar": 32
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0f95276_f2d1bf84",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T11:47:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b08885e_d7399331",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "0619853906834467a149c5d0a15b489bff33a80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3dc151_bf35a4e2",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T11:47:24Z",
+      "side": 1,
+      "message": "I don\u0027t think we would ever be able to observe a nullptr here :)",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 13
       },
       "revId": "0619853906834467a149c5d0a15b489bff33a80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
