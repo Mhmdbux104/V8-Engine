@@ -4400,6 +4400,8 @@ EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE(harmony_intl_dateformat_day_period)
 #undef EMPTY_INITIALIZE_GLOBAL_FOR_FEATURE
 
 void Genesis::InitializeGlobal_harmony_sharedarraybuffer() {
+  // Note: even if `FLAG_harmony_sharedarraybuffer` is false, SharedArrayBuffer
+  // can still be enabled via the `SharedArrayBufferConstructorEnabledCallback`.
   if (!FLAG_harmony_sharedarraybuffer) return;
 
   Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
