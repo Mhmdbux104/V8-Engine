@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47dca0d9_c075d032",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3949,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-03T09:38:33Z",
+      "side": 1,
+      "message": "The CHECK should be conditioned on whether we are running in fuzzing mode or not, of course. BTW, please make sure that this new intrinsic gets picked up by fuzzers. There\u0027s an allow/disallow list somewhere.",
+      "parentUuid": "d9e8e80c_b76931b4",
+      "revId": "8b322cf5936d98f8d35d73a78f12b01614ce5789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6c7521d_478a3617",
         "filename": "src/compiler/simplified-operator.h",
         "patchSetId": 4
