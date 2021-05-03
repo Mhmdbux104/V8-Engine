@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7becc7_fcaea1e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-03T16:01:17Z",
+      "side": 1,
+      "message": "lgmt once bots turn green :)",
+      "revId": "bf81e089fb366a1dc499eb12669cd25508b8be2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb98de14_b9b7b83a",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-03T16:01:17Z",
+      "side": 1,
+      "message": "nit: I think in most places we don\u0027t bother with parens around `\u003d\u003d` combined with `\u0026\u0026`.",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 15
+      },
+      "revId": "bf81e089fb366a1dc499eb12669cd25508b8be2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
