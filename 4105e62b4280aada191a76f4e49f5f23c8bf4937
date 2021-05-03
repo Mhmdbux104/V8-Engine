@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb959d62_57319de2",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T09:46:22Z",
+      "side": 1,
+      "message": "I think this is generall useful and not just for the verifier. \n\nAdded a comment that describes the use though.",
+      "parentUuid": "35091327_a502704c",
+      "range": {
+        "startLine": 245,
+        "startChar": 12,
+        "endLine": 245,
+        "endChar": 36
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e598f3_b518d0e5",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I don\u0027t like the api ramifications of this being an external call.\nI understand it\u0027s hard to get around right now unless we revise the EmbedderHeapTracer api entirely.\nAlso, at worst it means that MarkingVerifier doesn\u0027t check the stack which I think we can leave with for now.\nPlease add a TODO to reconsider this (internal) api later.",
       "parentUuid": "00a79688_f21afe1f",
+      "range": {
+        "startLine": 1700,
+        "startChar": 12,
+        "endLine": 1700,
+        "endChar": 34
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe155bf_5567bf5b",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T09:46:22Z",
+      "side": 1,
+      "message": "Added a description of why this is needed and a comment of what would be a better way.",
+      "parentUuid": "3898a349_940d15ab",
       "range": {
         "startLine": 1700,
         "startChar": 12,
