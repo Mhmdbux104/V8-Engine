@@ -50,6 +50,24 @@
       "message": "Looks like this adds an additional newline here. If this is really two empty lines now, we should drop one.",
       "revId": "8d7dc0b134ec39df3da729507a605eb557e6fa82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cedf6ba_bc3653dd",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-03T15:44:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4623275e_1119caf3",
+      "revId": "8d7dc0b134ec39df3da729507a605eb557e6fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
