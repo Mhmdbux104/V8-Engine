@@ -16,6 +16,23 @@
       "message": "PTAL. Are there any special configurations / bots we should test before landing?",
       "revId": "5417311dd10ae4f05d1ab25f559c176f662028df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c9b3ae_95a644ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T09:35:04Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing!\n",
+      "revId": "5417311dd10ae4f05d1ab25f559c176f662028df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
