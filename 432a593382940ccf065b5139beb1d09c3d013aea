@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e618ec5_e2c9662a",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-03T12:31:58Z",
+      "side": 1,
+      "message": "Please use 2 shards on the trybot as well.",
+      "range": {
+        "startLine": 1267,
+        "startChar": 26,
+        "endLine": 1267,
+        "endChar": 39
+      },
+      "revId": "432a593382940ccf065b5139beb1d09c3d013aea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
