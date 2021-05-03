@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f1ceb8a_381a2e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-03T10:56:19Z",
+      "side": 1,
+      "message": "Michael, PTAL\nRoss, FYI\nMarja, FYI re: disabled web snapshot tests.",
+      "revId": "76f532ef8a7b750acf84c2dbf4f5235179bf1a41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
