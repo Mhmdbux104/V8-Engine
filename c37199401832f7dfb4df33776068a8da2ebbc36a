@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ba33a5_f62bbf25",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-05-03T15:55:09Z",
+      "side": 1,
+      "message": "This is the difference",
+      "revId": "c37199401832f7dfb4df33776068a8da2ebbc36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
