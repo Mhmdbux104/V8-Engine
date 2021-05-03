@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eced3b75_31a77444",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-03T09:55:44Z",
+      "side": 1,
+      "message": "is it worth filtering by constness here too?",
+      "range": {
+        "startLine": 140,
+        "startChar": 14,
+        "endLine": 140,
+        "endChar": 37
+      },
+      "revId": "035076b85bf79f0d730fa2de9b79783780ae58f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54e6433_a6ecd5a3",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-03T09:55:44Z",
+      "side": 1,
+      "message": "If we force an update of the map on delete, is this still necessary? I feel like we discussed this but I don\u0027t recall the counterexample.",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 36
+      },
+      "revId": "035076b85bf79f0d730fa2de9b79783780ae58f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
