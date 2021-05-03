@@ -33,6 +33,24 @@
       "message": "We should push the rangeerrors to the places where the allocation would actually fail. FixedArray::kMaxLength is too low in general due to typed arrays and dictionary_elements etc.",
       "revId": "a3cd1e7ea26fa6cf0fdb5a2abe5655b9d4ae0afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22dd69e_9c815ed4",
+        "filename": "src/builtins/builtins-array.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-05-03T15:56:31Z",
+      "side": 1,
+      "message": "Done. I misunderstood what we need to do in the beginning. Thanks.",
+      "parentUuid": "c931497e_f26ab64d",
+      "revId": "a3cd1e7ea26fa6cf0fdb5a2abe5655b9d4ae0afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

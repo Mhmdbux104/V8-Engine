@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94dc977b_38c2dfce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-05-03T15:56:31Z",
+      "side": 1,
+      "message": "PTAL!\n\nIn order to make this more manageable, I currently throw a fatal error in 3 locations:\n- TransitionElementsKind\n- Intl::InnerAddElement\n- ArrayLengthSetter\n\nAll other uses, hopefully, deal with exceptions correctly and propagate the RangeError.",
+      "revId": "89b6b7c9ac5bbe763955f8f446c7e82a8c6c4e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
