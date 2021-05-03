@@ -167,6 +167,14 @@ try_ng_pair(
 )
 
 try_ng_pair(
+    name = "v8_linux64_single_generation_dbg",
+    cq_properties_trigger = {"cancel_stale": False},
+    cq_properties_triggered = {"cancel_stale": False},
+    dimensions = {"os": "Ubuntu", "cpu": "x86-64"},
+    use_goma = GOMA.DEFAULT,
+)
+
+try_ng_pair(
     name = "v8_linux64_rel",
     cq_properties_trigger = {"cancel_stale": False},
     cq_properties_triggered = {"cancel_stale": False},
