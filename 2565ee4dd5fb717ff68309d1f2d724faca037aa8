@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "2565ee4dd5fb717ff68309d1f2d724faca037aa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "210ba1a9_1d4ae0bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-05-03T15:45:57Z",
+      "side": 1,
+      "message": "LGTM, please also add the the builders on infra",
+      "revId": "2565ee4dd5fb717ff68309d1f2d724faca037aa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
