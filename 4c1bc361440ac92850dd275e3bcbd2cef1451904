@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6b1e05_b10cb9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-03T22:52:03Z",
+      "side": 1,
+      "message": "Boy do I not enjoy playing human register allocator for the builtins.\n\nleszeks@ for main review.\n\nneis@ for FYI and a second pair of eyes couldn\u0027t hurt. Additionally, what\u0027s our commitment to maintaining the speculation poisoning code? Cloudflare says they can live without it, chromium doesn\u0027t use it, and we don\u0027t regularly test it.",
+      "revId": "4c1bc361440ac92850dd275e3bcbd2cef1451904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
