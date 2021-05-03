@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97436c07_032a188e",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-03T12:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ff1b9c_851d561d",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6690b91_7010999b",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Thanks for clarifying! Maybe a comment briefly describing the update process would be helpful. \nJust a suggestion for naming of this method: Maybe tryUpdateOnVisibilityChange? requestUpdate instead of update also might be a good alternative, but I understand that this would require more refactoring. Just nit.",
       "parentUuid": "9c350103_7a1bb96a",
+      "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dee7aa3_36dde794",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-03T12:34:00Z",
+      "side": 1,
+      "message": "I like your suggestions... will quickly refactor the code.",
+      "parentUuid": "2a9c5434_c14655ba",
       "revId": "8dd5ee2aea42a87176437f69056d3f9be2a41d87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
