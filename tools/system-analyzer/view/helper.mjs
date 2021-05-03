@@ -303,10 +303,12 @@ export class LazyTable {
       const td = table.appendChild(DOM.element('tfoot'))
                      .appendChild(DOM.tr())
                      .appendChild(DOM.td());
-      for (let count of [10, 100]) {
+      const pendingRows = rowData.length - limit;
+      for (let addCount of [10, 100, 250, 500]) {
+        if (pendingRows < addCount) break;
         const button = DOM.element('button');
-        button.innerText = `+${count}`;
-        button.onclick = (e) => this._addMoreRows(count);
+        button.innerText = `+${addCount}`;
+        button.onclick = (e) => this._addMoreRows(addCount);
         td.appendChild(button);
       }
       td.setAttribute('colspan', 100);
