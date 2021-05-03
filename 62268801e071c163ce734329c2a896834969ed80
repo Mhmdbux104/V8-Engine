@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd36a816_0f523eae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:21:50Z",
+      "side": 1,
+      "message": "Also, perhaps briefly mention that this CL is essentially a performance optimization that replaces the CallRuntime(CreateDataProperty) pattern with dedicated bytecodes etc. (You mention it below but it\u0027d help as a one-sentence summary of CL contents up here.)",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5904cb61_afd41eea",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
