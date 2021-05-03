@@ -1436,11 +1436,15 @@ Handle<JSObject> ConvertToJSObject(Isolate* isolate,
           ArrayList::cast(feedback->get(value_index)), isolate);
 
       int position = Smi::ToInt(key);
-      JSObject::AddDataElement(
-          type_profile, position,
-          isolate->factory()->NewJSArrayWithElements(
-              ArrayList::Elements(isolate, position_specific_types)),
-          PropertyAttributes::NONE);
+      if (JSObject::AddDataElement(
+              type_profile, position,
+              isolate->factory()->NewJSArrayWithElements(
+                  ArrayList::Elements(isolate, position_specific_types)),
+              PropertyAttributes::NONE)
+              .IsNothing()) {
+        FATAL("Failure in ConvertToJSObject running JSObject::AddDataElement");
+        UNREACHABLE();
+      }
     }
   }
   return type_profile;
