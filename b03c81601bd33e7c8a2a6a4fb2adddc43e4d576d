@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c31270c_e8c24db1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T08:26:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b03c81601bd33e7c8a2a6a4fb2adddc43e4d576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03972f5_ff2a05e1",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4914,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T08:26:07Z",
+      "side": 1,
+      "message": "Nit: Would it make sense to introduce helper for these? NewSpaceSize() and NewSpaceCapacity()",
+      "range": {
+        "startLine": 4914,
+        "startChar": 27,
+        "endLine": 4914,
+        "endChar": 62
+      },
+      "revId": "b03c81601bd33e7c8a2a6a4fb2adddc43e4d576d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
