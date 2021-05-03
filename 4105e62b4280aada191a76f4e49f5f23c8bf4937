@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77fe051_bbc9c1ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-03T08:59:55Z",
+      "side": 1,
+      "message": "lgtm (% please add TODO)",
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35091327_a502704c",
@@ -61,6 +78,30 @@
       "side": 1,
       "message": "No, we cannot. EnterFinalPause ends up being the same frame for the marker/verifier, so it may be altered in between those calls. (And it actually does on the repro.)",
       "parentUuid": "f8e598f3_b518d0e5",
+      "range": {
+        "startLine": 1700,
+        "startChar": 12,
+        "endLine": 1700,
+        "endChar": 34
+      },
+      "revId": "4105e62b4280aada191a76f4e49f5f23c8bf4937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3898a349_940d15ab",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1700,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-03T08:59:55Z",
+      "side": 1,
+      "message": "I don\u0027t like the api ramifications of this being an external call.\nI understand it\u0027s hard to get around right now unless we revise the EmbedderHeapTracer api entirely.\nAlso, at worst it means that MarkingVerifier doesn\u0027t check the stack which I think we can leave with for now.\nPlease add a TODO to reconsider this (internal) api later.",
+      "parentUuid": "00a79688_f21afe1f",
       "range": {
         "startLine": 1700,
         "startChar": 12,
