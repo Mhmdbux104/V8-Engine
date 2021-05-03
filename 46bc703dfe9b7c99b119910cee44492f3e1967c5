@@ -69,6 +69,161 @@
       "parentUuid": "3f90d707_3e21a23f",
       "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9484df3_9b2a70f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "Could you please open an issue on our bug tracker? crbug.com/v8",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cadab82_e3f95fd0",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "Why do we need this constant and why it is 2^27?",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 43
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30be141_f30ad95b",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "Why 1 and not more?",
+      "range": {
+        "startLine": 172,
+        "startChar": 46,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124ea32e_e0d047e5",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "Why 200?",
+      "range": {
+        "startLine": 173,
+        "startChar": 43,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e3fb1f_d3454a69",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "This singleton is problematic because it is not thread-safe. Also I don\u0027t see why it is needed (see comment below).",
+      "range": {
+        "startLine": 174,
+        "startChar": 21,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893c5ea5_46d67af7",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "Do we need to \"undo\" the previous madvaise(MADV_HUGEPAGE) with MADV_NOHUGEPAGE here? Or is it okay to keep the address range as huge?",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb5aa08_0926e483",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-03T12:00:48Z",
+      "side": 1,
+      "message": "The straightforward approach would be to call madvise(reinterpret_cast\u003cvoid*\u003e(huge_start), huge_end - huge_start, MADV_HUGEPAGE) once for the whole range.\n\nWhy do we need hugepages_map_? Is it to limit the total number of huge pages by kMaxHugePagesTotal?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
