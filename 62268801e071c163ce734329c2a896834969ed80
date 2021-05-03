@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dfb57f0_230365ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-03T09:18:23Z",
+      "side": 1,
+      "message": "Part of my difficulty is that the names of bytecode,ic,opcodes are all different even though they all relate to the same underlying operation. \n\n - bytecode: StaKeyedPropertyAsDefine\n - builds JSDefineProperty, but Define is treated like a store in most cases (e.g. we call TryBuildSimplifiedStoreKeyed on it)\n - the builtins are kKeyedDefineOwnIC\n\nCould we find some consistent naming scheme for these? Or were the different names chosen intentionally?",
+      "parentUuid": "7aa770aa_9f595b05",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b9475e4_dea164c6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 8
