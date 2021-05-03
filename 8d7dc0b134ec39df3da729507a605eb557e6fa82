@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nMaya, I guess we need you as a full compiler owner for this.",
       "revId": "8d7dc0b134ec39df3da729507a605eb557e6fa82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4623275e_1119caf3",
+        "filename": "src/compiler/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-03T14:33:20Z",
+      "side": 1,
+      "message": "Looks like this adds an additional newline here. If this is really two empty lines now, we should drop one.",
+      "revId": "8d7dc0b134ec39df3da729507a605eb557e6fa82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
