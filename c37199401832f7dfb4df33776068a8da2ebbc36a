@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "342cf555_9cea1707",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T16:58:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c37199401832f7dfb4df33776068a8da2ebbc36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9a7472_1317a1f2",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T16:58:46Z",
+      "side": 1,
+      "message": "nit: Add a comment here that this is needed as we manuall call into IteratePointers without preparing the stack?",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "c37199401832f7dfb4df33776068a8da2ebbc36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "11ba33a5_f62bbf25",
         "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
         "patchSetId": 4
@@ -14,6 +54,29 @@
       "writtenOn": "2021-05-03T15:55:09Z",
       "side": 1,
       "message": "This is the difference",
+      "revId": "c37199401832f7dfb4df33776068a8da2ebbc36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a55eb79_65fd83ae",
+        "filename": "test/unittests/heap/cppgc/stack-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-03T16:58:46Z",
+      "side": 1,
+      "message": "Only saw that now: The lambda ensures that caller-saved registers are pushed by C++ and we thus do not need to care about them when making the call in asm(), right?\n\nIf so, can we add a comment here? :)",
+      "range": {
+        "startLine": 364,
+        "startChar": 30,
+        "endLine": 364,
+        "endChar": 32
+      },
       "revId": "c37199401832f7dfb4df33776068a8da2ebbc36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
