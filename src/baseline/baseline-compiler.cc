@@ -1140,11 +1140,20 @@ constexpr Builtins::Name ConvertReceiverModeToBuiltin(
 template <ConvertReceiverMode kMode, typename... Args>
 void BaselineCompiler::BuildCall(uint32_t slot, uint32_t arg_count,
                                  Args... args) {
-  CallBuiltin<ConvertReceiverModeToBuiltin(kMode)>(
-      RegisterOperand(0),  // kFunction
-      arg_count,           // kActualArgumentsCount
-      slot,                // kSlot
-      args...);            // Arguments
+  if (kMode == ConvertReceiverMode::kNotNullOrUndefined) {
+    uint32_t value = arg_count | (slot << 8);
+    CallBuiltin<Builtins::kCall_ReceiverIsNotNullOrUndefined_Baseline_Compact>(
+        RegisterOperand(0),  // kFunction
+        value                // kActualArgumentsCount
+        ,                    // kSlot
+        args...);            // Arguments
+  } else {
+    CallBuiltin<ConvertReceiverModeToBuiltin(kMode)>(
+        RegisterOperand(0),  // kFunction
+        arg_count,           // kActualArgumentsCount
+        slot,                // kSlot
+        args...);            // Arguments
+  }
 }
 
 void BaselineCompiler::VisitCallAnyReceiver() {
