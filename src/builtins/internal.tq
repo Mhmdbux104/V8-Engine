@@ -86,7 +86,6 @@ transitioning builtin ForInNext(
 }
 
 extern macro GetImportMetaObject(Context): Object;
-extern macro LoadContextFromBaseline(): Context;
 
 builtin GetImportMetaObjectBaseline(): Object {
   const context: Context = LoadContextFromBaseline();
