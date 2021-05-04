@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160334b9_f8e11a25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-04T09:17:06Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "d254e6f1fc6428e860b0775547ccb7b9a41e4116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d248636f_dd7dc082",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1250,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-04T09:17:06Z",
+      "side": 1,
+      "message": "nit for followup - does node_observer disable concurrent recompilation? Could we just add this check into isolate-\u003econcurrent_recompilation_enabled() ?",
+      "range": {
+        "startLine": 1250,
+        "startChar": 9,
+        "endLine": 1250,
+        "endChar": 44
+      },
+      "revId": "d254e6f1fc6428e860b0775547ccb7b9a41e4116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
