@@ -1071,8 +1071,9 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
           CompilationSubject(closure, broker_->isolate(), zone()))),
       arguments_(zone()) {
   closure_hints_.AddConstant(closure, zone(), broker_);
-  JSFunctionRef(broker, closure).Serialize();
-  JSFunctionRef(broker, closure).SerializeCodeAndFeedback();
+  JSFunctionRef closure_ref = MakeRef(broker, closure);
+  closure_ref.Serialize();
+  closure_ref.SerializeCodeAndFeedback();
 
   TRACE_BROKER(broker_, "Hints for <closure>: " << closure_hints_);
   TRACE_BROKER(broker_, "Initial environment:\n" << *environment_);
@@ -1099,8 +1100,9 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
     closure_hints_.AddConstant(closure, zone(), broker);
-    JSFunctionRef(broker, closure).Serialize();
-    JSFunctionRef(broker, closure).SerializeCodeAndFeedback();
+    JSFunctionRef closure_ref = MakeRef(broker, closure);
+    closure_ref.Serialize();
+    closure_ref.SerializeCodeAndFeedback();
   } else {
     closure_hints_.AddVirtualClosure(function.virtual_closure(), zone(),
                                      broker);
@@ -2109,8 +2111,8 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   const HintsVector* actual_arguments = &arguments;
   HintsVector expanded_arguments(zone());
   if (callee->IsJSBoundFunction()) {
-    JSBoundFunctionRef bound_function(broker(),
-                                      Handle<JSBoundFunction>::cast(callee));
+    JSBoundFunctionRef bound_function =
+        MakeRef(broker(), Handle<JSBoundFunction>::cast(callee));
     if (!bound_function.Serialize()) return;
     callee = UnrollBoundFunction(bound_function, broker(), arguments,
                                  &expanded_arguments, zone())
@@ -2119,7 +2121,7 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   }
   if (!callee->IsJSFunction()) return;
 
-  JSFunctionRef function(broker(), Handle<JSFunction>::cast(callee));
+  JSFunctionRef function = MakeRef(broker(), Handle<JSFunction>::cast(callee));
   function.Serialize();
   Callee new_callee(function.object());
   ProcessCalleeForCallOrConstruct(new_callee, new_target, *actual_arguments,
@@ -2529,7 +2531,7 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 2) {
         for (auto constant : arguments[1].constants()) {
           if (constant->IsJSFunction()) {
-            JSFunctionRef(broker(), constant).Serialize();
+            MakeRef(broker(), Handle<JSFunction>::cast(constant)).Serialize();
           }
         }
       }
@@ -2718,7 +2720,8 @@ void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
     Hints const& receiver_hints) {
   for (auto constant : receiver_hints.constants()) {
     if (!constant->IsJSFunction()) continue;
-    JSFunctionRef function(broker(), constant);
+    JSFunctionRef function =
+        MakeRef(broker(), Handle<JSFunction>::cast(constant));
     function.Serialize();
     ProcessMapForFunctionBind(function.map());
   }
@@ -3016,7 +3019,8 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
        access_info.IsDictionaryProtoAccessorConstant()) &&
       !access_info.constant().is_null()) {
     if (access_info.constant()->IsJSFunction()) {
-      JSFunctionRef function(broker(), access_info.constant());
+      JSFunctionRef function =
+          MakeRef(broker(), Handle<JSFunction>::cast(access_info.constant()));
 
       if (receiver_map.has_value()) {
         // For JSCallReducer and JSInlining(Heuristic).
@@ -3043,9 +3047,9 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
         }
       }
     } else if (access_info.constant()->IsJSBoundFunction()) {
-      JSBoundFunctionRef function(broker(), access_info.constant());
-
       // For JSCallReducer::ReduceJSCall.
+      JSBoundFunctionRef function = MakeRef(
+          broker(), Handle<JSBoundFunction>::cast(access_info.constant()));
       function.Serialize();
     } else {
       FunctionTemplateInfoRef fti(broker(), broker()->CanonicalPersistentHandle(
@@ -3249,7 +3253,7 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     }
     // For JSNativeContextSpecialization::ReduceJSLoadNamed.
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
-        feedback.name().equals(ObjectRef(
+        feedback.name().equals(MakeRef(
             broker(), broker()->isolate()->factory()->prototype_string()))) {
       JSFunctionRef function = object.AsJSFunction();
       function.Serialize();

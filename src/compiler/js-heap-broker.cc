@@ -14,6 +14,7 @@
 #include "src/ic/handler-configuration.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/feedback-cell.h"
+#include "src/objects/js-array-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/oddball.h"
 #include "src/objects/property-cell.h"
@@ -23,11 +24,6 @@ namespace internal {
 namespace compiler {
 
 #define TRACE(broker, x) TRACE_BROKER(broker, x)
-
-// These definitions are here in order to please the linker, which in debug mode
-// sometimes requires static constants to be defined in .cc files.
-const uint32_t JSHeapBroker::kMinimalRefsBucketCount;
-const uint32_t JSHeapBroker::kInitialRefsBucketCount;
 
 void JSHeapBroker::IncrementTracingIndentation() { ++trace_indentation_; }
 
@@ -802,7 +798,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForTemplateObject(
     return NewInsufficientFeedback(nexus.kind());
   }
 
-  JSArrayRef array(this, handle(object, isolate()));
+  JSArrayRef array = MakeRef(this, handle(JSArray::cast(object), isolate()));
   return *zone()->New<TemplateObjectFeedback>(array, nexus.kind());
 }
 
