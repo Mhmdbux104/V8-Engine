@@ -50,6 +50,23 @@
       "message": "Michael, friendly ping",
       "revId": "224e36882c3732acf0cc6dfb01d4ba75f9779f0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8916a849_08fc4243",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-04T12:58:45Z",
+      "side": 1,
+      "message": "lgtm, sorry for the delay",
+      "revId": "224e36882c3732acf0cc6dfb01d4ba75f9779f0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
