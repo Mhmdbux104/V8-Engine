@@ -2120,7 +2120,7 @@ base::Optional<PropertyCellRef> GetPropertyCellFromHeap(JSHeapBroker* broker,
   it.TryLookupCachedProperty();
   if (it.state() == LookupIterator::DATA &&
       it.GetHolder<JSObject>()->IsJSGlobalObject()) {
-    return PropertyCellRef(broker, it.GetPropertyCell());
+    return MakeRef(broker, it.GetPropertyCell());
   }
   return base::nullopt;
 }
@@ -3235,8 +3235,9 @@ int BytecodeArrayRef::handler_table_size() const {
 
 #define IF_ACCESS_FROM_HEAP(result, name)                                      \
   if (data_->should_access_heap()) {                                           \
-    return result##Ref(broker(),                                               \
-                       broker()->CanonicalPersistentHandle(object()->name())); \
+    return MakeRef(                                                            \
+        broker(), Handle<result>::cast(                                        \
+                      broker()->CanonicalPersistentHandle(object()->name()))); \
   }
 
 // Macros for definining a const getter that, depending on the data kind,
@@ -3265,8 +3266,9 @@ int BytecodeArrayRef::handler_table_size() const {
 // kSerialized only for methods that we identified to be safe.
 #define IF_ACCESS_FROM_HEAP_WITH_FLAG(result, name)                            \
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {     \
-    return result##Ref(broker(),                                               \
-                       broker()->CanonicalPersistentHandle(object()->name())); \
+    return MakeRef(                                                            \
+        broker(), Handle<result>::cast(                                        \
+                      broker()->CanonicalPersistentHandle(object()->name()))); \
   }
 #define IF_ACCESS_FROM_HEAP_WITH_FLAG_C(name)                              \
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) { \
@@ -3497,7 +3499,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
 
   switch (result.lookup) {
     case CallOptimization::kHolderFound: {
-      result.holder = JSObjectRef(broker(), holder);
+      result.holder = MakeRef(broker(), holder);
       fti_data->known_receivers().insert({receiver_map.data(), result});
       break;
     }
@@ -3525,8 +3527,8 @@ BytecodeArrayRef SharedFunctionInfoRef::GetBytecodeArray() const {
     } else {
       bytecode_array = object()->GetBytecodeArray(broker()->isolate());
     }
-    return BytecodeArrayRef(
-        broker(), broker()->CanonicalPersistentHandle(bytecode_array));
+    return MakeRef(broker(),
+                   broker()->CanonicalPersistentHandle(bytecode_array));
   }
   return BytecodeArrayRef(
       broker(), ObjectRef ::data()->AsSharedFunctionInfo()->GetBytecodeArray());
@@ -3574,10 +3576,9 @@ base::Optional<ObjectRef> MapRef::GetStrongValue(
 
 DescriptorArrayRef MapRef::instance_descriptors() const {
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    return DescriptorArrayRef(
-        broker(),
-        broker()->CanonicalPersistentHandle(
-            object()->instance_descriptors(broker()->isolate(), kRelaxedLoad)));
+    return MakeRef(broker(), broker()->CanonicalPersistentHandle(
+                                 object()->instance_descriptors(
+                                     broker()->isolate(), kRelaxedLoad)));
   }
 
   return DescriptorArrayRef(broker(), data()->AsMap()->instance_descriptors());
@@ -3640,9 +3641,9 @@ HeapObjectRef JSTypedArrayRef::buffer() const {
     // Safe to read concurrently because:
     // - immutable after initialization.
     // - host object seen by serializer.
-    Handle<JSArrayBuffer> value =
+    Handle<HeapObject> value =
         broker()->CanonicalPersistentHandle(object()->buffer());
-    return JSObjectRef{broker(), value};
+    return MakeRef(broker(), value);
   }
   return HeapObjectRef{broker(), data()->AsJSTypedArray()->buffer()};
 }
@@ -4084,8 +4085,8 @@ HeapObjectType HeapObjectRef::GetHeapObjectType() const {
 }
 base::Optional<JSObjectRef> AllocationSiteRef::boilerplate() const {
   if (data_->should_access_heap()) {
-    return JSObjectRef(broker(), broker()->CanonicalPersistentHandle(
-                                     object()->boilerplate(kAcquireLoad)));
+    return MakeRef(broker(), broker()->CanonicalPersistentHandle(
+                                 object()->boilerplate(kAcquireLoad)));
   }
   ObjectData* boilerplate = data()->AsAllocationSite()->boilerplate();
   if (boilerplate) {
@@ -4128,8 +4129,8 @@ PropertyDetails DescriptorArrayRef::GetPropertyDetails(
 NameRef DescriptorArrayRef::GetPropertyKey(
     InternalIndex descriptor_index) const {
   if (data_->should_access_heap()) {
-    NameRef result(broker(), broker()->CanonicalPersistentHandle(
-                                 object()->GetKey(descriptor_index)));
+    NameRef result = MakeRef(broker(), broker()->CanonicalPersistentHandle(
+                                           object()->GetKey(descriptor_index)));
     CHECK(result.IsUniqueName());
     return result;
   }
@@ -4493,8 +4494,9 @@ void JSTypedArrayRef::Serialize() {
     static_assert(
         std::is_base_of<JSObject, decltype(object()->buffer())>::value, "");
     STATIC_ASSERT(IsSerializedRef<JSObject>());
-    JSObjectRef data_ref{
-        broker(), broker()->CanonicalPersistentHandle(object()->buffer())};
+    MakeRef(broker(),
+            Handle<JSObject>::cast(
+                broker()->CanonicalPersistentHandle(object()->buffer())));
   } else {
     CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
     data()->AsJSTypedArray()->Serialize(broker());
