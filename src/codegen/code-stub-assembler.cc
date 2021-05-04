@@ -2232,30 +2232,31 @@ void CodeStubAssembler::FixedArrayBoundsCheck(TNode<FixedArrayBase> array,
                                               TNode<Smi> index,
                                               int additional_offset) {
   if (!FLAG_fixed_array_bounds_checks) return;
-  DCHECK(IsAligned(additional_offset, kTaggedSize));
-  TNode<Smi> effective_index;
-  Smi constant_index;
-  bool index_is_constant = TryToSmiConstant(index, &constant_index);
-  if (index_is_constant) {
-    effective_index = SmiConstant(Smi::ToInt(constant_index) +
-                                  additional_offset / kTaggedSize);
-  } else {
-    effective_index =
-        SmiAdd(index, SmiConstant(additional_offset / kTaggedSize));
-  }
-  CSA_CHECK(this, SmiBelow(effective_index, LoadFixedArrayBaseLength(array)));
+  // DCHECK(IsAligned(additional_offset, kTaggedSize));
+  // TNode<Smi> effective_index;
+  // Smi constant_index;
+  // bool index_is_constant = TryToSmiConstant(index, &constant_index);
+  // if (index_is_constant) {
+  //   effective_index = SmiConstant(Smi::ToInt(constant_index) +
+  //                                 additional_offset / kTaggedSize);
+  // } else {
+  //   effective_index =
+  //       SmiAdd(index, SmiConstant(additional_offset / kTaggedSize));
+  // }
+  // CSA_CHECK(this, SmiBelow(effective_index,
+  // LoadFixedArrayBaseLength(array)));
 }
 
 void CodeStubAssembler::FixedArrayBoundsCheck(TNode<FixedArrayBase> array,
                                               TNode<IntPtrT> index,
                                               int additional_offset) {
   if (!FLAG_fixed_array_bounds_checks) return;
-  DCHECK(IsAligned(additional_offset, kTaggedSize));
-  // IntPtrAdd does constant-folding automatically.
-  TNode<IntPtrT> effective_index =
-      IntPtrAdd(index, IntPtrConstant(additional_offset / kTaggedSize));
-  CSA_CHECK(this, UintPtrLessThan(effective_index,
-                                  LoadAndUntagFixedArrayBaseLength(array)));
+  // DCHECK(IsAligned(additional_offset, kTaggedSize));
+  // // IntPtrAdd does constant-folding automatically.
+  // TNode<IntPtrT> effective_index =
+  //     IntPtrAdd(index, IntPtrConstant(additional_offset / kTaggedSize));
+  // CSA_CHECK(this, UintPtrLessThan(effective_index,
+  //                                 LoadAndUntagFixedArrayBaseLength(array)));
 }
 
 TNode<Object> CodeStubAssembler::LoadPropertyArrayElement(
@@ -2733,6 +2734,12 @@ TNode<BoolT> CodeStubAssembler::LoadScopeInfoHasExtensionField(
   TNode<IntPtrT> value =
       LoadAndUntagObjectField(scope_info, ScopeInfo::kFlagsOffset);
   return IsSetWord<ScopeInfo::HasContextExtensionSlotBit>(value);
+}
+
+void CodeStubAssembler::StoreContextElementWriteBarrier(TNode<Context> context,
+                                                        TNode<IntPtrT> offset,
+                                                        TNode<Object> value) {
+  Store(context, offset, value);
 }
 
 void CodeStubAssembler::StoreContextElementNoWriteBarrier(

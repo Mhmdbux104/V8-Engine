@@ -706,28 +706,16 @@ void BaselineCompiler::VisitLdaImmutableCurrentContextSlot() {
 }
 
 void BaselineCompiler::VisitStaContextSlot() {
-  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
-  Register context = scratch_scope.AcquireScratch();
-  LoadRegister(context, 0);
-  int depth = Uint(2);
-  for (; depth > 0; --depth) {
-    __ LoadTaggedPointerField(context, context, Context::kPreviousOffset);
-  }
-  Register value = scratch_scope.AcquireScratch();
-  __ Move(value, kInterpreterAccumulatorRegister);
-  __ StoreTaggedFieldWithWriteBarrier(
-      context, Context::OffsetOfElementAt(iterator().GetIndexOperand(1)),
-      value);
+  CallBuiltin<Builtins::kStaContextSlotBaseline>(
+      kInterpreterAccumulatorRegister,
+      RegisterOperand(0),  // Context
+      Uint(2),             // context depth,
+      Context::SlotOffset(Index(1)));
 }
 
 void BaselineCompiler::VisitStaCurrentContextSlot() {
-  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
-  Register context = scratch_scope.AcquireScratch();
-  __ LoadContext(context);
-  Register value = scratch_scope.AcquireScratch();
-  __ Move(value, kInterpreterAccumulatorRegister);
-  __ StoreTaggedFieldWithWriteBarrier(
-      context, Context::OffsetOfElementAt(Index(0)), value);
+  CallBuiltin<Builtins::kStaCurrentContextSlotBaseline>(
+      kInterpreterAccumulatorRegister, Context::SlotOffset(Index(0)));
 }
 
 void BaselineCompiler::VisitLdaLookupSlot() {

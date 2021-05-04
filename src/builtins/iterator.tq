@@ -40,7 +40,7 @@ extern macro IteratorBuiltinsAssembler::IteratorValue(
 extern macro IteratorBuiltinsAssembler::IterableToList(
     implicit context: Context)(JSAny, JSAny): JSArray;
 
-extern macro IteratorBuiltinsAssembler::StringListFromIterable(
+extern macro IteratorBuiltinsAssembler::StriPreviousOffsetngListFromIterable(
     implicit context: Context)(JSAny): JSArray;
 
 extern builtin IterableToListWithSymbolLookup(implicit context: Context)(JSAny):
@@ -74,7 +74,6 @@ transitioning builtin GetIteratorWithFeedback(
       context, receiver, iteratorMethod, callSlotSmi, maybeFeedbackVector);
 }
 
-extern macro LoadContextFromBaseline(): Context;
 extern macro LoadFeedbackVectorFromBaseline(): FeedbackVector;
 
 transitioning builtin GetIteratorBaseline(
