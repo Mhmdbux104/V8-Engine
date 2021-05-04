@@ -3373,8 +3373,8 @@ BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_constructor,
                              Map::Bits1::IsConstructorBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_undetectable,
                              Map::Bits1::IsUndetectableBit)
-BIMODAL_ACCESSOR_C(Map, int, instance_size)
-BIMODAL_ACCESSOR_C(Map, int, NextFreePropertyIndex)
+BIMODAL_ACCESSOR_WITH_FLAG_C(Map, int, instance_size)
+BIMODAL_ACCESSOR_WITH_FLAG_C(Map, int, NextFreePropertyIndex)
 BIMODAL_ACCESSOR_C(Map, int, UnusedPropertyFields)
 BIMODAL_ACCESSOR_WITH_FLAG(Map, HeapObject, prototype)
 BIMODAL_ACCESSOR_WITH_FLAG_C(Map, InstanceType, instance_type)
@@ -3712,7 +3712,7 @@ int MapRef::GetInObjectPropertiesStartInWords() const {
 }
 
 int MapRef::GetInObjectProperties() const {
-  IF_ACCESS_FROM_HEAP_C(GetInObjectProperties);
+  IF_ACCESS_FROM_HEAP_WITH_FLAG_C(GetInObjectProperties);
   return data()->AsMap()->in_object_properties();
 }
 

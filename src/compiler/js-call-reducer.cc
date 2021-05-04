@@ -62,7 +62,8 @@ class JSCallReducerAssembler : public JSGraphAssembler {
         node_(node),
         outermost_catch_scope_(
             CatchScope::Outermost(reducer->ZoneForGraphAssembler())),
-        catch_scope_(&outermost_catch_scope_) {
+        catch_scope_(&outermost_catch_scope_),
+        broker_(reducer->broker()) {
     InitializeEffectControl(NodeProperties::GetEffectInput(node),
                             NodeProperties::GetControlInput(node));
 
@@ -657,6 +658,9 @@ class JSCallReducerAssembler : public JSGraphAssembler {
   Node* outermost_handler_;
   CatchScope* catch_scope_;
   friend class CatchScope;
+
+  JSHeapBroker* broker() { return broker_; }
+  JSHeapBroker* broker_;
 };
 
 enum class ArrayReduceDirection { kLeft, kRight };
@@ -1110,6 +1114,9 @@ TNode<JSArray> JSCallReducerAssembler::AllocateEmptyJSArray(
   MapRef map = native_context.GetInitialJSArrayMap(kind);
 
   AllocationBuilder ab(jsgraph(), effect(), control());
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      isolate()->map_updater_access(), mumd_scope.should_lock());
   ab.Allocate(map.instance_size(), AllocationType::kYoung, Type::Array());
   ab.Store(AccessBuilder::ForMap(), map);
   Node* empty_fixed_array = jsgraph()->EmptyFixedArrayConstant();

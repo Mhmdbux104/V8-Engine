@@ -954,6 +954,9 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
   // Emit code to allocate the JSFunction instance.
   STATIC_ASSERT(JSFunction::kSizeWithoutPrototype == 7 * kTaggedSize);
   AllocationBuilder a(jsgraph(), effect, control);
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
   a.Allocate(function_map.instance_size(), allocation, Type::Function());
   a.Store(AccessBuilder::ForMap(), function_map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
@@ -1063,6 +1066,9 @@ Reduction JSCreateLowering::ReduceJSCreatePromise(Node* node) {
   MapRef promise_map = native_context().promise_function().initial_map();
 
   AllocationBuilder a(jsgraph(), effect, graph()->start());
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
   a.Allocate(promise_map.instance_size());
   a.Store(AccessBuilder::ForMap(), promise_map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
@@ -1133,6 +1139,9 @@ Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralArray(Node* node) {
         dependencies()->DependOnPretenureMode(site);
     dependencies()->DependOnElementsKind(site);
     Node* length = jsgraph()->ZeroConstant();
+    JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+    base::SharedMutexGuardIf<base::kShared> mutex_guard(
+        jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
     DCHECK(!initial_map.IsInobjectSlackTrackingInProgress());
     SlackTrackingPrediction slack_tracking_prediction(
         initial_map, initial_map.instance_size());
@@ -1159,6 +1168,9 @@ Reduction JSCreateLowering::ReduceJSCreateEmptyLiteralObject(Node* node) {
 
   // Perform the allocation of the actual JSArray object.
   AllocationBuilder a(jsgraph(), effect, control);
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
   a.Allocate(map.instance_size());
   a.Store(AccessBuilder::ForMap(), js_object_map);
   a.Store(AccessBuilder::ForJSObjectPropertiesOrHashKnownPointer(),
@@ -1394,6 +1406,9 @@ Reduction JSCreateLowering::ReduceJSCreateObject(Node* node) {
     properties = effect = a.Finish();
   }
 
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
   int const instance_size = instance_map.instance_size();
   if (instance_size > kMaxRegularHeapObjectSize) return NoChange();
   CHECK(!instance_map.IsInobjectSlackTrackingInProgress());
@@ -1735,6 +1750,9 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
 
   // Actually allocate and initialize the object.
   AllocationBuilder builder(jsgraph(), effect, control);
+  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker());
+  base::SharedMutexGuardIf<base::kShared> mutex_guard(
+      jsgraph()->isolate()->map_updater_access(), mumd_scope.should_lock());
   builder.Allocate(boilerplate_map.instance_size(), allocation,
                    Type::For(boilerplate_map));
   builder.Store(AccessBuilder::ForMap(), boilerplate_map);
