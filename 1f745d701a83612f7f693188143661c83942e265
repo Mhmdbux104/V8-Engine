@@ -80,6 +80,30 @@
       },
       "revId": "1f745d701a83612f7f693188143661c83942e265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d710ee7_0f9e76cd",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-04T17:13:13Z",
+      "side": 1,
+      "message": "r8 seems to work for both callsites, so using that.",
+      "parentUuid": "0b15ce20_b8b10edd",
+      "range": {
+        "startLine": 995,
+        "startChar": 40,
+        "endLine": 996,
+        "endChar": 47
+      },
+      "revId": "1f745d701a83612f7f693188143661c83942e265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
