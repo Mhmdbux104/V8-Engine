@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "506e1c92e66738accb5497496f9b827c52ed7522",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0818f2_41c35fd5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-04T09:10:57Z",
+      "side": 1,
+      "message": "nit: change to `Change TryMakeRef to MakeRef`",
+      "range": {
+        "startLine": 3596,
+        "startChar": 22,
+        "endLine": 3596,
+        "endChar": 56
+      },
+      "revId": "506e1c92e66738accb5497496f9b827c52ed7522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8364b6d5_faf300a7",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4163,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-04T09:10:57Z",
+      "side": 1,
+      "message": "Not for this CL, but I think this can be change to MakeRef now (i.e. without the Try) since DescriptorArray is kNeverSerialized.",
+      "range": {
+        "startLine": 4163,
+        "startChar": 8,
+        "endLine": 4163,
+        "endChar": 18
+      },
+      "revId": "506e1c92e66738accb5497496f9b827c52ed7522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8cd8f5_ec196cbb",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-04T09:10:57Z",
+      "side": 1,
+      "message": "Are ObjectRefs kNeverSerialized?",
+      "range": {
+        "startLine": 161,
+        "startChar": 28,
+        "endLine": 161,
+        "endChar": 44
+      },
+      "revId": "506e1c92e66738accb5497496f9b827c52ed7522",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
