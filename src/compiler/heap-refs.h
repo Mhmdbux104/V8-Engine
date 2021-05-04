@@ -272,22 +272,49 @@ class HeapObjectType {
 
 // Constructors are carefully defined such that we do a type check on
 // the outermost Ref class in the inheritance chain only.
-#define DEFINE_REF_CONSTRUCTOR(name, base)                                  \
-  name##Ref(JSHeapBroker* broker, Handle<Object> object,                    \
+// TODO(jgruber): Remove DEFINE_REF_CONSTRUCTOR once all types use the new
+// pattern based on TryMakeRef.
+#define DEFINE_REF_CONSTRUCTOR(Name, Base)                                  \
+  Name##Ref(JSHeapBroker* broker, Handle<Object> object,                    \
             BackgroundSerialization background_serialization =              \
                 BackgroundSerialization::kDisallowed,                       \
             bool check_type = true)                                         \
-      : base(broker, object, background_serialization, false) {             \
+      : Base(broker, object, background_serialization, false) {             \
     if (check_type) {                                                       \
-      CHECK(Is##name());                                                    \
+      CHECK(Is##Name());                                                    \
     }                                                                       \
   }                                                                         \
-  name##Ref(JSHeapBroker* broker, ObjectData* data, bool check_type = true) \
-      : base(broker, data, false) {                                         \
+  Name##Ref(JSHeapBroker* broker, ObjectData* data, bool check_type = true) \
+      : Base(broker, data, false) {                                         \
     if (check_type) {                                                       \
-      CHECK(Is##name());                                                    \
+      CHECK(Is##Name());                                                    \
     }                                                                       \
   }
+
+#define DEFINE_REF_CONSTRUCTOR2(Name, Base)                                 \
+ public:                                                                    \
+  Name##Ref(JSHeapBroker* broker, ObjectData* data, bool check_type = true) \
+      : Base(broker, data, false) {                                         \
+    if (check_type) {                                                       \
+      CHECK(Is##Name());                                                    \
+    }                                                                       \
+  }                                                                         \
+                                                                            \
+ protected:                                                                 \
+  Name##Ref(JSHeapBroker* broker, Handle<Object> object,                    \
+            BackgroundSerialization background_serialization =              \
+                BackgroundSerialization::kDisallowed,                       \
+            bool check_type = true)                                         \
+      : Base(broker, object, background_serialization, false) {             \
+    if (check_type) {                                                       \
+      CHECK(Is##Name());                                                    \
+    }                                                                       \
+  }                                                                         \
+  template <class T, typename>                                              \
+  friend base::Optional<typename ref_traits<T>::ref_type> TryMakeRef(       \
+      JSHeapBroker* broker, T object);                                      \
+                                                                            \
+ public:
 
 class HeapObjectRef : public ObjectRef {
  public:
@@ -365,7 +392,7 @@ class JSObjectRef : public JSReceiverRef {
 
 class JSDataViewRef : public JSObjectRef {
  public:
-  DEFINE_REF_CONSTRUCTOR(JSDataView, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR2(JSDataView, JSObjectRef)
 
   Handle<JSDataView> object() const;
 
@@ -374,7 +401,7 @@ class JSDataViewRef : public JSObjectRef {
 
 class JSBoundFunctionRef : public JSObjectRef {
  public:
-  DEFINE_REF_CONSTRUCTOR(JSBoundFunction, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR2(JSBoundFunction, JSObjectRef)
 
   Handle<JSBoundFunction> object() const;
 
@@ -389,7 +416,7 @@ class JSBoundFunctionRef : public JSObjectRef {
 
 class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
  public:
-  DEFINE_REF_CONSTRUCTOR(JSFunction, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR2(JSFunction, JSObjectRef)
 
   Handle<JSFunction> object() const;
 
@@ -842,7 +869,7 @@ class ObjectBoilerplateDescriptionRef : public FixedArrayRef {
 
 class JSArrayRef : public JSObjectRef {
  public:
-  DEFINE_REF_CONSTRUCTOR(JSArray, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR2(JSArray, JSObjectRef)
 
   Handle<JSArray> object() const;
 
@@ -1039,6 +1066,7 @@ class InternalizedStringRef : public StringRef {
   Handle<InternalizedString> object() const;
 };
 
+#undef DEFINE_REF_CONSTRUCTOR2
 #undef DEFINE_REF_CONSTRUCTOR
 
 }  // namespace compiler
