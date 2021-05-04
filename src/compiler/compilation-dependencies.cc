@@ -227,6 +227,18 @@ class ConstantInDictionaryPrototypeChainDependency final
   PropertyKind kind_;
 };
 
+class HeapNumberValueSameDependency final : public CompilationDependency {
+ public:
+  HeapNumberValueSameDependency(Handle<HeapNumber> number, uint64_t value)
+      : number_(number), value_(value) {}
+
+  bool IsValid() const override { return number_->value_as_bits() == value_; }
+
+ private:
+  Handle<HeapNumber> number_;
+  uint64_t value_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -746,6 +758,11 @@ CompilationDependencies::DependOnInitialMapInstanceSizePrediction(
       function, instance_size));
   DCHECK_LE(instance_size, function.initial_map().instance_size());
   return SlackTrackingPrediction(initial_map, instance_size);
+}
+
+void CompilationDependencies::DependOnHeapNumberValueSame(
+    Handle<HeapNumber> number, uint64_t value) {
+  RecordDependency(zone_->New<HeapNumberValueSameDependency>(number, value));
 }
 
 CompilationDependency const*
