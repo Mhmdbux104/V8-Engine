@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d757ef_9fde04bc",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-04T11:50:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3db3d8_36d17f04",
+      "range": {
+        "startLine": 166,
+        "startChar": 12,
+        "endLine": 166,
+        "endChar": 50
+      },
+      "revId": "209eec6a9606e5147d7cd1492c03ba30464c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67e9810a_5d4049d0",
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Please file a separate issue for adding specific builders where we can discuss the terms. I.e. we can\u0027t add more builders to CQ due to overall capacity. Trybots should be opt-in.\n\nAlso a CQ bot should be paired with a non-experimental tree-closing CI bot. To get a bot on CQ, we\u0027d start with opt-in + experimental anyways and promote it after verifying stability and checking resources at a later point.",
       "parentUuid": "67e9810a_5d4049d0",
+      "range": {
+        "startLine": 171,
+        "startChar": 28,
+        "endLine": 171,
+        "endChar": 51
+      },
+      "revId": "209eec6a9606e5147d7cd1492c03ba30464c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fef4ed_0d01afe4",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-04T11:50:41Z",
+      "side": 1,
+      "message": "Thanks! The intention was not to include it on CQ for every CL. Added \"includable_only\": \"true\" (Note that I have no idea what I am doing here, just copy pasting)\n\nI filed a new issue for this.",
+      "parentUuid": "1a5a37bb_a8d70282",
       "range": {
         "startLine": 171,
         "startChar": 28,
