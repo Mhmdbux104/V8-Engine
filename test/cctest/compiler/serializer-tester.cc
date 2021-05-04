@@ -49,7 +49,7 @@ SerializerTester::SerializerTester(const char* source)
   // Update handle to the corresponding serialized Handle in the broker.
   function =
       broker_->FindCanonicalPersistentHandleForTesting<JSFunction>(*function);
-  function_ = JSFunctionRef(broker(), function);
+  function_ = MakeRef(broker(), function);
 }
 
 TEST(SerializeEmptyFunction) {

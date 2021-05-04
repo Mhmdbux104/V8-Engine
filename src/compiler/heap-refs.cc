@@ -3235,8 +3235,9 @@ int BytecodeArrayRef::handler_table_size() const {
 
 #define IF_ACCESS_FROM_HEAP(result, name)                                      \
   if (data_->should_access_heap()) {                                           \
-    return result##Ref(broker(),                                               \
-                       broker()->CanonicalPersistentHandle(object()->name())); \
+    return MakeRef(                                                            \
+        broker(), Handle<result>::cast(                                        \
+                      broker()->CanonicalPersistentHandle(object()->name()))); \
   }
 
 // Macros for definining a const getter that, depending on the data kind,
