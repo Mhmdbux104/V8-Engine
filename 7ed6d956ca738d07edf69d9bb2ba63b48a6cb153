@@ -107,6 +107,30 @@
       },
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e2cb97_df781ce5",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:25:59Z",
+      "side": 1,
+      "message": "There\u0027s a standard solution for this but I don\u0027t remember it. Can you try adding --no-always-opt to the Flags line?",
+      "parentUuid": "195f4aeb_dda4b56c",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
