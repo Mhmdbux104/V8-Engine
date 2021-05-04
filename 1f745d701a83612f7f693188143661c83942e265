@@ -16,6 +16,46 @@
       "message": "Ross, are you able to answer Shu\u0027s question? If we want to continue supporting this configuration then we should really set up a bot that builds and runs it.",
       "revId": "1f745d701a83612f7f693188143661c83942e265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43bb3a9_204be775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-04T12:36:22Z",
+      "side": 1,
+      "message": "Generally looks good, definitely feeling that register pressure though.",
+      "revId": "1f745d701a83612f7f693188143661c83942e265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50e001ed_f6a51c8b",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 996,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-04T12:36:22Z",
+      "side": 1,
+      "message": "this is pretty scary, but I assume you had no other option?",
+      "range": {
+        "startLine": 995,
+        "startChar": 40,
+        "endLine": 996,
+        "endChar": 47
+      },
+      "revId": "1f745d701a83612f7f693188143661c83942e265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
