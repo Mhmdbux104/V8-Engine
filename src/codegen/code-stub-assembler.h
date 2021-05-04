@@ -1513,6 +1513,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> LoadScopeInfoHasExtensionField(TNode<ScopeInfo> scope_info);
 
   // Context manipulation:
+  void StoreContextElementWriteBarrier(TNode<Context> context,
+                                       TNode<IntPtrT> slot_index,
+                                       TNode<Object> value);
   void StoreContextElementNoWriteBarrier(TNode<Context> context, int slot_index,
                                          TNode<Object> value);
   TNode<NativeContext> LoadNativeContext(TNode<Context> context);

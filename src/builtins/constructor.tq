@@ -44,8 +44,6 @@ extern macro ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
 extern macro ConstructorBuiltinsAssembler::CreateEmptyObjectLiteral(Context):
     JSObject;
 
-extern macro LoadContextFromBaseline(): Context;
-
 builtin FastNewClosureBaseline(
     sharedFunctionInfo: SharedFunctionInfo,
     feedbackCell: FeedbackCell): JSFunction {
