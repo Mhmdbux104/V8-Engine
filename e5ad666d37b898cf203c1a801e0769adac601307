@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f15e8a7_8404ec18",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 20
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "Please mention that the fallback/option feature is unsupported.",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fe86e0a_dc0c14a7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 20
@@ -43,6 +60,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d61eaf1c_164b4d06",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "The existing implementation of fast API calls takes extra care to make the CPU profiler work, e.g. by writing the target address to the isolate\u0027s fast_api_call_target_address field. Does that not matter for Wasm?",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22619ab_95713da9",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "For readability, please move this out of ResolveWasmImportCall.",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "78ab656d_4e56b3e2",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 20
@@ -66,6 +117,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f03c150_f1f851a6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "Please avoid the code duplication of CanOptimizeFastCall in JSCallReducer. Could you move that function (or parts of it like HasFPParamsInSignature) to a common place?",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fede54f4_28fed978",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7404,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "In the existing implementation we only produce fast API calls when the API function does not require access checks etc. Does that not matter for Wasm?",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "63b72df8_b3ae833c",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 20
@@ -83,6 +168,23 @@
         "endLine": 79,
         "endChar": 26
       },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0277ed31_1af00b4e",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T14:16:04Z",
+      "side": 1,
+      "message": "I don\u0027t get this part. Are you assuming that all the non-wasm parts never pass an Object as first argument?",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
