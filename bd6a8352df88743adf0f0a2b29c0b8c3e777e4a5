@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20c175a1_def3b22f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Good point! For the moment we could do this inlining only for {JSCreateLiteralArray}s, and only when the number of arguments matches the function arity.",
+      "parentUuid": "38e7fb48_940d1d5c",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "339a0d9a_ce1a54b6",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
@@ -67,6 +85,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "Please move these short descriptions to the header (and add one for GetArityFromTarget, esp. its negative return value).",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48393d25_6cb777d0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3816,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339a0d9a_ce1a54b6",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18905ca6_c82f2278",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3ec560_53a2f2ca",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152ea266_f6590c1c",
@@ -101,6 +155,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "Please add an explanation why we can\u0027t handle this case.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92dd3485_4c304824",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3904,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152ea266_f6590c1c",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b713da2c_a7209c45",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "I could not find a way to test this condition, of target \u003d\u003d JSBoundFunction as a HeapConstant. Is it possible to have that, rather than a JSCreateBoundFunction node?, as target for a call to apply()?",
+      "parentUuid": "3d3a2fe1_9da8edbe",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bc6346e_5754ef97",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
@@ -135,6 +225,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "To get the exact arity you need to subtract the CreateBoundFunctionParameters\u0027s arity from this.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5732a619_0e73893f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3919,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bc6346e_5754ef97",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -156,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "198d2074_85a5a027",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2857ac_4353af59",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9efe2a14_31cc573a",
@@ -173,6 +299,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fc29bf_5a9e59b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3942,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9efe2a14_31cc573a",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daa80e2f_b925b78f",
@@ -186,6 +330,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "They have nothing to do with the receiver, let\u0027s call this arguments_list_maps or similar.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea08e7d_22c73de1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3947,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa80e2f_b925b78f",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -215,6 +377,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "861a7466_5b9231cd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "I am a little confused about this, where could I learn more about maps inference?",
+      "parentUuid": "f395ce37_30548056",
+      "range": {
+        "startLine": 3953,
+        "startChar": 17,
+        "endLine": 3953,
+        "endChar": 39
+      },
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40d795b5_eccf155a",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
@@ -226,6 +412,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "This looks wrong, it should be the last argument. Please add a test where the spread is preceded by other arguments.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c043548c_dd1860ff",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3958,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "True, that was bad.",
+      "parentUuid": "40d795b5_eccf155a",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -247,6 +451,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68defdfa_4665f988",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3969,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4220f8af_6ede5fe5",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691178fe_a059f0fd",
@@ -260,6 +482,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "Could you integrate this into ReduceCallOrConstructWithArrayLikeOrSpread so that you don\u0027t need to do it at all call-sites of ReduceCallOrConstructWithArrayLikeOrSpread? Here it\u0027s also hard to understand the condition of the middle-if.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebf90dd_26677640",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4791,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691178fe_a059f0fd",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -281,6 +521,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40ec514_fad95cd9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4808,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb04c4a_0b9475c3",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d783c36_bdc8a115",
@@ -298,6 +556,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847f3717_56cb9f8b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5244,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d783c36_bdc8a115",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fae3215c_0da05c51",
@@ -311,6 +587,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "n.LastArgument()?",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "773cf760_2c01070c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5273,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fae3215c_0da05c51",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -338,6 +632,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7043249_93fe7522",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd7c8e9_63137bae",
+      "range": {
+        "startLine": 819,
+        "startChar": 34,
+        "endLine": 819,
+        "endChar": 39
+      },
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b36f8ca_2bc5cf1f",
@@ -355,6 +673,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "368d53be_fece9ee6",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "No meaning, no need to be there.",
+      "parentUuid": "7b36f8ca_2bc5cf1f",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09a2ca43_7822872c",
@@ -368,6 +704,24 @@
       "writtenOn": "2021-04-29T15:47:03Z",
       "side": 1,
       "message": "You could add a variant of this using Reflect.apply.",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "227f9d6f_c060d66d",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-04T04:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a2ca43_7822872c",
       "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
