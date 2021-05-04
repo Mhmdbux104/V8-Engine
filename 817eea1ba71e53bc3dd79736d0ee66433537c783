@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3283bb_b19337fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-04T19:40:57Z",
+      "side": 1,
+      "message": "Hi Jakob,\nHere is the change we discussed for HeapNumberRef.\nThanks for the look!\n--Michael\n",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
