@@ -92,7 +92,7 @@ extern enum ContextSlot extends intptr constexpr 'Context::Field' {
   SCOPE_INFO_INDEX: Slot<Context, ScopeInfo>,
   // Zero is used for the NativeContext, Undefined is used for synthetic
   // function contexts.
-  PREVIOUS_INDEX: Slot<Context, Context|Zero|Undefined>,
+  PREVIOUS_INDEX: Slot<Context, HeapObject|Smi>,
 
   AGGREGATE_ERROR_FUNCTION_INDEX: Slot<NativeContext, JSFunction>,
   ARRAY_BUFFER_FUN_INDEX: Slot<NativeContext, Constructor>,
@@ -173,3 +173,28 @@ macro StoreContextElement(c: Context, i: constexpr int32, o: Object) {
 type NoContext extends Smi;
 extern macro NoContextConstant(): NoContext;
 const kNoContext: NoContext = NoContextConstant();
+
+extern macro LoadContextFromBaseline(): Context;
+extern macro Store(Object, intptr, Object);
+
+builtin StaCurrentContextSlotBaseline(
+    value: Object, contextSlotOffset: intptr): Object {
+  const context: Context = LoadContextFromBaseline();
+  // Use direct Store for performance reason.
+  Store(context, contextSlotOffset, value);
+  return value;
+}
+
+builtin StaContextSlotBaseline(
+    value: Object, contextSlotOffset: intptr, baseContext: Context,
+    contextDepth: Smi): Object {
+  let context = baseContext;
+  let depth = contextDepth;
+  for (; depth > 0; --depth) {
+    context = UnsafeCast<Context>(
+      *ContextSlot(context, ContextSlot::PREVIOUS_INDEX));
+  }
+  // Use direct Store for performance reason.
+  Store(context, contextSlotOffset, value);
+  return value;
+}
