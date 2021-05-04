@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "209eec6a9606e5147d7cd1492c03ba30464c7b50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e309c3e4_5c51aedc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-05-04T08:15:02Z",
+      "side": 1,
+      "message": "just one question about the CQ builder, otherwise LGTM",
+      "revId": "209eec6a9606e5147d7cd1492c03ba30464c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e9810a_5d4049d0",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-05-04T08:15:02Z",
+      "side": 1,
+      "message": "do you want the builder to be included on CQ for every CL? I noticed that the CI counterpart is not a tree closer so is it possible that you might want to include it only if the user specifically asked for it? (i.e. \"includable_only\": \"true\")",
+      "range": {
+        "startLine": 171,
+        "startChar": 28,
+        "endLine": 171,
+        "endChar": 51
+      },
+      "revId": "209eec6a9606e5147d7cd1492c03ba30464c7b50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
