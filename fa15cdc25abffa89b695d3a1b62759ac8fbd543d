@@ -50,6 +50,24 @@
       "message": "The edge case pendingRows \u003c 10 seems to be unhandled. So I can never show the last rows if rowData.length % 10 !\u003d 0?",
       "revId": "fa15cdc25abffa89b695d3a1b62759ac8fbd543d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6fd8f4c_2e63c2e4",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-04T09:36:47Z",
+      "side": 1,
+      "message": "I just realized that I don\u0027t update the button visiblity, so I\u0027ll just remove this code.",
+      "parentUuid": "98869a73_499ed5fe",
+      "revId": "fa15cdc25abffa89b695d3a1b62759ac8fbd543d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
