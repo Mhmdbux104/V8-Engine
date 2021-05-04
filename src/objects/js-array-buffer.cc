@@ -86,9 +86,10 @@ void JSArrayBuffer::Detach(bool force_for_wasm_memory) {
   }
 
   Isolate* const isolate = GetIsolate();
-  if (backing_store()) {
-    std::shared_ptr<BackingStore> backing_store;
-      backing_store = RemoveExtension();
+  if (extension()) {
+    ArrayBufferExtension* ext = extension();
+    std::shared_ptr<BackingStore> backing_store = RemoveExtension();
+    isolate->heap()->DetachArrayBufferExtension(*this, ext);
     CHECK_IMPLIES(force_for_wasm_memory, backing_store->is_wasm_memory());
   }
 
