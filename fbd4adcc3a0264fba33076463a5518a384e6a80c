@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc850a92_8f4328fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-04T14:39:36Z",
+      "side": 1,
+      "message": "Fix for your problem (well, let\u0027s say workaround)\n\nPTAL",
+      "revId": "fbd4adcc3a0264fba33076463a5518a384e6a80c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
