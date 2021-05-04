@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec5e811d_212bdcf2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3912,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "Yes.\n\nconst f \u003d foo.bind(...);\nfunction bar() {\n  ... f ...\n}\n\nWhen bar gets optimized, TF will eventually see f as a JSBoundFunction constant.",
+      "parentUuid": "b713da2c_a7209c45",
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bc6346e_5754ef97",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 14
@@ -389,6 +407,30 @@
       "side": 1,
       "message": "I am a little confused about this, where could I learn more about maps inference?",
       "parentUuid": "f395ce37_30548056",
+      "range": {
+        "startLine": 3953,
+        "startChar": 17,
+        "endLine": 3953,
+        "endChar": 39
+      },
+      "revId": "bd6a8352df88743adf0f0a2b29c0b8c3e777e4a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd1d014_b48ff1ab",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "In map-inference.* ;) There are a few good comments in the header.",
+      "parentUuid": "861a7466_5b9231cd",
       "range": {
         "startLine": 3953,
         "startChar": 17,

@@ -3,6 +3,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93ba35fb_84d04c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "The key part doesn\u0027t yet make sense. I suggest the following:\n\n- (Give up if arguments_list is not JSCreateLiteralArray.)\n- Look at that operator\u0027s feedback. Give up if it is insufficient.\n- Look at the feedback\u0027s allocation site\u0027s boilerplate JSArray.\n- Give up if that array\u0027s length (say N) is above the limit.\n- Give up if that array\u0027s map fails supports_fast_array_iteration. Also depend on the NoElements protector.\n- Speculate on that array\u0027s length being equal to the dynamic length of arguments_list, i.e. generate a deopting check for that.\n- Speculate on that array\u0027s map being equal to the dynamic map of arguments_list, i.e. generate a map check.\n- Generate N element loads, taking the map\u0027s elements kind into account.",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70455668_6523c9ad",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "Note that the length in the CreateLiteralParams only matches the actual length of the array if you insist on effect \u003d\u003d arguments_list, which you probably don\u0027t want since it would rule out e.g. [1,2,x].",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9055c0e_cc82bef2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3971,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "I think we actually don\u0027t need to look at the function arity at all. The JSCall/JSConstruct that we produce already can deal with mismatches.\n\nSo I suggest that we apply the limit (kMax...) to new_number_of_args and don\u0027t even compute the arity.",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d569f68_c0aaa795",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "MapInference doesn\u0027t know about JSCreateLiteralArray, so this will always take the NoChange path above. But since we limit ourselves to JSCreateLiteralArray I think we don\u0027t need to use MapInference.\n\nBTW: You could also support JSCreateEmptyLiteralArray if foo.apply(x, []) is something that appears in the wild.",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2960e086_f1f0117d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-04T09:15:08Z",
+      "side": 1,
+      "message": "This is the wrong load for double elements (DoubleFixedArray).",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "195f4aeb_dda4b56c",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 16
