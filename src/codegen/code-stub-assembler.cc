@@ -2735,6 +2735,12 @@ TNode<BoolT> CodeStubAssembler::LoadScopeInfoHasExtensionField(
   return IsSetWord<ScopeInfo::HasContextExtensionSlotBit>(value);
 }
 
+void CodeStubAssembler::StoreContextElementWriteBarrier(TNode<Context> context,
+                                                        TNode<IntPtrT> offset,
+                                                        TNode<Object> value) {
+  Store(context, offset, value);
+}
+
 void CodeStubAssembler::StoreContextElementNoWriteBarrier(
     TNode<Context> context, int slot_index, TNode<Object> value) {
   int offset = Context::SlotOffset(slot_index);
