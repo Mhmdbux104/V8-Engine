@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db09aae_fabf2b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-04T12:40:59Z",
+      "side": 1,
+      "message": "Tests and d8 changes LGTM, mostly nits and requests for more comments. Thanks for adding the requested testing and sorry for responding so late!",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78ab656d_4e56b3e2",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7377,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-04T12:40:59Z",
+      "side": 1,
+      "message": "Does this +1 account for mapping the receiver to the first argument? If so, it deserves a comment similar to the one in CompileWasmJSFastCallWrapper. Also please add a TODO with the aforementioned issue number in case we plan to change the way we pass receivers from Wasm to JS (not familiar with the Wasm calling convention, Clemens can probably give an answer on that).",
+      "range": {
+        "startLine": 7377,
+        "startChar": 43,
+        "endLine": 7377,
+        "endChar": 48
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b72df8_b3ae833c",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-04T12:40:59Z",
+      "side": 1,
+      "message": "You could as well add an issue in https://crbug.com/v8/ with an explanation of what we need to do to add this support, and reference it as `TODO(v8:\u003cissue_number\u003e)`  here and in other relevant places in the code, e.g. where this passing as a first parameter is done (not sure if it\u0027s part of this CL).",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54055f19_e6f804f5",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-04T12:40:59Z",
+      "side": 1,
+      "message": "nit: It would be better to have a function in the tests that computes this and the following constant rather than hard-coding them (ideally with a comment explaining why this is the conversion used), similar to wasmI32Const.",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
