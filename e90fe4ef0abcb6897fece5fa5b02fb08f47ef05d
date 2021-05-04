@@ -124,6 +124,23 @@
       "parentUuid": "1452ff17_55d0a861",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "847ab41a_e9d1b339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-04T12:59:30Z",
+      "side": 1,
+      "message": "To resolve the conflict, maybe we should just repeat the \"#ifdef V8_USE_ADDRESS_SANITIZER\" in the trap handler instead of including the asan header. That would actually *remove* a dependency (to macros.h) from the trap handler. Would that be acceptable for everyone?",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
