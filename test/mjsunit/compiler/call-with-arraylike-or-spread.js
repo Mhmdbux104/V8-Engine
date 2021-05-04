@@ -1,0 +1,468 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --allow-natives-syntax --turbo-optimize-apply --opt
+
+// Tests for optimization of CallWithSpread and CallWithArrayLike.
+
+// Test JSCallReducer::ReduceJSCallWithArrayLike.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    return sum_js3.apply(null, [val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test Reflect.apply().
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    return Reflect.apply(sum_js3, null, [val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSCallReducer::ReduceJSCallWithSpread.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val, val];
+    return sum_js3(...numbers);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test spread call with more args.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c, d, e) {
+    assertEquals(5, arguments.length);
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c + d + e;
+  }
+  function foo(val) {
+    const numbers = [val, val, val];
+    return sum_js3(val, val, ...numbers);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(210, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(210, foo(42));
+  assertFalse(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSCallReducer::ReduceJSConstructWithArrayLike.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val, val];
+    let sum3 = Reflect.construct(Sum3, numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSCallReducer::ReduceJSConstructWithSpread.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val, val];
+    let sum3 = new Sum3(...numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test spread constructor with more args.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c, d, e) {
+    assertEquals(5, arguments.length);
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c + d + e;
+  }
+  function foo(val) {
+    const numbers = [val, val, val];
+    let sum3 = new Sum3(val, val, ...numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(210, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertEquals(210, foo(42));
+  assertFalse(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test apply on JSCreateClosure.
+(function () {
+  "use strict";
+  var sum_got_interpreted = true;
+  function foo_closure() {
+    return function(a, b, c) {
+      sum_got_interpreted = %IsBeingInterpreted();
+      return a + b + c;
+    }
+  }
+  const _foo_closure = foo_closure();
+  %PrepareFunctionForOptimization(_foo_closure);
+
+  function foo(val) {
+    return foo_closure().apply(null, [val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(foo_closure);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  %OptimizeFunctionOnNextCall(foo_closure);
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_got_interpreted);
+  assertEquals(126, foo(42));
+  assertFalse(sum_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test apply on bound function (JSCreateBoundFunction).
+(function () {
+  "use strict";
+  var sum_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_got_interpreted = %IsBeingInterpreted();
+    return this.x + a + b + c;
+  }
+  function foo(val) {
+    return sum_js3.bind({ x: 0 }).apply(null, [val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(126, foo(42));
+  assertTrue(sum_got_interpreted);
+
+  %OptimizeFunctionOnNextCall(foo);
+  assertEquals(126, foo(42));
+  assertFalse(sum_got_interpreted);
+  assertOptimized(foo);
+})();
+
+(function () {
+  "use strict";
+  var sum_got_interpreted = true;
+  function sum_js3(a, b, c, d, e) {
+    sum_got_interpreted = %IsBeingInterpreted();
+    return this.x + a + b + c + d + e;
+  }
+  function foo(val) {
+    return sum_js3.bind({ x: 0 }, 11, 3).apply(null, [val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(140, foo(42));
+  assertTrue(sum_got_interpreted);
+
+  %OptimizeFunctionOnNextCall(foo);
+  assertEquals(140, foo(42));
+  assertFalse(sum_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test call with array-like under-application.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c + arguments.length;
+  }
+  function foo(val) {
+    return sum_js3.apply(null, [val, 11]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(isNaN(foo(42)));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertTrue(isNaN(foo(42)));
+
+  // Not optimized
+  assertTrue(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test call with array-like over-application.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    return sum_js3.apply(null, [val, 11, 3, 26, 6]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(56, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(56, foo(42));
+
+  // Not optimized
+  assertTrue(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test call with spread under-application.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val];
+    return sum_js3(...numbers);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(isNaN(foo(42)));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertTrue(isNaN(foo(42)));
+
+  // Not optimized
+  assertTrue(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test call with spread over-application.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, c) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, 11, 3, 26, 6];
+    return sum_js3(...numbers);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(56, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(56, foo(42));
+
+  // Not optimized
+  assertTrue(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test ConstructWithArrayLike under-application.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val];
+    let sum3 = Reflect.construct(Sum3, numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(isNaN(foo(42)));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertTrue(isNaN(foo(42)));
+
+  // Not optimized
+  assertTrue(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSConstructWithArrayLike over-application.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, 11, 3, 26, 6];
+    let sum3 = Reflect.construct(Sum3, numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(56, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertEquals(56, foo(42));
+
+  // Not optimized
+  assertTrue(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSConstructWithSpread under-application.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, val];
+    let sum3 = new Sum3(...numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertTrue(isNaN(foo(42)));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertTrue(isNaN(foo(42)));
+
+  // Not optimized
+  assertTrue(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test JSConstructWithSpread over-application.
+(function () {
+  "use strict";
+  var Sum3_got_interpreted = true;
+  function Sum3(a, b, c) {
+    Sum3_got_interpreted = %IsBeingInterpreted();
+    this.result_ = a + b + c;
+  }
+  function foo(val) {
+    const numbers = [val, 11, 3, 26, 6];
+    let sum3 = new Sum3(...numbers);
+    return sum3.result_;
+  }
+
+  %PrepareFunctionForOptimization(Sum3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(56, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(Sum3_got_interpreted);
+  assertEquals(56, foo(42));
+
+  // Not optimized
+  assertTrue(Sum3_got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test calling function that has rest parameters.
+(function () {
+  "use strict";
+  var sum_js3_got_interpreted = true;
+  function sum_js3(a, b, ...moreArgs) {
+    sum_js3_got_interpreted = %IsBeingInterpreted();
+    return a + b + moreArgs[0] + moreArgs[1];
+  }
+  function foo(val) {
+    return sum_js3.apply(null, [val, val, val, val]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js3);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(168, foo(42));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js3_got_interpreted);
+  assertEquals(168, foo(42));
+  assertTrue(sum_js3_got_interpreted);
+  assertOptimized(foo);
+})();
