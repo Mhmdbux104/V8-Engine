@@ -1071,8 +1071,9 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
           CompilationSubject(closure, broker_->isolate(), zone()))),
       arguments_(zone()) {
   closure_hints_.AddConstant(closure, zone(), broker_);
-  JSFunctionRef(broker, closure).Serialize();
-  JSFunctionRef(broker, closure).SerializeCodeAndFeedback();
+  JSFunctionRef closure_ref = MakeRef(broker, closure);
+  closure_ref.Serialize();
+  closure_ref.SerializeCodeAndFeedback();
 
   TRACE_BROKER(broker_, "Hints for <closure>: " << closure_hints_);
   TRACE_BROKER(broker_, "Initial environment:\n" << *environment_);
@@ -1099,8 +1100,9 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
     closure_hints_.AddConstant(closure, zone(), broker);
-    JSFunctionRef(broker, closure).Serialize();
-    JSFunctionRef(broker, closure).SerializeCodeAndFeedback();
+    JSFunctionRef closure_ref = MakeRef(broker, closure);
+    closure_ref.Serialize();
+    closure_ref.SerializeCodeAndFeedback();
   } else {
     closure_hints_.AddVirtualClosure(function.virtual_closure(), zone(),
                                      broker);
@@ -1342,7 +1344,7 @@ void SerializerForBackgroundCompilation::VisitGetIterator(
   FeedbackSlot call_slot = iterator->GetSlotOperand(2);
 
   Handle<Name> name = broker()->isolate()->factory()->iterator_symbol();
-  ProcessNamedPropertyAccess(receiver, NameRef(broker(), name), load_slot,
+  ProcessNamedPropertyAccess(receiver, MakeRef(broker(), name), load_slot,
                              AccessMode::kLoad);
   if (environment()->IsDead()) return;
 
@@ -1360,8 +1362,8 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
   for (auto constant : environment()->accumulator_hints().constants()) {
     // For JSNativeContextSpecialization::ReduceJSGetSuperConstructor.
     if (!constant->IsJSFunction()) continue;
-    MapRef map(broker(),
-               handle(HeapObject::cast(*constant).map(), broker()->isolate()));
+    MapRef map = MakeRef(broker(), handle(HeapObject::cast(*constant).map(),
+                                          broker()->isolate()));
     map.SerializePrototype();
     ObjectRef proto = map.prototype();
     if (proto.IsHeapObject() && proto.AsHeapObject().map().is_constructor()) {
@@ -1511,12 +1513,12 @@ void SerializerForBackgroundCompilation::VisitInvokeIntrinsic(
     case Runtime::kInlineGetImportMetaObject: {
       Hints const& context_hints = environment()->current_context_hints();
       for (auto x : context_hints.constants()) {
-        ContextRef(broker(), x)
+        MakeRef(broker(), Handle<Context>::cast(x))
             .GetModule(SerializationPolicy::kSerializeIfNeeded)
             .Serialize();
       }
       for (auto x : context_hints.virtual_contexts()) {
-        ContextRef(broker(), x.context)
+        MakeRef(broker(), Handle<Context>::cast(x.context))
             .GetModule(SerializationPolicy::kSerializeIfNeeded)
             .Serialize();
       }
@@ -1579,7 +1581,7 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
   for (auto x : context_hints.constants()) {
     if (x->IsContext()) {
       // Walk this context to the given depth and serialize the slot found.
-      ContextRef context_ref(broker(), x);
+      ContextRef context_ref = MakeRef(broker(), Handle<Context>::cast(x));
       size_t remaining_depth = depth;
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
@@ -1590,7 +1592,8 @@ void SerializerForBackgroundCompilation::ProcessContextAccess(
   }
   for (auto x : context_hints.virtual_contexts()) {
     if (x.distance <= static_cast<unsigned int>(depth)) {
-      ContextRef context_ref(broker(), x.context);
+      ContextRef context_ref =
+          MakeRef(broker(), Handle<Context>::cast(x.context));
       size_t remaining_depth = depth - x.distance;
       context_ref = context_ref.previous(
           &remaining_depth, SerializationPolicy::kSerializeIfNeeded);
@@ -1722,7 +1725,7 @@ void SerializerForBackgroundCompilation::VisitCreateRegExpLiteral(
     BytecodeArrayIterator* iterator) {
   Handle<String> constant_pattern = Handle<String>::cast(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
-  StringRef description(broker(), constant_pattern);
+  MakeRef(broker(), constant_pattern);
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
   broker()->ProcessFeedbackForRegExpLiteral(source);
@@ -1734,8 +1737,7 @@ void SerializerForBackgroundCompilation::VisitCreateArrayLiteral(
   Handle<ArrayBoilerplateDescription> array_boilerplate_description =
       Handle<ArrayBoilerplateDescription>::cast(
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
-  ArrayBoilerplateDescriptionRef description(broker(),
-                                             array_boilerplate_description);
+  MakeRef(broker(), array_boilerplate_description);
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
   broker()->ProcessFeedbackForArrayOrObjectLiteral(source);
@@ -1755,7 +1757,7 @@ void SerializerForBackgroundCompilation::VisitCreateObjectLiteral(
   Handle<ObjectBoilerplateDescription> constant_properties =
       Handle<ObjectBoilerplateDescription>::cast(
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
-  ObjectBoilerplateDescriptionRef description(broker(), constant_properties);
+  MakeRef(broker(), constant_properties);
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   FeedbackSource source(feedback_vector(), slot);
   broker()->ProcessFeedbackForArrayOrObjectLiteral(source);
@@ -1836,9 +1838,9 @@ void SerializerForBackgroundCompilation::VisitCreateClosure(
       iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   Handle<FeedbackCell> feedback_cell =
       feedback_vector()->GetClosureFeedbackCell(iterator->GetIndexOperand(1));
-  FeedbackCellRef feedback_cell_ref(broker(), feedback_cell);
+  MakeRef(broker(), feedback_cell);
   Handle<Object> cell_value(feedback_cell->value(), broker()->isolate());
-  ObjectRef cell_value_ref(broker(), cell_value);
+  MakeRef(broker(), cell_value);
 
   Hints result_hints;
   if (cell_value->IsFeedbackVector()) {
@@ -2109,8 +2111,8 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   const HintsVector* actual_arguments = &arguments;
   HintsVector expanded_arguments(zone());
   if (callee->IsJSBoundFunction()) {
-    JSBoundFunctionRef bound_function(broker(),
-                                      Handle<JSBoundFunction>::cast(callee));
+    JSBoundFunctionRef bound_function =
+        MakeRef(broker(), Handle<JSBoundFunction>::cast(callee));
     if (!bound_function.Serialize()) return;
     callee = UnrollBoundFunction(bound_function, broker(), arguments,
                                  &expanded_arguments, zone())
@@ -2119,7 +2121,7 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   }
   if (!callee->IsJSFunction()) return;
 
-  JSFunctionRef function(broker(), Handle<JSFunction>::cast(callee));
+  JSFunctionRef function = MakeRef(broker(), Handle<JSFunction>::cast(callee));
   function.Serialize();
   Callee new_callee(function.object());
   ProcessCalleeForCallOrConstruct(new_callee, new_target, *actual_arguments,
@@ -2529,7 +2531,7 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 2) {
         for (auto constant : arguments[1].constants()) {
           if (constant->IsJSFunction()) {
-            JSFunctionRef(broker(), constant).Serialize();
+            MakeRef(broker(), Handle<JSFunction>::cast(constant)).Serialize();
           }
         }
       }
@@ -2596,7 +2598,8 @@ void SerializerForBackgroundCompilation::ProcessHintsForOrdinaryHasInstance(
     // For JSNativeContextSpecialization::ReduceJSOrdinaryHasInstance.
     if (constructor->IsHeapObject()) {
       ProcessConstantForOrdinaryHasInstance(
-          HeapObjectRef(broker(), constructor), &walk_prototypes);
+          MakeRef(broker(), Handle<HeapObject>::cast(constructor)),
+          &walk_prototypes);
     }
   }
   // For JSNativeContextSpecialization::ReduceJSHasInPrototypeChain.
@@ -2627,8 +2630,8 @@ void SerializerForBackgroundCompilation::ProcessHintsForPromiseResolve(
     Hints const& resolution_hints) {
   auto processMap = [&](Handle<Map> map) {
     broker()->GetPropertyAccessInfo(
-        MapRef(broker(), map),
-        NameRef(broker(), broker()->isolate()->factory()->then_string()),
+        MakeRef(broker(), map),
+        MakeRef(broker(), broker()->isolate()->factory()->then_string()),
         AccessMode::kLoad, dependencies(),
         SerializationPolicy::kSerializeIfNeeded);
   };
@@ -2661,14 +2664,14 @@ void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
 PropertyAccessInfo SerializerForBackgroundCompilation::ProcessMapForRegExpTest(
     MapRef map) {
   PropertyAccessInfo ai_exec = broker()->GetPropertyAccessInfo(
-      map, NameRef(broker(), broker()->isolate()->factory()->exec_string()),
+      map, MakeRef(broker(), broker()->isolate()->factory()->exec_string()),
       AccessMode::kLoad, dependencies(),
       SerializationPolicy::kSerializeIfNeeded);
 
   Handle<JSObject> holder;
   if (ai_exec.IsFastDataConstant() && ai_exec.holder().ToHandle(&holder)) {
     // The property is on the prototype chain.
-    JSObjectRef holder_ref(broker(), holder);
+    JSObjectRef holder_ref = MakeRef(broker(), holder);
     holder_ref.GetOwnFastDataProperty(ai_exec.field_representation(),
                                       ai_exec.field_index(),
                                       SerializationPolicy::kSerializeIfNeeded);
@@ -2680,14 +2683,14 @@ void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
     Hints const& regexp_hints) {
   for (auto hint : regexp_hints.constants()) {
     if (!hint->IsJSRegExp()) continue;
-    Handle<JSRegExp> regexp(Handle<JSRegExp>::cast(hint));
+    Handle<JSObject> regexp(Handle<JSObject>::cast(hint));
     Handle<Map> regexp_map(regexp->map(), broker()->isolate());
     PropertyAccessInfo ai_exec =
         ProcessMapForRegExpTest(MapRef(broker(), regexp_map));
     Handle<JSObject> holder;
     if (ai_exec.IsFastDataConstant() && !ai_exec.holder().ToHandle(&holder)) {
       // The property is on the object itself.
-      JSObjectRef holder_ref(broker(), regexp);
+      JSObjectRef holder_ref = MakeRef(broker(), regexp);
       holder_ref.GetOwnFastDataProperty(
           ai_exec.field_representation(), ai_exec.field_index(),
           SerializationPolicy::kSerializeIfNeeded);
@@ -2718,7 +2721,8 @@ void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
     Hints const& receiver_hints) {
   for (auto constant : receiver_hints.constants()) {
     if (!constant->IsJSFunction()) continue;
-    JSFunctionRef function(broker(), constant);
+    JSFunctionRef function =
+        MakeRef(broker(), Handle<JSFunction>::cast(constant));
     function.Serialize();
     ProcessMapForFunctionBind(function.map());
   }
@@ -2734,13 +2738,13 @@ void SerializerForBackgroundCompilation::ProcessHintsForObjectGetPrototype(
     Hints const& object_hints) {
   for (auto constant : object_hints.constants()) {
     if (!constant->IsHeapObject()) continue;
-    HeapObjectRef object(broker(), constant);
+    HeapObjectRef object =
+        MakeRef(broker(), Handle<HeapObject>::cast(constant));
     object.map().SerializePrototype();
   }
 
   for (auto map : object_hints.maps()) {
-    MapRef map_ref(broker(), map);
-    map_ref.SerializePrototype();
+    MakeRef(broker(), map).SerializePrototype();
   }
 }
 
@@ -2850,7 +2854,7 @@ void SerializerForBackgroundCompilation::ProcessGlobalAccess(FeedbackSlot slot,
 
 void SerializerForBackgroundCompilation::VisitLdaGlobal(
     BytecodeArrayIterator* iterator) {
-  NameRef(broker(),
+  MakeRef(broker(),
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   ProcessGlobalAccess(slot, true);
@@ -2863,15 +2867,15 @@ void SerializerForBackgroundCompilation::VisitLdaGlobalInsideTypeof(
 
 void SerializerForBackgroundCompilation::VisitLdaLookupSlot(
     BytecodeArrayIterator* iterator) {
-  ObjectRef(broker(),
-            iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  MakeRef(broker(),
+          iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   environment()->accumulator_hints() = Hints();
 }
 
 void SerializerForBackgroundCompilation::VisitLdaLookupSlotInsideTypeof(
     BytecodeArrayIterator* iterator) {
-  ObjectRef(broker(),
-            iterator->GetConstantForIndexOperand(0, broker()->isolate()));
+  MakeRef(broker(),
+          iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   environment()->accumulator_hints() = Hints();
 }
 
@@ -2906,7 +2910,7 @@ void SerializerForBackgroundCompilation::VisitLdaLookupGlobalSlotInsideTypeof(
 
 void SerializerForBackgroundCompilation::VisitStaGlobal(
     BytecodeArrayIterator* iterator) {
-  NameRef(broker(),
+  MakeRef(broker(),
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   FeedbackSlot slot = iterator->GetSlotOperand(1);
   ProcessGlobalAccess(slot, false);
@@ -2916,7 +2920,7 @@ void SerializerForBackgroundCompilation::ProcessLdaLookupContextSlot(
     BytecodeArrayIterator* iterator) {
   const int slot_index = iterator->GetIndexOperand(1);
   const int depth = iterator->GetUnsignedImmediateOperand(2);
-  NameRef(broker(),
+  MakeRef(broker(),
           iterator->GetConstantForIndexOperand(0, broker()->isolate()));
   ProcessCheckContextExtensions(depth);
   environment()->accumulator_hints() = Hints();
@@ -3016,7 +3020,8 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
        access_info.IsDictionaryProtoAccessorConstant()) &&
       !access_info.constant().is_null()) {
     if (access_info.constant()->IsJSFunction()) {
-      JSFunctionRef function(broker(), access_info.constant());
+      JSFunctionRef function =
+          MakeRef(broker(), Handle<JSFunction>::cast(access_info.constant()));
 
       if (receiver_map.has_value()) {
         // For JSCallReducer and JSInlining(Heuristic).
@@ -3043,9 +3048,9 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
         }
       }
     } else if (access_info.constant()->IsJSBoundFunction()) {
-      JSBoundFunctionRef function(broker(), access_info.constant());
-
       // For JSCallReducer::ReduceJSCall.
+      JSBoundFunctionRef function = MakeRef(
+          broker(), Handle<JSBoundFunction>::cast(access_info.constant()));
       function.Serialize();
     } else {
       FunctionTemplateInfoRef fti(broker(), broker()->CanonicalPersistentHandle(
@@ -3067,7 +3072,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
         base::Optional<JSObjectRef> holder;
         Handle<JSObject> prototype;
         if (access_info.holder().ToHandle(&prototype)) {
-          holder = JSObjectRef(broker(), prototype);
+          holder = MakeRef(broker(), prototype);
         } else {
           CHECK_IMPLIES(concrete_receiver.has_value(),
                         concrete_receiver->map().equals(*receiver_map));
@@ -3249,7 +3254,7 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
     }
     // For JSNativeContextSpecialization::ReduceJSLoadNamed.
     if (access_mode == AccessMode::kLoad && object.IsJSFunction() &&
-        feedback.name().equals(ObjectRef(
+        feedback.name().equals(MakeRef(
             broker(), broker()->isolate()->factory()->prototype_string()))) {
       JSFunctionRef function = object.AsJSFunction();
       function.Serialize();
@@ -3360,8 +3365,9 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
 void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
     BytecodeArrayIterator* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
-  NameRef name(broker(),
-               iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  NameRef name =
+      MakeRef(broker(), Handle<Name>::cast(iterator->GetConstantForIndexOperand(
+                            1, broker()->isolate())));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessNamedPropertyAccess(receiver, name, slot, AccessMode::kLoad);
 }
@@ -3369,8 +3375,9 @@ void SerializerForBackgroundCompilation::VisitLdaNamedProperty(
 void SerializerForBackgroundCompilation::VisitLdaNamedPropertyFromSuper(
     BytecodeArrayIterator* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
-  NameRef name(broker(),
-               iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  NameRef name =
+      MakeRef(broker(), Handle<Name>::cast(iterator->GetConstantForIndexOperand(
+                            1, broker()->isolate())));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessNamedSuperPropertyAccess(receiver, name, slot, AccessMode::kLoad);
 }
@@ -3379,30 +3386,32 @@ void SerializerForBackgroundCompilation::VisitLdaNamedPropertyFromSuper(
 // bytecodes.
 void SerializerForBackgroundCompilation::VisitLdaNamedPropertyNoFeedback(
     BytecodeArrayIterator* iterator) {
-  NameRef(broker(),
-          iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  MakeRef(broker(), Handle<Name>::cast(iterator->GetConstantForIndexOperand(
+                        1, broker()->isolate())));
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedProperty(
     BytecodeArrayIterator* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
-  NameRef name(broker(),
-               iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  NameRef name =
+      MakeRef(broker(), Handle<Name>::cast(iterator->GetConstantForIndexOperand(
+                            1, broker()->isolate())));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessNamedPropertyAccess(receiver, name, slot, AccessMode::kStore);
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedPropertyNoFeedback(
     BytecodeArrayIterator* iterator) {
-  NameRef(broker(),
+  MakeRef(broker(),
           iterator->GetConstantForIndexOperand(1, broker()->isolate()));
 }
 
 void SerializerForBackgroundCompilation::VisitStaNamedOwnProperty(
     BytecodeArrayIterator* iterator) {
   Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
-  NameRef name(broker(),
-               iterator->GetConstantForIndexOperand(1, broker()->isolate()));
+  NameRef name =
+      MakeRef(broker(), Handle<Name>::cast(iterator->GetConstantForIndexOperand(
+                            1, broker()->isolate())));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessNamedPropertyAccess(receiver, name, slot, AccessMode::kStoreInLiteral);
 }
@@ -3440,7 +3449,7 @@ void SerializerForBackgroundCompilation::ProcessConstantForInstanceOf(
 
   PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
       constructor_heap_object.map(),
-      NameRef(broker(), broker()->isolate()->factory()->has_instance_symbol()),
+      MakeRef(broker(), broker()->isolate()->factory()->has_instance_symbol()),
       AccessMode::kLoad, dependencies(),
       SerializationPolicy::kSerializeIfNeeded);
 
@@ -3450,8 +3459,8 @@ void SerializerForBackgroundCompilation::ProcessConstantForInstanceOf(
   } else if (access_info.IsFastDataConstant()) {
     Handle<JSObject> holder;
     bool found_on_proto = access_info.holder().ToHandle(&holder);
-    JSObjectRef holder_ref = found_on_proto ? JSObjectRef(broker(), holder)
-                                            : constructor.AsJSObject();
+    JSObjectRef holder_ref =
+        found_on_proto ? MakeRef(broker(), holder) : constructor.AsJSObject();
     base::Optional<ObjectRef> constant = holder_ref.GetOwnFastDataProperty(
         access_info.field_representation(), access_info.field_index(),
         SerializationPolicy::kSerializeIfNeeded);
