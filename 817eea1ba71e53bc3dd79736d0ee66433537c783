@@ -16,6 +16,125 @@
       "message": "Hi Jakob,\nHere is the change we discussed for HeapNumberRef.\nThanks for the look!\n--Michael\n",
       "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b215f4b_4258acaa",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "Also here HeapNumberValueDependency",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea7ed9f_8bd84507",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456ca0fa_81785b1b",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "nit: DependOnHeapNumberValue",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f61507_d614509c",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "Any reason not to keep this pure virtual and define the override in the new class?",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9641cb_eee793aa",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "value and value_as_bits are not thread-safe; we probably need relaxed reads of the two 32-bit parts of the 64-bit double field, and reconstruct the double here from that.",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de34322e_98373135",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "I wonder if we need to preserve this special case. HeapNumbers are usually not unserialized. Personally I\u0027d just keep the line 3329 below. Also I noticed the comment in L759 says \u0027we should always read from Data\u0027.",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047bcad8_8390ed97",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:26:04Z",
+      "side": 1,
+      "message": "Nice! Will you remove possibly-bg-serialized in a followup?",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
