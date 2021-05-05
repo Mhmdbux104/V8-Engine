@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "caf162b8_62c7cf1b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-05T09:29:40Z",
+      "side": 0,
+      "message": "let me do that one as well while I\u0027m at it.",
+      "parentUuid": "82d00eb5_ecada7f4",
+      "range": {
+        "startLine": 718,
+        "startChar": 5,
+        "endLine": 718,
+        "endChar": 37
+      },
+      "revId": "9b78e758af6e1eab38c6233a521257f6d5900ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f4e7ae_cd70eceb",
         "filename": "src/objects/contexts.tq",
         "patchSetId": 6
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-05T08:53:30Z",
       "side": 0,
       "message": "drive-by: didn\u0027t nico\u0027s CL fix this?",
+      "revId": "9b78e758af6e1eab38c6233a521257f6d5900ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de01e96_ae230672",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-05T09:29:40Z",
+      "side": 0,
+      "message": "oh thanks! I forgot about this.",
+      "parentUuid": "e1f4e7ae_cd70eceb",
       "revId": "9b78e758af6e1eab38c6233a521257f6d5900ab4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
