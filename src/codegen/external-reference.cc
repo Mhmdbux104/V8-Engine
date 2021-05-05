@@ -338,6 +338,9 @@ FUNCTION_REFERENCE(new_deoptimizer_function, Deoptimizer::New)
 FUNCTION_REFERENCE(compute_output_frames_function,
                    Deoptimizer::ComputeOutputFrames)
 
+FUNCTION_REFERENCE(tsan_relaxed_32bits, Deoptimizer::TSANRelaxed32Bits)
+FUNCTION_REFERENCE(tsan_relaxed_64bits, Deoptimizer::TSANRelaxed64Bits)
+
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_trunc, wasm::f32_trunc_wrapper)
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_floor, wasm::f32_floor_wrapper)
 IF_WASM(FUNCTION_REFERENCE, wasm_f32_ceil, wasm::f32_ceil_wrapper)

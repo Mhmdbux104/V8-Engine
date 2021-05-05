@@ -459,6 +459,18 @@ void Deoptimizer::ComputeOutputFrames(Deoptimizer* deoptimizer) {
   deoptimizer->DoComputeOutputFrames();
 }
 
+// Only for prototype, move to the correct place
+void Deoptimizer::TSANRelaxed32Bits(Address addr, int32_t value) {
+  base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
+                      static_cast<base::Atomic32>(value));
+}
+
+// Only for prototype, move to the correct place
+void Deoptimizer::TSANRelaxed64Bits(Address addr, int64_t value) {
+  base::Relaxed_Store(reinterpret_cast<base::Atomic64*>(addr),
+                      static_cast<base::Atomic64>(value));
+}
+
 const char* Deoptimizer::MessageFor(DeoptimizeKind kind, bool reuse_code) {
   DCHECK_IMPLIES(reuse_code, kind == DeoptimizeKind::kSoft);
   switch (kind) {

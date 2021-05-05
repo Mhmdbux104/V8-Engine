@@ -1184,6 +1184,22 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       Operand operand = i.MemoryOperand(&index);
       Register value = i.InputRegister(index);
+
+      int number_of_args = 2;
+      __ SaveRegisters(kCallerSaved);
+      __ PrepareCallCFunction(number_of_args);
+      __ leaq(arg_reg_1, operand);
+      if (COMPRESS_POINTERS_BOOL) {
+        __ movl(arg_reg_2, value);
+        __ CallCFunction(ExternalReference::tsan_relaxed_32bits(),
+                         number_of_args);
+      } else {
+        __ movq(arg_reg_2, value);
+        __ CallCFunction(ExternalReference::tsan_relaxed_64bits(),
+                         number_of_args);
+      }
+      __ RestoreRegisters(kCallerSaved);
+
       Register scratch0 = i.TempRegister(0);
       Register scratch1 = i.TempRegister(1);
       auto ool = zone()->New<OutOfLineRecordWrite>(this, object, operand, value,
