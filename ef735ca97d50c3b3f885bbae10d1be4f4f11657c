@@ -16,6 +16,57 @@
       "message": "Jakob PTAL",
       "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7eb0dcb_305ea0d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T06:04:55Z",
+      "side": 1,
+      "message": "+ishell for the map-updater part\n\nDid you consider, instead of making these fields direct-reads, simply using the bg-serialized MapData to store initial values? Then all these new mutex use-sites could be avoided.",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dae256_4c78d456",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T06:04:55Z",
+      "side": 1,
+      "message": "With single methods requiring the locked mutex, wdyt about passing in a const ref to the MapUpdaterMutexDepthScope or something to ensure that we don\u0027t forget to lock?",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225c80e3_01ebfd85",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T06:04:55Z",
+      "side": 1,
+      "message": "q: why move this / it doesn\u0027t seem to update the map or take a lock.",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
