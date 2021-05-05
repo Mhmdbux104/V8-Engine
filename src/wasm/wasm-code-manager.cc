@@ -26,6 +26,7 @@
 #include "src/wasm/compilation-environment.h"
 #include "src/wasm/function-compiler.h"
 #include "src/wasm/jump-table-assembler.h"
+#include "src/wasm/memory-protection-key.h"
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/wasm-debug.h"
 #include "src/wasm/wasm-engine.h"
@@ -1685,8 +1686,22 @@ NativeModule::~NativeModule() {
 
 WasmCodeManager::WasmCodeManager(size_t max_committed)
     : max_committed_code_space_(max_committed),
-      critical_committed_code_space_(max_committed / 2) {
+      critical_committed_code_space_(max_committed / 2),
+      memory_protection_key_(AllocateMemoryProtectionKey()) {
   DCHECK_LE(max_committed, FLAG_wasm_max_code_space * MB);
+
+  // TODO(dlehmann): Check whether any of our bots have PKU support. Fails if a
+  // bot CAN successfully allocate a pkey.
+  CHECK_EQ(kNoMemoryProtectionKey, memory_protection_key_);
+}
+
+WasmCodeManager::~WasmCodeManager() {
+  // No more committed code space.
+  DCHECK_EQ(0, total_committed_code_space_.load());
+
+  if (FLAG_wasm_memory_protection_keys) {
+    FreeMemoryProtectionKey(memory_protection_key_);
+  }
 }
 
 #if defined(V8_OS_WIN64)
