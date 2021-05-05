@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "0e5568ca857923ff179020699791c79053cca591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ee4482_bcc36277",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-05T12:25:18Z",
+      "side": 1,
+      "message": "Resize always deals with live objects so we don\u0027t need the HeapHandle here.\nI assume you wanted to keep both calls symmetric, but I\u0027d drop HeapHandle from Resize.\n(Resize can get the HeapHandle from the page so that you can still reuse the InGC method)",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "0e5568ca857923ff179020699791c79053cca591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
