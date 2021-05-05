@@ -86,6 +86,24 @@
       "parentUuid": "aaaed380_59738c51",
       "revId": "b2800073a1bed5165c44c58b5078402ee6129ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1325c9e3_ac5f6042",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-05T13:23:31Z",
+      "side": 1,
+      "message": "If we never get any overservable difference by using this operator then it\u0027s pointless having it in differential fuzzing, since we only report observable differences (and we ignore crashes/fatals).\n\nIf we do get observable differences that lead to false positives (e.g. GetOptimizationStatus) then it\u0027s even worse.",
+      "parentUuid": "a2c736bd_b5abc98c",
+      "revId": "b2800073a1bed5165c44c58b5078402ee6129ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
