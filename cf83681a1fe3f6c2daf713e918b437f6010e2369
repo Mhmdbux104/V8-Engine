@@ -16,6 +16,23 @@
       "message": "Initial patch to add a new constructor to FunctionTemplate that takes a vector of CFunction* overloads.\n\nThe next thing to do is to store all the overloads in FunctionTemplateInfo? Currently FunctionTemplateInfo is defined in Torque with:\n  c_function: Foreign|Zero;\n  c_signature: Foreign|Zero;\nand c_signature points to the CFunction object, which must outlive the function template.\n\nTo handle overloads we could instead have:\n  c_functions: FixedArray|Zero;\n  c_signatures: FixedArray|Zero;\ntwo FixedArray of the same that contain {Foreign} objects. Or maybe:\n  c_functions: Foreign|FixedArray|Zero;\n  c_signatures: Foreign|FixedArray|Zero;",
       "revId": "cf83681a1fe3f6c2daf713e918b437f6010e2369",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dfb5167_87b46f7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-05T08:28:04Z",
+      "side": 1,
+      "message": "Thanks, Paolo, this looks like a good first step! Non-owner LGTM from me.\n\nJust to let you know, because of the \"wip\" status of the CL, none of the reviewers got an email about it (I saw it accidentally when looking at my dashboard), so in case you would want to submit it as it is now, please click the \"Mark as active\" button to make sure Georg and Austin see it too.",
+      "revId": "cf83681a1fe3f6c2daf713e918b437f6010e2369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
