@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "d9fcceca4b6016eef61278e5dc3df85846ee850e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003cdd83_04408621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T11:28:49Z",
+      "side": 1,
+      "message": "lgtm from my side but I\u0027m not an owner of src/compiler/",
+      "revId": "d9fcceca4b6016eef61278e5dc3df85846ee850e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e31b0919_ea701c4d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T11:28:49Z",
+      "side": 1,
+      "message": "Maybe it makes sense to wrap the above code to OutOfLineRecordWrite::GenerateInline() part or something just to ensure that we\u0027ll keep both inlined and outlined parts in sync.",
+      "revId": "d9fcceca4b6016eef61278e5dc3df85846ee850e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
