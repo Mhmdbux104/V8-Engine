@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2df9fd7b_8a19f669",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "Now finally I get it, I think! :) So, the idea of retrieving array length and elements_kind from the MapInference was wrong. Instead I should retrieve it from the FeedbackVector of the arguments_list node. And I should add deopt checks to validate the arguments_list at runtime.\n\nI have a problem, though. If I use this code to retrieve {array_length} and {elements_kind} from the feedback:\n\n\n    const FeedbackSource\u0026 array_feedback \u003d args_params.feedback();\n    const ProcessedFeedback\u0026 feedback \u003d\n        broker()-\u003eGetFeedbackForArrayOrObjectLiteral(array_feedback);\n    if (feedback.IsInsufficient()) {\n      return NoChange();\n    }\n\n    const LiteralFeedback\u0026 literal_feedback \u003d feedback.AsLiteral();\n    Handle\u003cAllocationSite\u003e site \u003d literal_feedback.value().object();\n    DCHECK(site-\u003eboilerplate().IsJSArray());\n\n    Isolate* isolate \u003d site-\u003eGetIsolate();\n    Handle\u003cJSArray\u003e boilerplate(JSArray::cast(site-\u003eboilerplate()), isolate);\n    elements_kind \u003d boilerplate-\u003eGetElementsKind();\n    CHECK(boilerplate-\u003elength().ToArrayLength(\u0026array_length));\n\n\nit works, but the compilation fails later in JSCreateLowering when reducing the JSCreateLiteralArray node. The error is strange: in JSCreateLowering::ReduceJSCreateLiteralArrayOrObject the call to AllocationSiteRef::boilerplate fails:\n\nbase::Optional\u003cJSObjectRef\u003e AllocationSiteRef::boilerplate() const {\n  if (data_-\u003eshould_access_heap()) {\n    return JSObjectRef(broker(), broker()-\u003eCanonicalPersistentHandle(\n                                     object()-\u003eboilerplate(kAcquireLoad)));\n  }\n  ObjectData* boilerplate \u003d data()-\u003eAsAllocationSite()-\u003eboilerplate();\n  if (boilerplate) {\n    return JSObjectRef(broker(), boilerplate);\n  } else {\n    return base::nullopt;\n  }\n}\n\nBefore this change (using MapInference) data_-\u003eshould_access_heap() returned false because AllocationSiteRef::kind_ is kSerializedHeapObject, but now it returns true because kind_ is kUnserializedHeapObject and the ObjectRef constructor fails to get the data from the broker; CreateDataFunctor\u003c\u003e() fails because broker-\u003emode() is kSerialized. This mismatch is caused by the call to:\n\n   const ProcessedFeedback\u0026 feedback \u003d\n        broker()-\u003eGetFeedbackForArrayOrObjectLiteral(array_feedback);\n\nWhat I am doing wrong?",
+      "parentUuid": "93ba35fb_84d04c6d",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70455668_6523c9ad",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-04T09:15:08Z",
       "side": 1,
       "message": "Note that the length in the CreateLiteralParams only matches the actual length of the array if you insist on effect \u003d\u003d arguments_list, which you probably don\u0027t want since it would rule out e.g. [1,2,x].",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb50af7e_7de5452b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "Not sure I have understood the \"effect \u003d\u003d arguments_list\" part and why the actual length would be different.",
+      "parentUuid": "70455668_6523c9ad",
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd507bdc_d4048e5d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d569f68_c0aaa795",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2960e086_f1f0117d",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-04T09:15:08Z",
       "side": 1,
       "message": "This is the wrong load for double elements (DoubleFixedArray).",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b984a73e_a8c5b74d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "I am missing some context here; this seems to work for PACKED_DOUBLE_ELEMENTS",
+      "parentUuid": "2960e086_f1f0117d",
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -123,6 +195,30 @@
       "side": 1,
       "message": "There\u0027s a standard solution for this but I don\u0027t remember it. Can you try adding --no-always-opt to the Flags line?",
       "parentUuid": "195f4aeb_dda4b56c",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 38
+      },
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ddcf637_382bf41a",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "This causes an error:\nFlag --no-always-opt is incompatible with --stress-opt.",
+      "parentUuid": "37e2cb97_df781ce5",
       "range": {
         "startLine": 25,
         "startChar": 2,

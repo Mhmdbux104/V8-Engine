@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b100b0_3d777fb6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3957,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T08:07:24Z",
+      "side": 1,
+      "message": "This is the initial code to retrieve the array length and elements_kind from the feedback vector. With this code I could remove the code above that relies on MapInference.\nHowever, the call to broker()-\u003eGetFeedbackForArrayOrObjectLiteral(array_feedback) somehow causes JSCreateLowering::ReduceJSCreateLiteralArrayOrObject for the args_list node to fail, with an error in CreateDataFunctor\u003c...\u003e().",
+      "range": {
+        "startLine": 3942,
+        "startChar": 0,
+        "endLine": 3957,
+        "endChar": 0
+      },
+      "revId": "51e3b42860197b3c5e6dc2bfba5940edc7a9670c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
