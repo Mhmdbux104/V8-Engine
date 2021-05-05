@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86865be7_96aeb182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "second round",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3799b98_37ccb5bc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "At this point the kRootRegister still contains the isolate_root value, so kUnavailable is actually kInRootRegister.",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ea8e8b1_f33f41b2",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "Given that this is actually kInRootRegister ...",
+      "range": {
+        "startLine": 378,
+        "startChar": 50,
+        "endLine": 378,
+        "endChar": 62
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fcca4b_f9e07ecb",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "Please move this out of the if - it applies to both cases.",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fc0805_2bd56983",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "... I think you can simplify this to just:\n  DCHECK(root_array_available_);\n  movq(scratch,\n       Operand(kRootRegister, Isolate::external_pointer_table_offset() +\n                                  Internals::kExternalPointerTableBufferOffset));",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f29b3b_829a2bc1",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "kInRootRegister",
+      "range": {
+        "startLine": 595,
+        "startChar": 55,
+        "endLine": 595,
+        "endChar": 67
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b7c678_a99e993e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "Please move this to IsolateData similar to builtins_table_offset().",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23e5d14c_7a2c76e3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T14:41:38Z",
+      "side": 1,
+      "message": "TurboAssembler to minimize confusion.",
+      "range": {
+        "startLine": 5699,
+        "startChar": 8,
+        "endLine": 5699,
+        "endChar": 24
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
