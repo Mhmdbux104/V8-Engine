@@ -33,6 +33,57 @@
       "message": "Nice work! LGTM with a few final comments.",
       "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6832dbf8_036bd814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-05T23:53:07Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327224f5_08d9f1fd",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3294,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-05T23:53:07Z",
+      "side": 1,
+      "message": "a e s t h e t i c",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75705987_ad7687db",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-05T23:53:07Z",
+      "side": 1,
+      "message": "Nit: G r o w a b l e S h a r e d A r r a y B u f f e r",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
