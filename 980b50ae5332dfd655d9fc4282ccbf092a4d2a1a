@@ -126,6 +126,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dafb802_5811d66c",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Adding AlignUp.",
+      "parentUuid": "90000e23_895b3374",
+      "range": {
+        "startLine": 40,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f165ff2f_e1129fbc",
@@ -173,6 +197,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eea9589_f11f9630",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Awesome catch! Done. (Added a test for this too.)",
+      "parentUuid": "5fe8bcf9_681d040b",
+      "range": {
+        "startLine": 391,
+        "startChar": 37,
+        "endLine": 391,
+        "endChar": 54
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "018ba1e0_453bea37",
@@ -186,6 +234,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "Nit: HostResizeArrayBuffer is the Wasm integration point, I\u0027d add a TODO: here with that effect. The ResizeInPlace call can be considered part of the default implementation.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12a0898_f5f5e200",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "018ba1e0_453bea37",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -213,6 +279,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406b9639_53e5bafb",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69b245af_df416e8d",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 52
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c89fa41_a451ff9a",
@@ -226,6 +316,24 @@
       "writtenOn": "2021-04-28T17:08:27Z",
       "side": 1,
       "message": "As discussed off-line this complex condition will probably become a boolean value computation that\u0027ll be passed to GetDerivedMap.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc98cc6_25fdad77",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "The condition didn\u0027t get any simpler; here I could change isLengthTracking to not already include \"IsResizableArrayBuffer(buffer) \u0026\u0026\", but I\u0027ll anyway need it below for setting the length tracking bit (only want it to be set for rab / gsab).\n\nAlso I added the macro GetDerivedRabGsabMap on Torque side (didn\u0027t seem meaningful to unify it with Torque\u0027s GetDerivedMap). Added the bool param to the GetDerivedMap runtime call.",
+      "parentUuid": "0c89fa41_a451ff9a",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -247,6 +355,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69b3e31_f3dc6086",
+        "filename": "src/builtins/typed-array-createtypedarray.tq",
+        "patchSetId": 17
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "As discussed, did the slow version (create unique map for each instance, when dealing with subclassing) + added tests.",
+      "parentUuid": "5f0b95de_54a9ee6b",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b81b72de_db2bdeaa",
@@ -260,6 +386,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "Comment nit: ES #sec-integerindexedobjectlength",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74642908_78e6240a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13662,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b81b72de_db2bdeaa",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -287,6 +431,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4efbe2c_b380a22f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13716,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc63e780_fc9439eb",
+      "range": {
+        "startLine": 13716,
+        "startChar": 71,
+        "endLine": 13716,
+        "endChar": 74
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd9d1ddf_b6c1278a",
@@ -304,6 +472,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873b1e31_9a207d88",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13731,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd9d1ddf_b6c1278a",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff1e1320_a7026bbc",
@@ -317,6 +503,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "I love this switch.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7761920_4a9ec650",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 13777,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ff1e1320_a7026bbc",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -368,6 +572,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c95462_369bb638",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2675,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done.\n\nThis is only exercised via the API so this was not caught by the tests.",
+      "parentUuid": "5f7a4299_c321b7e3",
+      "range": {
+        "startLine": 2675,
+        "startChar": 6,
+        "endLine": 2675,
+        "endChar": 49
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d97c4a4_c4272ccf",
@@ -381,6 +609,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "The implementation here is chef\u0027s kiss in terms of readability.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d76d74_5552dfa6",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 2246,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d97c4a4_c4272ccf",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -432,6 +678,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd0a655_8ac27202",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3289,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done. Kept the global ctors in this CL. Main reason is that I want to have a somewhat revertable CL for making them non-global, in case the decision is reverted. :P",
+      "parentUuid": "c9ee1167_ca9406eb",
+      "range": {
+        "startLine": 3289,
+        "startChar": 8,
+        "endLine": 3289,
+        "endChar": 28
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b244e884_79db31e1",
@@ -445,6 +715,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "Wasm memory is meant to be resizable (it can grow on the wasm side, certainly), but the integration should certainly be done in a follow up CL. A TODO comment would be good.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da62165e_23e2f599",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Added TODO.",
+      "parentUuid": "b244e884_79db31e1",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -472,6 +760,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e698d3ab_b9cc5813",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done (without the ! for free_on_destruct though)",
+      "parentUuid": "4c90eec6_567c28ee",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 19
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42061c56_44bd2654",
@@ -485,6 +797,30 @@
       "writtenOn": "2021-04-21T12:42:10Z",
       "side": 1,
       "message": "Suggestion: move lines 347-350 here, then you can drop the CHECK_LE without loss of safety.",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 376,
+        "endChar": 74
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455c88d6_7dcdd811",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Removed this CHECK, it was unnecessary. I think it\u0027s clearer to keep those lines where they are (checking pre-condition like things in the beginning).",
+      "parentUuid": "42061c56_44bd2654",
       "range": {
         "startLine": 376,
         "startChar": 2,
@@ -592,6 +928,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b872d80e_8e58a7e5",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Added a comment: \n// compare_exchange_weak updates old_byte_length.\n(Since it\u0027s confusing.)\n\nThe spec allows throwing when grow(small) races with grow(large) and the former finishes first, but this implementation is also spec-compliant and imo makes sense to not fail in that case. Added a comment about that too.\n\nKept seq_cst.",
+      "parentUuid": "c713847b_fa5a3afa",
+      "range": {
+        "startLine": 628,
+        "startChar": 9,
+        "endLine": 628,
+        "endChar": 24
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "48ec1158_8ff1e3b9",
         "filename": "src/objects/backing-store.h",
         "patchSetId": 17
@@ -660,6 +1020,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b5773ae_23ea4ead",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94bea730_0703867d",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 179,
+        "endChar": 10
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d626a4a_49f456fd",
@@ -673,6 +1057,30 @@
       "writtenOn": "2021-04-21T12:42:10Z",
       "side": 1,
       "message": "nit: weird indentation (did clang-format produce this?)",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 6
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bae1ce5_c028c537",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Yeah, clang-format does this. If I try to format differently, it formats back to this. Adding empty lines doesn\u0027t help.",
+      "parentUuid": "2d626a4a_49f456fd",
       "range": {
         "startLine": 104,
         "startChar": 2,
@@ -706,6 +1114,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6e5c35_3d74a5ec",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "288c9b3e_220f5afd",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0082f1_2d08d273",
@@ -719,6 +1151,30 @@
       "writtenOn": "2021-04-21T12:42:10Z",
       "side": 1,
       "message": "I guess this can\u0027t overflow because we wouldn\u0027t have been able to allocate the array otherwise? Maybe add a comment to document this reasoning.",
+      "range": {
+        "startLine": 214,
+        "startChar": 8,
+        "endLine": 214,
+        "endChar": 53
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db3a63b9_a2fcf051",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0082f1_2d08d273",
       "range": {
         "startLine": 214,
         "startChar": 8,
@@ -746,6 +1202,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c8f783_4550233f",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d4c0b11_0663f926",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c82d8c6_4d1e48ae",
@@ -763,6 +1237,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82f5d229_b36332ae",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Offline discussion:\n- We\u0027d need to load data from a bunch of C++ objects, including std::shared_ptr whose layout we don\u0027t own.\n- Suggesting a solution where we cache the \"last seen length\" in JSArrayBuffer and do the length check against it when doing indexed access. Only when the length check fails, we go and read the ground truth length from BackingStore.\n- That will be looked into as a follow up, leaving this code as is.",
+      "parentUuid": "7c82d8c6_4d1e48ae",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752a9e4b_90076020",
@@ -776,6 +1268,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "I see that this function is used for bounds checking, in which case seq_cst is stronger than needed. The spec only requires seq_cst for explicit accesses to .length, .byteLength, resizes, and grows. Bounds checking can be relaxed reads for speed.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8af8db_86b584a5",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Ditto; the cache length should solve that problem too and eliminate the need of distinguishing between memory access modes in the fast path.",
+      "parentUuid": "752a9e4b_90076020",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -817,6 +1327,30 @@
       "side": 1,
       "message": "I think this should have the same logic as above, except using the GetLength() method.",
       "parentUuid": "318859ce_758ad0c4",
+      "range": {
+        "startLine": 4233,
+        "startChar": 8,
+        "endLine": 4233,
+        "endChar": 22
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35608a3_870e2fd1",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4233,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Yea it should\u0027ve been. But implemented it here anyway, even though it\u0027s not hit by the current tests.",
+      "parentUuid": "2806ac87_446b34e6",
       "range": {
         "startLine": 4233,
         "startChar": 8,
@@ -874,6 +1408,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a66a44_e75ec1e5",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b28751ef_17a965c9",
+      "range": {
+        "startLine": 227,
+        "startChar": 10,
+        "endLine": 227,
+        "endChar": 31
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986efef6_50948b69",
@@ -891,6 +1449,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "facf72e6_7338630b",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986efef6_50948b69",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40f2a6da_ce38023c",
@@ -904,6 +1480,30 @@
       "writtenOn": "2021-04-21T17:48:09Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 358,
+        "startChar": 80,
+        "endLine": 358,
+        "endChar": 83
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce0bea9_5e5a1081",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f2a6da_ce38023c",
       "range": {
         "startLine": 358,
         "startChar": 80,
@@ -937,6 +1537,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ba3a61_2d4b48d7",
+        "filename": "test/mjsunit/resizablearraybuffer-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b781fd_6be2e5eb",
+      "range": {
+        "startLine": 360,
+        "startChar": 7,
+        "endLine": 360,
+        "endChar": 11
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "750de2e4_9aa01ebf",
@@ -954,6 +1578,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1ab35b_470c4cba",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "750de2e4_9aa01ebf",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "503bd648_7eddd316",
@@ -967,6 +1609,30 @@
       "writtenOn": "2021-04-21T17:48:09Z",
       "side": 1,
       "message": "`let ctor` to avoid creating a global property. (Again many times below, also in the other tests.) Maybe add \"use strict;\" at the top to find all occurrences?",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f377d14_c52d167d",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503bd648_7eddd316",
       "range": {
         "startLine": 24,
         "startChar": 7,
@@ -1000,6 +1666,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c3e7c5c_df27ec48",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Added loops in a bunch of places (but not in places which were already looping over the length).",
+      "parentUuid": "795da354_fa28dbcc",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 34
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a272b2_f631d791",
@@ -1013,6 +1703,30 @@
       "writtenOn": "2021-04-21T17:48:09Z",
       "side": 1,
       "message": "What is this comment trying to tell me? What would be an abnormal write?",
+      "range": {
+        "startLine": 248,
+        "startChar": 2,
+        "endLine": 248,
+        "endChar": 17
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9c02bf_c06dddbd",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Replaced with \"within bounds\"",
+      "parentUuid": "22a272b2_f631d791",
       "range": {
         "startLine": 248,
         "startChar": 2,
@@ -1040,6 +1754,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51cd168_ba443ee6",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e340dba_648f230b",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d4ea905_f2341e46",
@@ -1053,6 +1785,24 @@
       "writtenOn": "2021-04-23T02:09:21Z",
       "side": 1,
       "message": "Should add a key enumeration test to hit the UNREACHABLE() in HasEnumerableElements above.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d2c218_75991c9f",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d4ea905_f2341e46",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1080,6 +1830,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21422ac9_19d20116",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22a947eb_c1144802",
+      "range": {
+        "startLine": 79,
+        "startChar": 80,
+        "endLine": 79,
+        "endChar": 91
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a61fe48_6dfe0db1",
@@ -1097,6 +1871,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb7c6e1_402c455d",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a61fe48_6dfe0db1",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "765cb553_d665fedd",
@@ -1110,6 +1902,24 @@
       "writtenOn": "2021-04-23T21:29:14Z",
       "side": 1,
       "message": "These should be for (let too.",
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "915d1d32_74546c50",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765cb553_d665fedd",
       "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1137,6 +1947,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9407218_e418fd22",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "I can make it 19 :)",
+      "parentUuid": "496f4f25_1e6f8032",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 15
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51504d29_3d4ac654",
@@ -1150,6 +1984,30 @@
       "writtenOn": "2021-04-21T17:48:09Z",
       "side": 1,
       "message": "maybe include explanation: \"if the RAB isn\u0027t large enough to fit the entire TypedArray, then the latter\u0027s length is treated as 0.\"",
+      "range": {
+        "startLine": 335,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 13
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e52e68_f2619b8c",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51504d29_3d4ac654",
       "range": {
         "startLine": 335,
         "startChar": 2,
@@ -1197,6 +2055,30 @@
       "side": 1,
       "message": "I think we discussed this in chat, but confirming here that shrinking then regrowing *should* zero.",
       "parentUuid": "d994fc19_67ff7df1",
+      "range": {
+        "startLine": 419,
+        "startChar": 15,
+        "endLine": 419,
+        "endChar": 16
+      },
+      "revId": "980b50ae5332dfd655d9fc4282ccbf092a4d2a1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c30ca06_c8547897",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-05T15:44:06Z",
+      "side": 1,
+      "message": "Fixed the impl bug and updated the tests accordingly",
+      "parentUuid": "e3edc908_296c3963",
       "range": {
         "startLine": 419,
         "startChar": 15,
