@@ -161,6 +161,12 @@ constexpr inline bool IsPowerOfTwo(T value) {
   return value > 0 && (value & (value - 1)) == 0;
 }
 
+// Round up |size| to a multiple of alignment, which must be a power of two.
+inline size_t AlignUp(size_t size, size_t alignment) {
+  DCHECK(IsPowerOfTwo(alignment));
+  return (size + alignment - 1) & ~(alignment - 1);
+}
+
 // Identical to {CountTrailingZeros}, but only works for powers of 2.
 template <typename T,
           typename = typename std::enable_if<std::is_integral<T>::value>::type>
