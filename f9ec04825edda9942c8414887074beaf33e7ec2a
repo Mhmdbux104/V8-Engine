@@ -16,6 +16,23 @@
       "message": "Hi again.\n\nMore Python 3 compatibility changes, as a follow-up to https://chromium-review.googlesource.com/c/v8/v8/+/2848488/1 .\n\nStill trying to un-block NodeJS\u0027s CI from switching totally to Python 3, although this change set does not quite do it. I thought I would submit what I have for now, as the remaining fixes seem trickier and could take a lot more time to do.\n\nBest Regards.",
       "revId": "f9ec04825edda9942c8414887074beaf33e7ec2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04276a74_fda13e1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-05T07:41:56Z",
+      "side": 1,
+      "message": "THanks a lot!",
+      "revId": "f9ec04825edda9942c8414887074beaf33e7ec2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
