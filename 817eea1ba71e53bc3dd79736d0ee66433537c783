@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94077cd0_989d1ff6",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b215f4b_4258acaa",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea7ed9f_8bd84507",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-05T08:26:04Z",
       "side": 1,
       "message": "nit: const",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "425fc121_ff1a85e4",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea7ed9f_8bd84507",
       "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11844441_5b61fea2",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "456ca0fa_81785b1b",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f61507_d614509c",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-05-05T08:26:04Z",
       "side": 1,
       "message": "Any reason not to keep this pure virtual and define the override in the new class?",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac072362_10fe12c2",
+        "filename": "src/compiler/compilation-dependency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Naw, I can do that.",
+      "parentUuid": "c6f61507_d614509c",
       "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2262f2b_5fed52fd",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Right on. I won\u0027t reconstruct the double, because signalling nans are altered (the bits are different), I\u0027ll just store the bits. I\u0027ll load them as 32bit relaxed non-atomic loads to avoid undefined behavior. I\u0027ll also make sure to initialize value_ from those self-same bits.",
+      "parentUuid": "9d9641cb_eee793aa",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de34322e_98373135",
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79392854_bbf3d150",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3324,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "I carved HeapNumbers out of the read only heap predicate, and so only kUnserializedHeapObject remains. We\u0027ll eventually remove that later, hopefully.",
+      "parentUuid": "de34322e_98373135",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047bcad8_8390ed97",
@@ -133,6 +241,24 @@
       "writtenOn": "2021-05-05T08:26:04Z",
       "side": 1,
       "message": "Nice! Will you remove possibly-bg-serialized in a followup?",
+      "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da0bb7f_fa886015",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-05T16:28:50Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll make that right away (https://chromium-review.googlesource.com/c/v8/v8/+/2875209)",
+      "parentUuid": "047bcad8_8390ed97",
       "revId": "817eea1ba71e53bc3dd79736d0ee66433537c783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
