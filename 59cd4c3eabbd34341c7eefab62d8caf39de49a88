@@ -68,6 +68,24 @@
       "message": "lgtm",
       "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0d255d_9ee5f0f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T09:46:21Z",
+      "side": 1,
+      "message": "It\u0027s fine but is there a good reason? They\u0027re the only exception to the rule of having runtime functions in src/runtime/runtime-foo.cc. (This discussion is not directly related to this CL ofc.)",
+      "parentUuid": "6ff21a33_494324ff",
+      "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
