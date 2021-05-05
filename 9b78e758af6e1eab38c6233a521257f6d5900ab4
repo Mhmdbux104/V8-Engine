@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82d00eb5_ecada7f4",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-05T08:54:12Z",
+      "side": 0,
+      "message": "if you also moved StaModuleVariable, we could get rid of StoreTaggedFieldWithWriteBarrier in baseline assembler entirely.",
+      "range": {
+        "startLine": 718,
+        "startChar": 5,
+        "endLine": 718,
+        "endChar": 37
+      },
+      "revId": "9b78e758af6e1eab38c6233a521257f6d5900ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f4e7ae_cd70eceb",
         "filename": "src/objects/contexts.tq",
         "patchSetId": 6
