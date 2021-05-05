@@ -16,6 +16,23 @@
       "message": "I think I finally fixed this asan issue.\nRebased to include your CanBeAsserted.",
       "revId": "b2800073a1bed5165c44c58b5078402ee6129ccb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebf501ce_cda94221",
+        "filename": "src/runtime/runtime.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-05T07:07:58Z",
+      "side": 1,
+      "message": "It sounds like this should be together with kHeapObjectVerify. E.g. what does this function cause? A crash/dcheck error? In this case it\u0027s better below, because we ignore those in differential fuzzing.\n\nIf using the function shortcuts any code like kOptimizeFunctionOnNextCall and leads to more coverage that then can cause observable differences, then it\u0027d belong here.",
+      "revId": "b2800073a1bed5165c44c58b5078402ee6129ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
