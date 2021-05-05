@@ -212,6 +212,59 @@
       "message": "sounds good to me.",
       "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "058b2438_8bcdf27e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-05T19:28:08Z",
+      "side": 1,
+      "message": "Sorry, but this is not worth the time spent on this.",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac9800b_7f8e80b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-05T19:28:08Z",
+      "side": 1,
+      "message": "\u003e We are not talking here about the trap handler dictating what is in base/macros.h. \n\u003e We are just talking about this CL. This CL is purely cosmetic. Neither will it make the code compile faster, nor will it make it more discoverable.\n\nIt does trim down a file that\u0027s included transitively in almost all other files.\n\nIt does move an ASAN-specific macro out from a catch-all file into an ASAN-specific file, which would have made it easier to discover for me.\n\n\u003e So for a purely cosmetic CL you want to change a file, protected even by a DEPS file, where we were told to avoid changes as much as possible.\n\u003e \n\u003e If you insist on this CL, I will LGTM it, because as you say, most likely it will not have any effect on the trap handler, and because I don\u0027t care enough about it. I still think we should not land this CL.",
+      "parentUuid": "d76f749a_cef9e72f",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f8a7ef_fe0167ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-05T19:28:08Z",
+      "side": 1,
+      "message": "Doesn\u0027t work as trap-handler.h wants other macros from src/base/macros.h (e.g. V8_EXPORT_PRIVATE)",
+      "parentUuid": "fe8c6b36_79620e97",
+      "revId": "e90fe4ef0abcb6897fece5fa5b02fb08f47ef05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
