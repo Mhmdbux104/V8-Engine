@@ -65,7 +65,9 @@ class CodeRange final : public VirtualMemoryCage {
  public:
   V8_EXPORT_PRIVATE ~CodeRange();
 
-  uint8_t* embedded_blob_code_copy() const { return embedded_blob_code_copy_; }
+  uint8_t* embedded_blob_code_copy() const {
+    return embedded_blob_code_copy_.load(std::memory_order_relaxed);
+  }
 
   bool InitReservation(v8::PageAllocator* page_allocator, size_t requested);
 
@@ -96,7 +98,11 @@ class CodeRange final : public VirtualMemoryCage {
  private:
   // Used when short builtin calls are enabled, where embedded builtins are
   // copied into the CodeRange so calls can be nearer.
-  uint8_t* embedded_blob_code_copy_ = nullptr;
+  std::atomic<uint8_t*> embedded_blob_code_copy_{nullptr};
+
+  // When sharing a CodeRange among Isolates, calls to RemapEmbeddedBuiltins may
+  // race during Isolate::Init.
+  base::Mutex remap_embedded_builtins_mutex_;
 };
 
 }  // namespace internal
