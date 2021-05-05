@@ -16,6 +16,23 @@
       "message": "PTAL WDYT?\n\nI don\u0027t think the macros add much here and make it hard to navigate :/ ",
       "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba2f2d6_8a15e39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:47:38Z",
+      "side": 1,
+      "message": "+1 I\u0027d even propose going one step further and making ic/ builtins/runtime functions more standard:\n\n- move builtin code into builtins/\n- move runtime code into runtime/",
+      "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
