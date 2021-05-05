@@ -39,6 +39,30 @@
       },
       "revId": "e28ebc38473ec4ddc126b32ac2c5b43d84cd1755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22845208_9871cdd6",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-05-05T08:57:32Z",
+      "side": 1,
+      "message": "That would work too, this is just more consistent with the slot_for_const_range map which also uses the TopLevelLiveRange* as the key.",
+      "parentUuid": "ce5f6e16_471da820",
+      "range": {
+        "startLine": 1735,
+        "startChar": 13,
+        "endLine": 1735,
+        "endChar": 31
+      },
+      "revId": "e28ebc38473ec4ddc126b32ac2c5b43d84cd1755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
