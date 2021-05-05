@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9241721_5d8a6475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "Drive-by comments, I hope we can make this simpler/clearer in CSA.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f2dc43_78449d11",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "I\u0027d suggest you refactor to remove OuterAllocate, and instead have a helper functions that gives you the correct size to pass into InnerAllocate.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1eb173b_98b9bd13",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3997,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "This is a bit misleading since we look at runtime flags, but this code only runs at compile-time. Do we have any compile-time macros we could inspect instead?",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7075dd_4081cd99",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4001,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "The double-negation is hard to read, please change to \u0027inline_allocation\u0027.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00637d3_ad69ef9a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "Early returns are not a common CSA pattern. Consider refactoring to avoid them.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16272a52_89c5a7f7",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T07:03:21Z",
+      "side": 1,
+      "message": "What\u0027s the -1? Please try to avoid that / make it more readable.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
