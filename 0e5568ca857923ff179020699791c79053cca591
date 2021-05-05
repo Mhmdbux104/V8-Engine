@@ -39,6 +39,30 @@
       },
       "revId": "0e5568ca857923ff179020699791c79053cca591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "045d8cc0_420aecea",
+        "filename": "include/cppgc/explicit-management.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-05T12:54:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28ee4482_bcc36277",
+      "range": {
+        "startLine": 21,
+        "startChar": 22,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "0e5568ca857923ff179020699791c79053cca591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
