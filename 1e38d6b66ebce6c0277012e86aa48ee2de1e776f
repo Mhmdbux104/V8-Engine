@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176284f4_6687deb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-05T08:50:10Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nPS: didn\u0027t trigger auto-submit since parent CL hasn\u0027t been merged yet",
+      "revId": "1e38d6b66ebce6c0277012e86aa48ee2de1e776f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
