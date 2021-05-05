@@ -97,6 +97,30 @@
       },
       "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de366a5d_4ef2775a",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T22:02:46Z",
+      "side": 1,
+      "message": "I wanted to note that in v8_multi_arch_build mode the \"clang_x64_pointer_compression\" binaries could get different default value for shared cage mode, but now I see it ok. Especially given that you addressed the Ross\u0027 comment.",
+      "parentUuid": "3f02f1f2_e5c61a0b",
+      "range": {
+        "startLine": 415,
+        "startChar": 2,
+        "endLine": 415,
+        "endChar": 43
+      },
+      "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
