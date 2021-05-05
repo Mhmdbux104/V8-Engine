@@ -33,6 +33,41 @@
       "message": "+1 I\u0027d even propose going one step further and making ic/ builtins/runtime functions more standard:\n\n- move builtin code into builtins/\n- move runtime code into runtime/",
       "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ff21a33_494324ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T09:41:02Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to keep the IC miss runtime functions in ic.cc.",
+      "parentUuid": "bba2f2d6_8a15e39c",
+      "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72cf192_ec5cc712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T09:41:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "59cd4c3eabbd34341c7eefab62d8caf39de49a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
