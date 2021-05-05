@@ -58,7 +58,7 @@ TEST_F(ExplicitManagementTest, FreeRegularObjectToLAB) {
   ASSERT_EQ(lab.start(), header.PayloadEnd());
   const size_t lab_size_before_free = lab.size();
   const size_t allocated_size_before = AllocatedObjectSize();
-  subtle::FreeUnreferencedObject(o);
+  subtle::FreeUnreferencedObject(GetHeapHandle(), *o);
   EXPECT_EQ(lab.start(), reinterpret_cast<Address>(needle));
   EXPECT_EQ(lab_size_before_free + size, lab.size());
   // LAB is included in allocated object size, so no change is expected.
@@ -78,7 +78,7 @@ TEST_F(ExplicitManagementTest, FreeRegularObjectToFreeList) {
   ResetLinearAllocationBuffers();
   ASSERT_EQ(lab.start(), nullptr);
   const size_t allocated_size_before = AllocatedObjectSize();
-  subtle::FreeUnreferencedObject(o);
+  subtle::FreeUnreferencedObject(GetHeapHandle(), *o);
   EXPECT_EQ(lab.start(), nullptr);
   EXPECT_EQ(allocated_size_before - size, AllocatedObjectSize());
   EXPECT_TRUE(space->free_list().ContainsForTesting({needle, size}));
@@ -95,7 +95,7 @@ TEST_F(ExplicitManagementTest, FreeLargeObject) {
   const size_t size = LargePage::From(page)->PayloadSize();
   EXPECT_TRUE(heap->page_backend()->Lookup(needle));
   const size_t allocated_size_before = AllocatedObjectSize();
-  subtle::FreeUnreferencedObject(o);
+  subtle::FreeUnreferencedObject(GetHeapHandle(), *o);
   EXPECT_FALSE(heap->page_backend()->Lookup(needle));
   EXPECT_EQ(allocated_size_before - size, AllocatedObjectSize());
 }
@@ -107,18 +107,12 @@ TEST_F(ExplicitManagementTest, FreeBailsOutDuringGC) {
   auto* heap = BasePage::FromPayload(o)->heap();
   heap->SetInAtomicPauseForTesting(true);
   const size_t allocated_size_before = AllocatedObjectSize();
-  subtle::FreeUnreferencedObject(o);
+  subtle::FreeUnreferencedObject(GetHeapHandle(), *o);
   EXPECT_EQ(allocated_size_before, AllocatedObjectSize());
   heap->SetInAtomicPauseForTesting(false);
   ResetLinearAllocationBuffers();
-  subtle::FreeUnreferencedObject(o);
+  subtle::FreeUnreferencedObject(GetHeapHandle(), *o);
   EXPECT_EQ(snapshot_before, AllocatedObjectSize());
-}
-
-TEST_F(ExplicitManagementTest, FreeNull) {
-  DynamicallySized* o = nullptr;
-  // Noop.
-  subtle::FreeUnreferencedObject(o);
 }
 
 TEST_F(ExplicitManagementTest, GrowAtLAB) {
@@ -127,11 +121,13 @@ TEST_F(ExplicitManagementTest, GrowAtLAB) {
   auto& header = HeapObjectHeader::FromPayload(o);
   constexpr size_t size_of_o = sizeof(DynamicallySized);
   constexpr size_t kFirstDelta = 8;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kFirstDelta)));
+  EXPECT_TRUE(
+      subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(kFirstDelta)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kFirstDelta),
             header.ObjectSize());
   constexpr size_t kSecondDelta = 9;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kSecondDelta)));
+  EXPECT_TRUE(
+      subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(kSecondDelta)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kSecondDelta),
             header.ObjectSize());
   // Second round didn't actually grow object because alignment restrictions
@@ -139,7 +135,8 @@ TEST_F(ExplicitManagementTest, GrowAtLAB) {
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kFirstDelta),
             RoundUp<kAllocationGranularity>(size_of_o + kSecondDelta));
   constexpr size_t kThirdDelta = 16;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kThirdDelta)));
+  EXPECT_TRUE(
+      subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(kThirdDelta)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kThirdDelta),
             header.ObjectSize());
 }
@@ -150,10 +147,10 @@ TEST_F(ExplicitManagementTest, GrowShrinkAtLAB) {
   auto& header = HeapObjectHeader::FromPayload(o);
   constexpr size_t size_of_o = sizeof(DynamicallySized);
   constexpr size_t kDelta = 27;
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(kDelta)));
+  EXPECT_TRUE(subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(kDelta)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o + kDelta),
             header.ObjectSize());
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(0)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o), header.ObjectSize());
 }
 
@@ -166,7 +163,7 @@ TEST_F(ExplicitManagementTest, ShrinkFreeList) {
   ResetLinearAllocationBuffers();
   auto& header = HeapObjectHeader::FromPayload(o);
   constexpr size_t size_of_o = sizeof(DynamicallySized);
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(0)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(size_of_o), header.ObjectSize());
   EXPECT_TRUE(space->free_list().ContainsForTesting(
       {header.PayloadEnd(), ObjectAllocator::kSmallestSpaceSize}));
@@ -181,7 +178,7 @@ TEST_F(ExplicitManagementTest, ShrinkFreeListBailoutAvoidFragmentation) {
   ResetLinearAllocationBuffers();
   auto& header = HeapObjectHeader::FromPayload(o);
   constexpr size_t size_of_o = sizeof(DynamicallySized);
-  EXPECT_TRUE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_TRUE(subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(0)));
   EXPECT_EQ(RoundUp<kAllocationGranularity>(
                 size_of_o + ObjectAllocator::kSmallestSpaceSize - 1),
             header.ObjectSize());
@@ -199,9 +196,10 @@ TEST_F(ExplicitManagementTest, ResizeBailsOutDuringGC) {
   const size_t allocated_size_before = AllocatedObjectSize();
   // Grow:
   EXPECT_FALSE(
-      subtle::Resize(*o, AdditionalBytes(ObjectAllocator::kSmallestSpaceSize)));
+      subtle::Resize(GetHeapHandle(), *o,
+                     AdditionalBytes(ObjectAllocator::kSmallestSpaceSize)));
   // Shrink:
-  EXPECT_FALSE(subtle::Resize(*o, AdditionalBytes(0)));
+  EXPECT_FALSE(subtle::Resize(GetHeapHandle(), *o, AdditionalBytes(0)));
   EXPECT_EQ(allocated_size_before, AllocatedObjectSize());
   heap->SetInAtomicPauseForTesting(false);
 }
