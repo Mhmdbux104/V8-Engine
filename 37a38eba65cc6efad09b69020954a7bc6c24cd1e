@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3c81cc_e1922ce0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-05T03:18:00Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nRecently we have noticed a segmentation fault when running `typescript` on ppc (issue is reproducible after V8 8.8) on Nodejs.\n\nHere is the call stack:\n```\n#0  0x0000000010bb23c8 in v8::internal::TranslationArrayIterator::Next() ()\n#1  0x0000000010badb24 in v8::internal::TranslatedState::Init(v8::internal::Isolate*, unsigned long, unsigned long, v8::internal::TranslationArrayIterator*, v8::internal::FixedArray, v8::internal::RegisterValues*, _IO_FILE*, int, int) ()\n#2  0x0000000010ba5804 in v8::internal::Deoptimizer::DoComputeOutputFrames() ()\n#3  0x000000001159adbc in Builtins_DeoptimizationEntry_Lazy ()\n```\n\nas well as this intermittent debug failure:\n```\n# Fatal error in src/deoptimizer/deoptimizer.cc\n# Debug check failed: 0 \u003d\u003d offset % kNonLazyDeoptExitSize (0 vs. 8).\n```\n\nEssentially `DeoptimizationEntry_Lazy` makes a `compute_output_frames_function` call using external references and the call crashes when it gets to the `Next()` function due to an invalid memory address.\n\nThe problem goes away when we turn constant pool off. We suspected it could be related to our port of this CL: http://crrev.com/c/2488682 , or related this CL itself.\n\nNow that we have disabled constant pools on builtins, are there any places we need to make changes in the deoptimizer accordingly?",
+      "revId": "37a38eba65cc6efad09b69020954a7bc6c24cd1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
