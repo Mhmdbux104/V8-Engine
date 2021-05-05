@@ -16,6 +16,23 @@
       "message": "Oops, meant to cc Toon and Dominik, not add them as reviewers.",
       "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9518617e_ebf3100b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-05T09:04:24Z",
+      "side": 1,
+      "message": "LGTM with a comment, and once the bots are happy.",
+      "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
