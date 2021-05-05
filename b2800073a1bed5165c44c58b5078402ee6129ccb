@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1c605a_e92893ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-05T08:34:21Z",
+      "side": 1,
+      "message": "I think the point is that we want to keep the set of configurations used by the differential fuzzer as small as possible, so we only want to let differential fuzzer use the intrinsic if it leads to interesting new coverage. It makes sense to me to move it to the other list below.",
+      "revId": "b2800073a1bed5165c44c58b5078402ee6129ccb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebf501ce_cda94221",
