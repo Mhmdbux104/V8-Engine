@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e99aec0f_6eb875eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T17:41:46Z",
+      "side": 1,
+      "message": "Adding the check site.IsFastLiteral() doesn\u0027t help, the problem appears after the call to broker()-\u003eGetFeedbackForArrayOrObjectLiteral().\nI added the broken code in the latest patchset.",
+      "parentUuid": "5d975767_3d2c7748",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70455668_6523c9ad",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "Ah my bad, I looked at the wrong definition of ForFixedArrayElement, there are two. The one you\u0027re using should really be renamed to ForFixedArrayOrFixedDoubleArrayElement or ForFixedArrayBaseElement.",
       "parentUuid": "b984a73e_a8c5b74d",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ef8fe4_7bb360f2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-05T17:41:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19821956_e3d59803",
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
