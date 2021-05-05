@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08b49b2_9c005c75",
+        "filename": "test/inspector/wasm-inspector-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-05T07:15:50Z",
+      "side": 1,
+      "message": "I see now, this dependency is not needed. Removing it from the whole file.",
+      "parentUuid": "1bbab881_b20f64cd",
+      "revId": "af276152df487ac6bae5bbee6ef1a21a7991af99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db8a27f8_1cf9a25f",
