@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cabc8e9_e7bdf967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-05T17:06:08Z",
+      "side": 1,
+      "message": "As discussed. PTAL. \n\nThis passes x64.optdebug.check locally, so no surprises there.",
+      "revId": "ac9f423b56a8e2784216ecea35c4b06140cbff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
