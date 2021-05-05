@@ -691,8 +691,7 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
 
   bool TrySerializePrototype();
   void SerializePrototype();
-  bool serialized_prototype() const;
-  HeapObjectRef prototype() const;
+  base::Optional<HeapObjectRef> prototype() const;
 
   void SerializeForElementLoad();
 
