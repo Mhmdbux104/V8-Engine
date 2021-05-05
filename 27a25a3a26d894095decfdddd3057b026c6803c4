@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acb5e13_55884f94",
+        "filename": "builders/experiments.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-05T13:29:19Z",
+      "side": 1,
+      "message": "Does maybe someone else from your team want to own this and get notified? Or is there a similar email address for memory sheriffs?",
+      "revId": "27a25a3a26d894095decfdddd3057b026c6803c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
