@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d975767_3d2c7748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-05T16:01:08Z",
+      "side": 1,
+      "message": "Does the problem disappear if you additionally check site.IsFastLiteral() and only continue extracting the boilerplate when that\u0027s true? If not, please upload the broken CL so that I can directly reproduce it.",
+      "parentUuid": "2df9fd7b_8a19f669",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70455668_6523c9ad",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 16
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Not sure I have understood the \"effect \u003d\u003d arguments_list\" part and why the actual length would be different.",
       "parentUuid": "70455668_6523c9ad",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df77300c_07399bec",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3940,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-05T16:01:08Z",
+      "side": 1,
+      "message": "Consider:\n\n  x \u003d [1, 2];\n  x.pop();\n  foo.apply(y, x);\n\nWhen JSCallReducer looks at the apply call, it sees as second argument (x) the JSCreateLiteralArray operator. However, there are still modifications of x in the effect chain in between the JSCreateLiteralArray and the JSCall (namely the pop).",
+      "parentUuid": "fb50af7e_7de5452b",
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -154,6 +190,24 @@
       "side": 1,
       "message": "I am missing some context here; this seems to work for PACKED_DOUBLE_ELEMENTS",
       "parentUuid": "2960e086_f1f0117d",
+      "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19821956_e3d59803",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 3999,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-05T16:01:08Z",
+      "side": 1,
+      "message": "Ah my bad, I looked at the wrong definition of ForFixedArrayElement, there are two. The one you\u0027re using should really be renamed to ForFixedArrayOrFixedDoubleArrayElement or ForFixedArrayBaseElement.",
+      "parentUuid": "b984a73e_a8c5b74d",
       "revId": "7ed6d956ca738d07edf69d9bb2ba63b48a6cb153",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
