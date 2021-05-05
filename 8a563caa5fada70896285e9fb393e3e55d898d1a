@@ -33,6 +33,46 @@
       "message": "LGTM with a comment, and once the bots are happy.",
       "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5e01606_471f3deb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T10:56:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c135896_c236777a",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T10:56:32Z",
+      "side": 1,
+      "message": "You might want to update this line (or the code below) too for multi-arch builds.",
+      "range": {
+        "startLine": 415,
+        "startChar": 2,
+        "endLine": 415,
+        "endChar": 43
+      },
+      "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
