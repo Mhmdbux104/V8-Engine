@@ -125,10 +125,6 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   // may be bigger than 2^16 - 1.  Requires a scratch register.
   void Ret(int bytes_dropped, Register scratch);
 
-  // Load a register with a long value as efficiently as possible.
-  void Set(Register dst, int64_t x);
-  void Set(Operand dst, intptr_t x);
-
   // Operations on roots in the root-array.
   void LoadRoot(Register destination, RootIndex index) override;
   void LoadRoot(Operand destination, RootIndex index) {
@@ -255,6 +251,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
 
   void LoadMap(Register destination, Register object);
 
+  void Move(Register dst, int64_t x);
+  void Move(Operand dst, intptr_t x);
   void Move(Register dst, Smi source);
 
   void Move(Operand dst, Smi source) {
@@ -263,11 +261,11 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   }
 
   void Move(Register dst, TaggedIndex source) {
-    movl(dst, Immediate(static_cast<uint32_t>(source.ptr())));
+    Move(dst, static_cast<uint32_t>(source.ptr()));
   }
 
   void Move(Operand dst, TaggedIndex source) {
-    movl(dst, Immediate(static_cast<uint32_t>(source.ptr())));
+    Move(dst, static_cast<uint32_t>(source.ptr()));
   }
 
   void Move(Register dst, ExternalReference ext);
