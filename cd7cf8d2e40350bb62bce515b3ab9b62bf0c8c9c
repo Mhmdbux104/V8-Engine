@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f1351a_94fc9cb9",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-05T13:02:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1a6417_fe98f306",
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf9feaea_155f6d13",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-05T12:24:36Z",
       "side": 1,
       "message": "Please make it a two-value enum for better readability.",
+      "range": {
+        "startLine": 599,
+        "startChar": 32,
+        "endLine": 599,
+        "endChar": 70
+      },
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bf61767_cd400351",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-05T13:02:57Z",
+      "side": 1,
+      "message": "Good idea, like this?",
+      "parentUuid": "cf9feaea_155f6d13",
       "range": {
         "startLine": 599,
         "startChar": 32,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75872c20_4728d10c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-05T13:02:57Z",
+      "side": 1,
+      "message": "Ok, so is isolate_root guaranteed to point to the isolate_data_ member?",
+      "parentUuid": "e3625bba_21ec488f",
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c8a41c2_40b76e82",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-05-05T12:24:36Z",
       "side": 1,
       "message": "Note that temp.gp() will contain the isolate_root value which is not necessarily equal to the Isolate pointer.",
+      "range": {
+        "startLine": 5698,
+        "startChar": 35,
+        "endLine": 5698,
+        "endChar": 44
+      },
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89669ea3_30384299",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-05T13:02:57Z",
+      "side": 1,
+      "message": "Right. I guess I\u0027m slightly confused about the differences between Isolate*, isolate_root, and isolate_data_. My current understanding is:\n* Isolate* is a pointer to the Isolate object, which currently (if pointer compression is enabled) is located at the start of the 4GB heap cage\n* isolate_root is the start Address of the 4GB heap cage\n* isolate_data_ contains various data members of an Isolate and is the first member, so is also located at the start of the 4GB heap cage\nIs that correct?",
+      "parentUuid": "5c8a41c2_40b76e82",
       "range": {
         "startLine": 5698,
         "startChar": 35,
