@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f4e7ae_cd70eceb",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-05T08:53:30Z",
+      "side": 0,
+      "message": "drive-by: didn\u0027t nico\u0027s CL fix this?",
+      "revId": "9b78e758af6e1eab38c6233a521257f6d5900ab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
