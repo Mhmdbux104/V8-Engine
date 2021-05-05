@@ -277,26 +277,7 @@ class HeapObjectType {
 // the outermost Ref class in the inheritance chain only.
 //
 // Note this macro changes public/protected/private state.
-// TODO(jgruber): Remove DEFINE_REF_CONSTRUCTOR once all types use the new
-// pattern based on TryMakeRef.
-#define DEFINE_REF_CONSTRUCTOR(Name, Base)                                  \
-  Name##Ref(JSHeapBroker* broker, Handle<Object> object,                    \
-            BackgroundSerialization background_serialization =              \
-                BackgroundSerialization::kDisallowed,                       \
-            bool check_type = true)                                         \
-      : Base(broker, object, background_serialization, false) {             \
-    if (check_type) {                                                       \
-      CHECK(Is##Name());                                                    \
-    }                                                                       \
-  }                                                                         \
-  Name##Ref(JSHeapBroker* broker, ObjectData* data, bool check_type = true) \
-      : Base(broker, data, false) {                                         \
-    if (check_type) {                                                       \
-      CHECK(Is##Name());                                                    \
-    }                                                                       \
-  }
-
-#define DEFINE_REF_CONSTRUCTOR2(Name, Base)                                 \
+#define DEFINE_REF_CONSTRUCTOR(Name, Base)                                 \
  public:                                                                    \
   Name##Ref(JSHeapBroker* broker, ObjectData* data, bool check_type = true) \
       : Base(broker, data, false) {                                         \
@@ -325,9 +306,9 @@ class HeapObjectType {
  public:
 
 class HeapObjectRef : public ObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(HeapObject, ObjectRef)
+  DEFINE_REF_CONSTRUCTOR(HeapObject, ObjectRef)
 
+ public:
   Handle<HeapObject> object() const;
 
   MapRef map() const;
@@ -337,9 +318,9 @@ class HeapObjectRef : public ObjectRef {
 };
 
 class PropertyCellRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(PropertyCell, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(PropertyCell, HeapObjectRef)
 
+ public:
   Handle<PropertyCell> object() const;
 
   // Can be called from a background thread.
@@ -356,16 +337,16 @@ class PropertyCellRef : public HeapObjectRef {
 };
 
 class JSReceiverRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSReceiver, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSReceiver, HeapObjectRef)
 
+ public:
   Handle<JSReceiver> object() const;
 };
 
 class JSObjectRef : public JSReceiverRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSObject, JSReceiverRef)
+  DEFINE_REF_CONSTRUCTOR(JSObject, JSReceiverRef)
 
+ public:
   Handle<JSObject> object() const;
 
   ObjectRef RawFastPropertyAt(FieldIndex index) const;
@@ -399,18 +380,18 @@ class JSObjectRef : public JSReceiverRef {
 };
 
 class JSDataViewRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSDataView, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSDataView, JSObjectRef)
 
+ public:
   Handle<JSDataView> object() const;
 
   size_t byte_length() const;
 };
 
 class JSBoundFunctionRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSBoundFunction, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSBoundFunction, JSObjectRef)
 
+ public:
   Handle<JSBoundFunction> object() const;
 
   bool Serialize();
@@ -423,9 +404,9 @@ class JSBoundFunctionRef : public JSObjectRef {
 };
 
 class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSFunction, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSFunction, JSObjectRef)
 
+ public:
   Handle<JSFunction> object() const;
 
   bool has_feedback_vector() const;
@@ -458,9 +439,9 @@ class V8_EXPORT_PRIVATE JSFunctionRef : public JSObjectRef {
 };
 
 class RegExpBoilerplateDescriptionRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(RegExpBoilerplateDescription, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(RegExpBoilerplateDescription, HeapObjectRef)
 
+ public:
   Handle<RegExpBoilerplateDescription> object() const;
 
   void Serialize();
@@ -471,18 +452,18 @@ class RegExpBoilerplateDescriptionRef : public HeapObjectRef {
 };
 
 class HeapNumberRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(HeapNumber, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(HeapNumber, HeapObjectRef)
 
+ public:
   Handle<HeapNumber> object() const;
 
   double value() const;
 };
 
 class ContextRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Context, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(Context, HeapObjectRef)
 
+ public:
   Handle<Context> object() const;
 
   // {previous} decrements {depth} by 1 for each previous link successfully
@@ -564,9 +545,9 @@ class ContextRef : public HeapObjectRef {
   BROKER_OPTIONAL_BACKGROUND_NATIVE_CONTEXT_FIELDS(V)
 
 class NativeContextRef : public ContextRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(NativeContext, ContextRef)
+  DEFINE_REF_CONSTRUCTOR(NativeContext, ContextRef)
 
+ public:
   bool is_unserialized_heap_object() const;
 
   Handle<NativeContext> object() const;
@@ -585,18 +566,18 @@ class NativeContextRef : public ContextRef {
 };
 
 class NameRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Name, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(Name, HeapObjectRef)
 
+ public:
   Handle<Name> object() const;
 
   bool IsUniqueName() const;
 };
 
 class DescriptorArrayRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(DescriptorArray, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(DescriptorArray, HeapObjectRef)
 
+ public:
   Handle<DescriptorArray> object() const;
 
   PropertyDetails GetPropertyDetails(InternalIndex descriptor_index) const;
@@ -607,9 +588,9 @@ class DescriptorArrayRef : public HeapObjectRef {
 };
 
 class FeedbackCellRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FeedbackCell, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(FeedbackCell, HeapObjectRef)
 
+ public:
   Handle<FeedbackCell> object() const;
   base::Optional<SharedFunctionInfoRef> shared_function_info() const;
 
@@ -621,9 +602,9 @@ class FeedbackCellRef : public HeapObjectRef {
 };
 
 class FeedbackVectorRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FeedbackVector, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(FeedbackVector, HeapObjectRef)
 
+ public:
   Handle<FeedbackVector> object() const;
 
   SharedFunctionInfoRef shared_function_info() const;
@@ -635,9 +616,9 @@ class FeedbackVectorRef : public HeapObjectRef {
 };
 
 class CallHandlerInfoRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(CallHandlerInfo, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(CallHandlerInfo, HeapObjectRef)
 
+ public:
   Handle<CallHandlerInfo> object() const;
 
   Address callback() const;
@@ -645,16 +626,16 @@ class CallHandlerInfoRef : public HeapObjectRef {
 };
 
 class AccessorInfoRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(AccessorInfo, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(AccessorInfo, HeapObjectRef)
 
+ public:
   Handle<AccessorInfo> object() const;
 };
 
 class AllocationSiteRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(AllocationSite, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(AllocationSite, HeapObjectRef)
 
+ public:
   Handle<AllocationSite> object() const;
 
   bool PointsToLiteral() const;
@@ -678,18 +659,18 @@ class AllocationSiteRef : public HeapObjectRef {
 };
 
 class BigIntRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(BigInt, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(BigInt, HeapObjectRef)
 
+ public:
   Handle<BigInt> object() const;
 
   uint64_t AsUint64() const;
 };
 
 class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Map, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(Map, HeapObjectRef)
 
+ public:
   Handle<Map> object() const;
 
   int instance_size() const;
@@ -774,9 +755,9 @@ struct HolderLookupResult {
 };
 
 class FunctionTemplateInfoRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FunctionTemplateInfo, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(FunctionTemplateInfo, HeapObjectRef)
 
+ public:
   Handle<FunctionTemplateInfo> object() const;
 
   bool is_signature_undefined() const;
@@ -795,9 +776,9 @@ class FunctionTemplateInfoRef : public HeapObjectRef {
 };
 
 class FixedArrayBaseRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FixedArrayBase, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(FixedArrayBase, HeapObjectRef)
 
+ public:
   Handle<FixedArrayBase> object() const;
 
   int length() const;
@@ -812,9 +793,9 @@ class ArrayBoilerplateDescriptionRef : public HeapObjectRef {
 };
 
 class FixedArrayRef : public FixedArrayBaseRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FixedArray, FixedArrayBaseRef)
+  DEFINE_REF_CONSTRUCTOR(FixedArray, FixedArrayBaseRef)
 
+ public:
   Handle<FixedArray> object() const;
 
   ObjectRef get(int i) const;
@@ -827,9 +808,9 @@ class FixedArrayRef : public FixedArrayBaseRef {
 };
 
 class FixedDoubleArrayRef : public FixedArrayBaseRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(FixedDoubleArray, FixedArrayBaseRef)
+  DEFINE_REF_CONSTRUCTOR(FixedDoubleArray, FixedArrayBaseRef)
 
+ public:
   Handle<FixedDoubleArray> object() const;
 
   // Due to 64-bit unaligned reads, only usable for
@@ -839,9 +820,9 @@ class FixedDoubleArrayRef : public FixedArrayBaseRef {
 };
 
 class BytecodeArrayRef : public FixedArrayBaseRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(BytecodeArray, FixedArrayBaseRef)
+  DEFINE_REF_CONSTRUCTOR(BytecodeArray, FixedArrayBaseRef)
 
+ public:
   Handle<BytecodeArray> object() const;
 
   // NOTE: Concurrent reads of the actual bytecodes as well as the constant pool
@@ -860,25 +841,25 @@ class BytecodeArrayRef : public FixedArrayBaseRef {
 };
 
 class ScriptContextTableRef : public FixedArrayRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(ScriptContextTable, FixedArrayRef)
+  DEFINE_REF_CONSTRUCTOR(ScriptContextTable, FixedArrayRef)
 
+ public:
   Handle<ScriptContextTable> object() const;
 };
 
 class ObjectBoilerplateDescriptionRef : public FixedArrayRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(ObjectBoilerplateDescription, FixedArrayRef)
+  DEFINE_REF_CONSTRUCTOR(ObjectBoilerplateDescription, FixedArrayRef)
 
+ public:
   Handle<ObjectBoilerplateDescription> object() const;
 
   int size() const;
 };
 
 class JSArrayRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSArray, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSArray, JSObjectRef)
 
+ public:
   Handle<JSArray> object() const;
 
   // The `length` property of boilerplate JSArray objects. Boilerplates are
@@ -902,9 +883,9 @@ class JSArrayRef : public JSObjectRef {
 };
 
 class ScopeInfoRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(ScopeInfo, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(ScopeInfo, HeapObjectRef)
 
+ public:
   Handle<ScopeInfo> object() const;
 
   int ContextLength() const;
@@ -934,9 +915,9 @@ class ScopeInfoRef : public HeapObjectRef {
   IF_WASM(V, const wasm::FunctionSig*, wasm_function_signature)
 
 class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(SharedFunctionInfo, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(SharedFunctionInfo, HeapObjectRef)
 
+ public:
   Handle<SharedFunctionInfo> object() const;
 
   int builtin_id() const;
@@ -960,9 +941,9 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
 };
 
 class StringRef : public NameRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(String, NameRef)
+  DEFINE_REF_CONSTRUCTOR(String, NameRef)
 
+ public:
   Handle<String> object() const;
 
   // With concurrent inlining on, we return base::nullopt due to not being able
@@ -982,16 +963,16 @@ class StringRef : public NameRef {
 };
 
 class SymbolRef : public NameRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Symbol, NameRef)
+  DEFINE_REF_CONSTRUCTOR(Symbol, NameRef)
 
+ public:
   Handle<Symbol> object() const;
 };
 
 class JSTypedArrayRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSTypedArray, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSTypedArray, JSObjectRef)
 
+ public:
   Handle<JSTypedArray> object() const;
 
   bool is_on_heap() const;
@@ -1006,9 +987,9 @@ class JSTypedArrayRef : public JSObjectRef {
 };
 
 class SourceTextModuleRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(SourceTextModule, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(SourceTextModule, HeapObjectRef)
 
+ public:
   Handle<SourceTextModule> object() const;
 
   void Serialize();
@@ -1018,23 +999,23 @@ class SourceTextModuleRef : public HeapObjectRef {
 };
 
 class TemplateObjectDescriptionRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(TemplateObjectDescription, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(TemplateObjectDescription, HeapObjectRef)
 
+ public:
   Handle<TemplateObjectDescription> object() const;
 };
 
 class CellRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Cell, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(Cell, HeapObjectRef)
 
+ public:
   Handle<Cell> object() const;
 };
 
 class JSGlobalObjectRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSGlobalObject, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSGlobalObject, JSObjectRef)
 
+ public:
   Handle<JSGlobalObject> object() const;
 
   bool IsDetached() const;
@@ -1052,29 +1033,28 @@ class JSGlobalObjectRef : public JSObjectRef {
 };
 
 class JSGlobalProxyRef : public JSObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(JSGlobalProxy, JSObjectRef)
+  DEFINE_REF_CONSTRUCTOR(JSGlobalProxy, JSObjectRef)
 
+ public:
   Handle<JSGlobalProxy> object() const;
 };
 
 class CodeRef : public HeapObjectRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(Code, HeapObjectRef)
+  DEFINE_REF_CONSTRUCTOR(Code, HeapObjectRef)
 
+ public:
   Handle<Code> object() const;
 
   unsigned GetInlinedBytecodeSize() const;
 };
 
 class InternalizedStringRef : public StringRef {
- public:
-  DEFINE_REF_CONSTRUCTOR2(InternalizedString, StringRef)
+  DEFINE_REF_CONSTRUCTOR(InternalizedString, StringRef)
 
+ public:
   Handle<InternalizedString> object() const;
 };
 
-#undef DEFINE_REF_CONSTRUCTOR2
 #undef DEFINE_REF_CONSTRUCTOR
 
 }  // namespace compiler
