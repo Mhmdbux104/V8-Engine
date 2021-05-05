@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07db15bb_b8e583f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T12:24:36Z",
+      "side": 1,
+      "message": "First round of comments.",
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a1a6417_fe98f306",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T12:24:36Z",
+      "side": 1,
+      "message": "Please add\n  DCHECK(!field_operand.AddressUsesRegister(scratch));",
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9feaea_155f6d13",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T12:24:36Z",
+      "side": 1,
+      "message": "Please make it a two-value enum for better readability.",
+      "range": {
+        "startLine": 599,
+        "startChar": 32,
+        "endLine": 599,
+        "endChar": 70
+      },
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3625bba_21ec488f",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1759,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T12:24:36Z",
+      "side": 1,
+      "message": "I think that this part is not necessary, given that you\u0027ll be adding this offset to isolate_root value but not to the Isolate*.",
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8a41c2_40b76e82",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5698,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-05T12:24:36Z",
+      "side": 1,
+      "message": "Note that temp.gp() will contain the isolate_root value which is not necessarily equal to the Isolate pointer.",
+      "range": {
+        "startLine": 5698,
+        "startChar": 35,
+        "endLine": 5698,
+        "endChar": 44
+      },
+      "revId": "cd7cf8d2e40350bb62bce515b3ab9b62bf0c8c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
