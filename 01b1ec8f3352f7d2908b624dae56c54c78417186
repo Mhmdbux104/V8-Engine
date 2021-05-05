@@ -69,6 +69,24 @@
       "parentUuid": "324ac805_96af57d7",
       "revId": "01b1ec8f3352f7d2908b624dae56c54c78417186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a28712_15c1bfb6",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-05T20:41:18Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "69efc3bc_861d32d2",
+      "revId": "01b1ec8f3352f7d2908b624dae56c54c78417186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

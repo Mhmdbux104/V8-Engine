@@ -73,6 +73,30 @@
       },
       "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f02f1f2_e5c61a0b",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-05T20:41:18Z",
+      "side": 1,
+      "message": "Not sure I follow. What should I change?",
+      "parentUuid": "5c135896_c236777a",
+      "range": {
+        "startLine": 415,
+        "startChar": 2,
+        "endLine": 415,
+        "endChar": 43
+      },
+      "revId": "8a563caa5fada70896285e9fb393e3e55d898d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
