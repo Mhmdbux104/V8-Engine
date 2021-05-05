@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e28ebc38473ec4ddc126b32ac2c5b43d84cd1755",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce5f6e16_471da820",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-05-05T07:56:05Z",
+      "side": 1,
+      "message": "Could you explain why the vreg isn\u0027t sufficient as index?",
+      "range": {
+        "startLine": 1735,
+        "startChar": 13,
+        "endLine": 1735,
+        "endChar": 31
+      },
+      "revId": "e28ebc38473ec4ddc126b32ac2c5b43d84cd1755",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
