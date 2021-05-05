@@ -901,15 +901,6 @@ ProcessedFeedback const& JSHeapBroker::GetFeedbackForTemplateObject(
                                  : ProcessFeedbackForTemplateObject(source);
 }
 
-ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForArrayOrObjectLiteral(
-    FeedbackSource const& source) {
-  if (HasFeedback(source)) return GetFeedback(source);
-  ProcessedFeedback const& feedback =
-      ReadFeedbackForArrayOrObjectLiteral(source);
-  SetFeedback(source, &feedback);
-  return feedback;
-}
-
 ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForRegExpLiteral(
     FeedbackSource const& source) {
   if (HasFeedback(source)) return GetFeedback(source);

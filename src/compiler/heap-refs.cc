@@ -4579,6 +4579,22 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
   return ObjectRef::data()->AsCode()->inlined_bytecode_size();
 }
 
+ProcessedFeedback const& JSHeapBroker::ProcessFeedbackForArrayOrObjectLiteral(
+    FeedbackSource const& source) {
+  // XXX Terrible temporary hack
+  if (HasFeedback(source) && !GetFeedback(source).IsInsufficient() &&
+      GetFeedback(source).AsLiteral().value().data_->kind() ==
+          kUnserializedHeapObject) {
+    feedback_.erase(source);
+  }
+
+  if (HasFeedback(source)) return GetFeedback(source);
+  ProcessedFeedback const& feedback =
+      ReadFeedbackForArrayOrObjectLiteral(source);
+  SetFeedback(source, &feedback);
+  return feedback;
+}
+
 #undef BIMODAL_ACCESSOR
 #undef BIMODAL_ACCESSOR_B
 #undef BIMODAL_ACCESSOR_C

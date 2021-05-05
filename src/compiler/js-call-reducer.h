@@ -124,9 +124,10 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                         IterationKind kind);
 
   Reduction ReduceCallOrConstructWithArrayLikeOrSpread(
-      Node* node, int arraylike_or_spread_index, CallFrequency const& frequency,
-      FeedbackSource const& feedback, SpeculationMode speculation_mode,
-      CallFeedbackRelation feedback_relation);
+      Node* node, int argument_count, int arraylike_or_spread_index,
+      CallFrequency const& frequency, FeedbackSource const& feedback,
+      SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation,
+      Node* target, Effect effect, Control control);
   Reduction ReduceJSConstruct(Node* node);
   Reduction ReduceJSConstructWithArrayLike(Node* node);
   Reduction ReduceJSConstructWithSpread(Node* node);
@@ -230,6 +231,17 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
                                  Control control);
 
   bool IsBuiltinOrApiFunction(JSFunctionRef target_ref) const;
+
+  // Try to inline the logic of a call with array-like or spread as a direct
+  // call to the target function.
+  Reduction InlineCallOrConstructWithArrayLikeOrSpread(
+      Node* call, int argument_count, int arraylike_or_spread_index,
+      const CallFrequency& call_frequency,
+      const FeedbackSource& feedback_source, SpeculationMode speculation_mode,
+      Node* target, Node* arguments_list, Effect effect, Control control);
+
+  // Check whether the given new target value is a constructor function.
+  void CheckIfConstructor(Node* call);
 
   Graph* graph() const;
   JSGraph* jsgraph() const { return jsgraph_; }
