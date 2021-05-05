@@ -84,6 +84,17 @@ experiment_builder_pair(
 )
 
 experiment_builder(
+    name = "V8 Linux gcc",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-16.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    gclient_vars = [GCLIENT_VARS.V8_HEADER_INCLUDES],
+    use_goma = GOMA.NO,
+    to_notify = ["v8-waterfall-sheriff@grotations.appspotmail.com"],
+)
+
+experiment_builder(
     name = "V8 Linux64 gcc - debug",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
