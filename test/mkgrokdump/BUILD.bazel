@@ -1,0 +1,48 @@
+# Copyright 2021 the V8 project authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+load("@v8//bazel:defs.bzl", "v8_binary")
+
+v8_binary(
+  name = "mkgrokdump",
+  srcs = [
+    "mkgrokdump.cc",
+    "//:mksnapshot_files",
+    "//:hack_setup_isolate",
+  ],
+  deps = [
+    "//:v8_libplatform_lib",
+    "//:v8_headers",
+    "//:v8_internal_headers",
+    "//:torque_lib",
+    "//:v8_base_without_compiler_lib",
+    "//:v8_compiler_lib",
+    "//:cppgc_base_lib",
+  ]
+)
+  # testonly = true
+
+  # # mkgrokdump is used to create tools/v8heapconst.py.
+
+  # sources = [ "mkgrokdump.cc" ]
+
+  # configs = [ "../..:internal_config_base" ]
+
+  # defines = []
+
+  # deps = [
+  #   "../..:v8",
+  #   "../..:v8_libbase",
+  #   "../..:v8_libplatform",
+  #   "//build/win:default_exe_manifest",
+  # ]
+
+  # data_deps = [ "../../tools:v8_testrunner" ]
+
+  # data = [
+  #   "mkgrokdump.status",
+  #   "testcfg.py",
+  #   "../../tools/v8heapconst.py",
+  # ]
+# }
