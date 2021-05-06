@@ -16,6 +16,46 @@
       "message": "PTAL. This is a follow-up to fix a data race detected by TSan after https://crrev.com/c/2867479.",
       "revId": "35dd2a10cc837b650368970ac6887f0c9efaa935",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e558ed9_64b17db8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-06T08:30:00Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "35dd2a10cc837b650368970ac6887f0c9efaa935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92a84f4_6a3178a9",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-06T08:30:00Z",
+      "side": 1,
+      "message": "Nit: let\u0027s DCHECK that dst is align as guaranteed by the previous loop.",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 5
+      },
+      "revId": "35dd2a10cc837b650368970ac6887f0c9efaa935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
