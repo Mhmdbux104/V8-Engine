@@ -38,9 +38,6 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kHeapConstant: {
       ObjectRef object = MakeRef(broker(), HeapConstantOf(node->op()));
       if (object.IsJSFunction()) object.AsJSFunction().Serialize();
-      if (object.IsJSObject()) {
-        object.AsJSObject().SerializeObjectCreateMap();
-      }
       if (object.IsSourceTextModule()) {
         object.AsSourceTextModule().Serialize();
       }

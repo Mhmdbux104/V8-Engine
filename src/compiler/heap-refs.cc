@@ -396,16 +396,8 @@ class JSObjectData : public JSReceiverData {
   bool serialized_elements() const { return serialized_elements_; }
   ObjectData* elements() const;
 
-  void SerializeObjectCreateMap(JSHeapBroker* broker);
-
-  ObjectData* object_create_map(
-      JSHeapBroker* broker) const {  // Can be nullptr.
-    if (!serialized_object_create_map_) {
-      DCHECK_NULL(object_create_map_);
-      TRACE_MISSING(broker, "object_create_map on " << this);
-    }
-    return object_create_map_;
-  }
+  // Can be nullptr.
+  ObjectData* object_create_map(JSHeapBroker* broker) const;
 
   ObjectData* GetOwnConstantElement(
       JSHeapBroker* broker, uint32_t index,
@@ -433,9 +425,6 @@ class JSObjectData : public JSReceiverData {
 
   ZoneVector<ObjectData*> inobject_fields_;
 
-  bool serialized_object_create_map_ = false;
-  ObjectData* object_create_map_ = nullptr;
-
   // Elements (indexed properties) that either
   // (1) are known to exist directly on the object as non-writable and
   // non-configurable, or (2) are known not to (possibly they don't exist at
@@ -452,25 +441,24 @@ class JSObjectData : public JSReceiverData {
   ZoneUnorderedMap<int, ObjectData*> own_properties_;
 };
 
-void JSObjectData::SerializeObjectCreateMap(JSHeapBroker* broker) {
-  if (serialized_object_create_map_) return;
-  serialized_object_create_map_ = true;
-
-  TraceScope tracer(broker, this, "JSObjectData::SerializeObjectCreateMap");
-  Handle<JSObject> jsobject = Handle<JSObject>::cast(object());
-
-  if (jsobject->map().is_prototype_map()) {
-    Handle<Object> maybe_proto_info(jsobject->map().prototype_info(),
-                                    broker->isolate());
+ObjectData* JSObjectData::object_create_map(JSHeapBroker* broker) const {
+  Handle<Map> map_handle = Handle<Map>::cast(map()->object());
+  if (map_handle->is_prototype_map()) {  // acq-rel.
+    Handle<Object> maybe_proto_info = broker->CanonicalPersistentHandle(
+        map_handle->prototype_info(kAcquireLoad));
     if (maybe_proto_info->IsPrototypeInfo()) {
-      auto proto_info = Handle<PrototypeInfo>::cast(maybe_proto_info);
-      if (proto_info->HasObjectCreateMap()) {
-        DCHECK_NULL(object_create_map_);
-        object_create_map_ =
-            broker->GetOrCreateData(proto_info->ObjectCreateMap());
+      MaybeObject maybe_object_create_map =
+          Handle<PrototypeInfo>::cast(maybe_proto_info)
+              ->object_create_map(kAcquireLoad);
+      if (maybe_object_create_map->IsWeak()) {
+        return broker->GetOrCreateData(
+            maybe_object_create_map->GetHeapObjectAssumeWeak(),
+            kAssumeMemoryFence);
       }
     }
   }
+
+  return nullptr;
 }
 
 namespace {
@@ -2884,9 +2872,6 @@ base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
   }
   ObjectData* map_data = data()->AsJSObject()->object_create_map(broker());
   if (map_data == nullptr) return base::Optional<MapRef>();
-  if (map_data->should_access_heap()) {
-    return MakeRef(broker(), Handle<Map>::cast(map_data->object()));
-  }
   return MapRef(broker(), map_data->AsMap());
 }
 
@@ -4376,13 +4361,6 @@ ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
     return MakeRef(broker(), object()->scope_info());
   }
   return ScopeInfoRef(broker(), data()->AsSharedFunctionInfo()->scope_info());
-}
-
-void JSObjectRef::SerializeObjectCreateMap() {
-  if (data_->should_access_heap()) return;
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
-  data()->AsJSObject()->SerializeObjectCreateMap(broker());
 }
 
 bool MapRef::TrySerializeOwnDescriptor(InternalIndex descriptor_index) {

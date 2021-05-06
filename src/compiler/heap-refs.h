@@ -353,7 +353,6 @@ class JSObjectRef : public JSReceiverRef {
   bool IsElementsTenured();
   ElementsKind GetElementsKind() const;
 
-  void SerializeObjectCreateMap();
   base::Optional<MapRef> GetObjectCreateMap() const;
 };
 

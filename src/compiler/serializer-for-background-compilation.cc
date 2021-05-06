@@ -2323,7 +2323,6 @@ void SerializerForBackgroundCompilation::ProcessHintsForObjectCreate(
     Hints const& prototype) {
   for (Handle<Object> constant_handle : prototype.constants()) {
     ObjectRef constant(broker(), constant_handle);
-    if (constant.IsJSObject()) constant.AsJSObject().SerializeObjectCreateMap();
   }
 }
 
