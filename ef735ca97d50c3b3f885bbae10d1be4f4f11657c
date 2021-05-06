@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9cfee24_547eb355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T09:01:12Z",
+      "side": 1,
+      "message": "For the macro-level, yeah we need to make this decision at some point. I think it\u0027ll be hard to deal with MapRefs that can return different answers throughout a compile job, so bg-serialized MapRefs can have some real advantages. Anyways, we don\u0027t have to make the decision for this CL.",
+      "parentUuid": "d8911a9a_1544d304",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35dae256_4c78d456",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -156,6 +174,24 @@
       "side": 1,
       "message": "\u003e actually we could refactor the pattern further and move the SharedMutexGuardIf inside the MapUpdaterMutexDepthScope (and give it a more appropriate name).\n\nThis is the best solution IMO. Every time we would create a `JSHeapBroker::MapUpdaterMutexDepthScope` (or its new name) we would call SharedMutexGuardIf. We can templatize for base::kShared or kExclusive. Also, now that I see it, the MapUpdaterMutexDepthScope is missing the V8_NODISCARD which would be nice to have too.\n\nAs an extra low-priority refactor / design, we could potentially create a RecursiveSharedMutex in mutex.h which would be a generic solution to this problem.",
       "parentUuid": "7db73870_c05f4c00",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ef5a46_9aa973c0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T09:01:12Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "dd03b772_e6535a00",
       "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
