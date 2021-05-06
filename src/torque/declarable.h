@@ -302,6 +302,7 @@ enum class OutputType {
 class Callable : public Scope {
  public:
   DECLARE_DECLARABLE_BOILERPLATE(Callable, callable)
+  SourceId DefinitionLocation() const { return definition_location_; }
   const std::string& ExternalName() const { return external_name_; }
   const std::string& ReadableName() const { return readable_name_; }
   const Signature& signature() const { return signature_; }
@@ -350,7 +351,8 @@ class Callable : public Scope {
   }
 
  protected:
-  Callable(Declarable::Kind kind, std::string external_name,
+  Callable(Declarable::Kind kind, SourceId definition_location,
+      std::string external_name,
            std::string readable_name, Signature signature,
            base::Optional<Statement*> body)
       : Scope(kind),
@@ -359,7 +361,8 @@ class Callable : public Scope {
         readable_name_(std::move(readable_name)),
         signature_(std::move(signature)),
         returns_(0),
-        body_(body) {
+        body_(body),
+        definition_location_(definition_location) {
     DCHECK(!body || *body);
   }
 
@@ -369,6 +372,7 @@ class Callable : public Scope {
   Signature signature_;
   size_t returns_;
   base::Optional<Statement*> body_;
+  SourceId definition_location_;
 };
 
 class Macro : public Callable {
@@ -390,10 +394,10 @@ class Macro : public Callable {
   bool IsUsed() const { return used_; }
 
  protected:
-  Macro(Declarable::Kind kind, std::string external_name,
+  Macro(Declarable::Kind kind, SourceId definition_location, std::string external_name,
         std::string readable_name, const Signature& signature,
         base::Optional<Statement*> body)
-      : Callable(kind, std::move(external_name), std::move(readable_name),
+      : Callable(kind, definition_location, std::move(external_name), std::move(readable_name),
                  signature, body),
         used_(false) {
     if (signature.parameter_types.var_args) {
@@ -427,7 +431,7 @@ class ExternMacro : public Macro {
   friend class Declarations;
   ExternMacro(const std::string& name, std::string external_assembler_name,
               Signature signature)
-      : Macro(Declarable::kExternMacro, name, name, std::move(signature),
+      : Macro(Declarable::kExternMacro, SourceId::Invalid(), name, name, std::move(signature),
               base::nullopt),
         external_assembler_name_(std::move(external_assembler_name)) {}
 
@@ -452,11 +456,11 @@ class TorqueMacro : public Macro {
   }
 
  protected:
-  TorqueMacro(Declarable::Kind kind, std::string external_name,
+  TorqueMacro(Declarable::Kind kind, SourceId definition_location, std::string external_name,
               std::string readable_name, const Signature& signature,
               base::Optional<Statement*> body, bool is_user_defined,
               bool exported_to_csa)
-      : Macro(kind, std::move(external_name), std::move(readable_name),
+      : Macro(kind, definition_location, std::move(external_name), std::move(readable_name),
               signature, body),
         exported_to_csa_(exported_to_csa) {
     SetIsUserDefined(is_user_defined);
@@ -464,10 +468,10 @@ class TorqueMacro : public Macro {
 
  private:
   friend class Declarations;
-  TorqueMacro(std::string external_name, std::string readable_name,
+  TorqueMacro(SourceId definition_location, std::string external_name, std::string readable_name,
               const Signature& signature, base::Optional<Statement*> body,
               bool is_user_defined, bool exported_to_csa)
-      : TorqueMacro(Declarable::kTorqueMacro, std::move(external_name),
+      : TorqueMacro(Declarable::kTorqueMacro, definition_location, std::move(external_name),
                     std::move(readable_name), signature, body, is_user_defined,
                     exported_to_csa) {}
 
@@ -489,7 +493,7 @@ class Method : public TorqueMacro {
   friend class Declarations;
   Method(AggregateType* aggregate_type, std::string external_name,
          std::string readable_name, const Signature& signature, Statement* body)
-      : TorqueMacro(Declarable::kMethod, std::move(external_name),
+      : TorqueMacro(Declarable::kMethod, SourceId::Invalid(), std::move(external_name),
                     std::move(readable_name), signature, body, true, false),
         aggregate_type_(aggregate_type) {}
   AggregateType* aggregate_type_;
@@ -506,10 +510,10 @@ class Builtin : public Callable {
 
  private:
   friend class Declarations;
-  Builtin(std::string external_name, std::string readable_name,
+  Builtin(SourceId definition_location, std::string external_name, std::string readable_name,
           Builtin::Kind kind, const Signature& signature,
           base::Optional<Statement*> body)
-      : Callable(Declarable::kBuiltin, std::move(external_name),
+      : Callable(Declarable::kBuiltin, definition_location, std::move(external_name),
                  std::move(readable_name), signature, body),
         kind_(kind) {}
 
@@ -523,7 +527,7 @@ class RuntimeFunction : public Callable {
  private:
   friend class Declarations;
   RuntimeFunction(const std::string& name, const Signature& signature)
-      : Callable(Declarable::kRuntimeFunction, name, name, signature,
+      : Callable(Declarable::kRuntimeFunction, SourceId::Invalid(), name, name, signature,
                  base::nullopt) {}
 };
 
@@ -534,7 +538,7 @@ class Intrinsic : public Callable {
  private:
   friend class Declarations;
   Intrinsic(std::string name, const Signature& signature)
-      : Callable(Declarable::kIntrinsic, name, name, signature, base::nullopt) {
+      : Callable(Declarable::kIntrinsic, SourceId::Invalid(), name, name, signature, base::nullopt) {
     if (signature.parameter_types.var_args) {
       ReportError("Varargs are not supported for intrinsics.");
     }

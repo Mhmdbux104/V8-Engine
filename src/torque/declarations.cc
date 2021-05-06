@@ -185,6 +185,7 @@ TorqueMacro* Declarations::CreateTorqueMacro(std::string external_name,
                                              bool is_user_defined) {
   external_name = GlobalContext::MakeUniqueName(external_name);
   return RegisterDeclarable(std::unique_ptr<TorqueMacro>(new TorqueMacro(
+    SourceId::Invalid(),
       std::move(external_name), std::move(readable_name), std::move(signature),
       body, is_user_defined, exported_to_csa)));
 }
@@ -257,7 +258,7 @@ Builtin* Declarations::CreateBuiltin(std::string external_name,
 
                                      base::Optional<Statement*> body) {
   return RegisterDeclarable(std::unique_ptr<Builtin>(
-      new Builtin(std::move(external_name), std::move(readable_name), kind,
+      new Builtin(SourceId::Invalid(), std::move(external_name), std::move(readable_name), kind,
                   std::move(signature), body)));
 }
 
