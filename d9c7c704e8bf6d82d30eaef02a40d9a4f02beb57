@@ -16,6 +16,91 @@
       "message": "Hi Jakob, here is a new patchset.",
       "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35999e11_49051baf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:24:56Z",
+      "side": 1,
+      "message": "lgtm with comments, thanks!",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e42d0d9_ba92e39e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:24:56Z",
+      "side": 1,
+      "message": "The thought behind this special case for heap numbers is not obvious, if we need it please add a comment.",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18069118_7722ce0b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:24:56Z",
+      "side": 1,
+      "message": "nit: STATIC_ASSERT(sizeof(value_) \u003d\u003d sizeof(value_as_bits))",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff03dfbe_3dd3ec22",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:24:56Z",
+      "side": 1,
+      "message": "Please add a comment explaining why Memcpy is needed (does a reinterpret_cast\u003cdouble\u003e not work for signaling nans?). I\u0027d also rephrase slightly to\n\n base::Memcpy(\u0026value_, \u0026value_as_bits, sizeof(value_))",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3365ba4e_473aaba9",
+        "filename": "src/objects/heap-number-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:24:56Z",
+      "side": 1,
+      "message": "suggestion, something like\n\n uint64_t HeapNumber::value_as_bits(RelaxedLoadTag) {\n   return static_cast\u003cuint64_t\u003e(RELAXED_READ_INT32_FIELD(*this, kValueOffset)) |\n         (static_cast\u003cuint64_t\u003e(\n              RELAXED_READ_INT32_FIELD(*this, kValueOffset + kUInt32Size))\n          \u003c\u003c 32);\n }",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
