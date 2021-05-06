@@ -86,6 +86,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f9c108_cddcf680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T08:29:56Z",
+      "side": 1,
+      "message": "lgtm w/ questions/nits\n\nI mainly looked at the backing store changes",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327224f5_08d9f1fd",
@@ -116,6 +133,75 @@
       "writtenOn": "2021-05-05T23:53:07Z",
       "side": 1,
       "message": "Nit: G r o w a b l e S h a r e d A r r a y B u f f e r",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3603edca_56428d3d",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T08:29:56Z",
+      "side": 1,
+      "message": "nit: I was suggesting TryAllocateNonCommittedMemory()? (highly subjective, I know)\n\nNow I see that we actually commit memory (step 3), so I guess it\u0027s just \"TryAllocateMemory()\"?",
+      "range": {
+        "startLine": 344,
+        "startChar": 44,
+        "endLine": 344,
+        "endChar": 74
+      },
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "753b0b2c_2f6a2a96",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T08:29:56Z",
+      "side": 1,
+      "message": "nit: Adjust name (see above)",
+      "range": {
+        "startLine": 435,
+        "startChar": 47,
+        "endLine": 435,
+        "endChar": 74
+      },
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a79a95a_a1c0ce67",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T08:29:56Z",
+      "side": 1,
+      "message": "This branch does not upate the byte_length_? How does shrinking work then? \n\nmemset() will be non-atomic, so I assume there can be a race when some other thread expects the larger byte length. That seems okay?\n\n(I think this is tricky to do with setting permissions and so on).",
+      "range": {
+        "startLine": 639,
+        "startChar": 10,
+        "endLine": 639,
+        "endChar": 25
+      },
       "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

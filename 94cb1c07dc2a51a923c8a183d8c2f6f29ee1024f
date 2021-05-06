@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3b9cdf_3ecd7cab",
+        "filename": "src/base/bits.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T08:29:56Z",
+      "side": 1,
+      "message": "(Not for this CL:) I\u0027d suggest we somehow merge those and provide them through base/bits.h",
+      "parentUuid": "71417746_c3f1c130",
+      "range": {
+        "startLine": 165,
+        "startChar": 14,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "94cb1c07dc2a51a923c8a183d8c2f6f29ee1024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6b81d9c0_a0105c0f",
