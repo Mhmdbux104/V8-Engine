@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "523871d4_ab58290d",
+        "filename": "src/base/bits.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-06T10:44:38Z",
+      "side": 1,
+      "message": "Looks like RoundUp is enough and we don\u0027t need both.",
+      "parentUuid": "71417746_c3f1c130",
+      "range": {
+        "startLine": 165,
+        "startChar": 14,
+        "endLine": 165,
+        "endChar": 21
+      },
+      "revId": "94cb1c07dc2a51a923c8a183d8c2f6f29ee1024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6b81d9c0_a0105c0f",
         "filename": "src/builtins/builtins-arraybuffer.cc",
         "patchSetId": 20
@@ -84,6 +108,30 @@
       "writtenOn": "2021-05-05T18:30:19Z",
       "side": 1,
       "message": "This could do with the usual 3-iterations loop.",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 45
+      },
+      "revId": "94cb1c07dc2a51a923c8a183d8c2f6f29ee1024f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fee8156_248e02ed",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-06T10:44:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a752aee5_8b89eae8",
       "range": {
         "startLine": 106,
         "startChar": 2,
