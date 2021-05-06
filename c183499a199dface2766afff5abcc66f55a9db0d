@@ -50,6 +50,23 @@
       "message": "This seems unused; implementation-visitor is just relying on Position().source. Could you remove this and the corresponding constructor changes for Callable subclasses?",
       "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1fc5c6_a21ed0eb",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:42:53Z",
+      "side": 1,
+      "message": "Rather than doing this string formatting in multiple places, could we collect a set of source IDs and format the strings when we\u0027re ready to output the list?",
+      "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
