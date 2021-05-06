@@ -50,6 +50,24 @@
       "message": "Here and below: I think it\u0027s enough (and safer) to set it back to initial state (RW).",
       "revId": "f92f95fdcaea76797bea0869c8ecf7c0a3d15319",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e2a6cd_ca2a5868",
+        "filename": "src/diagnostics/unwinding-info-win64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-06T16:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "677c6670_13e40153",
+      "revId": "f92f95fdcaea76797bea0869c8ecf7c0a3d15319",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
