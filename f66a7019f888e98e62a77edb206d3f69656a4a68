@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b291b3bc_17f207b3",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3529,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-06T09:15:07Z",
+      "side": 1,
+      "message": "Note that TryMakeRef already prints a warning with my last CL.",
+      "revId": "f66a7019f888e98e62a77edb206d3f69656a4a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
