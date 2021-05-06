@@ -17,6 +17,7 @@
 #include "src/torque/global-context.h"
 #include "src/torque/parameter-difference.h"
 #include "src/torque/server-data.h"
+#include "src/torque/source-positions.h"
 #include "src/torque/type-inference.h"
 #include "src/torque/type-visitor.h"
 #include "src/torque/types.h"
@@ -76,11 +77,11 @@ void ImplementationVisitor::BeginGeneratedFiles() {
         out << "#include " << StringLiteralQuote(include_path) << "\n";
       }
 
-      for (SourceId file : SourceFileMap::AllSources()) {
-        out << "#include \"torque-generated/" +
-                   SourceFileMap::PathFromV8RootWithoutExtension(file) +
-                   "-tq-csa.h\"\n";
-      }
+      out << "// Required Builtins:\n";
+      out << "#include \"torque-generated/" +
+                 SourceFileMap::PathFromV8RootWithoutExtension(file) +
+                 "-tq-csa.h\"\n";
+      out << "// REQUIRED_INCLUDES_MARKER\n";
       out << "\n";
 
       out << "namespace v8 {\n"
@@ -541,6 +542,10 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
   CurrentScope::Scope current_scope(builtin);
   CurrentCallable::Scope current_callable(builtin);
   CurrentReturnValue::Scope current_return_value;
+
+  std::string builtinDefinitionPath =
+      SourceFileMap::PathFromV8Root(builtin->Position().source);
+  csa_ccfile() << "// Defined: " << builtinDefinitionPath << "\n";
 
   const std::string& name = builtin->ExternalName();
   const Signature& signature = builtin->signature();
@@ -1737,7 +1742,22 @@ void ImplementationVisitor::GenerateImplementation(const std::string& dir) {
     GlobalContext::PerFileStreams& streams =
         GlobalContext::GeneratedPerFile(file);
 
-    WriteFile(base_filename + "-tq-csa.cc", streams.csa_ccfile.str());
+    std::string csa_cc = streams.csa_ccfile.str();
+    // Fixup includes.
+    {
+      auto pos = csa_cc.find("// REQUIRED_INCLUDES_MARKER\n");
+      CHECK_NE(pos, std::string::npos);
+      std::string includes;
+      for (const std::string& include : streams.required_includes) {
+        includes += "#include \"torque-generated/";
+        includes += include;
+        includes += "-tq-csa.h\"\n";
+      }
+      csa_cc.replace(pos, strlen("// REQUIRED_INCLUDES_MARKER\n"),
+                     std::move(includes));
+    }
+
+    WriteFile(base_filename + "-tq-csa.cc", std::move(csa_cc));
     WriteFile(base_filename + "-tq-csa.h", streams.csa_headerfile.str());
     WriteFile(base_filename + "-tq.inc",
               streams.class_definition_headerfile.str());
@@ -2362,6 +2382,12 @@ LocationReference ImplementationVisitor::GetLocationReference(
     }
   }
   Value* value = Declarations::LookupValue(name);
+  CHECK(value->Position().source.IsValid());
+  if (auto stream = CurrentFileStreams::Get()) {
+    std::string include_file =
+        SourceFileMap::PathFromV8RootWithoutExtension(value->Position().source);
+    stream->required_includes.insert(include_file);
+  }
   if (GlobalContext::collect_language_server_data()) {
     LanguageServerData::AddDefinition(expr->name->pos, value->name()->pos);
   }
@@ -2617,6 +2643,13 @@ VisitResult ImplementationVisitor::GenerateCall(
     Callable* callable, base::Optional<LocationReference> this_reference,
     Arguments arguments, const TypeVector& specialization_types,
     bool is_tailcall) {
+  CHECK(callable->Position().source.IsValid());
+  if (auto stream = CurrentFileStreams::Get()) {
+    std::string include_file = SourceFileMap::PathFromV8RootWithoutExtension(
+        callable->Position().source);
+    stream->required_includes.insert(include_file);
+  }
+
   const Type* return_type = callable->signature().return_type;
 
   if (is_tailcall) {
@@ -3122,8 +3155,7 @@ VisitResult ImplementationVisitor::Visit(CallMethodExpression* expr) {
   TypeVector argument_types = arguments.parameters.ComputeTypeVector();
   DCHECK_EQ(expr->method->namespace_qualification.size(), 0);
   QualifiedName qualified_name = QualifiedName(method_name);
-  Callable* callable = nullptr;
-  callable = LookupMethod(method_name, target_type, arguments, {});
+  Callable* callable = LookupMethod(method_name, target_type, arguments, {});
   if (GlobalContext::collect_language_server_data()) {
     LanguageServerData::AddDefinition(expr->method->name->pos,
                                       callable->IdentifierPosition());
@@ -5111,11 +5143,14 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
     }
     cc_contents << "#include \"torque-generated/" << file_name << ".h\"\n";
 
+    cc_contents << "// GeneratedExportedMacrosAssembler: THIS IS ALL SOURCES\n";
     for (SourceId file : SourceFileMap::AllSources()) {
       cc_contents << "#include \"torque-generated/" +
                          SourceFileMap::PathFromV8RootWithoutExtension(file) +
                          "-tq-csa.h\"\n";
     }
+    cc_contents
+        << "// GeneratedExportedMacrosAssembler: THIS WAS ALL SOURCES\n";
 
     NamespaceScope h_namespaces(h_contents, {"v8", "internal"});
     NamespaceScope cc_namespaces(cc_contents, {"v8", "internal"});
