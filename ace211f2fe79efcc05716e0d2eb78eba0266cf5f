@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73cd073_e07e234f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-06T08:03:04Z",
+      "side": 1,
+      "message": "snapshot lgtm with question",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327224f5_08d9f1fd",
@@ -99,6 +116,29 @@
       "writtenOn": "2021-05-05T23:53:07Z",
       "side": 1,
       "message": "Nit: G r o w a b l e S h a r e d A r r a y B u f f e r",
+      "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80eb1ee1_4d7746cd",
+        "filename": "src/snapshot/context-deserializer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-06T08:03:04Z",
+      "side": 1,
+      "message": "do we need the below CHECK+TODO here too?",
+      "range": {
+        "startLine": 67,
+        "startChar": 26,
+        "endLine": 67,
+        "endChar": 54
+      },
       "revId": "ace211f2fe79efcc05716e0d2eb78eba0266cf5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
