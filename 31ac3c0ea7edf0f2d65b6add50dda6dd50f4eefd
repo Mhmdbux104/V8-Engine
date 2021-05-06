@@ -16,6 +16,23 @@
       "message": "This cl fixes another part of the https://bugs.chromium.org/p/v8/issues/detail?id\u003d11737.\n\nAccording to the [1]\u0027s \"Base Instruction-Length Encoding\" in Chapter1.5, for base ISA(RISCV64 IMFDA), instruction address alignment (IALIGN) is 32bit. When C-extension is enabled, instruction address alignment should be 16bit. For the bug mentioned at https://bugs.chromium.org/p/v8/issues/detail?id\u003d11737， the 0x00000000 should be recognized as one 32bit illegal instruction. \n\nThis cl adds a flag to set the correct IALIGN.\n\n\n[1]Volume 1, Unprivileged Spec v. 20191213 (https://riscv.org/technical/specifications/",
       "revId": "31ac3c0ea7edf0f2d65b6add50dda6dd50f4eefd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbe3c34_2e9ca0ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-05-06T13:20:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "31ac3c0ea7edf0f2d65b6add50dda6dd50f4eefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
