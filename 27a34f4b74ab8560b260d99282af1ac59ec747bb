@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92f85cc8_a148302f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-06T08:01:38Z",
+      "side": 1,
+      "message": "Please use Utils::ApiCheck.",
+      "revId": "27a34f4b74ab8560b260d99282af1ac59ec747bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04002150_74d5ff3d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1332,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-06T08:01:38Z",
+      "side": 1,
+      "message": "Here too.",
+      "revId": "27a34f4b74ab8560b260d99282af1ac59ec747bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
