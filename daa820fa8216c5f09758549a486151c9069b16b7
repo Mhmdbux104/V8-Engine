@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92877e9c_ddc0c795",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T06:42:40Z",
+      "side": 1,
+      "message": "drive-by: please use Zone data structures, in this case ZoneVector",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
