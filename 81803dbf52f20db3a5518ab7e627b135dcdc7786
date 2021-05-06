@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf61b4cf_14220935",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T09:41:40Z",
+      "side": 1,
+      "message": "nit: I\u0027d add somewhere (either here or below in the branch)\n\n// Shrinking is only supported for RAB.\nDCHECK_IMPLIES(allow_shrinking, !is_shared_);",
+      "range": {
+        "startLine": 625,
+        "startChar": 2,
+        "endLine": 625,
+        "endChar": 11
+      },
+      "revId": "81803dbf52f20db3a5518ab7e627b135dcdc7786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
