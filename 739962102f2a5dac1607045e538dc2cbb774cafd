@@ -22,6 +22,30 @@
       },
       "revId": "739962102f2a5dac1607045e538dc2cbb774cafd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b68f361_e3072de7",
+        "filename": "include/v8config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-06T13:12:13Z",
+      "side": 0,
+      "message": "I don\u0027t think so. GCC is not officially supported from our side (and it breaks easily if you use either a too new or too old GCC version).\nWe generally need to support all configurations that Node supports, and Node recently started requiring GCC 8.3: https://github.com/nodejs/node/pull/37871\nBut on our own bots, we just test whatever GCC version the bot has, and we recently switched from Ubuntu 16.04 to 18.04, so we have 7.4 now.",
+      "parentUuid": "79db895a_d8e10621",
+      "range": {
+        "startLine": 357,
+        "startChar": 33,
+        "endLine": 357,
+        "endChar": 56
+      },
+      "revId": "739962102f2a5dac1607045e538dc2cbb774cafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
