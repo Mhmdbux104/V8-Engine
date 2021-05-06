@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c7187b_39e9f16f",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-06T19:32:24Z",
+      "side": 1,
+      "message": "Done. I mention that it\u0027s simpler elsewhere if this special handling is demurred.",
+      "parentUuid": "7e42d0d9_ba92e39e",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18069118_7722ce0b",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d205c06b_a9168737",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 774,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-06T19:32:24Z",
+      "side": 1,
+      "message": "Nice! done.",
+      "parentUuid": "18069118_7722ce0b",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff03dfbe_3dd3ec22",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-05-06T06:24:56Z",
       "side": 1,
       "message": "Please add a comment explaining why Memcpy is needed (does a reinterpret_cast\u003cdouble\u003e not work for signaling nans?). I\u0027d also rephrase slightly to\n\n base::Memcpy(\u0026value_, \u0026value_as_bits, sizeof(value_))",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe9dbf3e_8a94f238",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-06T19:32:24Z",
+      "side": 1,
+      "message": "Okay, I had to exercise some care, but a reinterpret_cast on pointers to the types does function appropriately.",
+      "parentUuid": "ff03dfbe_3dd3ec22",
       "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +171,24 @@
       "side": 1,
       "message": "Another new alternative as of just now: crrev.com/c/2874652/3/src/base/atomicops.h#298",
       "parentUuid": "3365ba4e_473aaba9",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f085bf50_3047eb5e",
+        "filename": "src/objects/heap-number-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-05-06T19:32:24Z",
+      "side": 1,
+      "message": "Oh, great stuff. I\u0027ll go ahead and go with the former, it\u0027s quite succinct (with UIINT32 for correct results).",
+      "parentUuid": "23169c9e_a811e51c",
       "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
