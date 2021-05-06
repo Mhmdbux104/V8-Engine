@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6e6d85_2be14bbb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5904cb61_afd41eea",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa770aa_9f595b05",
@@ -66,6 +84,24 @@
       "side": 1,
       "message": "Part of my difficulty is that the names of bytecode,ic,opcodes are all different even though they all relate to the same underlying operation. \n\n - bytecode: StaKeyedPropertyAsDefine\n - builds JSDefineProperty, but Define is treated like a store in most cases (e.g. we call TryBuildSimplifiedStoreKeyed on it)\n - the builtins are kKeyedDefineOwnIC\n\nCould we find some consistent naming scheme for these? Or were the different names chosen intentionally?",
       "parentUuid": "7aa770aa_9f595b05",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e8d8c8_d72976bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "To address the first question:\n\nStaKeyedPropertyAsDefine+FeedbackSlotKind::kDefineOwnKeyed has the following characteristics:\n  - It does not consult the prototype chain\n  - It throws in the opposite case from normal private name stores in the slow case (throws if field is already defined, as opposed to throwing if the field is not already defined) --- so in this sense, the \"define\"-ness is mainly just a bit for switching between this runtime behaviour.\n  - It has a different generic case implementing this slow case behaviour, and generic lowering will emit those instead.\n\nOtherwise, it\u0027s a normal StoreOwnIC.\n\n\nFor the second question:\nNaming things is hard :) I\u0027m happy to have some kind of consistent naming which is also not confusing --- My process has mostly been \"name things that fit with stuff that was there already\", but I\u0027m happy to change them.",
+      "parentUuid": "4dfb57f0_230365ac",
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "431f454a_783eaf8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "To elaborate a bit (before updating the commit message):\n\nStaNamedOwnProperty (which is essentially a wrapper for FeedbackSlotKind::kStoreOwnNamed / StoreOwnIC) is mostly unchanged --- however caches are now updated without consulting the prototype chain). In this specific use case of StaNamedOwnProperty, this replaces the %CreateDataProperty() runtime call. As a side note, this potentially could affect code which is unrelated to class fields, however the class feature tests were failing without it.\n\nIf it\u0027s less confusing, I could rewrite this as `StaNamedOwnProperty` instead of `StoreOwnIC`.",
+      "parentUuid": "9b9475e4_dea164c6",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fe391447_4bcf4b99",
@@ -118,6 +172,23 @@
       "writtenOn": "2021-04-30T08:51:05Z",
       "side": 1,
       "message": "+jgruber for compiler/",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942d49c2_28fd7889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "Sorry I haven\u0027t gotten around to updating the commit message yet --- I\u0027ve been focused on some of the other comments for the past few days.",
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +223,24 @@
       "writtenOn": "2021-05-03T09:12:39Z",
       "side": 1,
       "message": "For my understanding, all the changes in compiler/ were made s.t. we ultimately end up at this lowering. \n\nFrom your comments it sounds like we don\u0027t know if native-context-spec for Define does anything; and if it does something, we don\u0027t know if it behaves correctly. \n\nIf so, I\u0027d prefer we keep it simple for the first CL and remove native-context-spec logic.",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330bdf12_ca1131ce",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "When I read this comment, I had to do some work to verify it (which I did), and figure out why, and what could be done about it.\n\nI came up with a fairly simple but slightly hackish solution:\n\nComputePropertyAccessMode() fails to come up with a validate transition, because private properties are installed with the DONT_ENUM attribute, but it only looks for transitions with no attributes set (a typical data property from a kStore operation or kStoreInLiteral). My hack around this was to ass `access_mode` to AccessInfoFactory::LookupTransition(), and let it use that + the name to figure out the real property descriptor to use.\n\nThis is a complete hack, but it did result in the native context lowering doing its job, and substantially improved the microbenchmark score. I\u0027m sure there\u0027s a cleaner way to achieve this, but it wouldn\u0027t be the end of the world to have a comment indicating why this is sound (which I believe it is --- this is the only scenario in which a private field store operation should have a valid transition at all).\n\nSo, with that information, are we preferring removing the native context specialization and adding it in later, or adding it as-is, or some other way of achieving the same goal? (I\u0027m happy with any of these)",
+      "parentUuid": "aca44e78_097f3e27",
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -220,6 +309,30 @@
       "writtenOn": "2021-05-03T13:02:07Z",
       "side": 1,
       "message": "kDefine/kStoreInLiteral",
+      "range": {
+        "startLine": 3539,
+        "startChar": 62,
+        "endLine": 3539,
+        "endChar": 68
+      },
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de43c873_cc13a0f7",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3539,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-06T20:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d482ea59_f7a15a79",
       "range": {
         "startLine": 3539,
         "startChar": 62,
