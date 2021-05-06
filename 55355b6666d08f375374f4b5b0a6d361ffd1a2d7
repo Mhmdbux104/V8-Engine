@@ -57,6 +57,30 @@
       },
       "revId": "55355b6666d08f375374f4b5b0a6d361ffd1a2d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19141a46_2a9d56ee",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3789,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-06T00:18:51Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s how add/subtract read-modify-write ops work, though I take the point that nothing in the method name suggests that it\u0027s an atomic RMW operation.\n\nMaybe with an Atomic prefix?",
+      "parentUuid": "6ce9878e_e1c2331f",
+      "range": {
+        "startLine": 3789,
+        "startChar": 28,
+        "endLine": 3789,
+        "endChar": 62
+      },
+      "revId": "55355b6666d08f375374f4b5b0a6d361ffd1a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
