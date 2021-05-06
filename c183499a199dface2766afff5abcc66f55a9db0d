@@ -16,6 +16,40 @@
       "message": "Finally found the time to finalize this thing!\n\nPTAL, thanks!",
       "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab6e337_f0238810",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:40:38Z",
+      "side": 1,
+      "message": "implementation-visitor and global-context LGTM, but I\u0027m confused by the changes in declarable and declarations.",
+      "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b8b88a_dfcd4f5f",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:40:38Z",
+      "side": 1,
+      "message": "This seems unused; implementation-visitor is just relying on Position().source. Could you remove this and the corresponding constructor changes for Callable subclasses?",
+      "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
