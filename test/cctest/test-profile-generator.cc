@@ -44,7 +44,9 @@ namespace test_profile_generator {
 
 TEST(ProfileNodeFindOrAddChild) {
   CcTest::InitializeVM();
-  ProfileTree tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   ProfileNode* node = tree.root();
   CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, "aaa");
   ProfileNode* childNode1 = node->FindOrAddChild(&entry1);
@@ -68,7 +70,9 @@ TEST(ProfileNodeFindOrAddChild) {
 
 TEST(ProfileNodeFindOrAddChildWithLineNumber) {
   CcTest::InitializeVM();
-  ProfileTree tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   ProfileNode* root = tree.root();
   CodeEntry a(i::CodeEventListener::FUNCTION_TAG, "a");
   ProfileNode* a_node = root->FindOrAddChild(&a, -1);
@@ -89,7 +93,9 @@ TEST(ProfileNodeFindOrAddChildWithLineNumber) {
 TEST(ProfileNodeFindOrAddChildForSameFunction) {
   CcTest::InitializeVM();
   const char* aaa = "aaa";
-  ProfileTree tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   ProfileNode* node = tree.root();
   CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, aaa);
   ProfileNode* childNode1 = node->FindOrAddChild(&entry1);
@@ -135,10 +141,12 @@ class ProfileTreeTestHelper {
 
 TEST(ProfileTreeAddPathFromEnd) {
   CcTest::InitializeVM();
+  StringsStorage strings;
+  CodeMap code_map(strings);
   CodeEntry entry1(i::CodeEventListener::FUNCTION_TAG, "aaa");
   CodeEntry entry2(i::CodeEventListener::FUNCTION_TAG, "bbb");
   CodeEntry entry3(i::CodeEventListener::FUNCTION_TAG, "ccc");
-  ProfileTree tree(CcTest::i_isolate());
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   ProfileTreeTestHelper helper(&tree);
   CHECK(!helper.Walk(&entry1));
   CHECK(!helper.Walk(&entry2));
@@ -198,7 +206,9 @@ TEST(ProfileTreeAddPathFromEndWithLineNumbers) {
   CodeEntry a(i::CodeEventListener::FUNCTION_TAG, "a");
   CodeEntry b(i::CodeEventListener::FUNCTION_TAG, "b");
   CodeEntry c(i::CodeEventListener::FUNCTION_TAG, "c");
-  ProfileTree tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   ProfileTreeTestHelper helper(&tree);
 
   ProfileStackTrace path = {{&c, 5}, {&b, 3}, {&a, 1}};
@@ -219,7 +229,9 @@ TEST(ProfileTreeAddPathFromEndWithLineNumbers) {
 
 TEST(ProfileTreeCalculateTotalTicks) {
   CcTest::InitializeVM();
-  ProfileTree empty_tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree empty_tree(CcTest::i_isolate(), code_map);
   CHECK_EQ(0u, empty_tree.root()->self_ticks());
   empty_tree.root()->IncrementSelfTicks();
   CHECK_EQ(1u, empty_tree.root()->self_ticks());
@@ -228,7 +240,7 @@ TEST(ProfileTreeCalculateTotalTicks) {
   CodeEntry* e1_path[] = {&entry1};
   std::vector<CodeEntry*> e1_path_vec(e1_path, e1_path + arraysize(e1_path));
 
-  ProfileTree single_child_tree(CcTest::i_isolate());
+  ProfileTree single_child_tree(CcTest::i_isolate(), code_map);
   single_child_tree.AddPathFromEnd(e1_path_vec);
   single_child_tree.root()->IncrementSelfTicks();
   CHECK_EQ(1u, single_child_tree.root()->self_ticks());
@@ -243,7 +255,7 @@ TEST(ProfileTreeCalculateTotalTicks) {
   std::vector<CodeEntry*> e2_e1_path_vec(e2_e1_path,
                                          e2_e1_path + arraysize(e2_e1_path));
 
-  ProfileTree flat_tree(CcTest::i_isolate());
+  ProfileTree flat_tree(CcTest::i_isolate(), code_map);
   ProfileTreeTestHelper flat_helper(&flat_tree);
   flat_tree.AddPathFromEnd(e1_path_vec);
   flat_tree.AddPathFromEnd(e1_path_vec);
@@ -268,7 +280,7 @@ TEST(ProfileTreeCalculateTotalTicks) {
   CodeEntry* e3_path[] = {&entry3};
   std::vector<CodeEntry*> e3_path_vec(e3_path, e3_path + arraysize(e3_path));
 
-  ProfileTree wide_tree(CcTest::i_isolate());
+  ProfileTree wide_tree(CcTest::i_isolate(), code_map);
   ProfileTreeTestHelper wide_helper(&wide_tree);
   wide_tree.AddPathFromEnd(e1_path_vec);
   wide_tree.AddPathFromEnd(e1_path_vec);
@@ -900,7 +912,9 @@ TEST(BailoutReason) {
 }
 
 TEST(NodeSourceTypes) {
-  ProfileTree tree(CcTest::i_isolate());
+  StringsStorage strings;
+  CodeMap code_map(strings);
+  ProfileTree tree(CcTest::i_isolate(), code_map);
   CodeEntry function_entry(CodeEventListener::FUNCTION_TAG, "function");
   tree.AddPathFromEnd({&function_entry});
   CodeEntry builtin_entry(CodeEventListener::BUILTIN_TAG, "builtin");
