@@ -34,6 +34,24 @@
       "parentUuid": "ec816f8b_115af3b4",
       "revId": "e80dcf4ceb503e8cd8ad6f19057ac8bebcc0cefe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47667494_3a65b7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T09:37:40Z",
+      "side": 1,
+      "message": "Yep. For other ref kinds, I kept the `Ref(broker, data)` ctor but removed `(Ref(broker, handle)`.",
+      "parentUuid": "c8235d00_50e2096f",
+      "revId": "e80dcf4ceb503e8cd8ad6f19057ac8bebcc0cefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
