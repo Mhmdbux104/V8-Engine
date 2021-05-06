@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3368ca40_a7658146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "I have opened and issue at:\nhttps://bugs.chromium.org/p/v8/issues/detail?id\u003d11738",
+      "parentUuid": "e9484df3_9b2a70f3",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cadab82_e3f95fd0",
@@ -101,6 +119,30 @@
       "writtenOn": "2021-05-03T12:00:48Z",
       "side": 1,
       "message": "Why do we need this constant and why it is 2^27?",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 43
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a164f9fc_f3a5f8a9",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "We checked the memory allocate/free sequence in node.js ghost.js, and it has specific pattern. first, 128MB allocate(mmap()) for code. then, lots of small allocate(mmap()), most of the size is 4190208 bytes. \nThis pattern is different from d8, which will allocate/reserve(mmap()) 4GB space first.\nWe add this kReservedCodeRegionSize constant (to be equal with kMaximalCodeRangeSize in src/common/globals.h) and also add related check to not have negative impact for d8.",
+      "parentUuid": "1cadab82_e3f95fd0",
       "range": {
         "startLine": 168,
         "startChar": 20,
@@ -136,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f20ba05c_b743d942",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "It is to not give many huge pages in on allocate(mmap()) request, otherwise it will impact the later allocate request, as we have total huge pages limit.\nAs said above, we checked the memory allocate/free sequence in node.js.\nFor the first 128MB allocate, we found that giving 1 huge page or even 0 huge page is good for performance. For the next small allocation(ex., 4190208), it only use 1 huge page.\nSo I decided to use 1 here.",
+      "parentUuid": "b30be141_f30ad95b",
+      "range": {
+        "startLine": 172,
+        "startChar": 46,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "124ea32e_e0d047e5",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
@@ -147,6 +213,30 @@
       "writtenOn": "2021-05-03T12:00:48Z",
       "side": 1,
       "message": "Why 200?",
+      "range": {
+        "startLine": 173,
+        "startChar": 43,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d09cd8_0ff136d1",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "We measured the performance impact of different config numbers for kMaxHugePagesTotal in node.js ghost.js workload. 200 could reach an excellent performance.  With a number bigger than 200 has no significant performance increase.",
+      "parentUuid": "124ea32e_e0d047e5",
       "range": {
         "startLine": 173,
         "startChar": 43,
@@ -182,6 +272,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "825e846b_70a9e1b0",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "I will use v8::base::Mutex to add thread-safety for it.\nHuge page resource is limited resource, so we have kMaxHugePagesTotal  limitation for it.\nDue to this limitation, we can\u0027t allocate kMaxHugePagesPerAlloc (1) huge page for each allocation(mmap()). i.e. some allocation don\u0027t have corresponding huge page, and we should check it in free(munmap()) stage.",
+      "parentUuid": "72e3fb1f_d3454a69",
+      "range": {
+        "startLine": 174,
+        "startChar": 21,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "893c5ea5_46d67af7",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
@@ -205,6 +319,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c953fabe_bc15bcc2",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "The  madvise(MADV_NOHUGEPAGE) is not needed, because this function is called in free(munmap()) context. The later munmap() call will clear the hugepage bits for the address range.\nBut I agree that adding madvise(MADV_NOHUGEPAGE) makes things  more clear, so I will add such call soon.",
+      "parentUuid": "893c5ea5_46d67af7",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffb5aa08_0926e483",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
@@ -216,6 +354,30 @@
       "writtenOn": "2021-05-03T12:00:48Z",
       "side": 1,
       "message": "The straightforward approach would be to call madvise(reinterpret_cast\u003cvoid*\u003e(huge_start), huge_end - huge_start, MADV_HUGEPAGE) once for the whole range.\n\nWhy do we need hugepages_map_? Is it to limit the total number of huge pages by kMaxHugePagesTotal?",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8126b0b4_9142b336",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-06T06:36:06Z",
+      "side": 1,
+      "message": "Hugepage resource is limited resource, and it is not good to call madvise(reinterpret_cast\u003cvoid*\u003e(huge_start), huge_end - huge_start, MADV_HUGEPAGE) once for the whole range.\nYes,  hugepages_map_ is used to limit the total number of huge pages by kMaxHugePagesTotal.",
+      "parentUuid": "ffb5aa08_0926e483",
       "range": {
         "startLine": 203,
         "startChar": 0,
