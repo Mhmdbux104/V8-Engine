@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1005a6_b9f26795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-06T13:22:16Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s a little cleanup. We previously already ran into the issue that we are not consistent about how we represent script IDs (string vs. integer) with Peter. Let\u0027s at least be consistent within the inspector.\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "0159dd4d8f1b1529655f3c66399a869bc0d35895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
