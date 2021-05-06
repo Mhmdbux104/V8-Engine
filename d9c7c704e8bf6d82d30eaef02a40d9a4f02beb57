@@ -101,6 +101,24 @@
       "message": "suggestion, something like\n\n uint64_t HeapNumber::value_as_bits(RelaxedLoadTag) {\n   return static_cast\u003cuint64_t\u003e(RELAXED_READ_INT32_FIELD(*this, kValueOffset)) |\n         (static_cast\u003cuint64_t\u003e(\n              RELAXED_READ_INT32_FIELD(*this, kValueOffset + kUInt32Size))\n          \u003c\u003c 32);\n }",
       "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23169c9e_a811e51c",
+        "filename": "src/objects/heap-number-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T11:23:36Z",
+      "side": 1,
+      "message": "Another new alternative as of just now: crrev.com/c/2874652/3/src/base/atomicops.h#298",
+      "parentUuid": "3365ba4e_473aaba9",
+      "revId": "d9c7c704e8bf6d82d30eaef02a40d9a4f02beb57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
