@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c609a654_7597849b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:24:48Z",
+      "side": 1,
+      "message": "Here we check whether the item in the provided vector is null or has a null address, but in the many-items case we don\u0027t. I\u0027d prefer to be consistent: either these items can be null, in which case we filter the whole vector for the non-null ones, or they can\u0027t, in which case null here is a failure case.",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32e2fdcf_af4e6fea",
         "filename": "src/api/api.cc",
         "patchSetId": 2
@@ -14,6 +31,30 @@
       "writtenOn": "2021-05-06T14:49:12Z",
       "side": 1,
       "message": "I see that FunctionTemplateInfo::GetCFunctions always returns a vector. If that\u0027s the case, why do we need to specialize the singleton case here, only to convert it to a list again when you call GetCFunctions ?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 5
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6b2662_cc623c0c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:24:48Z",
+      "side": 1,
+      "message": "I believe the idea was to avoid extra allocations if there is only one CFunction, but maybe it doesn\u0027t matter much if the overall number of these is small. On a webpage I loaded today, I see 187 instances of FunctionTemplateRareData. I don\u0027t know how many of those include fast callback functions; if all of them do, then allocating FixedArrays for each would be an overhead of (2 FixedArrays) * (12 bytes per single-element FixedArray) * (187 instances) \u003d 4488 bytes.",
+      "parentUuid": "32e2fdcf_af4e6fea",
       "range": {
         "startLine": 1330,
         "startChar": 4,
@@ -83,6 +124,23 @@
         "endLine": 6668,
         "endChar": 1
       },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fc3c0b_4c37f79d",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-06T17:24:48Z",
+      "side": 1,
+      "message": "Could you please add a verifier to check that the lengths on these two FixedArrays match? This means using DECL_VERIFIER in the class definition for FunctionTemplateRareData and implementing FunctionTemplateRareDataVerify in objects-debug.cc.\n\nAlternatively, we could restructure this data so that there can\u0027t be disagreeing lengths, using something like:\n\n  const c_function_count: Smi;\n  c_functions[c_function_count]: Foreign;\n  c_signatures[c_function_count]: Foreign;\n\nIn that case you\u0027d need to extend from HeapObject rather than Struct, but otherwise I think that @generateCppClass should do all of the right things to make it work.",
       "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
