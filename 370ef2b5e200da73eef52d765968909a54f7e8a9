@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a80a0d_99c25186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-06T15:22:11Z",
+      "side": 1,
+      "message": "This looks PPC-specific enough for me to not require explicit merge approval (via an issue). Lutz, do you agree?",
+      "revId": "370ef2b5e200da73eef52d765968909a54f7e8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
