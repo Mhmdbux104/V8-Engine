@@ -5,7 +5,6 @@
 // Flags: --experimental-wasm-mv --wasm-loop-unrolling
 
 load("test/mjsunit/wasm/wasm-module-builder.js");
-
 (function MultiBlockResultTest() {
   print("MultiBlockResultTest");
   let builder = new WasmModuleBuilder();
@@ -196,7 +195,6 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
   assertEquals(3, instance.exports.main(100, 3));
   assertEquals(6, instance.exports.main(3, 100));
 })();
-
 
 (function MultiIfResultTest() {
   print("MultiIfResultTest");

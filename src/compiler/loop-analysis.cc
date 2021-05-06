@@ -547,8 +547,10 @@ LoopTree* LoopFinder::BuildLoopTree(Graph* graph, TickCounter* tick_counter,
 ZoneUnorderedSet<Node*>* LoopFinder::FindUnnestedLoopFromHeader(
     Node* loop_header, Zone* zone, size_t max_size) {
   auto* visited = zone->New<ZoneUnorderedSet<Node*>>(zone);
-
   std::vector<Node*> queue;
+
+  std::unordered_set<Node*> reverse_visited;
+  std::vector<Node*> reverse_queue;
 
   DCHECK(loop_header->opcode() == IrOpcode::kLoop);
 
@@ -579,13 +581,51 @@ ZoneUnorderedSet<Node*>* LoopFinder::FindUnnestedLoopFromHeader(
       case IrOpcode::kLoopExitValue:
         DCHECK_EQ(NodeProperties::GetControlInput(node)->InputAt(1),
                   loop_header);
-        // All uses are outside the loop, do nothing.
+        // All uses are outside the loop, do not insert them into the queue.
+        // However, need to save exits in {reverse_queue} to reverse-search
+        // later. We use {reverse_visited} as a temporary cache to avoid
+        // enqueueing a node twice.
+        if (reverse_visited.count(node) == 0) {
+          reverse_visited.insert(node);
+          reverse_queue.push_back(node);
+        }
         break;
       default:
         for (Node* use : node->uses()) {
           if (visited->count(use) == 0) queue.push_back(use);
         }
         break;
+    }
+  }
+
+  // Check that there is no floating control. We do this by exploring the
+  // control subgraph backwards from the loop exits.
+  // TODO(manoskouk): This is a safety check. Consider removing it when we are
+  // confident there is no floating control generated in wasm.
+  reverse_visited.clear();
+  while (!reverse_queue.empty()) {
+    Node* node = reverse_queue.back();
+    reverse_queue.pop_back();
+    reverse_visited.insert(node);
+    for (Edge edge : node->input_edges()) {
+      Node* input = edge.to();
+      if (input->opcode() == IrOpcode::kLoop) {
+        // We reached the loop header, stop.
+        DCHECK_EQ(input, loop_header);
+      } else if (visited->count(input) == 1) {
+        // Input is contained in the loop; just add it to the queue if not
+        // already visited.
+        if (reverse_visited.count(input) == 0) {
+          reverse_queue.push_back(input);
+        }
+      } else if (NodeProperties::IsControlEdge(edge)) {
+        FATAL(
+            "Floating control detected in wasm turbofan graph: Node #%d:%s is "
+            "inside loop headed by #%d, but its control dependency #%d:%s is "
+            "outside",
+            node->id(), node->op()->mnemonic(), loop_header->id(), input->id(),
+            input->op()->mnemonic());
+      }
     }
   }
 
