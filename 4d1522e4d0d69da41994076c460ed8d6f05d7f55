@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c2733d9_c4c76941",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3799b98_37ccb5bc",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ea8e8b1_f33f41b2",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-05T14:41:38Z",
       "side": 1,
       "message": "Given that this is actually kInRootRegister ...",
+      "range": {
+        "startLine": 378,
+        "startChar": 50,
+        "endLine": 378,
+        "endChar": 62
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5712d1_085700cb",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ea8e8b1_f33f41b2",
       "range": {
         "startLine": 378,
         "startChar": 50,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93977e7c_dd14a469",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7fcca4b_f9e07ecb",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2fc0805_2bd56983",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-05-05T14:41:38Z",
       "side": 1,
       "message": "... I think you can simplify this to just:\n  DCHECK(root_array_available_);\n  movq(scratch,\n       Operand(kRootRegister, Isolate::external_pointer_table_offset() +\n                                  Internals::kExternalPointerTableBufferOffset));",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae38d2a3_e677833a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2fc0805_2bd56983",
       "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf385c6b_638fdc7f",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49f29b3b_829a2bc1",
+      "range": {
+        "startLine": 595,
+        "startChar": 55,
+        "endLine": 595,
+        "endChar": 67
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b7c678_a99e993e",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7b6f6f_a6f2d964",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07b7c678_a99e993e",
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23e5d14c_7a2c76e3",
@@ -145,6 +265,30 @@
       "writtenOn": "2021-05-05T14:41:38Z",
       "side": 1,
       "message": "TurboAssembler to minimize confusion.",
+      "range": {
+        "startLine": 5699,
+        "startChar": 8,
+        "endLine": 5699,
+        "endChar": 24
+      },
+      "revId": "4d1522e4d0d69da41994076c460ed8d6f05d7f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dfd50a6_28387d17",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5699,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-06T08:07:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23e5d14c_7a2c76e3",
       "range": {
         "startLine": 5699,
         "startChar": 8,
