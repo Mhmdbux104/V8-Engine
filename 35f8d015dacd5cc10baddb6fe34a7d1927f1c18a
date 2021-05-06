@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5278678b_2e86afdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-06T17:51:30Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "35f8d015dacd5cc10baddb6fe34a7d1927f1c18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5250821a_e4f30afe",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56bc3148_bdf2ae9c",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-06T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5250821a_e4f30afe",
+      "range": {
+        "startLine": 230,
+        "startChar": 25,
+        "endLine": 230,
+        "endChar": 31
+      },
+      "revId": "35f8d015dacd5cc10baddb6fe34a7d1927f1c18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dac257c_41d05402",
@@ -71,6 +112,30 @@
       "writtenOn": "2021-05-06T14:52:57Z",
       "side": 1,
       "message": "Please add a comment why we don\u0027t use AdjustAmountOfExternalAllocatedMemory",
+      "range": {
+        "startLine": 267,
+        "startChar": 1,
+        "endLine": 267,
+        "endChar": 62
+      },
+      "revId": "35f8d015dacd5cc10baddb6fe34a7d1927f1c18a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45969168_fb8af76a",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-06T17:51:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dac257c_41d05402",
       "range": {
         "startLine": 267,
         "startChar": 1,
