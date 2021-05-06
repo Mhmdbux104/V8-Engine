@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32e2fdcf_af4e6fea",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-05-06T14:49:12Z",
+      "side": 1,
+      "message": "I see that FunctionTemplateInfo::GetCFunctions always returns a vector. If that\u0027s the case, why do we need to specialize the singleton case here, only to convert it to a list again when you call GetCFunctions ?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 5
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92877e9c_ddc0c795",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 2
@@ -14,6 +37,52 @@
       "writtenOn": "2021-05-06T06:42:40Z",
       "side": 1,
       "message": "drive-by: please use Zone data structures, in this case ZoneVector",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0f0bea_929473d0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-05-06T14:49:12Z",
+      "side": 1,
+      "message": "[1] If c_functions could have an empty vector, we could skip this check, and then early return at the top of the function if c_functions().size() \u003d\u003d 0",
+      "range": {
+        "startLine": 3550,
+        "startChar": 6,
+        "endLine": 3550,
+        "endChar": 61
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70f51b46_10408c96",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-05-06T14:49:12Z",
+      "side": 1,
+      "message": "I think this function should return an empty vector if there are no c_functions. Then at [1] we can simply check the length to determine if a Fast call could possibly be done.",
+      "range": {
+        "startLine": 6664,
+        "startChar": 0,
+        "endLine": 6668,
+        "endChar": 1
+      },
       "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
