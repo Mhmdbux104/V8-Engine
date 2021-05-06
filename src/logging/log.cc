@@ -2274,9 +2274,11 @@ void ExistingCodeLogger::LogExistingFunction(
       CALL_CODE_EVENT_HANDLER(CallbackEvent(fun_name, entry_point))
 
       // Fast API function.
-      Address c_function = v8::ToCData<Address>(fun_data->GetCFunction());
-      if (c_function != kNullAddress) {
-        CALL_CODE_EVENT_HANDLER(CallbackEvent(fun_name, c_function))
+      std::vector<Address> c_functions =
+          FunctionTemplateInfo::GetCFunctions(fun_data);
+      if (!c_functions.empty()) {
+        // TODO(paolosev): log all function overloads.
+        CALL_CODE_EVENT_HANDLER(CallbackEvent(fun_name, c_functions[0]))
       }
     }
   }

@@ -1378,8 +1378,8 @@ FunctionTemplateRareData FunctionTemplateInfo::AllocateFunctionTemplateRareData(
       FUNCTION_TEMPLATE_RARE_DATA_TYPE, AllocationType::kOld);
   Handle<FunctionTemplateRareData> rare_data =
       i::Handle<FunctionTemplateRareData>::cast(struct_obj);
-  rare_data->set_c_function(Smi(0));
-  rare_data->set_c_signature(Smi(0));
+  rare_data->set_c_functions(Smi(0));
+  rare_data->set_c_signatures(Smi(0));
   function_template_info->set_rare_data(*rare_data, kReleaseStore);
   return *rare_data;
 }
@@ -6650,6 +6650,36 @@ base::Optional<Name> FunctionTemplateInfo::TryGetCachedPropertyName(
   Object maybe_name = FunctionTemplateInfo::cast(getter).cached_property_name();
   if (maybe_name.IsTheHole(isolate)) return {};
   return Name::cast(maybe_name);
+}
+
+std::vector<Address> FunctionTemplateInfo::GetCFunctions(
+    Handle<FunctionTemplateInfo> object) {
+  std::vector<Address> result;
+  Object functions = object->GetCFunctions();
+  if (functions.IsFixedArray()) {
+    FixedArray functions_array = FixedArray::cast(functions);
+    for (int i = 0; i < functions_array.length(); i++) {
+      result.push_back(v8::ToCData<Address>(functions_array.get(i)));
+    }
+  } else {
+    result.push_back(v8::ToCData<Address>(functions));
+  }
+  return result;
+}
+
+std::vector<const CFunctionInfo*> FunctionTemplateInfo::GetCSignatures(
+    Handle<FunctionTemplateInfo> object) {
+  std::vector<const CFunctionInfo*> result;
+  Object signatures = object->GetCSignatures();
+  if (signatures.IsFixedArray()) {
+    FixedArray signatures_array = FixedArray::cast(signatures);
+    for (int i = 0; i < signatures_array.length(); i++) {
+      result.push_back(v8::ToCData<CFunctionInfo*>(signatures_array.get(i)));
+    }
+  } else {
+    result.push_back(v8::ToCData<CFunctionInfo*>(signatures));
+  }
+  return result;
 }
 
 Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {

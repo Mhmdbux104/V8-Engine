@@ -99,8 +99,8 @@ RARE_ACCESSORS(instance_template, InstanceTemplate, HeapObject, undefined)
 RARE_ACCESSORS(instance_call_handler, InstanceCallHandler, HeapObject,
                undefined)
 RARE_ACCESSORS(access_check_info, AccessCheckInfo, HeapObject, undefined)
-RARE_ACCESSORS(c_function, CFunction, Object, Smi(0))
-RARE_ACCESSORS(c_signature, CSignature, Object, Smi(0))
+RARE_ACCESSORS(c_functions, CFunctions, Object, Smi(0))
+RARE_ACCESSORS(c_signatures, CSignatures, Object, Smi(0))
 #undef RARE_ACCESSORS
 
 bool TemplateInfo::should_cache() const {

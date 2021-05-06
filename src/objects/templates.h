@@ -12,6 +12,9 @@
 #include "src/objects/object-macros.h"
 
 namespace v8 {
+
+class CFunctionInfo;
+
 namespace internal {
 
 #include "torque-generated/src/objects/templates-tq.inc"
@@ -93,8 +96,8 @@ class FunctionTemplateInfo
 
   DECL_RARE_ACCESSORS(access_check_info, AccessCheckInfo, HeapObject)
 
-  DECL_RARE_ACCESSORS(c_function, CFunction, Object)
-  DECL_RARE_ACCESSORS(c_signature, CSignature, Object)
+  DECL_RARE_ACCESSORS(c_functions, CFunctions, Object)
+  DECL_RARE_ACCESSORS(c_signatures, CSignatures, Object)
 #undef DECL_RARE_ACCESSORS
 
   // TODO(nicohartmann@, v8:11122): Let Torque generate the following accessor.
@@ -162,6 +165,11 @@ class FunctionTemplateInfo
   // Helper function for cached accessors.
   static base::Optional<Name> TryGetCachedPropertyName(Isolate* isolate,
                                                        Object getter);
+
+  static std::vector<Address> GetCFunctions(
+      Handle<FunctionTemplateInfo> object);
+  static std::vector<const CFunctionInfo*> GetCSignatures(
+      Handle<FunctionTemplateInfo> object);
 
   // Bit position in the flag, from least significant bit position.
   DEFINE_TORQUE_GENERATED_FUNCTION_TEMPLATE_INFO_FLAGS()
