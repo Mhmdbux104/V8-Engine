@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec0c74d_c9a7ec86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-06T12:54:22Z",
+      "side": 1,
+      "message": "Finally! Let\u0027s get rid of incomplete constexpr support :) \n\nI tried to keep the list of reviewers as small as possible:\nJakob for regexp, execution, compiler, codegen, snapshot (main reviewer)\nLeszek for interpreter\nMichael for base",
+      "revId": "a5019ec39fd305b2cc32b8a64feee10a2df9ac95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
