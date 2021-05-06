@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79db895a_d8e10621",
+        "filename": "include/v8config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-06T13:07:19Z",
+      "side": 0,
+      "message": "Do we have this spelled out as a requirement somewhere?",
+      "range": {
+        "startLine": 357,
+        "startChar": 33,
+        "endLine": 357,
+        "endChar": 56
+      },
+      "revId": "739962102f2a5dac1607045e538dc2cbb774cafd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
