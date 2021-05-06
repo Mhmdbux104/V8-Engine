@@ -52,6 +52,24 @@
       "parentUuid": "e6392f81_d69d9821",
       "revId": "370ef2b5e200da73eef52d765968909a54f7e8a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b347dde_9f1765b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396747
+      },
+      "writtenOn": "2021-05-06T16:07:15Z",
+      "side": 1,
+      "message": "Thanks, approved the merge request on the bug and +1\u0027d the CL",
+      "parentUuid": "dc16f64f_934e97a7",
+      "revId": "370ef2b5e200da73eef52d765968909a54f7e8a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
