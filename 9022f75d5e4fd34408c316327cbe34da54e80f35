@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ecb975_6829f184",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T05:48:37Z",
+      "side": 1,
+      "message": "Nice 👍 lgtm with comments",
+      "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350386da_c362fdb5",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T05:48:37Z",
+      "side": 1,
+      "message": "nit: it\u0027s confusing that these fns use different types (int64_t/intptr_t), since you\u0027re here, please unify them.",
+      "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2e9d18_0dea6192",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T05:48:37Z",
+      "side": 1,
+      "message": "And here, that we do a static cast to uint32_t which is then implicitly cast to int64_t/intptr_t. Please cast directly to the type expected by Move.",
+      "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
