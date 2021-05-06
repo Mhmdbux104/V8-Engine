@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac16f6c_6b431b12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-06T15:34:12Z",
+      "side": 1,
+      "message": "Context: a runtime call had to be used for correctness in https://chromium.googlesource.com/v8/v8/+/24b26a0cfc, which resulted in the slowdown that Caitlin is now fixing.",
+      "parentUuid": "9b9475e4_dea164c6",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "fe391447_4bcf4b99",
