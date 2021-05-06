@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2be9497_fd2328c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T05:21:44Z",
+      "side": 1,
+      "message": "Personally, I\u0027d tend towards simplicity at the moment and worry about perf details (like serialized instance_size vs. direct reads) later. Up to you in this CL.",
+      "parentUuid": "6e4a2e8f_7b330adb",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35dae256_4c78d456",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Not sure how this would help to ensure that we don\u0027t forget to lock. Would we get a warning if we don\u0027t use it?",
       "parentUuid": "35dae256_4c78d456",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7db73870_c05f4c00",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-06T05:21:44Z",
+      "side": 1,
+      "message": "Hm; actually we could refactor the pattern further and move the SharedMutexGuardIf inside the MapUpdaterMutexDepthScope (and give it a more appropriate name).\n\nOr we could DCHECK(mumd_scope.locked()) inside the relevant methods. Or we could pass in a const ref to SharedMutexGuardIf.",
+      "parentUuid": "4dc5ef81_5b8c3436",
       "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
