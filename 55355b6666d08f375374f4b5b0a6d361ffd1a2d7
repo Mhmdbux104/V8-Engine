@@ -16,6 +16,47 @@
       "message": "Paolo, PTAL for the Win64 changes. Thanks for your help with the debugging and pointing out the unregister issue. I tried to do a proper fix here with tracking a use count in CodeRange.",
       "revId": "55355b6666d08f375374f4b5b0a6d361ffd1a2d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7a8bbb_019d743e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-06T00:11:33Z",
+      "side": 1,
+      "message": "The changes related to Win64 stack unwinding look good to me, thanks!",
+      "parentUuid": "e1ba8379_91394f7e",
+      "revId": "55355b6666d08f375374f4b5b0a6d361ffd1a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ce9878e_e1c2331f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3789,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-06T00:11:33Z",
+      "side": 1,
+      "message": "This is a little confusing because IncrementUnwindInfoUseCount() returns the value before the increment.",
+      "range": {
+        "startLine": 3789,
+        "startChar": 28,
+        "endLine": 3789,
+        "endChar": 62
+      },
+      "revId": "55355b6666d08f375374f4b5b0a6d361ffd1a2d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
