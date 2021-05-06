@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8911a9a_1544d304",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-06T08:47:52Z",
+      "side": 1,
+      "message": "There are two levels of simplicity at play which pull in opposite directions. In the micro-level (i.e. at this CL level), it would be easier to use the serialized MapData since the locks would disappear. On the macro-level (i.e. assessing the MapRef class as a whole) I think it would be better if everything was kNeverSerialized since we wouldn\u0027t have to figure out if something is reading the serialized version or the live version.\n\nWe are 80-90% on the way there with MapRefs. If we can, I\u0027d like it to be kNeverSerialized. If it is quite hard, we can always rely on BackgroundSerialized.",
+      "parentUuid": "e2be9497_fd2328c7",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35dae256_4c78d456",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 5
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Hm; actually we could refactor the pattern further and move the SharedMutexGuardIf inside the MapUpdaterMutexDepthScope (and give it a more appropriate name).\n\nOr we could DCHECK(mumd_scope.locked()) inside the relevant methods. Or we could pass in a const ref to SharedMutexGuardIf.",
       "parentUuid": "4dc5ef81_5b8c3436",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd03b772_e6535a00",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-06T08:47:52Z",
+      "side": 1,
+      "message": "\u003e actually we could refactor the pattern further and move the SharedMutexGuardIf inside the MapUpdaterMutexDepthScope (and give it a more appropriate name).\n\nThis is the best solution IMO. Every time we would create a `JSHeapBroker::MapUpdaterMutexDepthScope` (or its new name) we would call SharedMutexGuardIf. We can templatize for base::kShared or kExclusive. Also, now that I see it, the MapUpdaterMutexDepthScope is missing the V8_NODISCARD which would be nice to have too.\n\nAs an extra low-priority refactor / design, we could potentially create a RecursiveSharedMutex in mutex.h which would be a generic solution to this problem.",
+      "parentUuid": "7db73870_c05f4c00",
       "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
