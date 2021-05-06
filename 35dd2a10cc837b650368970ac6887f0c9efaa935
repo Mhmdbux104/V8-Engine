@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908298eb_cd9c3523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-06T07:43:41Z",
+      "side": 1,
+      "message": "PTAL. This is a follow-up to fix a data race detected by TSan after https://crrev.com/c/2867479.",
+      "revId": "35dd2a10cc837b650368970ac6887f0c9efaa935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
