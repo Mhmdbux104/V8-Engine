@@ -16,6 +16,24 @@
       "message": "Thanks! Could you also remove the `ObjectRef(broker, handle)` constructor?",
       "revId": "e80dcf4ceb503e8cd8ad6f19057ac8bebcc0cefe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8235d00_50e2096f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-06T09:35:57Z",
+      "side": 1,
+      "message": "Hmm that one is still used in many places. You mean replace its uses with MakeRef?",
+      "parentUuid": "ec816f8b_115af3b4",
+      "revId": "e80dcf4ceb503e8cd8ad6f19057ac8bebcc0cefe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
