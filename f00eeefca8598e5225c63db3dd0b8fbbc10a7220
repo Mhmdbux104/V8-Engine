@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48068656_9551d8c3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-06T06:43:01Z",
+      "side": 1,
+      "message": "Sorry I was a bit confused. InnerAllocate accepts either a \u003cbase_object, offset\u003e pair, or an object_size for allocation. Probably I misunderstood your point, but to me it looks like having a helper function to get the InnerAllocate arguments won\u0027t help too much.",
+      "parentUuid": "30f2dc43_78449d11",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1eb173b_98b9bd13",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1058d6d9_1d64d9f3",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4001,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-06T06:43:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f7075dd_4081cd99",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00637d3_ad69ef9a",
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a07ce7b_d3174293",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-06T06:43:01Z",
+      "side": 1,
+      "message": "Fixed. It seems okay to remove this early return.",
+      "parentUuid": "f00637d3_ad69ef9a",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16272a52_89c5a7f7",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-05-05T07:03:21Z",
       "side": 1,
       "message": "What\u0027s the -1? Please try to avoid that / make it more readable.",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944d0e29_ac43197d",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-06T06:43:01Z",
+      "side": 1,
+      "message": "Fixed. Although I added the corrected object size here, the value will never be used.",
+      "parentUuid": "16272a52_89c5a7f7",
       "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
