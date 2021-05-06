@@ -56,6 +56,30 @@
       },
       "revId": "5b6c39405d5517b770b3d6f516857865b468f9f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca585fa7_92db782d",
+        "filename": "test/mjsunit/harmony/modules-import-assertions-dynamic-12.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-05-06T14:58:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c708ef0_51b31d84",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 121
+      },
+      "revId": "5b6c39405d5517b770b3d6f516857865b468f9f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
