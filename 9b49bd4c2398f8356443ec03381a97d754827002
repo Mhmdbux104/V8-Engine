@@ -34,6 +34,57 @@
       "parentUuid": "acdb004a_0db5a3fb",
       "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5371ee7_1c4f5e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-06T10:19:40Z",
+      "side": 1,
+      "message": "LGTM with one comment. Thanks for fixing this.",
+      "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c646dc7_dfacc853",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-06T10:19:40Z",
+      "side": 1,
+      "message": "Why not use an integer constant? Will it matter for GC?",
+      "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c14e9386_d02f5901",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-06T10:19:40Z",
+      "side": 1,
+      "message": "Same as in wasm-compiler.",
+      "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
