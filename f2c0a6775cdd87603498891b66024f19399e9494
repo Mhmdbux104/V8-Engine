@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b277b5c8_97bba541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-06T08:09:03Z",
+      "side": 1,
+      "message": "I\u0027ve added a patchset with a proper fix now.",
+      "revId": "f2c0a6775cdd87603498891b66024f19399e9494",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
