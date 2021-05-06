@@ -50,6 +50,24 @@
       "message": "I\u0027m looking forward to your other change so we don\u0027t have to manage commas like this 😊",
       "revId": "af75afb949f6ed8519d95adc05b85ee901fc4972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1283f78_015815fb",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4224,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-06T15:50:58Z",
+      "side": 1,
+      "message": "Yes! I thought the same thing! Should really land the builder, but want to improve it a bit further before landing it.",
+      "parentUuid": "ae91d697_100b7d26",
+      "revId": "af75afb949f6ed8519d95adc05b85ee901fc4972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
