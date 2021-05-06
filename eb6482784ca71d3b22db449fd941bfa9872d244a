@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c53a4ada_5ed851a3",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2039,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-06T17:12:43Z",
+      "side": 0,
+      "message": "This comment talks about removing the cast once the change is made upstream. Is the cast still needed? If so, please preserve the comment about why it\u0027s safe.",
+      "revId": "eb6482784ca71d3b22db449fd941bfa9872d244a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
