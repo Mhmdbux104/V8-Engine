@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be26c447_ebd50acc",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T15:46:26Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t think the current implementation allows you to get the page tree without knowing the heap (since our page backend and region tree are tied to a specific heap).\n\u003e \n\nYes.\n\n\u003e Let\u0027s add a TODO for now.\n\nDone.\n\n\u003e I think we might have options for an inaccurate contains check that will be better than what we have and won\u0027t hinder performance of checked build too much.\n\u003e One idea I can think of is to keep a set of page start addresses. For large pages we add multiple entries to the set, as if the large page is composed of several normal pages. Then we always use BasePage::FromPayload (even for potentially large pages) and check if it\u0027s in the set. That won\u0027t be 100% accurate (for Members in large objects) but operations will be O(1).\n\u003e Maybe we can come up with a better solution but the point is that we have options here so I think it\u0027s worth exploring at some point. If you don\u0027t want to explore it now, then let\u0027s add a TODO for later.\n\nThis only matter if we have execution paths for 32bit builds (\u003d\u003d no cage) that are never executed on 64bit builds (with cage). Even then there\u0027s coverage for some scenarios.",
+      "parentUuid": "7f7496b7_a9a20d6c",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf75bbc_f72e583e",
