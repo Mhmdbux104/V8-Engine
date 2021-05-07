@@ -16,6 +16,23 @@
       "message": "Hey Dan, so turning on ptr cage on x64 implied turning RO heap sharing back on, which broke the x64 FYI bot due to --stress-snapshot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/17942/overview\n\nThis has always been broken AFAICT; it also crashes in full pointer mode. The fixes here are:\n\n1. Clear the RO artifacts somehow and reinitialize it during --stress-snapshot\n2. Disable RO heap sharing\n\nI opted for 2 because of simplicity. I figured there\u0027s not much advantage in supporting some kind of RO artifacts teardown code path purely for a test mode. WDYT?",
       "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae3a75c_664f76c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T08:35:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
