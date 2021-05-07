@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73d2363_e33b9966",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "I just realized that all my replies in the past days were drafts...\n\nAnyway, there are a couple of open questions as you can see in my replies.",
+      "revId": "354b2c2f33e80a3b35c65f8f51eaf0669ee7ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

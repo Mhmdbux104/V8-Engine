@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93496036_0e2ea60a",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03032500_52a54b21",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9ceaf8d_8becfb52",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "578bc4e1_8a476835",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ceaf8d_8becfb52",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75215c68_3008171c",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-04-08T14:53:41Z",
       "side": 1,
       "message": "Are you expecting this struct to grow in the foreseeable future? If no, I\u0027d just use the enum value directly. We can always refactor things to introduce a struct when there\u0027s a need for it.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fc1baa3_ba999615",
+        "filename": "src/wasm/branch-hint-map.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75215c68_3008171c",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -146,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0341067f_0cca1bb1",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "I added the condition because one test fails otherwise:\n\nCommand: out/x64.debug/cctest test-run-wasm/Build_Wasm_SimpleExprs --random-seed\u003d-35139604 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner\n\nIn this test the module is null. Maybe there is a better way than what I did here though (change the test to put a dummy module instead of null?).",
+      "parentUuid": "8796dfe9_1eb4bcb2",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc58b73e_9a817895",
         "filename": "src/wasm/graph-builder-interface.h",
         "patchSetId": 1
@@ -157,6 +253,30 @@
       "writtenOn": "2021-04-08T14:53:41Z",
       "side": 1,
       "message": "Please put this #include into the .cc file instead. (Header files should only #include what\u0027s absolutely necessary, to keep the overall transitive hull of all #includes of all compilation units as small as possible).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b86eba_fcc49513",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc58b73e_9a817895",
       "range": {
         "startLine": 12,
         "startChar": 0,
@@ -190,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df9b3a9f_8d291b2f",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea73a5f6_c3cbb50e",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367b8780_2de5633e",
@@ -203,6 +347,30 @@
       "writtenOn": "2021-04-08T14:53:41Z",
       "side": 1,
       "message": "nit: if you replace this with `if (!inner.ok()) break;` (and a following unconditional `func_branch_hints.insert(...)`), then you can drop the `inner.ok() \u0026\u0026` part of the loop condition in line 1217.\n\nSame for lines 1239 / 1206.",
+      "range": {
+        "startLine": 1235,
+        "startChar": 10,
+        "endLine": 1235,
+        "endChar": 27
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ee600c_05e53b1a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "367b8780_2de5633e",
       "range": {
         "startLine": 1235,
         "startChar": 10,
@@ -238,6 +406,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0dc202fe_4dec94f2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "It was intentional, since  the exact requirements were still up for debate.\n\n\nI added the check on ordering and uniqueness, but I am not sure how to check for the existence of the actual branch instruction.",
+      "parentUuid": "9622206b_f415781f",
+      "range": {
+        "startLine": 1236,
+        "startChar": 37,
+        "endLine": 1236,
+        "endChar": 43
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "597fc478_b45666c9",
         "filename": "src/wasm/module-decoder.cc",
         "patchSetId": 1
@@ -249,6 +441,30 @@
       "writtenOn": "2021-04-08T14:53:41Z",
       "side": 1,
       "message": "This should only be done once, after the end of the outer loop (lines 1206-1243). I think you could replace lines 1249-1252 with:\n\n  if (inner.ok()) {\n    module_-\u003ebranch_hints \u003d std::move(branch_hints);\n  }",
+      "range": {
+        "startLine": 1241,
+        "startChar": 10,
+        "endLine": 1241,
+        "endChar": 58
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d694ca_0699f64b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1241,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "597fc478_b45666c9",
       "range": {
         "startLine": 1241,
         "startChar": 10,
@@ -282,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a530cd6_7d464d31",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f068dd12_7086c95c",
+      "range": {
+        "startLine": 1244,
+        "startChar": 43,
+        "endLine": 1244,
+        "endChar": 44
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c23b75d4_2e09d1c8",
@@ -295,6 +535,30 @@
       "writtenOn": "2021-04-08T14:53:41Z",
       "side": 1,
       "message": "nit: why is this needed?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a92ab1_5f6c8e44",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-07T07:53:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c23b75d4_2e09d1c8",
       "range": {
         "startLine": 13,
         "startChar": 0,
