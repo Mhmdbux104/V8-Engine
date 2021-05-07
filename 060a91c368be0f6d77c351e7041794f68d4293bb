@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b0b59a_1e95b43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T08:11:58Z",
+      "side": 1,
+      "message": "Thanks, this should fix Shrink() related issue in Blink as well (because there\u0027s ASAN container annotations still set when we call into Resize())",
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f242bdaf_94b8f91b",
