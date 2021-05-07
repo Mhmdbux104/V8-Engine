@@ -121,6 +121,7 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
   PropertyDetails old_details =
       old_descriptors_->GetDetails(modified_descriptor_);
 
+<<<<<<< HEAD   (f52f13 Version 8.6.395.44)
   // If the {descriptor} was "const" data field so far, we need to update the
   // {old_map_} here, otherwise we could get the constants wrong, i.e.
   //
@@ -165,6 +166,8 @@ Handle<Map> MapUpdater::ReconfigureToDataField(InternalIndex descriptor,
     // example above).
   }
 
+=======
+>>>>>>> CHANGE (6f0500 Merged: [const-tracking] Generalize constness when delete pr)
   // If property kind is not reconfigured merge the result with
   // representation/field type from the old descriptor.
   if (old_details.kind() == new_kind_) {
