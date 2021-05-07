@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0914539_3ade1949",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-07T07:27:42Z",
+      "side": 0,
+      "message": "Let\u0027s also remove the corresponding code in JSObjectData::SerializeRecursiveAsBoilerplate.",
+      "revId": "7325fe8958ac9796304cd9543f16bd0ca3198582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
