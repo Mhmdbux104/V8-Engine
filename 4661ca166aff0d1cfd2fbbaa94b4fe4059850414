@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2dc0bb_99c6a8b9",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T16:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9da5f958_b552d3ef",
+      "range": {
+        "startLine": 31,
+        "startChar": 27,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "4661ca166aff0d1cfd2fbbaa94b4fe4059850414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af916e0a_91cd330c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-07T15:26:25Z",
       "side": 1,
       "message": "Presumably that changed because the delegate does not chose the spaces but they are chosen via parameter.",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "4661ca166aff0d1cfd2fbbaa94b4fe4059850414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0932076d_ef7b816a",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T16:01:52Z",
+      "side": 1,
+      "message": "Oops, yes. Updated.",
+      "parentUuid": "af916e0a_91cd330c",
       "range": {
         "startLine": 125,
         "startChar": 5,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2c8c8d_1b23af73",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T16:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870f646f_27f2e4d2",
+      "range": {
+        "startLine": 295,
+        "startChar": 1,
+        "endLine": 296,
+        "endChar": 42
+      },
+      "revId": "4661ca166aff0d1cfd2fbbaa94b4fe4059850414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f65a6f9_3ed796db",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4fa6ec_1d171a08",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T16:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f65a6f9_3ed796db",
+      "range": {
+        "startLine": 303,
+        "startChar": 31,
+        "endLine": 303,
+        "endChar": 42
+      },
+      "revId": "4661ca166aff0d1cfd2fbbaa94b4fe4059850414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e51fbc9_61f02c5b",
@@ -140,6 +236,30 @@
       "writtenOn": "2021-05-07T15:26:25Z",
       "side": 1,
       "message": "Instead of a manual dispatch, this can just be a virtual call?",
+      "range": {
+        "startLine": 72,
+        "startChar": 17,
+        "endLine": 72,
+        "endChar": 39
+      },
+      "revId": "4661ca166aff0d1cfd2fbbaa94b4fe4059850414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dddc39d_25cdcef8",
+        "filename": "src/heap/cppgc/heap-page.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T16:01:52Z",
+      "side": 1,
+      "message": "As discussed offline: keeping the manual dispatch to match other functions.",
+      "parentUuid": "7e51fbc9_61f02c5b",
       "range": {
         "startLine": 72,
         "startChar": 17,
