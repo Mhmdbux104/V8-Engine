@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5578de52_2ea03528",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-07T15:20:04Z",
+      "side": 1,
+      "message": "Hello,\n\nI was wondering if its possible to enable this feature exclusively on arm64 and x64 with \"v8_current_cpu \u003d\u003d \"arm64\" || v8_current_cpu \u003d\u003d \"x64\"? \n\nWe do enable \"pointer_compression\" on some of our ppc/s390 test bots manually, however as we don\u0027t have \"shared_cage\" ported yet, \"pointer_compression\" compilations will fail after this CL.",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1868fc23_533d1583",
