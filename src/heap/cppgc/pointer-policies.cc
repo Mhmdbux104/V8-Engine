@@ -4,21 +4,79 @@
 
 #include "include/cppgc/internal/pointer-policies.h"
 
+#include "include/cppgc/internal/caged-heap-local-data.h"
 #include "include/cppgc/internal/persistent-node.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
+#include "src/base/platform/platform.h"
+#include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap.h"
 
 namespace cppgc {
 namespace internal {
 
-EnabledCheckingPolicy::EnabledCheckingPolicy() {
-  USE(impl_);
-  // TODO(chromium:1056170): Save creating heap state.
+namespace {
+
+void* GetStateFromOnHeapOrStackPointer(void* slot) {
+#ifdef CPPGC_CAGED_HEAP
+  if (v8::base::Stack::GetCurrentStackPosition() <= slot &&
+      slot < v8::base::Stack::GetStackStart())
+    return nullptr;
+
+  // `slot` may reside in a regular or large object. Get to the heap using the
+  // cage.
+  return reinterpret_cast<CagedHeapLocalData*>(
+             reinterpret_cast<uintptr_t>(slot) &
+             ~(api_constants::kCagedHeapReservationAlignment - 1))
+      ->heap_base;
+#else   // !CPPGC_CAGED_HEAP
+  return nullptr;
+#endif  // !CPPGC_CAGED_HEAP
 }
 
-void EnabledCheckingPolicy::CheckPointer(const void* ptr) {
-  // TODO(chromium:1056170): Provide implementation.
+}  // namespace
+
+// We know that Member is only allowed on heap and on-stack in rare cases. Use
+// this information to eagerly populate a verification state already on policy
+// creation.
+EnabledMemberCheckingPolicy::EnabledMemberCheckingPolicy()
+    : EnabledCheckingPolicyBase(GetStateFromOnHeapOrStackPointer(this)) {}
+
+void EnabledCheckingPolicyBase::CheckPointerImpl(const void* ptr,
+                                                 bool points_to_payload) {
+  auto* base_page = BasePage::FromPayload(ptr);
+  DCHECK_IMPLIES(base_page->is_large(), points_to_payload);
+
+  if (!state_) {
+    // Large objects do not support mixins.
+    state_ = base_page->heap();
+    // Member references are used from within objects that cannot change their
+    // heap association which means that state is immutable once it is set.
+  }
+
+  HeapBase* heap = static_cast<HeapBase*>(state_);
+  if (!heap) return;
+
+  // Member references should never mix heaps.
+  DCHECK_EQ(heap, base_page->heap());
+
+  // Header checks.
+  const HeapObjectHeader* header = nullptr;
+  if (points_to_payload) {
+    header = &HeapObjectHeader::FromPayload(ptr);
+  } else if (!heap->sweeper().IsSweepingInProgress()) {
+    header = &base_page->ObjectHeaderFromInnerAddress(ptr);
+  }
+  if (header) {
+    DCHECK_LE(header->Payload(), ptr);
+    if (!header->IsLargeObject()) {
+      DCHECK_GT(header->PayloadEnd(), ptr);
+    }
+    DCHECK(!header->IsFree());
+  }
+
+  // TODO(v8:11749): Check mark bits when during pre-finalizer phase.
 }
 
 PersistentRegion& StrongPersistentPolicy::GetPersistentRegion(
