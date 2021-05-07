@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "330236bf_a8c456fa",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-07T13:44:22Z",
+      "side": 1,
+      "message": "The compiler will look at it from IsInobjectSlackTrackingInProgress() https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.cc;l\u003d3667;drc\u003ddb89ea81e8b40c4d05500c1f17688b2173daf1f5\nNow I wonder if we should also lock in Map::StartInobjectSlackTracking as well",
+      "parentUuid": "5efb7d83_1b389ddf",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cffe15d_476ff75d",
         "filename": "src/objects/map.cc",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-07T12:58:39Z",
       "side": 1,
       "message": "It looks like the whole CompleteInobjectSlackTracking() and friends should be moved to MapUpdater instead of just these functions.\nAnd probably the TraverseTransitionTree() could just receive std::function() instead of function and data pointers.",
+      "range": {
+        "startLine": 2234,
+        "startChar": 40,
+        "endLine": 2234,
+        "endChar": 70
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6144b22b_9fb04993",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-07T13:44:22Z",
+      "side": 1,
+      "message": "Ack, I can move them.\nI understand the std::function part, but how could we avoid passing `\u0026slack` as a parameter?",
+      "parentUuid": "3cffe15d_476ff75d",
       "range": {
         "startLine": 2234,
         "startChar": 40,
