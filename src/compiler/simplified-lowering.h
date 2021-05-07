@@ -61,6 +61,7 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
   // %ObserveNode intrinsic.
   class NodeProperties : public compiler::NodeProperties {
     static void ChangeOp(Node* node, const Operator* new_op) { UNREACHABLE(); }
+    static void GetType(Node* node);
   };
   void ChangeOp(Node* node, const Operator* new_op);
 
