@@ -240,6 +240,7 @@ class Local {
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
     if (a == nullptr) return b == nullptr;
     if (b == nullptr) return false;
+    API_SCOPE;
     return *a == *b;
   }
 
@@ -249,6 +250,7 @@ class Local {
     internal::Address* b = reinterpret_cast<internal::Address*>(that.val_);
     if (a == nullptr) return b == nullptr;
     if (b == nullptr) return false;
+    API_SCOPE;
     return *a == *b;
   }
 
@@ -1104,6 +1106,7 @@ class TracedReference : public BasicTracedReference<T> {
    */
   template <class S>
   TracedReference(Isolate* isolate, Local<S> that) : BasicTracedReference<T>() {
+    API_SCOPE_WITH_ISOLATE(isolate);
     this->val_ = this->New(isolate, that.val_, &this->val_,
                            BasicTracedReference<T>::kWithoutDestructor);
     static_assert(std::is_base_of<T, S>::value, "type check");
@@ -10876,16 +10879,19 @@ class V8_EXPORT Unwinder {
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, Local<T> that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, that.val_);
 }
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, const PersistentBase<T>& that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, that.val_);
 }
 
 template <class T>
 Local<T> Local<T>::New(Isolate* isolate, const BasicTracedReference<T>& that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   return New(isolate, *that);
 }
 
@@ -10935,6 +10941,7 @@ void* WeakCallbackInfo<T>::GetInternalField(int index) const {
 
 template <class T>
 T* PersistentBase<T>::New(Isolate* isolate, T* that) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   if (that == nullptr) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return reinterpret_cast<T*>(
@@ -11075,6 +11082,7 @@ Global<T>& Global<T>::operator=(Global<S>&& rhs) {
 template <class T>
 internal::Address* BasicTracedReference<T>::New(
     Isolate* isolate, T* that, void* slot, DestructionMode destruction_mode) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   if (that == nullptr) return nullptr;
   internal::Address* p = reinterpret_cast<internal::Address*>(that);
   return V8::GlobalizeTracedReference(
@@ -11084,18 +11092,21 @@ internal::Address* BasicTracedReference<T>::New(
 }
 
 void TracedReferenceBase::Reset() {
+  API_SCOPE;
   if (IsEmpty()) return;
   V8::DisposeTracedGlobal(reinterpret_cast<internal::Address*>(val_));
   SetSlotThreadSafe(nullptr);
 }
 
 v8::Local<v8::Value> TracedReferenceBase::Get(v8::Isolate* isolate) const {
+  API_SCOPE_WITH_ISOLATE(isolate);
   if (IsEmpty()) return Local<Value>();
   return Local<Value>::New(isolate, reinterpret_cast<Value*>(val_));
 }
 
 V8_INLINE bool operator==(const TracedReferenceBase& lhs,
                           const TracedReferenceBase& rhs) {
+  API_SCOPE;
   v8::internal::Address* a = reinterpret_cast<v8::internal::Address*>(lhs.val_);
   v8::internal::Address* b = reinterpret_cast<v8::internal::Address*>(rhs.val_);
   if (a == nullptr) return b == nullptr;
@@ -11106,6 +11117,7 @@ V8_INLINE bool operator==(const TracedReferenceBase& lhs,
 template <typename U>
 V8_INLINE bool operator==(const TracedReferenceBase& lhs,
                           const v8::Local<U>& rhs) {
+  API_SCOPE;
   v8::internal::Address* a = reinterpret_cast<v8::internal::Address*>(lhs.val_);
   v8::internal::Address* b = reinterpret_cast<v8::internal::Address*>(*rhs);
   if (a == nullptr) return b == nullptr;
@@ -11139,6 +11151,7 @@ V8_INLINE bool operator!=(const v8::Local<U>& lhs,
 template <class T>
 template <class S>
 void TracedGlobal<T>::Reset(Isolate* isolate, const Local<S>& other) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   static_assert(std::is_base_of<T, S>::value, "type check");
   Reset();
   if (other.IsEmpty()) return;
@@ -11188,6 +11201,7 @@ TracedGlobal<T>& TracedGlobal<T>::operator=(const TracedGlobal& rhs) {
 template <class T>
 template <class S>
 void TracedReference<T>::Reset(Isolate* isolate, const Local<S>& other) {
+  API_SCOPE_WITH_ISOLATE(isolate);
   static_assert(std::is_base_of<T, S>::value, "type check");
   this->Reset();
   if (other.IsEmpty()) return;
@@ -11216,6 +11230,7 @@ TracedReference<T>& TracedReference<T>::operator=(
 template <class T>
 TracedReference<T>& TracedReference<T>::operator=(TracedReference&& rhs) {
   if (this != &rhs) {
+    API_SCOPE;
     V8::MoveTracedGlobalReference(
         reinterpret_cast<internal::Address**>(&rhs.val_),
         reinterpret_cast<internal::Address**>(&this->val_));
@@ -11226,6 +11241,7 @@ TracedReference<T>& TracedReference<T>::operator=(TracedReference&& rhs) {
 template <class T>
 TracedReference<T>& TracedReference<T>::operator=(const TracedReference& rhs) {
   if (this != &rhs) {
+    API_SCOPE;
     this->Reset();
     if (rhs.val_ != nullptr) {
       V8::CopyTracedGlobalReference(
@@ -11255,6 +11271,7 @@ uint16_t TracedReferenceBase::WrapperClassId() const {
 template <class T>
 void TracedGlobal<T>::SetFinalizationCallback(
     void* parameter, typename WeakCallbackInfo<void>::Callback callback) {
+  API_SCOPE;
   V8::SetFinalizationCallbackTraced(
       reinterpret_cast<internal::Address*>(this->val_), parameter, callback);
 }
@@ -11703,6 +11720,7 @@ String::ExternalStringResourceBase* String::GetExternalStringResourceBase(
 
 
 bool Value::IsUndefined() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsUndefined();
 #else
@@ -11721,6 +11739,7 @@ bool Value::QuickIsUndefined() const {
 
 
 bool Value::IsNull() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsNull();
 #else
@@ -11738,6 +11757,7 @@ bool Value::QuickIsNull() const {
 }
 
 bool Value::IsNullOrUndefined() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsNull() || FullIsUndefined();
 #else
@@ -11756,6 +11776,7 @@ bool Value::QuickIsNullOrUndefined() const {
 }
 
 bool Value::IsString() const {
+  API_SCOPE;
 #ifdef V8_ENABLE_CHECKS
   return FullIsString();
 #else

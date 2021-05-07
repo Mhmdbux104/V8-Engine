@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/v8-internal.h"
 #include "src/api/api-arguments-inl.h"
 #include "src/api/api-natives.h"
 #include "src/builtins/builtins-utils-inl.h"
@@ -100,6 +101,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
     }
   }
 
+  DummyUnparkedScope dummy_unparked_scope(isolate);
   Object raw_call_data = fun_data->call_code(kAcquireLoad);
   if (!raw_call_data.IsUndefined(isolate)) {
     DCHECK(raw_call_data.IsCallHandlerInfo());
