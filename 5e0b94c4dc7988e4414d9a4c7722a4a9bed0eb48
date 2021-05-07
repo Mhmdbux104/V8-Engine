@@ -16,6 +16,23 @@
       "message": "This CL causes a 50KiB binary size regression: https://crbug.com/v8/11643#c1",
       "revId": "5e0b94c4dc7988e4414d9a4c7722a4a9bed0eb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99adcf9c_770050e2",
+        "filename": "src/compiler/raw-machine-assembler.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2021-05-07T06:08:11Z",
+      "side": 1,
+      "message": "FYI, I got this DCHECK to fail. Filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d11748",
+      "revId": "5e0b94c4dc7988e4414d9a4c7722a4a9bed0eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
