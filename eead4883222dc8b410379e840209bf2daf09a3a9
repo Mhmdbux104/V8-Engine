@@ -16,6 +16,23 @@
       "message": "Nico, PTAL thanks.",
       "revId": "eead4883222dc8b410379e840209bf2daf09a3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd009628_43660d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-07T15:54:09Z",
+      "side": 1,
+      "message": "LGTM, thanks",
+      "revId": "eead4883222dc8b410379e840209bf2daf09a3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
