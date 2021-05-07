@@ -50,6 +50,24 @@
       "message": "It seems a bit odd to include src/debug in src/execution. Is it required for the frame summary to return the \"debug name\", or can we make it return the non-debug (name section only) function name, and avoid calling it from src/debug (or do more translation there, as already happens in GetFunctionDebugName)?",
       "revId": "5e65aeb8c2a1b5ffd3934569a29c02cb6ea9671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b07d74e_ddda3087",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-07T08:14:14Z",
+      "side": 1,
+      "message": "I already put a TODO onto my list to refactor the FrameSummary / FrameInspector abstraction, since I also felt that this is quite weird as it is.\n\nFrameSummary::FunctionName() is only used in the debugger, so there\u0027s no point in providing a non-debug name version, as that would be just dead code. Also for JavaScriptFrameSummary::FunctionName() it also uses JSFunction::GetDebugName(), so this CL brings Wasm in line with JS here in that Wasm now also returns the \"debug name\".\n\nI\u0027d still prefer to keep the changes in this CL minimal and limit it to functional changes, and do (larger) refactorings of FrameSummary wrt. debugger / inspector in separate CLs.",
+      "parentUuid": "c9b20963_18cf3642",
+      "revId": "5e65aeb8c2a1b5ffd3934569a29c02cb6ea9671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
