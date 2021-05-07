@@ -85,6 +85,24 @@
       "parentUuid": "c9b20963_18cf3642",
       "revId": "5e65aeb8c2a1b5ffd3934569a29c02cb6ea9671d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdb95c2_ee271a24",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-07T14:09:34Z",
+      "side": 1,
+      "message": "Ack, fixing in a follow-up LGTM.",
+      "parentUuid": "4b07d74e_ddda3087",
+      "revId": "5e65aeb8c2a1b5ffd3934569a29c02cb6ea9671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
