@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0baac7_c5bc34cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T12:58:39Z",
+      "side": 1,
+      "message": "Added some comments",
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b6d894d_69c83fc4",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T12:58:39Z",
+      "side": 1,
+      "message": "Is it an issue if compiler saw an updated map size for parent map and not yet updated size for a transitioned map? For example, in transitioning stores.",
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efb7d83_1b389ddf",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T12:58:39Z",
+      "side": 1,
+      "message": "Does compiler look at this value? If not then the lock doesn\u0027t seem necessary. \nIf the lock is necessary for this field, then note, that it\u0027s also modified form CodeStubAssembler::InitializeJSObjectBodyWithSlackTracking().\n\nIIUC it\u0027s not an issue if compiler will see an active slack tracking while it\u0027s already over as long as all the other instance_size-dependent fields are in sync.",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cffe15d_476ff75d",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T12:58:39Z",
+      "side": 1,
+      "message": "It looks like the whole CompleteInobjectSlackTracking() and friends should be moved to MapUpdater instead of just these functions.\nAnd probably the TraverseTransitionTree() could just receive std::function() instead of function and data pointers.",
+      "range": {
+        "startLine": 2234,
+        "startChar": 40,
+        "endLine": 2234,
+        "endChar": 70
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fe1c46_f0c6076c",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T12:58:39Z",
+      "side": 1,
+      "message": "Maybe it\u0027s already the time to switch to std::function.",
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
