@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85296281_0117bf05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-07T01:54:44Z",
+      "side": 1,
+      "message": "Hi Jakob, as discussed with Ulan yesterday, the plan is to introduce a global v8_enable_allocation_folding compile-time flag to control both turbo_allocation_folding and InlineAllocate behaviour. However there are some minor problems as discussed in the comments. Could you please take a look? Thanks!",
+      "revId": "a78b17598cebfd37cddf006a8914fe6b22989370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0febe5a3_fb902dc7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-07T01:54:44Z",
+      "side": 1,
+      "message": "Can\u0027t do DEFINE_IMPLICATION(enable_allocation_folding, turbo_allocation_folding) here.\nSome mjsunit tests explicitly sets --no-inline-new which implies !turbo_allocation_folding. Thus will have an implication conflict problem.\n\nBut not doing the implication and the neg-neg implication looks incorrect as well...",
+      "revId": "a78b17598cebfd37cddf006a8914fe6b22989370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
