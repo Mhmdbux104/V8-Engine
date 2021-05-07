@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b1fb06_8b582da4",
+        "filename": "builders/chromium.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-07T07:22:03Z",
+      "side": 0,
+      "message": "Those builders are low priority - testing has flipped for those already, so I attempt to switch them directly.",
+      "range": {
+        "startLine": 13,
+        "startChar": 36,
+        "endLine": 13,
+        "endChar": 41
+      },
+      "revId": "d74aa1377ff28331de331c51a9b6abf8c29a1aa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
