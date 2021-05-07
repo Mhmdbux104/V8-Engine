@@ -16,6 +16,29 @@
       "message": "Actually, I got my 32-bit MSVC build issues mixed up. +zhin@ instead.",
       "revId": "6f84485dd133ec0cd0fd174214f76f5567627cd6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b53c47_1fefa21f",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3899,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-05-07T21:25:27Z",
+      "side": 1,
+      "message": "We do `rhs \u0026 63` above, so this is a safe narrow. Can we instead fix this by changing `int32_t shift` to `byte shift`? Will MSVC still give a warning?\n(I don\u0027t really have a MSVC readily to try this myself, so can you please help try this? Thanks!)",
+      "range": {
+        "startLine": 3899,
+        "startChar": 18,
+        "endLine": 3899,
+        "endChar": 29
+      },
+      "revId": "6f84485dd133ec0cd0fd174214f76f5567627cd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
