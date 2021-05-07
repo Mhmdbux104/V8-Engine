@@ -465,8 +465,8 @@ TEST(PSEUDO) {
 }
 
 TEST(RV64C) {
+  i::FLAG_enable_riscv_c_extension = true;
   SET_UP();
-
   COMPARE(c_nop(), "00000001       nop");
   COMPARE(c_addi(s3, -25), "0000199d       addi      s3, s3, -25");
   COMPARE(c_addiw(gp, -30), "00003189       addiw     gp, gp, -30");
