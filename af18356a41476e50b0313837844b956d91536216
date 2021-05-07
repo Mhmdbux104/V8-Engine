@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "206fb8f8_a5b330fb",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T15:15:34Z",
+      "side": 1,
+      "message": "It seems TF uses this predicate only in DCHECKs.\nI think, just adding a lock to StartInobjectSlackTracking doesn\u0027t seem to solve anything since updating of this value can be interleaved with BG thread in any way.\nAnd updates from CSA don\u0027t have any locks.",
+      "parentUuid": "330236bf_a8c456fa",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3cffe15d_476ff75d",
         "filename": "src/objects/map.cc",
         "patchSetId": 6
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "Ack, I can move them.\nI understand the std::function part, but how could we avoid passing `\u0026slack` as a parameter?",
       "parentUuid": "3cffe15d_476ff75d",
+      "range": {
+        "startLine": 2234,
+        "startChar": 40,
+        "endLine": 2234,
+        "endChar": 70
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc47637_4f7a5efa",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T15:15:34Z",
+      "side": 1,
+      "message": "std::function could be a lambda capturing whatever it needs by value or by reference. See https://source.chromium.org/chromium/chromium/src/+/main:v8/src/ic/accessor-assembler.h;l\u003d148",
+      "parentUuid": "6144b22b_9fb04993",
       "range": {
         "startLine": 2234,
         "startChar": 40,
