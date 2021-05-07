@@ -28,6 +28,8 @@ namespace internal {
 class CppHeap;
 }  // namespace internal
 
+class CustomSpaceStatisticsRecever;
+
 /**
  * Describes how V8 wrapper objects maintain references to garbage-collected C++
  * objects.
@@ -118,6 +120,16 @@ class V8_EXPORT CppHeap {
    */
   cppgc::HeapStatistics CollectStatistics(
       cppgc::HeapStatistics::DetailLevel detail_level);
+
+  /**
+   * Collects statistics for the spaces chosen by the given delegate and
+   * reports them to the delegate.
+   *
+   * \param delegate object that controls collections of space statistics.
+   */
+  void CollectCustomSpaceStatisticsAtLastGC(
+      std::vector<cppgc::CustomSpaceIndex> custom_spaces,
+      std::unique_ptr<CustomSpaceStatisticsRecever> receiver);
 
   /**
    * Enables a detached mode that allows testing garbage collection using
@@ -275,6 +287,27 @@ class V8_EXPORT JSHeapConsistency final {
 
   static void DijkstraMarkingBarrierSlow(cppgc::HeapHandle&,
                                          const TracedReferenceBase& ref);
+};
+
+/**
+ * Provided as input to CppHeap::CollectCustomSpaceStatisticsAtLastGC.
+ *
+ * It specifies the spaces that should be included and receives the resulting
+ * statistics for the each selected space.
+ */
+class CustomSpaceStatisticsRecever {
+ public:
+  virtual ~CustomSpaceStatisticsRecever() = default;
+  /**
+   * Reports the size of the space at the last GC. It is called for each space
+   * that was selected via the `Include()` predicate above.
+   *
+   * \param space_index The index of the space.
+   * \param bytes The total size of live objects in the space at the last GC.
+   *    It is zero if there was no GC yet.
+   */
+  virtual void AllocatedBytes(cppgc::CustomSpaceIndex space_index,
+                              size_t bytes) = 0;
 };
 
 }  // namespace v8
