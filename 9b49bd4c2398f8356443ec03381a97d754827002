@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d029a384_16f77152",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5516,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-07T11:38:28Z",
+      "side": 1,
+      "message": "We want it to be (compressed-)pointer-sized, and I figured that the null value would be easiest to achieve that. We could also use Smi(0).\nI can change the `fake_type` to be kWasmAnyRef to make it a bit simpler; we only need that for the `ObjectAccessForGCStores` parameter selector.",
+      "parentUuid": "5c646dc7_dfacc853",
+      "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c14e9386_d02f5901",
@@ -83,6 +101,24 @@
       "writtenOn": "2021-05-06T10:19:40Z",
       "side": 1,
       "message": "Same as in wasm-compiler.",
+      "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e09726_480937e3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-07T11:38:28Z",
+      "side": 1,
+      "message": "Same answer: loading `null` is very easy. And this is assumed to be a fairly rare case anyway.",
+      "parentUuid": "c14e9386_d02f5901",
       "revId": "9b49bd4c2398f8356443ec03381a97d754827002",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
