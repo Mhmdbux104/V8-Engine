@@ -33,6 +33,47 @@
       "message": "lgtm",
       "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad006856_ef641bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-05-07T09:39:18Z",
+      "side": 1,
+      "message": "To do (1) you would need to decouple the serialization and the deserialization so that the latter happens after the Isolate has been torn down which would then release the artifacts.\n\nI think that\u0027s out of scope for this CL. Could you file a bug and add a TODO (cc\u0027ing jgruber@)?",
+      "parentUuid": "67021560_6f90455c",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1868fc23_533d1583",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-05-07T09:39:18Z",
+      "side": 1,
+      "message": "I just noticed in https://chromium-review.googlesource.com/c/v8/v8/+/2861711, that you actually completed disabled RO_SPACE sharing for pointer-compressed with isolate cages due to the removal of the \"|| IsSharedMemoryAvailable()\".\n\nNot sure if that was deliberate but that effectively creates a lot of dead code.\n\nPersonally with shared cages, I don\u0027t think I\u0027m ever going to bring that code back. It relies on shared memory remapping which is almost impossible to pull off on Windows and now even if I could make that work it\u0027s unlikely to ever be the default. I\u0027ll probably delete and consolidate the code in a follow-up when this is landed.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 52
+      },
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
