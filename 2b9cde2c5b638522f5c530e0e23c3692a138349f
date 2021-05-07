@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2fd1b6b_baaf8500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-07T10:43:27Z",
+      "side": 1,
+      "message": "Jakob, can you take a look at deserializer.cc?",
+      "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
