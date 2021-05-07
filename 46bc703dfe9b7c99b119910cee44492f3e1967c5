@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d56eed7_faa80c95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T10:50:47Z",
+      "side": 1,
+      "message": "+1\n\nI don\u0027t see https://www.kernel.org/doc/Documentation/vm/transhuge.txt mentioning any limits.\n\nAlso e.g. tcmalloc (https://google.github.io/tcmalloc/design.html#hugepage-aware-allocator) does not mention any limits.",
+      "parentUuid": "d6ef2502_c41cb43b",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cadab82_e3f95fd0",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
