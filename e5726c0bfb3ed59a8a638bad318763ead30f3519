@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ab3095_ffc04f91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T10:12:28Z",
+      "side": 1,
+      "message": "lgtm from my side.\n\nJakob does the new flag make sense for CSA/TF?",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
