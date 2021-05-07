@@ -22,6 +22,30 @@
       },
       "revId": "fa63f99d030ed995a765c95ca99e6c055765aab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f512899_8144c24d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-07T21:16:59Z",
+      "side": 1,
+      "message": "Oh, good catch by gcmole! i::handle(...) is a Handle, obviously, but *i::handle(...) is a raw Object pointer into the heap, and by the time we\u0027ve finished evaluating *i::handle(...), we\u0027ve released the Handle. So now we have a raw pointer into the heap with no owner anywhere. I believe the correct solution is explicitly keeping the Handle alive as a local variable, like so:\n\n  i::Handle\u003ci::Foreign\u003e function \u003d i::handle(...);\n  functions-\u003eset(i, *function);",
+      "parentUuid": "525cd63b_e8b2e565",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1343,
+        "endChar": 78
+      },
+      "revId": "fa63f99d030ed995a765c95ca99e6c055765aab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
