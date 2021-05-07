@@ -1746,6 +1746,17 @@ void StackFrameInfo::StackFrameInfoVerify(Isolate* isolate) {
 #endif  // V8_ENABLE_WEBASSEMBLY
 }
 
+void FunctionTemplateRareData::FunctionTemplateRareDataVerify(
+    Isolate* isolate) {
+  if (c_functions().IsUndefined(isolate)) {
+    CHECK(c_signatures().IsUndefined(isolate));
+  } else {
+    FixedArray functions = FixedArray::cast(c_functions());
+    FixedArray signatures = FixedArray::cast(c_signatures());
+    CHECK(functions.length() == signatures.length());
+  }
+}
+
 #endif  // VERIFY_HEAP
 
 #ifdef DEBUG
