@@ -65,6 +65,25 @@ cppgc::HeapStatistics CppHeap::CollectStatistics(
       detail_level);
 }
 
+void CppHeap::CollectCustomSpaceStatisticsAtLastGC(
+    std::vector<cppgc::CustomSpaceIndex> custom_spaces,
+    std::unique_ptr<CustomSpaceStatisticsRecever> receiver) {
+  cppgc::internal::HeapBase& heap_base =
+      internal::CppHeap::From(this)->AsBase();
+  // TODO(1181269): Use tasks to help the sweeper incrementally instead of
+  // finalizing atomically.
+  heap_base.sweeper().FinishIfRunning();
+  for (auto custom_space_index : custom_spaces) {
+    const cppgc::internal::BaseSpace* space =
+        heap_base.raw_heap().CustomSpace(custom_space_index);
+    size_t allocated_bytes = 0;
+    for (const cppgc::internal::BasePage* page : *space) {
+      allocated_bytes += page->AllocatedBytesAtLastGC();
+    }
+    receiver->AllocatedBytes(custom_space_index, allocated_bytes);
+  }
+}
+
 void CppHeap::EnableDetachedGarbageCollectionsForTesting() {
   return internal::CppHeap::From(this)
       ->EnableDetachedGarbageCollectionsForTesting();
