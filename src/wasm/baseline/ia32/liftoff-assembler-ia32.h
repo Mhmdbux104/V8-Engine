@@ -3896,7 +3896,7 @@ void LiftoffAssembler::emit_i64x2_shri_s(LiftoffRegister dst,
   Pcmpeqb(tmp, tmp);
   Psllq(tmp, tmp, byte{63});
 
-  Psrlq(tmp, tmp, byte{shift});
+  Psrlq(tmp, tmp, static_cast<byte>(shift));
   liftoff::EmitSimdShiftOpImm<&Assembler::vpsrlq, &Assembler::psrlq, 6>(
       this, dst, lhs, rhs);
   Pxor(dst.fp(), tmp);
