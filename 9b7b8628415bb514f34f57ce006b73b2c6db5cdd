@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49560958_b4b53f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-07T15:52:15Z",
+      "side": 1,
+      "message": "Filed v8:11750",
+      "parentUuid": "ad006856_ef641bac",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5578de52_2ea03528",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f17cd68_a0a4f5f8",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-07T15:52:15Z",
+      "side": 1,
+      "message": "Thanks for pointing out this use case. I\u0027ll revert it to the previous patchset that also checked for arm64 and x64 since there\u0027s a real use case.",
+      "parentUuid": "5578de52_2ea03528",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1868fc23_533d1583",
@@ -83,6 +119,30 @@
       "writtenOn": "2021-05-07T09:39:18Z",
       "side": 1,
       "message": "I just noticed in https://chromium-review.googlesource.com/c/v8/v8/+/2861711, that you actually completed disabled RO_SPACE sharing for pointer-compressed with isolate cages due to the removal of the \"|| IsSharedMemoryAvailable()\".\n\nNot sure if that was deliberate but that effectively creates a lot of dead code.\n\nPersonally with shared cages, I don\u0027t think I\u0027m ever going to bring that code back. It relies on shared memory remapping which is almost impossible to pull off on Windows and now even if I could make that work it\u0027s unlikely to ever be the default. I\u0027ll probably delete and consolidate the code in a follow-up when this is landed.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 52
+      },
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4777c9_5e843795",
+        "filename": "src/heap/read-only-heap.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-07T15:52:15Z",
+      "side": 1,
+      "message": "Oops, that was not deliberate -- sorry about that. That said my personal preference for the future aligns with yours. I\u0027d like the shared cage to be default (or made configurable in API), so we wouldn\u0027t need to maintain the shmem remapping cleverness.\n\nFiled v8:11751",
+      "parentUuid": "1868fc23_533d1583",
       "range": {
         "startLine": 90,
         "startChar": 0,
