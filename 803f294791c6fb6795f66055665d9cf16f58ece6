@@ -16,6 +16,40 @@
       "message": "thanks for lgtms!",
       "revId": "803f294791c6fb6795f66055665d9cf16f58ece6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7a6f40_86ea8d6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T09:38:08Z",
+      "side": 1,
+      "message": "lgtm with a suggestion for follow-up improvement",
+      "revId": "803f294791c6fb6795f66055665d9cf16f58ece6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e98ec40e_1bbe24e0",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 835,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-07T09:38:08Z",
+      "side": 1,
+      "message": "Suggestion for a follow-up improvements. The above part could be re-written the following way:\n \n  // for the fast case this will return quickly\n  Handle\u003cMap\u003e map \u003d\n    GetDerivedMap(isolate, constructor, new_target).ToHandleChecked();\n\n  int ctor_index \u003d TypedArrayElementsKindToConstructorIndex(map-\u003eelements_kind());\n  if (*new_target \u003d\u003d context[ctor_index]) {\n    ctor_index \u003d TypedArrayCtorIndexToRabGsabCtorIndex(ctor_index);\n    return context[ctor_index];\n  }\n\nwhere TypedArrayElementsKindToConstructorIndex and TypedArrayCtorIndexToRabGsabCtorIndex can be implemented using simple arithmetic assuming that typed array elements kinds and native context entries are ordered in sync.",
+      "revId": "803f294791c6fb6795f66055665d9cf16f58ece6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
