@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "995b0df4_0ebb297b",
+        "filename": "src/builtins/builtins-async-function-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T10:33:02Z",
+      "side": 1,
+      "message": "The first object is async_function_object, so it should be initialized first. Otherwise the InnerAllocate for promise in line 118 may trigger a GC which would observe uninitialized async_function_object.\n\nLet\u0027s re-order lines to ensure in-order allocation and initialization. (All offsets in related InnerAllocates should come in increasing order)",
+      "range": {
+        "startLine": 110,
+        "startChar": 32,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "2ffb250edbb503817c3d0b5450392c413c3b193c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a65903_224b4d1f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T10:33:02Z",
+      "side": 1,
+      "message": "This will be changed to use the new allocation folding flag, right? Could you please add a comment why we check the write-barrier flag?",
+      "range": {
+        "startLine": 1437,
+        "startChar": 19,
+        "endLine": 1437,
+        "endChar": 80
+      },
+      "revId": "2ffb250edbb503817c3d0b5450392c413c3b193c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e160f153_03d18c81",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-07T10:33:02Z",
+      "side": 1,
+      "message": "Instead of supporting this special case, let\u0027s disable global allocation site tracking if allocating folding is disabled?",
+      "range": {
+        "startLine": 758,
+        "startChar": 5,
+        "endLine": 759,
+        "endChar": 24
+      },
+      "revId": "2ffb250edbb503817c3d0b5450392c413c3b193c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
