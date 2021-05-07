@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73acb697_c29abf03",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "Let\u0027s do that separately if needed.",
+      "parentUuid": "6a43e27c_af879c11",
+      "range": {
+        "startLine": 509,
+        "startChar": 4,
+        "endLine": 509,
+        "endChar": 20
+      },
+      "revId": "9925060d342a8a0f86864fa78085608112acecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b2928d5_5d239cd8",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-07T12:56:01Z",
       "side": 1,
       "message": "I would expect this to crash regardless of caged heap since the objects are on different heaps. I\u0027m also concerned that we\u0027re testing what seems to me like a very implementation-specific detail.\nSee my comment in pointer-policies.cc with a suggestion for fixing it.",
+      "range": {
+        "startLine": 546,
+        "startChar": 4,
+        "endLine": 546,
+        "endChar": 29
+      },
+      "revId": "9925060d342a8a0f86864fa78085608112acecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7952c2ac_b88da01b",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "0b2928d5_5d239cd8",
       "range": {
         "startLine": 546,
         "startChar": 4,

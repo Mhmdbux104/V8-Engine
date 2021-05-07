@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7890a34f_76b2ec73",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f948ed50_371dc533",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d0259c6_8fdb60b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-07T12:56:01Z",
       "side": 1,
       "message": "nit: I would move this comment to the above DCHECK_IMPLIES",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c81477f_40ee9949",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d0259c6_8fdb60b5",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ab29ee8_adb07c78",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "This does not need to have 100% coverage.\n\nFor caged heap it\u0027s already precise as we get the state in the ctor.\n\nFor non-caged heap you can either do a containments check (as you suggested), or get the heap from `this` in the ctor using the page tree lookup. Both seem really slow considering that we have to do this for each member construction or assignment. Intuitively I would have said this is too slow.",
+      "parentUuid": "7885f3b9_e7551496",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abf75bbc_f72e583e",
         "filename": "src/heap/cppgc/pointer-policies.cc",
         "patchSetId": 7
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-07T12:56:01Z",
       "side": 1,
       "message": "If the object is large then we should have \u0027header-\u003ePayload() \u003d\u003d ptr\u0027.\nRight now you only checking \u003c\u003d. You can make the check tighter.",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76d0173_d6551a60",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T13:13:30Z",
+      "side": 1,
+      "message": "Folded back into the branches.\n\nThere\u0027s some things that are actually implicitly true because we call HoH::FromPayload() in one of the branches above.",
+      "parentUuid": "abf75bbc_f72e583e",
       "range": {
         "startLine": 73,
         "startChar": 17,
