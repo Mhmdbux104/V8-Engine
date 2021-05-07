@@ -16,6 +16,46 @@
       "message": "Hi Clemens, could you take a look?\nThis is a partial reland of https://chromium-review.googlesource.com/c/v8/v8/+/2850932, just without the histogram stuff that failed Chrome integration (no other changes).",
       "revId": "26126f9e50faa000530961f80bf9b372f5d73392",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e12153_0ea6f068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-07T09:56:52Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "26126f9e50faa000530961f80bf9b372f5d73392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc67c8cd_387c6be2",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-07T09:56:52Z",
+      "side": 1,
+      "message": "I would just skip this block, and always use the return below (without the \"#else\" then).\n\nI.e.\n#if ...\n  ...\n  if (pkey_alloc) {\n    return pkey_alloc(...);\n  }\n#endif\n  return kNoMemoryProtectionKey;",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "26126f9e50faa000530961f80bf9b372f5d73392",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
