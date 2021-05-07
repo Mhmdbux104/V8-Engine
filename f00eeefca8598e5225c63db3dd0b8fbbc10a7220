@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c486c17e_2833f8b4",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-07T09:46:20Z",
+      "side": 1,
+      "message": "Fixed. I added a runtime check instead of early-return here. Not sure if this is a good solution... I guess constant-folding will handle it?",
+      "parentUuid": "c020f390_b40e1073",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16272a52_89c5a7f7",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 1
