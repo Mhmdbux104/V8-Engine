@@ -16,6 +16,24 @@
       "message": "Austin pointed out in my other review [1] that it would be nice to not require an allocation here. Could this maybe take a MemorySpan instead?\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/2878561",
       "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f0e56e7_36401f10",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-07T16:07:18Z",
+      "side": 1,
+      "message": "To be more clear, I\u0027m working on making the generator create a packed array of CFunction, not of CFunction*, so I believe the least friction would be for this function to take a MemorySpan\u003cconst CFunction\u003e.",
+      "parentUuid": "1e2dccf9_77326572",
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
