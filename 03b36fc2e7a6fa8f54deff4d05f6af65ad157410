@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9742f6d_98dfba6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T16:14:38Z",
+      "side": 1,
+      "message": "lgtm, just suggestions\n\nOmer: fyi",
+      "revId": "03b36fc2e7a6fa8f54deff4d05f6af65ad157410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180d8db5_db84c06e",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T16:14:38Z",
+      "side": 1,
+      "message": "nit: paren as well",
+      "range": {
+        "startLine": 302,
+        "startChar": 28,
+        "endLine": 302,
+        "endChar": 64
+      },
+      "revId": "03b36fc2e7a6fa8f54deff4d05f6af65ad157410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

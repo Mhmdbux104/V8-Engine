@@ -16,6 +16,52 @@
       "message": "Thanks!",
       "revId": "7b5a9d7caff9b3fecbbe62b9bc2e0428875ffd2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13099e4c_79216c14",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T16:14:38Z",
+      "side": 1,
+      "message": "nit: `...()` (paren)",
+      "range": {
+        "startLine": 293,
+        "startChar": 34,
+        "endLine": 293,
+        "endChar": 70
+      },
+      "revId": "7b5a9d7caff9b3fecbbe62b9bc2e0428875ffd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be37ded7_b97f8732",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T16:14:38Z",
+      "side": 1,
+      "message": "nit: Maybe use std::accumulate()?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 5
+      },
+      "revId": "7b5a9d7caff9b3fecbbe62b9bc2e0428875ffd2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
