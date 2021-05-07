@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b479f855_ec96b8c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-07T09:18:44Z",
+      "side": 1,
+      "message": "Oh yes, that was indeed all unnecessary. Now it should be clean. Thanks for pointing that out!",
+      "revId": "3b0d23da0a80f51a20b8ccc945d8dca541b75309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
