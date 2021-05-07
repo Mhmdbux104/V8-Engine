@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525cd63b_e8b2e565",
+        "filename": "src/api/api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1343,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T20:35:08Z",
+      "side": 1,
+      "message": "GCMole warnings here... Should we have\n      DisallowGarbageCollection no_gc;\n      DisableGCMole no_gc_mole;\n?",
+      "range": {
+        "startLine": 1339,
+        "startChar": 0,
+        "endLine": 1343,
+        "endChar": 78
+      },
+      "revId": "fa63f99d030ed995a765c95ca99e6c055765aab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
