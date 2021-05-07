@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e605fbdc_329f06fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T08:09:15Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f242bdaf_94b8f91b",
@@ -41,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2c6860_df6dbce3",
+        "filename": "src/heap/cppgc/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T08:09:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f242bdaf_94b8f91b",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c5f3792_e739a767",
@@ -54,6 +95,30 @@
       "writtenOn": "2021-05-07T06:59:12Z",
       "side": 1,
       "message": "This test exhibits similar behavior as using ASAN container annotations.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab25fc27_524214c9",
+        "filename": "test/unittests/heap/cppgc/sanitizer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T08:09:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c5f3792_e739a767",
       "range": {
         "startLine": 44,
         "startChar": 4,
