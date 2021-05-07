@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1d0d56_99651d8c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-07T16:27:56Z",
+      "side": 1,
+      "message": "So we\u0027ve had previous discussion in https://chromium-review.googlesource.com/c/v8/v8/+/2873226 to keep the the default value of v8_enable_pointer_compression_shared_cage the same as v8_enable_pointer_compression to make it clear that it\u0027s intended to be supported in tandem.\n\nI\u0027m thinking the best path forward here is to\n\n1. Add an assert so the configuration fails early if v8_enable_pointer_compression_shared_cage is true on a non-arm64 or non-x64 arch\n2. Have a v8_enable_pointer_compression_shared_cage \u003d false line in your ppc/s390 bots. \n\nDoes that work for you, Milad?",
+      "parentUuid": "e9a922cd_2244b4c1",
+      "revId": "9b7b8628415bb514f34f57ce006b73b2c6db5cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1868fc23_533d1583",
