@@ -34,6 +34,23 @@
       "parentUuid": "1e2dccf9_77326572",
       "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e51427f_2969d42f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6683,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-07T16:16:35Z",
+      "side": 1,
+      "message": "Nit: you can provide the length when creating the vector to avoid reallocation",
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
