@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2dccf9_77326572",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 6509,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-07T15:44:48Z",
+      "side": 1,
+      "message": "Austin pointed out in my other review [1] that it would be nice to not require an allocation here. Could this maybe take a MemorySpan instead?\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/2878561",
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
