@@ -6,13 +6,19 @@
 #define V8_OBJECTS_TEMPLATES_H_
 
 #include "src/objects/struct.h"
+#include "src/zone/zone-containers.h"
 #include "torque-generated/bit-fields.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
 
 namespace v8 {
+
+class CFunctionInfo;
+
 namespace internal {
+
+class Zone;
 
 #include "torque-generated/src/objects/templates-tq.inc"
 
@@ -45,6 +51,7 @@ class FunctionTemplateRareData
     : public TorqueGeneratedFunctionTemplateRareData<FunctionTemplateRareData,
                                                      Struct> {
  public:
+  DECL_VERIFIER(FunctionTemplateRareData)
   TQ_OBJECT_CONSTRUCTORS(FunctionTemplateRareData)
 };
 
@@ -93,8 +100,8 @@ class FunctionTemplateInfo
 
   DECL_RARE_ACCESSORS(access_check_info, AccessCheckInfo, HeapObject)
 
-  DECL_RARE_ACCESSORS(c_function, CFunction, Object)
-  DECL_RARE_ACCESSORS(c_signature, CSignature, Object)
+  DECL_RARE_ACCESSORS(c_functions, CFunctions, HeapObject)
+  DECL_RARE_ACCESSORS(c_signatures, CSignatures, HeapObject)
 #undef DECL_RARE_ACCESSORS
 
   // TODO(nicohartmann@, v8:11122): Let Torque generate the following accessor.
@@ -162,6 +169,15 @@ class FunctionTemplateInfo
   // Helper function for cached accessors.
   static base::Optional<Name> TryGetCachedPropertyName(Isolate* isolate,
                                                        Object getter);
+  // Fast API overloads.
+  int GetCFunctionsCount() const;
+  Address GetCFunction(int index) const;
+  const CFunctionInfo* GetCSignature(int index) const;
+
+  static ZoneVector<Address> GetCFunctions(Zone* zone,
+                                           Handle<FunctionTemplateInfo> object);
+  static ZoneVector<const CFunctionInfo*> GetCSignatures(
+      Zone* zone, Handle<FunctionTemplateInfo> object);
 
   // Bit position in the flag, from least significant bit position.
   DEFINE_TORQUE_GENERATED_FUNCTION_TEMPLATE_INFO_FLAGS()

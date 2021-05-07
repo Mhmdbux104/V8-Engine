@@ -1378,8 +1378,6 @@ FunctionTemplateRareData FunctionTemplateInfo::AllocateFunctionTemplateRareData(
       FUNCTION_TEMPLATE_RARE_DATA_TYPE, AllocationType::kOld);
   Handle<FunctionTemplateRareData> rare_data =
       i::Handle<FunctionTemplateRareData>::cast(struct_obj);
-  rare_data->set_c_function(Smi(0));
-  rare_data->set_c_signature(Smi(0));
   function_template_info->set_rare_data(*rare_data, kReleaseStore);
   return *rare_data;
 }
@@ -6650,6 +6648,57 @@ base::Optional<Name> FunctionTemplateInfo::TryGetCachedPropertyName(
   Object maybe_name = FunctionTemplateInfo::cast(getter).cached_property_name();
   if (maybe_name.IsTheHole(isolate)) return {};
   return Name::cast(maybe_name);
+}
+
+int FunctionTemplateInfo::GetCFunctionsCount() const {
+  Object functions = GetCFunctions();
+  if (functions.IsFixedArray()) {
+    FixedArray functions_array = FixedArray::cast(functions);
+    DCHECK_EQ(functions_array.length(),
+              FixedArray::cast(GetCSignatures()).length());
+    return functions_array.length();
+  }
+  DCHECK(!GetCSignatures().IsFixedArray());
+  return 0;
+}
+
+Address FunctionTemplateInfo::GetCFunction(int index) const {
+  CHECK(GetCFunctions().IsFixedArray());
+  DCHECK_LT(index, GetCFunctionsCount());
+  return v8::ToCData<Address>(FixedArray::cast(GetCFunctions()).get(index));
+}
+
+const CFunctionInfo* FunctionTemplateInfo::GetCSignature(int index) const {
+  DCHECK(GetCSignatures().IsFixedArray());
+  DCHECK_LT(index, GetCFunctionsCount());
+  return v8::ToCData<CFunctionInfo*>(
+      FixedArray::cast(GetCSignatures()).get(index));
+}
+
+ZoneVector<Address> FunctionTemplateInfo::GetCFunctions(
+    Zone* zone, Handle<FunctionTemplateInfo> object) {
+  Object functions = object->GetCFunctions();
+  DCHECK(functions.IsFixedArray());
+
+  ZoneVector<Address> result(zone);
+  FixedArray functions_array = FixedArray::cast(functions);
+  for (int i = 0; i < functions_array.length(); i++) {
+    result.push_back(v8::ToCData<Address>(functions_array.get(i)));
+  }
+  return result;
+}
+
+ZoneVector<const CFunctionInfo*> FunctionTemplateInfo::GetCSignatures(
+    Zone* zone, Handle<FunctionTemplateInfo> object) {
+  Object signatures = object->GetCSignatures();
+  DCHECK(signatures.IsFixedArray());
+
+  ZoneVector<const CFunctionInfo*> result(zone);
+  FixedArray signatures_array = FixedArray::cast(signatures);
+  for (int i = 0; i < signatures_array.length(); i++) {
+    result.push_back(v8::ToCData<CFunctionInfo*>(signatures_array.get(i)));
+  }
+  return result;
 }
 
 Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {
