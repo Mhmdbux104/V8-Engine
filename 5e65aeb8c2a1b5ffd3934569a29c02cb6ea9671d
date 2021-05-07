@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "138a04e9_8bd81311",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-07T14:06:00Z",
+      "side": 1,
+      "message": "Clemens, can you express your LGTM in terms of +1 as well? :-)",
+      "revId": "5e65aeb8c2a1b5ffd3934569a29c02cb6ea9671d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9b20963_18cf3642",
