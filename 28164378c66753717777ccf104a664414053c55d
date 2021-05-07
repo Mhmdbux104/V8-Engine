@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05ccc1a6_2931d285",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-07T09:48:02Z",
+      "side": 1,
+      "message": "Now that we have the neg-neg implication, we shouldn\u0027t need this change here, right?",
+      "revId": "28164378c66753717777ccf104a664414053c55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
