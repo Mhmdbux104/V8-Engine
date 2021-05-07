@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb9bb2e_98109461",
+        "filename": "src/torque/declarable.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-07T09:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b8b88a_dfcd4f5f",
+      "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f1fc5c6_a21ed0eb",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-06T17:42:53Z",
       "side": 1,
       "message": "Rather than doing this string formatting in multiple places, could we collect a set of source IDs and format the strings when we\u0027re ready to output the list?",
+      "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f860c9_a06ccdc0",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-07T09:19:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f1fc5c6_a21ed0eb",
       "revId": "c183499a199dface2766afff5abcc66f55a9db0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
