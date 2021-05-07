@@ -33,6 +33,24 @@
       "message": "adamk@ for OWNER stamp; lmk if you need context for particular changes.",
       "revId": "bc6a2c2e13bd9bd134bc6dc84775d5fe51d53fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b59f9b5_fd7b0cd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-05-07T19:51:04Z",
+      "side": 1,
+      "message": "Please add a note about what changed between the original CL and this reland to the CL description.\n\nOnly looked at src/d8/, that lgtm given the discussion I see in the review comments.",
+      "parentUuid": "f6880a96_35d6c7aa",
+      "revId": "bc6a2c2e13bd9bd134bc6dc84775d5fe51d53fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
