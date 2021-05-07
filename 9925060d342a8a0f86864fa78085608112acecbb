@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a43e27c_af879c11",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "Should we introduce CPPGC_ENABLE_CHECKS instead of using V8_ENABLE_CHECKS?\nWe can default CPPGC_ENABLE_CHECKS to V8_ENABLE_CHECKS but that way we can also override it specifically for cppgc (and for standalone library).",
+      "range": {
+        "startLine": 509,
+        "startChar": 4,
+        "endLine": 509,
+        "endChar": 20
+      },
+      "revId": "9925060d342a8a0f86864fa78085608112acecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b2928d5_5d239cd8",
+        "filename": "test/unittests/heap/cppgc/member-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "I would expect this to crash regardless of caged heap since the objects are on different heaps. I\u0027m also concerned that we\u0027re testing what seems to me like a very implementation-specific detail.\nSee my comment in pointer-policies.cc with a suggestion for fixing it.",
+      "range": {
+        "startLine": 546,
+        "startChar": 4,
+        "endLine": 546,
+        "endChar": 29
+      },
+      "revId": "9925060d342a8a0f86864fa78085608112acecbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

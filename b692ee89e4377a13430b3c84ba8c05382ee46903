@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f948ed50_371dc533",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "nit: You don\u0027t get a state for on stack pointers since you return nullptr",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d0259c6_8fdb60b5",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "nit: I would move this comment to the above DCHECK_IMPLIES",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7885f3b9_e7551496",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "Currently we can have a member on heap1 that always points to heap2 and the check would not fail.\nNow that you have the heap for ptr, you can use it check whether it contains the member (for on-heap members, on-stack members would need to be exempt from that check). That way you prohibit references across heaps. I think we should had it.\nThat should also allow you to run VerificationStateDoesNotRequireValue without caged heap imo.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf75bbc_f72e583e",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-07T12:56:01Z",
+      "side": 1,
+      "message": "If the object is large then we should have \u0027header-\u003ePayload() \u003d\u003d ptr\u0027.\nRight now you only checking \u003c\u003d. You can make the check tighter.",
+      "range": {
+        "startLine": 73,
+        "startChar": 17,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "b692ee89e4377a13430b3c84ba8c05382ee46903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
