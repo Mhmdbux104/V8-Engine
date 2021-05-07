@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81784ec_ae06fdbc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1331,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Right.",
+      "parentUuid": "c609a654_7597849b",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32e2fdcf_af4e6fea",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccde21e_a145ce16",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1338,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Yes, this was to save one allocation; in practice overloaded function will be relatively rare and most functions are not overloaded. If the difference is so small we can probably simplify and only have a FixedArray of Foreign or Undefined by default.",
+      "parentUuid": "7d6b2662_cc623c0c",
+      "range": {
+        "startLine": 1330,
+        "startChar": 4,
+        "endLine": 1338,
+        "endChar": 5
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92877e9c_ddc0c795",
@@ -82,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06794352_4c2c6566",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92877e9c_ddc0c795",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0f0bea_929473d0",
@@ -95,6 +155,30 @@
       "writtenOn": "2021-05-06T14:49:12Z",
       "side": 1,
       "message": "[1] If c_functions could have an empty vector, we could skip this check, and then early return at the top of the function if c_functions().size() \u003d\u003d 0",
+      "range": {
+        "startLine": 3550,
+        "startChar": 6,
+        "endLine": 3550,
+        "endChar": 61
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "239d3e4d_653ddbb8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3550,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0f0bea_929473d0",
       "range": {
         "startLine": 3550,
         "startChar": 6,
@@ -128,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efdd1d4_fb931313",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6668,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "70f51b46_10408c96",
+      "range": {
+        "startLine": 6664,
+        "startChar": 0,
+        "endLine": 6668,
+        "endChar": 1
+      },
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fc3c0b_4c37f79d",
@@ -141,6 +249,24 @@
       "writtenOn": "2021-05-06T17:24:48Z",
       "side": 1,
       "message": "Could you please add a verifier to check that the lengths on these two FixedArrays match? This means using DECL_VERIFIER in the class definition for FunctionTemplateRareData and implementing FunctionTemplateRareDataVerify in objects-debug.cc.\n\nAlternatively, we could restructure this data so that there can\u0027t be disagreeing lengths, using something like:\n\n  const c_function_count: Smi;\n  c_functions[c_function_count]: Foreign;\n  c_signatures[c_function_count]: Foreign;\n\nIn that case you\u0027d need to extend from HeapObject rather than Struct, but otherwise I think that @generateCppClass should do all of the right things to make it work.",
+      "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f81af2d_b01f83d4",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-07T05:44:07Z",
+      "side": 1,
+      "message": "Adding the verifier.",
+      "parentUuid": "65fc3c0b_4c37f79d",
       "revId": "daa820fa8216c5f09758549a486151c9069b16b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
