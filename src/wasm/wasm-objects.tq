@@ -14,13 +14,12 @@ extern class WasmInstanceObject extends JSObject;
 @generateCppClass
 extern class WasmFunctionData extends Foreign {
   // This is the "reference" value that must be passed along in the "instance"
-  // register when calling the given function. It is either the target instance,
-  // or a pair holding the target instance and the callable; currently the
-  // latter is the case when the function being called is defined in JavaScript
-  // or via the C-API.
+  // register when calling the given function.
+  // For Wasm functions, it is the target instance.
+  // For JavaScript functions, it is the JS callable.
   // For imported functions, this value equals the respective entry in
   // the module's imported_function_refs array.
-  ref: WasmInstanceObject|Tuple2;
+  ref: WasmInstanceObject|Callable;
 }
 
 extern class WasmExportedFunctionData extends WasmFunctionData {

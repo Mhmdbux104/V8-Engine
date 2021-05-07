@@ -125,7 +125,15 @@ testCallFFI(bind_sub, check_FOREIGN_SUB);
 })();
 
 print("Callable JSObject");
-testCallFFI(%GetCallable(), function check(r, a, b) {assertEquals(a - b, r);});
+testCallFFI(%GetCallable(),
+            function check(r, a, b) { assertEquals(a - b, r); });
+(function test_callable_derived_jsobject() {
+  print("Callable derived JSObject");
+  let obj = %GetCallable();
+  obj.another_prop = "hello world";
+  testCallFFI(obj, function check(r, a, b) { assertEquals(a - b, r); });
+})();
+
 
 function FOREIGN_ABCD(a, b, c, d) {
 //  print("FOREIGN_ABCD(" + a + ", " + b + ", " + c + ", " + d + ")");

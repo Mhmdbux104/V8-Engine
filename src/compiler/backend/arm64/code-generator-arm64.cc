@@ -3198,6 +3198,8 @@ void CodeGenerator::AssembleConstructFrame() {
         __ Claim(required_slots);
       } break;
       case CallDescriptor::kCallWasmImportWrapper:
+        __ Claim(required_slots);
+        break;
       case CallDescriptor::kCallWasmCapiFunction: {
         UseScratchRegisterScope temps(tasm());
         __ LoadTaggedPointerField(
@@ -3210,10 +3212,7 @@ void CodeGenerator::AssembleConstructFrame() {
         __ Mov(scratch,
                StackFrame::TypeToMarker(info()->GetOutputStackFrameType()));
         __ Push(scratch, kWasmInstanceRegister);
-        int extra_slots =
-            call_descriptor->kind() == CallDescriptor::kCallWasmImportWrapper
-                ? 0   // Import wrapper: none.
-                : 1;  // C-API function: PC.
+        int extra_slots = 1;  // For the PC.
         __ Claim(required_slots + extra_slots);
       } break;
 #endif  // V8_ENABLE_WEBASSEMBLY
