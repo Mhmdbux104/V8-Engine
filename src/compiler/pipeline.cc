@@ -1176,7 +1176,7 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   }
   compilation_info()->SetPoisoningMitigationLevel(load_poisoning);
 
-  if (FLAG_turbo_allocation_folding) {
+  if (FLAG_enable_allocation_folding && FLAG_turbo_allocation_folding) {
     compilation_info()->set_allocation_folding();
   }
 
