@@ -2146,9 +2146,9 @@ void VisitCompare(InstructionSelector* selector, InstructionCode opcode,
                   FlagsContinuation* cont) {
   if (cont->IsSelect()) {
     Arm64OperandGenerator g(selector);
-    InstructionOperand inputs[] = { left, right,
-                                    g.UseRegister(cont->true_value()),
-                                    g.UseRegister(cont->false_value()) };
+    InstructionOperand inputs[] = {left, right,
+                                   g.UseRegister(cont->true_value()),
+                                   g.UseRegister(cont->false_value())};
     selector->EmitWithContinuation(opcode, 0, nullptr, 4, inputs, cont);
   } else {
     selector->EmitWithContinuation(opcode, left, right, cont);
@@ -3743,7 +3743,6 @@ void InstructionSelector::VisitI64x2Mul(Node* node) {
   }
 
 VISIT_SIMD_ADD(I32x4)
-VISIT_SIMD_ADD(I16x8)
 #undef VISIT_SIMD_ADD
 
 #define VISIT_SIMD_SUB(Type)                                                  \
@@ -3936,6 +3935,33 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
 #else
 void InstructionSelector::VisitI8x16Shuffle(Node* node) { UNREACHABLE(); }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+void InstructionSelector::VisitI16x8Add(Node* node) {
+  Arm64OperandGenerator g(this);
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+  /* Select Mla(z, x, y) for Add(Mul(x, y), z). */
+  if (left->opcode() == IrOpcode::kI16x8Mul && CanCover(node, left)) {
+    Emit(kArm64I16x8Mla, g.DefineSameAsFirst(node), g.UseRegister(right),
+         g.UseRegister(left->InputAt(0)), g.UseRegister(left->InputAt(1)));
+    return;
+  }
+  /* Select Mla(z, x, y) for Add(z, Mul(x, y)). */
+  if (right->opcode() == IrOpcode::kI16x8Mul && CanCover(node, right)) {
+    Emit(kArm64I16x8Mla, g.DefineSameAsFirst(node), g.UseRegister(left),
+         g.UseRegister(right->InputAt(0)), g.UseRegister(right->InputAt(1)));
+    return;
+  }
+  /* Select Sadalp(x, y) for Add(x, ExtAddPairwiseS(y)). */
+  if (right->opcode() == IrOpcode::kI16x8ExtAddPairwiseI8x16S &&
+      CanCover(node, right)) {
+    Emit(kArm64Sadalp, g.DefineSameAsFirst(node),
+         g.UseRegister(right->InputAt(0)));
+    return;
+  }
+
+  VisitRRR(this, kArm64I16x8Add, node);
+}
 
 void InstructionSelector::VisitSignExtendWord8ToInt32(Node* node) {
   VisitRR(this, kArm64Sxtb32, node);
