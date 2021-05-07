@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccc468b_f09a5ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T06:59:12Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f242bdaf_94b8f91b",
+        "filename": "src/heap/cppgc/memory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T06:59:12Z",
+      "side": 1,
+      "message": "The value we get out of this clearing here is relatively low. When I debugged ASAN builds the zeroed memory provided me a hint that this is likely poisoned.\n\n(We could also memset(0) just like in DEBUG builds.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5f3792_e739a767",
+        "filename": "test/unittests/heap/cppgc/sanitizer-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T06:59:12Z",
+      "side": 1,
+      "message": "This test exhibits similar behavior as using ASAN container annotations.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "060a91c368be0f6d77c351e7041794f68d4293bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
