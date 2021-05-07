@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e6646d_7dad2642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-07T10:58:56Z",
+      "side": 1,
+      "message": "ptal, it\u0027s a bit larger but also more powerful than what we have in Blink already",
+      "revId": "654d17769ec85e98312f7b1704a601595652fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
