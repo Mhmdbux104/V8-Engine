@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "874df17b_d0ee06f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-08T08:36:22Z",
+      "side": 1,
+      "message": "What I mean \"limited\" is to say that we should not abuse HP to make it for every normal page. Huge page is not always better, so we need to limit its size (for remaining enough space for general pages).\nIn the Michael\u0027s link above https://www.kernel.org/doc/Documentation/vm/transhuge.txt, it says that \"In certain cases when hugepages are enabled system wide, application may end up allocating more memory resources.\"\nWe can also refer to page18 and 19 at https://www.slideshare.net/raghusiddarth/transparent-hugepages-in-rhel-6\n\nFor tcmalloc, it is a memory allocator library so it is reasonable to not impose any limits and give the control of memory usage to its caller.",
+      "parentUuid": "3d56eed7_faa80c95",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cadab82_e3f95fd0",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
