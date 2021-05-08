@@ -1296,10 +1296,15 @@ DEFINE_BOOL(partial_constant_pool, true,
 DEFINE_STRING(sim_arm64_optional_features, "none",
               "enable optional features on the simulator for testing: none or "
               "all")
+
+#if defined(V8_TARGET_ARCH_RISCV64)
+DEFINE_BOOL(enable_simulator_debug, false,
+            "enable compressed exteinsion isa variant (RISCV only)")
 DEFINE_BOOL(debug_riscv, false, "enable debug prints")
 
 DEFINE_BOOL(disable_riscv_constant_pool, false,
             "disable constant pool (RISCV only)")
+#endif
 
 // Controlling source positions for Torque/CSA code.
 DEFINE_BOOL(enable_source_at_csa_bind, false,
