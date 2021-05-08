@@ -1105,7 +1105,7 @@ int64_t Simulator::get_pc() const { return registers_[pc]; }
 
 // TODO(plind): refactor this messy debug code when we do unaligned access.
 void Simulator::DieOrDebug() {
-  if ((1)) {  // Flag for this was removed.
+  if (FLAG_enable_simulator_debug) {  // Flag for this was removed.
     RiscvDebugger dbg(this);
     dbg.Debug();
   } else {

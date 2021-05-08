@@ -1315,6 +1315,12 @@ DEFINE_BOOL(debug_riscv, false, "enable debug prints")
 DEFINE_BOOL(disable_riscv_constant_pool, false,
             "disable constant pool (RISCV only)")
 
+DEFINE_BOOL(enable_riscv_c_extension, false,
+            "enable compressed exteinsion isa variant (RISCV only)")
+
+DEFINE_BOOL(enable_simulator_debug, false,
+            "enable the simulator trapping into debug mode (RISCV only)")
+
 // Controlling source positions for Torque/CSA code.
 DEFINE_BOOL(enable_source_at_csa_bind, false,
             "Include source information in the binary at CSA bind locations.")
