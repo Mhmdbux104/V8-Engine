@@ -16,6 +16,24 @@
       "message": "Maybe add a new function \"MarkExternalPointerField\" in common/external-pointer.h to do this?",
       "revId": "fa2e1048b8b4dde0c44fa84b5e3526240e9dec6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86e8b1c_0363aab1",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T12:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84f3162f_fea07838",
+      "revId": "fa2e1048b8b4dde0c44fa84b5e3526240e9dec6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

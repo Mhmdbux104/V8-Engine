@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3960747a_9656c621",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 5415,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T12:57:40Z",
+      "side": 0,
+      "message": "This seems to no longer be necessary after https://chromium-review.googlesource.com/c/v8/v8/+/2850639/11/src/snapshot/deserializer.cc",
+      "revId": "1ea96244c3510fe780590243e8f63c2e5a7270cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
