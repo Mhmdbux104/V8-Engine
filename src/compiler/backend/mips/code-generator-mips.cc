@@ -873,9 +873,14 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     case kArchRet:
       AssembleReturn(instr->InputAt(0));
       break;
-    case kArchStackPointerGreaterThan:
-      // Pseudo-instruction used for cmp/branch. No opcode emitted here.
+    case kArchStackPointerGreaterThan: {
+      // Pseudo-instruction used for cmp/branch.
+      uint32_t offset;
+      if (ShouldApplyOffsetToStackCheck(instr, &offset)) {
+        __ Subu(i.TempRegister(0), sp, offset);
+      }
       break;
+    }
     case kArchStackCheckOffset:
       __ Move(i.OutputRegister(), Smi::FromInt(GetStackCheckOffset()));
       break;
@@ -3708,7 +3713,6 @@ void AssembleBranchToLabels(CodeGenerator* gen, TurboAssembler* tasm,
     uint32_t offset;
     if (gen->ShouldApplyOffsetToStackCheck(instr, &offset)) {
       lhs_register = i.TempRegister(0);
-      __ Subu(lhs_register, sp, offset);
     }
     __ Branch(tlabel, cc, lhs_register, Operand(i.InputRegister(0)));
   } else if (instr->arch_opcode() == kMipsCmpS ||
@@ -4018,6 +4022,57 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
       } else {
         __ Addu(result, result, 1);  // Toggle result for not equal.
       }
+    }
+    return;
+  } else if (instr->arch_opcode() == kArchStackPointerGreaterThan) {
+    cc = FlagsConditionToConditionCmp(condition);
+    Register lhs_register = sp;
+    uint32_t offset;
+    if (ShouldApplyOffsetToStackCheck(instr, &offset)) {
+      lhs_register = i.TempRegister(0);
+    }
+    Register left = lhs_register;
+    Register right = i.InputRegister(0);
+    switch (cc) {
+      case eq:
+      case ne: {
+        __ Xor(result, left, right);
+        if (cc == eq) {
+          __ Sltu(result, result, 1);
+        } else {
+          __ Sltu(result, zero_reg, result);
+        }
+      } break;
+      case lt:
+      case ge: {
+        __ Slt(result, left, right);
+        if (cc == ge) {
+          __ xori(result, result, 1);
+        }
+      } break;
+      case gt:
+      case le: {
+        __ Slt(result, right, left);
+        if (cc == le) {
+          __ xori(result, result, 1);
+        }
+      } break;
+      case lo:
+      case hs: {
+        __ Sltu(result, right, left);
+        if (cc == hs) {
+          __ xori(result, result, 1);
+        }
+      } break;
+      case hi:
+      case ls: {
+        __ Sltu(result, right, left);
+        if (cc == ls) {
+          __ xori(result, result, 1);
+        }
+      } break;
+      default:
+        UNREACHABLE();
     }
     return;
   } else {
