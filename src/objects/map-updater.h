@@ -80,6 +80,11 @@ class V8_EXPORT_PRIVATE MapUpdater {
                               Representation new_representation,
                               Handle<FieldType> new_field_type);
 
+  // Related to updating the map via
+  // TransitionsAccessor::TraverseTransitionTree.
+  static void ShrinkInstanceSize(Isolate* isolate, Map map, int slack);
+  static void StopSlackTracking(Isolate* isolate, Map map);
+
  private:
   enum State {
     kInitialized,

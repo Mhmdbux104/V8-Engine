@@ -2204,10 +2204,10 @@ bool Map::EquivalentToForNormalization(const Map other,
              JSObject::GetEmbedderFieldCount(other);
 }
 
-static void GetMinInobjectSlack(Map map, void* data) {
+static void GetMinInobjectSlack(Isolate* isolate, Map map, int* out_slack) {
   int slack = map.UnusedPropertyFields();
-  if (*reinterpret_cast<int*>(data) > slack) {
-    *reinterpret_cast<int*>(data) = slack;
+  if (*out_slack > slack) {
+    *out_slack = slack;
   }
 }
 
@@ -2218,25 +2218,12 @@ int Map::ComputeMinObjectSlack(Isolate* isolate) {
 
   int slack = UnusedPropertyFields();
   TransitionsAccessor transitions(isolate, *this, &no_gc);
-  transitions.TraverseTransitionTree(&GetMinInobjectSlack, &slack);
+  TransitionsAccessor::TraverseCallback callback = [&slack](Isolate* isolate,
+                                                            Map map) {
+    GetMinInobjectSlack(isolate, map, &slack);
+  };
+  transitions.TraverseTransitionTree(callback);
   return slack;
-}
-
-static void ShrinkInstanceSize(Map map, void* data) {
-  int slack = *reinterpret_cast<int*>(data);
-  DCHECK_GE(slack, 0);
-#ifdef DEBUG
-  int old_visitor_id = Map::GetVisitorId(map);
-  int new_unused = map.UnusedPropertyFields() - slack;
-#endif
-  map.set_instance_size(map.InstanceSizeFromSlack(slack));
-  map.set_construction_counter(Map::kNoSlackTracking);
-  DCHECK_EQ(old_visitor_id, Map::GetVisitorId(map));
-  DCHECK_EQ(new_unused, map.UnusedPropertyFields());
-}
-
-static void StopSlackTracking(Map map, void* data) {
-  map.set_construction_counter(Map::kNoSlackTracking);
 }
 
 void Map::CompleteInobjectSlackTracking(Isolate* isolate) {
@@ -2248,9 +2235,17 @@ void Map::CompleteInobjectSlackTracking(Isolate* isolate) {
   TransitionsAccessor transitions(isolate, *this, &no_gc);
   if (slack != 0) {
     // Resize the initial map and all maps in its transition tree.
-    transitions.TraverseTransitionTree(&ShrinkInstanceSize, &slack);
+    TransitionsAccessor::TraverseCallback callback = [slack](Isolate* isolate,
+                                                             Map map) {
+      MapUpdater::ShrinkInstanceSize(isolate, map, slack);
+    };
+    transitions.TraverseTransitionTree(callback);
   } else {
-    transitions.TraverseTransitionTree(&StopSlackTracking, nullptr);
+    TransitionsAccessor::TraverseCallback callback = [](Isolate* isolate,
+                                                        Map map) {
+      MapUpdater::StopSlackTracking(isolate, map);
+    };
+    transitions.TraverseTransitionTree(callback);
   }
 }
 

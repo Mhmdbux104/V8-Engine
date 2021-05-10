@@ -1363,9 +1363,8 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
   // while the lock is held the Map object may not be modified (except in
   // benign ways).
   // TODO(jgruber): Consider removing this lock by being smrt.
-  JSHeapBroker::MapUpdaterMutexDepthScope mumd_scope(broker);
-  base::SharedMutexGuardIf<base::kShared> mutex_guard(
-      broker->isolate()->map_updater_access(), mumd_scope.should_lock());
+  JSHeapBroker::MapUpdaterGuardIfNeeded mumd_scope(
+      broker, broker->isolate()->map_updater_access());
 
   instance_type_ = object->instance_type();
   instance_size_ = object->instance_size();
@@ -3360,8 +3359,8 @@ BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_constructor,
                              Map::Bits1::IsConstructorBit)
 BIMODAL_ACCESSOR_WITH_FLAG_B(Map, bit_field, is_undetectable,
                              Map::Bits1::IsUndetectableBit)
-BIMODAL_ACCESSOR_C(Map, int, instance_size)
-BIMODAL_ACCESSOR_C(Map, int, NextFreePropertyIndex)
+BIMODAL_ACCESSOR_WITH_FLAG_C(Map, int, instance_size)
+BIMODAL_ACCESSOR_WITH_FLAG_C(Map, int, NextFreePropertyIndex)
 BIMODAL_ACCESSOR_C(Map, int, UnusedPropertyFields)
 BIMODAL_ACCESSOR_WITH_FLAG(Map, HeapObject, prototype)
 BIMODAL_ACCESSOR_WITH_FLAG_C(Map, InstanceType, instance_type)
@@ -3698,7 +3697,7 @@ int MapRef::GetInObjectPropertiesStartInWords() const {
 }
 
 int MapRef::GetInObjectProperties() const {
-  IF_ACCESS_FROM_HEAP_C(GetInObjectProperties);
+  IF_ACCESS_FROM_HEAP_WITH_FLAG_C(GetInObjectProperties);
   return data()->AsMap()->in_object_properties();
 }
 

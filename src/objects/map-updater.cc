@@ -300,6 +300,29 @@ MapUpdater::State MapUpdater::Normalize(const char* reason) {
   return state_;  // Done.
 }
 
+void MapUpdater::ShrinkInstanceSize(Isolate* isolate, Map map, int slack) {
+  DCHECK_GE(slack, 0);
+#ifdef DEBUG
+  int old_visitor_id = Map::GetVisitorId(map);
+  int new_unused = map.UnusedPropertyFields() - slack;
+#endif
+
+  {
+    base::SharedMutexGuard<base::kExclusive> mutex_guard(
+        isolate->map_updater_access());
+    map.set_instance_size(map.InstanceSizeFromSlack(slack));
+    map.set_construction_counter(Map::kNoSlackTracking);
+  }
+  DCHECK_EQ(old_visitor_id, Map::GetVisitorId(map));
+  DCHECK_EQ(new_unused, map.UnusedPropertyFields());
+}
+
+void MapUpdater::StopSlackTracking(Isolate* isolate, Map map) {
+  base::SharedMutexGuard<base::kExclusive> mutex_guard(
+      isolate->map_updater_access());
+  map.set_construction_counter(Map::kNoSlackTracking);
+}
+
 MapUpdater::State MapUpdater::TryReconfigureToDataFieldInplace() {
   // Updating deprecated maps in-place doesn't make sense.
   if (old_map_->is_deprecated()) return state_;

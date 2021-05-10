@@ -3387,6 +3387,8 @@ Node* JSNativeContextSpecialization::BuildIndexedStringLoad(
 
 Node* JSNativeContextSpecialization::BuildExtendPropertiesBackingStore(
     const MapRef& map, Node* properties, Node* effect, Node* control) {
+  JSHeapBroker::MapUpdaterGuardIfNeeded mumd_scope(
+      broker(), jsgraph()->isolate()->map_updater_access());
   // TODO(bmeurer/jkummerow): Property deletions can undo map transitions
   // while keeping the backing store around, meaning that even though the
   // map might believe that objects have no unused property fields, there
