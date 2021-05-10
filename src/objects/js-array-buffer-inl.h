@@ -31,7 +31,12 @@ RELEASE_ACQUIRE_ACCESSORS(JSTypedArray, base_pointer, Object,
                           kBasePointerOffset)
 
 void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kBackingStoreOffset, isolate);
+  InitExternalPointerField(kBackingStoreOffset, isolate,
+                           kArrayBufferBackingStoreTag);
+}
+
+void JSArrayBuffer::MarkExternalPointerTableEntry(Isolate* isolate) {
+  MarkExternalPointerField(kBackingStoreOffset, isolate);
 }
 
 size_t JSArrayBuffer::byte_length() const {
@@ -222,7 +227,8 @@ size_t JSTypedArray::GetLength() const {
 }
 
 void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kExternalPointerOffset, isolate);
+  InitExternalPointerField(kExternalPointerOffset, isolate,
+                           kTypedArrayExternalPointerTag);
 }
 
 size_t JSTypedArray::length() const {
@@ -233,6 +239,10 @@ size_t JSTypedArray::length() const {
 
 size_t JSTypedArray::LengthUnchecked() const {
   return ReadField<size_t>(kLengthOffset);
+}
+
+void JSTypedArray::MarkExternalPointerTableEntry(Isolate* isolate) {
+  MarkExternalPointerField(kExternalPointerOffset, isolate);
 }
 
 void JSTypedArray::set_length(size_t value) {
@@ -368,7 +378,12 @@ DEF_GETTER(JSDataView, data_pointer, void*) {
 }
 
 void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kDataPointerOffset, isolate);
+  InitExternalPointerField(kDataPointerOffset, isolate,
+                           kDataViewDataPointerTag);
+}
+
+void JSDataView::MarkExternalPointerTableEntry(Isolate* isolate) {
+  MarkExternalPointerField(kDataPointerOffset, isolate);
 }
 
 void JSDataView::set_data_pointer(Isolate* isolate, void* value) {
