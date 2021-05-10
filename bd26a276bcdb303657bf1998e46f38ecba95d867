@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "bd26a276bcdb303657bf1998e46f38ecba95d867",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e9a68d_dd6e3961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-10T11:20:12Z",
+      "side": 1,
+      "message": "Tested this on our 3 gcc trybots.",
+      "revId": "bd26a276bcdb303657bf1998e46f38ecba95d867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
