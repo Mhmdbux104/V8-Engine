@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d2c623_79db6bee",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T09:34:26Z",
+      "side": 1,
+      "message": "Please remove the (()), use single-parens instead. Also, the comment is still here.",
+      "revId": "ab37720cdffc58ed31c3fbf5c6b69da7f9b8a583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a17494_c55d3d86",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T09:34:26Z",
+      "side": 1,
+      "message": "Please add \u0027riscv\u0027 to the flag name. It\u0027d be good to establish a naming convention for all related flags. I\u0027d suggest:\n\n--riscv-simulator-debug\n--riscv-debug\n--riscv-constant-pool (flip the semantics of this flag)\n\nAlso, \u0027riscv-simulator-debug\u0027 doesn\u0027t sounds very related to what it actually does. Is there a better name?",
+      "revId": "ab37720cdffc58ed31c3fbf5c6b69da7f9b8a583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdea2213_73a3f9e7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T09:34:26Z",
+      "side": 1,
+      "message": "extension",
+      "revId": "ab37720cdffc58ed31c3fbf5c6b69da7f9b8a583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
