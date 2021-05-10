@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bc3df8_ff3d1863",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3890,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2534428_e90f3547",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e55a9642_640f50c3",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c21728_27f4f17e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55a9642_640f50c3",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4908f69b_f0ccec94",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-05-10T07:49:24Z",
       "side": 1,
       "message": "Please move into the branches.",
+      "range": {
+        "startLine": 3922,
+        "startChar": 15,
+        "endLine": 3922,
+        "endChar": 28
+      },
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86773cec_ac2198be",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4908f69b_f0ccec94",
       "range": {
         "startLine": 3922,
         "startChar": 15,
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8db27fa2_10d6c1bd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3936,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Understood!\nI see that code in JSCallReducer passes a Handle\u003cObject\u003e to CheckMaps, calling object(). I am doing the same in line 3964; is that ok?",
+      "parentUuid": "afd7e7fc_e1d91210",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d6c89bc_c1b1519a",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 21
@@ -88,6 +166,24 @@
       "writtenOn": "2021-05-10T07:49:24Z",
       "side": 1,
       "message": "The cast below already does a SLOW_DCHECK for that.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994816e5_14f8be5e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6c89bc_c1b1519a",
       "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +201,24 @@
       "writtenOn": "2021-05-10T07:49:24Z",
       "side": 1,
       "message": "Like I said, MapInference doesn\u0027t know about JSCreateLiteralArray.\n\nInstead of using MapInference you should directly take the map from the boilerplate object.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3149a709_6341f9c2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f927f1c0_d8bf6014",
       "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3766f6e_a9f522bb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70882d0_354eb20f",
+      "range": {
+        "startLine": 3963,
+        "startChar": 9,
+        "endLine": 3963,
+        "endChar": 39
+      },
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "238f863d_cf84b1e0",
@@ -145,6 +283,24 @@
       "writtenOn": "2021-05-10T07:49:24Z",
       "side": 1,
       "message": "This sounds odd given that we\u0027re looking at [].",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaaf67d_b7db5af2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4016,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-10T21:47:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "238f863d_cf84b1e0",
       "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
