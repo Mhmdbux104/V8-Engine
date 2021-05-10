@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07abebc2_899560c3",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T08:35:14Z",
+      "side": 1,
+      "message": "1) We should add a unittest in test/unittest/regexp/regexp.cc for this, see https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/strings/unicode-unittest.cc;l\u003d102 as an example unittest.\n\n2) This introduces a slow-path to the existing CSA code (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-regexp-gen.cc;l\u003d1014?q\u003dRegExpBuiltinsAssembler::FlagsGetter) and we must be 100% certain they stay in sync. Make sure your tests compares the values against Regexp.prototype.flags https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp/flags\n\n\nIdeally we would create a runtime function (example https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-regexp.cc;l\u003d2000?q\u003druntime-regex) and use CodeStubAssembler::GotoIfForceSlowPath in the CSA version so the fuzzer can compare the two versions as well.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 56
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "446d76af_41b54e95",
         "filename": "src/objects/js-regexp.cc",
         "patchSetId": 1
@@ -66,6 +89,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4fd67308_6279fb83",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T08:35:14Z",
+      "side": 1,
+      "message": "Future performance note: We should directly serialize a char-buffer here instead of allocating a v8 String and then immediately serialize it.",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 442,
+        "endChar": 65
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1889be28_3bc305af",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 1
@@ -89,6 +135,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bf8a7d5_94985fde",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T08:35:14Z",
+      "side": 1,
+      "message": "The message here is ok, I guess we want the \"Malformed Regexp\" further down.",
+      "parentUuid": "1889be28_3bc305af",
+      "range": {
+        "startLine": 956,
+        "startChar": 29,
+        "endLine": 956,
+        "endChar": 44
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac3e120_d057d2c6",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T08:35:14Z",
+      "side": 1,
+      "message": "We should probably follow the Throw() pattern here as well instead of just hard-crashing.",
+      "range": {
+        "startLine": 959,
+        "startChar": 54,
+        "endLine": 959,
+        "endChar": 69
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d5e2755_1ac8be19",
         "filename": "src/web-snapshot/web-snapshot.h",
         "patchSetId": 1
@@ -105,6 +198,29 @@
         "startChar": 4,
         "endLine": 51,
         "endChar": 11
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fbd460_ed9f8e54",
+        "filename": "test/cctest/test-web-snapshots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T08:35:14Z",
+      "side": 1,
+      "message": "I suggest adding also the extreme cases:\n- no flags\n- all possible flags",
+      "range": {
+        "startLine": 233,
+        "startChar": 45,
+        "endLine": 233,
+        "endChar": 59
       },
       "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
