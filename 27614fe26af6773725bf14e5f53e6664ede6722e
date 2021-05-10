@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9626f7_66ebed4a",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:28:38Z",
+      "side": 1,
+      "message": "you mean a separate field?\n\nMaybe we should move this to lower-bits of the bitfield, so we can just read a the byte value in many cases.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "27614fe26af6773725bf14e5f53e6664ede6722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
