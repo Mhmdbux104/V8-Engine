@@ -39,6 +39,30 @@
       },
       "revId": "1468f7e8c663b5294150ce81537ef5f1b5418cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7f876e_681b43ca",
+        "filename": "src/common/external-pointer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T09:24:25Z",
+      "side": 1,
+      "message": "Oh thanks! Yeah I only did a release build locally, so it didn\u0027t catch this...\n\nThere is a bot now running with V8_HEAP_SANDBOX enabled: https://bugs.chromium.org/p/v8/issues/detail?id\u003d11694 but I don\u0027t think it runs as part of CQ",
+      "parentUuid": "e1912779_a68dd595",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "1468f7e8c663b5294150ce81537ef5f1b5418cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
