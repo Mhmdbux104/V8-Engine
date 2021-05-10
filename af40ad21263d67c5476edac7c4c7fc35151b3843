@@ -3,6 +3,154 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2534428_e90f3547",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3890,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "We need to compare the actual JSArray length (AccessBuilder::ForJSArrayLength), not the elements length (which could be larger).",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55a9642_640f50c3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3902,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "This comment and the one in 3917 are out-of-date.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4908f69b_f0ccec94",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3922,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "Please move into the branches.",
+      "range": {
+        "startLine": 3922,
+        "startChar": 15,
+        "endLine": 3922,
+        "endChar": 28
+      },
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd7e7fc_e1d91210",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3936,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "The FooRef classes are an abstraction that we use when accessing the JS heap from a background thread. Please work with them, not the underlying handles. Here that means not calling object(). You can use the boilerplate() method on AllocationSiteRef.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6c89bc_c1b1519a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "The cast below already does a SLOW_DCHECK for that.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f927f1c0_d8bf6014",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "Like I said, MapInference doesn\u0027t know about JSCreateLiteralArray.\n\nInstead of using MapInference you should directly take the map from the boilerplate object.",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b70882d0_354eb20f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "Directly check supports_fast_array_iteration() on the boilerplate array map.",
+      "range": {
+        "startLine": 3963,
+        "startChar": 9,
+        "endLine": 3963,
+        "endChar": 39
+      },
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "238f863d_cf84b1e0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4016,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T07:49:24Z",
+      "side": 1,
+      "message": "This sounds odd given that we\u0027re looking at [].",
+      "revId": "af40ad21263d67c5476edac7c4c7fc35151b3843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "755ce0e4_d0231821",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 21
