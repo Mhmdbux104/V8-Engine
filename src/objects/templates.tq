@@ -35,6 +35,14 @@ bitfield struct FunctionTemplateInfoFlags extends uint31 {
   remove_prototype: bool: 1 bit;
   accept_any_receiver: bool: 1 bit;
   published: bool: 1 bit;
+  // TODO(gsathya): Instance type checks might be faster if this was part of the
+  // FunctionTemplateInfo itself.
+  instance_type: uint8: 8 bit;
+  // Allowed receiver ranges are used for instance type checking to check
+  // whether the receiver calling the associated JSFunction is a compatible
+  // receiver.
+  allowed_receiver_range_start: uint8: 8 bit;
+  allowed_receiver_range_end: uint8: 8 bit;
 }
 
 @generateCppClass
