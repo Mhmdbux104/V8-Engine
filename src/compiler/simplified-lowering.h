@@ -53,14 +53,19 @@ class V8_EXPORT_PRIVATE SimplifiedLowering final {
   void DoUnsigned32ToUint8Clamped(Node* node);
 
  private:
-  // The purpose of this nested class is to hide method
-  // v8::internal::compiler::NodeProperties::ChangeOp which should not be
-  // directly used by code in SimplifiedLowering.
-  // SimplifiedLowering code should call SimplifiedLowering::ChangeOp instead,
-  // in order to notify the changes to ObserveNodeManager and support the
-  // %ObserveNode intrinsic.
+  // The purpose of this nested class is to hide some methods of NodeProperties
+  // that must not be used directly in RepresentationSelector and
+  // SimplifiedLowering:
+  // * NodeProperties::ChangeOp: Call SimplifiedLowering::ChangeOp instead
+  //   to notify the changes to a registered ObserveNodeManager and support the
+  //   %ObserveNode intrinsic.
+  // * NodeProperties::GetType: Call RepresentationSelector::TypeOf instead to
+  //   get a node's current type during simplified lowering (including
+  //   restriction type). Use RepresentationSelector::GetUpperBound if you need
+  //   a node's static type as computed by the typer.
   class NodeProperties : public compiler::NodeProperties {
-    static void ChangeOp(Node* node, const Operator* new_op) { UNREACHABLE(); }
+    static void ChangeOp(Node* node, const Operator* new_op);
+    static void GetType(Node* node);
   };
   void ChangeOp(Node* node, const Operator* new_op);
 
