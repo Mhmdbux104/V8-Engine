@@ -1335,7 +1335,7 @@ TEST(TickLinesBaseline) { TickLines(false); }
 
 TEST(TickLinesOptimized) { TickLines(true); }
 
-static const char* call_function_test_source =
+static const char* call_function_test_sourcee =
     "%NeverOptimizeFunction(bar);\n"
     "%NeverOptimizeFunction(start);\n"
     "function bar(n) {\n"
@@ -1372,7 +1372,7 @@ TEST(FunctionCallSample) {
   // extensions.
   CcTest::CollectAllGarbage();
 
-  CompileRun(call_function_test_source);
+  CompileRun(call_function_test_sourcee);
   v8::Local<v8::Function> function = GetFunction(env.local(), "start");
 
   ProfilerHelper helper(env.local());
