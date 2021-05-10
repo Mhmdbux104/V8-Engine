@@ -79,7 +79,7 @@ async function checkValidSkipLists(scriptId) {
   InspectorTest.log('Test: Stepping over with skip list');
   skipList = [
     createLocationRange(scriptId, loop_body_start_offset, if_statement_offset),
-    createLocationRange(scriptId, call_function_offset, loop_body_end_offset)
+    createLocationRange(scriptId, InvokeType::kCall_offset, loop_body_end_offset)
   ];
   await stepThroughOneLoopIteration(skipList, 'stepOver');
 
