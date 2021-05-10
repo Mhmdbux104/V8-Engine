@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f04c3e2a_68a67080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-10T14:50:25Z",
+      "side": 1,
+      "message": "As we discussed, I have changed the histogram to have three buckets, which I verified locally to work with Chromium. Clemens, does that look good to you?",
+      "revId": "915d1423e782a61385394eedb356dc4d63897780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
