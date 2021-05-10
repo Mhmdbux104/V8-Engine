@@ -33,6 +33,23 @@
       "message": "LGTM.\n\nI\u0027ll land this for you; we can address any future updates/enhancements in follow-ups.",
       "revId": "354b2c2f33e80a3b35c65f8f51eaf0669ee7ac02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a05bada_dea8e12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-10T16:45:32Z",
+      "side": 1,
+      "message": "Great!\nThanks for reviewing this patch!",
+      "revId": "354b2c2f33e80a3b35c65f8f51eaf0669ee7ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

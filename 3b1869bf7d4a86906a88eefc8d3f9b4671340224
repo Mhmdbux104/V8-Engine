@@ -476,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3dcd36_075d1436",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1502931
+      },
+      "writtenOn": "2021-05-10T16:45:32Z",
+      "side": 1,
+      "message": "These checks were suggested by a firefox developer. I agree that checking for existence is not easy and with little benefit, but the ordering requirement can indeed be useful.\nI thought about using an array, but as an initial implementation I preferred the simpler way with an unordered_map. I tried to encapsulate the implementation so hopefully changing it will be easy if necessary.",
+      "parentUuid": "f9feea1f_cb55f16f",
+      "range": {
+        "startLine": 1236,
+        "startChar": 37,
+        "endLine": 1236,
+        "endChar": 43
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "597fc478_b45666c9",
