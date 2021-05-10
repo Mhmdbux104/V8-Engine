@@ -22,6 +22,30 @@
       },
       "revId": "27614fe26af6773725bf14e5f53e6664ede6722e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bc17170_5ee1610c",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:52:29Z",
+      "side": 1,
+      "message": "yes, move all 8-bit values to the beginning, which makes them all byte-aligned.",
+      "parentUuid": "9e9626f7_66ebed4a",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 32
+      },
+      "revId": "27614fe26af6773725bf14e5f53e6664ede6722e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
