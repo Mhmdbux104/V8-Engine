@@ -56,6 +56,30 @@
       },
       "revId": "0a072ab865a8391e54cd73b68b63e200dab43678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56adb408_76af55fb",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-10T17:25:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0732851d_b7676105",
+      "range": {
+        "startLine": 283,
+        "startChar": 18,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "0a072ab865a8391e54cd73b68b63e200dab43678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
