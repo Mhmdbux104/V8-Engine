@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0ce6b2_b91fa7be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T15:38:50Z",
+      "side": 1,
+      "message": "Remove the handle-taking ObjectRef constructor in favor of (Try)MakeRef as bottleneck.",
+      "revId": "02c6f92dbfc8a7013ce912fcfe491077d259fb80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
