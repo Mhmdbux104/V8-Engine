@@ -16,6 +16,24 @@
       "message": "Let\u0027s also remove the corresponding code in JSObjectData::SerializeRecursiveAsBoilerplate.",
       "revId": "7325fe8958ac9796304cd9543f16bd0ca3198582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d9d848_c506a776",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T12:39:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c0914539_3ade1949",
+      "revId": "7325fe8958ac9796304cd9543f16bd0ca3198582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
