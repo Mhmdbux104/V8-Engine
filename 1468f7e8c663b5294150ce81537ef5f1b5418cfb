@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "1468f7e8c663b5294150ce81537ef5f1b5418cfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1912779_a68dd595",
+        "filename": "src/common/external-pointer-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T09:08:26Z",
+      "side": 1,
+      "message": "Typo: ...Mask\n\nDo we actually have any bots running with V8_HEAP_SANDBOX?",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "1468f7e8c663b5294150ce81537ef5f1b5418cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
