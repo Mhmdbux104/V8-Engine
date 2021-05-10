@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "435c149a_c914de2e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T10:31:54Z",
+      "side": 1,
+      "message": "Is there a related bug?",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a1ab3095_ffc04f91",
@@ -31,6 +48,41 @@
       "writtenOn": "2021-05-07T10:45:21Z",
       "side": 1,
       "message": "Thanks, LGTM!",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49cf1ed1_3cc67fcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T10:31:54Z",
+      "side": 1,
+      "message": "While the current CL looks okay, I\u0027d like to understand why a second flag is needed. Would it make sense to simply reuse --turbo-allocation-folding for the CSA part too?",
+      "parentUuid": "a1ab3095_ffc04f91",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02ca66b_844548a0",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T10:31:54Z",
+      "side": 1,
+      "message": "You could nicely reflect this in flag-definitions.h by making --turbo-allocation-folding read-only if v8_enable_allocation_folding is unset.",
       "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
