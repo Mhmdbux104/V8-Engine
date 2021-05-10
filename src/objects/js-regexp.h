@@ -90,6 +90,8 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static Flags FlagsFromString(Isolate* isolate, Handle<String> flags,
                                bool* success);
 
+  static Handle<String> StringFromFlags(Isolate* isolate, Flags flags);
+
   bool CanTierUp();
   bool MarkedForTierUp();
   void ResetLastTierUpTick();
