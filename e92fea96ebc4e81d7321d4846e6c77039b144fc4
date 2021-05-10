@@ -159,6 +159,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef6e5d76_9b6348a2",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T09:15:24Z",
+      "side": 1,
+      "message": "Ah, right, I was confused. Oops, missed the ToHandleChecked below, def we need to handle that error too.",
+      "parentUuid": "5bf8a7d5_94985fde",
+      "range": {
+        "startLine": 956,
+        "startChar": 29,
+        "endLine": 956,
+        "endChar": 44
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dac3e120_d057d2c6",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 1
