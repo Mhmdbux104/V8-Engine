@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e3b0b06_7847107a",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-05-10T13:11:14Z",
+      "side": 1,
+      "message": "I think it would not be a critical attack vector if we disable it here. CFI is already largely disabled in V8 because of JITted code, and we don\u0027t have a good solution for that yet. Also, eventually we should have hardware-assisted CFI, which would make it much harder to turn this into a ROP gadget already.\nThat being said solution A looks promising. The fact that this doesn\u0027t have an equivalent in other compilers should not be a problem: official releases are built with clang, and we don\u0027t have CFI for other compilers on Linux AFAIK.\nThis is a new issue to me, though, I don\u0027t know if there are any alternatives, or if there are downsides to using this \"-fsanitize-cfi-cross-dso\" flag.",
+      "parentUuid": "06fd0063_d8185503",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d66404a7_3c83b965",
         "filename": "src/wasm/memory-protection-key.cc",
         "patchSetId": 2
