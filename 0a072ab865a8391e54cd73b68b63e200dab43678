@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "0a072ab865a8391e54cd73b68b63e200dab43678",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b2a61_5f84c9b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-10T14:18:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0a072ab865a8391e54cd73b68b63e200dab43678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0732851d_b7676105",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-10T14:18:12Z",
+      "side": 1,
+      "message": "It\u0027s a bit scary that this one is not covered by any of the larger scopes.",
+      "range": {
+        "startLine": 283,
+        "startChar": 18,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "0a072ab865a8391e54cd73b68b63e200dab43678",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
