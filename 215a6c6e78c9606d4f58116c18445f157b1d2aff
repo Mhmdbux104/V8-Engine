@@ -16,6 +16,24 @@
       "message": "I had made these intentially CHECKs (see https://chromium-review.googlesource.com/c/v8/v8/+/1813019) in order to protect against bugs similar to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1003286 (which was later found to be exploitable after all).\n\nThese CHECKs offer a strong guarantee. Is the performance gain worth losing that?",
       "revId": "215a6c6e78c9606d4f58116c18445f157b1d2aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e42a1e_3908b68f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-10T15:03:13Z",
+      "side": 1,
+      "message": "Sorry didn\u0027t realize this had been done intentionally. (I guess you mean https://chromium-review.googlesource.com/c/v8/v8/+/1948714 as the CL you added these?).\n\nThey are quite a performance overhead due to the need to check InputCount which is rather complexly encoded, and both of these functions being super hot. Overall it was about 1% of optimize time in realworld code, which sees a fair bit for checks. I\u0027m open to reverting this if it doesn\u0027t feel safe to you, but I wonder if there would be any cheaper way to provide these guarantees in release mode?",
+      "parentUuid": "8441cae3_eba78868",
+      "revId": "215a6c6e78c9606d4f58116c18445f157b1d2aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
