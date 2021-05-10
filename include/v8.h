@@ -8606,7 +8606,7 @@ class V8_EXPORT Isolate {
    *
    * V8::Initialize() must have run prior to this.
    */
-  static Isolate* Allocate();
+  static Isolate* Allocate(bool is_shared = false);
 
   /**
    * Initialize an Isolate previously allocated by Isolate::Allocate().
@@ -8623,6 +8623,7 @@ class V8_EXPORT Isolate {
    * V8::Initialize() must have run prior to this.
    */
   static Isolate* New(const CreateParams& params);
+  static Isolate* NewShared(const CreateParams& params);
 
   /**
    * Returns the entered isolate for the current thread or NULL in

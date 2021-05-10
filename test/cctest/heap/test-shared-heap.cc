@@ -57,10 +57,8 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedOldSpace) {
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = allocator.get();
-  v8::Isolate* shared_isolate = v8::Isolate::New(create_params);
-
+  v8::Isolate* shared_isolate = v8::Isolate::NewShared(create_params);
   Isolate* i_shared_isolate = reinterpret_cast<Isolate*>(shared_isolate);
-  i_shared_isolate->UseAsSharedIsolate();
 
   std::vector<std::unique_ptr<SharedSpaceAllocationThread>> threads;
   const int kThreads = 4;
@@ -76,6 +74,19 @@ UNINITIALIZED_TEST(ConcurrentAllocationInSharedOldSpace) {
     thread->Join();
   }
 
+  shared_isolate->Dispose();
+}
+
+UNINITIALIZED_TEST(SharedCollection) {
+  std::unique_ptr<v8::ArrayBuffer::Allocator> allocator(
+      v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+
+  v8::Isolate::CreateParams create_params;
+  create_params.array_buffer_allocator = allocator.get();
+  v8::Isolate* shared_isolate = v8::Isolate::NewShared(create_params);
+  Isolate* i_shared_isolate = reinterpret_cast<Isolate*>(shared_isolate);
+
+  CcTest::CollectGarbage(OLD_SPACE, i_shared_isolate);
   shared_isolate->Dispose();
 }
 

@@ -8216,8 +8216,8 @@ Isolate* Isolate::GetCurrent() {
 }
 
 // static
-Isolate* Isolate::Allocate() {
-  return reinterpret_cast<Isolate*>(i::Isolate::New());
+Isolate* Isolate::Allocate(bool is_shared) {
+  return reinterpret_cast<Isolate*>(i::Isolate::New(is_shared));
 }
 
 Isolate::CreateParams::CreateParams() = default;
@@ -8318,6 +8318,12 @@ void Isolate::Initialize(Isolate* isolate,
 
 Isolate* Isolate::New(const Isolate::CreateParams& params) {
   Isolate* isolate = Allocate();
+  Initialize(isolate, params);
+  return isolate;
+}
+
+Isolate* Isolate::NewShared(const Isolate::CreateParams& params) {
+  Isolate* isolate = Allocate(true);
   Initialize(isolate, params);
   return isolate;
 }
