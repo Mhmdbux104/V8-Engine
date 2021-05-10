@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4d1330_1e26636e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4098,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T13:40:14Z",
+      "side": 0,
+      "message": "In the situations where these now failed, do we do a path-change that we didn\u0027t do before? Is that path-change harmless (taking into account not only the restriction type change but also the other factors)?",
+      "revId": "c9e82887bd8ec0f561a1e9a34d9fce209e12376d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
