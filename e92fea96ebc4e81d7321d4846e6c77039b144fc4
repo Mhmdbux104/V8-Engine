@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "105c8f60_4f21a511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T07:17:12Z",
+      "side": 1,
+      "message": "lgtm with comments, pls wait for review from cbruni@ too",
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446d76af_41b54e95",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T07:17:12Z",
+      "side": 1,
+      "message": "Minor coding style suggestion: you could do directly\n\"return isolate-\u003efactory()-\u003eNewStringFromAsciiChecked(...);\"",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 16
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80eb64d_85f12b02",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T07:17:12Z",
+      "side": 1,
+      "message": "It\u0027s not really malformed, the map is just fine. Maybe: \"RegExp with added properties not supported\" or \"Unsupported RegExp map\" or something along those lines.",
+      "range": {
+        "startLine": 436,
+        "startChar": 29,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1889be28_3bc305af",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T07:17:12Z",
+      "side": 1,
+      "message": "Could it also be that the pattern is malformed? Maybe just \"Malformed RegExp\"",
+      "range": {
+        "startLine": 956,
+        "startChar": 29,
+        "endLine": 956,
+        "endChar": 44
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5e2755_1ac8be19",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T07:17:12Z",
+      "side": 1,
+      "message": "People will hate us less if it\u0027s is REGEXP, imo ;)",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
