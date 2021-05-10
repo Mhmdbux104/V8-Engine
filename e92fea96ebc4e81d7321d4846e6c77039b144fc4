@@ -178,6 +178,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5178a99b_ca4fb748",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-10T09:52:08Z",
+      "side": 1,
+      "message": "The deduplication currently works based on the Strings, so that part would need redesign too. The serializing part efficiency is not that critical, as this likely won\u0027t be the actual tool people use for serializing (I hope).",
+      "parentUuid": "4fd67308_6279fb83",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 442,
+        "endChar": 65
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1889be28_3bc305af",
         "filename": "src/web-snapshot/web-snapshot.cc",
         "patchSetId": 1
