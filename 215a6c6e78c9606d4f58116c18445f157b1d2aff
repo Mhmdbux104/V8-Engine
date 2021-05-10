@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8441cae3_eba78868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T08:20:40Z",
+      "side": 1,
+      "message": "I had made these intentially CHECKs (see https://chromium-review.googlesource.com/c/v8/v8/+/1813019) in order to protect against bugs similar to https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1003286 (which was later found to be exploitable after all).\n\nThese CHECKs offer a strong guarantee. Is the performance gain worth losing that?",
+      "revId": "215a6c6e78c9606d4f58116c18445f157b1d2aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
