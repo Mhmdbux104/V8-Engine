@@ -16,6 +16,24 @@
       "message": "LGTM, thanks for noticing that!",
       "revId": "450896b026176a827ece6d9d769620641b70288b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ba55c3_518ad506",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-10T11:25:05Z",
+      "side": 1,
+      "message": "No issues at all.",
+      "parentUuid": "b6886cae_1cde1c55",
+      "revId": "450896b026176a827ece6d9d769620641b70288b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
