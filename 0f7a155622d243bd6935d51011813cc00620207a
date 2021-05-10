@@ -16,6 +16,23 @@
       "message": "Dominik PTAL",
       "revId": "0f7a155622d243bd6935d51011813cc00620207a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df0b0c3_33184bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-10T11:15:06Z",
+      "side": 1,
+      "message": "Thanks, LGTM",
+      "revId": "0f7a155622d243bd6935d51011813cc00620207a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
