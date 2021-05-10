@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "267b5625_0d9eb661",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-10T09:38:16Z",
+      "side": 1,
+      "message": "Thanks! I addressed the comments.",
+      "parentUuid": "105c8f60_4f21a511",
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07abebc2_899560c3",
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf74e28_79b70eef",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-10T09:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446d76af_41b54e95",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 16
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80eb64d_85f12b02",
@@ -77,6 +119,30 @@
       "writtenOn": "2021-05-10T07:17:12Z",
       "side": 1,
       "message": "It\u0027s not really malformed, the map is just fine. Maybe: \"RegExp with added properties not supported\" or \"Unsupported RegExp map\" or something along those lines.",
+      "range": {
+        "startLine": 436,
+        "startChar": 29,
+        "endLine": 436,
+        "endChar": 38
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a00ac8_e8c8670a",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-10T09:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80eb64d_85f12b02",
       "range": {
         "startLine": 436,
         "startChar": 29,
@@ -181,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74857816_e7cde019",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-10T09:38:16Z",
+      "side": 1,
+      "message": "I am resolving this comment, since there\u0027s a separate comment for handling the `ToHandleChecked()`.",
+      "parentUuid": "ef6e5d76_9b6348a2",
+      "range": {
+        "startLine": 956,
+        "startChar": 29,
+        "endLine": 956,
+        "endChar": 44
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac3e120_d057d2c6",
@@ -217,6 +307,30 @@
       "writtenOn": "2021-05-10T07:17:12Z",
       "side": 1,
       "message": "People will hate us less if it\u0027s is REGEXP, imo ;)",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 11
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d5bcd59_825fe434",
+        "filename": "src/web-snapshot/web-snapshot.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-10T09:38:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5e2755_1ac8be19",
       "range": {
         "startLine": 51,
         "startChar": 4,
