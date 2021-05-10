@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf18dc8_92ea6a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-10T08:08:04Z",
+      "side": 1,
+      "message": "Thanks for the reviews!\n\n@Paolo I see you don\u0027t have a committer status yet, should I submit this CL?",
+      "revId": "18e11122bd9c9ae68deae6f0c2e1d7299aedaf8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
