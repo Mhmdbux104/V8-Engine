@@ -154,6 +154,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5a6b7a_82212087",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:30:16Z",
+      "side": 1,
+      "message": "Ok, I saw how this is being used in the follow-up. LGTM then.",
+      "parentUuid": "70a1b123_a2f439bb",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357c12b3_d47d6417",
