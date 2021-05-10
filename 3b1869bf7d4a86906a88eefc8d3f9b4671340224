@@ -240,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd80fec2_dcb60c3b",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-10T16:22:06Z",
+      "side": 1,
+      "message": "Ack, fine for now.",
+      "parentUuid": "0341067f_0cca1bb1",
+      "range": {
+        "startLine": 119,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc58b73e_9a817895",
@@ -418,6 +442,30 @@
       "side": 1,
       "message": "It was intentional, since  the exact requirements were still up for debate.\n\n\nI added the check on ordering and uniqueness, but I am not sure how to check for the existence of the actual branch instruction.",
       "parentUuid": "9622206b_f415781f",
+      "range": {
+        "startLine": 1236,
+        "startChar": 37,
+        "endLine": 1236,
+        "endChar": 43
+      },
+      "revId": "3b1869bf7d4a86906a88eefc8d3f9b4671340224",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9feea1f_cb55f16f",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-10T16:22:06Z",
+      "side": 1,
+      "message": "OK.\nThe fact that it\u0027s difficult for an engine to check that a branch instruction exists is important feedback for the proposal -- maybe it shouldn\u0027t have that requirement?\nI suppose if you did want to enforce it, you\u0027d have to integrate that check into compilation: introduce some mechanism to ensure that when compilation is finished, all hints have been consumed (e.g. by clearing them out as they\u0027re being used, or by keeping an additional list/map/set/whatever). But that\u0027s just extra work for no benefit, so I\u0027d be inclined to _not_ do that.\n\nIn fact, given how this implementation works, maybe even the order requirement is unnecessary... OTOH it remains to be investigated whether relying on that could be beneficial. E.g. you could store the hints in a simple array (instead of an std::unordered_map) and have the compiler skip forward in that array to find the next annotated instruction. Maybe that would save time and/or memory; hard to say without trying it. Long story short, it seems reasonable to keep the ordering requirement.",
+      "parentUuid": "0dc202fe_4dec94f2",
       "range": {
         "startLine": 1236,
         "startChar": 37,

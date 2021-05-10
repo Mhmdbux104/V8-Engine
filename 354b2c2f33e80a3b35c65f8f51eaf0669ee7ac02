@@ -16,6 +16,23 @@
       "message": "I just realized that all my replies in the past days were drafts...\n\nAnyway, there are a couple of open questions as you can see in my replies.",
       "revId": "354b2c2f33e80a3b35c65f8f51eaf0669ee7ac02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823aaa07_55d2767f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-10T16:22:06Z",
+      "side": 1,
+      "message": "LGTM.\n\nI\u0027ll land this for you; we can address any future updates/enhancements in follow-ups.",
+      "revId": "354b2c2f33e80a3b35c65f8f51eaf0669ee7ac02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
