@@ -95,6 +95,7 @@ class FunctionTemplateInfo
 
   DECL_RARE_ACCESSORS(c_function, CFunction, Object)
   DECL_RARE_ACCESSORS(c_signature, CSignature, Object)
+
 #undef DECL_RARE_ACCESSORS
 
   // Begin flag bits ---------------------
@@ -119,6 +120,10 @@ class FunctionTemplateInfo
   // SharedFunctionInfo or an accessor), because TF relies on immutability to
   // safely read concurrently.
   DECL_BOOLEAN_ACCESSORS(published)
+
+  DECL_PRIMITIVE_ACCESSORS(instance_type, uint8_t)
+  DECL_PRIMITIVE_ACCESSORS(allowed_receiver_range_start, uint8_t)
+  DECL_PRIMITIVE_ACCESSORS(allowed_receiver_range_end, uint8_t)
   // End flag bits ---------------------
 
   // Dispatched behavior.
