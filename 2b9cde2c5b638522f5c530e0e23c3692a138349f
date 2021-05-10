@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52776bf7_62da9ee9",
+        "filename": "src/common/external-pointer-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T08:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b26c18e_6e7df182",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51a04479_006fa9ec",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-05-10T06:16:46Z",
       "side": 1,
       "message": "Nit: avoid naming raw objects\n\nauto context \u003d Handle\u003cNativeContext\u003e::cast(obj);\ncontext-\u003eAllocateExternalPointerEntries(isolate());",
+      "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6204c466_f0b3dc94",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T08:46:57Z",
+      "side": 1,
+      "message": "Ah yes, thanks. I went with `Handle\u003cNativeContext\u003e context \u003d ` now to better match the surrounding code.",
+      "parentUuid": "51a04479_006fa9ec",
       "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
