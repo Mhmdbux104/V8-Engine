@@ -470,7 +470,8 @@ class RuntimeCallTimer final {
   V(StringLengthGetter)                        \
   V(TestCounter1)                              \
   V(TestCounter2)                              \
-  V(TestCounter3)
+  V(TestCounter3)                              \
+  V(WebSnapshotDeserialize)
 
 #define FOR_EACH_HANDLER_COUNTER(V)               \
   V(KeyedLoadIC_KeyedLoadSloppyArgumentsStub)     \

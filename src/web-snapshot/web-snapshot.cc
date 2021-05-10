@@ -65,6 +65,9 @@ bool WebSnapshotSerializer::TakeSnapshot(
   }
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   for (const std::string& export_name : exports) {
+    if (export_name.length() == 0) {
+      continue;
+    }
     v8::ScriptCompiler::Source source(
         v8::String::NewFromUtf8(v8_isolate, export_name.c_str(),
                                 NewStringType::kNormal,
@@ -461,13 +464,13 @@ void WebSnapshotDeserializer::Throw(const char* message) {
 
 bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
                                              size_t buffer_size) {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize);
   if (deserialized_) {
     Throw("Web snapshot: Can't reuse WebSnapshotDeserializer");
     return false;
   }
   deserialized_ = true;
 
-  // TODO(v8:11525): Add RuntimeCallStats.
   base::ElapsedTimer timer;
   if (FLAG_trace_web_snapshot) {
     timer.Start();
