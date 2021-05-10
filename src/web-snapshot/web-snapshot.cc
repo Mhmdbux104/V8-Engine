@@ -65,6 +65,9 @@ bool WebSnapshotSerializer::TakeSnapshot(
   }
   v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate_);
   for (const std::string& export_name : exports) {
+    if (export_name.length() == 0) {
+      continue;
+    }
     v8::ScriptCompiler::Source source(
         v8::String::NewFromUtf8(v8_isolate, export_name.c_str(),
                                 NewStringType::kNormal,
@@ -461,13 +464,13 @@ void WebSnapshotDeserializer::Throw(const char* message) {
 
 bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
                                              size_t buffer_size) {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize);
   if (deserialized_) {
     Throw("Web snapshot: Can't reuse WebSnapshotDeserializer");
     return false;
   }
   deserialized_ = true;
 
-  // TODO(v8:11525): Add RuntimeCallStats.
   base::ElapsedTimer timer;
   if (FLAG_trace_web_snapshot) {
     timer.Start();
@@ -496,6 +499,7 @@ bool WebSnapshotDeserializer::UseWebSnapshot(const uint8_t* data,
 }
 
 void WebSnapshotDeserializer::DeserializeStrings() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Strings);
   if (!deserializer_->ReadUint32(&string_count_) ||
       string_count_ > kMaxItemCount) {
     Throw("Web snapshot: Malformed string table");
@@ -532,6 +536,7 @@ Handle<String> WebSnapshotDeserializer::ReadString(bool internalize) {
 }
 
 void WebSnapshotDeserializer::DeserializeMaps() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Maps);
   if (!deserializer_->ReadUint32(&map_count_) || map_count_ > kMaxItemCount) {
     Throw("Web snapshot: Malformed shape table");
     return;
@@ -573,6 +578,7 @@ void WebSnapshotDeserializer::DeserializeMaps() {
 }
 
 void WebSnapshotDeserializer::DeserializeContexts() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Contexts);
   if (!deserializer_->ReadUint32(&context_count_) ||
       context_count_ > kMaxItemCount) {
     Throw("Web snapshot: Malformed context table");
@@ -684,6 +690,7 @@ Handle<ScopeInfo> WebSnapshotDeserializer::CreateScopeInfo(
 }
 
 void WebSnapshotDeserializer::DeserializeFunctions() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Functions);
   if (!deserializer_->ReadUint32(&function_count_) ||
       function_count_ > kMaxItemCount) {
     Throw("Web snapshot: Malformed function table");
@@ -775,6 +782,7 @@ void WebSnapshotDeserializer::DeserializeFunctions() {
 }
 
 void WebSnapshotDeserializer::DeserializeObjects() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Objects);
   if (!deserializer_->ReadUint32(&object_count_) ||
       object_count_ > kMaxItemCount) {
     Throw("Web snapshot: Malformed objects table");
@@ -820,6 +828,7 @@ void WebSnapshotDeserializer::DeserializeObjects() {
 }
 
 void WebSnapshotDeserializer::DeserializeExports() {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kWebSnapshotDeserialize_Exports);
   uint32_t count;
   if (!deserializer_->ReadUint32(&count) || count > kMaxItemCount) {
     Throw("Web snapshot: Malformed export table");
