@@ -2016,6 +2016,9 @@ void TurboAssembler::MultiPopFPU(RegList regs) {
 }
 
 void TurboAssembler::MultiPushMSA(RegList regs) {
+  CpuFeatureScope msa_scope(this, MIPS_SIMD,
+                            CpuFeatureScope::CheckPolicy::kDontCheckSupported);
+
   int16_t num_to_push = base::bits::CountPopulation(regs);
   int16_t stack_offset = num_to_push * kSimd128Size;
 
@@ -2029,6 +2032,9 @@ void TurboAssembler::MultiPushMSA(RegList regs) {
 }
 
 void TurboAssembler::MultiPopMSA(RegList regs) {
+  CpuFeatureScope msa_scope(this, MIPS_SIMD,
+                            CpuFeatureScope::CheckPolicy::kDontCheckSupported);
+
   int16_t stack_offset = 0;
 
   for (int16_t i = 0; i < kNumRegisters; i++) {
