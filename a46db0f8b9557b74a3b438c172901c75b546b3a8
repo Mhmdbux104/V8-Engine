@@ -16,6 +16,23 @@
       "message": "Hi Ulan, thanks for the review! I\u0027ve fixed your comments.",
       "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06ce37a_02310c55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-10T09:59:39Z",
+      "side": 1,
+      "message": "Looks good from my side. Deferring the review to Jakob and Dominik since I am OOO this week.",
+      "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
