@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f081f684_245607f1",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-10T21:43:43Z",
+      "side": 1,
+      "message": "I still don\u0027t have tests explicitly exercising both generic paths, reminding myself to write some in the next patchset.",
+      "parentUuid": "00d8142a_6f852515",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8bf9a9d_6ad6d523",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 3
@@ -153,6 +171,24 @@
       "side": 1,
       "message": "Double-checking, the difference you mean is just which builtin call we ultimately lower to, right?",
       "parentUuid": "7cd222bb_5ce3bd00",
+      "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfebe3c2_15c7700c",
+        "filename": "src/compiler/js-operator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-10T21:43:43Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "30e490a1_fd527b2f",
       "revId": "ebacffeebd097e551edb7f129e4aef081f005574",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

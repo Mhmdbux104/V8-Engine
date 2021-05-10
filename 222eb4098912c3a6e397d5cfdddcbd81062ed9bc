@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f43aaf1_deb7cdb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-10T21:43:43Z",
+      "side": 1,
+      "message": "Sorry this took a bit longer than expected. This next iteration definitely does get lowered in native context specialization under some conditions --- I\u0027ve also addressed most (if not all) of the other comments. (I have run the test suite locally and passed, but doing another dry run just in case it ends up running more tests, or there\u0027s a DCHECK that wouldn\u0027t have triggered)\n\nPlease take another look when you have the chance",
+      "revId": "222eb4098912c3a6e397d5cfdddcbd81062ed9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2bc56c8_1cc67e80",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-10T21:43:43Z",
+      "side": 1,
+      "message": "Reverted these changes as CodeFactory::StoreOwnIC{InOptimizedCode} now both reference the correct new builtins.",
+      "revId": "222eb4098912c3a6e397d5cfdddcbd81062ed9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
