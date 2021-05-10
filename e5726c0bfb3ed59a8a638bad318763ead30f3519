@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfb335c5_36677367",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-10T11:11:37Z",
+      "side": 1,
+      "message": "Good question. We added a new flag since we thought turbo_allocation_folding might still be useful for e.g. the compiler team. I see now that Hannes introduced that flag, so maybe having only one flag (set at build-time) is okay as well. Wdyt?\n\n(I would still rename that flag to allocation_folding, since it\u0027s now also used in non-Turbofan code)",
+      "parentUuid": "49cf1ed1_3cc67fcb",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b02ca66b_844548a0",
         "filename": "BUILD.gn",
         "patchSetId": 5
