@@ -381,7 +381,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                 MemoryChunk::kPointersToHereAreInterestingMask, zero, &exit,
                 Label::kNear);
   leaq(scratch, dst_op);
-  CallRecordWriteStub(dst_addr, scratch, EMIT_REMEMBERED_SET, kSaveFPRegs,
+  CallRecordWriteStub(dst_addr, scratch, EMIT_REMEMBERED_SET, SaveFPReg::kYes,
                       wasm::WasmCode::kRecordWrite);
   bind(&exit);
 }

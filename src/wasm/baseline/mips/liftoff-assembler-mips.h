@@ -485,7 +485,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   CheckPageFlag(src.gp(), scratch,
                 MemoryChunk::kPointersToHereAreInterestingMask, eq, &exit);
   Addu(scratch, dst_op.rm(), dst_op.offset());
-  CallRecordWriteStub(dst_addr, scratch, EMIT_REMEMBERED_SET, kSaveFPRegs,
+  CallRecordWriteStub(dst_addr, scratch, EMIT_REMEMBERED_SET, SaveFPReg::kYes,
                       wasm::WasmCode::kRecordWrite);
   bind(&exit);
 }

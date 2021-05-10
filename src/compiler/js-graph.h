@@ -39,8 +39,8 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
 
   // CEntryStubs are cached depending on the result size and other flags.
   Node* CEntryStubConstant(int result_size,
-                           SaveFPRegsMode save_doubles = kDontSaveFPRegs,
-                           ArgvMode argv_mode = kArgvOnStack,
+                           SaveFPRegsMode save_doubles = SaveFPReg::kNo,
+                           ArgvMode argv_mode = ArgvMode::kStack,
                            bool builtin_exit_frame = false);
 
   // Used for padding frames. (alias: the hole)

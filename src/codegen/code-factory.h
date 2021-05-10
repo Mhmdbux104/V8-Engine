@@ -29,8 +29,8 @@ class V8_EXPORT_PRIVATE CodeFactory final {
   static Handle<Code> RuntimeCEntry(Isolate* isolate, int result_size = 1);
 
   static Handle<Code> CEntry(Isolate* isolate, int result_size = 1,
-                             SaveFPRegsMode save_doubles = kDontSaveFPRegs,
-                             ArgvMode argv_mode = kArgvOnStack,
+                             SaveFPRegsMode save_doubles = SaveFPReg::kNo,
+                             ArgvMode argv_mode = ArgvMode::kStack,
                              bool builtin_exit_frame = false);
 
   // Initial states for ICs.

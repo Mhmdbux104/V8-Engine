@@ -1542,7 +1542,7 @@ void ReduceBuiltin(JSGraph* jsgraph, Node* node, int builtin_index, int arity,
   DCHECK(Builtins::IsCpp(builtin_index));
   const bool has_builtin_exit_frame = true;
 
-  Node* stub = jsgraph->CEntryStubConstant(1, kDontSaveFPRegs, kArgvOnStack,
+  Node* stub = jsgraph->CEntryStubConstant(1, SaveFPReg::kNo, ArgvMode::kStack,
                                            has_builtin_exit_frame);
   node->ReplaceInput(0, stub);
 

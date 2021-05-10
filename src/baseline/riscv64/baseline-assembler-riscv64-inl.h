@@ -464,7 +464,7 @@ void BaselineAssembler::StoreTaggedFieldWithWriteBarrier(Register target,
   ScratchRegisterScope temps(this);
   Register tmp = temps.AcquireScratch();
   __ RecordWriteField(target, offset, value, tmp, kRAHasNotBeenSaved,
-                      kDontSaveFPRegs);
+                      SaveFPReg::kNo);
 }
 void BaselineAssembler::StoreTaggedFieldNoWriteBarrier(Register target,
                                                        int offset,
