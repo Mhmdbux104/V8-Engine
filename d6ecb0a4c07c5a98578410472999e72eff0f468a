@@ -39,6 +39,30 @@
       },
       "revId": "d6ecb0a4c07c5a98578410472999e72eff0f468a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24208873_6ff2e405",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-10T11:44:31Z",
+      "side": 1,
+      "message": "Never mind, done",
+      "parentUuid": "1e41c141_5493935c",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "d6ecb0a4c07c5a98578410472999e72eff0f468a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
