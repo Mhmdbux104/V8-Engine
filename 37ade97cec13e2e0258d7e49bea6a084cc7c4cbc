@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92cb10e5_c894d7cc",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:39:22Z",
+      "side": 1,
+      "message": "kJSFirstApiObjectType \u003d\u003e kFirstJSApiObjectType maybe?",
+      "range": {
+        "startLine": 266,
+        "startChar": 19,
+        "endLine": 266,
+        "endChar": 40
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae291dab_7b5762b9",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:39:22Z",
+      "side": 1,
+      "message": "this is outside the uint8 range, which is not working if you allow 8-bits in FunctionTemplateInfoFlags",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 48
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed20f16_f18fee9f",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:39:22Z",
+      "side": 1,
+      "message": "can\u0027t we have JS_API_OBJECT_TYPE as default here and just DCHECK?",
+      "range": {
+        "startLine": 534,
+        "startChar": 26,
+        "endLine": 534,
+        "endChar": 44
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb25cd65_65094a43",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:39:22Z",
+      "side": 1,
+      "message": "nit: create a constant for this.",
+      "range": {
+        "startLine": 1245,
+        "startChar": 28,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d15d98f_f091deae",
+        "filename": "test/cctest/cctest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-10T13:39:22Z",
+      "side": 1,
+      "message": "nit: include kJSObjectType in the range check and STATIC_ASSERT that it\u0027s included in kFirst/LastJSApiOnjectType.",
+      "range": {
+        "startLine": 420,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 57
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
