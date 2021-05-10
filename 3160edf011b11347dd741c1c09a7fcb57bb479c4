@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674651b8_bf0e3d8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:50:48Z",
+      "side": 1,
+      "message": "Note that this CL broke the \"no wasm\" builder: https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20no%20wasm%20-%20builder\n\nYou can reproduce locally by setting \"v8_enable_webassembly \u003d false\", and we also have the \"v8_linux64_no_wasm_compile_rel\" CQ bot for that configuration.\n\nCan someone (Marja maybe) please fix that configuration? No need to revert, but it would be nice to get the bot green again ASAP.",
+      "revId": "3160edf011b11347dd741c1c09a7fcb57bb479c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
