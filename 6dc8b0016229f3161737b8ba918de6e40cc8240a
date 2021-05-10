@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4996201a_6fc35bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "Thanks, looking great! A few stylistic comments below.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06fd0063_d8185503",
@@ -48,6 +65,125 @@
       "writtenOn": "2021-05-10T08:50:41Z",
       "side": 1,
       "message": "@Thibaud: This is the part regarding \"disabling indirect call CFI checking\". This function (and the ones below) are annotated to not have their indirect calls checked for CFI, since the pointers they call are loaded at runtime with {dlsym()}. Since the indirect call reads from a global, mutable pointer ({static auto pkey_alloc}, similar for the other functions below) it seems quite dangerous as a ROP gadget (essentially allowing to call any function, and even in the middle of functions).\n\nDo you know if there is a better way to get {dlsym()} to work with CFI icall checking? The two potential approaches I have found are:\nA) Cross-DSO CFI, but that is experimental for clang (see https://clang.llvm.org/docs/ControlFlowIntegrity.html#cfi-cross-dso) and not supported as far as I can tell on other compilers.\nB) Disabling CFI icall checking, but at least making the function pointer non-writable after it was loaded with {dlsym()}. This is proposed in the Chromium CFI documentation: https://www.chromium.org/developers/testing/control-flow-integrity. Unfortunately, the proposed {base::ProtectedMemory} API has since been removed, see https://crrev.com/c/1884819. So that doesn\u0027t work either.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66404a7_3c83b965",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "Can we make this \"auto*\"?",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6bb25b_a401637d",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d846729a_88861e64",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4b6c0b_3559ec88",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "I would have reversed the logic here, to make this an \"early exit\" via page_allocator-\u003eSetPermissions. That would also avoid the \"else after return\" situation below, which was discouraged by the style guide until a few months ago, and I still think that it\u0027s generally an undesirable pattern.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a1b123_a2f439bb",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "Is this a situation we want to support? Otherwise, we should just DCHECK instead.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357c12b3_d47d6417",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "\"auto*\".",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8381e08_99ad9d74",
+        "filename": "src/wasm/memory-protection-key.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-10T11:17:20Z",
+      "side": 1,
+      "message": "I am not sure if this TODO is helpful here. We should audit the code to check if we ever need to fail gracefully here. If this is not supported anyway (because each caller just uses CHECK to ensure that this succeeded) then we should just fail within the function directly. That would ensure that the whole stack (and other state) is available at the point of failure.\n\nSo either make this an explicit TODO to remove the return value here and for SetPermissions, or make it a comment saying we return a boolean value in compliance to SetPermissions.",
       "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
