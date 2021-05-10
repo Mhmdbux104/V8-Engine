@@ -33,6 +33,24 @@
       "message": "q: why not InstanceTypeChecker::IsNativeContext?",
       "revId": "07e6d2bb608e8f8394a66a6b22d390e31ec3ef8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1fba5ab_c54cb2b2",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-05-10T10:09:09Z",
+      "side": 1,
+      "message": "Ah yes, fixed, thanks!",
+      "parentUuid": "fc00fff2_7af519e4",
+      "revId": "07e6d2bb608e8f8394a66a6b22d390e31ec3ef8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
