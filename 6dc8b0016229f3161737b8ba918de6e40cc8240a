@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1cfc5b_98017b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-10T08:50:41Z",
+      "side": 1,
+      "message": "Hi Clemens, Hi Thibaud! I added you both as reviewers, Clemens for the overall code and design, and Thibaud for a specific question regarding CFI (see code comment below). Thanks for taking a look 😊",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06fd0063_d8185503",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-10T08:50:41Z",
+      "side": 1,
+      "message": "@Thibaud: This is the part regarding \"disabling indirect call CFI checking\". This function (and the ones below) are annotated to not have their indirect calls checked for CFI, since the pointers they call are loaded at runtime with {dlsym()}. Since the indirect call reads from a global, mutable pointer ({static auto pkey_alloc}, similar for the other functions below) it seems quite dangerous as a ROP gadget (essentially allowing to call any function, and even in the middle of functions).\n\nDo you know if there is a better way to get {dlsym()} to work with CFI icall checking? The two potential approaches I have found are:\nA) Cross-DSO CFI, but that is experimental for clang (see https://clang.llvm.org/docs/ControlFlowIntegrity.html#cfi-cross-dso) and not supported as far as I can tell on other compilers.\nB) Disabling CFI icall checking, but at least making the function pointer non-writable after it was loaded with {dlsym()}. This is proposed in the Chromium CFI documentation: https://www.chromium.org/developers/testing/control-flow-integrity. Unfortunately, the proposed {base::ProtectedMemory} API has since been removed, see https://crrev.com/c/1884819. So that doesn\u0027t work either.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
