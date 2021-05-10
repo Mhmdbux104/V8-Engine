@@ -250,14 +250,19 @@ class InputUseInfos {
 #endif  // DEBUG
 
 class RepresentationSelector {
-  // The purpose of this nested class is to hide method
-  // v8::internal::compiler::NodeProperties::ChangeOp which should not be
-  // directly used by code in RepresentationSelector and SimplifiedLowering.
-  // RepresentationSelector code should call RepresentationSelector::ChangeOp in
-  // place of NodeProperties::ChangeOp, in order to notify the changes to a
-  // registered ObserveNodeManager and support the %ObserveNode intrinsic.
+  // The purpose of this nested class is to hide some methods of NodeProperties
+  // that must not be used directly in RepresentationSelector and
+  // SimplifiedLowering:
+  // * NodeProperties::ChangeOp: Call RepresentationSelector::ChangeOp instead
+  //   to notify the changes to a registered ObserveNodeManager and support the
+  //   %ObserveNode intrinsic.
+  // * NodeProperties::GetType: Call RepresentationSelector::TypeOf instead to
+  //   get a node's current type during simplified lowering (including
+  //   restriction type). Use RepresentationSelector::GetUpperBound if you need
+  //   a node's static type as computed by the typer.
   class NodeProperties : public compiler::NodeProperties {
-    static void ChangeOp(Node* node, const Operator* new_op) { UNREACHABLE(); }
+    static void ChangeOp(Node* node, const Operator* new_op);
+    static Type GetType(Node* node);
   };
 
  public:
@@ -341,7 +346,7 @@ class RepresentationSelector {
 
   Type TypeOf(Node* node) {
     Type type = GetInfo(node)->feedback_type();
-    return type.IsInvalid() ? NodeProperties::GetType(node) : type;
+    return type.IsInvalid() ? GetUpperBound(node) : type;
   }
 
   Type FeedbackTypeOf(Node* node) {
@@ -379,7 +384,7 @@ class RepresentationSelector {
 
     NodeInfo* info = GetInfo(node);
     Type type = info->feedback_type();
-    Type new_type = NodeProperties::GetType(node);
+    Type new_type = GetUpperBound(node);
 
     // We preload these values here to avoid increasing the binary size too
     // much, which happens if we inline the calls into the macros below.
@@ -476,7 +481,7 @@ class RepresentationSelector {
       default:
         // Shortcut for operations that we do not handle.
         if (type.IsInvalid()) {
-          GetInfo(node)->set_feedback_type(NodeProperties::GetType(node));
+          GetInfo(node)->set_feedback_type(GetUpperBound(node));
           return true;
         }
         return false;
@@ -505,7 +510,7 @@ class RepresentationSelector {
     }
     os << ")";
     if (NodeProperties::IsTyped(n)) {
-      Type static_type = NodeProperties::GetType(n);
+      Type static_type = GetUpperBound(n);
       os << "  [Static type: " << static_type;
       Type feedback_type = GetInfo(n)->feedback_type();
       if (!feedback_type.IsInvalid() && feedback_type != static_type) {
@@ -743,16 +748,18 @@ class RepresentationSelector {
   void SetOutput(Node* node, MachineRepresentation representation,
                  Type restriction_type = Type::Any());
 
-  Type GetUpperBound(Node* node) { return NodeProperties::GetType(node); }
+  Type GetUpperBound(Node* node) {
+    return compiler::NodeProperties::GetType(node);
+  }
 
   bool InputCannotBe(Node* node, Type type) {
     DCHECK_EQ(1, node->op()->ValueInputCount());
-    return !GetUpperBound(node->InputAt(0)).Maybe(type);
+    return !TypeOf(node->InputAt(0)).Maybe(type);
   }
 
   bool InputIs(Node* node, Type type) {
     DCHECK_EQ(1, node->op()->ValueInputCount());
-    return GetUpperBound(node->InputAt(0)).Is(type);
+    return TypeOf(node->InputAt(0)).Is(type);
   }
 
   bool BothInputsAreSigned32(Node* node) {
@@ -765,8 +772,8 @@ class RepresentationSelector {
 
   bool BothInputsAre(Node* node, Type type) {
     DCHECK_EQ(2, node->op()->ValueInputCount());
-    return GetUpperBound(node->InputAt(0)).Is(type) &&
-           GetUpperBound(node->InputAt(1)).Is(type);
+    return TypeOf(node->InputAt(0)).Is(type) &&
+           TypeOf(node->InputAt(1)).Is(type);
   }
 
   bool IsNodeRepresentationTagged(Node* node) {
@@ -776,8 +783,8 @@ class RepresentationSelector {
 
   bool OneInputCannotBe(Node* node, Type type) {
     DCHECK_EQ(2, node->op()->ValueInputCount());
-    return !GetUpperBound(node->InputAt(0)).Maybe(type) ||
-           !GetUpperBound(node->InputAt(1)).Maybe(type);
+    return !TypeOf(node->InputAt(0)).Maybe(type) ||
+           !TypeOf(node->InputAt(1)).Maybe(type);
   }
 
   void ChangeToDeadValue(Node* node, Node* effect, Node* control) {
@@ -1376,7 +1383,7 @@ class RepresentationSelector {
       MachineRepresentation value_representation, Node* value) {
     if (base_taggedness == kTaggedBase &&
         CanBeTaggedPointer(field_representation)) {
-      Type value_type = NodeProperties::GetType(value);
+      Type value_type = GetUpperBound(value);
       if (value_representation == MachineRepresentation::kTaggedSigned) {
         // Write barriers are only for stores of heap objects.
         return kNoWriteBarrier;
@@ -1595,7 +1602,7 @@ class RepresentationSelector {
                                      SimplifiedLowering* lowering) {
     if (BothInputsAre(node, Type::Unsigned32OrMinusZeroOrNaN()) &&
         (truncation.IsUsedAsWord32() ||
-         NodeProperties::GetType(node).Is(Type::Unsigned32()))) {
+         GetUpperBound(node).Is(Type::Unsigned32()))) {
       // => unsigned Uint32Mod
       VisitWord32TruncatingBinop<T>(node);
       if (lower<T>()) DeferReplacement(node, lowering->Uint32Mod(node));
@@ -1603,7 +1610,7 @@ class RepresentationSelector {
     }
     if (BothInputsAre(node, Type::Signed32OrMinusZeroOrNaN()) &&
         (truncation.IsUsedAsWord32() ||
-         NodeProperties::GetType(node).Is(Type::Signed32()))) {
+         GetUpperBound(node).Is(Type::Signed32()))) {
       // => signed Int32Mod
       VisitWord32TruncatingBinop<T>(node);
       if (lower<T>()) DeferReplacement(node, lowering->Int32Mod(node));
@@ -1674,7 +1681,7 @@ class RepresentationSelector {
     if (TypeOf(node->InputAt(0)).Is(Type::Unsigned32()) &&
         TypeOf(node->InputAt(1)).Is(Type::Unsigned32()) &&
         (truncation.IsUsedAsWord32() ||
-         NodeProperties::GetType(node).Is(Type::Unsigned32()))) {
+         GetUpperBound(node).Is(Type::Unsigned32()))) {
       VisitBinop<T>(node, UseInfo::TruncatingWord32(),
                     MachineRepresentation::kWord32, Type::Number());
       if (lower<T>()) DeferReplacement(node, lowering->Uint32Mod(node));
@@ -1683,7 +1690,7 @@ class RepresentationSelector {
     if (TypeOf(node->InputAt(0)).Is(Type::Signed32()) &&
         TypeOf(node->InputAt(1)).Is(Type::Signed32()) &&
         (truncation.IsUsedAsWord32() ||
-         NodeProperties::GetType(node).Is(Type::Signed32()))) {
+         GetUpperBound(node).Is(Type::Signed32()))) {
       VisitBinop<T>(node, UseInfo::TruncatingWord32(),
                     MachineRepresentation::kWord32, Type::Number());
       if (lower<T>()) DeferReplacement(node, lowering->Int32Mod(node));
@@ -2080,7 +2087,7 @@ class RepresentationSelector {
       case IrOpcode::kJSToNumber:
       case IrOpcode::kJSToNumberConvertBigInt:
       case IrOpcode::kJSToNumeric: {
-        DCHECK(NodeProperties::GetType(node).Is(Type::Union(
+        DCHECK(GetUpperBound(node).Is(Type::Union(
             Type::BigInt(), Type::NumberOrOddball(), graph()->zone())));
         VisitInputs<T>(node);
         // TODO(bmeurer): Optimize somewhat based on input type?
@@ -2298,11 +2305,10 @@ class RepresentationSelector {
       }
       case IrOpcode::kSpeculativeNumberMultiply: {
         if (BothInputsAre(node, Type::Integral32()) &&
-            (NodeProperties::GetType(node).Is(Type::Signed32()) ||
-             NodeProperties::GetType(node).Is(Type::Unsigned32()) ||
+            (GetUpperBound(node).Is(Type::Signed32()) ||
+             GetUpperBound(node).Is(Type::Unsigned32()) ||
              (truncation.IsUsedAsWord32() &&
-              NodeProperties::GetType(node).Is(
-                  type_cache_->kSafeIntegerOrMinusZero)))) {
+              GetUpperBound(node).Is(type_cache_->kSafeIntegerOrMinusZero)))) {
           // Multiply reduces to Int32Mul if the inputs are integers, and
           // (a) the output is either known to be Signed32, or
           // (b) the output is known to be Unsigned32, or
@@ -2372,7 +2378,7 @@ class RepresentationSelector {
           return;
         }
         if (BothInputsAreSigned32(node)) {
-          if (NodeProperties::GetType(node).Is(Type::Signed32())) {
+          if (GetUpperBound(node).Is(Type::Signed32())) {
             // => signed Int32Div
             VisitWord32TruncatingBinop<T>(node);
             if (lower<T>()) DeferReplacement(node, lowering->Int32Div(node));
@@ -4086,7 +4092,6 @@ template <>
 void RepresentationSelector::SetOutput<RETYPE>(
     Node* node, MachineRepresentation representation, Type restriction_type) {
   NodeInfo* const info = GetInfo(node);
-  DCHECK(restriction_type.Is(info->restriction_type()));
   info->set_output(representation);
 }
 
@@ -4095,7 +4100,6 @@ void RepresentationSelector::SetOutput<LOWER>(
     Node* node, MachineRepresentation representation, Type restriction_type) {
   NodeInfo* const info = GetInfo(node);
   DCHECK_EQ(info->representation(), representation);
-  DCHECK(restriction_type.Is(info->restriction_type()));
   USE(info);
 }
 
