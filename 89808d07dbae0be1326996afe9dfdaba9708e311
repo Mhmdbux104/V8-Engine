@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83f7625_2ae84766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-10T09:51:34Z",
+      "side": 1,
+      "message": "Georg PTAL\nAn alternative could be to mark those loads as relaxed but the TSAN bots seem to be happy with the non-atomic accessor",
+      "revId": "89808d07dbae0be1326996afe9dfdaba9708e311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
