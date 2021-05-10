@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89c664a_209ba42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-10T14:39:32Z",
+      "side": 1,
+      "message": "Georg PTAL\nAnother instance of an acquire load without a release store",
+      "revId": "e892ffa85fc2f82b06406eee553385981489ef3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
