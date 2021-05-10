@@ -28,6 +28,13 @@ enum AllocationFlags {
   PRETENURE = 1 << 3,
 };
 
+enum class RememberedSetAction { kOmit = 0, kEmit = 1 };
+
+enum class SmiCheck { kOmit = 0, kInline = 1 };
+
+using RememberedSetActionField = v8::base::BitField<RememberedSetAction, 0, 1>;
+using SmiCheckField = v8::base::BitField<SmiCheck, 1, 1>;
+
 // This is the only place allowed to include the platform-specific headers.
 #define INCLUDED_FROM_MACRO_ASSEMBLER_H
 #if V8_TARGET_ARCH_IA32
