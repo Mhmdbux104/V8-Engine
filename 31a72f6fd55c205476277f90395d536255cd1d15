@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2c0669_e45fb7ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-10T13:34:38Z",
+      "side": 1,
+      "message": "There are unresolved conflicts.\nPlease build the CL locally, I believe there are more issues.",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7600728_77277e74",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-10T13:34:38Z",
+      "side": 1,
+      "message": "Unresolved merge conflict. This whole block must be deleted.",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7d69bd_4d96b8be",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-10T13:34:38Z",
+      "side": 1,
+      "message": "Ditto.\nThe CL added just DeletePropertyGeneralizesConstness.",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
