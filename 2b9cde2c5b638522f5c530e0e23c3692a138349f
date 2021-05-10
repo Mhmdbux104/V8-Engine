@@ -33,6 +33,46 @@
       "message": "Jakob, can you take a look at deserializer.cc?",
       "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b26c18e_6e7df182",
+        "filename": "src/common/external-pointer-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T06:16:46Z",
+      "side": 1,
+      "message": "Please give this a name, maybe define it in v8-internal.h after the ExternalPointerTag enum.",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51a04479_006fa9ec",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-10T06:16:46Z",
+      "side": 1,
+      "message": "Nit: avoid naming raw objects\n\nauto context \u003d Handle\u003cNativeContext\u003e::cast(obj);\ncontext-\u003eAllocateExternalPointerEntries(isolate());",
+      "revId": "2b9cde2c5b638522f5c530e0e23c3692a138349f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
