@@ -177,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5566678a_7a081f5a",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2234,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-10T11:45:01Z",
+      "side": 1,
+      "message": "Done. I haven\u0027t done much work with std::functions so feedback on the update is appreciated.",
+      "parentUuid": "abc47637_4f7a5efa",
+      "range": {
+        "startLine": 2234,
+        "startChar": 40,
+        "endLine": 2234,
+        "endChar": 70
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36fe1c46_f0c6076c",
@@ -190,6 +214,24 @@
       "writtenOn": "2021-05-07T12:58:39Z",
       "side": 1,
       "message": "Maybe it\u0027s already the time to switch to std::function.",
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96699a5b_397443e3",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-10T11:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fe1c46_f0c6076c",
       "revId": "af18356a41476e50b0313837844b956d91536216",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
