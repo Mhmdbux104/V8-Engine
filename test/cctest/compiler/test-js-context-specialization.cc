@@ -129,9 +129,9 @@ TEST(ReduceJSLoadContext0) {
   const int slot = Context::PREVIOUS_INDEX;
   native->set(slot, *expected);
 
-  Node* const_context = t.jsgraph()->Constant(ObjectRef(t.broker(), native));
+  Node* const_context = t.jsgraph()->Constant(MakeRef(t.broker(), native));
   Node* deep_const_context =
-      t.jsgraph()->Constant(ObjectRef(t.broker(), subcontext2));
+      t.jsgraph()->Constant(MakeRef(t.broker(), subcontext2));
   Node* param_context = t.graph()->NewNode(t.common()->Parameter(0), start);
 
   {
@@ -276,8 +276,7 @@ TEST(ReduceJSLoadContext2) {
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
-  Node* context0 =
-      t.jsgraph()->Constant(ObjectRef(t.broker(), context_object1));
+  Node* context0 = t.jsgraph()->Constant(MakeRef(t.broker(), context_object1));
   Node* context1 =
       t.graph()->NewNode(create_function_context, context0, start, start);
   Node* context2 =
@@ -435,9 +434,9 @@ TEST(ReduceJSStoreContext0) {
   const int slot = Context::PREVIOUS_INDEX;
   native->set(slot, *expected);
 
-  Node* const_context = t.jsgraph()->Constant(ObjectRef(t.broker(), native));
+  Node* const_context = t.jsgraph()->Constant(MakeRef(t.broker(), native));
   Node* deep_const_context =
-      t.jsgraph()->Constant(ObjectRef(t.broker(), subcontext2));
+      t.jsgraph()->Constant(MakeRef(t.broker(), subcontext2));
   Node* param_context = t.graph()->NewNode(t.common()->Parameter(0), start);
 
   {
@@ -547,8 +546,7 @@ TEST(ReduceJSStoreContext2) {
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
-  Node* context0 =
-      t.jsgraph()->Constant(ObjectRef(t.broker(), context_object1));
+  Node* context0 = t.jsgraph()->Constant(MakeRef(t.broker(), context_object1));
   Node* context1 =
       t.graph()->NewNode(create_function_context, context0, start, start);
   Node* context2 =
