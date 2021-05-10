@@ -725,10 +725,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadGlobal(const AstRawString* name,
   DCHECK_EQ(GetTypeofModeFromSlotKind(feedback_vector_spec()->GetKind(
                 FeedbackVector::ToSlot(feedback_slot))),
             typeof_mode);
-  if (typeof_mode == INSIDE_TYPEOF) {
+  if (typeof_mode == TypeofMode::kInside) {
     OutputLdaGlobalInsideTypeof(name_index, feedback_slot);
   } else {
-    DCHECK_EQ(typeof_mode, NOT_INSIDE_TYPEOF);
+    DCHECK_EQ(typeof_mode, TypeofMode::kIgnore);
     OutputLdaGlobal(name_index, feedback_slot);
   }
   return *this;
@@ -774,10 +774,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
 BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupSlot(
     const AstRawString* name, TypeofMode typeof_mode) {
   size_t name_index = GetConstantPoolEntry(name);
-  if (typeof_mode == INSIDE_TYPEOF) {
+  if (typeof_mode == TypeofMode::kInside) {
     OutputLdaLookupSlotInsideTypeof(name_index);
   } else {
-    DCHECK_EQ(typeof_mode, NOT_INSIDE_TYPEOF);
+    DCHECK_EQ(typeof_mode, TypeofMode::kIgnore);
     OutputLdaLookupSlot(name_index);
   }
   return *this;
@@ -787,10 +787,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupContextSlot(
     const AstRawString* name, TypeofMode typeof_mode, int slot_index,
     int depth) {
   size_t name_index = GetConstantPoolEntry(name);
-  if (typeof_mode == INSIDE_TYPEOF) {
+  if (typeof_mode == TypeofMode::kInside) {
     OutputLdaLookupContextSlotInsideTypeof(name_index, slot_index, depth);
   } else {
-    DCHECK(typeof_mode == NOT_INSIDE_TYPEOF);
+    DCHECK(typeof_mode == TypeofMode::kIgnore);
     OutputLdaLookupContextSlot(name_index, slot_index, depth);
   }
   return *this;
@@ -800,10 +800,10 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadLookupGlobalSlot(
     const AstRawString* name, TypeofMode typeof_mode, int feedback_slot,
     int depth) {
   size_t name_index = GetConstantPoolEntry(name);
-  if (typeof_mode == INSIDE_TYPEOF) {
+  if (typeof_mode == TypeofMode::kInside) {
     OutputLdaLookupGlobalSlotInsideTypeof(name_index, feedback_slot, depth);
   } else {
-    DCHECK(typeof_mode == NOT_INSIDE_TYPEOF);
+    DCHECK(typeof_mode == TypeofMode::kIgnore);
     OutputLdaLookupGlobalSlot(name_index, feedback_slot, depth);
   }
   return *this;
