@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "891c7837_e8821719",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T11:28:52Z",
+      "side": 1,
+      "message": "nit: for the title, please make it fit onto one 70-char line, and ideally a clear summary of CL contents. The current title doesn\u0027t tell me much.",
+      "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3412bfca_0bdc0319",
@@ -31,6 +48,23 @@
       "writtenOn": "2021-05-10T09:59:39Z",
       "side": 1,
       "message": "Looks good from my side. Deferring the review to Jakob and Dominik since I am OOO this week.",
+      "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40d3cc44_9ccae500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T11:28:52Z",
+      "side": 1,
+      "message": "Discussed offline with dinfuehr: I\u0027d suggest an alternative approach, what about simply removing InnerAllocate instead? AFAICT there\u0027s only 6 callsites, with 2 use patterns:\n\n 1. just as an optimization to batch allocations - these may? be handed by more modern CSA optimizer passes by now. I think we can just replace these by individual Allocate calls\n 2. as a way to allocate multiple objects without initializing them - this one may require a bit of thought and refactoring.\n\nI\u0027d favor removal over making a complex niche-functionality even more complex :)",
       "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
