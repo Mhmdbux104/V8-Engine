@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7ca3fe_49095226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T09:41:09Z",
+      "side": 1,
+      "message": "snapshot lgtm with a q",
+      "revId": "07e6d2bb608e8f8394a66a6b22d390e31ec3ef8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc00fff2_7af519e4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-10T09:41:09Z",
+      "side": 1,
+      "message": "q: why not InstanceTypeChecker::IsNativeContext?",
+      "revId": "07e6d2bb608e8f8394a66a6b22d390e31ec3ef8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
