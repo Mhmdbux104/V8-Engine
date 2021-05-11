@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "127add9e_5a04b82c",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T15:06:10Z",
+      "side": 1,
+      "message": "Thinking a bit more, perhaps the cleanest solution is to have two versions of these operators, one with and one without control.",
+      "parentUuid": "1cf5d84b_a9419348",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc107ea1_ffcad7dc",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
