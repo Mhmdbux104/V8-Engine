@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c149b72f_3ad12163",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-05-11T12:17:18Z",
+      "side": 1,
+      "message": "Resolved in Patchset7.",
+      "parentUuid": "d7edc634_6b7e9b4a",
+      "revId": "6a92c72af9556abe2c5d8902c1fb72b4ed1cf732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c2e69be_401ec768",
