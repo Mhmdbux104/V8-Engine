@@ -722,6 +722,7 @@ void BaselineCompiler::VisitStaContextSlot() {
 
 void BaselineCompiler::VisitStaCurrentContextSlot() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+
   Register context = scratch_scope.AcquireScratch();
   __ LoadContext(context);
   Register value = scratch_scope.AcquireScratch();
@@ -882,6 +883,7 @@ void BaselineCompiler::VisitStaModuleVariable() {
 }
 
 void BaselineCompiler::VisitStaNamedProperty() {
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   CallBuiltin<Builtins::kStoreICBaseline>(
       RegisterOperand(0),               // object
       Constant<Name>(1),                // name
