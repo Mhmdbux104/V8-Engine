@@ -169,6 +169,12 @@ std::ostream& operator<<(std::ostream& os, PureOperator const& pop) {
   return os << pop.constructor_name;
 }
 
+#ifdef V8_TARGET_ARCH_64_BIT
+#define ONE_IF_32_BIT 0
+#else
+#define ONE_IF_32_BIT 1
+#endif
+
 const PureOperator kPureOperators[] = {
 #define PURE(Name, value_input_count, control_input_count, value_output_count) \
   {                                                                            \
@@ -190,7 +196,7 @@ const PureOperator kPureOperators[] = {
     PURE(Word64Shl, 2, 0, 1),                 // --
     PURE(Word64Shr, 2, 0, 1),                 // --
     PURE(Word64Sar, 2, 0, 1),                 // --
-    PURE(Word64Ror, 2, 0, 1),                 // --
+    PURE(Word64Ror, 2, ONE_IF_32_BIT, 1),     // --
     PURE(Word64Equal, 2, 0, 1),               // --
     PURE(Int32Add, 2, 0, 1),                  // --
     PURE(Int32Sub, 2, 0, 1),                  // --
@@ -251,8 +257,8 @@ const PureOperator kPureOperators[] = {
     PURE(Float64InsertHighWord32, 2, 0, 1),   // --
     PURE(Float64Neg, 1, 0, 1),                // --
 #undef PURE
+#undef ONE_IF_32_BIT
 };
-
 
 class MachinePureOperatorTest : public TestWithZone {
  protected:
