@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "160ea57a_441beda3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-11T12:13:19Z",
+      "side": 1,
+      "message": "Thanks for the review. As discussed with Georg, we will keep control inputs for projections, and instead relax the floating-control requirement for loop unrolling. Before submitting, I will turn the flag back off, and we should upload a patch just for enabling the flag.",
+      "revId": "918ccd0ed2ba85643a6dcded50071a933549c62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

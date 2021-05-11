@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc973505_05f88f74",
+        "filename": "src/compiler/graph.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-11T12:13:19Z",
+      "side": 1,
+      "message": "Nowhere 😊",
+      "parentUuid": "736c3c3d_1486f2f7",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f8f7141_32d3d5c3",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-07T11:01:38Z",
       "side": 1,
       "message": "This seems unnecesary complex or am I missing something? Why do another traversal? I think it should be sufficient to go through the visited set again and check that all node\u0027s control inputs are also in the set (except for loop entry stuff).\n\nHave we seen other places than Phi nodes where this can potentially happen?\nJust some ideas though, not sure how much we need to optimize this if this is only a temporary solution/check.",
+      "range": {
+        "startLine": 601,
+        "startChar": 0,
+        "endLine": 604,
+        "endChar": 61
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8589a858_9b3623f3",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-11T12:13:19Z",
+      "side": 1,
+      "message": "You are right, this is not needed. This code will be in production, so I fixed it.",
+      "parentUuid": "4f8f7141_32d3d5c3",
       "range": {
         "startLine": 601,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2fa148ad_b929f076",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-11T12:13:19Z",
+      "side": 1,
+      "message": "I am fine with having the control input everywhere. In a previous iteration of this change, it was pointed out that the control input can be skipped in 64-bit architectures, which will avoid introducing useless control dependencies in the graph. (Note that in 32-bit architectures, these operators are only temporary and get lowered.) If you have another design to achieve the best of both worlds it would be great.",
+      "parentUuid": "ce635ba0_fc437d93",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc107ea1_ffcad7dc",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-07T11:01:38Z",
       "side": 1,
       "message": "I\u0027d prefer to have this as a function and do the #ifdef for the architecture inside instead of using this macro everywhere. Wdyt?",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 44
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9dc36d_f72fd923",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-11T12:13:19Z",
+      "side": 1,
+      "message": "Agreed, but let us resolve the previous comment first.",
+      "parentUuid": "bc107ea1_ffcad7dc",
       "range": {
         "startLine": 714,
         "startChar": 8,
