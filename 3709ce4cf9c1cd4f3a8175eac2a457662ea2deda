@@ -22,6 +22,30 @@
       },
       "revId": "3709ce4cf9c1cd4f3a8175eac2a457662ea2deda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345914f7_415ae6a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4822,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-05-11T09:29:47Z",
+      "side": 1,
+      "message": "see also https://chromium-review.googlesource.com/c/v8/v8/+/2887023",
+      "parentUuid": "97205d8c_ede5632e",
+      "range": {
+        "startLine": 4822,
+        "startChar": 41,
+        "endLine": 4822,
+        "endChar": 64
+      },
+      "revId": "3709ce4cf9c1cd4f3a8175eac2a457662ea2deda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
