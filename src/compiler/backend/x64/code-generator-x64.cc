@@ -12,6 +12,7 @@
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/x64/assembler-x64.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/common/globals.h"
 #include "src/compiler/backend/code-generator-impl.h"
 #include "src/compiler/backend/code-generator.h"
 #include "src/compiler/backend/gap-resolver.h"
@@ -319,6 +320,33 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
 #if V8_ENABLE_WEBASSEMBLY
   StubCallMode const stub_mode_;
 #endif  // V8_ENABLE_WEBASSEMBLY
+  Zone* zone_;
+};
+
+class OutOfLineRecordTSANWrite final : public OutOfLineCode {
+ public:
+  OutOfLineRecordTSANWrite(CodeGenerator* gen, Operand operand, Register value)
+      : OutOfLineCode(gen),
+        operand_(operand),
+        value_(value),
+        zone_(gen->zone()) {}
+
+  void Generate() final {
+    const SaveFPRegsMode save_fp_mode = frame()->DidAllocateDoubleRegisters()
+                                            ? SaveFPRegsMode::kSaveFPRegs
+                                            : SaveFPRegsMode::kDontSaveFPRegs;
+    const int number_of_args = 2;
+    __ PushCallerSaved(save_fp_mode);
+    __ PrepareCallCFunction(number_of_args);
+    __ leaq(arg_reg_1, operand_);
+    __ movq(arg_reg_2, value_);
+    __ CallCFunction(ExternalReference::tsan_relaxed_store(), number_of_args);
+    __ PopCallerSaved(save_fp_mode);
+  }
+
+ private:
+  Operand const operand_;
+  Register const value_;
   Zone* zone_;
 };
 
@@ -1184,6 +1212,12 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       Operand operand = i.MemoryOperand(&index);
       Register value = i.InputRegister(index);
+
+      auto tsan_ool =
+          zone()->New<OutOfLineRecordTSANWrite>(this, operand, value);
+      __ jmp(tsan_ool->entry());
+      __ bind(tsan_ool->exit());
+
       Register scratch0 = i.TempRegister(0);
       Register scratch1 = i.TempRegister(1);
       auto ool = zone()->New<OutOfLineRecordWrite>(this, object, operand, value,
