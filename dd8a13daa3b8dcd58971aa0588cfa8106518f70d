@@ -16,6 +16,23 @@
       "message": "zhin@ PTAL wasm changes",
       "revId": "dd8a13daa3b8dcd58971aa0588cfa8106518f70d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8414c91f_4e833d6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-05-11T18:14:53Z",
+      "side": 1,
+      "message": "wasm LGTM, thanks!",
+      "revId": "dd8a13daa3b8dcd58971aa0588cfa8106518f70d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
