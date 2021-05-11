@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77080902_98f03c2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2021-05-11T23:47:20Z",
+      "side": 1,
+      "message": "FYI, filed crbug.com/v8/11760 for broken MSVC debug build.",
+      "revId": "499f169be3e99fc597e11836f0203d1ff7a6717b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
