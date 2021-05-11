@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1b17a7_d2d9c81c",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-11T09:00:29Z",
+      "side": 1,
+      "message": "Mostly to increase readability IMO. It helps enormously to know that that thing is a pointer.",
+      "parentUuid": "02dec516_f27af588",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae6bb25b_a401637d",

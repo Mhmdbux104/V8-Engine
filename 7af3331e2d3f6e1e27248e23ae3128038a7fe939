@@ -16,6 +16,40 @@
       "message": "Thanks you both for you reviews :)",
       "revId": "7af3331e2d3f6e1e27248e23ae3128038a7fe939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b988d6_1e0089a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-11T09:00:29Z",
+      "side": 1,
+      "message": "Nice, LGTM (one nit).",
+      "revId": "7af3331e2d3f6e1e27248e23ae3128038a7fe939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599fb4c8_4e93c72b",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-11T09:00:29Z",
+      "side": 1,
+      "message": "This else can be dropped. That\u0027s the main advantage of early exits: They don\u0027t increase the nesting level of following code.",
+      "revId": "7af3331e2d3f6e1e27248e23ae3128038a7fe939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
