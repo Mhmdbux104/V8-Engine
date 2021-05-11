@@ -33,6 +33,24 @@
       "message": "Typo here, \"extension\"",
       "revId": "eef934eb16380a62a71eacef5ef19670694193d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9854abb8_38d3e2c8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-05-11T12:34:03Z",
+      "side": 1,
+      "message": "I have removed those code.",
+      "parentUuid": "16a0c179_42aa45e0",
+      "revId": "eef934eb16380a62a71eacef5ef19670694193d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

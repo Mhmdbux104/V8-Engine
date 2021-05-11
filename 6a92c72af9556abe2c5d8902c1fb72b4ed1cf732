@@ -69,6 +69,24 @@
       "message": "This overlaps with https://chromium-review.googlesource.com/c/v8/v8/+/2878150",
       "revId": "6a92c72af9556abe2c5d8902c1fb72b4ed1cf732",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6043a6d_3c896d29",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-05-11T12:34:03Z",
+      "side": 1,
+      "message": "Done for rm the corresponding code.",
+      "parentUuid": "2c2e69be_401ec768",
+      "revId": "6a92c72af9556abe2c5d8902c1fb72b4ed1cf732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
