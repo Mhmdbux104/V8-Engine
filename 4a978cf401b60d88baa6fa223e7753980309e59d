@@ -16,6 +16,161 @@
       "message": "Is there a correctness reason for this ApiCheck? The calling code would be a little simpler if we were allowed to pass an empty MemorySpan to mean there aren\u0027t any CFunctions. As is, I have to write the following awkward pair of calls in idl_member_installer.cc:\n\n    if (v8_c_functions.empty()) {\n      function_template \u003d v8::FunctionTemplate::New(\n          isolate, callback, v8::Local\u003cv8::Value\u003e(), signature, length,\n          v8::ConstructorBehavior::kThrow, v8_side_effect);\n    } else {\n      function_template \u003d v8::FunctionTemplate::NewWithCFunctionOverloads(\n          isolate, callback, v8::Local\u003cv8::Value\u003e(), signature, length,\n          v8::ConstructorBehavior::kThrow, v8_side_effect,\n          {v8_c_functions.data(), v8_c_functions.size()});\n    }",
       "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59b61bcf_3dd6389a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "In order to reduce size I think we could use a single array for both entries (saves us a pointer on the rare-data).\n\n  c_function_overloads \u003d [fn1, sig1, fn2, sig2,...]\n\nGiven that you copy out the data anyway for the HeapBroker this shouldn\u0027t make much of a difference. WDYT?",
+      "range": {
+        "startLine": 1333,
+        "startChar": 0,
+        "endLine": 1336,
+        "endChar": 55
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6fdbf98_ae20a989",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "nit: let\u0027s create a temporary int variable for this.",
+      "range": {
+        "startLine": 1337,
+        "startChar": 24,
+        "endLine": 1337,
+        "endChar": 69
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a715e1_234d58f0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "We don\u0027t need the intermediate handles if we don\u0027t allocate in-between.\n  \n  for(...) {\n    i::DisallowHeapAllocation no_gc;\n    const CFunction\u0026 c_function ...\n    i::Object function \u003d *FromCData(isolate, c_function.GetAddress();\n    functions-\u003eset(i, function);\n    ...\n  }\n\n\nThe DisallowHeapAllocation will DCHECK that we don\u0027t accidentally have GC in here.",
+      "range": {
+        "startLine": 1339,
+        "startChar": 6,
+        "endLine": 1339,
+        "endChar": 16
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9505f7_e500f0d4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6654,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "Let\u0027s add a \"DisallowGarbageCollection no_gc;\" scope here for documentation, since you\u0027re dealing with raw pointers.",
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d077e11_989086fd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6655,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "If you merge signatures and functions you could simplify this code and just return the length (and use the empty_fixed_array as placeholder)",
+      "range": {
+        "startLine": 6655,
+        "startChar": 6,
+        "endLine": 6655,
+        "endChar": 30
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf002bbe_e26917eb",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "This is a bit weird to return a ZoneVector.\nI\u0027d prefer having simple accessors on the FunctionTemplateInfo that just return the internal array.",
+      "range": {
+        "startLine": 6678,
+        "startChar": 0,
+        "endLine": 6678,
+        "endChar": 56
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becfefb4_2f71c76a",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T21:51:47Z",
+      "side": 1,
+      "message": "Could you always use a FixedArray (we can use the empty_fixed_array as placeholder instead of Undefined) here? I think this should simplify the code a bit.",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
