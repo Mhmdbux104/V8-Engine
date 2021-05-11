@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fc0a239_781f9cc8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-11T21:58:01Z",
+      "side": 1,
+      "message": "FromCData allocates a Foreign on the heap though, so scoping the DisallowHeapAllocation chunks correctly would be sort of awkward.",
+      "parentUuid": "59a715e1_234d58f0",
+      "range": {
+        "startLine": 1339,
+        "startChar": 6,
+        "endLine": 1339,
+        "endChar": 16
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce9505f7_e500f0d4",
         "filename": "src/objects/objects.cc",
         "patchSetId": 6
