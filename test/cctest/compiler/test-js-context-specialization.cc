@@ -111,7 +111,7 @@ void ContextSpecializationTester::CheckContextInputAndDepthChanges(
   CHECK_EQ(new_access.immutable(), access.immutable());
 }
 
-static const int slot_index = Context::PREVIOUS_INDEX;
+static const int slot_index = 5;
 
 TEST(ReduceJSLoadContext0) {
   ContextSpecializationTester t(Nothing<OuterContext>());
@@ -121,12 +121,14 @@ TEST(ReduceJSLoadContext0) {
 
   // Make a context and initialize it a bit for this test.
   Handle<Context> native = t.factory()->NewNativeContext();
-  Handle<Context> subcontext1 = t.factory()->NewNativeContext();
-  Handle<Context> subcontext2 = t.factory()->NewNativeContext();
-  subcontext2->set_previous(*subcontext1);
-  subcontext1->set_previous(*native);
+  Handle<ScopeInfo> dummy_scope_info = t.factory()->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> subcontext1 =
+      t.factory()->NewFunctionContext(native, dummy_scope_info);
+  Handle<Context> subcontext2 =
+      t.factory()->NewFunctionContext(subcontext1, dummy_scope_info);
   Handle<Object> expected = t.factory()->InternalizeUtf8String("gboy!");
-  const int slot = Context::PREVIOUS_INDEX;
+  const int slot = 5;
   native->set(slot, *expected);
 
   Node* const_context = t.jsgraph()->Constant(ObjectRef(t.broker(), native));
@@ -271,8 +273,10 @@ TEST(ReduceJSLoadContext2) {
   Handle<HeapObject> slot_value1 = t.factory()->InternalizeUtf8String("1");
 
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
-  Handle<Context> context_object1 = t.factory()->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  Handle<ScopeInfo> dummy_scope_info = t.factory()->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> context_object1 =
+      t.factory()->NewFunctionContext(context_object0, dummy_scope_info);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -348,8 +352,10 @@ TEST(ReduceJSLoadContext3) {
   Handle<HeapObject> slot_value1 = factory->InternalizeUtf8String("1");
 
   Handle<Context> context_object0 = factory->NewNativeContext();
-  Handle<Context> context_object1 = factory->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  Handle<ScopeInfo> dummy_scope_info = factory->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> context_object1 =
+      factory->NewFunctionContext(context_object0, dummy_scope_info);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -427,12 +433,14 @@ TEST(ReduceJSStoreContext0) {
 
   // Make a context and initialize it a bit for this test.
   Handle<Context> native = t.factory()->NewNativeContext();
-  Handle<Context> subcontext1 = t.factory()->NewNativeContext();
-  Handle<Context> subcontext2 = t.factory()->NewNativeContext();
-  subcontext2->set_previous(*subcontext1);
-  subcontext1->set_previous(*native);
+  Handle<ScopeInfo> dummy_scope_info = t.factory()->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> subcontext1 =
+      t.factory()->NewFunctionContext(native, dummy_scope_info);
+  Handle<Context> subcontext2 =
+      t.factory()->NewFunctionContext(subcontext1, dummy_scope_info);
   Handle<Object> expected = t.factory()->InternalizeUtf8String("gboy!");
-  const int slot = Context::PREVIOUS_INDEX;
+  const int slot = 5;
   native->set(slot, *expected);
 
   Node* const_context = t.jsgraph()->Constant(ObjectRef(t.broker(), native));
@@ -542,8 +550,10 @@ TEST(ReduceJSStoreContext2) {
   Handle<HeapObject> slot_value1 = t.factory()->InternalizeUtf8String("1");
 
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
-  Handle<Context> context_object1 = t.factory()->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  Handle<ScopeInfo> dummy_scope_info = t.factory()->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> context_object1 =
+      t.factory()->NewFunctionContext(context_object0, dummy_scope_info);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -591,8 +601,10 @@ TEST(ReduceJSStoreContext3) {
   Handle<HeapObject> slot_value1 = factory->InternalizeUtf8String("1");
 
   Handle<Context> context_object0 = factory->NewNativeContext();
-  Handle<Context> context_object1 = factory->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  Handle<ScopeInfo> dummy_scope_info = factory->NewScopeInfo(42);
+  dummy_scope_info->set_flags(ScopeType::FUNCTION_SCOPE);
+  Handle<Context> context_object1 =
+      factory->NewFunctionContext(context_object0, dummy_scope_info);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
