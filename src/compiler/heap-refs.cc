@@ -787,6 +787,8 @@ class ContextData : public HeapObjectData {
   ContextData(JSHeapBroker* broker, ObjectData** storage,
               Handle<Context> object);
 
+  int length() { return length_; }
+
   ObjectData* previous(
       JSHeapBroker* broker,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
@@ -798,13 +800,16 @@ class ContextData : public HeapObjectData {
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
 
  private:
+  int const length_;
   ZoneMap<int, ObjectData*> slots_;
   ObjectData* previous_ = nullptr;
 };
 
 ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
                          Handle<Context> object)
-    : HeapObjectData(broker, storage, object), slots_(broker->zone()) {}
+    : HeapObjectData(broker, storage, object),
+      length_(object->length()),
+      slots_(broker->zone()) {}
 
 ObjectData* ContextData::previous(JSHeapBroker* broker,
                                   SerializationPolicy policy) {
@@ -2519,8 +2524,9 @@ ContextRef ContextRef::previous(size_t* depth,
 base::Optional<ObjectRef> ContextRef::get(int index,
                                           SerializationPolicy policy) const {
   if (data_->should_access_heap()) {
-    Handle<Object> value(object()->get(index), broker()->isolate());
-    return ObjectRef(broker(), value);
+    CHECK_LE(0, index);
+    CHECK_LT(index, length());
+    return TryMakeRef(broker(), object()->get(index));
   }
   ObjectData* optional_slot =
       data()->AsContext()->GetSlot(broker(), index, policy);
@@ -3317,6 +3323,8 @@ double HeapNumberRef::value() const {
   }
   return ObjectRef::data()->AsHeapNumber()->value();
 }
+
+BIMODAL_ACCESSOR_C(Context, int, length)
 
 // These JSBoundFunction fields are immutable after initialization. Moreover,
 // as long as JSObjects are still serialized on the main thread, all
