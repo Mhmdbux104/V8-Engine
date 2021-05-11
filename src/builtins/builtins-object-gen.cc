@@ -318,8 +318,8 @@ TNode<JSArray> ObjectEntriesValuesBuiltinsAssembler::FastGetOwnValuesOrEntries(
         std::tie(array, elements) = AllocateUninitializedJSArrayWithElements(
             PACKED_ELEMENTS, array_map, SmiConstant(2), base::nullopt,
             IntPtrConstant(2));
-        StoreFixedArrayElement(CAST(elements), 0, next_key, SKIP_WRITE_BARRIER);
-        StoreFixedArrayElement(CAST(elements), 1, value, SKIP_WRITE_BARRIER);
+        StoreFixedArrayElement(CAST(elements), 0, next_key);
+        StoreFixedArrayElement(CAST(elements), 1, value);
         value = array;
       }
 
