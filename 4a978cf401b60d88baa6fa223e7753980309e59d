@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae1750cf_2ca8fee6",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T22:09:19Z",
+      "side": 1,
+      "message": "Ups you\u0027re right 😊\n\nBut you definitely don\u0027t need to unwrap the created handle:\n\n i::Handle\u003ci::Object\u003e \u003d FromCData(...);",
+      "parentUuid": "6fc0a239_781f9cc8",
+      "range": {
+        "startLine": 1339,
+        "startChar": 6,
+        "endLine": 1339,
+        "endChar": 16
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce9505f7_e500f0d4",
         "filename": "src/objects/objects.cc",
         "patchSetId": 6
