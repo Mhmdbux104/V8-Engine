@@ -79,6 +79,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9b1119d_4a3b5256",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-11T16:38:38Z",
+      "side": 1,
+      "message": "It\u0027s possible that we\u0027ll emit all of the overloads at a single call, but I\u0027m unsure about this.\n\n@Jakob do you know if my suspicion is correct? Do you know of a way to test this outside of DevTools?",
+      "parentUuid": "7b79ea58_12b402a4",
+      "range": {
+        "startLine": 2278,
+        "startChar": 7,
+        "endLine": 2278,
+        "endChar": 50
+      },
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e51427f_2969d42f",
         "filename": "src/objects/objects.cc",
         "patchSetId": 3
