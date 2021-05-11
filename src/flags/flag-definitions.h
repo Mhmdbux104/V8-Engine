@@ -157,6 +157,12 @@ struct MaybeBoolFlag {
 #define V8_MAP_PACKING_BOOL false
 #endif
 
+#ifdef V8_IS_TSAN
+#define V8_IS_TSAN_BOOL true
+#else
+#define V8_IS_TSAN_BOOL false
+#endif
+
 #ifdef V8_COMPRESS_POINTERS_IN_ISOLATE_CAGE
 #define COMPRESS_POINTERS_IN_ISOLATE_CAGE_BOOL true
 #else
