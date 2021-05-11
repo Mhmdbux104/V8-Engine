@@ -323,7 +323,7 @@ void TurboAssembler::DecompressAnyTagged(Register destination,
 }
 
 void MacroAssembler::RecordWriteField(Register object, int offset,
-                                      Register value, Register dst,
+                                      Register value, Register scratch,
                                       SaveFPRegsMode save_fp,
                                       RememberedSetAction remembered_set_action,
                                       SmiCheck smi_check) {
@@ -340,25 +340,24 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
   // of the object, so the offset must be a multiple of kTaggedSize.
   DCHECK(IsAligned(offset, kTaggedSize));
 
-  leaq(dst, FieldOperand(object, offset));
+  Operand address = FieldOperand(object, offset);
   if (FLAG_debug_code) {
+    leaq(scratch, address);
     Label ok;
-    testb(dst, Immediate(kTaggedSize - 1));
+    testb(scratch, Immediate(kTaggedSize - 1));
     j(zero, &ok, Label::kNear);
     int3();
     bind(&ok);
   }
-
-  RecordWrite(object, dst, value, save_fp, remembered_set_action,
+  RecordWrite(object, address, value, save_fp, remembered_set_action,
               SmiCheck::kOmit);
-
   bind(&done);
 
   // Clobber clobbered input registers when running with the debug-code flag
   // turned on to provoke errors.
   if (FLAG_debug_code) {
     Move(value, kZapValue, RelocInfo::NONE);
-    Move(dst, kZapValue, RelocInfo::NONE);
+    Move(scratch, kZapValue, RelocInfo::NONE);
   }
 }
 
@@ -407,7 +406,7 @@ void TurboAssembler::RestoreRegisters(RegList registers) {
   }
 }
 
-void TurboAssembler::CallEphemeronKeyBarrier(Register object, Register address,
+void TurboAssembler::CallEphemeronKeyBarrier(Register object, Operand address,
                                              SaveFPRegsMode fp_mode) {
   EphemeronKeyBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
@@ -421,7 +420,8 @@ void TurboAssembler::CallEphemeronKeyBarrier(Register object, Register address,
   Register fp_mode_parameter(
       descriptor.GetRegisterParameter(EphemeronKeyBarrierDescriptor::kFPMode));
 
-  MovePair(slot_parameter, address, object_parameter, object);
+  leaq(slot_parameter, address);
+  Move(object_parameter, object);
   Smi smi_fm = Smi::FromEnum(fp_mode);
   Move(fp_mode_parameter, smi_fm);
   Call(isolate()->builtins()->builtin_handle(Builtins::kEphemeronKeyBarrier),
@@ -431,24 +431,22 @@ void TurboAssembler::CallEphemeronKeyBarrier(Register object, Register address,
 }
 
 void TurboAssembler::CallRecordWriteStub(
-    Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
+    Register object, Operand address, RememberedSetAction remembered_set_action,
+    SaveFPRegsMode fp_mode) {
   CallRecordWriteStub(object, address, remembered_set_action, fp_mode,
                       Builtins::kRecordWrite, kNullAddress);
 }
 
 void TurboAssembler::CallRecordWriteStub(
-    Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    Address wasm_target) {
+    Register object, Operand address, RememberedSetAction remembered_set_action,
+    SaveFPRegsMode fp_mode, Address wasm_target) {
   CallRecordWriteStub(object, address, remembered_set_action, fp_mode,
                       Builtins::kNoBuiltinId, wasm_target);
 }
 
 void TurboAssembler::CallRecordWriteStub(
-    Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    int builtin_index, Address wasm_target) {
+    Register object, Operand address, RememberedSetAction remembered_set_action,
+    SaveFPRegsMode fp_mode, int builtin_index, Address wasm_target) {
   DCHECK_NE(builtin_index == Builtins::kNoBuiltinId,
             wasm_target == kNullAddress);
 
@@ -469,7 +467,8 @@ void TurboAssembler::CallRecordWriteStub(
   // Prepare argument registers for calling RecordWrite
   // slot_parameter   <= address
   // object_parameter <= object
-  MovePair(slot_parameter, address, object_parameter, object);
+  leaq(slot_parameter, address);
+  Move(object_parameter, object);
 
   Smi smi_rsa = Smi::FromEnum(remembered_set_action);
   Smi smi_fm = Smi::FromEnum(fp_mode);
@@ -493,13 +492,18 @@ void TurboAssembler::CallRecordWriteStub(
   RestoreRegisters(registers);
 }
 
-void MacroAssembler::RecordWrite(Register object, Register address,
-                                 Register value, SaveFPRegsMode fp_mode,
+void MacroAssembler::RecordWrite(Register object, Operand address,
+                                 Register scratch, Register value,
+                                 SaveFPRegsMode fp_mode,
                                  RememberedSetAction remembered_set_action,
                                  SmiCheck smi_check) {
-  DCHECK(object != value);
-  DCHECK(object != address);
-  DCHECK(value != address);
+  DCHECK_NE(object, value);
+  DCHECK_NE(object, scratch);
+  DCHECK_NE(value, scratch);
+  DCHECK_NE(address.index(), value);
+  DCHECK_NE(address.index(), scratch);
+  DCHECK_NE(address.base(), value);
+  DCHECK_NE(address.base(), scratch);
   AssertNotSmi(object);
 
   if ((remembered_set_action == RememberedSetAction::kOmit &&
@@ -510,7 +514,8 @@ void MacroAssembler::RecordWrite(Register object, Register address,
 
   if (FLAG_debug_code) {
     Label ok;
-    cmp_tagged(value, Operand(address, 0));
+    leaq(scratch, address);
+    cmp_tagged(value, Operand(scratch, 0));
     j(equal, &ok, Label::kNear);
     int3();
     bind(&ok);
@@ -542,7 +547,7 @@ void MacroAssembler::RecordWrite(Register object, Register address,
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (FLAG_debug_code) {
-    Move(address, kZapValue, RelocInfo::NONE);
+    Move(scratch, kZapValue, RelocInfo::NONE);
     Move(value, kZapValue, RelocInfo::NONE);
   }
 }

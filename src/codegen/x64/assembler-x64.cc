@@ -201,6 +201,10 @@ Operand::Operand(Operand operand, int32_t offset) {
   if (has_sib) {
     data_.buf[1] = operand.data().buf[1];
   }
+#if DEBUG
+  index_ = operand.index();
+  base_ = operand.base();
+#endif
 }
 
 bool Operand::AddressUsesRegister(Register reg) const {

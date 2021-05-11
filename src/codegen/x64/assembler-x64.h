@@ -189,6 +189,9 @@ class V8_EXPORT_PRIVATE Operand {
       set_modrm(2, base);
       set_disp32(disp);
     }
+  #if DEBUG
+    base_ = base;
+  #endif
   }
 
   // [base + index*scale + disp/r]
@@ -207,6 +210,10 @@ class V8_EXPORT_PRIVATE Operand {
       set_modrm(2, rsp);
       set_disp32(disp);
     }
+  #if DEBUG
+    base_ = base;
+    index_ = index;
+  #endif
   }
 
   // [index*scale + disp/r]
@@ -215,6 +222,9 @@ class V8_EXPORT_PRIVATE Operand {
     set_modrm(0, rsp);
     set_sib(scale, index, rbp);
     set_disp32(disp);
+  #if DEBUG
+    index_ = index;
+  #endif
   }
 
   // Offset from existing memory operand.
@@ -238,6 +248,11 @@ class V8_EXPORT_PRIVATE Operand {
   // Checks whether either base or index register is the given register.
   // Does not check the "reg" part of the Operand.
   bool AddressUsesRegister(Register reg) const;
+
+#if DEBUG
+  Register base() const { return base_; }
+  Register index() const { return index_; }
+#endif
 
  private:
   V8_INLINE void set_modrm(int mod, Register rm_reg) {
@@ -281,10 +296,16 @@ class V8_EXPORT_PRIVATE Operand {
   }
 
   Data data_;
+#if DEBUG
+  Register base_ = Register::no_reg();
+  Register index_= Register::no_reg();
+#endif
 };
 ASSERT_TRIVIALLY_COPYABLE(Operand);
+#if not DEBUG
 static_assert(sizeof(Operand) <= 2 * kSystemPointerSize,
               "Operand must be small enough to pass it by value");
+#endif
 
 #define ASSEMBLER_INSTRUCTION_LIST(V) \
   V(add)                              \
