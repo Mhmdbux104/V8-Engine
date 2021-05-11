@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb68e12e_48ba1628",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "garbage collections :)",
+      "range": {
+        "startLine": 7,
+        "startChar": 29,
+        "endLine": 7,
+        "endChar": 40
+      },
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af1d64d0_082cba5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "lgtm, just nits",
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f0c7c1_223ae08a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 1779,
+        "startChar": 27,
+        "endLine": 1779,
+        "endChar": 28
+      },
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909c3a89_51ab3392",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "`!\u003d nullptr` not needed",
+      "range": {
+        "startLine": 1779,
+        "startChar": 57,
+        "endLine": 1779,
+        "endChar": 67
+      },
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f160bf9_4fe3203d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2159,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "\"garbage collections\" (to avoid overloading the term too much)",
+      "range": {
+        "startLine": 2159,
+        "startChar": 48,
+        "endLine": 2159,
+        "endChar": 59
+      },
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e30588e8_d9c4603b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-11T14:40:09Z",
+      "side": 1,
+      "message": "Since we are here, can we restructure the text to something like \n\n....\n1.\n2.\n3.\n4.",
+      "range": {
+        "startLine": 142,
+        "startChar": 5,
+        "endLine": 142,
+        "endChar": 9
+      },
+      "revId": "6330c50d785660cf81d077b4f8f913cd39af1ea8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
