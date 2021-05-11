@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dd6ab5_189ef57a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-11T20:58:28Z",
+      "side": 1,
+      "message": "Is there a correctness reason for this ApiCheck? The calling code would be a little simpler if we were allowed to pass an empty MemorySpan to mean there aren\u0027t any CFunctions. As is, I have to write the following awkward pair of calls in idl_member_installer.cc:\n\n    if (v8_c_functions.empty()) {\n      function_template \u003d v8::FunctionTemplate::New(\n          isolate, callback, v8::Local\u003cv8::Value\u003e(), signature, length,\n          v8::ConstructorBehavior::kThrow, v8_side_effect);\n    } else {\n      function_template \u003d v8::FunctionTemplate::NewWithCFunctionOverloads(\n          isolate, callback, v8::Local\u003cv8::Value\u003e(), signature, length,\n          v8::ConstructorBehavior::kThrow, v8_side_effect,\n          {v8_c_functions.data(), v8_c_functions.size()});\n    }",
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
