@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11483ea6_f55a93ed",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T10:44:04Z",
+      "side": 1,
+      "message": "good catch.. any other similar sites? Like https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-object-gen.cc;l\u003d511;drc\u003d834cb0651d5b24307b3df8007c2bc6bd5db93c29, maybe others too.",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903ac82b_03f13e72",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T10:44:04Z",
+      "side": 1,
+      "message": "This could be real perf overhead; the point of Allocate*Uninitialized*JSArrayWithElements was to avoid initialization costs of the backing store. \n\nThis path (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/code-stub-assembler.cc;l\u003d4068;drc\u003d834cb0651d5b24307b3df8007c2bc6bd5db93c29) for example now initializes the backing store twice.\n\nUnless we have great ideas how to fix this immediately, wdyt about splitting this part off into a separate CL s.t. the other simpler InnerAllocate removals are not blocked?\n\nIdeas:\n\n- keep the inner-allocate mechanism for this special case too\n- initially set length \u003d\u003d 0 and elements \u003d empty, then swap out length/elements once they\u0027re ready\n- ???",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2178f989_d37fe49f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5269,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T10:44:04Z",
+      "side": 1,
+      "message": "Please add more details here, why is the memento a special case? What\u0027s \u0027inner allocate\u0027? Any future changes planned?",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9a0369_a2c484cb",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5270,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T10:44:04Z",
+      "side": 1,
+      "message": "V8 uses anonymous namespaces instead of static.",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
