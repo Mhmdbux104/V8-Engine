@@ -3952,8 +3952,8 @@ EVALUATE(VBPERM) {
   USE(m5);
   USE(m6);
   uint16_t result_bits = 0;
-  unsigned __int128 src_bits =
-      *(reinterpret_cast<__int128*>(get_simd_register(r2).int8));
+  unsigned __int128 src_bits;
+  memcpy(&src_bits, get_simd_register(r2).int8, sizeof(__int128));
   for (int i = 0; i < kSimd128Size; i++) {
     result_bits <<= 1;
     uint8_t selected_bit_index = get_simd_register_by_lane<uint8_t>(r3, i);

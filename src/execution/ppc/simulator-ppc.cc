@@ -3913,8 +3913,8 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
     case STVX: {
       DECODE_VX_INSTRUCTION(vrs, ra, rb, S)
       GET_ADDRESS(ra, rb, ra_val, rb_val)
-      __int128 vrs_val =
-          *(reinterpret_cast<__int128*>(get_simd_register(vrs).int8));
+      __int128 vrs_val;
+      memcpy(&vrs_val, get_simd_register(vrs).int8, sizeof(__int128));
       WriteQW((ra_val + rb_val) & 0xFFFFFFFFFFFFFFF0, vrs_val);
       break;
     }
@@ -3946,8 +3946,8 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
       DECODE_VX_INSTRUCTION(vrs, ra, rb, S)
       GET_ADDRESS(ra, rb, ra_val, rb_val)
       intptr_t addr = ra_val + rb_val;
-      __int128 vrs_val =
-          *(reinterpret_cast<__int128*>(get_simd_register(vrs).int8));
+      __int128 vrs_val;
+      memcpy(&vrs_val, get_simd_register(vrs).int8, sizeof(__int128));
       WriteQW(addr, vrs_val);
       break;
     }
@@ -4002,10 +4002,15 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
     case XXBRQ: {
       int t = instr->RTValue();
       int b = instr->RBValue();
-      __int128 xb_val = *reinterpret_cast<__int128*>(get_simd_register(b).int8);
-      __int128 xb_val_reversed = __builtin_bswap128(xb_val);
-      simdr_t simdr_xb = *reinterpret_cast<simdr_t*>(&xb_val_reversed);
-      set_simd_register(t, simdr_xb);
+      union un {
+        __int128 xb_val;
+        simdr_t simdr_xb;
+      };
+      DCHECK_EQ(sizeof(__int128), sizeof(simdr_t));
+      un holder;
+      memcpy(&holder, get_simd_register(b).int8, sizeof(un));
+      holder.xb_val = __builtin_bswap128(holder.xb_val);
+      set_simd_register(t, holder.simdr_xb);
       break;
     }
 #define VSPLT(type)                                       \
@@ -4774,8 +4779,8 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
     case VBPERMQ: {
       DECODE_VX_INSTRUCTION(t, a, b, T)
       uint16_t result_bits = 0;
-      unsigned __int128 src_bits =
-          *(reinterpret_cast<__int128*>(get_simd_register(a).int8));
+      unsigned __int128 src_bits;
+      memcpy(&src_bits, get_simd_register(a).int8, sizeof(__int128));
       for (int i = 0; i < kSimd128Size; i++) {
         result_bits <<= 1;
         uint8_t selected_bit_index = get_simd_register_by_lane<uint8_t>(b, i);
