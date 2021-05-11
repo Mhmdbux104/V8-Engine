@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cf5d84b_a9419348",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T14:55:50Z",
+      "side": 1,
+      "message": "I can understand both perspectives and leave it up to you guys to decide. In any case please add a fat comment here (or in the header) explaining the motivation behind the control inputs.",
+      "parentUuid": "2fa148ad_b929f076",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bc107ea1_ffcad7dc",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 2

@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0501427_4adf8183",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T14:55:50Z",
+      "side": 1,
+      "message": "s/removing it/making it DEBUG-only/",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44504de8_73078480",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T14:55:50Z",
+      "side": 1,
+      "message": "Can\u0027t you replace directly, i.e. in a single loop and without vector?",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed65224a_169c6422",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T14:55:50Z",
+      "side": 1,
+      "message": "Please mention that in the CL description.",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d8a3dfd_95c0b0f6",
+        "filename": "test/mjsunit/wasm/loop-unrolling.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T14:55:50Z",
+      "side": 1,
+      "message": "Please add a description.",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
