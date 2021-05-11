@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e51ed1_1fe8cc76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T13:18:17Z",
+      "side": 1,
+      "message": "Still lgtm with one q",
+      "revId": "2e74b58f4674c4e45b69e653ad44244ed864dae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a8908d_d62bb98e",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-11T13:18:17Z",
+      "side": 1,
+      "message": "q: is_uint8/is_uint32 don\u0027t work here? They\u0027re a bit more readable imo.",
+      "revId": "2e74b58f4674c4e45b69e653ad44244ed864dae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
