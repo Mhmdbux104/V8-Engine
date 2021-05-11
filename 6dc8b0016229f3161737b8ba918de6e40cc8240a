@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7910679_63a8ed92",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Thanks a lot for taking a look and your comment! 😊 I see, since CFI is already off for JITted code, this here is not too much of a \"delta in security\".\n\nAs for Option A (cross-DSO CFI): I believe this would require the DSO (in our case: glibc) to be compiled with additional CFI information that is compatible to the executable. This is probably not the case for us, because glibc is typically built with gcc on Linux, whereas V8/Chromium is compiled with clang. (And I cannot find documentation whether gcc has cross-DSO CFI at all.)",
+      "parentUuid": "1e3b0b06_7847107a",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66404a7_3c83b965",
@@ -100,6 +118,24 @@
       "writtenOn": "2021-05-10T11:17:20Z",
       "side": 1,
       "message": "Can we make this \"auto*\"?",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dec516_f27af588",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Yes that works, done.\n\nJust for understanding why: This is to make clear that the type is a pointer of some sort (i.e., readability), and also to assert that the right hand side is a pointer (i.e., robustness -- it would fail if the right hand side is NOT a pointer).",
+      "parentUuid": "d66404a7_3c83b965",
       "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88630d29_3758c389",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6bb25b_a401637d",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d846729a_88861e64",
@@ -138,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa5f3804_45dd1892",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d846729a_88861e64",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d4b6c0b_3559ec88",
@@ -151,6 +223,24 @@
       "writtenOn": "2021-05-10T11:17:20Z",
       "side": 1,
       "message": "I would have reversed the logic here, to make this an \"early exit\" via page_allocator-\u003eSetPermissions. That would also avoid the \"else after return\" situation below, which was discouraged by the style guide until a few months ago, and I still think that it\u0027s generally an undesirable pattern.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896da575_1e27726c",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Good point, changed. (I also moved the non-Linux/x64 code in an {#else} to avoid dead code in the Linux \u0026\u0026 x64 case.)",
+      "parentUuid": "8d4b6c0b_3559ec88",
       "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +297,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46965b9b_b07a4ab0",
+        "filename": "src/wasm/memory-protection-key.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357c12b3_d47d6417",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8381e08_99ad9d74",
@@ -220,6 +328,24 @@
       "writtenOn": "2021-05-10T11:17:20Z",
       "side": 1,
       "message": "I am not sure if this TODO is helpful here. We should audit the code to check if we ever need to fail gracefully here. If this is not supported anyway (because each caller just uses CHECK to ensure that this succeeded) then we should just fail within the function directly. That would ensure that the whole stack (and other state) is available at the point of failure.\n\nSo either make this an explicit TODO to remove the return value here and for SetPermissions, or make it a comment saying we return a boolean value in compliance to SetPermissions.",
+      "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb8ff25_c8a34c04",
+        "filename": "src/wasm/memory-protection-key.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-11T06:29:11Z",
+      "side": 1,
+      "message": "Agreed, the TODO was not actionable. I removed it and documented that we return a bool to be consistent with SetPermissions(). SetPermissions() in turn returns a bool, such that callers can throw a custom error message, which they do. So for consistency, we should return a bool here too.",
+      "parentUuid": "c8381e08_99ad9d74",
       "revId": "6dc8b0016229f3161737b8ba918de6e40cc8240a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
