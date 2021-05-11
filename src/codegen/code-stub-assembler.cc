@@ -4787,7 +4787,8 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
                                      TNode<IntPtrT> length) {
   Label finished(this);
   Label needs_barrier(this);
-  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
+  const bool needs_barrier_check =
+      !FLAG_disable_write_barriers && !IsDoubleElementsKind(kind);
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(elements, kind));
@@ -4872,7 +4873,8 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
                                      WriteBarrierMode write_barrier) {
   Label finished(this);
   Label needs_barrier(this);
-  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
+  const bool needs_barrier_check =
+      !FLAG_disable_write_barriers && !IsDoubleElementsKind(kind);
 
   DCHECK(IsFastElementsKind(kind));
   CSA_ASSERT(this, IsFixedArrayWithKind(dst_elements, kind));
@@ -11106,6 +11108,8 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
 
   // Bail out if the object is not in new space.
   TNode<IntPtrT> object_word = BitcastTaggedToWord(object);
+  // TODO(v8:11641): Skip TrapAllocationMemento when allocation-site
+  // tracking is disabled.
   TNode<IntPtrT> object_page = PageFromAddress(object_word);
   {
     TNode<IntPtrT> page_flags =
@@ -11163,6 +11167,9 @@ void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
 }
 
 TNode<IntPtrT> CodeStubAssembler::PageFromAddress(TNode<IntPtrT> address) {
+  if (FLAG_enable_third_party_heap) {
+    CSA_ASSERT(this, BoolConstant(false));
+  }
   return WordAnd(address, IntPtrConstant(~kPageAlignmentMask));
 }
 
