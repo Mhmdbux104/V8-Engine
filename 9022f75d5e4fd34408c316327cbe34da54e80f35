@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec74f74_1cb0739c",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T12:35:33Z",
+      "side": 1,
+      "message": "nice catch :).",
+      "parentUuid": "350386da_c362fdb5",
+      "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2e9d18_0dea6192",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-06T05:48:37Z",
       "side": 1,
       "message": "And here, that we do a static cast to uint32_t which is then implicitly cast to int64_t/intptr_t. Please cast directly to the type expected by Move.",
+      "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed636f1_e5d38670",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-11T12:35:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd2e9d18_0dea6192",
       "revId": "9022f75d5e4fd34408c316327cbe34da54e80f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
