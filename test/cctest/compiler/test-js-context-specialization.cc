@@ -123,8 +123,8 @@ TEST(ReduceJSLoadContext0) {
   Handle<Context> native = t.factory()->NewNativeContext();
   Handle<Context> subcontext1 = t.factory()->NewNativeContext();
   Handle<Context> subcontext2 = t.factory()->NewNativeContext();
-  subcontext2->set_previous(*subcontext1);
-  subcontext1->set_previous(*native);
+  subcontext2->set(Context::PREVIOUS_INDEX, *subcontext1);
+  subcontext1->set(Context::PREVIOUS_INDEX, *native);
   Handle<Object> expected = t.factory()->InternalizeUtf8String("gboy!");
   const int slot = Context::PREVIOUS_INDEX;
   native->set(slot, *expected);
@@ -272,7 +272,7 @@ TEST(ReduceJSLoadContext2) {
 
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
   Handle<Context> context_object1 = t.factory()->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  context_object1->set(Context::PREVIOUS_INDEX, *context_object0);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -349,7 +349,7 @@ TEST(ReduceJSLoadContext3) {
 
   Handle<Context> context_object0 = factory->NewNativeContext();
   Handle<Context> context_object1 = factory->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  context_object1->set(Context::PREVIOUS_INDEX, *context_object0);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -429,8 +429,8 @@ TEST(ReduceJSStoreContext0) {
   Handle<Context> native = t.factory()->NewNativeContext();
   Handle<Context> subcontext1 = t.factory()->NewNativeContext();
   Handle<Context> subcontext2 = t.factory()->NewNativeContext();
-  subcontext2->set_previous(*subcontext1);
-  subcontext1->set_previous(*native);
+  subcontext2->set(Context::PREVIOUS_INDEX, *subcontext1);
+  subcontext1->set(Context::PREVIOUS_INDEX, *native);
   Handle<Object> expected = t.factory()->InternalizeUtf8String("gboy!");
   const int slot = Context::PREVIOUS_INDEX;
   native->set(slot, *expected);
@@ -543,7 +543,7 @@ TEST(ReduceJSStoreContext2) {
 
   Handle<Context> context_object0 = t.factory()->NewNativeContext();
   Handle<Context> context_object1 = t.factory()->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  context_object1->set(Context::PREVIOUS_INDEX, *context_object0);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 
@@ -592,7 +592,7 @@ TEST(ReduceJSStoreContext3) {
 
   Handle<Context> context_object0 = factory->NewNativeContext();
   Handle<Context> context_object1 = factory->NewNativeContext();
-  context_object1->set_previous(*context_object0);
+  context_object1->set(Context::PREVIOUS_INDEX, *context_object0);
   context_object0->set(Context::EXTENSION_INDEX, *slot_value0);
   context_object1->set(Context::EXTENSION_INDEX, *slot_value1);
 

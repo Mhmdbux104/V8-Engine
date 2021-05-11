@@ -544,8 +544,6 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   inline Object unchecked_previous();
   inline Context previous();
-  inline void set_previous(Context context,
-                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   inline Object next_context_link();
 
@@ -658,6 +656,10 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   // Bootstrapping-aware type checks.
   static bool IsBootstrappingOrValidParentContext(Object object, Context kid);
 #endif
+
+  friend class Factory;
+  inline void set_previous(Context context,
+                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   TQ_OBJECT_CONSTRUCTORS(Context)
 };
