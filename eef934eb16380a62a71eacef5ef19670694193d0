@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84de8cd_1ea60302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-05-11T12:20:31Z",
+      "side": 1,
+      "message": "lgtm after the typo is fixed.",
+      "revId": "eef934eb16380a62a71eacef5ef19670694193d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a0c179_42aa45e0",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1333,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-05-11T12:20:31Z",
+      "side": 1,
+      "message": "Typo here, \"extension\"",
+      "revId": "eef934eb16380a62a71eacef5ef19670694193d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
