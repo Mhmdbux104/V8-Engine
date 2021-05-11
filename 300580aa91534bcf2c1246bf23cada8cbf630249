@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fa677f9_f14f44b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "Let\u0027s call this new_argument_count (cf. the argument_count parameter) and initialize it here with argument_count:\n\nint new_argument_count \u003d argument_count - (IsCallOrConstructWithSpread(call) ? 1 : 0);",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b9926b6_f38e037d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3926,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "Nit:\nAllocationSiteRef site \u003d feedback.AsLiteral().value();",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1212a616_341f87ed",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "Please move that down to where it\u0027s used.",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ead0f3_539e4b4b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "The AsSmi cast already CHECKs that.\n\nJust do:\nint const array_length \u003d boilerplate_array-\u003eGetBoilerplateLength().AsSmi();",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f16049_fb3f5e97",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "Update or remove the name from the comment.",
+      "range": {
+        "startLine": 3948,
+        "startChar": 38,
+        "endLine": 3948,
+        "endChar": 47
+      },
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fe87d2_0493417b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "You need to pass the original FeedbackSource to CheckMaps here or else we will have a deopt loop. You also need to check the speculation mode at the top of InlineCallOrConstructWithArrayLikeOrSpread.\n\nIn general, please add some no-deopt-loop tests. I.e. tests that trigger the various possible deopts and then reoptimize for the same situation again, asserting that the code then no longer deopts.",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef9ecfb8_968adb31",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "It would be good to keep this next to the initial setting of new_argument_count. Actually why do we subtract 1 only in one case but here we remove an input in either case?",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037b39b9_a97d50fe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4004,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-11T07:29:32Z",
+      "side": 1,
+      "message": "} else {\n  DCHECK_EQ(...)\n  ...\n}",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
