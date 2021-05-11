@@ -67,6 +67,24 @@
       "message": "Discussed offline with dinfuehr: I\u0027d suggest an alternative approach, what about simply removing InnerAllocate instead? AFAICT there\u0027s only 6 callsites, with 2 use patterns:\n\n 1. just as an optimization to batch allocations - these may? be handed by more modern CSA optimizer passes by now. I think we can just replace these by individual Allocate calls\n 2. as a way to allocate multiple objects without initializing them - this one may require a bit of thought and refactoring.\n\nI\u0027d favor removal over making a complex niche-functionality even more complex :)",
       "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c32703_318adc42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-11T04:48:31Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I had a try on removing InnerAllocate. One problem is that memento allocations have to be done using functions similar to InnerAllocate, otherwise it would be hard to guarantee the memento object is allocated right after the object (allocated from allocation site). Is there any better way to fix this problem?",
+      "parentUuid": "40d3cc44_9ccae500",
+      "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
