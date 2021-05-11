@@ -85,6 +85,24 @@
       "parentUuid": "40d3cc44_9ccae500",
       "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62b0054d_13ee7ddf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-11T08:53:07Z",
+      "side": 1,
+      "message": "I have removed InnerAllocate completely. For memento allocation, I copied InnerAllocate and renamed it to InnerAllocateMemento as a static function in code-stub-assembler.cc, only for memento allocations. So others won\u0027t use it by mistake for other purposes.",
+      "parentUuid": "b6c32703_318adc42",
+      "revId": "a46db0f8b9557b74a3b438c172901c75b546b3a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
