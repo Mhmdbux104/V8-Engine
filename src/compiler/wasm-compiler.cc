@@ -705,10 +705,30 @@ void WasmGraphBuilder::PatchInStackCheckIfNeeded() {
   if (effect() == dummy) return;
 
   // Now patch all control uses of {start} to use {control} and all effect uses
-  // to use {effect} instead. Then rewire the dummy node to use start instead.
+  // to use {effect} instead. We exclude Projection nodes: Projections pointing
+  // to start are floating control, and we want it to point directly to start
+  // because of restrictions later in the pipeline (specifically, loop
+  // unrolling).
+  // Then rewire the dummy node to use start instead.
   NodeProperties::ReplaceUses(start, start, effect(), control());
+  {
+    std::vector<Node*> projections;
+    for (Node* use : control()->uses()) {
+      if (use->opcode() == IrOpcode::kProjection) projections.emplace_back(use);
+    }
+    for (Node* use : projections) {
+      use->ReplaceInput(NodeProperties::FirstControlIndex(use), start);
+    }
+  }
   NodeProperties::ReplaceUses(dummy, nullptr, start, start);
 }
+
+#ifdef V8_TARGET_ARCH_64_BIT
+#define ADD_CONTROL_INPUT_IF_32_BIT(op, ...) graph()->NewNode(op, __VA_ARGS__)
+#else
+#define ADD_CONTROL_INPUT_IF_32_BIT(op, ...) \
+  graph()->NewNode(op, __VA_ARGS__, control())
+#endif
 
 Node* WasmGraphBuilder::Binop(wasm::WasmOpcode opcode, Node* left, Node* right,
                               wasm::WasmCodePosition position) {
@@ -871,15 +891,14 @@ Node* WasmGraphBuilder::Binop(wasm::WasmOpcode opcode, Node* left, Node* right,
     case wasm::kExprI64Ror:
       op = m->Word64Ror();
       right = MaskShiftCount64(right);
-      break;
+      return ADD_CONTROL_INPUT_IF_32_BIT(op, left, right);
     case wasm::kExprI64Rol:
       if (m->Word64Rol().IsSupported()) {
-        op = m->Word64Rol().op();
-        right = MaskShiftCount64(right);
-        break;
+        return ADD_CONTROL_INPUT_IF_32_BIT(m->Word64Rol().op(), left,
+                                           MaskShiftCount64(right));
       } else if (m->Word32Rol().IsSupported()) {
-        op = m->Word64Rol().placeholder();
-        break;
+        return ADD_CONTROL_INPUT_IF_32_BIT(m->Word64Rol().placeholder(), left,
+                                           right);
       }
       return BuildI64Rol(left, right);
     case wasm::kExprF32CopySign:
@@ -1170,19 +1189,16 @@ Node* WasmGraphBuilder::Unop(wasm::WasmOpcode opcode, Node* input,
       op = m->BitcastFloat64ToInt64();
       break;
     case wasm::kExprI64Clz:
-      op = m->Word64Clz();
-      break;
+      return ADD_CONTROL_INPUT_IF_32_BIT(m->Word64Clz(), input);
     case wasm::kExprI64Ctz: {
       OptionalOperator ctz64 = m->Word64Ctz();
       if (ctz64.IsSupported()) {
-        op = ctz64.op();
-        break;
+        return ADD_CONTROL_INPUT_IF_32_BIT(ctz64.op(), input);
       } else if (m->Is32() && m->Word32Ctz().IsSupported()) {
-        op = ctz64.placeholder();
-        break;
+        return ADD_CONTROL_INPUT_IF_32_BIT(ctz64.placeholder(), input);
       } else if (m->Word64ReverseBits().IsSupported()) {
         Node* reversed = graph()->NewNode(m->Word64ReverseBits().op(), input);
-        Node* result = graph()->NewNode(m->Word64Clz(), reversed);
+        Node* result = ADD_CONTROL_INPUT_IF_32_BIT(m->Word64Clz(), reversed);
         return result;
       } else {
         return BuildI64Ctz(input);
