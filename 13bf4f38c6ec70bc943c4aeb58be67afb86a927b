@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fd76ce1_a126b265",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-12T15:43:45Z",
+      "side": 0,
+      "message": "In addition to missing LO support, this included the header which means that we walked 1 word to far.",
+      "range": {
+        "startLine": 33,
+        "startChar": 37,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "13bf4f38c6ec70bc943c4aeb58be67afb86a927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
