@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b00419e_3064d4e6",
+        "filename": "src/objects/js-regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-12T08:41:35Z",
+      "side": 1,
+      "message": "I added both.",
+      "parentUuid": "07abebc2_899560c3",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 56
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "446d76af_41b54e95",
@@ -200,6 +224,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d986b5e_1c59db0f",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-12T08:41:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5178a99b_ca4fb748",
+      "range": {
+        "startLine": 441,
+        "startChar": 5,
+        "endLine": 442,
+        "endChar": 65
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1889be28_3bc305af",
@@ -318,6 +366,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "121b1b8a_cafa1af7",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-12T08:41:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dac3e120_d057d2c6",
+      "range": {
+        "startLine": 959,
+        "startChar": 54,
+        "endLine": 959,
+        "endChar": 69
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5e2755_1ac8be19",
@@ -378,6 +450,30 @@
       "writtenOn": "2021-05-10T08:35:14Z",
       "side": 1,
       "message": "I suggest adding also the extreme cases:\n- no flags\n- all possible flags",
+      "range": {
+        "startLine": 233,
+        "startChar": 45,
+        "endLine": 233,
+        "endChar": 59
+      },
+      "revId": "e92fea96ebc4e81d7321d4846e6c77039b144fc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccc3f2b_b127847f",
+        "filename": "test/cctest/test-web-snapshots.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-05-12T08:41:35Z",
+      "side": 1,
+      "message": "I added a test with no flags here and unittests for both no and all flags.",
+      "parentUuid": "47fbd460_ed9f8e54",
       "range": {
         "startLine": 233,
         "startChar": 45,
