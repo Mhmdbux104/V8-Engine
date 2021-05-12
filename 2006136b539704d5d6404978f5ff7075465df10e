@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b3915a_801ca384",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-12T08:17:50Z",
+      "side": 1,
+      "message": "nit: maybe introduce a kFunctionOverloadEntrySize constant to reduce the number of magic constants here a bit 😊",
+      "range": {
+        "startLine": 1330,
+        "startChar": 59,
+        "endLine": 1330,
+        "endChar": 60
+      },
+      "revId": "2006136b539704d5d6404978f5ff7075465df10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46108cc4_55cb3705",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1334,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-12T08:17:50Z",
+      "side": 1,
+      "message": "nit: If we don\u0027t have a DisallowHeapAllocation scope, it\u0027s better to keep the handles\n\n  i::Handle\u003ci::Object\u003e c_function \u003d FromCData(...);\n  ...-\u003eset(..., *c_function);",
+      "range": {
+        "startLine": 1334,
+        "startChar": 6,
+        "endLine": 1334,
+        "endChar": 28
+      },
+      "revId": "2006136b539704d5d6404978f5ff7075465df10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

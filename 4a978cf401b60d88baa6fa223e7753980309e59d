@@ -332,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3022e6ac_62a2f9db",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-12T08:17:50Z",
+      "side": 1,
+      "message": "How about moving the ZoneVector construction to the FunctionTemplateInfoRef itself and only keep a simple accessor on FunctionTemplateInfoData?",
+      "parentUuid": "1918cf17_f787d513",
+      "range": {
+        "startLine": 6678,
+        "startChar": 0,
+        "endLine": 6678,
+        "endChar": 56
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "becfefb4_2f71c76a",
         "filename": "src/objects/templates.tq",
         "patchSetId": 6
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "I need some help here. I can define in templates.tq:\n  c_functions: FixedArray;\n  c_signatures: FixedArray;\n\nand in templates.h:\n  DECL_RARE_ACCESSORS(c_functions, CFunctions, FixedArray)\n  DECL_RARE_ACCESSORS(c_signatures, CSignatures, FixedArray)\n\nbut I don\u0027t know how to initialized these data members with the isolate empty FixedArray in templates-inl.h:\nRARE_ACCESSORS(c_functions, CFunctions, FixedArray, ???)\nRARE_ACCESSORS(c_signatures, CSignatures, FixedArray, ???)\n\nwhere:\n#define RARE_ACCESSORS(Name, CamelName, Type, Default)                        \\\n  DEF_GETTER(FunctionTemplateInfo, Get##CamelName, Type) {                    \\\n    HeapObject extra \u003d rare_data(cage_base, kAcquireLoad);                    \\\n    HeapObject undefined \u003d GetReadOnlyRoots(cage_base).undefined_value();     \\\n    return extra \u003d\u003d undefined ? Default                                       \\\n                              : FunctionTemplateRareData::cast(extra).Name(); \\\n  }                                                                           \\\n  ...\n\nI would need the isolate to call empty_fixed_array() there.",
       "parentUuid": "becfefb4_2f71c76a",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53ec658_187309cc",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-12T08:17:50Z",
+      "side": 1,
+      "message": "This can be quite confusing :) \n\nThe standard practice would be to initialise all fields in the Factory helpers.\n\nIn this case FunctionTemplateInfo::AllocateFunctionTemplateRareData should call (the currently missing) FactoryBase\u003cImpl\u003e::NewFunctionTemplateRareDate which initialises the object properly in (factory-base.cc) via isolate-\u003efactory()-\u003eewFunctionTemplateRareData(...).\n\nSee the NewAccessPair example https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-base.cc;l\u003d63;drc\u003db676f82cbf85d66ed061afc818ea90de57aafb17\n\nThe following macro arguments should work for the \nRARE_ACCESSORS(c_functions, CFunctions, FixedArray, empty_fixed_array)\n\nLet me know if there is something unclear.",
+      "parentUuid": "7e711b42_58545489",
       "range": {
         "startLine": 27,
         "startChar": 14,
