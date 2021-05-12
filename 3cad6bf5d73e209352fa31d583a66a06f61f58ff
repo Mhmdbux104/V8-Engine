@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a09547_408297cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-05-12T10:00:26Z",
+      "side": 1,
+      "message": "Hi toon, \n\nwhen i run cpu profiler in riscv64, how can i to debug it \u003e\nit occurs:\nSegmentation fault\nCommand: /home/jenkins_node/workspace/v8-github-riscv64/v8-riscv/v8/out/riscv64.sim.debug/cctest test-cpu-profiler/Inlining2 --random-seed\u003d1310036293 --nohard-abort --enable-slow-asserts --verify-heap --testing-d8-test-runner\n\u003d\u003d\u003d cctest/test-cpu-profiler/StartProfilingAfterOsr \u003d\u003d\u003d\n--- stderr ---\n#\n# Fatal error in ../../src/objects/map-inl.h, line 763\n# Debug check failed: IsContextMap().\n#\n#\n#\n#FailureMessage Object: 0x7ffd56f0bbc0\n\u003d\u003d\u003d\u003d C stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d",
+      "revId": "3cad6bf5d73e209352fa31d583a66a06f61f58ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
