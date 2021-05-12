@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f8e06af_d06ac9aa",
+        "filename": "src/compiler/loop-analysis.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0501427_4adf8183",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44504de8_73078480",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-11T14:55:50Z",
       "side": 1,
       "message": "Can\u0027t you replace directly, i.e. in a single loop and without vector?",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dba6bd_6818398f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "I tried it, but it failed. I understand we are not allowed to modify the input of a use as we are traversing uses(). I am adding a clarifying comment.",
+      "parentUuid": "44504de8_73078480",
       "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7fda84d_40639865",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "I was planning to turn this off for now. I had it in the CL for testing purposes.",
+      "parentUuid": "ed65224a_169c6422",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d8a3dfd_95c0b0f6",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-11T14:55:50Z",
       "side": 1,
       "message": "Please add a description.",
+      "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5007ff07_bf7038fc",
+        "filename": "test/mjsunit/wasm/loop-unrolling.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d8a3dfd_95c0b0f6",
       "revId": "794ec2c6b87779c7a601f534d878c6ddfe103e9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

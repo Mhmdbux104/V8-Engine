@@ -231,6 +231,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c205dbdd_e58bffc0",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccae7764_ca58e648",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 251,
+        "endChar": 0
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc107ea1_ffcad7dc",
@@ -268,6 +292,30 @@
       "side": 1,
       "message": "Agreed, but let us resolve the previous comment first.",
       "parentUuid": "bc107ea1_ffcad7dc",
+      "range": {
+        "startLine": 714,
+        "startChar": 8,
+        "endLine": 714,
+        "endChar": 44
+      },
+      "revId": "05e882a7b3f6f39643d623a4b7ba0604c3be4957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86741f8c_547fcf14",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-12T12:37:29Z",
+      "side": 1,
+      "message": "This is not applicable if we have different operators.",
+      "parentUuid": "1b9dc36d_f72fd923",
       "range": {
         "startLine": 714,
         "startChar": 8,
