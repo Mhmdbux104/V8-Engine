@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14192568_a42842fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-12T09:02:29Z",
+      "side": 1,
+      "message": "Hey Andreas,\n\nAdding some side effect free markers to WebAssembly builtins.\nCan you please take a look?\n\nthanks,\nBenedikt",
+      "revId": "2b69459d625f6258e36f793b9670a552335c5807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
