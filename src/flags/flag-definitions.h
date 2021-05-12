@@ -388,6 +388,9 @@ DEFINE_BOOL(stress_snapshot, false,
 // there (that only happens in mksnapshot and in --stress-snapshot mode).
 DEFINE_NEG_IMPLICATION(stress_snapshot, incremental_marking)
 
+DEFINE_BOOL(disable_shared_ro_heap_for_testing, false,
+            "disables sharing of the read-only heap for testing")
+
 DEFINE_BOOL(lite_mode, V8_LITE_BOOL,
             "enables trade-off of performance for memory savings")
 
