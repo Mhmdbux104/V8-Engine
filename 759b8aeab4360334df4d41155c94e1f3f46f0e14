@@ -16,6 +16,23 @@
       "message": "Tests still passing locally",
       "revId": "759b8aeab4360334df4d41155c94e1f3f46f0e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac981784_111aae7e",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-12T15:21:08Z",
+      "side": 1,
+      "message": "Isn\u0027t this totally unused?",
+      "revId": "759b8aeab4360334df4d41155c94e1f3f46f0e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
