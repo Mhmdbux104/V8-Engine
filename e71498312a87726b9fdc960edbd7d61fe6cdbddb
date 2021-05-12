@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bd9e5b_8d2ec0fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-12T14:04:04Z",
+      "side": 1,
+      "message": "LGTM with nit.",
+      "revId": "e71498312a87726b9fdc960edbd7d61fe6cdbddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0eee3e1_91026448",
+        "filename": "test/inspector/debugger/wasm-side-effect-free-debug-evaluate.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-12T14:04:04Z",
+      "side": 1,
+      "message": "This would mean 100 WebAssembly pages. I think it\u0027s okay in this test to make it smaller.",
+      "range": {
+        "startLine": 48,
+        "startChar": 50,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "e71498312a87726b9fdc960edbd7d61fe6cdbddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
