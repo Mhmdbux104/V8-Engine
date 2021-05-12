@@ -1142,9 +1142,13 @@ void ImportedFunctionEntry::SetWasmToJs(
             wasm_to_js_wrapper->instructions().begin());
   DCHECK(wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToJsWrapper ||
          wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper);
-  Handle<Tuple2> tuple =
-      isolate->factory()->NewTuple2(instance_, callable, AllocationType::kOld);
-  instance_->imported_function_refs().set(index_, *tuple);
+  if (wasm_to_js_wrapper->kind() == wasm::WasmCode::kWasmToCapiWrapper) {
+    Handle<Tuple2> tuple = isolate->factory()->NewTuple2(instance_, callable,
+                                                         AllocationType::kOld);
+    instance_->imported_function_refs().set(index_, *tuple);
+  } else {
+    instance_->imported_function_refs().set(index_, *callable);
+  }
   instance_->imported_function_targets()[index_] =
       wasm_to_js_wrapper->instruction_start();
 }
@@ -1158,28 +1162,24 @@ void ImportedFunctionEntry::SetWasmToWasm(WasmInstanceObject instance,
   instance_->imported_function_targets()[index_] = call_target;
 }
 
-WasmInstanceObject ImportedFunctionEntry::instance() {
-  // The imported reference entry is either a target instance or a tuple
-  // of this instance and the target callable.
-  Object value = object_ref();
-  if (value.IsWasmInstanceObject()) {
-    return WasmInstanceObject::cast(value);
-  }
-  Tuple2 tuple = Tuple2::cast(value);
-  return WasmInstanceObject::cast(tuple.value1());
-}
-
 // Returns an empty Object() if no callable is available, a JSReceiver
 // otherwise.
 Object ImportedFunctionEntry::maybe_callable() {
   Object value = object_ref();
-  if (!value.IsTuple2()) return Object();
-  Tuple2 tuple = Tuple2::cast(value);
-  return JSReceiver::cast(tuple.value2());
+  if (value.IsCallable()) return value;
+  if (value.IsTuple2()) return Tuple2::cast(value).value2();
+  return Object();
 }
 
 JSReceiver ImportedFunctionEntry::callable() {
-  return JSReceiver::cast(Tuple2::cast(object_ref()).value2());
+  Object value = object_ref();
+  if (value.IsTuple2()) {
+    return JSReceiver::cast(Tuple2::cast(object_ref()).value2());
+  }
+  if (value.IsCallable()) {
+    return JSReceiver::cast(value);
+  }
+  UNREACHABLE();
 }
 
 Object ImportedFunctionEntry::object_ref() {
@@ -1372,6 +1372,13 @@ Address WasmInstanceObject::GetCallTarget(uint32_t func_index) {
   return native_module->GetCallTargetForFunction(func_index);
 }
 
+bool WasmInstanceObject::ImportedFunctionIsJS(uint32_t func_index) {
+  FixedArray refs = imported_function_refs();
+  if (func_index >= static_cast<uint32_t>(refs.length())) return false;
+  // Only JS functions store the callable as the imported ref.
+  return refs.get(static_cast<int>(func_index)).IsJSFunction();
+}
+
 int WasmInstanceObject::IndirectFunctionTableSize(
     Isolate* isolate, Handle<WasmInstanceObject> instance,
     uint32_t table_index) {
@@ -1467,15 +1474,20 @@ WasmInstanceObject::GetOrCreateWasmExternalFunction(
   Handle<Object> entry =
       FixedArray::get(module_object->export_wrappers(), wrapper_index, isolate);
 
+  bool target_is_js = instance->ImportedFunctionIsJS(function_index);
   Handle<Code> wrapper;
-  if (entry->IsCode()) {
+  if (entry->IsCode() && !target_is_js) {
     wrapper = Handle<Code>::cast(entry);
   } else {
     // The wrapper may not exist yet if no function in the exports section has
     // this signature. We compile it and store the wrapper in the module for
     // later use.
+    // If the call target is an imported JS function, we compile a JS-to-JS
+    // wrapper for it now.
+    // TODO(jkummerow): Consider caching JS-to-JS wrappers per signature.
     wrapper = wasm::JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
-        isolate, function.sig, instance->module(), function.imported);
+        isolate, function.sig, instance->module(), function.imported,
+        target_is_js);
     module_object->export_wrappers().set(wrapper_index, *wrapper);
   }
   result = Handle<WasmExternalFunction>::cast(WasmExportedFunction::New(
@@ -1554,10 +1566,8 @@ void WasmInstanceObject::ImportWasmJSFunctionIntoTable(
   }
 
   // Update the dispatch table.
-  Handle<Tuple2> tuple =
-      isolate->factory()->NewTuple2(instance, callable, AllocationType::kOld);
   IndirectFunctionTableEntry(instance, table_index, entry_index)
-      .Set(sig_id, call_target, *tuple);
+      .Set(sig_id, call_target, *callable);
 }
 
 // static
@@ -2079,8 +2089,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
 }
 
 JSReceiver WasmJSFunction::GetCallable() const {
-  return JSReceiver::cast(
-      Tuple2::cast(shared().wasm_js_function_data().ref()).value2());
+  return JSReceiver::cast(shared().wasm_js_function_data().ref());
 }
 
 const wasm::FunctionSig* WasmJSFunction::GetSignature(Zone* zone) {

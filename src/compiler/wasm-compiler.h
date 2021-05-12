@@ -129,7 +129,8 @@ wasm::WasmCode* CompileWasmCapiCallWrapper(wasm::WasmEngine*,
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
     Isolate* isolate, wasm::WasmEngine* wasm_engine,
     const wasm::FunctionSig* sig, const wasm::WasmModule* module,
-    bool is_import, const wasm::WasmFeatures& enabled_features);
+    bool is_import, bool target_is_js,
+    const wasm::WasmFeatures& enabled_features);
 
 MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
                                          const wasm::FunctionSig* sig,
@@ -738,6 +739,7 @@ class WasmGraphBuilder {
   bool use_js_isolate_and_params() const { return isolate_ != nullptr; }
   bool has_simd_ = false;
   bool needs_stack_check_ = false;
+  bool load_instance_from_parent_frame_ = false;
   const bool untrusted_code_mitigations_ = true;
 
   const wasm::FunctionSig* const sig_;
@@ -747,6 +749,7 @@ class WasmGraphBuilder {
   compiler::SourcePositionTable* const source_position_table_ = nullptr;
   Isolate* const isolate_;
   SetOncePointer<Node> instance_node_;
+  SetOncePointer<Node> isolate_root_node_;
 
   std::unique_ptr<Int64LoweringSpecialCase> lowering_special_case_;
   CallDescriptor* i32_atomic_wait_descriptor_ = nullptr;

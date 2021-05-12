@@ -1014,6 +1014,8 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
         break;
 #if V8_ENABLE_WEBASSEMBLY
       case WASM_TO_JS:
+        frame_header_size = TypedFrameConstants::kFixedFrameSizeFromFp;
+        break;
       case WASM:
       case WASM_COMPILE_LAZY:
         frame_header_size = WasmFrameConstants::kFixedFrameSizeFromFp;

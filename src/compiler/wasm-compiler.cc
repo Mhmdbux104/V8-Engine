@@ -391,6 +391,14 @@ class WasmGraphAssembler : public GraphAssembler {
                               WasmExportedFunctionData::kInstanceOffset));
   }
 
+  Node* LoadNativeContextFromContext(Node* context) {
+    Node* map = LoadMap(context);
+    return LoadFromObject(
+        MachineType::TaggedPointer(), map,
+        wasm::ObjectAccess::ToTagged(
+            Map::kConstructorOrBackPointerOrNativeContextOffset));
+  }
+
   // JavaScript objects.
 
   Node* LoadJSArrayElements(Node* js_array) {
@@ -492,12 +500,19 @@ void WasmGraphBuilder::Start(unsigned params) {
     parameters_[i] = nullptr;
   }
   // Initialize instance node.
-  instance_node_ =
-      use_js_isolate_and_params()
-          ? gasm_->LoadExportedFunctionInstance(
-                gasm_->LoadFunctionDataFromJSFunction(
-                    Param(Linkage::kJSCallClosureParamIndex, "%closure")))
-          : Param(wasm::kWasmInstanceParameterIndex);
+  if (load_instance_from_parent_frame_) {
+    Node* fp = graph()->NewNode(mcgraph()->machine()->LoadFramePointer());
+    Node* parent_fp = gasm_->LoadFromObject(MachineType::Pointer(), fp, 0);
+    instance_node_ =
+        gasm_->LoadFromObject(MachineType::Pointer(), parent_fp,
+                              WasmFrameConstants::kWasmInstanceOffset);
+  } else if (use_js_isolate_and_params()) {
+    instance_node_ = gasm_->LoadExportedFunctionInstance(
+        gasm_->LoadFunctionDataFromJSFunction(
+            Param(Linkage::kJSCallClosureParamIndex, "%closure")));
+  } else {
+    instance_node_ = Param(wasm::kWasmInstanceParameterIndex);
+  }
 }
 
 Node* WasmGraphBuilder::Param(int index, const char* debug_name) {
@@ -626,13 +641,17 @@ Node* WasmGraphBuilder::NoContextConstant() {
 Node* WasmGraphBuilder::GetInstance() { return instance_node_.get(); }
 
 Node* WasmGraphBuilder::BuildLoadIsolateRoot() {
-  if (use_js_isolate_and_params()) {
-    return mcgraph()->IntPtrConstant(isolate_->isolate_root());
-  } else {
-    // For wasm functions, the IsolateRoot is loaded from the instance node so
-    // that the generated code is Isolate independent.
-    return LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
+  if (!isolate_root_node_.is_set()) {
+    if (use_js_isolate_and_params()) {
+      isolate_root_node_ = mcgraph()->IntPtrConstant(isolate_->isolate_root());
+    } else {
+      // For wasm functions, the IsolateRoot is loaded from the instance node so
+      // that the generated code is Isolate independent.
+      isolate_root_node_ =
+          LOAD_INSTANCE_FIELD(IsolateRoot, MachineType::Pointer());
+    }
   }
+  return isolate_root_node_.get();
 }
 
 Node* WasmGraphBuilder::Int32Constant(int32_t value) {
@@ -2917,6 +2936,17 @@ Node* WasmGraphBuilder::BuildWasmReturnCall(const wasm::FunctionSig* sig,
                                             wasm::WasmCodePosition position,
                                             Node* instance_node,
                                             UseRetpoline use_retpoline) {
+  // WasmToJS call wrappers assume that they can read the instance from their
+  // caller frame, which is guaranteed for Wasm frames. A tail call can replace
+  // the only Wasm frame on the stack though, so persist the current instance
+  // into whatever the next frame is (Wasm or JS-to-Wasm).
+  Node* frame_pointer = gasm_->LoadFramePointer();
+  Node* parent_frame_pointer =
+      gasm_->LoadFromObject(MachineType::Pointer(), frame_pointer, 0);
+  gasm_->StoreToObject(ObjectAccess(MachineType::Pointer(), kNoWriteBarrier),
+                       parent_frame_pointer,
+                       WasmFrameConstants::kWasmInstanceOffset, GetInstance());
+
   CallDescriptor* call_descriptor =
       GetWasmCallDescriptor(mcgraph()->zone(), sig, use_retpoline);
   const Operator* op = mcgraph()->common()->TailCall(call_descriptor);
@@ -3158,27 +3188,12 @@ Node* WasmGraphBuilder::BuildCallRef(uint32_t sig_index, Vector<Node*> args,
 
   Node* function_data = gasm_->LoadFunctionDataFromJSFunction(args[0]);
 
-  auto load_target = gasm_->MakeLabel();
   auto end_label = gasm_->MakeLabel(MachineType::PointerRepresentation());
 
   Node* instance_node = gasm_->LoadFromObject(
       MachineType::TaggedPointer(), function_data,
       wasm::ObjectAccess::ToTagged(WasmFunctionData::kRefOffset));
 
-  Node* is_pair = gasm_->HasInstanceType(instance_node, TUPLE2_TYPE);
-  gasm_->GotoIfNot(is_pair, &load_target);
-  {
-    // Overwrite the tuple's "instance" entry with the current instance.
-    // TODO(jkummerow): Can we avoid this, by guaranteeing that it's always
-    // pre-populated?
-    gasm_->StoreToObject(
-        ObjectAccess(MachineType::TaggedPointer(), kFullWriteBarrier),
-        instance_node, wasm::ObjectAccess::ToTagged(Tuple2::kValue1Offset),
-        GetInstance());
-    gasm_->Goto(&load_target);
-  }
-
-  gasm_->Bind(&load_target);
   Node* target = BuildLoadCallTargetFromExportedFunctionData(function_data);
   Node* is_null_target = gasm_->WordEqual(target, gasm_->IntPtrConstant(0));
   gasm_->GotoIfNot(is_null_target, &end_label, target);
@@ -5997,6 +6012,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         stub_mode_(stub_mode),
         enabled_features_(features) {}
 
+  void SetLoadInstanceFromParentFrame() {
+    load_instance_from_parent_frame_ = true;
+  }
+
   CallDescriptor* GetI64ToBigIntCallDescriptor() {
     if (i64_to_bigint_descriptor_) return i64_to_bigint_descriptor_;
 
@@ -6656,7 +6675,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     const int wasm_param_count = static_cast<int>(sig_->parameter_count());
 
     // Build the start and the JS parameter nodes.
-    Start(wasm_param_count + 5);
+    int param_count = 1 /* closure */ + 1 /* receiver */ + wasm_param_count +
+                      1 /* new.target */ + 1 /* #arg */ + 1 /* context */;
+    Start(param_count);
 
     // Create the js_closure and js_context parameters.
     Node* js_closure = Param(Linkage::kJSCallClosureParamIndex, "%closure");
@@ -6775,23 +6796,34 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     int wasm_count = static_cast<int>(sig_->parameter_count());
 
     // Build the start and the parameter nodes.
-    Start(wasm_count + 4);
+    int param_count = 1 /* offset for first parameter index being -1 */ +
+                      1 /* target callable */ + wasm_count;
+    Start(param_count);
 
-    Node* native_context =
+    // The callable is, surprisingly, passed as the instance parameter.
+    Node* callable_node = Param(wasm::kWasmInstanceParameterIndex);
+
+    Node* current_native_context =
         LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer());
+
+    Node* function_context = nullptr;
+    Node* target_native_context = nullptr;
+    if (kind == WasmImportCallKind::kJSFunctionArityMatch ||
+        kind == WasmImportCallKind::kJSFunctionArityMismatch) {
+      function_context = gasm_->LoadContextFromJSFunction(callable_node);
+      target_native_context =
+          gasm_->LoadNativeContextFromContext(function_context);
+    }
 
     if (kind == WasmImportCallKind::kRuntimeTypeError) {
       // =======================================================================
       // === Runtime TypeError =================================================
       // =======================================================================
       BuildCallToRuntimeWithContext(Runtime::kWasmThrowJSTypeError,
-                                    native_context, nullptr, 0);
+                                    current_native_context, nullptr, 0);
       TerminateThrow(effect(), control());
       return false;
     }
-
-    // The callable is passed as the last parameter, after Wasm arguments.
-    Node* callable_node = Param(wasm_count + 1);
 
     Node* undefined_node = UndefinedValue();
 
@@ -6807,13 +6839,11 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       case WasmImportCallKind::kJSFunctionArityMatch: {
         base::SmallVector<Node*, 16> args(wasm_count + 7);
         int pos = 0;
-        Node* function_context =
-            gasm_->LoadContextFromJSFunction(callable_node);
         args[pos++] = callable_node;  // target callable.
 
         // Determine receiver at runtime.
-        args[pos++] =
-            BuildReceiverNode(callable_node, native_context, undefined_node);
+        args[pos++] = BuildReceiverNode(callable_node, target_native_context,
+                                        undefined_node);
 
         auto call_descriptor = Linkage::GetJSCallDescriptor(
             graph()->zone(), false, wasm_count + 1, CallDescriptor::kNoFlags);
@@ -6841,8 +6871,8 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
         args[pos++] = callable_node;  // target callable.
         // Determine receiver at runtime.
-        args[pos++] =
-            BuildReceiverNode(callable_node, native_context, undefined_node);
+        args[pos++] = BuildReceiverNode(callable_node, target_native_context,
+                                        undefined_node);
 
         // Convert wasm numbers to JS values.
         pos = AddArgumentNodes(VectorOf(args), pos, wasm_count, sig_);
@@ -6852,8 +6882,6 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         args[pos++] = undefined_node;                        // new target
         args[pos++] = Int32Constant(wasm_count);             // argument count
 
-        Node* function_context =
-            gasm_->LoadContextFromJSFunction(callable_node);
         args[pos++] = function_context;
         args[pos++] = effect();
         args[pos++] = control();
@@ -6889,7 +6917,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
         // here is only needed if the target is a constructor to throw a
         // TypeError, if the target is a native function, or if the target is a
         // callable JSObject, which can only be constructed by the runtime.
-        args[pos++] = native_context;
+        args[pos++] = current_native_context;
         args[pos++] = effect();
         args[pos++] = control();
 
@@ -6908,16 +6936,16 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     if (sig_->return_count() <= 1) {
       Node* val = sig_->return_count() == 0
                       ? Int32Constant(0)
-                      : FromJS(call, native_context, sig_->GetReturn());
+                      : FromJS(call, current_native_context, sig_->GetReturn());
       BuildModifyThreadInWasmFlag(true);
       Return(val);
     } else {
-      Node* fixed_array =
-          BuildMultiReturnFixedArrayFromIterable(sig_, call, native_context);
+      Node* fixed_array = BuildMultiReturnFixedArrayFromIterable(
+          sig_, call, current_native_context);
       base::SmallVector<Node*, 8> wasm_values(sig_->return_count());
       for (unsigned i = 0; i < sig_->return_count(); ++i) {
         wasm_values[i] = FromJS(gasm_->LoadFixedArrayElementAny(fixed_array, i),
-                                native_context, sig_->GetReturn(i));
+                                current_native_context, sig_->GetReturn(i));
       }
       BuildModifyThreadInWasmFlag(true);
       Return(VectorOf(wasm_values));
@@ -7045,12 +7073,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     // Load the original callable from the closure.
     Node* func_data = gasm_->LoadFunctionDataFromJSFunction(closure);
-    Node* pair = gasm_->LoadFromObject(
+    Node* callable = gasm_->LoadFromObject(
         MachineType::AnyTagged(), func_data,
         wasm::ObjectAccess::ToTagged(WasmJSFunctionData::kRefOffset));
-    Node* callable = gasm_->LoadFromObject(
-        MachineType::AnyTagged(), pair,
-        wasm::ObjectAccess::ToTagged(Tuple2::kValue2Offset));
 
     // Call the underlying closure.
     base::SmallVector<Node*, 16> args(wasm_count + 7);
@@ -7216,7 +7241,8 @@ void BuildInlinedJSToWasmWrapper(
 std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
     Isolate* isolate, wasm::WasmEngine* wasm_engine,
     const wasm::FunctionSig* sig, const wasm::WasmModule* module,
-    bool is_import, const wasm::WasmFeatures& enabled_features) {
+    bool is_import, bool target_is_js,
+    const wasm::WasmFeatures& enabled_features) {
   //----------------------------------------------------------------------------
   // Create the Graph.
   //----------------------------------------------------------------------------
@@ -7233,7 +7259,11 @@ std::unique_ptr<OptimizedCompilationJob> NewJSToWasmCompilationJob(
   WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, module, isolate,
                                   nullptr, StubCallMode::kCallBuiltinPointer,
                                   enabled_features);
-  builder.BuildJSToWasmWrapper(is_import);
+  if (target_is_js) {
+    builder.BuildJSToJSWrapper();
+  } else {
+    builder.BuildJSToWasmWrapper(is_import);
+  }
 
   //----------------------------------------------------------------------------
   // Create the compilation job.
@@ -7510,6 +7540,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
   WasmWrapperGraphBuilder builder(
       &zone, mcgraph, sig, env->module, nullptr, source_position_table,
       StubCallMode::kCallWasmRuntimeStub, env->enabled_features);
+  builder.SetLoadInstanceFromParentFrame();
   builder.BuildWasmToJSWrapper(kind, expected_arity);
 
   // Build a name in the form "wasm-to-js-<kind>-<signature>".
@@ -7604,6 +7635,7 @@ MaybeHandle<Code> CompileWasmToJSWrapper(Isolate* isolate,
   WasmWrapperGraphBuilder builder(zone.get(), mcgraph, sig, nullptr, nullptr,
                                   nullptr, StubCallMode::kCallBuiltinPointer,
                                   wasm::WasmFeatures::FromIsolate(isolate));
+  builder.SetLoadInstanceFromParentFrame();
   builder.BuildWasmToJSWrapper(kind, expected_arity);
 
   // Build a name in the form "wasm-to-js-<kind>-<signature>".
@@ -7899,8 +7931,7 @@ CallDescriptor* GetWasmCallDescriptor(
     bool need_frame_state) {
   // The extra here is to accomodate the instance object as first parameter
   // and, when specified, the additional callable.
-  bool extra_callable_param =
-      call_kind == kWasmImportWrapper || call_kind == kWasmCapiFunction;
+  bool extra_callable_param = call_kind == kWasmCapiFunction;
   int extra_params = extra_callable_param ? 2 : 1;
   LocationSignature::Builder locations(zone, fsig->return_count(),
                                        fsig->parameter_count() + extra_params);

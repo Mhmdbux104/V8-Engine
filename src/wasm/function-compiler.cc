@@ -304,17 +304,18 @@ bool UseGenericWrapper(const FunctionSig* sig) {
 
 JSToWasmWrapperCompilationUnit::JSToWasmWrapperCompilationUnit(
     Isolate* isolate, WasmEngine* wasm_engine, const FunctionSig* sig,
-    const WasmModule* module, bool is_import,
+    const WasmModule* module, bool is_import, bool target_is_js,
     const WasmFeatures& enabled_features, AllowGeneric allow_generic)
     : isolate_(isolate),
       is_import_(is_import),
       sig_(sig),
       use_generic_wrapper_(allow_generic && UseGenericWrapper(sig) &&
                            !is_import),
-      job_(use_generic_wrapper_ ? nullptr
-                                : compiler::NewJSToWasmCompilationJob(
-                                      isolate, wasm_engine, sig, module,
-                                      is_import, enabled_features)) {}
+      job_(use_generic_wrapper_
+               ? nullptr
+               : compiler::NewJSToWasmCompilationJob(
+                     isolate, wasm_engine, sig, module, is_import, target_is_js,
+                     enabled_features)) {}
 
 JSToWasmWrapperCompilationUnit::~JSToWasmWrapperCompilationUnit() = default;
 
@@ -347,12 +348,12 @@ Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
 // static
 Handle<Code> JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
     Isolate* isolate, const FunctionSig* sig, const WasmModule* module,
-    bool is_import) {
+    bool is_import, bool target_is_js) {
   // Run the compilation unit synchronously.
   WasmFeatures enabled_features = WasmFeatures::FromIsolate(isolate);
   JSToWasmWrapperCompilationUnit unit(isolate, isolate->wasm_engine(), sig,
-                                      module, is_import, enabled_features,
-                                      kAllowGeneric);
+                                      module, is_import, target_is_js,
+                                      enabled_features, kAllowGeneric);
   unit.Execute();
   return unit.Finalize();
 }
@@ -362,10 +363,11 @@ Handle<Code> JSToWasmWrapperCompilationUnit::CompileSpecificJSToWasmWrapper(
     Isolate* isolate, const FunctionSig* sig, const WasmModule* module) {
   // Run the compilation unit synchronously.
   const bool is_import = false;
+  const bool target_is_js = false;  // Since it can't be an import.
   WasmFeatures enabled_features = WasmFeatures::FromIsolate(isolate);
   JSToWasmWrapperCompilationUnit unit(isolate, isolate->wasm_engine(), sig,
-                                      module, is_import, enabled_features,
-                                      kDontAllowGeneric);
+                                      module, is_import, target_is_js,
+                                      enabled_features, kDontAllowGeneric);
   unit.Execute();
   return unit.Finalize();
 }

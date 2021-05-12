@@ -110,7 +110,6 @@ class ImportedFunctionEntry {
   // Initialize this entry as a Wasm to Wasm call.
   void SetWasmToWasm(WasmInstanceObject target_instance, Address call_target);
 
-  WasmInstanceObject instance();
   JSReceiver callable();
   Object maybe_callable();
   Object object_ref();
@@ -521,6 +520,7 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
   static Handle<WasmInstanceObject> New(Isolate*, Handle<WasmModuleObject>);
 
   Address GetCallTarget(uint32_t func_index);
+  bool ImportedFunctionIsJS(uint32_t func_index);
 
   static int IndirectFunctionTableSize(Isolate* isolate,
                                        Handle<WasmInstanceObject> instance,

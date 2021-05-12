@@ -694,7 +694,8 @@ MaybeHandle<WasmInstanceObject> InstanceBuilder::Build() {
     auto& function = module_->functions[start_index];
     Handle<Code> wrapper_code =
         JSToWasmWrapperCompilationUnit::CompileJSToWasmWrapper(
-            isolate_, function.sig, module_, function.imported);
+            isolate_, function.sig, module_, function.imported,
+            instance->ImportedFunctionIsJS(start_index));
     // TODO(clemensb): Don't generate an exported function for the start
     // function. Use CWasmEntry instead.
     start_function_ = WasmExportedFunction::New(

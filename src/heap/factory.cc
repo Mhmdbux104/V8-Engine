@@ -1394,7 +1394,6 @@ Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
     Address opt_call_target, Handle<JSReceiver> callable, int return_count,
     int parameter_count, Handle<PodArray<wasm::ValueType>> serialized_sig,
     Handle<Code> wrapper_code) {
-  Handle<Tuple2> pair = NewTuple2(null_value(), callable, AllocationType::kOld);
   Map map = *wasm_js_function_data_map();
   WasmJSFunctionData result =
       WasmJSFunctionData::cast(AllocateRawWithImmortalMap(
@@ -1402,7 +1401,7 @@ Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
   DisallowGarbageCollection no_gc;
   result.AllocateExternalPointerEntries(isolate());
   result.set_foreign_address(isolate(), opt_call_target);
-  result.set_ref(*pair);
+  result.set_ref(*callable);
   result.set_serialized_return_count(return_count);
   result.set_serialized_parameter_count(parameter_count);
   result.set_serialized_signature(*serialized_sig);

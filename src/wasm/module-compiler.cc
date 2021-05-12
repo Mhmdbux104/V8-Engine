@@ -1379,9 +1379,12 @@ int AddExportWrapperUnits(Isolate* isolate, WasmEngine* wasm_engine,
     auto& function = native_module->module()->functions[exp.index];
     JSToWasmWrapperKey key(function.imported, *function.sig);
     if (keys.insert(key).second) {
+      // We precompile wrappers for the assumption that exported functions
+      // are Wasm functions.
+      constexpr bool target_is_js = false;
       auto unit = std::make_shared<JSToWasmWrapperCompilationUnit>(
           isolate, wasm_engine, function.sig, native_module->module(),
-          function.imported, enabled_features,
+          function.imported, target_is_js, enabled_features,
           JSToWasmWrapperCompilationUnit::kAllowGeneric);
       builder->AddJSToWasmWrapperUnit(std::move(unit));
     }
@@ -3449,9 +3452,12 @@ void CompileJsToWasmWrappers(Isolate* isolate, const WasmModule* module,
     auto& function = module->functions[exp.index];
     JSToWasmWrapperKey key(function.imported, *function.sig);
     if (queue.insert(key)) {
+      // We precompile wrappers for the assumption that exported functions
+      // are Wasm functions.
+      constexpr bool target_is_js = false;
       auto unit = std::make_unique<JSToWasmWrapperCompilationUnit>(
           isolate, isolate->wasm_engine(), function.sig, module,
-          function.imported, enabled_features,
+          function.imported, target_is_js, enabled_features,
           JSToWasmWrapperCompilationUnit::kAllowGeneric);
       compilation_units.emplace(key, std::move(unit));
     }

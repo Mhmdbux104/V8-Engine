@@ -123,6 +123,7 @@ class V8_EXPORT_PRIVATE JSToWasmWrapperCompilationUnit final {
   JSToWasmWrapperCompilationUnit(Isolate* isolate, WasmEngine* wasm_engine,
                                  const FunctionSig* sig,
                                  const wasm::WasmModule* module, bool is_import,
+                                 bool target_is_js,
                                  const WasmFeatures& enabled_features,
                                  AllowGeneric allow_generic);
   ~JSToWasmWrapperCompilationUnit();
@@ -139,7 +140,7 @@ class V8_EXPORT_PRIVATE JSToWasmWrapperCompilationUnit final {
   static Handle<Code> CompileJSToWasmWrapper(Isolate* isolate,
                                              const FunctionSig* sig,
                                              const WasmModule* module,
-                                             bool is_import);
+                                             bool is_import, bool target_is_js);
 
   // Run a compilation unit synchronously, but ask for the specific
   // wrapper.
