@@ -29,8 +29,8 @@ namespace {
 
 void TraceConservatively(ConservativeTracingVisitor* conservative_visitor,
                          const HeapObjectHeader& header) {
-  Address* payload = reinterpret_cast<Address*>(header.Payload());
-  const size_t payload_size = header.GetSize();
+  Address* payload = reinterpret_cast<Address*>(header.ObjectStart());
+  const size_t payload_size = header.AllocatedSize();
   for (size_t i = 0; i < (payload_size / sizeof(Address)); ++i) {
     Address maybe_ptr = payload[i];
 #if defined(MEMORY_SANITIZER)
@@ -78,8 +78,8 @@ void ConservativeTracingVisitor::TraceConservativelyIfNeeded(
 void ConservativeTracingVisitor::VisitFullyConstructedConservatively(
     HeapObjectHeader& header) {
   visitor_.Visit(
-      header.Payload(),
-      {header.Payload(),
+      header.ObjectStart(),
+      {header.ObjectStart(),
        GlobalGCInfoTable::GCInfoFromIndex(header.GetGCInfoIndex()).trace});
 }
 
