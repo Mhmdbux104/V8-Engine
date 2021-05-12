@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73306069_1dd94254",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1273,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "There is no correctness reason; I was assuming that user code could use the old API, FunctionTemplate::New, when there is no CFunction to pass. But it would still work in the same way if it called FunctionTemplate::NewWithCFunctionOverloads with an empty MemorySpan. We should enable it if that makes the generated code simpler.",
+      "parentUuid": "c0dd6ab5_189ef57a",
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59b61bcf_3dd6389a",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862d85b5_237d7823",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1336,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "59b61bcf_3dd6389a",
+      "range": {
+        "startLine": 1333,
+        "startChar": 0,
+        "endLine": 1336,
+        "endChar": 55
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6fdbf98_ae20a989",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-05-11T21:51:47Z",
       "side": 1,
       "message": "nit: let\u0027s create a temporary int variable for this.",
+      "range": {
+        "startLine": 1337,
+        "startChar": 24,
+        "endLine": 1337,
+        "endChar": 69
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7354390_85bcac58",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6fdbf98_ae20a989",
       "range": {
         "startLine": 1337,
         "startChar": 24,
@@ -135,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9ee9d6_e05678d9",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1339,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1750cf_2ca8fee6",
+      "range": {
+        "startLine": 1339,
+        "startChar": 6,
+        "endLine": 1339,
+        "endChar": 16
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9505f7_e500f0d4",
@@ -148,6 +238,24 @@
       "writtenOn": "2021-05-11T21:51:47Z",
       "side": 1,
       "message": "Let\u0027s add a \"DisallowGarbageCollection no_gc;\" scope here for documentation, since you\u0027re dealing with raw pointers.",
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc552d62_e39db9ef",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6654,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9505f7_e500f0d4",
       "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1918cf17_f787d513",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "However, these are static functions that act as a factory for the ZoneVector, useful to initialize FunctionTemplateInfoData::c_functions_ and to initialize the functions in FunctionTemplateInfoRef::c_functions();\nthe alternative would be to enumerate and add all items in both places.",
+      "parentUuid": "cf002bbe_e26917eb",
+      "range": {
+        "startLine": 6678,
+        "startChar": 0,
+        "endLine": 6678,
+        "endChar": 56
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "becfefb4_2f71c76a",
         "filename": "src/objects/templates.tq",
         "patchSetId": 6
@@ -211,6 +343,30 @@
       "writtenOn": "2021-05-11T21:51:47Z",
       "side": 1,
       "message": "Could you always use a FixedArray (we can use the empty_fixed_array as placeholder instead of Undefined) here? I think this should simplify the code a bit.",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e711b42_58545489",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-12T04:46:42Z",
+      "side": 1,
+      "message": "I need some help here. I can define in templates.tq:\n  c_functions: FixedArray;\n  c_signatures: FixedArray;\n\nand in templates.h:\n  DECL_RARE_ACCESSORS(c_functions, CFunctions, FixedArray)\n  DECL_RARE_ACCESSORS(c_signatures, CSignatures, FixedArray)\n\nbut I don\u0027t know how to initialized these data members with the isolate empty FixedArray in templates-inl.h:\nRARE_ACCESSORS(c_functions, CFunctions, FixedArray, ???)\nRARE_ACCESSORS(c_signatures, CSignatures, FixedArray, ???)\n\nwhere:\n#define RARE_ACCESSORS(Name, CamelName, Type, Default)                        \\\n  DEF_GETTER(FunctionTemplateInfo, Get##CamelName, Type) {                    \\\n    HeapObject extra \u003d rare_data(cage_base, kAcquireLoad);                    \\\n    HeapObject undefined \u003d GetReadOnlyRoots(cage_base).undefined_value();     \\\n    return extra \u003d\u003d undefined ? Default                                       \\\n                              : FunctionTemplateRareData::cast(extra).Name(); \\\n  }                                                                           \\\n  ...\n\nI would need the isolate to call empty_fixed_array() there.",
+      "parentUuid": "becfefb4_2f71c76a",
       "range": {
         "startLine": 27,
         "startChar": 14,
