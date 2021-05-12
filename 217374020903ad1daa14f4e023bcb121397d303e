@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ac33ba_e010e1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-12T16:41:07Z",
+      "side": 1,
+      "message": "ptal.\n\nPayload \u003d\u003e ObjectStart\nPayloadEnd \u003d\u003e ObjectEnd\nGetSize \u003d\u003e AllocatedSize\nSetSize \u003d\u003e SetAllocatedSize\nFromPayload \u003d\u003e FromObject\n\nI looked into renaming page methods as well but I don\u0027t think that would be needed after this change.\nLet me know if you disagree.",
+      "revId": "217374020903ad1daa14f4e023bcb121397d303e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
