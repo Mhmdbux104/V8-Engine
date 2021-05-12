@@ -127,6 +127,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ed5084f_f1abba9e",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-12T08:17:34Z",
+      "side": 1,
+      "message": "This should be fine. We already have two entries with the same name for an API function that comes with a CFunction.",
+      "parentUuid": "bcfa6878_ec234310",
+      "range": {
+        "startLine": 2278,
+        "startChar": 7,
+        "endLine": 2278,
+        "endChar": 50
+      },
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e51427f_2969d42f",
         "filename": "src/objects/objects.cc",
         "patchSetId": 3
