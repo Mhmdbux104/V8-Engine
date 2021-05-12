@@ -2319,10 +2319,22 @@ void CodeGenerator::AssembleArchBoolean(Instruction* instr,
       __ Xor(result, kScratchReg, 1);
     }
     return;
+  } else if (instr->arch_opcode() == kArchStackPointerGreaterThan) {
+    cc = FlagsConditionToConditionCmp(condition);
+    DCHECK((cc == Uless_equal) || (cc == Ugreater));
+    if (cc == Uless_equal) {
+      __ xori(i.OutputRegister(), i.OutputRegister(), 1);
+    }
+    return;
   } else {
     PrintF("AssembleArchBranch Unimplemented arch_opcode is : %d\n",
            instr->arch_opcode());
     TRACE_UNIMPL();
+    switch(instr->arch_opcode()) { 
+#define Pcode(op) case k##op: std::cout << #op << std::endl; break;
+      ARCH_OPCODE_LIST(Pcode);
+#undef Pcode
+    }
     UNIMPLEMENTED();
   }
 }
