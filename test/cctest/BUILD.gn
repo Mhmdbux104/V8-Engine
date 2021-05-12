@@ -465,6 +465,7 @@ v8_source_set("cctest_sources") {
   defines = []
   deps = [
     "../..:run_torque",
+    "../..:v8_base_without_compiler",
     "../..:v8_shared_internal_headers",
   ]
 
