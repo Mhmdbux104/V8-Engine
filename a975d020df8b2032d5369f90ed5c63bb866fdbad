@@ -149,6 +149,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6a0cc6_dc8bf0e5",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2278,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-12T08:40:52Z",
+      "side": 1,
+      "message": "Good point from Georg. Then I think the code Paolo wrote is fine.",
+      "parentUuid": "6ed5084f_f1abba9e",
+      "range": {
+        "startLine": 2278,
+        "startChar": 7,
+        "endLine": 2278,
+        "endChar": 50
+      },
+      "revId": "a975d020df8b2032d5369f90ed5c63bb866fdbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e51427f_2969d42f",
