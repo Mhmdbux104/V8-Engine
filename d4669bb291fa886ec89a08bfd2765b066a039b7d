@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fa867b_3791e23c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1326190
+      },
+      "writtenOn": "2021-05-12T01:06:54Z",
+      "side": 1,
+      "message": "This fixes another issue with the fuzzer\u0027s version of a module callback.\nPTAL, thanks!",
+      "revId": "d4669bb291fa886ec89a08bfd2765b066a039b7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
