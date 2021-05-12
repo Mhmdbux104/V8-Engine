@@ -108,11 +108,12 @@ void ArrayBufferSweeper::EnsureFinished() {
 void ArrayBufferSweeper::MergeBackExtensionsWhenSwept() {
   if (sweeping_in_progress_) {
     DCHECK(job_.has_value());
+    UpdateCountersForConcurrentlySweptExtensions();
+
     if (job_->state_ == SweepingState::kDone) {
       Merge();
+      CHECK_EQ(freed_bytes_.load(std::memory_order_relaxed), 0);
       sweeping_in_progress_ = false;
-    } else {
-      UpdateCountersForConcurrentlySweptExtensions();
     }
   }
 }
