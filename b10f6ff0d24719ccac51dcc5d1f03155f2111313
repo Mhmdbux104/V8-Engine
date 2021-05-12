@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f143b12c_59662c62",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-12T13:05:03Z",
+      "side": 1,
+      "message": "I think it would make more sense to pass through the attributes for which you\u0027re looking up a transition, rather than telling LookupTransition why you\u0027re looking up a transition. Please translate access_mode to DONT_ENUM at the caller site.",
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77d5287e_a7e7aaf2",
         "filename": "src/compiler/access-info.cc",
         "patchSetId": 10
@@ -37,6 +54,57 @@
       "writtenOn": "2021-05-12T06:35:53Z",
       "side": 1,
       "message": "Add {} (multiline)",
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5eddfa4_658b0653",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 932,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-12T13:05:03Z",
+      "side": 1,
+      "message": "Why do we pass in the language mode here? At least right now this is always strict afaict; but I\u0027m unsure where it would matter even if it were sloppy.",
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c247f2ac_ea9cb2b4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2519,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-12T13:05:03Z",
+      "side": 1,
+      "message": "I wonder if it wouldn\u0027t make more sense to have a special version for private keys that folds in the context load rather than having additional bytecodes and register moves (for the key). If I\u0027m not mistaken the context containing the private names is always either the current active context or its parent (if the constructor itself requires a context)?\n\nGiven that the other cases are likely pretty unusual, we could make them slower. Or we could have 2 different bytecodes...",
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364ebfc5_2c1be191",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-12T13:05:03Z",
+      "side": 1,
+      "message": "What case does this cover? If this is just class { [0]\u003d1 } we can do ToName(...) at compiletime rather than runtime; plus it\u0027s probably not necessary at all?",
       "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
