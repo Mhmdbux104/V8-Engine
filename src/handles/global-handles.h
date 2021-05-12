@@ -370,6 +370,26 @@ class GlobalHandleVector {
   std::vector<Address, StrongRootBlockAllocator> locations_;
 };
 
+// Global Handle with a weak reference to the object.
+template <typename T>
+class WeakHandle {
+ public:
+  explicit WeakHandle(Handle<T> handle, Isolate* isolate);
+  ~WeakHandle();
+  WeakHandle(const WeakHandle&) V8_NOEXCEPT = delete;
+  WeakHandle(WeakHandle&&) V8_NOEXCEPT = default;
+
+  WeakHandle& operator=(const WeakHandle&) V8_NOEXCEPT = delete;
+  WeakHandle& operator=(WeakHandle&&) V8_NOEXCEPT = default;
+
+  MaybeHandle<T> handle() const;
+
+ private:
+  // Store the location in a unique_ptr so that its address stays the same even
+  // when this object is moved.
+  std::unique_ptr<Address*> location_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
