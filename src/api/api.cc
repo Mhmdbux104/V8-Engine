@@ -9881,8 +9881,9 @@ void EmbedderHeapTracer::SetStackStart(void* stack_start) {
 void EmbedderHeapTracer::NotifyEmptyEmbedderStack() {
   CHECK(isolate_);
   reinterpret_cast<i::Isolate*>(isolate_)
-      ->global_handles()
-      ->NotifyEmptyEmbedderStack();
+      ->heap()
+      ->local_embedder_heap_tracer()
+      ->NotifyEmptyEmbedderStackIfNeeded();
 }
 
 void EmbedderHeapTracer::FinalizeTracing() {
