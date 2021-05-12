@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f839e39_62b4c7a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-12T05:39:38Z",
+      "side": 1,
+      "message": "This fix is mainly for fixing the tests that caused shipping ptr cage to be reverted: https://ci.chromium.org/ui/p/chromium/builders/try/linux_chromium_tsan_rel_ng/848645/overview\n\nAuctionV8Helper [1] turns on --jitless after V8 has been initialized for the process, which was causing subsequent Isolates to not use the shared CodeRange during initialization. At the same time, the builtins kept on using the shared CodeRange since their instruction streams are fetched without an Isolate*, and so assumed that the shared CodeRange was in use since it was initialized.\n\nIn general I don\u0027t think we should support toggling FLAG_jitless like this and the TODO in [1] calls this out as possibly unsafe, though this CL seems fine for fixing the immediate failures. WDYT?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:content/services/auction_worklet/auction_v8_helper.cc;l\u003d37-53;drc\u003db676f82cbf85d66ed061afc818ea90de57aafb17?q\u003dAuctionV8Helper\u0026ss\u003dchromium",
+      "revId": "9bdb97d35078f919763877d159f513429778aa84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
