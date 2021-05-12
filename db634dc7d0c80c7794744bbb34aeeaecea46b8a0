@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db705918_71434195",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-12T22:40:34Z",
+      "side": 1,
+      "message": "Stamp for reland; fixes were done in separate CLs, see commit message.",
+      "revId": "db634dc7d0c80c7794744bbb34aeeaecea46b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
