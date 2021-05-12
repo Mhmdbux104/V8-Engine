@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91890334_e2389e21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-05-12T13:14:35Z",
+      "side": 1,
+      "message": "2 new APIs are used by this CL:\n\nDisallowGarbageCollection\nkRelaxedLoad\n\nPulling in the changes introducing those APIs would be too invasive. I\u0027m not sure how difficult it would be to rework this CL instead.",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7600728_77277e74",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de329383_9bc850af",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-05-12T13:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7600728_77277e74",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7d69bd_4d96b8be",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-05-10T13:34:38Z",
       "side": 1,
       "message": "Ditto.\nThe CL added just DeletePropertyGeneralizesConstness.",
+      "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c277b60b_6f680545",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3085,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-05-12T13:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7d69bd_4d96b8be",
       "revId": "31a72f6fd55c205476277f90395d536255cd1d15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
