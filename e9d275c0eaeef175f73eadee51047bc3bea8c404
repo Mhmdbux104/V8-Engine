@@ -16,6 +16,24 @@
       "message": "For backmerges afaik you\u0027ll have to follow the merge process described in https://v8.dev/docs/merge-patch.",
       "revId": "e9d275c0eaeef175f73eadee51047bc3bea8c404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "208cf46f_ca8e2f4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-05-12T13:58:55Z",
+      "side": 1,
+      "message": "I opened this: https://bugs.chromium.org/p/v8/issues/detail?id\u003d11764\nPlease take a look. Thanks.",
+      "parentUuid": "3510f5bf_d0a0f98e",
+      "revId": "e9d275c0eaeef175f73eadee51047bc3bea8c404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
