@@ -1308,7 +1308,7 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
       main_thread_local_heap()->state_.exchange(LocalHeap::kRunning);
 
   CHECK(old_state == LocalHeap::kRunning ||
-        old_state == LocalHeap::kCollectionRequested);
+        old_state == LocalHeap::kSafepointRequested);
 
   // Resume all threads waiting for the GC.
   collection_barrier_->ResumeThreadsAwaitingCollection();
@@ -2156,7 +2156,7 @@ size_t Heap::PerformGarbageCollection(
 
   SafepointScope safepoint_scope(this);
 
-  // Shared isolates cannot have any clients when running GC at the moment.
+  // Shared isolates cannot have any clients on collections at the moment.
   DCHECK_IMPLIES(IsShared(), !isolate()->HasClientIsolates());
 
   collection_barrier_->StopTimeToCollectionTimer();
