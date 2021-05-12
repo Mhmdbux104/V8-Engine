@@ -371,6 +371,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a8e045_08c4c385",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-12T18:04:01Z",
+      "side": 1,
+      "message": "I think Toon\u0027s comment is saying to move the \"use DONT_ENUM instead of NONE\" thing out to the callers, maybe that\u0027s fine",
+      "parentUuid": "5b669235_f2c76a2f",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a2b1ec_d28d333d",
