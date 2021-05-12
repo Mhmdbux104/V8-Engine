@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c72b9b_7de92742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-12T18:12:38Z",
+      "side": 1,
+      "message": "Uh, I swear I tested a build and local test run before uploading, so I\u0027m not sure why it didn\u0027t rebuild bytecode-array-builder.o :( sorry for the spam",
+      "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
