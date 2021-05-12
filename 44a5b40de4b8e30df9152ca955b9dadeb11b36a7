@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae62c33_339863ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-05-12T12:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9af02d_e84d812e",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 85
+      },
+      "revId": "44a5b40de4b8e30df9152ca955b9dadeb11b36a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab131774_c34afeed",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-05-10T13:34:00Z",
       "side": 1,
       "message": "This needs to be resolved.",
+      "revId": "44a5b40de4b8e30df9152ca955b9dadeb11b36a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45174d37_bd6f06d1",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2021-05-12T12:32:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab131774_c34afeed",
       "revId": "44a5b40de4b8e30df9152ca955b9dadeb11b36a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
