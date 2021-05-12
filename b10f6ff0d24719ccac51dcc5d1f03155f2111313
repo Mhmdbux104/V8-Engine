@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d5287e_a7e7aaf2",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:35:53Z",
+      "side": 1,
+      "message": "Not sure I understand the second part of the comment.",
+      "range": {
+        "startLine": 1095,
+        "startChar": 21,
+        "endLine": 1096,
+        "endChar": 18
+      },
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab43247b_16f2f455",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:35:53Z",
+      "side": 1,
+      "message": "Add {} (multiline)",
+      "revId": "b10f6ff0d24719ccac51dcc5d1f03155f2111313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

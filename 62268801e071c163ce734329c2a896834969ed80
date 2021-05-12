@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e856fd_4a887784",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:35:53Z",
+      "side": 1,
+      "message": "Thanks the new message is 👍👍",
+      "parentUuid": "ad86b7ba_46405d57",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9475e4_dea164c6",
@@ -331,6 +349,24 @@
       "side": 1,
       "message": "I\u0027m including the solution I came up with in the current edition --- however I\u0027m happy to iterate on this and do it in a nicer way if preferred.",
       "parentUuid": "330bdf12_ca1131ce",
+      "revId": "62268801e071c163ce734329c2a896834969ed80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b669235_f2c76a2f",
+        "filename": "src/compiler/js-generic-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:35:53Z",
+      "side": 1,
+      "message": "\u003e This is a complete hack\n\nThe code access-info.cc looks decent enough to me, am I missing something that makes this a hack? \n\nI\u0027m unresolving the comment just to make sure your explanation above is seen by other reviewers. Personally I\u0027m fine with keeping your current solution + NCS support.",
+      "parentUuid": "9f9787cb_22253f01",
       "revId": "62268801e071c163ce734329c2a896834969ed80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
