@@ -147,6 +147,9 @@ class V8_EXPORT_PRIVATE LocalEmbedderHeapTracer final {
                              WrapperDescriptor::kUnknownEmbedderId);
   }
 
+  void NotifyEmptyEmbedderStackIfNeeded(
+      EmbedderHeapTracer::EmbedderStackState stack_state);
+
   Isolate* const isolate_;
   EmbedderHeapTracer* remote_tracer_ = nullptr;
   DefaultEmbedderRootsHandler default_embedder_roots_handler_;
@@ -186,11 +189,7 @@ class V8_EXPORT_PRIVATE V8_NODISCARD EmbedderStackStateScope final {
       : local_tracer_(local_tracer),
         old_stack_state_(local_tracer_->embedder_stack_state_) {
     local_tracer_->embedder_stack_state_ = stack_state;
-    if (EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers ==
-        stack_state) {
-      if (local_tracer->remote_tracer())
-        local_tracer->remote_tracer()->NotifyEmptyEmbedderStack();
-    }
+    local_tracer_->NotifyEmptyEmbedderStackIfNeeded(stack_state);
   }
 
   ~EmbedderStackStateScope() {

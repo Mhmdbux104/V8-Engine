@@ -76,9 +76,7 @@ void LocalEmbedderHeapTracer::SetEmbedderStackStateForNextFinalization(
   if (!InUse()) return;
 
   embedder_stack_state_ = stack_state;
-  if (EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers == stack_state) {
-    remote_tracer()->NotifyEmptyEmbedderStack();
-  }
+  NotifyEmptyEmbedderStackIfNeeded(stack_state);
 }
 
 namespace {
@@ -162,6 +160,13 @@ void LocalEmbedderHeapTracer::StartIncrementalMarkingIfNeeded() {
   if (heap->AllocationLimitOvershotByLargeMargin()) {
     heap->FinalizeIncrementalMarkingAtomically(
         i::GarbageCollectionReason::kExternalFinalize);
+  }
+}
+
+void LocalEmbedderHeapTracer::NotifyEmptyEmbedderStackIfNeeded(
+    EmbedderHeapTracer::EmbedderStackState stack_state) {
+  if (EmbedderHeapTracer::EmbedderStackState::kNoHeapPointers == stack_state) {
+    isolate_->NotifyEmptyEmbedderStack();
   }
 }
 

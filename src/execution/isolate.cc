@@ -14,6 +14,7 @@
 #include <unordered_map>
 #include <utility>
 
+#include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/ast/ast-value-factory.h"
 #include "src/ast/scopes.h"
@@ -5145,6 +5146,16 @@ void Isolate::RemoveAsClientIsolate(Isolate* client) {
     DCHECK_EQ(client_isolate_head_, client);
     client_isolate_head_ = client->next_client_isolate_;
   }
+}
+
+void Isolate::NotifyEmptyEmbedderStack() {
+  auto* overriden_stack_state = heap()->overriden_stack_state();
+  if (overriden_stack_state &&
+      (*overriden_stack_state ==
+       cppgc::EmbedderStackState::kMayContainHeapPointers))
+    return;
+
+  global_handles()->NotifyEmptyEmbedderStack();
 }
 
 }  // namespace internal
