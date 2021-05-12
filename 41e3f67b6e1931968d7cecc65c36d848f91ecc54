@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e19c7aa_000c5c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-12T07:43:12Z",
+      "side": 1,
+      "message": "Hey Kim,\n\nHere\u0027s the adjustment to use the appropriate debug name for Wasm exported functions in RemoteObject descriptions for the FunctionMirrors.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "41e3f67b6e1931968d7cecc65c36d848f91ecc54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
