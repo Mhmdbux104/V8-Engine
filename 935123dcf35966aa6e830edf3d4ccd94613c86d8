@@ -16,6 +16,29 @@
       "message": "PTAL! ClusterFuzz is creating false positive bugs after my previous https://crrev.com/c/2877833. This is due to a different string in the fatal error. This removes the FATAL errors in ConvertElementsWithCapacity, the FATAL error will be thrown by the factory()-\u003eNewArray as before my CL. Hopefully this will silent ClusterFuzz.",
       "revId": "935123dcf35966aa6e830edf3d4ccd94613c86d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2e24201_301ccdf8",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-12T12:06:31Z",
+      "side": 1,
+      "message": "nit: you can use the nice base::IsInRange helper here and below.",
+      "range": {
+        "startLine": 817,
+        "startChar": 11,
+        "endLine": 817,
+        "endChar": 67
+      },
+      "revId": "935123dcf35966aa6e830edf3d4ccd94613c86d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
