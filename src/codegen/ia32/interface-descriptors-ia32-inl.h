@@ -19,7 +19,7 @@ constexpr auto CallInterfaceDescriptor::DefaultRegisterArray() {
 }
 
 // static
-constexpr auto RecordWriteDescriptor::registers() {
+constexpr auto WriteBarrierDescriptor::registers() {
   return RegisterArray(ecx, edx, esi, edi, kReturnRegister0);
 }
 
@@ -29,7 +29,7 @@ constexpr auto DynamicCheckMapsDescriptor::registers() {
 }
 
 // static
-constexpr auto EphemeronKeyBarrierDescriptor::registers() {
+constexpr auto WriteBarrierDescriptor::registers() {
   return RegisterArray(ecx, edx, esi, edi, kReturnRegister0);
 }
 

@@ -172,20 +172,26 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  TNode<BoolT> ShouldSkipFPRegs(TNode<Smi> mode) {
-    return TaggedEqual(mode, SmiConstant(SaveFPRegsMode::kIgnore));
+  TNode<BoolT> ShouldSkipFPRegs(TNode<Word32T> remembed_set_and_fp_mode) {
+    STATIC_ASSERT(static_cast<int>(SaveFPRegsMode::kIgnore) == 0);
+    STATIC_ASSERT(static_cast<int>(SaveFPRegsMode::kSave) == 1);
+    return IsClearWord32<WriteBarrierDescriptor::SaveFPRegsModeField>(
+        remembed_set_and_fp_mode);
   }
 
-  TNode<BoolT> ShouldEmitRememberSet(TNode<Smi> remembered_set) {
-    return TaggedEqual(remembered_set, SmiConstant(RememberedSetAction::kEmit));
+  TNode<BoolT> ShouldEmitRememberSet(TNode<Word32T> remembed_set_and_fp_mode) {
+    STATIC_ASSERT(static_cast<int>(RememberedSetAction::kOmit) == 0);
+    STATIC_ASSERT(static_cast<int>(RememberedSetAction::kEmit) == 1);
+    return IsSetWord32<WriteBarrierDescriptor::RememberedSetActionField>(
+        remembed_set_and_fp_mode);
   }
 
   template <typename Ret, typename Arg0, typename Arg1>
   void CallCFunction2WithCallerSavedRegistersMode(
       TNode<ExternalReference> function, TNode<Arg0> arg0, TNode<Arg1> arg1,
-      TNode<Smi> mode, Label* next) {
+      TNode<Word32T> remembed_set_and_fp_mode, Label* next) {
     Label dont_save_fp(this), save_fp(this);
-    Branch(ShouldSkipFPRegs(mode), &dont_save_fp, &save_fp);
+    Branch(ShouldSkipFPRegs(remembed_set_and_fp_mode), &dont_save_fp, &save_fp);
     BIND(&dont_save_fp);
     {
       CallCFunctionWithCallerSavedRegisters(
@@ -208,9 +214,9 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
   template <typename Ret, typename Arg0, typename Arg1, typename Arg2>
   void CallCFunction3WithCallerSavedRegistersMode(
       TNode<ExternalReference> function, TNode<Arg0> arg0, TNode<Arg1> arg1,
-      TNode<Arg2> arg2, TNode<Smi> mode, Label* next) {
+      TNode<Arg2> arg2, TNode<Word32T> remembed_set_and_fp_mode, Label* next) {
     Label dont_save_fp(this), save_fp(this);
-    Branch(ShouldSkipFPRegs(mode), &dont_save_fp, &save_fp);
+    Branch(ShouldSkipFPRegs(remembed_set_and_fp_mode), &dont_save_fp, &save_fp);
     BIND(&dont_save_fp);
     {
       CallCFunctionWithCallerSavedRegisters(
@@ -232,18 +238,19 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     }
   }
 
-  void InsertIntoRememberedSetAndGotoSlow(TNode<IntPtrT> object,
-                                          TNode<IntPtrT> slot, TNode<Smi> mode,
-                                          Label* next) {
+  void InsertIntoRememberedSetAndGotoSlow(
+      TNode<IntPtrT> object, TNode<IntPtrT> slot,
+      TNode<Word32T> remembed_set_and_fp_mode, Label* next) {
     TNode<IntPtrT> page = PageFromAddress(object);
     TNode<ExternalReference> function =
         ExternalConstant(ExternalReference::insert_remembered_set_function());
     CallCFunction2WithCallerSavedRegistersMode<Int32T, IntPtrT, IntPtrT>(
-        function, page, slot, mode, next);
+        function, page, slot, remembed_set_and_fp_mode, next);
   }
 
   void InsertIntoRememberedSetAndGoto(TNode<IntPtrT> object,
-                                      TNode<IntPtrT> slot, TNode<Smi> mode,
+                                      TNode<IntPtrT> slot,
+                                      TNode<Word32T> remembed_set_and_fp_mode,
                                       Label* next) {
     Label slow_path(this);
     TNode<IntPtrT> page = PageFromAddress(object);
@@ -261,7 +268,8 @@ class RecordWriteCodeStubAssembler : public CodeStubAssembler {
     Goto(next);
 
     BIND(&slow_path);
-    InsertIntoRememberedSetAndGotoSlow(object, slot, mode, next);
+    InsertIntoRememberedSetAndGotoSlow(object, slot, remembed_set_and_fp_mode,
+                                       next);
   }
 
   TNode<IntPtrT> LoadSlotSet(TNode<IntPtrT> page, Label* slow_path) {
@@ -316,8 +324,9 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   // In this method we limit the allocatable registers so we have to use
   // UncheckedParameter. Parameter does not work because the checked cast needs
   // more registers.
-  auto remembered_set = UncheckedParameter<Smi>(Descriptor::kRememberedSet);
-  Branch(ShouldEmitRememberSet(remembered_set), &generational_wb,
+  auto remembed_set_and_fp_mode =
+      UncheckedParameter<Word32T>(Descriptor::kRememberedSetAndFPMode);
+  Branch(ShouldEmitRememberSet(remembed_set_and_fp_mode), &generational_wb,
          &incremental_wb);
 
   BIND(&generational_wb);
@@ -354,18 +363,18 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
 
     BIND(&store_buffer_exit);
     {
-      auto fp_mode = UncheckedParameter<Smi>(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
-      InsertIntoRememberedSetAndGoto(object, slot, fp_mode, &exit);
+      InsertIntoRememberedSetAndGoto(object, slot, remembed_set_and_fp_mode,
+                                     &exit);
     }
 
     BIND(&store_buffer_incremental_wb);
     {
-      auto fp_mode = UncheckedParameter<Smi>(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
-      InsertIntoRememberedSetAndGoto(object, slot, fp_mode, &incremental_wb);
+      InsertIntoRememberedSetAndGoto(object, slot, remembed_set_and_fp_mode,
+                                     &incremental_wb);
     }
   }
 
@@ -395,11 +404,10 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
     {
       TNode<ExternalReference> function = ExternalConstant(
           ExternalReference::write_barrier_marking_from_code_function());
-      auto fp_mode = UncheckedParameter<Smi>(Descriptor::kFPMode);
       TNode<IntPtrT> object =
           BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
       CallCFunction2WithCallerSavedRegistersMode<Int32T, IntPtrT, IntPtrT>(
-          function, object, slot, fp_mode, &exit);
+          function, object, slot, remembed_set_and_fp_mode, &exit);
     }
   }
 
@@ -418,13 +426,15 @@ TF_BUILTIN(EphemeronKeyBarrier, RecordWriteCodeStubAssembler) {
   // In this method we limit the allocatable registers so we have to use
   // UncheckedParameter. Parameter does not work because the checked cast needs
   // more registers.
-  auto address = UncheckedParameter<IntPtrT>(Descriptor::kSlotAddress);
+  auto address = UncheckedParameter<IntPtrT>(Descriptor::kSlot);
   TNode<IntPtrT> object =
       BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kObject));
-  TNode<Smi> fp_mode = UncheckedParameter<Smi>(Descriptor::kFPMode);
+  auto remembed_set_and_fp_mode =
+      UncheckedParameter<Word32T>(Descriptor::kRememberedSetAndFPMode);
   CallCFunction3WithCallerSavedRegistersMode<Int32T, IntPtrT, IntPtrT,
                                              ExternalReference>(
-      function, object, address, isolate_constant, fp_mode, &exit);
+      function, object, address, isolate_constant, remembed_set_and_fp_mode,
+      &exit);
 
   BIND(&exit);
   IncrementCounter(isolate()->counters()->write_barriers(), 1);

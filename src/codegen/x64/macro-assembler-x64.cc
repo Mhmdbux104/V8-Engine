@@ -409,21 +409,21 @@ void TurboAssembler::RestoreRegisters(RegList registers) {
 
 void TurboAssembler::CallEphemeronKeyBarrier(Register object, Register address,
                                              SaveFPRegsMode fp_mode) {
-  EphemeronKeyBarrierDescriptor descriptor;
+  WriteBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
 
   SaveRegisters(registers);
 
   Register object_parameter(
-      descriptor.GetRegisterParameter(EphemeronKeyBarrierDescriptor::kObject));
-  Register slot_parameter(descriptor.GetRegisterParameter(
-      EphemeronKeyBarrierDescriptor::kSlotAddress));
-  Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(EphemeronKeyBarrierDescriptor::kFPMode));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kObject));
+  Register slot_parameter(
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kSlot));
+  Register bitfield_parameter(descriptor.GetRegisterParameter(
+      WriteBarrierDescriptor::kRememberedSetAndFPMode));
 
   MovePair(slot_parameter, address, object_parameter, object);
-  Smi smi_fm = Smi::FromEnum(fp_mode);
-  Move(fp_mode_parameter, smi_fm);
+  Move(bitfield_parameter, WriteBarrierDescriptor::EncodeBitField(
+                               RememberedSetAction::kOmit, fp_mode));
   Call(isolate()->builtins()->builtin_handle(Builtins::kEphemeronKeyBarrier),
        RelocInfo::CODE_TARGET);
 
@@ -452,33 +452,26 @@ void TurboAssembler::CallRecordWriteStub(
   DCHECK_NE(builtin_index == Builtins::kNoBuiltinId,
             wasm_target == kNullAddress);
 
-  RecordWriteDescriptor descriptor;
+  WriteBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
 
   SaveRegisters(registers);
 
   Register object_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kObject));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kObject));
   Register slot_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kSlot));
-  Register remembered_set_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kRememberedSet));
-  Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kFPMode));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kSlot));
+  Register bitfield_parameter(descriptor.GetRegisterParameter(
+      WriteBarrierDescriptor::kRememberedSetAndFPMode));
 
   // Prepare argument registers for calling RecordWrite
   // slot_parameter   <= address
   // object_parameter <= object
   MovePair(slot_parameter, address, object_parameter, object);
 
-  Smi smi_rsa = Smi::FromEnum(remembered_set_action);
-  Smi smi_fm = Smi::FromEnum(fp_mode);
-  Move(remembered_set_parameter, smi_rsa);
-  if (smi_rsa != smi_fm) {
-    Move(fp_mode_parameter, smi_fm);
-  } else {
-    movq(fp_mode_parameter, remembered_set_parameter);
-  }
+  Move(bitfield_parameter,
+       WriteBarrierDescriptor::EncodeBitField(remembered_set_action, fp_mode));
+
   if (builtin_index == Builtins::kNoBuiltinId) {
     // Use {near_call} for direct Wasm call within a module.
     near_call(wasm_target, RelocInfo::WASM_STUB_CALL);

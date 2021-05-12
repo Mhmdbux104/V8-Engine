@@ -472,6 +472,9 @@ enum class TypeofMode { kInside, kNotInside };
 enum class SaveFPRegsMode { kIgnore, kSave };
 enum class ArgvMode { kStack, kRegister };
 
+// Enums used by RecordWrite:
+enum class RememberedSetAction { kOmit, kEmit };
+
 // This constant is used as an undefined value when passing source positions.
 constexpr int kNoSourcePosition = -1;
 
