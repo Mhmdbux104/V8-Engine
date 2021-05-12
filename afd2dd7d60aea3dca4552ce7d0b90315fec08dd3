@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "afd2dd7d60aea3dca4552ce7d0b90315fec08dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98a63c6_c965c9b1",
+        "filename": "src/heap/cppgc/object-view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-12T22:14:41Z",
+      "side": 1,
+      "message": "nit: Maybe cache a pointer to the large page so we don\u0027t have to get it for every call in case ObjectView is reused for more than just one call.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "afd2dd7d60aea3dca4552ce7d0b90315fec08dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
