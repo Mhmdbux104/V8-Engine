@@ -1378,8 +1378,6 @@ FunctionTemplateRareData FunctionTemplateInfo::AllocateFunctionTemplateRareData(
       FUNCTION_TEMPLATE_RARE_DATA_TYPE, AllocationType::kOld);
   Handle<FunctionTemplateRareData> rare_data =
       i::Handle<FunctionTemplateRareData>::cast(struct_obj);
-  rare_data->set_c_function(Smi(0));
-  rare_data->set_c_signature(Smi(0));
   function_template_info->set_rare_data(*rare_data, kReleaseStore);
   return *rare_data;
 }
@@ -6655,6 +6653,69 @@ base::Optional<Name> FunctionTemplateInfo::TryGetCachedPropertyName(
   Object maybe_name = FunctionTemplateInfo::cast(getter).cached_property_name();
   if (maybe_name.IsTheHole(isolate)) return {};
   return Name::cast(maybe_name);
+}
+
+int FunctionTemplateInfo::GetCFunctionsCount() const {
+  i::DisallowHeapAllocation no_gc;
+
+  Object function_overloads = GetCFunctionOverloads();
+  if (function_overloads.IsFixedArray()) {
+    FixedArray function_overloads_array = FixedArray::cast(function_overloads);
+    return function_overloads_array.length() / 2;
+  }
+  return 0;
+}
+
+Address FunctionTemplateInfo::GetCFunction(int index) const {
+  CHECK(GetCFunctionOverloads().IsFixedArray());
+  CHECK_LT(index, GetCFunctionsCount());
+
+  i::DisallowHeapAllocation no_gc;
+  DCHECK_LT(index * 2, FixedArray::cast(GetCFunctionOverloads()).length());
+  return v8::ToCData<Address>(
+      FixedArray::cast(GetCFunctionOverloads()).get(index * 2));
+}
+
+const CFunctionInfo* FunctionTemplateInfo::GetCSignature(int index) const {
+  CHECK(GetCFunctionOverloads().IsFixedArray());
+  CHECK_LT(index, GetCFunctionsCount());
+
+  i::DisallowHeapAllocation no_gc;
+  DCHECK_LT(index * 2 + 1, FixedArray::cast(GetCFunctionOverloads()).length());
+  return v8::ToCData<CFunctionInfo*>(
+      FixedArray::cast(GetCFunctionOverloads()).get(index * 2 + 1));
+}
+
+ZoneVector<Address> FunctionTemplateInfo::GetCFunctions(
+    Zone* zone, Handle<FunctionTemplateInfo> object) {
+  Object function_overloads = object->GetCFunctionOverloads();
+  if (!function_overloads.IsFixedArray()) return ZoneVector<Address>(zone);
+
+  FixedArray function_overloads_array = FixedArray::cast(function_overloads);
+  DCHECK_EQ(function_overloads_array.length() & 1, 0);
+  const int len = function_overloads_array.length() / 2;
+  ZoneVector<Address> result(len, zone);
+  for (int i = 0; i < len; i++) {
+    result[i] = v8::ToCData<Address>(function_overloads_array.get(2 * i));
+  }
+  return result;
+}
+
+ZoneVector<const CFunctionInfo*> FunctionTemplateInfo::GetCSignatures(
+    Zone* zone, Handle<FunctionTemplateInfo> object) {
+  Object function_overloads = object->GetCFunctionOverloads();
+  if (!function_overloads.IsFixedArray())
+    return ZoneVector<const CFunctionInfo*>(zone);
+
+  FixedArray function_overloads_array = FixedArray::cast(function_overloads);
+  DCHECK_EQ(function_overloads_array.length() & 1, 0);
+  const int len = function_overloads_array.length() / 2;
+  ZoneVector<const CFunctionInfo*> result(len, zone);
+  for (int i = 0; i < len; i++) {
+    result[i] =
+        v8::ToCData<CFunctionInfo*>(function_overloads_array.get(2 * i + 1));
+  }
+  return result;
 }
 
 Address Smi::LexicographicCompare(Isolate* isolate, Smi x, Smi y) {

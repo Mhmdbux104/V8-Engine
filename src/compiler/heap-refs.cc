@@ -233,8 +233,10 @@ class FunctionTemplateInfoData : public HeapObjectData {
 
   void SerializeCallCode(JSHeapBroker* broker);
   ObjectData* call_code() const { return call_code_; }
-  Address c_function() const { return c_function_; }
-  const CFunctionInfo* c_signature() const { return c_signature_; }
+  ZoneVector<Address> c_functions() const { return c_functions_; }
+  ZoneVector<const CFunctionInfo*> c_signatures() const {
+    return c_signatures_;
+  }
   KnownReceiversMap& known_receivers() { return known_receivers_; }
 
  private:
@@ -243,8 +245,8 @@ class FunctionTemplateInfoData : public HeapObjectData {
   bool has_call_code_ = false;
 
   ObjectData* call_code_ = nullptr;
-  const Address c_function_;
-  const CFunctionInfo* const c_signature_;
+  ZoneVector<Address> c_functions_;
+  ZoneVector<const CFunctionInfo*> c_signatures_;
   KnownReceiversMap known_receivers_;
 };
 
@@ -268,10 +270,12 @@ FunctionTemplateInfoData::FunctionTemplateInfoData(
     JSHeapBroker* broker, ObjectData** storage,
     Handle<FunctionTemplateInfo> object)
     : HeapObjectData(broker, storage, object),
-      c_function_(v8::ToCData<Address>(object->GetCFunction())),
-      c_signature_(v8::ToCData<CFunctionInfo*>(object->GetCSignature())),
+      c_functions_(FunctionTemplateInfo::GetCFunctions(broker->zone(), object)),
+      c_signatures_(
+          FunctionTemplateInfo::GetCSignatures(broker->zone(), object)),
       known_receivers_(broker->zone()) {
   DCHECK(!broker->is_concurrent_inlining());
+
   auto function_template_info = Handle<FunctionTemplateInfo>::cast(object);
   is_signature_undefined_ =
       function_template_info->signature().IsUndefined(broker->isolate());
@@ -3708,18 +3712,18 @@ Address CallHandlerInfoRef::callback() const {
   return HeapObjectRef::data()->AsCallHandlerInfo()->callback();
 }
 
-Address FunctionTemplateInfoRef::c_function() const {
+ZoneVector<Address> FunctionTemplateInfoRef::c_functions() const {
   if (data_->should_access_heap()) {
-    return v8::ToCData<Address>(object()->GetCFunction());
+    return FunctionTemplateInfo::GetCFunctions(broker()->zone(), object());
   }
-  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_function();
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_functions();
 }
 
-const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
+ZoneVector<const CFunctionInfo*> FunctionTemplateInfoRef::c_signatures() const {
   if (data_->should_access_heap()) {
-    return v8::ToCData<CFunctionInfo*>(object()->GetCSignature());
+    return FunctionTemplateInfo::GetCSignatures(broker()->zone(), object());
   }
-  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signature();
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signatures();
 }
 
 bool StringRef::IsSeqString() const {
