@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a48b843_5bfc276d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "and one for array/elements",
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad6143b_3532e35f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3908,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "Specifically, what we are preventing is triggering GC between the array and elements allocation.",
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1201ed55_15e80c7f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "It almost never makes sense to embed such bool constants in CSA-generated code. We know the value at codegen time already, so can emit proper code then. Something like\n\n if (inline_allocation) {\n  GotoIf(IsRegularHeapObjectSize(size), \u0026next);\n }",
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5aee9e2_fb4c4897",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4009,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "We could clarify here; the code is unreachable when !inline_allocation. So either add \n\n if (!inline_allocation) Unreachable();\n\nor don\u0027t emit the code at all. Whichever is more readable.",
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c378adb6_8582e23e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "nit: here and same above, typo",
+      "range": {
+        "startLine": 5339,
+        "startChar": 57,
+        "endLine": 5339,
+        "endChar": 65
+      },
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

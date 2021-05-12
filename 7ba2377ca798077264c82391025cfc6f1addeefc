@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "222caf5d_a3830045",
+        "filename": "src/builtins/builtins-object-gen.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "So my understanding of these spots is: \n\n- previously, after AllocateUninitializedJSArrayWithElements, we could assume both `array` and `elements` to be in new space, thus skip write barriers. (gc folks correct me if I\u0027m wrong.)\n- if that\u0027s no longer the case in the new solution, we\u0027d have to update callsites s.t. they don\u0027t incorrectly skip write barriers.\n\nIt looks like you\u0027ll go with an InnerAllocate special case for AllocateUninitializedJSArrayWithElements; if so, skipping barriers remains okay and you can revert the changes in this file.",
+      "parentUuid": "ffd520b7_721e526f",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "903ac82b_03f13e72",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 9
@@ -84,6 +102,24 @@
       "writtenOn": "2021-05-12T06:43:05Z",
       "side": 1,
       "message": "+1 to addressing this in a separate CL. Would also help us when one of these changes causes a performance regression.",
+      "parentUuid": "2ccbd4da_b6f668da",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74eba57_97187288",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3953,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "If the inner-allocate special case works out for your purposes +1 for that. The initialize-with-empty-first approach would be more of a hack.",
       "parentUuid": "2ccbd4da_b6f668da",
       "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -155,6 +191,24 @@
       "side": 1,
       "message": "Fixed",
       "parentUuid": "4e9a0369_a2c484cb",
+      "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5762b71_8e130b66",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 5270,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-12T06:51:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b83e3533_758b4681",
       "revId": "7ba2377ca798077264c82391025cfc6f1addeefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
