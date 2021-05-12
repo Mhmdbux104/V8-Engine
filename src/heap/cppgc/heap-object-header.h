@@ -220,6 +220,7 @@ void HeapObjectHeader::SetAllocatedSize(size_t size) {
 template <AccessMode mode>
 size_t HeapObjectHeader::ObjectSize() const {
   DCHECK_GT(AllocatedSize<mode>(), sizeof(HeapObjectHeader));
+  DCHECK(!IsLargeObject());
   return AllocatedSize<mode>() - sizeof(HeapObjectHeader);
 }
 
