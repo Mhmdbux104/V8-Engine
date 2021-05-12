@@ -39,6 +39,30 @@
       },
       "revId": "e71498312a87726b9fdc960edbd7d61fe6cdbddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "504a2c29_202dbdac",
+        "filename": "test/inspector/debugger/wasm-side-effect-free-debug-evaluate.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-12T14:08:53Z",
+      "side": 1,
+      "message": "Hah! Good catch, thanks.",
+      "parentUuid": "e0eee3e1_91026448",
+      "range": {
+        "startLine": 48,
+        "startChar": 50,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "e71498312a87726b9fdc960edbd7d61fe6cdbddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
