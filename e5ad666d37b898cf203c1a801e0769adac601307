@@ -110,6 +110,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce535f8_6afc601c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3e7215_859e43b7",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3610422_c080be46",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3e7215_859e43b7",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22619ab_95713da9",
@@ -123,6 +159,24 @@
       "writtenOn": "2021-05-04T14:16:04Z",
       "side": 1,
       "message": "For readability, please move this out of ResolveWasmImportCall.",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4e027e_5734c17e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7332,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22619ab_95713da9",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a27196_653cd0a8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7377,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78ab656d_4e56b3e2",
+      "range": {
+        "startLine": 7377,
+        "startChar": 43,
+        "endLine": 7377,
+        "endChar": 48
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f03c150_f1f851a6",
@@ -163,6 +241,24 @@
       "writtenOn": "2021-05-04T14:16:04Z",
       "side": 1,
       "message": "Please avoid the code duplication of CanOptimizeFastCall in JSCallReducer. Could you move that function (or parts of it like HasFPParamsInSignature) to a common place?",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac2f74b_5030881b",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "where would such a common place be?",
+      "parentUuid": "9f03c150_f1f851a6",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d905d02_9d76482e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7404,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767bf2d5_654a93b1",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b72df8_b3ae833c",
@@ -215,6 +329,30 @@
       "writtenOn": "2021-05-04T12:40:59Z",
       "side": 1,
       "message": "You could as well add an issue in https://crbug.com/v8/ with an explanation of what we need to do to add this support, and reference it as `TODO(v8:\u003cissue_number\u003e)`  here and in other relevant places in the code, e.g. where this passing as a first parameter is done (not sure if it\u0027s part of this CL).",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42f0b7e_da1f139d",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b72df8_b3ae833c",
       "range": {
         "startLine": 79,
         "startChar": 12,
@@ -256,6 +394,24 @@
       "side": 1,
       "message": "That\u0027s a good point, you could e.g. add a Wasm version of AddAllSlowCallback exposing it as \"add_all_no_options\" and put this Wasm-specific check there, where it will be a `CHECK(args[0]-\u003eIsObject())` instead of a condition. And then move the actual summation logic to a common function.",
       "parentUuid": "0277ed31_1af00b4e",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfbdc55_b442ce75",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-13T15:50:10Z",
+      "side": 1,
+      "message": "non wasm parts never pass an object for the first arg, they pass a boolean setting whether or not they want to do a fallback. once we support options \u0026 receiver here, wasm can do the same, so i just changed this instead of making a whole separate infra for it.",
+      "parentUuid": "f7ed9178_af58d13d",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
