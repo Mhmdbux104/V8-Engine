@@ -1388,7 +1388,7 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
   // See bit_field comment below regarding using the relaxed_ version.
   // TODO(solanes, v8:7790): Test out if we can use the non-atomic accessors
   // since we are now protected by the map updater lock.
-  bit_field3_ = object->relaxed_bit_field3();
+  bit_field3_ = object->bit_field3();
   next_free_property_index_ = object->NextFreePropertyIndex();
   unused_property_fields_ = object->UnusedPropertyFields();
   is_abandoned_prototype_map_ = object->is_abandoned_prototype_map();
@@ -1403,7 +1403,7 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
     // background. Those background-serialized maps are the native context's
     // maps for which this bit is "set" but it doesn't change value (i.e. it
     // is set to false when it was already false).
-    bit_field_ = object->relaxed_bit_field();
+    bit_field_ = object->bit_field();
     bit_field2_ = object->bit_field2();
     can_be_deprecated_ = object->NumberOfOwnDescriptors() > 0
                              ? object->CanBeDeprecated()
