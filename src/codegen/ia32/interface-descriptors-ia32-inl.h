@@ -24,6 +24,12 @@ constexpr auto RecordWriteDescriptor::registers() {
 }
 
 // static
+constexpr auto TSANRelaxedStoreDescriptor::registers() {
+  // Not supported in this arch, use default so that it compiles.
+  return DefaultRegisterArray();
+}
+
+// static
 constexpr auto DynamicCheckMapsDescriptor::registers() {
   return RegisterArray(eax, ecx, edx, edi, esi);
 }
