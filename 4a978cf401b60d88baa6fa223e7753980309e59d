@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b994f92b_310f3328",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-13T07:56:46Z",
+      "side": 1,
+      "message": "I am afraid I have not understood how the simple accessor would work.",
+      "parentUuid": "3022e6ac_62a2f9db",
+      "range": {
+        "startLine": 6678,
+        "startChar": 0,
+        "endLine": 6678,
+        "endChar": 56
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "becfefb4_2f71c76a",
         "filename": "src/objects/templates.tq",
         "patchSetId": 6
@@ -415,6 +439,30 @@
       "side": 1,
       "message": "This can be quite confusing :) \n\nThe standard practice would be to initialise all fields in the Factory helpers.\n\nIn this case FunctionTemplateInfo::AllocateFunctionTemplateRareData should call (the currently missing) FactoryBase\u003cImpl\u003e::NewFunctionTemplateRareDate which initialises the object properly in (factory-base.cc) via isolate-\u003efactory()-\u003eewFunctionTemplateRareData(...).\n\nSee the NewAccessPair example https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-base.cc;l\u003d63;drc\u003db676f82cbf85d66ed061afc818ea90de57aafb17\n\nThe following macro arguments should work for the \nRARE_ACCESSORS(c_functions, CFunctions, FixedArray, empty_fixed_array)\n\nLet me know if there is something unclear.",
       "parentUuid": "7e711b42_58545489",
+      "range": {
+        "startLine": 27,
+        "startChar": 14,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962d221a_1f18c38b",
+        "filename": "src/objects/templates.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-13T07:56:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a53ec658_187309cc",
       "range": {
         "startLine": 27,
         "startChar": 14,
