@@ -16,7 +16,7 @@ namespace compiler {
 // Foward declarations.
 class TypeCache;
 
-enum IdentifyZeros { kIdentifyZeros, kDistinguishZeros };
+enum IdentifyZeros : uint8_t { kIdentifyZeros, kDistinguishZeros };
 
 class Truncation final {
  public:
@@ -103,8 +103,8 @@ class Truncation final {
   }
   TruncationKind kind() const { return kind_; }
 
-  TruncationKind kind_;
-  IdentifyZeros identify_zeros_;
+  TruncationKind kind_ : 4;
+  IdentifyZeros identify_zeros_ : 1;
 
   static TruncationKind Generalize(TruncationKind rep1, TruncationKind rep2);
   static IdentifyZeros GeneralizeIdentifyZeros(IdentifyZeros i1,
