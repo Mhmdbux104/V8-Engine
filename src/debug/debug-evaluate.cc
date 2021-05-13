@@ -1038,6 +1038,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtins::Name caller,
     case Builtins::kToName:
     case Builtins::kToObject:
     case Builtins::kToString:
+    case Builtins::kTSANRelaxedStore:
     case Builtins::kWeakMapLookupHashIndex:
       return true;
     case Builtins::kJoinStackPop:

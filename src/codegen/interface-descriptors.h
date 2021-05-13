@@ -113,6 +113,7 @@ namespace internal {
   V(StringAt)                            \
   V(StringAtAsString)                    \
   V(StringSubstring)                     \
+  V(TSANRelaxedStore)                    \
   V(TypeConversion)                      \
   V(TypeConversionNoContext)             \
   V(TypeConversion_Baseline)             \
@@ -1002,6 +1003,20 @@ class RecordWriteDescriptor final
                          MachineType::TaggedSigned())   // kFPMode
 
   DECLARE_DESCRIPTOR(RecordWriteDescriptor)
+
+  static constexpr auto registers();
+  static constexpr bool kRestrictAllocatableRegisters = true;
+};
+
+class TSANRelaxedStoreDescriptor final
+    : public StaticCallInterfaceDescriptor<TSANRelaxedStoreDescriptor> {
+ public:
+  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kValue, kFPMode)
+  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),        // kAddress
+                         MachineType::TaggedPointer(),  // kValue
+                         MachineType::TaggedSigned())   // kFPMode
+
+  DECLARE_DESCRIPTOR(TSANRelaxedStoreDescriptor)
 
   static constexpr auto registers();
   static constexpr bool kRestrictAllocatableRegisters = true;
