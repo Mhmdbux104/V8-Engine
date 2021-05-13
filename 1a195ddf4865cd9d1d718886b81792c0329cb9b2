@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80b95cf_971f5c1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T14:17:16Z",
+      "side": 1,
+      "message": "FYI I only moved ShrinkInstanceSize to map-updater but left the other methods since ShrinkInstanceSize was the only one acquiring the lock.",
+      "revId": "1a195ddf4865cd9d1d718886b81792c0329cb9b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

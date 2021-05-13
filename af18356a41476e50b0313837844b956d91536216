@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e7d434_348f7c92",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T14:17:16Z",
+      "side": 1,
+      "message": "I changed the CL and we are going to be using the serialized instance_size so I don\u0027t think that would be an issue.",
+      "parentUuid": "8b6d894d_69c83fc4",
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5efb7d83_1b389ddf",
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "It seems TF uses this predicate only in DCHECKs.\nI think, just adding a lock to StartInobjectSlackTracking doesn\u0027t seem to solve anything since updating of this value can be interleaved with BG thread in any way.\nAnd updates from CSA don\u0027t have any locks.",
       "parentUuid": "330236bf_a8c456fa",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 30
+      },
+      "revId": "af18356a41476e50b0313837844b956d91536216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6f7552e_4b25a3f7",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T14:17:16Z",
+      "side": 1,
+      "message": "Removed the lock over `set_construction_counter`",
+      "parentUuid": "206fb8f8_a5b330fb",
       "range": {
         "startLine": 324,
         "startChar": 6,

@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f78f07_fdbecd0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T14:17:16Z",
+      "side": 1,
+      "message": "After offline discussion we decided to leave the maps background serialized. The fields that are already reading directly from the heap will continue to do so but we will not move any more fields in the near future.",
+      "parentUuid": "d9cfee24_547eb355",
+      "revId": "ef735ca97d50c3b3f885bbae10d1be4f4f11657c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35dae256_4c78d456",
