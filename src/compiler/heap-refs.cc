@@ -233,8 +233,10 @@ class FunctionTemplateInfoData : public HeapObjectData {
 
   void SerializeCallCode(JSHeapBroker* broker);
   ObjectData* call_code() const { return call_code_; }
-  Address c_function() const { return c_function_; }
-  const CFunctionInfo* c_signature() const { return c_signature_; }
+  ZoneVector<Address> c_functions() const { return c_functions_; }
+  ZoneVector<const CFunctionInfo*> c_signatures() const {
+    return c_signatures_;
+  }
   KnownReceiversMap& known_receivers() { return known_receivers_; }
 
  private:
@@ -243,8 +245,8 @@ class FunctionTemplateInfoData : public HeapObjectData {
   bool has_call_code_ = false;
 
   ObjectData* call_code_ = nullptr;
-  const Address c_function_;
-  const CFunctionInfo* const c_signature_;
+  ZoneVector<Address> c_functions_;
+  ZoneVector<const CFunctionInfo*> c_signatures_;
   KnownReceiversMap known_receivers_;
 };
 
@@ -268,11 +270,29 @@ FunctionTemplateInfoData::FunctionTemplateInfoData(
     JSHeapBroker* broker, ObjectData** storage,
     Handle<FunctionTemplateInfo> object)
     : HeapObjectData(broker, storage, object),
-      c_function_(v8::ToCData<Address>(object->GetCFunction())),
-      c_signature_(v8::ToCData<CFunctionInfo*>(object->GetCSignature())),
+      c_functions_(broker->zone()),
+      c_signatures_(broker->zone()),
       known_receivers_(broker->zone()) {
   DCHECK(!broker->is_concurrent_inlining());
+
   auto function_template_info = Handle<FunctionTemplateInfo>::cast(object);
+
+  Object function_overloads = function_template_info->GetCFunctionOverloads();
+  FixedArray function_overloads_array = FixedArray::cast(function_overloads);
+  DCHECK_EQ(function_overloads_array.length() %
+                FunctionTemplateInfo::kFunctionOverloadEntrySize,
+            0);
+  const int len = function_overloads_array.length() /
+                  FunctionTemplateInfo::kFunctionOverloadEntrySize;
+  c_functions_ = ZoneVector<Address>(len, broker->zone());
+  c_signatures_ = ZoneVector<const CFunctionInfo*>(len, broker->zone());
+  for (int i = 0; i < len; i++) {
+    c_functions_[i] = v8::ToCData<Address>(function_overloads_array.get(
+        FunctionTemplateInfo::kFunctionOverloadEntrySize * i));
+    c_signatures_[i] = v8::ToCData<CFunctionInfo*>(function_overloads_array.get(
+        FunctionTemplateInfo::kFunctionOverloadEntrySize * i + 1));
+  }
+
   is_signature_undefined_ =
       function_template_info->signature().IsUndefined(broker->isolate());
   accept_any_receiver_ = function_template_info->accept_any_receiver();
@@ -3708,18 +3728,42 @@ Address CallHandlerInfoRef::callback() const {
   return HeapObjectRef::data()->AsCallHandlerInfo()->callback();
 }
 
-Address FunctionTemplateInfoRef::c_function() const {
+ZoneVector<Address> FunctionTemplateInfoRef::c_functions() const {
   if (data_->should_access_heap()) {
-    return v8::ToCData<Address>(object()->GetCFunction());
+    FixedArray function_overloads =
+        FixedArray::cast(object()->GetCFunctionOverloads());
+    DCHECK_EQ(function_overloads.length() %
+                  FunctionTemplateInfo::kFunctionOverloadEntrySize,
+              0);
+    const int len = function_overloads.length() /
+                    FunctionTemplateInfo::kFunctionOverloadEntrySize;
+    ZoneVector<Address> result(len, broker()->zone());
+    for (int i = 0; i < len; i++) {
+      result[i] = v8::ToCData<Address>(function_overloads.get(
+          FunctionTemplateInfo::kFunctionOverloadEntrySize * i));
+    }
+    return result;
   }
-  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_function();
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_functions();
 }
 
-const CFunctionInfo* FunctionTemplateInfoRef::c_signature() const {
+ZoneVector<const CFunctionInfo*> FunctionTemplateInfoRef::c_signatures() const {
   if (data_->should_access_heap()) {
-    return v8::ToCData<CFunctionInfo*>(object()->GetCSignature());
+    FixedArray function_overloads =
+        FixedArray::cast(object()->GetCFunctionOverloads());
+    DCHECK_EQ(function_overloads.length() %
+                  FunctionTemplateInfo::kFunctionOverloadEntrySize,
+              0);
+    const int len = function_overloads.length() /
+                    FunctionTemplateInfo::kFunctionOverloadEntrySize;
+    ZoneVector<const CFunctionInfo*> result(len, broker()->zone());
+    for (int i = 0; i < len; i++) {
+      result[i] = v8::ToCData<const CFunctionInfo*>(function_overloads.get(
+          FunctionTemplateInfo::kFunctionOverloadEntrySize * i + 1));
+    }
+    return result;
   }
-  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signature();
+  return HeapObjectRef::data()->AsFunctionTemplateInfo()->c_signatures();
 }
 
 bool StringRef::IsSeqString() const {
