@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43be872_b69f045f",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T12:37:35Z",
+      "side": 1,
+      "message": "Does it make sense to do it out of line if it\u0027s going to be an unconditional jmp?",
+      "range": {
+        "startLine": 1219,
+        "startChar": 36,
+        "endLine": 1219,
+        "endChar": 54
+      },
+      "revId": "7b3207050d157ce77ef2e9e0e454a101879cfab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

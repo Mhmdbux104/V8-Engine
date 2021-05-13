@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfccc292_8723c17a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-13T12:37:35Z",
+      "side": 1,
+      "message": "Georg PTAL\nIn a follow-up I change to use a builtin. I split it into 2 CLs because of the amount of things that are boilerplate when creating a builtin.",
+      "revId": "3d7907b44c33fe1ee57e2213e6eee4c7456c4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
