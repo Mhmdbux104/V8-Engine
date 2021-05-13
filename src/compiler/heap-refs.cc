@@ -1378,32 +1378,46 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
   JSHeapBroker::MapUpdaterGuardIfNeeded mumd_scope(
       broker, broker->isolate()->map_updater_access());
 
+  // When background serializing the map, we only have to serialize a couple
+  // of fields.
+
+  // Even though MapRefs can read {instance_type} directly, other classes depend
+  // on {instance_type} being serialized.
   instance_type_ = object->instance_type();
   instance_size_ = object->instance_size();
-  // We read the bit_field as relaxed since `has_non_instance_prototype` can
-  // be modified in live objects, and because we serialize some maps on the
-  // background. Those background-serialized maps are the native context's
-  // maps for which this bit is "set" but it doesn't change value (i.e. it
-  // is set to false when it was already false).
-  bit_field_ = object->relaxed_bit_field();
-  bit_field2_ = object->bit_field2();
-  // Similar to the bit_field comment above.
+  // See bit_field comment below regarding using the relaxed_ version.
+  // TODO(solanes, v8:7790): Test out if we can use the non-atomic accessors
+  // since we are now protected by the map updater lock.
   bit_field3_ = object->relaxed_bit_field3();
-  can_be_deprecated_ =
-      object->NumberOfOwnDescriptors() > 0 ? object->CanBeDeprecated() : false;
-  can_transition_ = object->CanTransition();
-  in_object_properties_start_in_words_ =
-      object->IsJSObjectMap() ? object->GetInObjectPropertiesStartInWords() : 0;
-  in_object_properties_ =
-      object->IsJSObjectMap() ? object->GetInObjectProperties() : 0;
-  constructor_function_index_ = object->IsPrimitiveMap()
-                                    ? object->GetConstructorFunctionIndex()
-                                    : Map::kNoConstructorFunctionIndex;
   next_free_property_index_ = object->NextFreePropertyIndex();
   unused_property_fields_ = object->UnusedPropertyFields();
-  supports_fast_array_iteration_ = SupportsFastArrayIteration(broker, object);
-  supports_fast_array_resize_ = SupportsFastArrayResize(broker, object);
   is_abandoned_prototype_map_ = object->is_abandoned_prototype_map();
+  in_object_properties_ =
+      object->IsJSObjectMap() ? object->GetInObjectProperties() : 0;
+
+  // These fields are only needed to be serialized when not background
+  // serializing.
+  if (!broker->is_concurrent_inlining()) {
+    // We read the bit_field as relaxed since `has_non_instance_prototype` can
+    // be modified in live objects, and because we serialize some maps on the
+    // background. Those background-serialized maps are the native context's
+    // maps for which this bit is "set" but it doesn't change value (i.e. it
+    // is set to false when it was already false).
+    bit_field_ = object->relaxed_bit_field();
+    bit_field2_ = object->bit_field2();
+    can_be_deprecated_ = object->NumberOfOwnDescriptors() > 0
+                             ? object->CanBeDeprecated()
+                             : false;
+    can_transition_ = object->CanTransition();
+    in_object_properties_start_in_words_ =
+        object->IsJSObjectMap() ? object->GetInObjectPropertiesStartInWords()
+                                : 0;
+    constructor_function_index_ = object->IsPrimitiveMap()
+                                      ? object->GetConstructorFunctionIndex()
+                                      : Map::kNoConstructorFunctionIndex;
+    supports_fast_array_iteration_ = SupportsFastArrayIteration(broker, object);
+    supports_fast_array_resize_ = SupportsFastArrayResize(broker, object);
+  }
 }
 
 JSFunctionData::JSFunctionData(JSHeapBroker* broker, ObjectData** storage,
