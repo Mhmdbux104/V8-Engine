@@ -323,31 +323,46 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
 
 class OutOfLineRecordTSANWrite final : public OutOfLineCode {
  public:
-  OutOfLineRecordTSANWrite(CodeGenerator* gen, Operand operand, Register value)
+  OutOfLineRecordTSANWrite(CodeGenerator* gen, Operand operand, Register value,
+                           Register scratch0, StubCallMode stub_mode)
       : OutOfLineCode(gen),
         operand_(operand),
         value_(value),
+        scratch0_(scratch0),
+#if V8_ENABLE_WEBASSEMBLY
+        stub_mode_(stub_mode),
+#endif  // V8_ENABLE_WEBASSEMBLY
         zone_(gen->zone()) {
-    DCHECK(V8_IS_TSAN_BOOL);
+    // DCHECK(V8_IS_TSAN_BOOL);
   }
 
   void Generate() final {
     const SaveFPRegsMode save_fp_mode = frame()->DidAllocateDoubleRegisters()
                                             ? SaveFPRegsMode::kSave
                                             : SaveFPRegsMode::kIgnore;
-    const int number_of_args = 2;
-    __ PushCallerSaved(save_fp_mode);
-    __ PrepareCallCFunction(number_of_args);
-    __ leaq(arg_reg_1, operand_);
-    __ movq(arg_reg_2, value_);
-    __ CallCFunction(ExternalReference::tsan_relaxed_store_function(),
-                     number_of_args);
-    __ PopCallerSaved(save_fp_mode);
+    __ leaq(scratch0_, operand_);
+
+#if V8_ENABLE_WEBASSEMBLY
+    if (stub_mode_ == StubCallMode::kCallWasmRuntimeStub) {
+      // A direct call to a wasm runtime stub defined in this module.
+      // Just encode the stub index. This will be patched when the code
+      // is added to the native module and copied into wasm code space.
+      __ CallTSANRelaxedStoreStub(scratch0_, value_, save_fp_mode,
+                                  wasm::WasmCode::kTSANRelaxedStore);
+      return;
+    }
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+    __ CallTSANRelaxedStoreStub(scratch0_, value_, save_fp_mode);
   }
 
  private:
   Operand const operand_;
   Register const value_;
+  Register const scratch0_;
+#if V8_ENABLE_WEBASSEMBLY
+  StubCallMode const stub_mode_;
+#endif  // V8_ENABLE_WEBASSEMBLY
   Zone* zone_;
 };
 
@@ -1215,15 +1230,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       size_t index = 0;
       Operand operand = i.MemoryOperand(&index);
       Register value = i.InputRegister(index);
-
-      if (V8_IS_TSAN_BOOL) {
-        auto tsan_ool =
-            zone()->New<OutOfLineRecordTSANWrite>(this, operand, value);
-        __ jmp(tsan_ool->entry());
-        __ bind(tsan_ool->exit());
-      }
-
       Register scratch0 = i.TempRegister(0);
+
+      // if (V8_IS_TSAN_BOOL) {
+      auto tsan_ool = zone()->New<OutOfLineRecordTSANWrite>(
+          this, operand, value, scratch0, DetermineStubCallMode());
+      __ jmp(tsan_ool->entry());
+      __ bind(tsan_ool->exit());
+      // }
+
       Register scratch1 = i.TempRegister(1);
       auto ool = zone()->New<OutOfLineRecordWrite>(this, object, operand, value,
                                                    scratch0, scratch1, mode,

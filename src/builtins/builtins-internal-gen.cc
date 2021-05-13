@@ -408,6 +408,56 @@ TF_BUILTIN(RecordWrite, RecordWriteCodeStubAssembler) {
   Return(TrueConstant());
 }
 
+class TSANRelaxedStoreCodeStubAssembler : public CodeStubAssembler {
+ public:
+  explicit TSANRelaxedStoreCodeStubAssembler(
+      compiler::CodeAssemblerState* state)
+      : CodeStubAssembler(state) {}
+
+  TNode<BoolT> ShouldSkipFPRegs(TNode<Smi> mode) {
+    return TaggedEqual(mode, SmiConstant(SaveFPRegsMode::kIgnore));
+  }
+
+  template <typename Ret, typename Arg0, typename Arg1>
+  void CallCFunction2WithCallerSavedRegistersMode(
+      TNode<ExternalReference> function, TNode<Arg0> arg0, TNode<Arg1> arg1,
+      TNode<Smi> mode, Label* next) {
+    Label dont_save_fp(this), save_fp(this);
+    Branch(ShouldSkipFPRegs(mode), &dont_save_fp, &save_fp);
+    BIND(&dont_save_fp);
+    {
+      CallCFunctionWithCallerSavedRegisters(
+          function, MachineTypeOf<Ret>::value, SaveFPRegsMode::kIgnore,
+          std::make_pair(MachineTypeOf<Arg0>::value, arg0),
+          std::make_pair(MachineTypeOf<Arg1>::value, arg1));
+      Goto(next);
+    }
+
+    BIND(&save_fp);
+    {
+      CallCFunctionWithCallerSavedRegisters(
+          function, MachineTypeOf<Ret>::value, SaveFPRegsMode::kSave,
+          std::make_pair(MachineTypeOf<Arg0>::value, arg0),
+          std::make_pair(MachineTypeOf<Arg1>::value, arg1));
+      Goto(next);
+    }
+  }
+};
+
+TF_BUILTIN(TSANRelaxedStore, TSANRelaxedStoreCodeStubAssembler) {
+  Label exit(this);
+  TNode<ExternalReference> function =
+      ExternalConstant(ExternalReference::tsan_relaxed_store_function());
+  auto address = UncheckedParameter<IntPtrT>(Descriptor::kAddress);
+  TNode<IntPtrT> value =
+      BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kValue));
+  auto fp_mode = UncheckedParameter<Smi>(Descriptor::kFPMode);
+  CallCFunction2WithCallerSavedRegistersMode<Int32T, IntPtrT, IntPtrT>(
+      function, address, value, fp_mode, &exit);
+  BIND(&exit);
+  Return(TrueConstant());
+}
+
 TF_BUILTIN(EphemeronKeyBarrier, RecordWriteCodeStubAssembler) {
   Label exit(this);
 

@@ -1159,7 +1159,7 @@ FUNCTION_REFERENCE(atomic_pair_compare_exchange_function,
 // TODO(solanes): Also do this for non-kArchStoreWithWriteBarrier stores.
 static void tsan_relaxed_store(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
-  DCHECK(V8_IS_TSAN_BOOL);
+  // DCHECK(V8_IS_TSAN_BOOL);
   if (COMPRESS_POINTERS_BOOL) {
     base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
                         static_cast<base::Atomic32>(value));

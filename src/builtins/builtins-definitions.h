@@ -35,6 +35,8 @@ namespace internal {
   /* GC write barrirer */                                                      \
   TFC(RecordWrite, RecordWrite)                                                \
   TFC(EphemeronKeyBarrier, EphemeronKeyBarrier)                                \
+  /* Move to correct place */                                                  \
+  TFC(TSANRelaxedStore, TSANRelaxedStore)                                      \
                                                                                \
   /* Adaptor for CPP builtin */                                                \
   TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)                          \
