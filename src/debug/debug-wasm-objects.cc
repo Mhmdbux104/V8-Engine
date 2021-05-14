@@ -1113,5 +1113,41 @@ Handle<ArrayList> AddWasmModuleObjectInternalProperties(
   return result;
 }
 
+Handle<ArrayList> AddWasmTableObjectInternalProperties(
+    Isolate* isolate, Handle<ArrayList> result, Handle<WasmTableObject> table) {
+  int length = table->current_length();
+  Handle<FixedArray> entries = isolate->factory()->NewFixedArray(length);
+  for (int i = 0; i < length; ++i) {
+    Handle<FixedArray> table_entries(table->entries(), isolate);
+
+    Handle<Object> entry(table_entries->get(i), isolate);
+
+    // For generic table entries, we provide the entry itself. For functions,
+    // however, we only provide the name. The reason is that function tables get
+    // initialized lazily, and for many entries the function object is actually
+    // not available and gets compiled just in time. As the table access here is
+    // just for debugging, we want to avoid this initialization.
+    if (entry->IsTuple2()) {
+      Handle<Tuple2> tuple = Handle<Tuple2>::cast(entry);
+      auto instance =
+          handle(WasmInstanceObject::cast(tuple->value1()), isolate);
+      int function_index = Smi::cast(tuple->value2()).value();
+      entry = FunctionsProxy::GetName(isolate, instance, function_index);
+    } else if (WasmExportedFunction::IsWasmExportedFunction(*entry)) {
+      auto f = Handle<WasmExportedFunction>::cast(entry);
+      entry = FunctionsProxy::GetName(isolate, handle(f->instance(), isolate),
+                                      f->function_index());
+    }
+    entries->set(i, *entry);
+  }
+  auto final_entries = isolate->factory()->NewJSArrayWithElements(
+      entries, i::PACKED_ELEMENTS, length);
+  result = ArrayList::Add(
+      isolate, result,
+      isolate->factory()->NewStringFromStaticChars("[[Entries]]"),
+      final_entries);
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8
