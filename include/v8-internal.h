@@ -150,6 +150,20 @@ enum ExternalPointerTag : uint64_t {
 
 constexpr uint64_t kExternalPointerTagMask = 0xffff000000000000;
 
+//
+// ArrayBuffer cage
+//
+// Use a dummy value != zero here to prevent turbofan from eliminating parts of
+// the uncaging procedure.
+constexpr Address kArrayBufferCageBase = 0;
+constexpr uint64_t kArrayBufferCageShift = 48;
+constexpr uint64_t kArrayBufferCageShiftedBase =
+    (kArrayBufferCageBase >> kArrayBufferCageShift);
+constexpr size_t kArrayBufferCageSize = 0x1000000000000;
+constexpr uint64_t kArrayBufferCageSalt =
+    0x1111111111111111;  // Arbitrary value used in debug builds to ensure all
+                         // array buffer accesses are caged.
+
 #ifdef V8_31BIT_SMIS_ON_64BIT_ARCH
 using PlatformSmiTagging = SmiTagging<kApiInt32Size>;
 #else

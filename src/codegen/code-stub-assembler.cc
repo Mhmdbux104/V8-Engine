@@ -1504,6 +1504,46 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
   }
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadCagedPointerFromObject(
+    TNode<HeapObject> object, TNode<IntPtrT> offset) {
+  Label done(this);
+  Label nulltest(this, Label::kDeferred);
+  Label fail(this, Label::kDeferred);
+  TNode<ExternalReference> array_buffer_cage_shifted_base_address =
+      ExternalConstant(
+          ExternalReference::array_buffer_cage_shifted_base_address(isolate()));
+  TNode<IntPtrT> shifted_base =
+      Load<IntPtrT>(array_buffer_cage_shifted_base_address);
+  TNode<IntPtrT> pointer = LoadObjectField<IntPtrT>(object, offset);
+#ifdef DEBUG
+  pointer = UncheckedCast<IntPtrT>(
+      WordXor(pointer, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  TNode<BoolT> valid_pointer = IntPtrEqual(
+      WordShr(pointer, IntPtrConstant(kArrayBufferCageShift)), shifted_base);
+  Branch(valid_pointer, &done, &nulltest);
+  BIND(&nulltest);
+  { Branch(IntPtrEqual(pointer, IntPtrConstant(0)), &done, &fail); }
+  BIND(&fail);
+  {
+    DebugBreak();
+    Unreachable();
+  }
+  BIND(&done);
+  return ReinterpretCast<RawPtrT>(pointer);
+}
+
+void CodeStubAssembler::StoreCagedPointerToObject(TNode<HeapObject> object,
+                                                  TNode<IntPtrT> offset,
+                                                  TNode<RawPtrT> pointer) {
+  TNode<IntPtrT> value = ReinterpretCast<IntPtrT>(pointer);
+#ifdef DEBUG
+  value = UncheckedCast<IntPtrT>(
+      WordXor(value, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  StoreObjectFieldNoWriteBarrier<IntPtrT>(object, offset, value);
+}
+
 TNode<ExternalPointerT> CodeStubAssembler::ChangeUint32ToExternalPointer(
     TNode<Uint32T> value) {
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
@@ -13633,9 +13673,8 @@ void CodeStubAssembler::ThrowIfArrayBufferViewBufferIsDetached(
 
 TNode<RawPtrT> CodeStubAssembler::LoadJSArrayBufferBackingStorePtr(
     TNode<JSArrayBuffer> array_buffer) {
-  return LoadExternalPointerFromObject(array_buffer,
-                                       JSArrayBuffer::kBackingStoreOffset,
-                                       kArrayBufferBackingStoreTag);
+  return LoadCagedPointerFromObject(array_buffer,
+                                    JSArrayBuffer::kBackingStoreOffset);
 }
 
 TNode<JSArrayBuffer> CodeStubAssembler::LoadJSArrayBufferViewBuffer(
