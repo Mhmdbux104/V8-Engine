@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62db597e_9e957f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-14T10:30:07Z",
+      "side": 1,
+      "message": "I have written the draft design doc at: https://docs.google.com/document/d/1CO8Q0YZKJ3QKFRTk-aoJzmSFsuI8ALYQLtsjqLzyi-0/edit?usp\u003dsharing\nAs the doc is inside Intel org, you might need to click the link and request for access.",
+      "parentUuid": "874df17b_d0ee06f0",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1cadab82_e3f95fd0",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 2
