@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24853fd_1f3e701a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:08:15Z",
+      "side": 1,
+      "message": "cool! LGTM with 1 nit.",
+      "revId": "0e459053bb187218670a55769e420d035f082ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4373d3_a10cfb20",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:08:15Z",
+      "side": 1,
+      "message": "nit: not needed here",
+      "range": {
+        "startLine": 1020,
+        "startChar": 0,
+        "endLine": 1020,
+        "endChar": 32
+      },
+      "revId": "0e459053bb187218670a55769e420d035f082ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
