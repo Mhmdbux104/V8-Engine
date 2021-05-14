@@ -365,7 +365,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   ProfilerListener* profiler_listener_for_test() const {
     return profiler_listener_.get();
   }
-  CodeMap* code_map_for_test() { return code_observer_->code_map(); }
+  CodeMap* code_map() { return code_observer_->code_map(); }
 
  private:
   void StartProcessorIfNotStarted();
