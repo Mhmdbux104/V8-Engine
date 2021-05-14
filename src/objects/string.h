@@ -196,7 +196,7 @@ class String : public TorqueGeneratedString<String, Name> {
 
   // Get and set the length of the string using acquire loads and release
   // stores.
-  DECL_SYNCHRONIZED_INT_ACCESSORS(length)
+  DECL_RELEASE_ACQUIRE_INT_ACCESSORS(length)
 
   // Returns whether this string has only one-byte chars, i.e. all of them can
   // be one-byte encoded.  This might be the case even if the string is
