@@ -61,6 +61,13 @@ class CodeEntry {
  public:
   enum class CodeType { JS, WASM, OTHER };
 
+  template <typename... Args>
+  static CodeEntry* CreateRefCounted(Args&&... args) {
+    CodeEntry* const entry = new CodeEntry(std::forward<Args>(args)...);
+    entry->mark_ref_counted();
+    return entry;
+  }
+
   // CodeEntry may reference strings (|name|, |resource_name|) managed by a
   // StringsStorage instance. These must be freed via ReleaseStrings.
   inline CodeEntry(CodeEventListener::LogEventsAndTags tag, const char* name,
@@ -76,6 +83,7 @@ class CodeEntry {
     // No alive handles should be associated with the CodeEntry at time of
     // destruction.
     DCHECK(!heap_object_location_);
+    DCHECK_EQ(ref_count_, 0UL);
   }
 
   const char* name() const { return name_; }
@@ -107,8 +115,6 @@ class CodeEntry {
     rare_data_->deopt_reason_ = kNoDeoptReason;
     rare_data_->deopt_id_ = kNoDeoptimizationId;
   }
-  void mark_used() { bit_field_ = UsedField::update(bit_field_, true); }
-  bool used() const { return UsedField::decode(bit_field_); }
 
   const char* code_type_string() const {
     switch (CodeTypeField::decode(bit_field_)) {
@@ -138,6 +144,11 @@ class CodeEntry {
   bool is_shared_cross_origin() const {
     return SharedCrossOriginField::decode(bit_field_);
   }
+
+  // Returns whether or not the lifetime of this CodeEntry is reference
+  // counted, and managed by a CodeMap.
+  bool is_ref_counted() const { return RefCountedField::decode(bit_field_); }
+  size_t ref_count() const { return ref_count_; }
 
   uint32_t GetHash() const;
   bool IsSameFunctionAs(const CodeEntry* entry) const;
@@ -186,6 +197,24 @@ class CodeEntry {
   V8_EXPORT_PRIVATE static CodeEntry* unresolved_entry();
   V8_EXPORT_PRIVATE static CodeEntry* root_entry();
 
+  // Increments the CodeEntry's internal reference count. Returns the current
+  // refcount.
+  size_t AddRef() {
+    DCHECK(is_ref_counted());
+    DCHECK_LT(ref_count_, std::numeric_limits<size_t>::max());
+    ref_count_++;
+    return ref_count_;
+  }
+
+  // Decrements the CodeEntry's internal reference count. Returns the current
+  // refcount.
+  size_t DecRef() {
+    DCHECK(is_ref_counted());
+    DCHECK_GT(ref_count_, 0UL);
+    ref_count_--;
+    return ref_count_;
+  }
+
   // Releases strings owned by this CodeEntry, which may be allocated in the
   // provided StringsStorage instance. This instance is not stored directly
   // with the CodeEntry in order to reduce memory footprint.
@@ -207,17 +236,21 @@ class CodeEntry {
 
   RareData* EnsureRareData();
 
+  void mark_ref_counted() {
+    bit_field_ = RefCountedField::update(bit_field_, true);
+    ref_count_ = 1;
+  }
+
   using TagField = base::BitField<CodeEventListener::LogEventsAndTags, 0, 8>;
   using BuiltinIdField = base::BitField<Builtins::Name, 8, 20>;
   static_assert(Builtins::builtin_count <= BuiltinIdField::kNumValues,
                 "builtin_count exceeds size of bitfield");
-  using CodeTypeField = base::BitField<CodeType, 28, 2>;
-  using UsedField = base::BitField<bool, 30, 1>;
+  using RefCountedField = base::BitField<bool, 28, 1>;
+  using CodeTypeField = base::BitField<CodeType, 29, 2>;
   using SharedCrossOriginField = base::BitField<bool, 31, 1>;
 
-  // Atomic because Used is written from the profiler thread while CodeType is
-  // read from the main thread.
-  std::atomic<std::uint32_t> bit_field_;
+  std::uint32_t bit_field_;
+  std::atomic<std::size_t> ref_count_ = {0};
   const char* name_;
   const char* resource_name_;
   int line_number_;
@@ -268,6 +301,7 @@ class V8_EXPORT_PRIVATE ProfileNode {
  public:
   inline ProfileNode(ProfileTree* tree, CodeEntry* entry, ProfileNode* parent,
                      int line_number = 0);
+  ~ProfileNode();
   ProfileNode(const ProfileNode&) = delete;
   ProfileNode& operator=(const ProfileNode&) = delete;
 
@@ -331,9 +365,11 @@ class V8_EXPORT_PRIVATE ProfileNode {
   std::vector<CpuProfileDeoptInfo> deopt_infos_;
 };
 
+class CodeMap;
+
 class V8_EXPORT_PRIVATE ProfileTree {
  public:
-  explicit ProfileTree(Isolate* isolate);
+  explicit ProfileTree(Isolate* isolate, CodeMap* code_map = nullptr);
   ~ProfileTree();
   ProfileTree(const ProfileTree&) = delete;
   ProfileTree& operator=(const ProfileTree&) = delete;
@@ -362,6 +398,8 @@ class V8_EXPORT_PRIVATE ProfileTree {
     return std::move(pending_nodes_);
   }
 
+  CodeMap* code_map() { return code_map_; }
+
  private:
   template <typename Callback>
   void TraverseDepthFirst(Callback* callback);
@@ -371,6 +409,7 @@ class V8_EXPORT_PRIVATE ProfileTree {
   unsigned next_node_id_;
   ProfileNode* root_;
   Isolate* isolate_;
+  CodeMap* code_map_;
 };
 
 class CpuProfiler;
@@ -459,6 +498,8 @@ class V8_EXPORT_PRIVATE CodeMap {
   CodeMap(const CodeMap&) = delete;
   CodeMap& operator=(const CodeMap&) = delete;
 
+  // Adds the given CodeEntry to the CodeMap. The CodeMap takes ownership of
+  // the CodeEntry.
   void AddCode(Address addr, CodeEntry* entry, unsigned size);
   void MoveCode(Address from, Address to);
   // Attempts to remove the given CodeEntry from the CodeMap.
@@ -469,6 +510,8 @@ class V8_EXPORT_PRIVATE CodeMap {
   void Print();
   size_t size() const { return code_map_.size(); }
 
+  void ReleaseCodeEntry(CodeEntry* entry);
+
   void Clear();
 
  private:
@@ -477,11 +520,7 @@ class V8_EXPORT_PRIVATE CodeMap {
     unsigned size;
   };
 
-  void DeleteCodeEntry(CodeEntry*);
-
   std::multimap<Address, CodeEntryMapInfo> code_map_;
-  std::deque<CodeEntry*> used_entries_;  // Entries that are no longer in the
-                                         // map, but used by a profile.
   StringsStorage& function_and_resource_names_;
 };
 

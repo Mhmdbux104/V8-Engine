@@ -302,7 +302,7 @@ TEST(CodeMapClearedBetweenProfilesWithLazyLogging) {
   CHECK(profile);
 
   // Check that our code is still in the code map.
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   CodeEntry* code1_entry = code_map->FindEntry(code1->InstructionStart());
   CHECK(code1_entry);
   CHECK_EQ(0, strcmp("function_1", code1_entry->name()));
@@ -334,7 +334,7 @@ TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
   CHECK(profile);
 
   // Check that our code is still in the code map.
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   CodeEntry* code1_entry = code_map->FindEntry(code1->InstructionStart());
   CHECK(code1_entry);
   CHECK_EQ(0, strcmp("function_1", code1_entry->name()));
@@ -4201,9 +4201,8 @@ TEST(FastApiCPUProfiler) {
   // Check that the CodeEntry is the expected one, i.e. the fast callback.
   CodeEntry* code_entry =
       reinterpret_cast<const ProfileNode*>(api_func_node)->entry();
-  CodeMap* code_map = reinterpret_cast<CpuProfile*>(profile)
-                          ->cpu_profiler()
-                          ->code_map_for_test();
+  CodeMap* code_map =
+      reinterpret_cast<CpuProfile*>(profile)->cpu_profiler()->code_map();
   CodeEntry* expected_code_entry =
       code_map->FindEntry(reinterpret_cast<Address>(c_func.GetAddress()));
   CHECK_EQ(code_entry, expected_code_entry);
@@ -4245,7 +4244,7 @@ TEST(BytecodeFlushEventsEagerLogging) {
   Factory* factory = i_isolate->factory();
 
   CpuProfiler profiler(i_isolate, kDebugNaming, kEagerLogging);
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
 
   {
     v8::HandleScope scope(isolate);
@@ -4307,7 +4306,7 @@ TEST(ClearUnusedWithEagerLogging) {
 
   CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging);
 
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   size_t initial_size = code_map->size();
 
   {
@@ -4330,6 +4329,60 @@ TEST(ClearUnusedWithEagerLogging) {
 
   // Verify that the CodeMap's size is unchanged post-GC.
   CHECK_EQ(code_map->size(), initial_size);
+}
+
+// Ensure that unused code entries are removed after GC with eager logging, and
+// that profiles may retain code entries while alive.
+TEST(ClearUnusedWithEagerLoggingAndProfile) {
+  ManualGCScope manual_gc;
+  TestSetup test_setup;
+  i::Isolate* isolate = CcTest::i_isolate();
+  i::HandleScope scope(isolate);
+
+  CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging);
+  profiler.StartProfiling("");
+
+  CodeEntry* entry = nullptr;
+  {
+    // Create and run a toplevel function, generating a code object.
+    // Do this in a new context, so that some_func isn't retained by the
+    // context's global object past this scope.
+    i::HandleScope inner_scope(isolate);
+    LocalContext env;
+
+    // Install CollectSample callback for more deterministic sampling.
+    v8::Local<v8::FunctionTemplate> sample_func_template =
+        v8::FunctionTemplate::New(env.local()->GetIsolate(), CallCollectSample);
+    v8::Local<v8::Function> sample_func =
+        sample_func_template->GetFunction(env.local()).ToLocalChecked();
+    sample_func->SetName(v8_str("CallCollectSample"));
+    env->Global()
+        ->Set(env.local(), v8_str("CallCollectSample"), sample_func)
+        .FromJust();
+
+    CompileRun(
+        "function some_func() { CallCollectSample(); }\n"
+        "some_func();");
+
+    // Stop the profile. Both the CodeMap and the profile itself should be
+    // retaining the entry.
+    const CpuProfile* profile = profiler.StopProfiling("");
+    const ProfileNode* node = (*profile->top_down()->root()->children())[0];
+    entry = node->entry();
+
+    CHECK(entry->is_ref_counted());
+    CHECK_EQ(entry->ref_count(), 2);
+  }
+
+  // Clear the compilation cache so that there are no more references to the
+  // given functions.
+  isolate->compilation_cache()->Clear();
+
+  CcTest::CollectAllGarbage();
+
+  // The only reference remaining should be in the profile.
+  CHECK(entry->is_ref_counted());
+  CHECK_EQ(entry->ref_count(), 1);
 }
 
 }  // namespace test_cpu_profiler

@@ -313,10 +313,14 @@ static inline void* ToPointer(int n) { return reinterpret_cast<void*>(n); }
 TEST(CodeMapAddCode) {
   StringsStorage strings;
   CodeMap code_map(strings);
-  CodeEntry* entry1 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ccc");
-  CodeEntry* entry4 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ddd");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  CodeEntry* entry3 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "ccc");
+  CodeEntry* entry4 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "ddd");
   code_map.AddCode(ToAddress(0x1500), entry1, 0x200);
   code_map.AddCode(ToAddress(0x1700), entry2, 0x100);
   code_map.AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -343,8 +347,10 @@ TEST(CodeMapAddCode) {
 TEST(CodeMapMoveAndDeleteCode) {
   StringsStorage strings;
   CodeMap code_map(strings);
-  CodeEntry* entry1 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "bbb");
   code_map.AddCode(ToAddress(0x1500), entry1, 0x200);
   code_map.AddCode(ToAddress(0x1700), entry2, 0x100);
   CHECK_EQ(entry1, code_map.FindEntry(ToAddress(0x1500)));
@@ -357,8 +363,10 @@ TEST(CodeMapMoveAndDeleteCode) {
 TEST(CodeMapClear) {
   StringsStorage strings;
   CodeMap code_map(strings);
-  CodeEntry* entry1 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "bbb");
   code_map.AddCode(ToAddress(0x1500), entry1, 0x200);
   code_map.AddCode(ToAddress(0x1700), entry2, 0x100);
 
@@ -394,9 +402,12 @@ TEST(SymbolizeTickSample) {
   StringsStorage strings;
   CodeMap code_map(strings);
   Symbolizer symbolizer(&code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::Logger::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::Logger::FUNCTION_TAG, "ccc");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "bbb");
+  CodeEntry* entry3 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "ccc");
   symbolizer.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
   symbolizer.code_map()->AddCode(ToAddress(0x1700), entry2, 0x100);
   symbolizer.code_map()->AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -456,16 +467,19 @@ static void CheckNodeIds(const ProfileNode* node, unsigned* expectedId) {
 TEST(SampleIds) {
   TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
-  CpuProfilesCollection profiles(isolate);
   CpuProfiler profiler(isolate);
+  CpuProfilesCollection profiles(isolate);
   profiles.set_cpu_profiler(&profiler);
   profiles.StartProfiling("", {CpuProfilingMode::kLeafNodeLineNumbers});
   StringsStorage strings;
   CodeMap code_map(strings);
   Symbolizer symbolizer(&code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
-  CodeEntry* entry2 = new CodeEntry(i::Logger::FUNCTION_TAG, "bbb");
-  CodeEntry* entry3 = new CodeEntry(i::Logger::FUNCTION_TAG, "ccc");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "aaa");
+  CodeEntry* entry2 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "bbb");
+  CodeEntry* entry3 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "ccc");
   symbolizer.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
   symbolizer.code_map()->AddCode(ToAddress(0x1700), entry2, 0x100);
   symbolizer.code_map()->AddCode(ToAddress(0x1900), entry3, 0x50);
@@ -633,14 +647,15 @@ TEST(MaxSamplesCallback) {
 TEST(NoSamples) {
   TestSetup test_setup;
   i::Isolate* isolate = CcTest::i_isolate();
-  CpuProfilesCollection profiles(isolate);
   CpuProfiler profiler(isolate);
+  CpuProfilesCollection profiles(isolate);
   profiles.set_cpu_profiler(&profiler);
   profiles.StartProfiling("");
   StringsStorage strings;
   CodeMap code_map(strings);
   Symbolizer symbolizer(&code_map);
-  CodeEntry* entry1 = new CodeEntry(i::Logger::FUNCTION_TAG, "aaa");
+  CodeEntry* entry1 =
+      CodeEntry::CreateRefCounted(i::Logger::FUNCTION_TAG, "aaa");
   symbolizer.code_map()->AddCode(ToAddress(0x1500), entry1, 0x200);
 
   // We are building the following calls tree:
@@ -962,7 +977,8 @@ TEST(CodeMapRemoveCode) {
   StringsStorage strings;
   CodeMap code_map(strings);
 
-  CodeEntry* entry = new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
+  CodeEntry* entry =
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
   code_map.AddCode(ToAddress(0x1000), entry, 0x100);
   CHECK(code_map.RemoveCode(entry));
   CHECK(!code_map.FindEntry(ToAddress(0x1000)));
@@ -970,9 +986,9 @@ TEST(CodeMapRemoveCode) {
   // Test that when two entries share the same address, we remove only the
   // entry that we desired to.
   CodeEntry* colliding_entry1 =
-      new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
   CodeEntry* colliding_entry2 =
-      new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
   code_map.AddCode(ToAddress(0x1000), colliding_entry1, 0x100);
   code_map.AddCode(ToAddress(0x1000), colliding_entry2, 0x100);
 
@@ -987,11 +1003,11 @@ TEST(CodeMapMoveOverlappingCode) {
   StringsStorage strings;
   CodeMap code_map(strings);
   CodeEntry* colliding_entry1 =
-      new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "aaa");
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "aaa");
   CodeEntry* colliding_entry2 =
-      new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "bbb");
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "bbb");
   CodeEntry* after_entry =
-      new CodeEntry(i::CodeEventListener::FUNCTION_TAG, "ccc");
+      CodeEntry::CreateRefCounted(i::CodeEventListener::FUNCTION_TAG, "ccc");
 
   code_map.AddCode(ToAddress(0x1400), colliding_entry1, 0x200);
   code_map.AddCode(ToAddress(0x1400), colliding_entry2, 0x200);
