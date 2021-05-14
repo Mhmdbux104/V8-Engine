@@ -16,6 +16,63 @@
       "message": "Georg PTAL\nIn a follow-up I change to use a builtin. I split it into 2 CLs because of the amount of things that are boilerplate when creating a builtin.",
       "revId": "3d7907b44c33fe1ee57e2213e6eee4c7456c4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc2b9b2_be0dc86c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T09:34:30Z",
+      "side": 1,
+      "message": "Cool, thanks!",
+      "revId": "3d7907b44c33fe1ee57e2213e6eee4c7456c4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f43b53_521160f8",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T09:34:30Z",
+      "side": 1,
+      "message": "otherwise UNREACHABLE?",
+      "revId": "3d7907b44c33fe1ee57e2213e6eee4c7456c4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc7a7ce_58404f1f",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T09:34:30Z",
+      "side": 1,
+      "message": "The other strings above keep the _function suffix.\n\nHow about including this one only if IS_TSAN is on?",
+      "range": {
+        "startLine": 268,
+        "startChar": 34,
+        "endLine": 268,
+        "endChar": 52
+      },
+      "revId": "3d7907b44c33fe1ee57e2213e6eee4c7456c4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
