@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8886eaf2_717aa028",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-14T10:36:53Z",
+      "side": 1,
+      "message": "lgtm with nits for non-src/compiler code",
+      "revId": "055f9bc02eb7cc4e42927b3c873f8eb09c77eada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa09f87_6190a6dd",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-14T10:36:53Z",
+      "side": 1,
+      "message": "I think it\u0027ll be nicer to just inline this function here.",
+      "revId": "055f9bc02eb7cc4e42927b3c873f8eb09c77eada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70169704_0d5cb9a4",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-14T10:36:53Z",
+      "side": 1,
+      "message": "We don\u0027t seem to bother enumerating all the captures, especially in on-liner lambdas. You can use [\u0026] here.",
+      "range": {
+        "startLine": 2242,
+        "startChar": 16,
+        "endLine": 2242,
+        "endChar": 31
+      },
+      "revId": "055f9bc02eb7cc4e42927b3c873f8eb09c77eada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
