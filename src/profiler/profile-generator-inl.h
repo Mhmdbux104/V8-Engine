@@ -38,6 +38,7 @@ ProfileNode::ProfileNode(ProfileTree* tree, CodeEntry* entry,
       parent_(parent),
       id_(tree->next_node_id()) {
   tree_->EnqueueNode(this);
+  if (entry_->is_ref_counted()) entry_->AddRef();
 }
 
 inline Isolate* ProfileNode::isolate() const { return tree_->isolate(); }

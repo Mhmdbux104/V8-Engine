@@ -302,7 +302,7 @@ TEST(CodeMapClearedBetweenProfilesWithLazyLogging) {
   CHECK(profile);
 
   // Check that our code is still in the code map.
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   CodeEntry* code1_entry = code_map->FindEntry(code1->InstructionStart());
   CHECK(code1_entry);
   CHECK_EQ(0, strcmp("function_1", code1_entry->name()));
@@ -334,7 +334,7 @@ TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
   CHECK(profile);
 
   // Check that our code is still in the code map.
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   CodeEntry* code1_entry = code_map->FindEntry(code1->InstructionStart());
   CHECK(code1_entry);
   CHECK_EQ(0, strcmp("function_1", code1_entry->name()));
@@ -4201,9 +4201,8 @@ TEST(FastApiCPUProfiler) {
   // Check that the CodeEntry is the expected one, i.e. the fast callback.
   CodeEntry* code_entry =
       reinterpret_cast<const ProfileNode*>(api_func_node)->entry();
-  CodeMap* code_map = reinterpret_cast<CpuProfile*>(profile)
-                          ->cpu_profiler()
-                          ->code_map_for_test();
+  CodeMap* code_map =
+      reinterpret_cast<CpuProfile*>(profile)->cpu_profiler()->code_map();
   CodeEntry* expected_code_entry =
       code_map->FindEntry(reinterpret_cast<Address>(c_func.GetAddress()));
   CHECK_EQ(code_entry, expected_code_entry);
@@ -4245,7 +4244,7 @@ TEST(BytecodeFlushEventsEagerLogging) {
   Factory* factory = i_isolate->factory();
 
   CpuProfiler profiler(i_isolate, kDebugNaming, kEagerLogging);
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
 
   {
     v8::HandleScope scope(isolate);
@@ -4307,7 +4306,7 @@ TEST(ClearUnusedWithEagerLogging) {
 
   CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging);
 
-  CodeMap* code_map = profiler.code_map_for_test();
+  CodeMap* code_map = profiler.code_map();
   size_t initial_size = code_map->size();
 
   {
