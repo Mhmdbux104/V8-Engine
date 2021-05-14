@@ -510,6 +510,14 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   void CallRecordWriteStub(Register object, Register address,
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, Address wasm_target);
+
+#ifdef V8_IS_TSAN
+  void CallTSANRelaxedStoreStub(Register address, Register value,
+                                SaveFPRegsMode fp_mode);
+  void CallTSANRelaxedStoreStub(Register address, Register value,
+                                SaveFPRegsMode fp_mode, Address wasm_target);
+#endif  // V8_IS_TSAN
+
   void CallEphemeronKeyBarrier(Register object, Register address,
                                SaveFPRegsMode fp_mode);
 
@@ -616,6 +624,13 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
                            RememberedSetAction remembered_set_action,
                            SaveFPRegsMode fp_mode, int builtin_index,
                            Address wasm_target);
+
+ private:
+#ifdef V8_IS_TSAN
+  void CallTSANRelaxedStoreStub(Register address, Register value,
+                                SaveFPRegsMode fp_mode, int builtin_index,
+                                Address wasm_target);
+#endif  // V8_IS_TSAN
 };
 
 // MacroAssembler implements a collection of frequently used macros.
