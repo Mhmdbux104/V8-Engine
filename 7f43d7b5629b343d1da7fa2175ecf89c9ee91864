@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7fc992_14db19b6",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7dbb2d_028aa0ab",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee6a534_c0d5bbf2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-14T09:06:26Z",
       "side": 1,
       "message": "GetCFunctionOverloads returns a FixedArray now, I think the code can be cleaned up a bit (remove unnecessary type checks and casts)\n\n  FixedArray function_overloads \u003d GetCFunctionOverloads();\n  ...",
+      "range": {
+        "startLine": 6662,
+        "startChar": 0,
+        "endLine": 6662,
+        "endChar": 42
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bce8b4_4449ffbf",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6662,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ee6a534_c0d5bbf2",
       "range": {
         "startLine": 6662,
         "startChar": 0,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9652d6f6_49239a8c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6671,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7472de1_176fb849",
+      "range": {
+        "startLine": 6670,
+        "startChar": 0,
+        "endLine": 6671,
+        "endChar": 40
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf73e41_027d21a8",
@@ -124,6 +196,30 @@
       "writtenOn": "2021-05-14T09:06:26Z",
       "side": 1,
       "message": "no need to check for this, FixedArray::get does already a bounds check in debug builds already.",
+      "range": {
+        "startLine": 6674,
+        "startChar": 0,
+        "endLine": 6675,
+        "endChar": 64
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f974e56_9718ff7a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6675,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf73e41_027d21a8",
       "range": {
         "startLine": 6674,
         "startChar": 0,
@@ -159,6 +255,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83e78826_e1e1a939",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "There is a compiler error: use of undeclared identifier \u0027empty_fixed_array\u0027",
+      "parentUuid": "3d01abee_b8e5b1cf",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "47ec607d_e828c2f9",
         "filename": "src/objects/templates.h",
         "patchSetId": 9
@@ -170,6 +290,30 @@
       "writtenOn": "2021-05-14T09:06:26Z",
       "side": 1,
       "message": "no longer needed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9cbfdc7_fd328696",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ec607d_e828c2f9",
       "range": {
         "startLine": 9,
         "startChar": 0,
@@ -193,6 +337,30 @@
       "writtenOn": "2021-05-14T09:06:26Z",
       "side": 1,
       "message": "no longer needed",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67f3147_bb20d845",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T23:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a600107c_99512b01",
       "range": {
         "startLine": 21,
         "startChar": 0,
