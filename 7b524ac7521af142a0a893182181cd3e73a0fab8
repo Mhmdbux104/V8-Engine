@@ -16,6 +16,69 @@
       "message": "Nico PTAL\nDominik PTAL at src/heap",
       "revId": "7b524ac7521af142a0a893182181cd3e73a0fab8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2eae44e_f475a7eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-14T14:43:35Z",
+      "side": 1,
+      "message": "LGTM % comment.\n\nThanks",
+      "revId": "7b524ac7521af142a0a893182181cd3e73a0fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81343688_f541a12b",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-14T14:43:35Z",
+      "side": 1,
+      "message": "When the only thing we do here is call into the base, we could just make the base class\u0027 implementation visible. In the class declaration add\n\nusing FixedArrayBase::length;\nusing FixedArrayBase::set_length;\n\nor\n\nusing Super::length;\nusing Super::set_length;\n\nThis is a bit cleaner imho.\n\nSame below for WeakFixedArray.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "7b524ac7521af142a0a893182181cd3e73a0fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dbda3a_d96cf656",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-14T14:43:35Z",
+      "side": 1,
+      "message": "Same here?",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 28
+      },
+      "revId": "7b524ac7521af142a0a893182181cd3e73a0fab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
