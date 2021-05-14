@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d09b4b_3690bca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415097
+      },
+      "writtenOn": "2021-05-14T06:35:29Z",
+      "side": 1,
+      "message": "Leszek I suppose it is fine to clean this up now, right?",
+      "revId": "e20619b965a838e87ec8583ff5742e6b44a27b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
