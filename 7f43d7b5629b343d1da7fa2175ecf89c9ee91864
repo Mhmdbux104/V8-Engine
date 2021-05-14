@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7472de1_176fb849",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6671,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T12:36:37Z",
+      "side": 1,
+      "message": "Thanks for the comment, I didn\u0027t know about the 2nd point. Why don\u0027t we do bounds checks in such cases?",
+      "parentUuid": "4d6e821b_a46f9a26",
+      "range": {
+        "startLine": 6670,
+        "startChar": 0,
+        "endLine": 6671,
+        "endChar": 40
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccf73e41_027d21a8",
         "filename": "src/objects/objects.cc",
         "patchSetId": 9
