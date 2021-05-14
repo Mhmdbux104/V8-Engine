@@ -30,10 +30,6 @@ ACCESSORS(JSTypedArray, base_pointer, Object, kBasePointerOffset)
 RELEASE_ACQUIRE_ACCESSORS(JSTypedArray, base_pointer, Object,
                           kBasePointerOffset)
 
-void JSArrayBuffer::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kBackingStoreOffset, isolate);
-}
-
 size_t JSArrayBuffer::byte_length() const {
   return ReadField<size_t>(kByteLengthOffset);
 }
@@ -43,16 +39,26 @@ void JSArrayBuffer::set_byte_length(size_t value) {
 }
 
 DEF_GETTER(JSArrayBuffer, backing_store, void*) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  Address value = ReadExternalPointerField(kBackingStoreOffset, isolate,
-                                           kArrayBufferBackingStoreTag);
-  return reinterpret_cast<void*>(value);
+  Address addr = ReadField<Address>(kBackingStoreOffset);
+#ifdef DEBUG
+  addr ^= kArrayBufferCageSalt;
+#endif
+  if (!addr) return reinterpret_cast<void*>(addr);
+  Isolate* isolate = GetIsolateForArrayBufferCage(*this);
+  // Uncage the backing store pointer
+  addr = (addr & kArrayBufferCageMask) + isolate->array_buffer_cage_base();
+  return reinterpret_cast<void*>(addr);
 }
 
 void JSArrayBuffer::set_backing_store(Isolate* isolate, void* value) {
-  WriteExternalPointerField(kBackingStoreOffset, isolate,
-                            reinterpret_cast<Address>(value),
-                            kArrayBufferBackingStoreTag);
+  Address ptr = reinterpret_cast<Address>(value);
+  // Needed to compensate for the dummy cage base, see isolate-data.h
+  // ptr &= kArrayBufferCageMask;
+  ptr -= kArrayBufferCageBase;
+#ifdef DEBUG
+  ptr ^= kArrayBufferCageSalt;
+#endif
+  WriteField<Address>(kBackingStoreOffset, ptr);
 }
 
 uint32_t JSArrayBuffer::GetBackingStoreRefForDeserialization() const {
@@ -221,10 +227,6 @@ size_t JSTypedArray::GetLength() const {
   return array_length;
 }
 
-void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kExternalPointerOffset, isolate);
-}
-
 size_t JSTypedArray::length() const {
   DCHECK(!is_length_tracking());
   DCHECK(!is_backed_by_rab());
@@ -240,18 +242,35 @@ void JSTypedArray::set_length(size_t value) {
 }
 
 DEF_GETTER(JSTypedArray, external_pointer, Address) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  return ReadExternalPointerField(kExternalPointerOffset, isolate,
-                                  kTypedArrayExternalPointerTag);
+  Address addr = ReadField<Address>(kExternalPointerOffset);
+#ifdef DEBUG
+  addr ^= kArrayBufferCageSalt;
+#endif
+  if (!addr) return addr;
+  Isolate* isolate = GetIsolateForArrayBufferCage(*this);
+  // Uncage the backing store pointer
+  addr = (addr & kArrayBufferCageMask) + isolate->array_buffer_cage_base();
+  return addr;
 }
 
-DEF_GETTER(JSTypedArray, external_pointer_raw, ExternalPointer_t) {
-  return ReadField<ExternalPointer_t>(kExternalPointerOffset);
+DEF_GETTER(JSTypedArray, external_pointer_raw, Address) {
+  Address value = ReadField<Address>(kExternalPointerOffset);
+#ifdef DEBUG
+  value ^= kArrayBufferCageSalt;
+#endif
+  // Needed to compensate for the dummy cage base, see isolate-data.h
+  value += kArrayBufferCageBase;
+  return value;
 }
 
 void JSTypedArray::set_external_pointer(Isolate* isolate, Address value) {
-  WriteExternalPointerField(kExternalPointerOffset, isolate, value,
-                            kTypedArrayExternalPointerTag);
+  // Needed to compensate for the dummy cage base, see isolate-data.h
+  // value &= kArrayBufferCageMask;
+  value -= kArrayBufferCageBase;
+#ifdef DEBUG
+  value ^= kArrayBufferCageSalt;
+#endif
+  WriteField<Address>(kExternalPointerOffset, value);
 }
 
 Address JSTypedArray::ExternalPointerCompensationForOnHeapArray(
@@ -362,19 +381,26 @@ MaybeHandle<JSTypedArray> JSTypedArray::Validate(Isolate* isolate,
 }
 
 DEF_GETTER(JSDataView, data_pointer, void*) {
-  Isolate* isolate = GetIsolateForHeapSandbox(*this);
-  return reinterpret_cast<void*>(ReadExternalPointerField(
-      kDataPointerOffset, isolate, kDataViewDataPointerTag));
-}
-
-void JSDataView::AllocateExternalPointerEntries(Isolate* isolate) {
-  InitExternalPointerField(kDataPointerOffset, isolate);
+  Address addr = ReadField<Address>(kDataPointerOffset);
+#ifdef DEBUG
+  addr ^= kArrayBufferCageSalt;
+#endif
+  if (!addr) return reinterpret_cast<void*>(addr);
+  Isolate* isolate = GetIsolateForArrayBufferCage(*this);
+  // Uncage the backing store pointer
+  addr = (addr & kArrayBufferCageMask) + isolate->array_buffer_cage_base();
+  return reinterpret_cast<void*>(addr);
 }
 
 void JSDataView::set_data_pointer(Isolate* isolate, void* value) {
-  WriteExternalPointerField(kDataPointerOffset, isolate,
-                            reinterpret_cast<Address>(value),
-                            kDataViewDataPointerTag);
+  Address ptr = reinterpret_cast<Address>(value);
+  // Needed to compensate for the dummy cage base, see isolate-data.h
+  // ptr &= kArrayBufferCageMask;
+  ptr -= kArrayBufferCageBase;
+#ifdef DEBUG
+  ptr ^= kArrayBufferCageSalt;
+#endif
+  WriteField<Address>(kDataPointerOffset, ptr);
 }
 
 }  // namespace internal
