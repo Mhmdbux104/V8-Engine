@@ -16,6 +16,24 @@
       "message": "Jakob, can you please check if this fix is needed on M86? If so, we will need to modify this CL to detect memory accesses at an offset \u003e\u003d2GB as statically OOB.\nIf this has time, I can handle all this on Monday. ",
       "revId": "19d882ab156145f8ecadc7b47e8c45d06209ecc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9903f54e_d644ecd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-14T14:25:36Z",
+      "side": 1,
+      "message": "The included test case fails a DCHECK (liftoff-assembler-ia32.h:376) on ia32.debug on branch-heads/8.6, so yes, this fix is needed on M86.\nThat said, I agree that this CL in its current form is not a fix; if anything, it makes things worse by replacing dynamic checks with DCHECKs (that aren\u0027t guaranteed to hold).\nLooks like we\u0027ll have to merge https://chromium-review.googlesource.com/c/v8/v8/+/2426405 (or at least relevant parts of it; haven\u0027t looked too closely) to the 8.6 branch.",
+      "parentUuid": "b2617ffa_40e125ef",
+      "revId": "19d882ab156145f8ecadc7b47e8c45d06209ecc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
