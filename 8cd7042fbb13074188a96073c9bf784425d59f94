@@ -3,6 +3,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed872ba7_d3c41491",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T12:17:50Z",
+      "side": 1,
+      "message": "It would be better to use different argument values here and also use an operation that is not commutative. How about passing strings so that + is concatenation?",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7be0a78a_b75f0bdc",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T12:17:50Z",
+      "side": 1,
+      "message": "Please put an assertUnoptimized(foo) here.",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f821a64_14943325",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T12:17:50Z",
+      "side": 1,
+      "message": "Please put an assertOptimized(foo) here.",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334ef0a3_0c2a6a04",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T12:17:50Z",
+      "side": 1,
+      "message": "Please add tests for different elements kinds such as holey and double.\nPlease add tests for something like [a, ...b].",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daca36a4_fcc41474",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 24
