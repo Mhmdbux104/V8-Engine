@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6748da63_ce058f10",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:52:16Z",
+      "side": 1,
+      "message": "Ah right, JSConstruct* currently doesn\u0027t support speculation. We can change that but let\u0027s do that as a follow up. So in this CL you won\u0027t be able to support JSConstruct*.",
+      "parentUuid": "5b3afa9f_115d9b09",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef9ecfb8_968adb31",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 22
@@ -254,6 +272,24 @@
       "side": 1,
       "message": "We cannot move the RemoveInput before checks that might return NoChange();\n\nThe -1 subtraction was done only for JSCallWithSpread and JSConstructWithSpread because for JSCallWithArrayLike and JSConstructWithArrayLike I assumed that the number of arguments was 1, the arguments_list. But it was confusing.\n\nI think that it should be:\n  new_argument_count \u003d array_length - 1 + argument_count\n\nand if I am not wrong for JSCallWithSpread/JSConstructWithSpread argument_count is the number of additional arguments that precede the spread plus one, for the args_list, while for JSCallWithSpread/JSConstructWithSpread we should expect argument_count \u003d\u003d 1.",
       "parentUuid": "ef9ecfb8_968adb31",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65be12e9_cd377441",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:52:16Z",
+      "side": 1,
+      "message": "Ok, that makes more sense to me. So let\u0027s do\n\nint const new_argument_count \u003d argument_count - 1 + array_length;",
+      "parentUuid": "8ec0a144_3dfd36ce",
       "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

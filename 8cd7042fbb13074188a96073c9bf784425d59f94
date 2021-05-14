@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8501a36_c86a4eab",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:52:16Z",
+      "side": 1,
+      "message": "We\u0027ll have to make changes to the SerializerForBackgroundCompilation (I assume it also fails merely with --future or --concurrent-inlining). Let\u0027s leave that for the very end.",
+      "parentUuid": "daca36a4_fcc41474",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be9b007_28e54ff7",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 24
