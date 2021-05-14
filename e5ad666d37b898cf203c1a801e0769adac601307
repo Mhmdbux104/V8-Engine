@@ -343,6 +343,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "47050c43_59ec120d",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T13:11:52Z",
+      "side": 1,
+      "message": "+1 to this idea.",
+      "parentUuid": "82bbd291_5692cf17",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fede54f4_28fed978",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 20
@@ -508,6 +526,24 @@
       "side": 1,
       "message": "These functions are exposed to fuzzing so you can\u0027t rely on that.",
       "parentUuid": "9bfbdc55_b442ce75",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ede47d9_79f372c7",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T13:11:52Z",
+      "side": 1,
+      "message": "Indeed, I don\u0027t think we can easily avoid the extra infrastructure here. Of course, we can extract common code to helper functions.",
+      "parentUuid": "2b95362a_7ac7c30a",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

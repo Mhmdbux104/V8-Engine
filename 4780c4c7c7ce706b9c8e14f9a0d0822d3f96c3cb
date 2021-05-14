@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead46a9f_46b40ba6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T13:11:52Z",
+      "side": 1,
+      "message": "Wohoo, that\u0027s cool to hear!",
+      "range": {
+        "startLine": 10,
+        "startChar": 53,
+        "endLine": 10,
+        "endChar": 57
+      },
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80401a7_7ede7988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T13:11:52Z",
+      "side": 1,
+      "message": "Thanks for your continuing effort on this! Still LGTM once the rest of the comments are fixed and the \"thingy\" thing is renamed.",
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9128799f_69b81f68",
@@ -14,6 +54,29 @@
       "writtenOn": "2021-05-14T11:05:38Z",
       "side": 1,
       "message": "Nit: I\u0027d move this up, to right after the BuildModifyThreadInWasmFlag.",
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeda825c_e30ed68a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7333,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-14T13:11:52Z",
+      "side": 1,
+      "message": "Hm? 😄",
+      "range": {
+        "startLine": 7333,
+        "startChar": 27,
+        "endLine": 7333,
+        "endChar": 37
+      },
       "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
