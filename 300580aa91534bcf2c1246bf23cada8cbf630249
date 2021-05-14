@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d63d63f2_d4ae14a9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be:\n  new_argument_count \u003d array_length - 1 + argument_count\n? (See comment below).",
+      "parentUuid": "0fa677f9_f14f44b6",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b9926b6_f38e037d",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 22
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-11T07:29:32Z",
       "side": 1,
       "message": "Nit:\nAllocationSiteRef site \u003d feedback.AsLiteral().value();",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fcdf410_0e91190b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3926,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b9926b6_f38e037d",
       "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26747c3f_ae3f615f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3931,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1212a616_341f87ed",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ead0f3_539e4b4b",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b4d01f_8098ab3d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3937,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ead0f3_539e4b4b",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26f16049_fb3f5e97",
@@ -82,6 +154,30 @@
       "writtenOn": "2021-05-11T07:29:32Z",
       "side": 1,
       "message": "Update or remove the name from the comment.",
+      "range": {
+        "startLine": 3948,
+        "startChar": 38,
+        "endLine": 3948,
+        "endChar": 47
+      },
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b257d9_8d49ed0f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3948,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f16049_fb3f5e97",
       "range": {
         "startLine": 3948,
         "startChar": 38,
@@ -111,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b3afa9f_115d9b09",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Good point. But we are passing SpeculationMode::kDisallowSpeculation from JSCallReducer::ReduceJSConstructWithArrayLike and JSCallReducer::ReduceJSConstructWithSpread, which means that the call will never be inlined for JSConstruct?",
+      "parentUuid": "a7fe87d2_0493417b",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef9ecfb8_968adb31",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 22
@@ -128,6 +242,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ec0a144_3dfd36ce",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 3974,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "We cannot move the RemoveInput before checks that might return NoChange();\n\nThe -1 subtraction was done only for JSCallWithSpread and JSConstructWithSpread because for JSCallWithArrayLike and JSConstructWithArrayLike I assumed that the number of arguments was 1, the arguments_list. But it was confusing.\n\nI think that it should be:\n  new_argument_count \u003d array_length - 1 + argument_count\n\nand if I am not wrong for JSCallWithSpread/JSConstructWithSpread argument_count is the number of additional arguments that precede the spread plus one, for the args_list, while for JSCallWithSpread/JSConstructWithSpread we should expect argument_count \u003d\u003d 1.",
+      "parentUuid": "ef9ecfb8_968adb31",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "037b39b9_a97d50fe",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 22
@@ -139,6 +271,24 @@
       "writtenOn": "2021-05-11T07:29:32Z",
       "side": 1,
       "message": "} else {\n  DCHECK_EQ(...)\n  ...\n}",
+      "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a653f846_fff903b6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4004,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "037b39b9_a97d50fe",
       "revId": "300580aa91534bcf2c1246bf23cada8cbf630249",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daca36a4_fcc41474",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "This strangely fails with --stress-concurrent-inlining because \u0027sum_js3\u0027 does not get inlined in \u0027foo\u0027, because of:\nCannot consider \u003caddr\u003e for inlining (missing data)",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be9b007_28e54ff7",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-14T03:19:51Z",
+      "side": 1,
+      "message": "Temporarily commented the JSConstruct tests because optimization does not work since we pass SpeculationMode::kDisallowSpeculation from ReduceJSConstructWithArrayLike and ReduceJSConstructWithSpread.",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 54
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
