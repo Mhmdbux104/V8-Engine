@@ -283,6 +283,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54343440_6600aa29",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6655,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d077e11_989086fd",
+      "range": {
+        "startLine": 6655,
+        "startChar": 6,
+        "endLine": 6655,
+        "endChar": 30
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf002bbe_e26917eb",
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "I am afraid I have not understood how the simple accessor would work.",
       "parentUuid": "3022e6ac_62a2f9db",
+      "range": {
+        "startLine": 6678,
+        "startChar": 0,
+        "endLine": 6678,
+        "endChar": 56
+      },
+      "revId": "4a978cf401b60d88baa6fa223e7753980309e59d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999a4cac_9c1c524e",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6678,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "FunctionTemplateInfo::GetCFunctionOverloads is exactly what I had in mind 😊",
+      "parentUuid": "b994f92b_310f3328",
       "range": {
         "startLine": 6678,
         "startChar": 0,

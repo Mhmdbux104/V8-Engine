@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61529d13_c1f18920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "Thanks! Just a few more cleanup comments mostly",
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7dbb2d_028aa0ab",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "nit: maybe create two simple anonymous helpers here so you can easily share the code with the getter methods on FunctionTemplateInfoRef.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 294,
+        "endChar": 3
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee6a534_c0d5bbf2",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6662,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "GetCFunctionOverloads returns a FixedArray now, I think the code can be cleaned up a bit (remove unnecessary type checks and casts)\n\n  FixedArray function_overloads \u003d GetCFunctionOverloads();\n  ...",
+      "range": {
+        "startLine": 6662,
+        "startChar": 0,
+        "endLine": 6662,
+        "endChar": 42
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d6e821b_a46f9a26",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6671,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "no need to have release checks here and below:\n- GetCFunctionOverloads is a fixed array by construction (and the cast in GetCFunctionOverloads would fail in debug builds)\n- We assume in the runtime that we do the right thing and don\u0027t do bounds checks in general (for index). Adding a release bounds check would probably make sense at the API level (in v8.h or api.cc)",
+      "range": {
+        "startLine": 6670,
+        "startChar": 0,
+        "endLine": 6671,
+        "endChar": 40
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf73e41_027d21a8",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 6675,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "no need to check for this, FixedArray::get does already a bounds check in debug builds already.",
+      "range": {
+        "startLine": 6674,
+        "startChar": 0,
+        "endLine": 6675,
+        "endChar": 64
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d01abee_b8e5b1cf",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "I thought just \"empty_fixed_array\" would work here directly.",
+      "range": {
+        "startLine": 80,
+        "startChar": 15,
+        "endLine": 80,
+        "endChar": 62
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ec607d_e828c2f9",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "no longer needed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a600107c_99512b01",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-14T09:06:26Z",
+      "side": 1,
+      "message": "no longer needed",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 11
+      },
+      "revId": "7f43d7b5629b343d1da7fa2175ecf89c9ee91864",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
