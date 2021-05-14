@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "1595e127d3da4720aaa03d0231564aa0039560ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ac4279_c0ed1c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-14T11:02:23Z",
+      "side": 1,
+      "message": "LGTM.\n\nPlease also update test/mjsunit/wasm/wasm-module-builder.js (should be a one-liner).",
+      "revId": "1595e127d3da4720aaa03d0231564aa0039560ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
