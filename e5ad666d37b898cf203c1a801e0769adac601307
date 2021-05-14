@@ -188,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130d432e_986a137f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:05:38Z",
+      "side": 1,
+      "message": "Maya, please check if this is sufficient, I\u0027m not sure about what assumptions were being made about the frame that makes the fast call.",
+      "parentUuid": "cce535f8_6afc601c",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a22619ab_95713da9",
@@ -301,6 +319,24 @@
       "side": 1,
       "message": "where would such a common place be?",
       "parentUuid": "9f03c150_f1f851a6",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bbd291_5692cf17",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7397,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:05:38Z",
+      "side": 1,
+      "message": "You could add a new file for common fast-api stuff in src/compiler.",
+      "parentUuid": "0ac2f74b_5030881b",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -454,6 +490,24 @@
       "side": 1,
       "message": "non wasm parts never pass an object for the first arg, they pass a boolean setting whether or not they want to do a fallback. once we support options \u0026 receiver here, wasm can do the same, so i just changed this instead of making a whole separate infra for it.",
       "parentUuid": "f7ed9178_af58d13d",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b95362a_7ac7c30a",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:05:38Z",
+      "side": 1,
+      "message": "These functions are exposed to fuzzing so you can\u0027t rely on that.",
+      "parentUuid": "9bfbdc55_b442ce75",
       "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

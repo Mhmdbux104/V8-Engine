@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9128799f_69b81f68",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7063,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-14T11:05:38Z",
+      "side": 1,
+      "message": "Nit: I\u0027d move this up, to right after the BuildModifyThreadInWasmFlag.",
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
