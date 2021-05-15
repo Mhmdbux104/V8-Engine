@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4ef906_5bceee32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-15T01:24:20Z",
+      "side": 1,
+      "message": "This part of the spec is exceptionally confusing. The idea here is that class static blocks disallows `await` as an identifier everywhere where an async function body would, if that makes it easier to review.",
+      "revId": "03d919083d57414bdb77fa163b478c10eb9b432c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
