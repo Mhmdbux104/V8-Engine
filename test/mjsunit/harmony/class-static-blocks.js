@@ -142,4 +142,8 @@ for (let [s, e] of [['', ''],
   assertDoesntParse('try {} catch ({await}) {}', s, e);
   assertDoesntParse('var {await} = 0;', s, e);
   assertDoesntParse('({await} = 0);', s, e);
+  assertDoesntParse('return;', s, e);
+  assertDoesntParse('return 0;', s, e);
+  assertDoesntParse('{ return; }', s, e);
+  assertDoesntParse('{ return 0; }', s, e);
 }
