@@ -18,6 +18,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6675c800_7461f85e",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed872ba7_d3c41491",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ec7571_ad29c0b6",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed872ba7_d3c41491",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7be0a78a_b75f0bdc",
@@ -31,6 +67,24 @@
       "writtenOn": "2021-05-14T12:17:50Z",
       "side": 1,
       "message": "Please put an assertUnoptimized(foo) here.",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b16d7f_f27ec2fe",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7be0a78a_b75f0bdc",
       "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f481d4_fbc56d11",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f821a64_14943325",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "334ef0a3_0c2a6a04",
@@ -65,6 +137,24 @@
       "writtenOn": "2021-05-14T12:17:50Z",
       "side": 1,
       "message": "Please add tests for different elements kinds such as holey and double.\nPlease add tests for something like [a, ...b].",
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1dc42d_68107902",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "A test with doubles is from line 106; a test like [a, ...b] is from line 219.\nAdded tests with holey arrays; the one with HOLEY_DOUBLE_ELEMENTS deoptimizes.",
+      "parentUuid": "334ef0a3_0c2a6a04",
       "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -118,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89da8636_73debc8c",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "So I should remove the test for now or we can disable it for --future, --concurrent-inlining and --stress-concurrent-inlining?",
+      "parentUuid": "c8501a36_c86a4eab",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6be9b007_28e54ff7",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 24
@@ -129,6 +243,30 @@
       "writtenOn": "2021-05-14T03:19:51Z",
       "side": 1,
       "message": "Temporarily commented the JSConstruct tests because optimization does not work since we pass SpeculationMode::kDisallowSpeculation from ReduceJSConstructWithArrayLike and ReduceJSConstructWithSpread.",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 54
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba657311_e5dfa6e5",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-15T04:35:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be9b007_28e54ff7",
       "range": {
         "startLine": 241,
         "startChar": 3,
