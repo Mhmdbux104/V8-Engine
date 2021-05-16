@@ -211,14 +211,14 @@ class ExecutionArgumentsConfig(object):
         'default: bundled in the directory of this script',
         default=DEFAULT_D8)
 
-  def make_options(self, options, default_config=None):
+  def make_options(self, options, default_config=None, default_d8=None):
     def get(name):
       return getattr(options, '%s_%s' % (self.label, name))
 
     config = default_config or get('config')
     assert config in CONFIGS
 
-    d8 = get('d8')
+    d8 = default_d8 or get('d8')
     if not os.path.isabs(d8):
       d8 = os.path.join(BASE_PATH, d8)
     assert os.path.exists(d8)
@@ -230,7 +230,7 @@ class ExecutionArgumentsConfig(object):
 
 
 class ExecutionConfig(object):
-  def __init__(self, options, label):
+  def __init__(self, options, label, fallback=None):
     self.options = options
     self.label = label
     self.arch = getattr(options, label).arch
@@ -238,6 +238,7 @@ class ExecutionConfig(object):
     d8 = getattr(options, label).d8
     flags = getattr(options, label).flags
     self.command = Command(options, label, d8, flags)
+    self.fallback = fallback
 
   @property
   def flags(self):
@@ -278,7 +279,11 @@ def parse_args():
   options.first = first_config_arguments.make_options(options)
   options.second = second_config_arguments.make_options(options)
   options.default = second_config_arguments.make_options(
-      options, DEFAULT_CONFIG)
+      options, default_config=DEFAULT_CONFIG)
+  options.second_fallback = second_config_arguments.make_options(
+      options, default_d8=DEFAULT_D8)
+  options.default_fallback = second_config_arguments.make_options(
+      options, default_config=DEFAULT_CONFIG, default_d8=DEFAULT_D8)
 
   # Ensure we make a valid comparison.
   if (options.first.d8 == options.second.d8 and
@@ -416,6 +421,18 @@ def run_comparisons(suppress, execution_configs, test_case, timeout,
       fail_bailout(baseline_output, suppress.ignore_by_output)
       fail_bailout(comparison_output, suppress.ignore_by_output)
 
+      fallback_output = run_test_case(comparison_config.fallback)
+      fallback_difference, fallback_source = suppress.diff(baseline_output, fallback_output)
+
+      if fallback_difference:
+        fail_bailout(fallback_output, suppress.ignore_by_output)
+        source = fallback_source
+        comparison_config = comparison_config.fallback
+        comparison_output = fallback_output
+        has_crashed = has_crashed or comparison_output.HasCrashed()
+        simulated = simulated or comparison_config.is_error_simulation
+        difference = fallback_difference
+
       source_key = source_key or cluster_failures(source)
       raise FailException(format_difference(
           source_key, baseline_config, comparison_config,
@@ -448,12 +465,14 @@ def main():
   content_bailout(content, suppress.ignore_by_content)
 
   # Prepare the baseline, default and a secondary configuration to compare to.
-  # The baseline (turbofan) takes precedence as many of the secondary configs
+  # The default (turbofan) takes precedence as many of the secondary configs
   # are based on the turbofan config with additional parameters.
   execution_configs = [
     ExecutionConfig(options, 'first'),
-    ExecutionConfig(options, 'default'),
-    ExecutionConfig(options, 'second'),
+    ExecutionConfig(options, 'default',
+                    fallback=ExecutionConfig(options, 'default_fallback')),
+    ExecutionConfig(options, 'second',
+                    fallback=ExecutionConfig(options, 'second_fallback')),
   ]
 
   # First, run some fixed smoke tests in all configs to ensure nothing
