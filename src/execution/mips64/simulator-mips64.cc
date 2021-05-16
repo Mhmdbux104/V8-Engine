@@ -5160,7 +5160,7 @@ template <typename T>
 T Simulator::Msa3RInstrHelper(uint32_t opcode, T wd, T ws, T wt) {
   using uT = typename std::make_unsigned<T>::type;
   T res;
-  int wt_modulo = wt % (sizeof(T) * 8);
+  T wt_modulo = wt % (sizeof(T) * 8);
   switch (opcode) {
     case SLL_MSA:
       res = static_cast<T>(ws << wt_modulo);
