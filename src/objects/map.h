@@ -445,7 +445,8 @@ class Map : public HeapObject {
   DECL_RELEASE_ACQUIRE_WEAK_ACCESSORS(raw_transitions)
   // [prototype_info]: Per-prototype metadata. Aliased with transitions
   // (which prototype maps don't have).
-  DECL_ACCESSORS(prototype_info, Object)
+  DECL_GETTER(prototype_info, Object)
+  DECL_RELEASE_ACQUIRE_ACCESSORS(prototype_info, Object)
   // PrototypeInfo is created lazily using this helper (which installs it on
   // the given prototype's map).
   static Handle<PrototypeInfo> GetOrCreatePrototypeInfo(
