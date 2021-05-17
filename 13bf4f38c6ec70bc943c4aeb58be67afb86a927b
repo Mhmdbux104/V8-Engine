@@ -22,6 +22,30 @@
       },
       "revId": "13bf4f38c6ec70bc943c4aeb58be67afb86a927b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8242847b_667812c9",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9932,
+      "author": {
+        "id": 1415097
+      },
+      "writtenOn": "2021-05-17T10:34:55Z",
+      "side": 0,
+      "message": "I supposed there was something like that. How do we mark it as deprecated?",
+      "parentUuid": "c06dbcdd_03c1947f",
+      "range": {
+        "startLine": 9932,
+        "startChar": 0,
+        "endLine": 9932,
+        "endChar": 38
+      },
+      "revId": "13bf4f38c6ec70bc943c4aeb58be67afb86a927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
