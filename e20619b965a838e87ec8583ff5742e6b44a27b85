@@ -16,6 +16,23 @@
       "message": "Leszek I suppose it is fine to clean this up now, right?",
       "revId": "e20619b965a838e87ec8583ff5742e6b44a27b85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40289d1d_6d969a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415097
+      },
+      "writtenOn": "2021-05-17T10:45:08Z",
+      "side": 1,
+      "message": "Will come back to this after deprecation.",
+      "revId": "e20619b965a838e87ec8583ff5742e6b44a27b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
