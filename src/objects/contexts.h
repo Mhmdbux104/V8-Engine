@@ -578,6 +578,13 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   // Get the JSGlobalObject object.
   V8_EXPORT_PRIVATE JSGlobalObject global_object();
 
+  // Caution, hack: this getter ignores the AcquireLoadTag. The global_object
+  // is safe to read concurrently since it is immutable after initialization.
+  // This function should *not* be used from anywhere other than heap-refs.cc.
+  // TODO(jgruber): Remove this function after NativeContextRef is actually
+  // never serialized and BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS is removed.
+  JSGlobalObject global_object(AcquireLoadTag) { return global_object(); }
+
   // Get the script context by traversing the context chain.
   Context script_context();
 
