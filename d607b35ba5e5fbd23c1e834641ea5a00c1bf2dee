@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054f8612_2ec249cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-17T02:32:20Z",
+      "side": 1,
+      "message": "Hi Ulan \u0026 Dominik, this is the CL for the global allocation-site control flag. Currently this flag is only used to control memento allocations/tracking. I\u0027ll do another CL in the future to completely disable allocation-site objects allocation. Could you please take a look at this CL? Thanks!",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
