@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fac792a_80ab4712",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-17T19:29:12Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nThis still doesn\u0027t compile properly on AIX and fails during linking, more details on this issue:\nhttps://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d100641\n\nCould we create a similar macro for AIX?",
+      "revId": "7243654958a6cd8a1bc063539db601c56e80c09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
