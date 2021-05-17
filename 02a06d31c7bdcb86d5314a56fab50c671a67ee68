@@ -50,6 +50,24 @@
       "message": "q: Any reason to make this an arg instead of defining two builtin variants? It\u0027d make the callsites cheaper.",
       "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6a83b4_6fe6a77e",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-17T10:24:28Z",
+      "side": 1,
+      "message": "The reason was to have only one variant/simpler code. Would the callsites be cheaper in terms of performance? If it is noticeable I can make a follow-up CL.\nAs a note, this is only for TSAN builds so normal builds are unaffected.",
+      "parentUuid": "f2051e70_32763731",
+      "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
