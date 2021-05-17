@@ -50,6 +50,86 @@
       "message": "debug/ LGTM thanks.",
       "revId": "9ea2cf671c3dfb4a882d92964dca79a5d88225a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e56be14_f2b25002",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T09:21:00Z",
+      "side": 1,
+      "message": "The templatization seems unnecessary.",
+      "revId": "9ea2cf671c3dfb4a882d92964dca79a5d88225a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53349afd_d92b4a1b",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T09:21:00Z",
+      "side": 1,
+      "message": "This could be a Smi.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 38,
+        "endLine": 1017,
+        "endChar": 51
+      },
+      "revId": "9ea2cf671c3dfb4a882d92964dca79a5d88225a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ef8e1e9_f7804f7e",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T09:21:00Z",
+      "side": 1,
+      "message": "I don\u0027t get the point of this builtin_index. Confusingly you pass kRecordWrite here in the normal case (line 499) but then you ignore it and \n use the hard-coded kTSANRelaxedStore below. How about removing this argument entirely, relying on wasm_target \u003d\u003d kNullAddress instead?",
+      "revId": "9ea2cf671c3dfb4a882d92964dca79a5d88225a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d313607_98fbba3b",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T09:21:00Z",
+      "side": 1,
+      "message": "How about calling this OutOfLineTSANRelaxedStore?",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 324,
+        "endChar": 24
+      },
+      "revId": "9ea2cf671c3dfb4a882d92964dca79a5d88225a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
