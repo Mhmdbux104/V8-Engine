@@ -506,6 +506,16 @@ DEFINE_BOOL(trace_code_dependencies, false, "trace code dependencies")
 // Depend on --trace-deopt-verbose for reporting dependency invalidations.
 DEFINE_IMPLICATION(trace_code_dependencies, trace_deopt_verbose)
 
+#ifdef V8_ALLOCATION_SITE
+#define V8_ALLOCATION_SITE_BOOL true
+#else
+#define V8_ALLOCATION_SITE_BOOL false
+#endif
+
+DEFINE_BOOL_READONLY(allocation_site, V8_ALLOCATION_SITE_BOOL,
+                     "Enable allocation site tracking")
+DEFINE_NEG_NEG_IMPLICATION(allocation_site, allocation_site_pretenuring)
+
 // Flags for experimental implementation features.
 DEFINE_BOOL(allocation_site_pretenuring, true,
             "pretenure with allocation sites")

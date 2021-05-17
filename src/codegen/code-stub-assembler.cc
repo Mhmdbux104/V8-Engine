@@ -3903,6 +3903,7 @@ TNode<JSArray> CodeStubAssembler::AllocateJSArray(
   CSA_SLOW_ASSERT(this, TaggedIsPositiveSmi(length));
 
   int base_size = array_header_size;
+  DCHECK_IMPLIES(!FLAG_allocation_site, !allocation_site);
   if (allocation_site) {
     base_size += AllocationMemento::kSize;
   }
@@ -3955,6 +3956,7 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
   BIND(&nonempty);
   {
     int base_size = array_header_size;
+    DCHECK_IMPLIES(!FLAG_allocation_site, !allocation_site);
     if (allocation_site) {
       base_size += AllocationMemento::kSize;
     }
@@ -4039,6 +4041,7 @@ TNode<JSArray> CodeStubAssembler::AllocateUninitializedJSArray(
   StoreObjectFieldRoot(array, JSArray::kPropertiesOrHashOffset,
                        RootIndex::kEmptyFixedArray);
 
+  DCHECK_IMPLIES(!FLAG_allocation_site, !allocation_site);
   if (allocation_site) {
     InitializeAllocationMemento(array, IntPtrConstant(JSArray::kHeaderSize),
                                 *allocation_site);
@@ -5334,6 +5337,7 @@ template TNode<FixedArrayBase> CodeStubAssembler::GrowElementsCapacity<IntPtrT>(
 void CodeStubAssembler::InitializeAllocationMemento(
     TNode<HeapObject> base, TNode<IntPtrT> base_allocation_size,
     TNode<AllocationSite> allocation_site) {
+  DCHECK(FLAG_allocation_site);
   Comment("[Initialize AllocationMemento");
   TNode<HeapObject> memento = InnerAllocate(base, base_allocation_size);
   StoreMapNoWriteBarrier(memento, RootIndex::kAllocationMementoMap);
@@ -11119,6 +11123,7 @@ void CodeStubAssembler::TransitionElementsKind(TNode<JSObject> object,
 
 void CodeStubAssembler::TrapAllocationMemento(TNode<JSObject> object,
                                               Label* memento_found) {
+  DCHECK(FLAG_allocation_site);
   Comment("[ TrapAllocationMemento");
   Label no_memento_found(this);
   Label top_check(this), map_check(this);

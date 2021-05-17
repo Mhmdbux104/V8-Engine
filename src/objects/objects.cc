@@ -5226,6 +5226,7 @@ bool AllocationSite::IsNested() {
 }
 
 bool AllocationSite::ShouldTrack(ElementsKind from, ElementsKind to) {
+  if (!FLAG_allocation_site) return false;
   return IsMoreGeneralElementsKindTransition(from, to);
 }
 
