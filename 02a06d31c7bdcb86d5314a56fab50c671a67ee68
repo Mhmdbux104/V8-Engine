@@ -68,6 +68,24 @@
       "parentUuid": "f2051e70_32763731",
       "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f28de1b_e5559e2b",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T10:29:15Z",
+      "side": 1,
+      "message": "You\u0027d save setting up the fp_mode parameter for each callsite - given the frequency of these calls, that may be noticeable(?)\n\nI don\u0027t think 2 variants would be more complex than what you have now.",
+      "parentUuid": "2b6a83b4_6fe6a77e",
+      "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
