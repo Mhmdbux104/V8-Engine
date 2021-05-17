@@ -358,9 +358,9 @@ class JSTypedArray
   class BodyDescriptor;
 
 #ifdef V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP
-  static constexpr size_t kMaxSizeInHeap = V8_TYPED_ARRAY_MAX_SIZE_IN_HEAP;
+  static constexpr size_t kMaxSizeInHeap = 0;
 #else
-  static constexpr size_t kMaxSizeInHeap = 64;
+  static constexpr size_t kMaxSizeInHeap = 0;
 #endif
 
  private:
