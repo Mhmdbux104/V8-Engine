@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5f4220_2f1f2e2a",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T07:12:42Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "f54da0af_ff856201",
+      "range": {
+        "startLine": 331,
+        "startChar": 5,
+        "endLine": 331,
+        "endChar": 27
+      },
+      "revId": "baecc0cba278f150532fdd380be7c0c7253c7fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65affc2a_2bb6cb06",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-14T16:08:58Z",
       "side": 0,
       "message": "We decided this was not needed for now.",
+      "range": {
+        "startLine": 55,
+        "startChar": 38,
+        "endLine": 55,
+        "endChar": 50
+      },
+      "revId": "baecc0cba278f150532fdd380be7c0c7253c7fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb285da_db360376",
+        "filename": "src/heap/cppgc/visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T07:12:42Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "65affc2a_2bb6cb06",
       "range": {
         "startLine": 55,
         "startChar": 38,
