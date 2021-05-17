@@ -33,6 +33,24 @@
       "message": "In jitless mode, the embedded_blob_code_copy should never be created (it won\u0027t have executable permissions and thus cannot be used). I think that\u0027d be the proper fix (and revert the FLAG_jitless check above).",
       "revId": "baa4ba3f7d20fc9ec925a83d126e8efce9e57d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22208a2f_64631760",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-17T19:38:19Z",
+      "side": 1,
+      "message": "For the process-wide shared CodeRange, a previous Isolate that was made when jitless mode was not on might\u0027ve already re-embedded the builtins.\n\nUnfortunately blink unittests do this, as we\u0027ve been chatting about in email.",
+      "parentUuid": "76861f2f_03f88129",
+      "revId": "baa4ba3f7d20fc9ec925a83d126e8efce9e57d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
