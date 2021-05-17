@@ -16,6 +16,23 @@
       "message": "Note that this breaks some fyi testing:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20fyi/18051",
       "revId": "baa4ba3f7d20fc9ec925a83d126e8efce9e57d85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76861f2f_03f88129",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:15:12Z",
+      "side": 1,
+      "message": "In jitless mode, the embedded_blob_code_copy should never be created (it won\u0027t have executable permissions and thus cannot be used). I think that\u0027d be the proper fix (and revert the FLAG_jitless check above).",
+      "revId": "baa4ba3f7d20fc9ec925a83d126e8efce9e57d85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
