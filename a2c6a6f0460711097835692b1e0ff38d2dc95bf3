@@ -33,6 +33,57 @@
       "message": "Thanks Andreas! LGTM in general % the tests that you are currently adding. \nCould you update the CL with a before: / after: screenshot? \nWe usually use imgur to upload a picture of how it looks like on the frontend.\n",
       "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd725073_fc33c020",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-17T11:59:35Z",
+      "side": 1,
+      "message": "What\u0027s the average size of tables in the wild?",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f333bd95_9c574147",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-17T11:59:35Z",
+      "side": 1,
+      "message": "Is the initialization extremely costly?",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dd231b_23cae886",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-17T11:59:35Z",
+      "side": 1,
+      "message": "I think we should set the [[Prototype]] of the final_entries to `null`, otherwise the [[Entries]] show with a `[[Prototype]]` in DevTools front-end?",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
