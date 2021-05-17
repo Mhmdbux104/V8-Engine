@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dceb41d3_f372174e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3983,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:54:09Z",
+      "side": 1,
+      "message": "For purposes of landing this CL, I\u0027d try doing\n\n if (inline_allocation) {\n  BIND(\u0026next);\n }\n\nbelow and seeing if that fixes the error. Refactoring control flow would be nice but seems out of scope of this CL.",
+      "parentUuid": "8a105962_06f1ea26",
+      "revId": "dc9e8c5fc54b68b8d56dd9d72be648de55825b21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5aee9e2_fb4c4897",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 10

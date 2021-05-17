@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e05ca0db_6087d407",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1437,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:54:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c7f6557_ac227bc8",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1eb173b_98b9bd13",
@@ -226,6 +244,24 @@
       "side": 1,
       "message": "Fixed. I added a runtime check instead of early-return here. Not sure if this is a good solution... I guess constant-folding will handle it?",
       "parentUuid": "c020f390_b40e1073",
+      "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c65d37_b666cd10",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:54:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c486c17e_2833f8b4",
       "revId": "f00eeefca8598e5225c63db3dd0b8fbbc10a7220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

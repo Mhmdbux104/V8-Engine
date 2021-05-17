@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a1d2db8_fcc02bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:54:09Z",
+      "side": 1,
+      "message": "lgtm with comments, thanks!",
+      "revId": "f0e3a20818bd1a8cb304f635bc413226c21d17af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b02777b_5319ed05",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4011,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:54:09Z",
+      "side": 1,
+      "message": "nit: put this above the comment (with an empty line before and after)",
+      "revId": "f0e3a20818bd1a8cb304f635bc413226c21d17af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
