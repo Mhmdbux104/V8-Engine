@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_HEAP_CPPGC_METRIC_RECORDER_H_
-#define V8_HEAP_CPPGC_METRIC_RECORDER_H_
+#ifndef INCLUDE_CPPGC_METRIC_RECORDER_H_
+#define INCLUDE_CPPGC_METRIC_RECORDER_H_
 
 #include <cstdint>
 
@@ -66,4 +66,4 @@ class MetricRecorder {
 }  // namespace internal
 }  // namespace cppgc
 
-#endif  // V8_HEAP_CPPGC_METRIC_RECORDER_H_
+#endif  // INCLUDE_CPPGC_METRIC_RECORDER_H_
