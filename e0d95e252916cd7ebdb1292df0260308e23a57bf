@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08887430_a5999f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-05-17T11:59:49Z",
+      "side": 1,
+      "message": "LGTM. Sorry for the hassle that my original suggestion caused!",
+      "revId": "e0d95e252916cd7ebdb1292df0260308e23a57bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
