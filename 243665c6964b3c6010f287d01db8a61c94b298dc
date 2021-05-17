@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "818b5976_87f763e9",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-17T16:42:25Z",
+      "side": 1,
+      "message": "Thanks for your help on this, and yes it seems like there is no way to disable this warning on older versions of gcc.",
+      "parentUuid": "ed1bc709_9f1c2bdf",
+      "revId": "243665c6964b3c6010f287d01db8a61c94b298dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd144790_5da2886a",
