@@ -16,6 +16,23 @@
       "message": "Hi Dominik, could you please review this CL that fixes some errors for TPH? Thanks.",
       "revId": "1a281ce2b3ab8129f057a6880230bca77e7c8063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8d1252_589080a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T06:31:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "1a281ce2b3ab8129f057a6880230bca77e7c8063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
