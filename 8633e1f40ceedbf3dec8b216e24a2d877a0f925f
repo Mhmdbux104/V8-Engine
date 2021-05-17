@@ -50,6 +50,24 @@
       "message": "... to avoid finalizing garbage collections through unrelated tasks.",
       "revId": "8633e1f40ceedbf3dec8b216e24a2d877a0f925f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd32d3e_2298bf65",
+        "filename": "test/unittests/heap/unified-heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-17T11:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6843ddfe_05d63528",
+      "revId": "8633e1f40ceedbf3dec8b216e24a2d877a0f925f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
