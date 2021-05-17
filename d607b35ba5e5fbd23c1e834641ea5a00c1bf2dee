@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "926f443f_37e33e20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Thanks! That CL already looks good to me apart from a few nits.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bb56cfa_3dd2889b",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-05-17T07:21:34Z",
       "side": 1,
       "message": "Drive-by: would v8_allocation_site_tracking or v8_global_allocation_site_tracking be better? Likewise for the runtime flag and macro.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ce17228_8781e74c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "+1 to the suggested names. It seems this is also more correct at the moment, because we didn\u0027t get rid of the AllocationSites and still allocate them.",
+      "parentUuid": "2bb56cfa_3dd2889b",
       "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +89,109 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5ca10266_5a2abc98",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "I think we could use the XXX_BOOL flag here to emphasise that this is a build time flag.",
+      "parentUuid": "e276abdb_3c418477",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0bc7cfd_a0fdc7fe",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "We don\u0027t plan to remove AllocationSite allocation soon, so I guess we can remove the TODOs for it.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20190e9c_f8c724f1",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can\u0027t you get rid of the negation here? Maybe even move that allocation site into a variable and just pass it as argument here.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05618f2_0aa275cf",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3906,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can you please move this as DCHECK(FLAG_allocation_site) into the then-block below?",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5d15d3_5d596cd2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can you please move this as DCHECK(FLAG_allocation_site) into the then-block below?",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b27cfa8_6d40bb84",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4045,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can you please move this as DCHECK(FLAG_allocation_site) into the then-block below?",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07ab86ec_351266da",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 1
@@ -65,6 +203,58 @@
       "writtenOn": "2021-05-17T07:21:34Z",
       "side": 1,
       "message": "q: We now have V8_ALLOCATION_SITE, V8_ALLOCATION_SITE_BOOL, and FLAG_allocation_site, do we need all three? For example, could we remove the runtime flag and set the default value in line 520 to V8_ALLOCATION_SITE_BOOL? Personally I\u0027m not sure if I like the pattern of defining read-only runtime flags for compile-time constants.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e88f4e_63d92bf2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Good point, Jakob and I discussed this offline and it seems we need to keep the runtime flag for the implication to allocation_site_pretenuring.",
+      "parentUuid": "07ab86ec_351266da",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35fdaf7c_fcf73685",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can you please move this as DCHECK(FLAG_allocation_site) into the then-block below?",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fef737c_37b05b79",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T11:16:18Z",
+      "side": 1,
+      "message": "Can you please move this as DCHECK(FLAG_allocation_site) into the then-block below?",
       "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
