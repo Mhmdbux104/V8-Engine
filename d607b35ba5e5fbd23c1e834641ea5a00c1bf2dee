@@ -16,6 +16,57 @@
       "message": "Hi Ulan \u0026 Dominik, this is the CL for the global allocation-site control flag. Currently this flag is only used to control memento allocations/tracking. I\u0027ll do another CL in the future to completely disable allocation-site objects allocation. Could you please take a look at this CL? Thanks!",
       "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bb56cfa_3dd2889b",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:21:34Z",
+      "side": 1,
+      "message": "Drive-by: would v8_allocation_site_tracking or v8_global_allocation_site_tracking be better? Likewise for the runtime flag and macro.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e276abdb_3c418477",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:21:34Z",
+      "side": 1,
+      "message": "Drive-by: again, imo these runtime-flag checks are a bit misleading, please consider using #ifdef instead.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ab86ec_351266da",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:21:34Z",
+      "side": 1,
+      "message": "q: We now have V8_ALLOCATION_SITE, V8_ALLOCATION_SITE_BOOL, and FLAG_allocation_site, do we need all three? For example, could we remove the runtime flag and set the default value in line 520 to V8_ALLOCATION_SITE_BOOL? Personally I\u0027m not sure if I like the pattern of defining read-only runtime flags for compile-time constants.",
+      "revId": "d607b35ba5e5fbd23c1e834641ea5a00c1bf2dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
