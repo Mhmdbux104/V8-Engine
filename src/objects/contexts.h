@@ -361,6 +361,7 @@ class ScriptContextTable : public FixedArray {
     // repl_mode flag is needed to disable inlining of 'const' variables in REPL
     // mode.
     bool is_repl_mode;
+    IsStaticFlag is_static_flag;
     VariableMode mode;
     InitializationFlag init_flag;
     MaybeAssignedFlag maybe_assigned_flag;

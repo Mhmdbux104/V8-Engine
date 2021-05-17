@@ -1057,14 +1057,9 @@ bool ScopeIterator::SetContextExtensionValue(Handle<String> variable_name,
 
 bool ScopeIterator::SetContextVariableValue(Handle<String> variable_name,
                                             Handle<Object> new_value) {
-  DisallowGarbageCollection no_gc;
-  VariableMode mode;
-  InitializationFlag flag;
-  MaybeAssignedFlag maybe_assigned_flag;
-  IsStaticFlag is_static_flag;
-  int slot_index =
-      ScopeInfo::ContextSlotIndex(context_->scope_info(), *variable_name, &mode,
-                                  &flag, &maybe_assigned_flag, &is_static_flag);
+  ScopeInfo::LookupResult lookup_result;
+  int slot_index = ScopeInfo::ContextSlotIndex(context_->scope_info(),
+                                               *variable_name, &lookup_result);
   if (slot_index < 0) return false;
 
   context_->set(slot_index, *new_value);
