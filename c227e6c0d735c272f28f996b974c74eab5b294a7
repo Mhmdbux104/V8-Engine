@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b294e283_426e604f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:54:29Z",
+      "side": 1,
+      "message": "lgtm, fixed a typo in the CL message for you in order to trigger autosubmit.",
+      "revId": "c227e6c0d735c272f28f996b974c74eab5b294a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
