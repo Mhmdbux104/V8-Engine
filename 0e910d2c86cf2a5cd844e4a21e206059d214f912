@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5063e1fe_756eb7a3",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:45:11Z",
+      "side": 1,
+      "message": "I think slot is only used to refer to the containing page, if there is any, no?\n\nIn that case `this` should be good enough and there\u0027s no need to funnel through a slot.",
+      "range": {
+        "startLine": 56,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fbe1de5_0d81d6fe",
         "filename": "include/cppgc/internal/pointer-policies.h",
         "patchSetId": 1
