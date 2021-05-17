@@ -16,6 +16,23 @@
       "message": "Dominik PTAL src/heap\nRoss PTAL stc/json\nGeorg PTAL at the rest",
       "revId": "3c5ec7698b8a43d1e8616e35a3534c14d5380ee7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3e66eb7_5bee9a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-17T13:21:40Z",
+      "side": 1,
+      "message": "src/heap LGTM",
+      "revId": "3c5ec7698b8a43d1e8616e35a3534c14d5380ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
