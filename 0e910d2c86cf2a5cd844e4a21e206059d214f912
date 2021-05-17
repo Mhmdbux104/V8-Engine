@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e8555a_bb355929",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:07:26Z",
+      "side": 1,
+      "message": "Can we guard this check with a temporary build-time flag for now?\n\nThis is the right thing to do but it may flush out subtle long-term issues that may be non-trivial to fix which can complicate shipping the library.",
+      "range": {
+        "startLine": 12,
+        "startChar": 8,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d6b5209c_fbd58e2b",
@@ -14,6 +37,75 @@
       "writtenOn": "2021-05-14T16:09:15Z",
       "side": 1,
       "message": "ptal",
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbe1de5_0d81d6fe",
+        "filename": "include/cppgc/internal/pointer-policies.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:07:26Z",
+      "side": 1,
+      "message": "It\u0027s subtle but this doesn\u0027t work for CT(W)P because neither marking information (for value), nor objectstart bitmap (for slot) are guaranteed to be present because there\u0027s no synchonization between heaps after marking.\n\nIt\u0027s currently disabled for CTP anyways but we can make this more explicit by adding an alias\n  // Comment as above explaining why it\u0027s not supported.\n  using DefaultCrossThreadPersistentPolicy \u003d DisabledCheckingPolicy;",
+      "range": {
+        "startLine": 93,
+        "startChar": 6,
+        "endLine": 93,
+        "endChar": 37
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643453fd_e81e5ea5",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:07:26Z",
+      "side": 1,
+      "message": "Also add DCHECK(slot_is_live)? We should not be changing a lost in a dead object.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6939f7cd_388bb9e0",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:07:26Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be just enough to DCHECK(header-\u003eIsMarked())? \n\nWhere would we want to allow assigning an unmarked object?",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 20
+      },
       "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
