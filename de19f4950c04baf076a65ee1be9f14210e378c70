@@ -33,6 +33,40 @@
       "message": "drive-by: organize function defs by class (content unchanged).",
       "revId": "de19f4950c04baf076a65ee1be9f14210e378c70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b126bd4_58d4a5d6",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T11:41:31Z",
+      "side": 1,
+      "message": "Nit: \"The global_object slot ...\"",
+      "revId": "de19f4950c04baf076a65ee1be9f14210e378c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ae0d56_166e7943",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T11:41:31Z",
+      "side": 1,
+      "message": "Can you move this to the NativeContext class only?",
+      "revId": "de19f4950c04baf076a65ee1be9f14210e378c70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

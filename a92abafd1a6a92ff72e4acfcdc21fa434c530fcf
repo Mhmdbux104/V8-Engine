@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "331329a6_8ff983fd",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-17T11:41:31Z",
+      "side": 0,
+      "message": "From what I can tell this explanation is still valid. Until we can get rid of target_native_context_ please keep the comment and the DCHECK.",
+      "revId": "a92abafd1a6a92ff72e4acfcdc21fa434c530fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
