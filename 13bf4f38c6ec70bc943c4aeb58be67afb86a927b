@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c06dbcdd_03c1947f",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9932,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-17T09:59:26Z",
+      "side": 0,
+      "message": "we can\u0027t simply remove this in one version, we have to first mark it deprecated for one major version (though the implementation can be empty), and only remove it after that.",
+      "range": {
+        "startLine": 9932,
+        "startChar": 0,
+        "endLine": 9932,
+        "endChar": 38
+      },
+      "revId": "13bf4f38c6ec70bc943c4aeb58be67afb86a927b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
