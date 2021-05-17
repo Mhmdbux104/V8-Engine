@@ -213,6 +213,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6793741e_e9f7af2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62db597e_9e957f79",
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cadab82_e3f95fd0",
@@ -250,6 +268,30 @@
       "side": 1,
       "message": "We checked the memory allocate/free sequence in node.js ghost.js, and it has specific pattern. first, 128MB allocate(mmap()) for code. then, lots of small allocate(mmap()), most of the size is 4190208 bytes. \nThis pattern is different from d8, which will allocate/reserve(mmap()) 4GB space first.\nWe add this kReservedCodeRegionSize constant (to be equal with kMaximalCodeRangeSize in src/common/globals.h) and also add related check to not have negative impact for d8.",
       "parentUuid": "1cadab82_e3f95fd0",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 168,
+        "endChar": 43
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f5cbdb_fbf1cb34",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a164f9fc_f3a5f8a9",
       "range": {
         "startLine": 168,
         "startChar": 20,
@@ -307,6 +349,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "726337f2_d0568041",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "I will remove this limitation in the PatchSet3.",
+      "parentUuid": "f20ba05c_b743d942",
+      "range": {
+        "startLine": 172,
+        "startChar": 46,
+        "endLine": 172,
+        "endChar": 47
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "124ea32e_e0d047e5",
@@ -344,6 +410,30 @@
       "side": 1,
       "message": "We measured the performance impact of different config numbers for kMaxHugePagesTotal in node.js ghost.js workload. 200 could reach an excellent performance.  With a number bigger than 200 has no significant performance increase.",
       "parentUuid": "124ea32e_e0d047e5",
+      "range": {
+        "startLine": 173,
+        "startChar": 43,
+        "endLine": 173,
+        "endChar": 46
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925c0f7a_412c9e14",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "I will remove this limitation in patchSet3.",
+      "parentUuid": "b0d09cd8_0ff136d1",
       "range": {
         "startLine": 173,
         "startChar": 43,
@@ -401,6 +491,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6bca7ea_571f4f04",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825e846b_70a9e1b0",
+      "range": {
+        "startLine": 174,
+        "startChar": 21,
+        "endLine": 174,
+        "endChar": 35
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893c5ea5_46d67af7",
@@ -448,6 +562,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32cc7a22_30f62f21",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c953fabe_bc15bcc2",
+      "range": {
+        "startLine": 185,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 3
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb5aa08_0926e483",
@@ -485,6 +623,30 @@
       "side": 1,
       "message": "Hugepage resource is limited resource, and it is not good to call madvise(reinterpret_cast\u003cvoid*\u003e(huge_start), huge_end - huge_start, MADV_HUGEPAGE) once for the whole range.\nYes,  hugepages_map_ is used to limit the total number of huge pages by kMaxHugePagesTotal.",
       "parentUuid": "ffb5aa08_0926e483",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 7
+      },
+      "revId": "46bc703dfe9b7c99b119910cee44492f3e1967c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582f5d0c_b0466ed3",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-17T09:08:47Z",
+      "side": 1,
+      "message": "I will remove this limitation in patchSet3, so hugepages_map_ will be deleted.",
+      "parentUuid": "8126b0b4_9142b336",
       "range": {
         "startLine": 203,
         "startChar": 0,
