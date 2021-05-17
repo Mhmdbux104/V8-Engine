@@ -16,6 +16,40 @@
       "message": "Jakob PTAL",
       "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12fe0ea_31e1e530",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T10:48:48Z",
+      "side": 1,
+      "message": "Please group these definitions into 2 blocks, 1. always serialized, 2. only serialized if not concurrent inlining. And add a comment explaining the grouping. Thanks :)",
+      "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1692c94c_9e535295",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T10:48:48Z",
+      "side": 1,
+      "message": "\"when not bg-serializing\" do you mean when not concurrent inlining and thus disabling direct reads?",
+      "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
