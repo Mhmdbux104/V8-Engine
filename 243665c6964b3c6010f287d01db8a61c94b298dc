@@ -16,6 +16,23 @@
       "message": "Hi Ross,\n\nThis is not compiling on gcc versions prior to 8.4 with this warning:\n\n```\nerror: \u0027v8::internal::compiler::Truncation::kind_\u0027 is too small to hold all values of \u0027enum class v8::internal::compiler::Truncation::TruncationKind\n```\n\nI think it\u0027s related to this gcc bug which is fixed for 8.4+ :\nhttps://gcc.gnu.org/bugzilla/show_bug.cgi?id\u003d61414",
       "revId": "243665c6964b3c6010f287d01db8a61c94b298dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd144790_5da2886a",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-17T15:31:18Z",
+      "side": 1,
+      "message": "Same issue with this line:\n```\nerror: \u0027v8::internal::compiler::Truncation::identify_zeros_\u0027 is too small to hold all values of \u0027enum v8::internal::compiler::IdentifyZeros\u0027\n```",
+      "revId": "243665c6964b3c6010f287d01db8a61c94b298dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
