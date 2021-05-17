@@ -10,12 +10,12 @@
 
 #include <vector>
 
+#include "include/cppgc/metric-recorder.h"
 #include "include/cppgc/platform.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/heap/cppgc/garbage-collector.h"
-#include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/trace-event.h"
 
 namespace cppgc {

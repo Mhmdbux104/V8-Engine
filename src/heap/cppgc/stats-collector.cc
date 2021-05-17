@@ -7,10 +7,10 @@
 #include <algorithm>
 #include <cmath>
 
+#include "include/cppgc/metric-recorder.h"
 #include "src/base/atomicops.h"
 #include "src/base/logging.h"
 #include "src/base/platform/time.h"
-#include "src/heap/cppgc/metric-recorder.h"
 
 namespace cppgc {
 namespace internal {
