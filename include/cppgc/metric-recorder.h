@@ -2,15 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_HEAP_CPPGC_METRIC_RECORDER_H_
-#define V8_HEAP_CPPGC_METRIC_RECORDER_H_
+#ifndef INCLUDE_CPPGC_METRIC_RECORDER_H_
+#define INCLUDE_CPPGC_METRIC_RECORDER_H_
 
 #include <cstdint>
 
 namespace cppgc {
-namespace internal {
-
-class StatsCollector;
 
 /**
  * Base class used for reporting GC statistics histograms. Embedders interested
@@ -63,7 +60,6 @@ class MetricRecorder {
       const CppGCMainThreadIncrementalSweep& event) {}
 };
 
-}  // namespace internal
 }  // namespace cppgc
 
-#endif  // V8_HEAP_CPPGC_METRIC_RECORDER_H_
+#endif  // INCLUDE_CPPGC_METRIC_RECORDER_H_

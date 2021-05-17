@@ -49,7 +49,8 @@ constexpr uint16_t WrapperDescriptor::kUnknownEmbedderId;
 std::unique_ptr<CppHeap> CppHeap::Create(v8::Platform* platform,
                                          const CppHeapCreateParams& params) {
   return std::make_unique<internal::CppHeap>(platform, params.custom_spaces,
-                                             params.wrapper_descriptor);
+                                             params.wrapper_descriptor,
+                                             params.metric_recorder);
 }
 
 cppgc::AllocationHandle& CppHeap::GetAllocationHandle() {
@@ -219,12 +220,12 @@ CppHeap::CppHeap(
     v8::Platform* platform,
     const std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>& custom_spaces,
     const v8::WrapperDescriptor& wrapper_descriptor,
-    std::unique_ptr<cppgc::internal::MetricRecorder> metric_recorder)
+    const std::shared_ptr<cppgc::MetricRecorder>& metric_recorder)
     : cppgc::internal::HeapBase(
           std::make_shared<CppgcPlatformAdapter>(platform), custom_spaces,
           cppgc::internal::HeapBase::StackSupport::
               kSupportsConservativeStackScan,
-          std::move(metric_recorder)),
+          metric_recorder),
       wrapper_descriptor_(wrapper_descriptor) {
   CHECK_NE(WrapperDescriptor::kUnknownEmbedderId,
            wrapper_descriptor_.embedder_id_for_garbage_collected);

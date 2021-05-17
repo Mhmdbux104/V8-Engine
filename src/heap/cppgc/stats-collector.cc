@@ -7,10 +7,10 @@
 #include <algorithm>
 #include <cmath>
 
+#include "include/cppgc/metric-recorder.h"
 #include "src/base/atomicops.h"
 #include "src/base/logging.h"
 #include "src/base/platform/time.h"
-#include "src/heap/cppgc/metric-recorder.h"
 
 namespace cppgc {
 namespace internal {
@@ -19,7 +19,7 @@ namespace internal {
 constexpr size_t StatsCollector::kAllocationThresholdBytes;
 
 StatsCollector::StatsCollector(
-    std::unique_ptr<MetricRecorder> histogram_recorder, Platform* platform)
+    std::shared_ptr<MetricRecorder> histogram_recorder, Platform* platform)
     : metric_recorder_(std::move(histogram_recorder)), platform_(platform) {
   USE(platform_);
 }

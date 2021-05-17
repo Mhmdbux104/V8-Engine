@@ -40,8 +40,7 @@ class V8_EXPORT_PRIVATE CppHeap final
       v8::Platform* platform,
       const std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>& custom_spaces,
       const v8::WrapperDescriptor& wrapper_descriptor,
-      std::unique_ptr<cppgc::internal::MetricRecorder> metric_recorder =
-          nullptr);
+      const std::shared_ptr<cppgc::MetricRecorder>& metric_recorder);
   ~CppHeap() final;
 
   CppHeap(const CppHeap&) = delete;

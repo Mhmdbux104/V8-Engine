@@ -10,12 +10,12 @@
 
 #include <vector>
 
+#include "include/cppgc/metric-recorder.h"
 #include "include/cppgc/platform.h"
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
 #include "src/heap/cppgc/garbage-collector.h"
-#include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/trace-event.h"
 
 namespace cppgc {
@@ -249,7 +249,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   // reasonably interesting sizes.
   static constexpr size_t kAllocationThresholdBytes = 1024;
 
-  StatsCollector(std::unique_ptr<MetricRecorder>, Platform*);
+  StatsCollector(std::shared_ptr<MetricRecorder>, Platform*);
   StatsCollector(const StatsCollector&) = delete;
   StatsCollector& operator=(const StatsCollector&) = delete;
 
@@ -294,7 +294,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   void NotifyFreedMemory(int64_t);
 
   void SetMetricRecorderForTesting(
-      std::unique_ptr<MetricRecorder> histogram_recorder) {
+      std::shared_ptr<MetricRecorder> histogram_recorder) {
     metric_recorder_ = std::move(histogram_recorder);
   }
 
@@ -342,7 +342,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   // The previous GC event which is populated at NotifySweepingFinished.
   Event previous_;
 
-  std::unique_ptr<MetricRecorder> metric_recorder_;
+  std::shared_ptr<MetricRecorder> metric_recorder_;
 
   Platform* platform_;
 };
