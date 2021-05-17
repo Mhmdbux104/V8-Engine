@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfbacca0_a15d5fc5",
+        "filename": "test/mjsunit/harmony/class-static-blocks.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-17T06:41:30Z",
+      "side": 1,
+      "message": "Could you add a test that \"return\" is allowed if it\u0027s inside a function which is inside the class static block though? (And the same for arrow functions.)",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 19
+      },
+      "revId": "442e073b845593082a2478caf25eaea55adde001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
