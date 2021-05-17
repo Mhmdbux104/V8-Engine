@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8e3b39_8bce043c",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-05-17T14:30:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac0243d6_190591b9",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 42
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1a2ddd1_ce421395",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4362a80_2a37fd23",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-05-17T14:30:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1a2ddd1_ce421395",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 53
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bef8ab6b_c923d6fc",
@@ -123,6 +171,30 @@
       "writtenOn": "2021-05-17T13:52:00Z",
       "side": 1,
       "message": "I\u0027m not fully happy about those 4 assignments. I cycled a few rounds on trying to share more code between the first run and the fallback run, but it didn\u0027t get less complex.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 42
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b45bbb7_5ab26220",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-05-17T14:30:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bef8ab6b_c923d6fc",
       "range": {
         "startLine": 462,
         "startChar": 0,
