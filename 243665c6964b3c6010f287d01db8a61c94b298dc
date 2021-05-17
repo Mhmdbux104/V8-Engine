@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33a25ad6_8dd6c6d1",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-17T16:27:57Z",
+      "side": 1,
+      "message": "It looks like I could make the warnings go away by making this an enum rather than an enum class, but that seems like a maintenance regression.",
+      "parentUuid": "741af934_fb720865",
+      "revId": "243665c6964b3c6010f287d01db8a61c94b298dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd144790_5da2886a",
         "filename": "src/compiler/representation-change.h",
         "patchSetId": 6
