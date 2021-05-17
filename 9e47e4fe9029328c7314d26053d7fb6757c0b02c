@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14f9299_369cba06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-17T09:50:09Z",
+      "side": 1,
+      "message": "Dominik PTAL\nJakob PTAL at src/wasm",
+      "revId": "9e47e4fe9029328c7314d26053d7fb6757c0b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
