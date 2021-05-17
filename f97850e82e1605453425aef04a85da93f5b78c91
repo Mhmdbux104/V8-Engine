@@ -16,6 +16,57 @@
       "message": "Jakob PTAL thanks.",
       "revId": "f97850e82e1605453425aef04a85da93f5b78c91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a5d7b7_238f37dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:52:55Z",
+      "side": 1,
+      "message": "Thanks! lgtm with comments",
+      "revId": "f97850e82e1605453425aef04a85da93f5b78c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3773e49e_33968cb2",
+        "filename": "src/compiler/representation-change.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:52:55Z",
+      "side": 1,
+      "message": "Optional suggestion: a kTruncationKindBits constant defined here and referenced below to avoid accidentally overflowing the bits, same for IdentifyZeros. (Unless the compiler already has warnings for that?)",
+      "revId": "f97850e82e1605453425aef04a85da93f5b78c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfa7cb8_186e568d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T07:52:55Z",
+      "side": 1,
+      "message": "Since placement is important a short comment would be helpful.",
+      "revId": "f97850e82e1605453425aef04a85da93f5b78c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
