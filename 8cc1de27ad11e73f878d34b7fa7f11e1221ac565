@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719a72fa_c67e323a",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 9935,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-17T11:18:33Z",
+      "side": 1,
+      "message": "Since this doesn\u0027t return anything, and doesn\u0027t state what side effects it has, it\u0027s reasonable to remote the implementation in this CL too, leaving this as a method with an empty body.",
+      "range": {
+        "startLine": 9935,
+        "startChar": 14,
+        "endLine": 9935,
+        "endChar": 38
+      },
+      "revId": "8cc1de27ad11e73f878d34b7fa7f11e1221ac565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
