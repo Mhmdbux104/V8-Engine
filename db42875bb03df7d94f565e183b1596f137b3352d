@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "db42875bb03df7d94f565e183b1596f137b3352d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5000e2fc_f19c0ef6",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1597,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T09:29:06Z",
+      "side": 1,
+      "message": "nit: MakeRef instead of *TryMakeRef? Also kAllowBackgroundSerialization no longer exists.",
+      "revId": "db42875bb03df7d94f565e183b1596f137b3352d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
