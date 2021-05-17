@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75304e56_ec7979f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-17T11:08:49Z",
+      "side": 1,
+      "message": "Open to suggestions about the comments themselves to make them more clear",
+      "revId": "b2c7b35cc3a3e858c6d94c116e240aa0d7cd2400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

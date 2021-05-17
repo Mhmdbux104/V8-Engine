@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d1b2a1_0a23f8a7",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-17T11:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f12fe0ea_31e1e530",
+      "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1692c94c_9e535295",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-05-17T10:48:48Z",
       "side": 1,
       "message": "\"when not bg-serializing\" do you mean when not concurrent inlining and thus disabling direct reads?",
+      "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2d5d0d_991b9eca",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-17T11:08:49Z",
+      "side": 1,
+      "message": "Yes, reworded.",
+      "parentUuid": "1692c94c_9e535295",
       "revId": "e7813e0f827017f9a896f1ab4566e20322339a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
