@@ -39,6 +39,30 @@
       },
       "revId": "afd2dd7d60aea3dca4552ce7d0b90315fec08dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159580bc_b1113cfb",
+        "filename": "src/heap/cppgc/object-view.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-17T10:26:20Z",
+      "side": 1,
+      "message": "Done, I that generally this should easily be doable by the optimizer as it\u0027s all non-atomic.",
+      "parentUuid": "f98a63c6_c965c9b1",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "afd2dd7d60aea3dca4552ce7d0b90315fec08dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
