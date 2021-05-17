@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de10841_12f2bdd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "PTAL. Patch 1 outlines the raw solution before refactoring, fixes and tests.",
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2dc9cd_b44b3a85",
+        "filename": "tools/clusterfuzz/testdata/failure_output_arch.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "This difference is present in build3 and in baseline when passing the flag. Therefore this is reported using the baseline architecture x64.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144d728a_0ae317f8",
+        "filename": "tools/clusterfuzz/testdata/failure_output_second.txt",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "This difference is present only in build3 when passing the flag. Therefore this is reported using the architecture of build3, ia32.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0243d6_190591b9",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "FYI, I\u0027m not very happy with the name \"fallback\" as it has a slightly different meaning. However, many other more fitting names are already taken. We already have first, second and default. Having second or default twice would be confusing.",
+      "range": {
+        "startLine": 242,
+        "startChar": 20,
+        "endLine": 242,
+        "endChar": 42
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1a2ddd1_ce421395",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "This line moved from the call site, to make the code there simpler.",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 53
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef8ab6b_c923d6fc",
+        "filename": "tools/clusterfuzz/v8_foozzie.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-17T13:52:00Z",
+      "side": 1,
+      "message": "I\u0027m not fully happy about those 4 assignments. I cycled a few rounds on trying to share more code between the first run and the fallback run, but it didn\u0027t get less complex.",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 42
+      },
+      "revId": "26776cccdbc9704b797a5bf5a79e05cc282f7954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
