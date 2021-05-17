@@ -16,6 +16,40 @@
       "message": "lgtm, thanks!",
       "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a34c59_c484f887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T10:06:21Z",
+      "side": 1,
+      "message": "drive-by comment (no changes required)",
+      "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2051e70_32763731",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-17T10:06:21Z",
+      "side": 1,
+      "message": "q: Any reason to make this an arg instead of defining two builtin variants? It\u0027d make the callsites cheaper.",
+      "revId": "02a06d31c7bdcb86d5314a56fab50c671a67ee68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
