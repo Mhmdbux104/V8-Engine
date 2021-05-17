@@ -1504,6 +1504,33 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
   }
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadCagedPointerFromObject(
+    TNode<HeapObject> object, TNode<IntPtrT> field_offset) {
+  TNode<IntPtrT> base = WordAnd(ReinterpretCast<IntPtrT>(object),
+                                IntPtrConstant(kArrayBufferCageBaseMask));
+  TNode<IntPtrT> pointer = LoadObjectField<IntPtrT>(object, field_offset);
+#ifdef DEBUG
+  pointer = UncheckedCast<IntPtrT>(
+      WordXor(pointer, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  TNode<IntPtrT> offset =
+      Signed(WordShr(pointer, IntPtrConstant(kArrayBufferCageShift)));
+  pointer = IntPtrAdd(base, offset);
+  return ReinterpretCast<RawPtrT>(pointer);
+}
+
+void CodeStubAssembler::StoreCagedPointerToObject(TNode<HeapObject> object,
+                                                  TNode<IntPtrT> offset,
+                                                  TNode<RawPtrT> pointer) {
+  TNode<IntPtrT> value = Signed(WordShl(ReinterpretCast<IntPtrT>(pointer),
+                                        IntPtrConstant(kArrayBufferCageShift)));
+#ifdef DEBUG
+  value = UncheckedCast<IntPtrT>(
+      WordXor(value, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  StoreObjectFieldNoWriteBarrier<IntPtrT>(object, offset, value);
+}
+
 TNode<ExternalPointerT> CodeStubAssembler::ChangeUint32ToExternalPointer(
     TNode<Uint32T> value) {
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
@@ -13633,9 +13660,8 @@ void CodeStubAssembler::ThrowIfArrayBufferViewBufferIsDetached(
 
 TNode<RawPtrT> CodeStubAssembler::LoadJSArrayBufferBackingStorePtr(
     TNode<JSArrayBuffer> array_buffer) {
-  return LoadExternalPointerFromObject(array_buffer,
-                                       JSArrayBuffer::kBackingStoreOffset,
-                                       kArrayBufferBackingStoreTag);
+  return LoadCagedPointerFromObject(array_buffer,
+                                    JSArrayBuffer::kBackingStoreOffset);
 }
 
 TNode<JSArrayBuffer> CodeStubAssembler::LoadJSArrayBufferViewBuffer(
