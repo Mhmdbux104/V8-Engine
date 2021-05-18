@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7abe5c02_8c924130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-18T13:33:26Z",
+      "side": 1,
+      "message": "Only as sequence element types, I don\u0027t think they are needed as ordinary arguments, but Austin can correct me on that.\nI\u0027m unsure if the runtime validation I\u0027ve added is the best possible approach, otherwise I\u0027ll also add checks to ensure the new 8/16-bit types are not used as ordinary arguments.",
+      "parentUuid": "5a9981cd_aa8f64a5",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a3cc2b2_3e528467",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 3
@@ -49,6 +67,24 @@
       "writtenOn": "2021-05-18T13:29:26Z",
       "side": 1,
       "message": "You can start with 1 \u003c\u003c 0.",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4205b7f8_9202c21a",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-18T13:33:26Z",
+      "side": 1,
+      "message": "In the original proposal 1\u003c\u003c0 was used for kIsV8Value. @Austin do you think that\u0027s still necessary? If not, I\u0027ll shift the values.",
+      "parentUuid": "0a3cc2b2_3e528467",
       "revId": "63816658351235442039cfcfde9caf592599366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
