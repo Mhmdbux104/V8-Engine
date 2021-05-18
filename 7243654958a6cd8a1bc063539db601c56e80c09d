@@ -52,6 +52,24 @@
       "parentUuid": "47c21b01_5072c94e",
       "revId": "7243654958a6cd8a1bc063539db601c56e80c09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f90239_71f88567",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-18T12:30:09Z",
+      "side": 1,
+      "message": "@Clemens Unfortunately this issue exists even on gcc 10, so updating it will not be helpful.\n\n@Andreas How would you recommend disabling it? Removing the the src file from compilation list or adding ifdefs? We can also bring back a similar macro only for AIX.",
+      "parentUuid": "6c27d00f_be0e5de1",
+      "revId": "7243654958a6cd8a1bc063539db601c56e80c09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
