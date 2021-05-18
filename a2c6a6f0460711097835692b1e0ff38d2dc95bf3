@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "026abc36_c23c8c47",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-18T14:37:10Z",
+      "side": 1,
+      "message": "I don\u0027t know the average size of tables in the wild. I don\u0027t think we have a metric for that. I checked for Google Earth, where the table has a size of 56646, and AutoCAD, where the table has a size of 23690.",
+      "parentUuid": "cd725073_fc33c020",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f333bd95_9c574147",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d219d6_cef23820",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-18T14:37:10Z",
+      "side": 1,
+      "message": "Good that you made me check this again. I thought there were performance issues, because as I understood that was the reason why original Kim\u0027s work got reverted. However, I forgot about an important piece of work that was supervised by me, actually, which is the generic js-to-wasm wrapper: as I write in the comment, tables get initialized lazily, which means concretely that js-to-wasm wrapper only get compiled upon the first call to WasmTableObject::Get(). Some month ago this would have meant compiling wrappers for 56646 functions (functions with the same signature would have shared wrappers), for Google Earth. With the generic wrapper, no wrapper compilation is needed anymore.\n\nIn numbers this means that in my experiment 82ms is spent in {AddWasmTableObjectInternalProperties} when I just call WasmTableObject::Get(), and about 50ms when I return just the function name.\n\nTLDR: indeed the performance issue I thought I addressed here does not exist anymore. I will remove the unnecessary complexity.",
+      "parentUuid": "f333bd95_9c574147",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7dd231b_23cae886",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-05-17T11:59:35Z",
       "side": 1,
       "message": "I think we should set the [[Prototype]] of the final_entries to `null`, otherwise the [[Entries]] show with a `[[Prototype]]` in DevTools front-end?",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba5631c6_b5e92651",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-18T14:37:10Z",
+      "side": 1,
+      "message": "Indeed, [[Entries]] shows [[Prototype]] right now. How can I set the prototype to `null`?",
+      "parentUuid": "a7dd231b_23cae886",
       "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
