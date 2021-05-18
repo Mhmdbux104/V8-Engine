@@ -39,6 +39,30 @@
       },
       "revId": "58abf442bb2b49afbfdd4f4617328a45b41abe83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e9116f_0a148903",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T09:00:13Z",
+      "side": 1,
+      "message": "Yeah but deduction requires signed integer types which we avoided for now.",
+      "parentUuid": "58ef145a_de8bf713",
+      "range": {
+        "startLine": 357,
+        "startChar": 43,
+        "endLine": 357,
+        "endChar": 66
+      },
+      "revId": "58abf442bb2b49afbfdd4f4617328a45b41abe83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
