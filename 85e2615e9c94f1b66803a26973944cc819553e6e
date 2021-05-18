@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b83afdc_f3a13138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-18T07:43:25Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis builder went back to isolate when I removed the experiment for all Chromium builders. We have hard-coded switches in the build repo for all other builders. This one is a mirrored trybot that depends on the builder it mirrors, which didn\u0027t switch to CAS. Switching this on build-side (https://crrev.com/c/2901521) didn\u0027t work easily, so I switch it here with an experiment.\n\nWe just have to remember to clean this up, once the Chromium-side builders have switched...",
+      "revId": "85e2615e9c94f1b66803a26973944cc819553e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
