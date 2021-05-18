@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6089aa5_77fb6732",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T11:51:27Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "99d67aa5bc1c522b014f0c549f5654abc7453d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc0101e_c7871b99",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T11:51:27Z",
+      "side": 1,
+      "message": "q: also pending_object?",
+      "revId": "99d67aa5bc1c522b014f0c549f5654abc7453d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
