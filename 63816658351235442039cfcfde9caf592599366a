@@ -16,6 +16,41 @@
       "message": "Hi folks, I\u0027m proposing this change to unblock parallel work on the different sequence/TypedArrays support in TurboFan and in Blink.\n\n@Austin - PTAL if these interface changes cover the plans you had for the interface.\n@Georg - PTAL if the changes to the compiler make sense for the 8/16-bit integer types.\n\nI\u0027ll later add an API owner as a reviewer too. Thanks!",
       "revId": "63816658351235442039cfcfde9caf592599366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a9981cd_aa8f64a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T13:29:26Z",
+      "side": 1,
+      "message": "Do you mean to allow these new types only as sequence element types or also as ordinary argument types?",
+      "parentUuid": "aa2ec6e8_80deacd2",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3cc2b2_3e528467",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T13:29:26Z",
+      "side": 1,
+      "message": "You can start with 1 \u003c\u003c 0.",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
