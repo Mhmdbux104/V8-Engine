@@ -52,6 +52,24 @@
       "parentUuid": "c0e5dd71_70e5e4fa",
       "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae2b1de_c3f52a1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-05-18T09:29:28Z",
+      "side": 1,
+      "message": "I think the reason is that side-effect free mode can be used with both Runtime.evaluate and Debugger.evaluateOnCallFrame.\n\nThe former can be used without enabling the Debugger domain. Only enabling the Debugger domain enables the debugger in V8. The Debugger domain is dependent on Runtime domain, but not the other way around.\n\nI think removing that CSA assert is sufficient.",
+      "parentUuid": "c0e5dd71_70e5e4fa",
+      "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
