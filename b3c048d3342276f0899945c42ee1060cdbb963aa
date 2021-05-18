@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082d1bb5_347bddad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "I\u0027d write something along the lines of\n\n  This patch enables huge page support for V8\u0027s default platform.\n\n  Huge page support\n  - is currently not compatible with pointer compression\n  - adjusts V8 page size for performance reasons\n\n  The main use case is improving Node.js performance.",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd47293_8ee3e1eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3cb7168_fcfbaf72",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "We need an assert here that v8_enable_pointer_compression and v8_enable_hugepage are incompatible.",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a572eff_ba9d99a2",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "I would move `kHugePageBits` and friends here, so that we can use it for page size but also in heap.h for young gen sizing.",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "730dbe20_071a82a8",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "I\u0027d write:\n\n  // When enabling huge pages, adjust V8 page size to take up exactly one huge page. This avoids huge-page-internal fragmentation for unused address ranges as huge pages are always paged in.",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 79
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80719d6_b593e070",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "Can you remind me what that constant is for?",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d08db95_562814ce",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "const uintptr_t huge_start \u003d AlignedAddress(...)\n\n(in src/base/macros.h)",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 14
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6120d1b_418bb067",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "const uintptr_t ...",
+      "range": {
+        "startLine": 183,
+        "startChar": 4,
+        "endLine": 183,
+        "endChar": 12
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455b3a61_c6bb1aa2",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "nit: Add a comment \n\n  // Bail out in case the aligned addresses do not provide a block of at least kHugePageSize size.",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6481e5d8_d08d8114",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "If you move `kHugePageBits` (and friends) to build_config.h then you can refer to them here.",
+      "range": {
+        "startLine": 388,
+        "startChar": 46,
+        "endLine": 388,
+        "endChar": 50
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c49acaa0_1e095256",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3191,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T11:30:11Z",
+      "side": 1,
+      "message": "const size_t kItemsPerWorker \u003d std::max(1, MB / Page::kPageSize);",
+      "range": {
+        "startLine": 3191,
+        "startChar": 17,
+        "endLine": 3191,
+        "endChar": 32
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
