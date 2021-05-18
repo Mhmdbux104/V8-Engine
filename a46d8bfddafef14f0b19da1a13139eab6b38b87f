@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce012614_60af570b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-18T11:52:12Z",
+      "side": 1,
+      "message": "Georg, the trimming phases don\u0027t seem to improve codegen at least in TurboProp. I can see the reasoning behind having these, but I\u0027m wondering if they are worth it even for TurboFan. Either way, I\u0027d like to disable them for at least TurboProp, WDYT?",
+      "revId": "a46d8bfddafef14f0b19da1a13139eab6b38b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
