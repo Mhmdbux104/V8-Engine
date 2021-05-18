@@ -6,5 +6,6 @@ include_rules = [
   "+cppgc/custom-space.h",
   "+cppgc/heap-statistics.h",
   "+cppgc/internal/write-barrier.h",
+  "+cppgc/metric-recorder.h",
   "+cppgc/visitor.h",
 ]

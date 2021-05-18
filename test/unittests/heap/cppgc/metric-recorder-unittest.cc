@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/heap/cppgc/metric-recorder.h"
+#include "include/cppgc/metric-recorder.h"
 
 #include "src/heap/cppgc/stats-collector.h"
 #include "test/unittests/heap/cppgc/tests.h"
@@ -268,7 +268,7 @@ TEST_F(MetricRecorderTest, CycleEndHistogramReportsCorrectValues) {
       kDurationComparisonTolerance);
   // Check collection rate and efficiency.
   EXPECT_DOUBLE_EQ(
-      0.3, MetricRecorderImpl::CppGCFullCycle_event.collection_rate_in_percent);
+      0.7, MetricRecorderImpl::CppGCFullCycle_event.collection_rate_in_percent);
   static constexpr double kEfficiencyComparisonTolerance = 0.00001;
   EXPECT_LT(
       std::abs(
