@@ -16,6 +16,24 @@
       "message": "Note that Pattern can differ from the string passed into JSRegExp::New (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-regexp.cc;l\u003d421;drc\u003d6531e02635a3f00784aacad5c641cd16532657e5). In some cases this may produce unexpected results. Also related crbug.com/v8/11693. (Please add me on future regexp changes, thanks :)",
       "revId": "add69092c5bab7cea32b72bd6bddfa81bd68b51d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6441a532_9491e800",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T12:36:24Z",
+      "side": 1,
+      "message": "Discussed offline - Patrick pointed out that this is correct after all: JSRegExp::source is escaped, JSRegExp::data::source is unescaped (you use the latter). Sorry bout the noise :)",
+      "parentUuid": "c565b3c0_d26e7685",
+      "revId": "add69092c5bab7cea32b72bd6bddfa81bd68b51d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
