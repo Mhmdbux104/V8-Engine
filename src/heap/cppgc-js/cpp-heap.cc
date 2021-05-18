@@ -379,6 +379,9 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
 #if DEBUG
   UnifiedHeapMarkingVerifier verifier(*this);
   verifier.Run(stack_state_of_prev_gc(), stack_end_of_current_gc());
+#ifdef CPPGC_VERIFY_LIVE_BYTES
+  DCHECK_EQ(verifier.found_marked_bytes(), stats_collector()->marked_bytes());
+#endif  // CPPGC_VERIFY_LIVE_BYTES
 #endif
 
   {

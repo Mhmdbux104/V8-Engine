@@ -190,6 +190,9 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
 #if DEBUG
   MarkingVerifier verifier(*this);
   verifier.Run(config_.stack_state, stack_end_of_current_gc());
+#ifdef CPPGC_VERIFY_LIVE_BYTES
+  DCHECK_EQ(verifier.found_marked_bytes(), stats_collector()->marked_bytes());
+#endif  // CPPGC_VERIFY_LIVE_BYTES
 #endif
 
   subtle::NoGarbageCollectionScope no_gc(*this);

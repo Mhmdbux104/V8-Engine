@@ -42,6 +42,8 @@ class V8_EXPORT_PRIVATE MarkingVerifierBase
 
   void Run(Heap::Config::StackState, uintptr_t);
 
+  size_t found_marked_bytes() const { return found_marked_bytes_; }
+
  protected:
   MarkingVerifierBase(HeapBase&, VerificationState&,
                       std::unique_ptr<cppgc::Visitor>);
@@ -60,6 +62,7 @@ class V8_EXPORT_PRIVATE MarkingVerifierBase
   std::unordered_set<const HeapObjectHeader*> in_construction_objects_stack_;
   std::unordered_set<const HeapObjectHeader*>* in_construction_objects_ =
       &in_construction_objects_heap_;
+  size_t found_marked_bytes_ = 0;
 };
 
 class V8_EXPORT_PRIVATE MarkingVerifier final : public MarkingVerifierBase {
