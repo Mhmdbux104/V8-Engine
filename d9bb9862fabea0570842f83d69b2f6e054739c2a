@@ -16,6 +16,171 @@
       "message": "Hey Seth, the builder is no where near I would like it to be, but I decided to start landing things because regular rebasing become more and more painful.\n\nCan you please take a look, give feedback/your opinion on what we should change/improve.\n\nThanks!\n",
       "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "551f8e25_8a92362c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38739be2_b9f53f37",
+        "filename": "src/torque/cpp-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "What does it mean for a std::function\u0026 to be falsy?",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccd6b8b5_ae10c680",
+        "filename": "src/torque/cpp-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "Should `override` go on the declaration instead of the definition?",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a98fa9f_afc32f39",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "nit: template_parameters_",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9fa7fa_0a587865",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "nit: default_value",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b734ce_fbfb27a6",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "I\u0027m going to stop flagging all of the camelCase stuff. Please just search for /\\b[a-z]+[A-Z]/ in the newly-added files to find them all 😊.",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1589710_376f4d02",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "Looks like this has to be _s to appease MSVC",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f2011f_c59b350a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "Nit: I think it would be more clear and consistent to always use [\u0026] for PrintDefinition, since the callback runs synchronously.",
+      "range": {
+        "startLine": 3975,
+        "startChar": 30,
+        "endLine": 3975,
+        "endChar": 31
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fbd070_b00bc377",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4301,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-18T16:57:36Z",
+      "side": 1,
+      "message": "nit: this has been renamed to PtrComprCageBase",
+      "range": {
+        "startLine": 4301,
+        "startChar": 66,
+        "endLine": 4301,
+        "endChar": 77
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
