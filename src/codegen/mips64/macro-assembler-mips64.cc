@@ -283,18 +283,18 @@ void TurboAssembler::CallRecordWriteStub(
   // large performance regression is observed, we should use these values to
   // avoid unnecessary work.
 
-  RecordWriteDescriptor descriptor;
+  WriteBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
 
   SaveRegisters(registers);
   Register object_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kObject));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kObject));
   Register slot_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kSlot));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kSlot));
   Register remembered_set_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kRememberedSet));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kRememberedSet));
   Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kFPMode));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kFPMode));
 
   Push(object);
   Push(address);

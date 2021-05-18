@@ -51,6 +51,57 @@ struct WasmModule;
 
 // Convenience macro listing all wasm runtime stubs. Note that the first few
 // elements of the list coincide with {compiler::TrapId}, order matters.
+<<<<<<< HEAD
+#define WASM_RUNTIME_STUB_LIST(V, VTRAP)  \
+  FOREACH_WASM_TRAPREASON(VTRAP)          \
+  V(WasmCompileLazy)                      \
+  V(WasmTriggerTierUp)                    \
+  V(WasmDebugBreak)                       \
+  V(WasmInt32ToHeapNumber)                \
+  V(WasmTaggedNonSmiToInt32)              \
+  V(WasmFloat32ToNumber)                  \
+  V(WasmFloat64ToNumber)                  \
+  V(WasmTaggedToFloat64)                  \
+  V(WasmAllocateJSArray)                  \
+  V(WasmAllocatePair)                     \
+  V(WasmAtomicNotify)                     \
+  V(WasmI32AtomicWait32)                  \
+  V(WasmI32AtomicWait64)                  \
+  V(WasmI64AtomicWait32)                  \
+  V(WasmI64AtomicWait64)                  \
+  V(WasmGetOwnProperty)                   \
+  V(WasmRefFunc)                          \
+  V(WasmMemoryGrow)                       \
+  V(WasmTableInit)                        \
+  V(WasmTableCopy)                        \
+  V(WasmTableFill)                        \
+  V(WasmTableGrow)                        \
+  V(WasmTableGet)                         \
+  V(WasmTableSet)                         \
+  V(WasmStackGuard)                       \
+  V(WasmStackOverflow)                    \
+  V(WasmAllocateFixedArray)               \
+  V(WasmThrow)                            \
+  V(WasmRethrow)                          \
+  V(WasmTraceEnter)                       \
+  V(WasmTraceExit)                        \
+  V(WasmTraceMemory)                      \
+  V(BigIntToI32Pair)                      \
+  V(BigIntToI64)                          \
+  V(DoubleToI)                            \
+  V(I32PairToBigInt)                      \
+  V(I64ToBigInt)                          \
+  V(RecordWriteEmitRememberedSetSaveFP)   \
+  V(RecordWriteOmitRememberedSetSaveFP)   \
+  V(RecordWriteEmitRememberedSetIgnoreFP) \
+  V(RecordWriteOmitRememberedSetIgnoreFP) \
+  V(ToNumber)                             \
+  IF_TSAN(V, TSANRelaxedStore)            \
+  V(WasmAllocateArrayWithRtt)             \
+  V(WasmAllocateRtt)                      \
+  V(WasmAllocateStructWithRtt)            \
+  V(WasmSubtypeCheck)                     \
+=======
 #define WASM_RUNTIME_STUB_LIST(V, VTRAP) \
   FOREACH_WASM_TRAPREASON(VTRAP)         \
   V(WasmCompileLazy)                     \
@@ -96,6 +147,7 @@ struct WasmModule;
   V(WasmAllocateRtt)                     \
   V(WasmAllocateStructWithRtt)           \
   V(WasmSubtypeCheck)                    \
+>>>>>>> fc6f56cf7d99f483ba8e45bff092584fc6ce43a7
   V(WasmOnStackReplace)
 
 // Sorted, disjoint and non-overlapping memory regions. A region is of the

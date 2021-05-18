@@ -409,84 +409,67 @@ void TurboAssembler::RestoreRegisters(RegList registers) {
 
 void TurboAssembler::CallEphemeronKeyBarrier(Register object, Register address,
                                              SaveFPRegsMode fp_mode) {
-  EphemeronKeyBarrierDescriptor descriptor;
+  WriteBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
 
   SaveRegisters(registers);
 
   Register object_parameter(
-      descriptor.GetRegisterParameter(EphemeronKeyBarrierDescriptor::kObject));
-  Register slot_parameter(descriptor.GetRegisterParameter(
-      EphemeronKeyBarrierDescriptor::kSlotAddress));
-  Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(EphemeronKeyBarrierDescriptor::kFPMode));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kObject));
+  Register slot_parameter(
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kSlot));
 
   MovePair(slot_parameter, address, object_parameter, object);
-  Smi smi_fm = Smi::FromEnum(fp_mode);
-  Move(fp_mode_parameter, smi_fm);
-  Call(isolate()->builtins()->builtin_handle(Builtins::kEphemeronKeyBarrier),
+  auto builtin_index = fp_mode == SaveFPRegsMode::kIgnore
+                           ? Builtins::kEphemeronKeyBarrierIgnoreFP
+                           : Builtins::kEphemeronKeyBarrierSaveFP;
+  Call(isolate()->builtins()->builtin_handle(builtin_index),
        RelocInfo::CODE_TARGET);
-
   RestoreRegisters(registers);
 }
 
 void TurboAssembler::CallRecordWriteStub(
     Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
-  CallRecordWriteStub(object, address, remembered_set_action, fp_mode,
-                      Builtins::kRecordWrite, kNullAddress);
-}
-
-void TurboAssembler::CallRecordWriteStub(
-    Register object, Register address,
     RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    Address wasm_target) {
-  CallRecordWriteStub(object, address, remembered_set_action, fp_mode,
-                      Builtins::kNoBuiltinId, wasm_target);
-}
-
-void TurboAssembler::CallRecordWriteStub(
-    Register object, Register address,
-    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
-    int builtin_index, Address wasm_target) {
-  DCHECK_NE(builtin_index == Builtins::kNoBuiltinId,
-            wasm_target == kNullAddress);
-
-  RecordWriteDescriptor descriptor;
+    RecordWriteCallMode mode) {
+  WriteBarrierDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
+
+  auto builtin_index = Builtins::kNoBuiltinId;
+  switch (remembered_set_action) {
+    case RememberedSetAction::kEmit:
+      builtin_index = fp_mode == SaveFPRegsMode::kIgnore
+                          ? Builtins::kRecordWriteEmitRememberedSetIgnoreFP
+                          : Builtins::kRecordWriteEmitRememberedSetSaveFP;
+      break;
+    case RememberedSetAction::kOmit:
+      builtin_index = fp_mode == SaveFPRegsMode::kIgnore
+                          ? Builtins::kRecordWriteOmitRememberedSetIgnoreFP
+                          : Builtins::kRecordWriteOmitRememberedSetSaveFP;
+      break;
+  }
 
   SaveRegisters(registers);
 
   Register object_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kObject));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kObject));
   Register slot_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kSlot));
-  Register remembered_set_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kRememberedSet));
-  Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(RecordWriteDescriptor::kFPMode));
+      descriptor.GetRegisterParameter(WriteBarrierDescriptor::kSlot));
 
   // Prepare argument registers for calling RecordWrite
   // slot_parameter   <= address
   // object_parameter <= object
   MovePair(slot_parameter, address, object_parameter, object);
 
-  Smi smi_rsa = Smi::FromEnum(remembered_set_action);
-  Smi smi_fm = Smi::FromEnum(fp_mode);
-  Move(remembered_set_parameter, smi_rsa);
-  if (smi_rsa != smi_fm) {
-    Move(fp_mode_parameter, smi_fm);
-  } else {
-    movq(fp_mode_parameter, remembered_set_parameter);
-  }
-  if (builtin_index == Builtins::kNoBuiltinId) {
+  if (mode == RecordWriteCallMode::kWasm) {
     // Use {near_call} for direct Wasm call within a module.
-    near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
+    UNREACHABLE();
+    // near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
   } else if (options().inline_offheap_trampolines) {
     CallBuiltin(builtin_index);
   } else {
     Handle<Code> code_target =
-        isolate()->builtins()->builtin_handle(Builtins::kRecordWrite);
+        isolate()->builtins()->builtin_handle(builtin_index);
     Call(code_target, RelocInfo::CODE_TARGET);
   }
 
