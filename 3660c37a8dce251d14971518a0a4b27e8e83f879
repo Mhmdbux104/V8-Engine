@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a719ecdd_6c576595",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T19:47:59Z",
+      "side": 1,
+      "message": "ptal.\n\nMoving MetricRecorder to the api.\nThis allows us to have the implementation of the actual UMA reporting (calling the macros etc.) and the relevant histograms.xml in the same repo.",
+      "revId": "3660c37a8dce251d14971518a0a4b27e8e83f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3911ef12_cce5bbe8",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T19:47:59Z",
+      "side": 1,
+      "message": "Using shared_ptr so that (1) CppHeapCreateParams can still be passed as a const reference and (2) metric_recorder can be a part of CppHeapCreateParams. The combination of these 2 requirements is impossible with a unique_ptr.",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "3660c37a8dce251d14971518a0a4b27e8e83f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca88540_7b08be8b",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T19:47:59Z",
+      "side": 1,
+      "message": "The doc we had for metrics defined collection rate as after_bytes/before_bytes but *collection*_rate makes more sense as the bytes that were collected by the gc so I changed it to freed_bytes/before_bytes.\nIf we want to keep the after_bytes/before_bytes computation then I would suggest to rename it to survival rate.",
+      "range": {
+        "startLine": 185,
+        "startChar": 8,
+        "endLine": 185,
+        "endChar": 34
+      },
+      "revId": "3660c37a8dce251d14971518a0a4b27e8e83f879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
