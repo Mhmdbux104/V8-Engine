@@ -34,6 +34,24 @@
       "parentUuid": "8fac792a_80ab4712",
       "revId": "7243654958a6cd8a1bc063539db601c56e80c09d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c27d00f_be0e5de1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-18T07:23:21Z",
+      "side": 1,
+      "message": "Another alternative would be to disable the code here completely for AIX. Trap handlers are not supported for AIX, so this is dead code anyways.",
+      "parentUuid": "47c21b01_5072c94e",
+      "revId": "7243654958a6cd8a1bc063539db601c56e80c09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
