@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99fb4264_53560165",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T21:30:29Z",
+      "side": 1,
+      "message": "(Resolve when you decide what you want to do.)",
+      "parentUuid": "e3c848d9_d8d7cf4d",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6939f7cd_388bb9e0",
         "filename": "src/heap/cppgc/pointer-policies.cc",
         "patchSetId": 1
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Same as above. I can\u0027t imagine a use case for it but we also never prohibited it.",
       "parentUuid": "6939f7cd_388bb9e0",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 20
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31591047_c311fc4e",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T21:30:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1031a0da_568b33de",
       "range": {
         "startLine": 78,
         "startChar": 8,

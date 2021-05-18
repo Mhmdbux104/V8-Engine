@@ -16,6 +16,24 @@
       "message": "I usually consider our unittests as a \"contract\" and part of the documentation of what is allowed and what is not. According to our unittests, prefinalizers are allowed to rewrite slots in dead objects with dead objects (the current limitation is no resurrection so that is still allowed).\nI suspect if there are any issues with enabling the new check in Blink it\u0027s going to be because of this.\nWe can either keep the tests (and the contract) as is and write the checks such that they account for it, or we can modify the tests (I doubt pdfium already relies on something like that being not prohibited). Personally, I think it\u0027s preferable to keep the tests as is for now and revisit it in the future after the current version of the tests (which I consider more permissive) is stable.",
       "revId": "f8a5b1c98effc8ef3f574266cb02bbd8250b24ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4841217_cb01e2bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T21:30:29Z",
+      "side": 1,
+      "message": "\u003e I usually consider our unittests as a \"contract\" and part of the documentation of what is allowed and what is not. According to our unittests, prefinalizers are allowed to rewrite slots in dead objects with dead objects (the current limitation is no resurrection so that is still allowed).\n\nWe came up with that test though? :)\n\n\u003e I suspect if there are any issues with enabling the new check in Blink it\u0027s going to be because of this.\n\u003e We can either keep the tests (and the contract) as is and write the checks such that they account for it, or we can modify the tests (I doubt pdfium already relies on something like that being not prohibited). Personally, I think it\u0027s preferable to keep the tests as is for now and revisit it in the future after the current version of the tests (which I consider more permissive) is stable.\n\nSince this is a new check anyways, I think we could try to check the proper thing right away. \n\nI will leave this up to you though whether you want to do two rounds here. (You could also try locally first.)",
+      "parentUuid": "dba98b90_1f28f1d4",
+      "revId": "f8a5b1c98effc8ef3f574266cb02bbd8250b24ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
