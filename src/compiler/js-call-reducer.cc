@@ -886,12 +886,14 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
   FastApiCallReducerAssembler(
       JSCallReducer* reducer, Node* node,
-      const FunctionTemplateInfoRef function_template_info, Node* receiver,
-      Node* holder, const SharedFunctionInfoRef shared, Node* target,
-      const int arity, Node* effect)
+      const FunctionTemplateInfoRef function_template_info,
+      const ZoneVector<size_t> c_candidates, Node* receiver, Node* holder,
+      const SharedFunctionInfoRef shared, Node* target, const int arity,
+      Node* effect)
       : JSCallReducerAssembler(reducer, node),
         c_functions_(function_template_info.c_functions()),
         c_signatures_(function_template_info.c_signatures()),
+        c_candidates_(c_candidates),
         function_template_info_(function_template_info),
         receiver_(receiver),
         holder_(holder),
@@ -906,10 +908,15 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
 
   TNode<Object> ReduceFastApiCall() {
     JSCallNode n(node_ptr());
+
+    // Multiple function overloads not supported yet, always call the first
+    // "good" overload.
+    size_t c_overloads_index = c_candidates_[0];
+
     // C arguments include the receiver at index 0. Thus C index 1 corresponds
     // to the JS argument 0, etc.
     const int c_argument_count =
-        static_cast<int>(c_signatures_[0]->ArgumentCount());
+        static_cast<int>(c_signatures_[c_overloads_index]->ArgumentCount());
     CHECK_GE(c_argument_count, kReceiver);
 
     int cursor = 0;
@@ -917,8 +924,8 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
                                                  kExtraInputsCount);
     // Multiple function overloads not supported yet, always call the first
     // overload.
-    inputs[cursor++] =
-        ExternalConstant(ExternalReference::Create(c_functions_[0]));
+    inputs[cursor++] = ExternalConstant(
+        ExternalReference::Create(c_functions_[c_overloads_index]));
 
     inputs[cursor++] = n.receiver();
 
@@ -973,7 +980,8 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
 
     DCHECK_EQ(cursor, c_argument_count + arity_ + kExtraInputsCount);
 
-    return FastApiCall(call_descriptor, inputs.begin(), inputs.size());
+    return FastApiCall(call_descriptor, inputs.begin(), inputs.size(),
+                       c_overloads_index);
   }
 
  private:
@@ -988,14 +996,16 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
   static constexpr int kInlineSize = 12;
 
   TNode<Object> FastApiCall(CallDescriptor* descriptor, Node** inputs,
-                            size_t inputs_size) {
+                            size_t inputs_size, size_t c_overloads_index) {
     return AddNode<Object>(graph()->NewNode(
-        simplified()->FastApiCall(c_signatures_[0], feedback(), descriptor),
+        simplified()->FastApiCall(c_signatures_[c_overloads_index], feedback(),
+                                  descriptor),
         static_cast<int>(inputs_size), inputs));
   }
 
   const ZoneVector<Address> c_functions_;
   const ZoneVector<const CFunctionInfo*> c_signatures_;
+  const ZoneVector<size_t> c_candidates_;
   const FunctionTemplateInfoRef function_template_info_;
   Node* const receiver_;
   Node* const holder_;
@@ -3540,26 +3550,49 @@ bool Has64BitIntegerParamsInSignature(const CFunctionInfo* c_signature) {
 }  // namespace
 #endif
 
-bool CanOptimizeFastCall(
-    const FunctionTemplateInfoRef& function_template_info) {
-  if (function_template_info.c_functions().empty()) return false;
+// Given a FunctionTemplateInfo, checks whether the fast API call can be
+// optimized.
+// Returns an array with the indexes of the "optimizable" function overloads:
+// if the FunctionTemplateInfo contains multiple overloads, returns the subset
+// of overloads that match the number of arguments passed to the function;
+// otherwise, if the FunctionTemplateInfo specifies a single function, returns
+// its index 0 if the number of arguments passed is greater or equal to the
+// number of arguments expected by the function.
+ZoneVector<size_t> CanOptimizeFastCall(
+    Zone* zone, const FunctionTemplateInfoRef& function_template_info,
+    size_t argc) {
+  ZoneVector<size_t> result(zone);
 
-  // Multiple function overloads not supported yet, always call the first
-  // overload.
-  const CFunctionInfo* c_signature = function_template_info.c_signatures()[0];
+  ZoneVector<const CFunctionInfo*> signatures =
+      function_template_info.c_signatures();
+  const size_t overloads_count = signatures.size();
+  for (size_t i = 0; i < overloads_count; i++) {
+    const CFunctionInfo* c_signature = signatures[i];
 
-  bool optimize_to_fast_call = FLAG_turbo_fast_api_calls;
+    bool optimize_to_fast_call = FLAG_turbo_fast_api_calls;
+
+    static constexpr int kReceiver = 1;
+    const size_t args_count = c_signature->ArgumentCount() - kReceiver;
+    if (overloads_count > 1) {
+      optimize_to_fast_call = optimize_to_fast_call && (args_count == argc);
+    }
+
 #ifndef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
-  optimize_to_fast_call =
-      optimize_to_fast_call && !HasFPParamsInSignature(c_signature);
+    optimize_to_fast_call =
+        optimize_to_fast_call && !HasFPParamsInSignature(c_signature);
 #else
-  USE(c_signature);
+    USE(c_signature);
 #endif
 #ifndef V8_TARGET_ARCH_64_BIT
-  optimize_to_fast_call =
-      optimize_to_fast_call && !Has64BitIntegerParamsInSignature(c_signature);
+    optimize_to_fast_call =
+        optimize_to_fast_call && !Has64BitIntegerParamsInSignature(c_signature);
 #endif
-  return optimize_to_fast_call;
+    if (optimize_to_fast_call) {
+      result.push_back(i);
+    }
+  }
+
+  return result;
 }
 
 Reduction JSCallReducer::ReduceCallApiFunction(
@@ -3731,9 +3764,12 @@ Reduction JSCallReducer::ReduceCallApiFunction(
     return NoChange();
   }
 
-  if (CanOptimizeFastCall(function_template_info)) {
-    FastApiCallReducerAssembler a(this, node, function_template_info, receiver,
-                                  holder, shared, target, argc, effect);
+  ZoneVector<size_t> c_candidates =
+      CanOptimizeFastCall(graph()->zone(), function_template_info, argc);
+  if (!c_candidates.empty()) {
+    FastApiCallReducerAssembler a(this, node, function_template_info,
+                                  c_candidates, receiver, holder, shared,
+                                  target, argc, effect);
     Node* fast_call_subgraph = a.ReduceFastApiCall();
     ReplaceWithSubgraph(&a, fast_call_subgraph);
 
