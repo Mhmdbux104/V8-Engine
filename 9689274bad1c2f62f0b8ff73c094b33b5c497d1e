@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52289dba_5720b3ea",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-18T16:32:05Z",
+      "side": 1,
+      "message": "removed both of these versions, since we have 3 call-sites that are just minimally more readable.",
+      "parentUuid": "12f838d4_652aab3d",
+      "range": {
+        "startLine": 187,
+        "startChar": 7,
+        "endLine": 187,
+        "endChar": 49
+      },
+      "revId": "9689274bad1c2f62f0b8ff73c094b33b5c497d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8564c3c_4984f61f",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-05-18T15:40:17Z",
       "side": 1,
       "message": "this might be a bit silly, but could you move this method after GenerateRecordWrite? It might make the diff/later git blame a bit easier",
+      "range": {
+        "startLine": 273,
+        "startChar": 7,
+        "endLine": 273,
+        "endChar": 34
+      },
+      "revId": "9689274bad1c2f62f0b8ff73c094b33b5c497d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b33ae1b_2e7bbb53",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-18T16:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8564c3c_4984f61f",
       "range": {
         "startLine": 273,
         "startChar": 7,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be9c9e89_c89dda4a",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-18T16:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1264e6bf_46aed403",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 16
+      },
+      "revId": "9689274bad1c2f62f0b8ff73c094b33b5c497d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74795be_ce9bd8da",
@@ -106,6 +178,30 @@
       "writtenOn": "2021-05-18T15:40:17Z",
       "side": 1,
       "message": "similarly, move these two overloads below GenerationalWriteBarrier since that was the order in the original code.",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 30
+      },
+      "revId": "9689274bad1c2f62f0b8ff73c094b33b5c497d1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2e85871_7156ccd1",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-18T16:32:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74795be_ce9bd8da",
       "range": {
         "startLine": 319,
         "startChar": 7,
