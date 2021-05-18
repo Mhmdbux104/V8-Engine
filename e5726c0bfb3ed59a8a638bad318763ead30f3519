@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df89fc7e_a1b63c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002405
+      },
+      "writtenOn": "2021-05-18T16:08:37Z",
+      "side": 1,
+      "message": "I think there are use cases that disable --turbo-allocation-folding at runtime (e.g. sampling heap profile in Node).",
+      "parentUuid": "dfb335c5_36677367",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b02ca66b_844548a0",
         "filename": "BUILD.gn",
         "patchSetId": 5
