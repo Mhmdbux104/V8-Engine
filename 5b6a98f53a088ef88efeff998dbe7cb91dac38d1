@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216b64d1_7af61ab0",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T14:57:49Z",
+      "side": 1,
+      "message": "That\u0027s implied by (addr \u003c limit).",
+      "range": {
+        "startLine": 593,
+        "startChar": 15,
+        "endLine": 593,
+        "endChar": 20
+      },
+      "revId": "5b6a98f53a088ef88efeff998dbe7cb91dac38d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
