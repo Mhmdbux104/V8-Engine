@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816a5ec5_155309ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T08:54:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "58abf442bb2b49afbfdd4f4617328a45b41abe83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ef145a_de8bf713",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T08:54:24Z",
+      "side": 1,
+      "message": "We could also deduct the marked bytes and then push to the worklist so overall it\u0027s accounted once, but that feels more complicated so I\u0027m fine with tracing immediately for now (if we ever add parallel marking in the atomic pause then this might be worth revisiting).",
+      "range": {
+        "startLine": 357,
+        "startChar": 43,
+        "endLine": 357,
+        "endChar": 66
+      },
+      "revId": "58abf442bb2b49afbfdd4f4617328a45b41abe83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
