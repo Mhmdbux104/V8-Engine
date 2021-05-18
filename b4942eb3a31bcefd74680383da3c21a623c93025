@@ -16,6 +16,24 @@
       "message": "Maybe crashes a layout test? https://ci.chromium.org/p/v8/builders/ci/V8%20Blink%20Linux%20Debug/9480",
       "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e5dd71_70e5e4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-05-18T09:24:35Z",
+      "side": 1,
+      "message": "Yes, the CSA assert is failing\n\nhttps://test-results.appspot.com/data/layout_results/V8_Blink_Linux_Debug/9480/blink_web_tests%20%28retry%20shards%20with%20patch%29/layout-test-results/results.html\n\nSTDOUT: #CRASHED - renderer\nSTDOUT: Content-Type: text/plain\nSTDOUT: #EOF\nSTDOUT: #EOF\nSTDERR: abort: CSA_ASSERT failed: Word32Or(IsDebugActive(), Word32BinaryNot(is_active)) [../../v8/src/codegen/code-stub-assembler.cc:14048]\nSTDERR: \nSTDERR: \u003d\u003d\u003d\u003d JS stack trace \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nSTDERR: \nSTDERR:     0: ExitFrame [pc: 0x5e00031af1f]\nSTDERR:     1: StubFrame [pc: 0x5e0000719f9]\nSTDERR:     2: StubFrame [pc: 0x5e000688127]\nSTDERR: Security context: 0x05e008367e31 \u003cString[53]: #http://127.0.0.1:8000052D2C68F5368301CF20FD21FC5A499B\u003e\nSTDERR:     3: /* anonymous */ [0x5e008385189] [/* anonymous */:1] [bytecode\u003d0x5e00838514d offset\u003d4](this\u003d0x05e0082c5c61 \u003cJSGlobal Object\u003e#0#)\nSTDERR:     4: InternalFrame [pc: 0x5e000036bfb]\nSTDERR:     5: EntryFrame [pc: 0x5e000036987]\n\nThat\u0027s a bit surprising to me but maybe this is another source of issues that we are uncovering :)",
+      "parentUuid": "8b757de6_61d1048b",
+      "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
