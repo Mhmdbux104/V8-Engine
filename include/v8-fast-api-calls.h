@@ -199,8 +199,13 @@ class Isolate;
 class CTypeInfo {
  public:
   enum class Type : uint8_t {
+    kInvalid,
     kVoid,
     kBool,
+    kInt8,
+    kUint8,
+    kInt16,
+    kUint16,
     kInt32,
     kUint32,
     kInt64,
@@ -217,20 +222,67 @@ class CTypeInfo {
   // than any valid Type enum.
   static constexpr Type kCallbackOptionsType = Type(255);
 
-  enum class Flags : uint8_t {
+  enum class ArgFlags : uint8_t {
     kNone = 0,
+    kIsSequenceBit = 1 << 1,     // sequence<T>
+    kIsTypedArrayBit = 1 << 2,   // TypedArray of T or any ArrayBufferView if T
+                                 // is void
+    kIsArrayBufferBit = 1 << 3,  // ArrayBuffer
+    kAllowSharedBit = 1 << 4,    // Must be an ArrayBuffer or TypedArray
+    kEnforceRangeBit = 1 << 5,   // T must be integral
+    kClampBit = 1 << 6,          // T must be integral
+    kIsRestrictedBit = 1 << 7,   // T must be float or double
   };
 
-  explicit constexpr CTypeInfo(Type type, Flags flags = Flags::kNone)
+  explicit constexpr CTypeInfo(Type type, ArgFlags flags = ArgFlags::kNone)
       : type_(type), flags_(flags) {}
 
   constexpr Type GetType() const { return type_; }
 
-  constexpr Flags GetFlags() const { return flags_; }
+  constexpr ArgFlags GetFlags() const { return flags_; }
+
+  static bool IsIntegralType(Type type) {
+    return type == Type::kInt8 || type == Type::kUint8 ||
+           type == Type::kInt16 || type == Type::kUint16 ||
+           type == Type::kInt32 || type == Type::kUint32 ||
+           type == Type::kInt64 || type == Type::kUint64;
+  }
+
+  static bool IsFloatingPointType(Type type) {
+    return type == Type::kFloat32 || type == Type::kFloat64;
+  }
 
  private:
   Type type_;
-  Flags flags_;
+  ArgFlags flags_;
+};
+
+template <typename T>
+struct FastApiSequence {
+  const T* data;
+  size_t length;  // length in number of elements
+};
+
+template <typename T>
+struct FastApiTypedArray {
+  T* data;        // should include the typed array offset applied
+  size_t length;  // length in number of elements
+};
+
+// Any TypedArray. It uses kTypedArrayBit with base type void
+// Overloaded args of ArrayBufferView and TypedArray are not supported
+// (for now) because the generic “any” ArrayBufferView doesn’t have its
+// own instance type. It could be supported if we specify that
+// TypedArray<T> always has precedence over the generic ArrayBufferView,
+// but this complicates overload resolution.
+struct FastApiArrayBufferView {
+  void* data;
+  size_t byte_length;
+};
+
+struct FastApiArrayBuffer {
+  void* data;
+  size_t byte_length;
 };
 
 class V8_EXPORT CFunctionInfo {
@@ -407,8 +459,8 @@ struct TypeInfoHelper {
 #define SPECIALIZE_GET_TYPE_INFO_HELPER_FOR(T, Enum)                          \
   template <>                                                                 \
   struct TypeInfoHelper<T> {                                                  \
-    static constexpr CTypeInfo::Flags Flags() {                               \
-      return CTypeInfo::Flags::kNone;                                         \
+    static constexpr CTypeInfo::ArgFlags ArgFlags() {                         \
+      return CTypeInfo::ArgFlags::kNone;                                      \
     }                                                                         \
                                                                               \
     static constexpr CTypeInfo::Type Type() { return CTypeInfo::Type::Enum; } \
@@ -437,30 +489,51 @@ BASIC_C_TYPES(SPECIALIZE_GET_TYPE_INFO_HELPER_FOR)
 
 template <>
 struct TypeInfoHelper<FastApiCallbackOptions&> {
-  static constexpr CTypeInfo::Flags Flags() { return CTypeInfo::Flags::kNone; }
+  static constexpr CTypeInfo::ArgFlags ArgFlags() {
+    return CTypeInfo::ArgFlags::kNone;
+  }
 
   static constexpr CTypeInfo::Type Type() {
     return CTypeInfo::kCallbackOptionsType;
   }
 };
 
-template <typename T, CTypeInfo::Flags... Flags>
+template <typename T, CTypeInfo::ArgFlags... ArgFlags>
 class CTypeInfoBuilder {
  public:
   using BaseType = T;
 
   static constexpr CTypeInfo Build() {
     // Get the flags and merge in any additional flags.
-    uint8_t flags = uint8_t(TypeInfoHelper<T>::Flags());
-    int unused[] = {0, (flags |= uint8_t(Flags), 0)...};
+    uint8_t flags = uint8_t(TypeInfoHelper<T>::ArgFlags());
+    int unused[] = {0, (flags |= uint8_t(ArgFlags), 0)...};
     // With C++17, we could use a "..." fold expression over a parameter pack.
     // Since we're still using C++14, we have to evaluate an OR expresion while
     // constructing an unused list of 0's. This applies the binary operator
-    // for each value in Flags.
+    // for each value in ArgFlags.
     (void)unused;
 
+    if ((flags & uint8_t(CTypeInfo::ArgFlags::kAllowSharedBit))) {
+      if (!(flags & uint8_t(CTypeInfo::ArgFlags::kIsTypedArrayBit)) &&
+          !(flags & uint8_t(CTypeInfo::ArgFlags::kIsArrayBufferBit))) {
+        return CTypeInfo(CTypeInfo::Type::kInvalid);
+      }
+    }
+    if ((flags & uint8_t(CTypeInfo::ArgFlags::kEnforceRangeBit)) &&
+        !CTypeInfo::IsIntegralType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+    if ((flags & uint8_t(CTypeInfo::ArgFlags::kClampBit)) &&
+        !CTypeInfo::IsIntegralType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+    if ((flags & uint8_t(CTypeInfo::ArgFlags::kIsRestrictedBit)) &&
+        !CTypeInfo::IsFloatingPointType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+
     // Return the same type with the merged flags.
-    return CTypeInfo(TypeInfoHelper<T>::Type(), CTypeInfo::Flags(flags));
+    return CTypeInfo(TypeInfoHelper<T>::Type(), CTypeInfo::ArgFlags(flags));
   }
 };
 
@@ -469,18 +542,18 @@ class CFunctionBuilderWithFunction {
  public:
   explicit constexpr CFunctionBuilderWithFunction(const void* fn) : fn_(fn) {}
 
-  template <CTypeInfo::Flags... Flags>
+  template <CTypeInfo::ArgFlags... ArgFlags>
   constexpr auto Ret() {
     return CFunctionBuilderWithFunction<
-        CTypeInfoBuilder<typename RetBuilder::BaseType, Flags...>,
+        CTypeInfoBuilder<typename RetBuilder::BaseType, ArgFlags...>,
         ArgBuilders...>(fn_);
   }
 
-  template <unsigned int N, CTypeInfo::Flags... Flags>
+  template <unsigned int N, CTypeInfo::ArgFlags... ArgFlags>
   constexpr auto Arg() {
     // Return a copy of the builder with the Nth arg builder merged with
-    // template parameter pack Flags.
-    return ArgImpl<N, Flags...>(
+    // template parameter pack ArgFlags.
+    return ArgImpl<N, ArgFlags...>(
         std::make_index_sequence<sizeof...(ArgBuilders)>());
   }
 
@@ -490,35 +563,37 @@ class CFunctionBuilderWithFunction {
   }
 
  private:
-  template <bool Merge, unsigned int N, CTypeInfo::Flags... Flags>
+  template <bool Merge, unsigned int N, CTypeInfo::ArgFlags... ArgFlags>
   struct GetArgBuilder;
 
   // Returns the same ArgBuilder as the one at index N, including its flags.
-  // Flags in the template parameter pack are ignored.
-  template <unsigned int N, CTypeInfo::Flags... Flags>
-  struct GetArgBuilder<false, N, Flags...> {
+  // ArgFlags in the template parameter pack are ignored.
+  template <unsigned int N, CTypeInfo::ArgFlags... ArgFlags>
+  struct GetArgBuilder<false, N, ArgFlags...> {
     using type =
         typename std::tuple_element<N, std::tuple<ArgBuilders...>>::type;
   };
 
   // Returns an ArgBuilder with the same base type as the one at index N,
   // but merges the flags with the flags in the template parameter pack.
-  template <unsigned int N, CTypeInfo::Flags... Flags>
-  struct GetArgBuilder<true, N, Flags...> {
+  template <unsigned int N, CTypeInfo::ArgFlags... ArgFlags>
+  struct GetArgBuilder<true, N, ArgFlags...> {
     using type = CTypeInfoBuilder<
         typename std::tuple_element<N,
                                     std::tuple<ArgBuilders...>>::type::BaseType,
         std::tuple_element<N, std::tuple<ArgBuilders...>>::type::Build()
             .GetFlags(),
-        Flags...>;
+        ArgFlags...>;
   };
 
-  // Return a copy of the CFunctionBuilder, but merges the Flags on ArgBuilder
-  // index N with the new Flags passed in the template parameter pack.
-  template <unsigned int N, CTypeInfo::Flags... Flags, size_t... I>
+  // Return a copy of the CFunctionBuilder, but merges the ArgFlags on
+  // ArgBuilder index N with the new ArgFlags passed in the template parameter
+  // pack.
+  template <unsigned int N, CTypeInfo::ArgFlags... ArgFlags, size_t... I>
   constexpr auto ArgImpl(std::index_sequence<I...>) {
     return CFunctionBuilderWithFunction<
-        RetBuilder, typename GetArgBuilder<N == I, I, Flags...>::type...>(fn_);
+        RetBuilder, typename GetArgBuilder<N == I, I, ArgFlags...>::type...>(
+        fn_);
   }
 
   const void* fn_;
