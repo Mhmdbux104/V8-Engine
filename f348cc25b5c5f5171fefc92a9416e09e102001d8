@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269b334c_df6d12aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-18T13:54:30Z",
+      "side": 1,
+      "message": "ptal\n\n(pthier, do you want to be on the watchlist?)",
+      "revId": "f348cc25b5c5f5171fefc92a9416e09e102001d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
