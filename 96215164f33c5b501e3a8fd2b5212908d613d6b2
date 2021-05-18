@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f03cf4_1d485743",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T12:14:06Z",
+      "side": 1,
+      "message": "Please briefly describe how this changed (I found the old explanation non-trivial too). What are we setting target_native_context_ to before/after serialization?",
+      "revId": "96215164f33c5b501e3a8fd2b5212908d613d6b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
