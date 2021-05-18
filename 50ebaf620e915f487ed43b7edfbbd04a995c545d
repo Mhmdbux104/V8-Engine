@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95cad720_7f6d9e31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T11:23:09Z",
+      "side": 1,
+      "message": "PTAL - I added a new (very verbose) flag, off by default, that enables the IsPendingAllocation check. This should let us land followups, and hopefully enable the check by default soon.",
+      "revId": "50ebaf620e915f487ed43b7edfbbd04a995c545d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
