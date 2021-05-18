@@ -1796,17 +1796,6 @@ struct EffectControlLinearizationPhase {
 
   void Run(PipelineData* data, Zone* temp_zone) {
     {
-      // The scheduler requires the graphs to be trimmed, so trim now.
-      // TODO(jarin) Remove the trimming once the scheduler can handle untrimmed
-      // graphs.
-      GraphTrimmer trimmer(temp_zone, data->graph());
-      NodeVector roots(temp_zone);
-      data->jsgraph()->GetCachedNodes(&roots);
-      {
-        UnparkedScopeIfNeeded scope(data->broker(), FLAG_trace_turbo_trimming);
-        trimmer.TrimGraph(roots.begin(), roots.end());
-      }
-
       // Schedule the graph without node splitting so that we can
       // fix the effect and control flow for nodes with low-level side
       // effects (such as changing representation to tagged or
