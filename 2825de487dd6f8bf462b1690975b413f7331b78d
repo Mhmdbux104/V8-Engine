@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e178c8ad_92a7ef8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T08:42:43Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4030a905_db14133c",
@@ -36,6 +53,53 @@
         "startChar": 35,
         "endLine": 283,
         "endChar": 40
+      },
+      "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df4c205e_97200be6",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T08:42:43Z",
+      "side": 1,
+      "message": "That\u0027s pretty much what I expected.\nWhat we should decide on is when and how we enable it by default.\nI would like to have it enabled now on our bot so that we can detect any fallout.\nEnabling by default would imo have to wait until after we ship the library.",
+      "parentUuid": "4030a905_db14133c",
+      "range": {
+        "startLine": 283,
+        "startChar": 35,
+        "endLine": 283,
+        "endChar": 40
+      },
+      "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e544dc31_35429998",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-18T08:42:43Z",
+      "side": 1,
+      "message": "I would pass |expected_marked_bytes| to the verifier on creation and DCHECK internally in the verifier when it is finished verifying or destroyed. wdyt?",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 34
       },
       "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
