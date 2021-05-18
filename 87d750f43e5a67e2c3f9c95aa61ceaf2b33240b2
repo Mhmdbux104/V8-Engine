@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7804b9d_0a5154e9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "You need to set new_argument_count on this path as well.",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9038f30d_7dd491c5",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "Nice! Let\u0027s also add one where the array prototype has an element 1. (Please put that in a separate file since it invalidates the protector if everything works as expected.)",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af987211_74c589d2",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "Please test that next time it stays optimized.",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075500a6_36a1e488",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "assertUnoptimized?",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6f0ae1_cf782f8c",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "nit: FixedDoubleArray",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d164e6_09473f86",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-18T12:54:43Z",
+      "side": 1,
+      "message": "assertUnoptimized + test that next time it stays optimized",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
