@@ -34,6 +34,24 @@
       "parentUuid": "8b757de6_61d1048b",
       "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c7e5f3d_3adcab36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-05-18T09:28:28Z",
+      "side": 1,
+      "message": "Indeed! The issue is that the layout test runs debugEvaluate without enabling debugging first. Is that supported behavior?\n\nIf yes, I need to replace the CSA_ASSERT with a proper check.\nIf no, besides updating the test we should probable throw a higherlevel error in the CDP agent.",
+      "parentUuid": "c0e5dd71_70e5e4fa",
+      "revId": "b4942eb3a31bcefd74680383da3c21a623c93025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
