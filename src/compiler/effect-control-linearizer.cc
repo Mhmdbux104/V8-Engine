@@ -4962,10 +4962,20 @@ void EffectControlLinearizer::LowerStoreMessage(Node* node) {
 namespace {
 MachineType MachineTypeFor(CTypeInfo::Type type) {
   switch (type) {
+    case CTypeInfo::Type::kInvalid:
+      UNREACHABLE();
     case CTypeInfo::Type::kVoid:
       return MachineType::AnyTagged();
     case CTypeInfo::Type::kBool:
       return MachineType::Bool();
+    case CTypeInfo::Type::kInt8:
+      return MachineType::Int8();
+    case CTypeInfo::Type::kUint8:
+      return MachineType::Uint8();
+    case CTypeInfo::Type::kInt16:
+      return MachineType::Int16();
+    case CTypeInfo::Type::kUint16:
+      return MachineType::Uint16();
     case CTypeInfo::Type::kInt32:
       return MachineType::Int32();
     case CTypeInfo::Type::kUint32:
@@ -5119,6 +5129,11 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
       fast_call_result = ChangeFloat64ToTagged(
           c_call_result, CheckForMinusZeroMode::kCheckForMinusZero);
       break;
+    case CTypeInfo::Type::kInvalid:
+    case CTypeInfo::Type::kInt8:
+    case CTypeInfo::Type::kUint8:
+    case CTypeInfo::Type::kInt16:
+    case CTypeInfo::Type::kUint16:
     case CTypeInfo::Type::kV8Value:
     case CTypeInfo::Type::kApiObject:
       UNREACHABLE();

@@ -1789,7 +1789,12 @@ class RepresentationSelector {
   UseInfo UseInfoForFastApiCallArgument(CTypeInfo::Type type,
                                         FeedbackSource const& feedback) {
     switch (type) {
+      case CTypeInfo::Type::kInvalid:
       case CTypeInfo::Type::kVoid:
+      case CTypeInfo::Type::kInt8:
+      case CTypeInfo::Type::kUint8:
+      case CTypeInfo::Type::kInt16:
+      case CTypeInfo::Type::kUint16:
         UNREACHABLE();
       case CTypeInfo::Type::kBool:
         return UseInfo::Bool();
