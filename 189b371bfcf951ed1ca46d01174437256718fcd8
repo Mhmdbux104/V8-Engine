@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea69706_364e9ece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-18T11:11:45Z",
+      "side": 1,
+      "message": "PTAL. This is meant as mitigation. I\u0027m not really happy about general timeout extensions.",
+      "revId": "189b371bfcf951ed1ca46d01174437256718fcd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
