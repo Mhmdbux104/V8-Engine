@@ -12,6 +12,7 @@ from functools import reduce
 import datetime
 import json
 import os
+import subprocess
 import sys
 import tempfile
 
@@ -284,6 +285,9 @@ class StandardTestRunner(base_runner.BaseTestRunner):
 
   def _do_execute(self, tests, args, options):
     jobs = options.j
+
+    print('>>> Process list')
+    subprocess.call('ps -aux', shell=True)
 
     print('>>> Running with test processors')
     loader = LoadProc(tests)
