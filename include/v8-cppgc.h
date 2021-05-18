@@ -13,6 +13,7 @@
 #include "cppgc/custom-space.h"
 #include "cppgc/heap-statistics.h"
 #include "cppgc/internal/write-barrier.h"
+#include "cppgc/metric-recorder.h"
 #include "cppgc/visitor.h"
 #include "v8-internal.h"  // NOLINT(build/include_directory)
 #include "v8.h"           // NOLINT(build/include_directory)
@@ -80,6 +81,7 @@ struct V8_EXPORT CppHeapCreateParams {
 
   std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces;
   WrapperDescriptor wrapper_descriptor;
+  std::shared_ptr<cppgc::MetricRecorder> metric_recorder = nullptr;
 };
 
 /**
