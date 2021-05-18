@@ -98,7 +98,9 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   bool free_on_destruct() const { return free_on_destruct_; }
 
   bool ResizeInPlace(Isolate* isolate, size_t new_byte_length,
-                     size_t new_committed_length, bool allow_shrinking);
+                     size_t new_committed_length);
+  bool GrowInPlace(Isolate* isolate, size_t new_byte_length,
+                   size_t new_committed_length);
 
   // Wrapper around ArrayBuffer::Allocator::Reallocate.
   bool Reallocate(Isolate* isolate, size_t new_byte_length);
