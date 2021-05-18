@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b47f2ac_21e3a759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T07:24:55Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4030a905_db14133c",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-18T07:24:55Z",
+      "side": 1,
+      "message": "wdyt?\n\nThis is new, so it could have some (otherwise benign) fallout that blocks a launch.\n\n(If we gate it now, I will add a TODO and bug to remove it asap.)",
+      "range": {
+        "startLine": 283,
+        "startChar": 35,
+        "endLine": 283,
+        "endChar": 40
+      },
+      "revId": "2825de487dd6f8bf462b1690975b413f7331b78d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
