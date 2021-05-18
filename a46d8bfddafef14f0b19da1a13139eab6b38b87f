@@ -33,6 +33,24 @@
       "message": "The comment in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/pipeline.cc;l\u003d1799;drc\u003d6531e02635a3f00784aacad5c641cd16532657e5 suggests that the scheduler relies on its input being trimmed. Do you think this is not true anymore or does it not affect TP for other reasons?",
       "revId": "a46d8bfddafef14f0b19da1a13139eab6b38b87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289f7f39_40f29dd4",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3418,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-18T13:31:20Z",
+      "side": 1,
+      "message": "I ran a test removing the early/late trimming and removing the trimming before scheduling you point to above, and I don\u0027t see any test failures running the mjsunit test suite with TurboFan. I don\u0027t think the scheduler relies on this any longer - happy to remove the scheduler specific trimming in a followup, and possibly early/late trimming entirely for TF if you think it would be a good idea.",
+      "parentUuid": "007920d7_afd9d359",
+      "revId": "a46d8bfddafef14f0b19da1a13139eab6b38b87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
