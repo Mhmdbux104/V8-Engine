@@ -2508,6 +2508,8 @@ Node* EffectControlLinearizer::LowerCheckedUint32Bounds(Node* node,
                        params.check_parameters().feedback(), check, frame_state,
                        IsSafetyCheck::kCriticalSafetyCheck);
   } else {
+#if 0
+    // TODO(saelo) only disable for accesses into TypedArrays...
     auto if_abort = __ MakeDeferredLabel();
     auto done = __ MakeLabel();
 
@@ -2517,6 +2519,7 @@ Node* EffectControlLinearizer::LowerCheckedUint32Bounds(Node* node,
     __ Unreachable(&done);
 
     __ Bind(&done);
+#endif
   }
 
   return index;
