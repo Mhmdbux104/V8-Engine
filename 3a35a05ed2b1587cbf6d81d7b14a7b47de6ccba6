@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a01322_9a5ee314",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-18T20:29:49Z",
+      "side": 1,
+      "message": "Nice! LGTM with nits.",
+      "revId": "3a35a05ed2b1587cbf6d81d7b14a7b47de6ccba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b596f83_9fe2e431",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-18T20:29:49Z",
+      "side": 1,
+      "message": "type0",
+      "range": {
+        "startLine": 483,
+        "startChar": 58,
+        "endLine": 483,
+        "endChar": 59
+      },
+      "revId": "3a35a05ed2b1587cbf6d81d7b14a7b47de6ccba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c7d89c_817d5acf",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-18T20:29:49Z",
+      "side": 1,
+      "message": "type1",
+      "range": {
+        "startLine": 485,
+        "startChar": 71,
+        "endLine": 485,
+        "endChar": 72
+      },
+      "revId": "3a35a05ed2b1587cbf6d81d7b14a7b47de6ccba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5871ef_575941cb",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-18T20:29:49Z",
+      "side": 1,
+      "message": "null_value",
+      "range": {
+        "startLine": 487,
+        "startChar": 16,
+        "endLine": 487,
+        "endChar": 18
+      },
+      "revId": "3a35a05ed2b1587cbf6d81d7b14a7b47de6ccba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af325396_a7057ac8",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4456,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-18T20:29:49Z",
+      "side": 1,
+      "message": "nit: looks like you inlined this elsewhere and forgot one occurrence?",
+      "range": {
+        "startLine": 4456,
+        "startChar": 15,
+        "endLine": 4456,
+        "endChar": 19
+      },
+      "revId": "3a35a05ed2b1587cbf6d81d7b14a7b47de6ccba6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
