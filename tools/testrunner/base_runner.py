@@ -284,6 +284,11 @@ class BaseTestRunner(object):
         # this less cryptic by printing it ourselves.
         print(' '.join(sys.argv))
 
+        print('List of processes:')
+        for pid, cmd in util.list_processes_linux():
+          # Show command with pid, but other process info cut off.
+          print('pid: %d cmd: %s' % (pid, cmd))
+
         # Kill stray processes from previous tasks on swarming.
         util.kill_processes_linux()
 
