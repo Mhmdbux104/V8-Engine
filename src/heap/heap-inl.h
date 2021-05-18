@@ -11,6 +11,7 @@
 // Avoid including anything but `heap.h` from `src/heap` where possible.
 #include "src/base/atomic-utils.h"
 #include "src/base/atomicops.h"
+#include "src/base/platform/mutex.h"
 #include "src/base/platform/platform.h"
 #include "src/base/sanitizer/msan.h"
 #include "src/common/assert-scope.h"
@@ -24,6 +25,7 @@
 #include "src/heap/memory-chunk.h"
 #include "src/heap/new-spaces-inl.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/spaces-inl.h"
 #include "src/heap/third-party/heap-api.h"
@@ -583,6 +585,11 @@ void Heap::UpdateAllocationSite(Map map, HeapObject object,
 }
 
 bool Heap::IsPendingAllocation(HeapObject object) {
+  if (ReadOnlyHeap::Contains(object)) return false;
+
+  // Prevents concurrent modification by main thread
+  base::SharedMutexGuard<base::kShared> guard(&pending_allocation_mutex_);
+
   // TODO(ulan): Optimize this function to perform 3 loads at most.
   Address addr = object.address();
   Address top, limit;
