@@ -16,6 +16,24 @@
       "message": "Isn\u0027t there a MakeRefAssumeMemoryFence that takes a raw Object?",
       "revId": "dab77b4cfd39850222185b1e23066b6cdd9a9d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29de4f74_96d18375",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-18T13:30:15Z",
+      "side": 1,
+      "message": "Yep but we don\u0027t have a raw object here - do you mean to dereference the return value of GetConstantForIndexOperand?",
+      "parentUuid": "5f1e0b34_b54b84df",
+      "revId": "dab77b4cfd39850222185b1e23066b6cdd9a9d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
