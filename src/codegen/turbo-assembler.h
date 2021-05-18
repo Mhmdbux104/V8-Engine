@@ -131,6 +131,12 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
     RecordComment(str.str().c_str());
   }
 
+  enum class RecordWriteCallMode { kDefault, kWasm };
+  void CallRecordWriteStub(
+      Register object, Register address,
+      RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
+      RecordWriteCallMode mode = RecordWriteCallMode::kDefault);
+
  protected:
   Isolate* const isolate_ = nullptr;
 

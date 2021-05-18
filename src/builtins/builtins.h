@@ -82,6 +82,7 @@ class Builtins {
 
   static BytecodeOffset GetContinuationBytecodeOffset(Name name);
   static Name GetBuiltinFromBytecodeOffset(BytecodeOffset);
+  static Name GetRecordWriteStub(RememberedSetAction, SaveFPRegsMode);
 
   // Convenience wrappers.
   Handle<Code> CallFunction(ConvertReceiverMode = ConvertReceiverMode::kAny);

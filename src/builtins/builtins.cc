@@ -102,6 +102,27 @@ Builtins::Name Builtins::GetBuiltinFromBytecodeOffset(BytecodeOffset id) {
   return static_cast<Name>(builtin_index);
 }
 
+Builtins::Name Builtins::GetRecordWriteStub(
+    RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
+  switch (remembered_set_action) {
+    case RememberedSetAction::kEmit:
+      switch (fp_mode) {
+        case SaveFPRegsMode::kIgnore:
+          return Builtins::kRecordWriteEmitRememberedSetIgnoreFP;
+        case SaveFPRegsMode::kSave:
+          return Builtins::kRecordWriteEmitRememberedSetSaveFP;
+      }
+    case RememberedSetAction::kOmit:
+      switch (fp_mode) {
+        case SaveFPRegsMode::kIgnore:
+          return Builtins::kRecordWriteOmitRememberedSetIgnoreFP;
+        case SaveFPRegsMode::kSave:
+          return Builtins::kRecordWriteOmitRememberedSetSaveFP;
+      }
+  }
+  UNREACHABLE();
+}
+
 void Builtins::TearDown() { initialized_ = false; }
 
 const char* Builtins::Lookup(Address pc) {
