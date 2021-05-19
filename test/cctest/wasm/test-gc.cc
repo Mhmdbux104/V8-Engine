@@ -470,6 +470,7 @@ WASM_COMPILED_EXEC_TEST(BrOnCastFail) {
 
   //  local_0 = value;
   //  if (!(local_0 instanceof type0)) goto block1;
+  //
   //  return static_cast<type0>(local_0).field_0;
   // block1:
   //  if (local_0 == nullptr) goto block2;
