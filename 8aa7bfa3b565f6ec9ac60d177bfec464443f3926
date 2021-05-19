@@ -60,6 +60,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3364785d_399737d7",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-19T09:36:40Z",
+      "side": 1,
+      "message": "+1 for Builtin\n\nAnd please add operator\u003c(Builtin,Builtin) and operator++(Builtin\u0026) to minify churn in the loops over builtins.",
+      "parentUuid": "f0d96f0d_dec5cd84",
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a1b260_94cd36c1",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-19T09:36:40Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "2f650639_826164f6",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54021958_830d65a0",
         "filename": "src/builtins/builtins.h",
         "patchSetId": 2
