@@ -16,6 +16,41 @@
       "message": "Hi Toon. \n\nI\u0027m working on the refactor that we talked about on the `const` REPL mode CL. I moved the LookupResult struct to the v8::internal namespace outside any class, so it is available to both ScopeInfo and ScriptContextTable. Another option would be to move it to the FixedArray class, if we don\u0027t want it global in the namespace. Could you take a look at it?",
       "revId": "c25dd59c1c18be753087c45545c8890c20744d1d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d70b7e73_86de035e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-19T08:20:51Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "c25dd59c1c18be753087c45545c8890c20744d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9692c5_3343a8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-19T08:20:51Z",
+      "side": 1,
+      "message": "Thanks Luis! This seems much nicer.\n\nAs for VariableLookupResult / LookupResult, I think it would be better to just directly use the global VariableLookupResult everywhere rather than the additional typedefs; to me it seems more confusing than helpful. I don\u0027t have an issue with the global struct. Currently you even mix VariableLookupResult* in a declaration somewhere with LookupResult* in an implementation; that seems worse to me.",
+      "parentUuid": "3c28e52f_40fe08f3",
+      "revId": "c25dd59c1c18be753087c45545c8890c20744d1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
