@@ -240,6 +240,24 @@
       "parentUuid": "c863f6c9_aba23f19",
       "revId": "63816658351235442039cfcfde9caf592599366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a69262e5_f3737bf7",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-05-19T19:02:10Z",
+      "side": 1,
+      "message": "it can be done if we compute the flags differently.\n\n  template \u003ctypename... Rest\u003e\n  static constexpr CTypeInfo::Flags mergeFlags(CTypeInfo::Flags flags, Rest... rest) {\n    return CTypeInfo::Flags(uint8_t(flags) | uint8_t(mergeFlags(rest...)));\n  }\n\n  static constexpr CTypeInfo::Flags mergeFlags() {\n    return CTypeInfo::Flags(0);\n  }\n\n  static constexpr CTypeInfo Build() {\n    constexpr CTypeInfo::Flags kFlags \u003d mergeFlags(TypeInfoHelper\u003cT\u003e::Flags(), Flags...);\n\n    // Obviously not what we want, but changing this condition will make it compile / not compile\n    static_assert((uint8_t(kFlags) \u0026 1) !\u003d 0, \"\");\n\n    // Return the same type with the merged flags.\n    return CTypeInfo(TypeInfoHelper\u003cT\u003e::Type(), kFlags);\n  }",
+      "parentUuid": "8a33de44_550606ae",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
