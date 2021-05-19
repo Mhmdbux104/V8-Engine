@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847e3ad9_6d156dbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-19T09:29:26Z",
+      "side": 1,
+      "message": "Adding myself to reviewer, I agree this could use some improvement but let\u0027s agree on what we want first :)",
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f650639_826164f6",
@@ -20,6 +37,23 @@
         "endLine": 39,
         "endChar": 17
       },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0d96f0d_dec5cd84",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-19T09:29:26Z",
+      "side": 1,
+      "message": "Since this is used fairly frequently, wdyt about calling this \u0027Builtin\u0027? A bit shorter and nicer to read imo (\u0027Builtin::kIllegal\u0027 vs. \u0027BuiltinIndex::kIllegal\u0027).\n\nOr alternatively, to avoid all the churn, why not keep the enum solution (-\u003e Builtins::kIllegal) and only change all param/return types from int to Builtins::Name?",
       "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
