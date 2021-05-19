@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d01a8e_f1edcf76",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 4005,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "You are right, I forgot the case:\n\n    const args \u003d [];\n    foo(x, y, z, ...args);\n\nAdded a test for this.",
+      "parentUuid": "b7804b9d_0a5154e9",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9038f30d_7dd491c5",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-18T12:54:43Z",
       "side": 1,
       "message": "Nice! Let\u0027s also add one where the array prototype has an element 1. (Please put that in a separate file since it invalidates the protector if everything works as expected.)",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f66e771_41f9f979",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "I had to ask Seth what you meant here... :-) But it\u0027s now done.",
+      "parentUuid": "9038f30d_7dd491c5",
       "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8198e197_862b33fd",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af987211_74c589d2",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "075500a6_36a1e488",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-18T12:54:43Z",
       "side": 1,
       "message": "assertUnoptimized?",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbf0b48_a4f8214b",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "075500a6_36a1e488",
       "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4052d6_4f9301e7",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb6f0ae1_cf782f8c",
+      "range": {
+        "startLine": 152,
+        "startChar": 13,
+        "endLine": 152,
+        "endChar": 30
+      },
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9d164e6_09473f86",
@@ -105,6 +201,24 @@
       "writtenOn": "2021-05-18T12:54:43Z",
       "side": 1,
       "message": "assertUnoptimized + test that next time it stays optimized",
+      "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82e79ce_840e252b",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 26
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T00:05:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9d164e6_09473f86",
       "revId": "87d750f43e5a67e2c3f9c95aa61ceaf2b33240b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
