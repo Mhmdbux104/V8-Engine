@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d51d25_b5313e32",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1119,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-19T06:33:38Z",
+      "side": 1,
+      "message": "Alright, that should be fine with the current approach then.",
+      "parentUuid": "026abc36_c23c8c47",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f333bd95_9c574147",
@@ -107,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28c62496_f8a4e57e",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1129,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-19T06:33:38Z",
+      "side": 1,
+      "message": "Yes, let\u0027s be consistent here and always return JSFunctions. If that turns out to be a performance problem we can add some laziness via the interceptor/debug proxy indirection that we use in other places.",
+      "parentUuid": "b7d219d6_cef23820",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7dd231b_23cae886",
         "filename": "src/debug/debug-wasm-objects.cc",
         "patchSetId": 1
@@ -136,6 +172,24 @@
       "side": 1,
       "message": "Indeed, [[Entries]] shows [[Prototype]] right now. How can I set the prototype to `null`?",
       "parentUuid": "a7dd231b_23cae886",
+      "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c6037c2_05bae0a2",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1145,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-19T06:33:38Z",
+      "side": 1,
+      "message": "`JSObject::SetPrototype()` should do the trick.",
+      "parentUuid": "ba5631c6_b5e92651",
       "revId": "a2c6a6f0460711097835692b1e0ff38d2dc95bf3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
