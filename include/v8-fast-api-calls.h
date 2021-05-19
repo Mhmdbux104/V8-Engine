@@ -199,8 +199,13 @@ class Isolate;
 class CTypeInfo {
  public:
   enum class Type : uint8_t {
+    kInvalid,
     kVoid,
     kBool,
+    kInt8,
+    kUint8,
+    kInt16,
+    kUint16,
     kInt32,
     kUint32,
     kInt64,
@@ -219,6 +224,14 @@ class CTypeInfo {
 
   enum class Flags : uint8_t {
     kNone = 0,
+    kIsSequenceBit = 1 << 0,     // sequence<T>
+    kIsTypedArrayBit = 1 << 1,   // TypedArray of T or any ArrayBufferView if T
+                                 // is void
+    kIsArrayBufferBit = 1 << 2,  // ArrayBuffer
+    kAllowSharedBit = 1 << 3,    // Must be an ArrayBuffer or TypedArray
+    kEnforceRangeBit = 1 << 4,   // T must be integral
+    kClampBit = 1 << 5,          // T must be integral
+    kIsRestrictedBit = 1 << 6,   // T must be float or double
   };
 
   explicit constexpr CTypeInfo(Type type, Flags flags = Flags::kNone)
@@ -228,9 +241,48 @@ class CTypeInfo {
 
   constexpr Flags GetFlags() const { return flags_; }
 
+  static bool IsIntegralType(Type type) {
+    return type == Type::kInt8 || type == Type::kUint8 ||
+           type == Type::kInt16 || type == Type::kUint16 ||
+           type == Type::kInt32 || type == Type::kUint32 ||
+           type == Type::kInt64 || type == Type::kUint64;
+  }
+
+  static bool IsFloatingPointType(Type type) {
+    return type == Type::kFloat32 || type == Type::kFloat64;
+  }
+
  private:
   Type type_;
   Flags flags_;
+};
+
+template <typename T>
+struct FastApiSequence {
+  const T* data;
+  size_t length;  // length in number of elements
+};
+
+template <typename T>
+struct FastApiTypedArray {
+  T* data;        // should include the typed array offset applied
+  size_t length;  // length in number of elements
+};
+
+// Any TypedArray. It uses kTypedArrayBit with base type void
+// Overloaded args of ArrayBufferView and TypedArray are not supported
+// (for now) because the generic “any” ArrayBufferView doesn’t have its
+// own instance type. It could be supported if we specify that
+// TypedArray<T> always has precedence over the generic ArrayBufferView,
+// but this complicates overload resolution.
+struct FastApiArrayBufferView {
+  void* data;
+  size_t byte_length;
+};
+
+struct FastApiArrayBuffer {
+  void* data;
+  size_t byte_length;
 };
 
 class V8_EXPORT CFunctionInfo {
@@ -459,6 +511,25 @@ class CTypeInfoBuilder {
     // for each value in Flags.
     (void)unused;
 
+    if ((flags & uint8_t(CTypeInfo::Flags::kAllowSharedBit))) {
+      if (!(flags & uint8_t(CTypeInfo::Flags::kIsTypedArrayBit)) &&
+          !(flags & uint8_t(CTypeInfo::Flags::kIsArrayBufferBit))) {
+        return CTypeInfo(CTypeInfo::Type::kInvalid);
+      }
+    }
+    if ((flags & uint8_t(CTypeInfo::Flags::kEnforceRangeBit)) &&
+        !CTypeInfo::IsIntegralType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+    if ((flags & uint8_t(CTypeInfo::Flags::kClampBit)) &&
+        !CTypeInfo::IsIntegralType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+    if ((flags & uint8_t(CTypeInfo::Flags::kIsRestrictedBit)) &&
+        !CTypeInfo::IsFloatingPointType(TypeInfoHelper<T>::Type())) {
+      return CTypeInfo(CTypeInfo::Type::kInvalid);
+    }
+
     // Return the same type with the merged flags.
     return CTypeInfo(TypeInfoHelper<T>::Type(), CTypeInfo::Flags(flags));
   }
@@ -513,8 +584,9 @@ class CFunctionBuilderWithFunction {
         Flags...>;
   };
 
-  // Return a copy of the CFunctionBuilder, but merges the Flags on ArgBuilder
-  // index N with the new Flags passed in the template parameter pack.
+  // Return a copy of the CFunctionBuilder, but merges the Flags on
+  // ArgBuilder index N with the new Flags passed in the template parameter
+  // pack.
   template <unsigned int N, CTypeInfo::Flags... Flags, size_t... I>
   constexpr auto ArgImpl(std::index_sequence<I...>) {
     return CFunctionBuilderWithFunction<
