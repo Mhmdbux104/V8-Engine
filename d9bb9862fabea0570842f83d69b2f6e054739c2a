@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6659ebb9_694e3736",
+        "filename": "src/torque/cpp-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-19T16:19:20Z",
+      "side": 1,
+      "message": "Sounds good to me that PrintDefinition(stream, {}) would print an empty function body. Thanks for the explanation!",
+      "parentUuid": "7651508c_3e5fce36",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccd6b8b5_ae10c680",
@@ -247,6 +265,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94515c6f_3e916c45",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-19T16:19:20Z",
+      "side": 1,
+      "message": "Oh... yeah, that\u0027s strange. I got MSVC to compile on [1] by instead writing:\n\n  using namespace std::string_literals;\n\nThis is a little less ideal, since we have to \"using\" the whole namespace instead of just the desired operator, but I don\u0027t know what else to do.\n\n[1] https://godbolt.org/z/xTvorMccv",
+      "parentUuid": "f63acb43_3ac13270",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02f2011f_c59b350a",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -282,6 +318,30 @@
       "side": 1,
       "message": "This is indeed something that requires some thoughts. Currently, Print[Declaration|Definition] immediately print to the stream, however, I was considering caching these builders and only print at the very end, so that we can do additional things (like printing includes first once we know all of them, do some formatting of the classes/files, like sorting functions by name and such, ...). In this case references might be dangling if capturing local variables. That was the reason I switched to copy capture mid way.\n\nBut I\u0027ll agree that it should be consistent, so for now, I\u0027ll change this to \u0026 until we are actually considering caching the builders.",
       "parentUuid": "02f2011f_c59b350a",
+      "range": {
+        "startLine": 3975,
+        "startChar": 30,
+        "endLine": 3975,
+        "endChar": 31
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfadbbc_5bf63c64",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-19T16:19:20Z",
+      "side": 1,
+      "message": "Oh, interesting idea! Another possibility would be to print the function body immediately to a stringstream, and then combine those stringstreams into the final file at the end. It might take more temporary memory, but might also avoid any late-execution surprises with these callbacks.",
+      "parentUuid": "bff3b74d_2efc1e38",
       "range": {
         "startLine": 3975,
         "startChar": 30,
