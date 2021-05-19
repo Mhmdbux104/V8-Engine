@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d53b72aa_0f72aa8f",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-19T13:10:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99fb4264_53560165",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "0e910d2c86cf2a5cd844e4a21e206059d214f912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6939f7cd_388bb9e0",
