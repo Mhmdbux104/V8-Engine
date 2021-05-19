@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5bdb38_161abccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-19T12:07:31Z",
+      "side": 1,
+      "message": "Drive-by comment: you may be able to revive this if you allow one more bit for each field. IIRC, some versions of some compilers (not sure which) always treat bit fields as signed, so you have to allow one more bit (e.g. 2 bits for a bool field).\n(Saving that extra bit is a reason why historically we\u0027ve often preferred to use our own `BitField` implementation for packing fields in classes, rather than relying on standard C++ bit field packing.)",
+      "revId": "f637515078d63b3261f3334c6e90ceda4f0b4e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
