@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b008f35a_17745bb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "let\u0027s split this off into a separate project; adding a pointer to Variable nodes is actually very expensive memory-wise because we have a _lot_ of them, so we\u0027d want to evaluate that separately.\n\nConversely, opportunistic inlining of constant Smi variables seems like it could benefit elsewhere, maybe we could even elide the variable entirely, so we shouldn\u0027t restrict it to just an optimisation on switch statements.",
+      "range": {
+        "startLine": 18,
+        "startChar": 59,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "808a6d71_14f21ac7",
@@ -14,6 +37,299 @@
       "writtenOn": "2021-05-19T04:13:10Z",
       "side": 1,
       "message": "Hi,\n\nHere is my patch to add jump-table optimization to switch statements (discussion referenced from https://groups.google.com/g/v8-dev/c/-HrR-PkXI04/m/wo0J0r8mAQAJ). \n\nThank you so much in advance!\n\n",
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe496b3_f5fe8d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "Thanks, this looks like a good first pass! A couple of overall design comments. Have you done any profiling with this?",
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a5f539_117b7b86",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "typically our pattern here would be to take a mutable `Smi*` as an output parameter, and simply return a bool. Alternatively, you could return a `Maybe\u003cSmi\u003e`.",
+      "range": {
+        "startLine": 1806,
+        "startChar": 28,
+        "endLine": 1806,
+        "endChar": 39
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c52a580_a5e8a2e3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "is this number a gut feeling or something derived by experiment? Either way, it\u0027s probably worthwhile making it a flag.",
+      "range": {
+        "startLine": 1829,
+        "startChar": 29,
+        "endLine": 1829,
+        "endChar": 30
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fe542b_7e8b526b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1838,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "you could combine this set and the info vector by making this an int-to-int map instead (from clause index to case value). It\u0027s not clear to me though if it\u0027s worth collecting this information during this pass, or rather just calculating the min/max in this method and recalculating the case value in the clause loop in VisitSwitchStatement",
+      "range": {
+        "startLine": 1838,
+        "startChar": 57,
+        "endLine": 1838,
+        "endChar": 70
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdaf3ec1_43f99bb8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "Good question, my gut feeling would be that this is worth it for anything over 2 cases.",
+      "range": {
+        "startLine": 1841,
+        "startChar": 30,
+        "endLine": 1841,
+        "endChar": 57
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e12a6ba_93defef9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1873,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "I would just make these separate ints rather than trying to encode them into the case value vector.",
+      "range": {
+        "startLine": 1872,
+        "startChar": 0,
+        "endLine": 1873,
+        "endChar": 27
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d8afbb0_cac812af",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "you could just emit the default clause here, they don\u0027t have to be emitted in order and is saves you a jump.",
+      "range": {
+        "startLine": 1907,
+        "startChar": 19,
+        "endLine": 1907,
+        "endChar": 32
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e1dd0a_bdf80ae4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1914,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "but, it\u0027s not guaranteed to occur -- if there\u0027s no default case, then you don\u0027t generate jumps for the non-covered cases. You probably want to have this loop in the DEFAULT_NOT_FOUND case too.",
+      "range": {
+        "startLine": 1914,
+        "startChar": 8,
+        "endLine": 1914,
+        "endChar": 40
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6310d9c4_be29d346",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "I wonder if the above could be merged with this SwitchBuilder here. It might still be worthwhile having the jump table for fixed Smi cases even if there\u0027s non-Smi cases too (after the Smi ones, at least, since case expressions have to be evaluated in order). Then you\u0027d effectively first have a jump table for the Smi cases (if present), followed by the if-chain in the fallthrough path.",
+      "range": {
+        "startLine": 1924,
+        "startChar": 4,
+        "endLine": 1924,
+        "endChar": 8
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f7f3d9_b426dd92",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "I\u0027m not sure you need this class at all to be honest, a BreakableControlFlowBuilder seems like it would be enough.",
+      "range": {
+        "startLine": 183,
+        "startChar": 24,
+        "endLine": 183,
+        "endChar": 37
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610925f5_8fb467a0",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "you should check for clause \u003d\u003d nullptr here (if you keep this method).",
+      "range": {
+        "startLine": 200,
+        "startChar": 8,
+        "endLine": 200,
+        "endChar": 31
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33db8eba_115323dd",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "is this used?",
+      "range": {
+        "startLine": 210,
+        "startChar": 7,
+        "endLine": 210,
+        "endChar": 24
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f8f971_4c2533b1",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2272,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T10:18:34Z",
+      "side": 1,
+      "message": "this does quite a bit of unnecessary work (multiple Smi checks, untagging/retagging things that are already Smis). What you\u0027d want to do is something more similar to TryFloat64ToSmi, something like\n\n    TVARIABLE(Int32T, acc_int32);\n    Label fall_through(this), is_not_smi(this), have_int32(this);\n    \n    GotoIfNot(TaggedIsSmi(acc), \u0026is_not_smi);\n    acc_int32 \u003d SmiUntag(CAST(acc));\n    Goto(\u0026have_int32);\n\n    BIND(\u0026is_not_smi);\n    GotoIfNot(IsHeapNumber(CAST(acc)), \u0026fall_through);\n    TNode\u003cFloat64T\u003e value \u003d LoadHeapNumberValue(CAST(acc));\n    TNode\u003cInt32T\u003e value32 \u003d RoundFloat64ToInt32(value);\n    TNode\u003cFloat64T\u003e value64 \u003d ChangeInt32ToFloat64(value32);\n    GotoIfNot(Float64Equal(heap_number_value,value64), \u0026fall_through);\n    acc_int32 \u003d value32;\n    Goto(\u0026have_int32);\n\n    BIND(\u0026have_int32);\n    TNode\u003cIntPtrT\u003e case_value \u003d IntPtrSub(acc_int32.value(), case_value_base);\n    ...\n\nYou could extract the above as `CodeStubAssembler::TryTaggedToInt32`, to match the existing `TryTaggedToFloat64`",
+      "range": {
+        "startLine": 2260,
+        "startChar": 2,
+        "endLine": 2272,
+        "endChar": 56
+      },
       "revId": "c4ed7419fb253df6104126907448e988977086ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
