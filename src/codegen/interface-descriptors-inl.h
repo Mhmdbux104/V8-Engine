@@ -462,7 +462,7 @@ constexpr Register RunMicrotasksDescriptor::MicrotaskQueueRegister() {
 
 #define DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER(Name, DescriptorName) \
   template <>                                                         \
-  struct CallInterfaceDescriptorFor<Builtins::k##Name> {              \
+  struct CallInterfaceDescriptorFor<BuiltinIndex::k##Name> {          \
     using type = DescriptorName##Descriptor;                          \
   };
 BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN,
@@ -470,10 +470,10 @@ BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN,
              /*TFH*/ DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER, IGNORE_BUILTIN,
              /*ASM*/ DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER)
 #undef DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER
-#define DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER(Name, ...) \
-  template <>                                              \
-  struct CallInterfaceDescriptorFor<Builtins::k##Name> {   \
-    using type = Name##Descriptor;                         \
+#define DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER(Name, ...)   \
+  template <>                                                \
+  struct CallInterfaceDescriptorFor<BuiltinIndex::k##Name> { \
+    using type = Name##Descriptor;                           \
   };
 BUILTIN_LIST_TFS(DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER)
 #undef DEFINE_STATIC_BUILTIN_DESCRIPTOR_GETTER

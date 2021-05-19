@@ -98,7 +98,8 @@ Reduction JSIntrinsicLowering::Reduce(Node* node) {
 
 Reduction JSIntrinsicLowering::ReduceCopyDataProperties(Node* node) {
   return Change(
-      node, Builtins::CallableFor(isolate(), Builtins::kCopyDataProperties), 0);
+      node, Builtins::CallableFor(isolate(), BuiltinIndex::kCopyDataProperties),
+      0);
 }
 
 Reduction JSIntrinsicLowering::ReduceCreateIterResultObject(Node* node) {
@@ -158,14 +159,15 @@ Reduction JSIntrinsicLowering::ReduceGeneratorClose(Node* node) {
 Reduction JSIntrinsicLowering::ReduceAsyncFunctionAwaitCaught(Node* node) {
   return Change(
       node,
-      Builtins::CallableFor(isolate(), Builtins::kAsyncFunctionAwaitCaught), 0);
+      Builtins::CallableFor(isolate(), BuiltinIndex::kAsyncFunctionAwaitCaught),
+      0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncFunctionAwaitUncaught(Node* node) {
-  return Change(
-      node,
-      Builtins::CallableFor(isolate(), Builtins::kAsyncFunctionAwaitUncaught),
-      0);
+  return Change(node,
+                Builtins::CallableFor(
+                    isolate(), BuiltinIndex::kAsyncFunctionAwaitUncaught),
+                0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncFunctionEnter(Node* node) {
@@ -186,35 +188,36 @@ Reduction JSIntrinsicLowering::ReduceAsyncFunctionResolve(Node* node) {
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncGeneratorAwaitCaught(Node* node) {
-  return Change(
-      node,
-      Builtins::CallableFor(isolate(), Builtins::kAsyncGeneratorAwaitCaught),
-      0);
+  return Change(node,
+                Builtins::CallableFor(isolate(),
+                                      BuiltinIndex::kAsyncGeneratorAwaitCaught),
+                0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncGeneratorAwaitUncaught(Node* node) {
-  return Change(
-      node,
-      Builtins::CallableFor(isolate(), Builtins::kAsyncGeneratorAwaitUncaught),
-      0);
+  return Change(node,
+                Builtins::CallableFor(
+                    isolate(), BuiltinIndex::kAsyncGeneratorAwaitUncaught),
+                0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncGeneratorReject(Node* node) {
   return Change(
-      node, Builtins::CallableFor(isolate(), Builtins::kAsyncGeneratorReject),
-      0);
+      node,
+      Builtins::CallableFor(isolate(), BuiltinIndex::kAsyncGeneratorReject), 0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncGeneratorResolve(Node* node) {
   return Change(
-      node, Builtins::CallableFor(isolate(), Builtins::kAsyncGeneratorResolve),
+      node,
+      Builtins::CallableFor(isolate(), BuiltinIndex::kAsyncGeneratorResolve),
       0);
 }
 
 Reduction JSIntrinsicLowering::ReduceAsyncGeneratorYield(Node* node) {
   return Change(
-      node, Builtins::CallableFor(isolate(), Builtins::kAsyncGeneratorYield),
-      0);
+      node,
+      Builtins::CallableFor(isolate(), BuiltinIndex::kAsyncGeneratorYield), 0);
 }
 
 Reduction JSIntrinsicLowering::ReduceGeneratorGetResumeMode(Node* node) {
@@ -352,9 +355,9 @@ Reduction JSIntrinsicLowering::ReduceCall(Node* node) {
 Reduction JSIntrinsicLowering::ReduceIncBlockCounter(Node* node) {
   DCHECK(!Linkage::NeedsFrameStateInput(Runtime::kIncBlockCounter));
   DCHECK(!Linkage::NeedsFrameStateInput(Runtime::kInlineIncBlockCounter));
-  return Change(node,
-                Builtins::CallableFor(isolate(), Builtins::kIncBlockCounter), 0,
-                kDoesNotNeedFrameState);
+  return Change(
+      node, Builtins::CallableFor(isolate(), BuiltinIndex::kIncBlockCounter), 0,
+      kDoesNotNeedFrameState);
 }
 
 Reduction JSIntrinsicLowering::ReduceGetImportMetaObject(Node* node) {

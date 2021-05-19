@@ -128,12 +128,12 @@ class BaselineCompiler {
                        Label::Distance distance = Label::kFar);
 
   // Call helpers.
-  template <Builtins::Name kBuiltin, typename... Args>
+  template <BuiltinIndex kBuiltin, typename... Args>
   void CallBuiltin(Args... args);
   template <typename... Args>
   void CallRuntime(Runtime::FunctionId function, Args... args);
 
-  template <Builtins::Name kBuiltin, typename... Args>
+  template <BuiltinIndex kBuiltin, typename... Args>
   void TailCallBuiltin(Args... args);
 
   template <ConvertReceiverMode kMode, typename... Args>

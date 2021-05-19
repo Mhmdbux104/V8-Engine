@@ -93,10 +93,10 @@ class Deoptimizer : public Malloced {
 
   // Returns the builtin that will perform a check and either eagerly deopt with
   // |reason| or resume execution in the optimized code.
-  V8_EXPORT_PRIVATE static Builtins::Name GetDeoptWithResumeBuiltin(
+  V8_EXPORT_PRIVATE static BuiltinIndex GetDeoptWithResumeBuiltin(
       DeoptimizeReason reason);
 
-  V8_EXPORT_PRIVATE static Builtins::Name GetDeoptimizationEntry(
+  V8_EXPORT_PRIVATE static BuiltinIndex GetDeoptimizationEntry(
       DeoptimizeKind kind);
 
   // Returns true if {addr} is a deoptimization entry and stores its type in
@@ -165,7 +165,7 @@ class Deoptimizer : public Malloced {
   void DoComputeConstructStubFrame(TranslatedFrame* translated_frame,
                                    int frame_index);
 
-  static Builtins::Name TrampolineForBuiltinContinuation(
+  static BuiltinIndex TrampolineForBuiltinContinuation(
       BuiltinContinuationMode mode, bool must_handle_result);
 
 #if V8_ENABLE_WEBASSEMBLY

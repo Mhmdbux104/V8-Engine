@@ -59,9 +59,9 @@ Reduction JSGenericLowering::Reduce(Node* node) {
   return Changed(node);
 }
 
-#define REPLACE_STUB_CALL(Name)                       \
-  void JSGenericLowering::LowerJS##Name(Node* node) { \
-    ReplaceWithBuiltinCall(node, Builtins::k##Name);  \
+#define REPLACE_STUB_CALL(Name)                          \
+  void JSGenericLowering::LowerJS##Name(Node* node) {    \
+    ReplaceWithBuiltinCall(node, BuiltinIndex::k##Name); \
   }
 REPLACE_STUB_CALL(ToLength)
 REPLACE_STUB_CALL(ToNumber)
@@ -82,7 +82,7 @@ REPLACE_STUB_CALL(ResolvePromise)
 #undef REPLACE_STUB_CALL
 
 void JSGenericLowering::ReplaceWithBuiltinCall(Node* node,
-                                               Builtins::Name builtin) {
+                                               BuiltinIndex builtin) {
   CallDescriptor::Flags flags = FrameStateFlagForCall(node);
   Callable callable = Builtins::CallableFor(isolate(), builtin);
   ReplaceWithBuiltinCall(node, callable, flags);
@@ -123,8 +123,8 @@ void JSGenericLowering::ReplaceWithRuntimeCall(Node* node,
 }
 
 void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
-    Node* node, Builtins::Name builtin_without_feedback,
-    Builtins::Name builtin_with_feedback) {
+    Node* node, BuiltinIndex builtin_without_feedback,
+    BuiltinIndex builtin_with_feedback) {
   DCHECK(JSOperator::IsUnaryWithFeedback(node->opcode()));
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
@@ -148,10 +148,10 @@ void JSGenericLowering::ReplaceUnaryOpWithBuiltinCall(
   }
 }
 
-#define DEF_UNARY_LOWERING(Name)                                     \
-  void JSGenericLowering::LowerJS##Name(Node* node) {                \
-    ReplaceUnaryOpWithBuiltinCall(node, Builtins::k##Name,           \
-                                  Builtins::k##Name##_WithFeedback); \
+#define DEF_UNARY_LOWERING(Name)                                         \
+  void JSGenericLowering::LowerJS##Name(Node* node) {                    \
+    ReplaceUnaryOpWithBuiltinCall(node, BuiltinIndex::k##Name,           \
+                                  BuiltinIndex::k##Name##_WithFeedback); \
   }
 DEF_UNARY_LOWERING(BitwiseNot)
 DEF_UNARY_LOWERING(Decrement)
@@ -160,10 +160,10 @@ DEF_UNARY_LOWERING(Negate)
 #undef DEF_UNARY_LOWERING
 
 void JSGenericLowering::ReplaceBinaryOpWithBuiltinCall(
-    Node* node, Builtins::Name builtin_without_feedback,
-    Builtins::Name builtin_with_feedback) {
+    Node* node, BuiltinIndex builtin_without_feedback,
+    BuiltinIndex builtin_with_feedback) {
   DCHECK(JSOperator::IsBinaryWithFeedback(node->opcode()));
-  Builtins::Name builtin_id;
+  BuiltinIndex builtin_id;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
@@ -181,10 +181,10 @@ void JSGenericLowering::ReplaceBinaryOpWithBuiltinCall(
   ReplaceWithBuiltinCall(node, builtin_id);
 }
 
-#define DEF_BINARY_LOWERING(Name)                                     \
-  void JSGenericLowering::LowerJS##Name(Node* node) {                 \
-    ReplaceBinaryOpWithBuiltinCall(node, Builtins::k##Name,           \
-                                   Builtins::k##Name##_WithFeedback); \
+#define DEF_BINARY_LOWERING(Name)                                         \
+  void JSGenericLowering::LowerJS##Name(Node* node) {                     \
+    ReplaceBinaryOpWithBuiltinCall(node, BuiltinIndex::k##Name,           \
+                                   BuiltinIndex::k##Name##_WithFeedback); \
   }
 // Binary ops.
 DEF_BINARY_LOWERING(Add)
@@ -214,7 +214,7 @@ void JSGenericLowering::LowerJSStrictEqual(Node* node) {
   DCHECK_EQ(node->op()->ControlInputCount(), 1);
   node->RemoveInput(NodeProperties::FirstControlIndex(node));
 
-  Builtins::Name builtin_id;
+  BuiltinIndex builtin_id;
   const FeedbackParameter& p = FeedbackParameterOf(node->op());
   if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Node* slot = jsgraph()->UintPtrConstant(p.feedback().slot.ToInt());
@@ -223,10 +223,10 @@ void JSGenericLowering::LowerJSStrictEqual(Node* node) {
     STATIC_ASSERT(JSStrictEqualNode::FeedbackVectorIndex() == 2);
     DCHECK_EQ(node->op()->ValueInputCount(), 3);
     node->InsertInput(zone(), 2, slot);
-    builtin_id = Builtins::kStrictEqual_WithFeedback;
+    builtin_id = BuiltinIndex::kStrictEqual_WithFeedback;
   } else {
     node->RemoveInput(JSStrictEqualNode::FeedbackVectorIndex());
-    builtin_id = Builtins::kStrictEqual;
+    builtin_id = BuiltinIndex::kStrictEqual;
   }
 
   Callable callable = Builtins::CallableFor(isolate(), builtin_id);
@@ -266,12 +266,12 @@ void JSGenericLowering::LowerJSHasProperty(Node* node) {
   const PropertyAccess& p = n.Parameters();
   if (!p.feedback().IsValid()) {
     node->RemoveInput(JSHasPropertyNode::FeedbackVectorIndex());
-    ReplaceWithBuiltinCall(node, Builtins::kHasProperty);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kHasProperty);
   } else {
     STATIC_ASSERT(n.FeedbackVectorIndex() == 2);
     n->InsertInput(zone(), 2,
                    jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kKeyedHasIC);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kKeyedHasIC);
   }
 }
 
@@ -287,15 +287,15 @@ void JSGenericLowering::LowerJSLoadProperty(Node* node) {
                    jsgraph()->TaggedIndexConstant(p.feedback().index()));
     ReplaceWithBuiltinCall(
         node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
-                  ? Builtins::kKeyedLoadICTrampoline_Megamorphic
-                  : Builtins::kKeyedLoadICTrampoline);
+                  ? BuiltinIndex::kKeyedLoadICTrampoline_Megamorphic
+                  : BuiltinIndex::kKeyedLoadICTrampoline);
   } else {
     n->InsertInput(zone(), 2,
                    jsgraph()->TaggedIndexConstant(p.feedback().index()));
     ReplaceWithBuiltinCall(
         node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
-                  ? Builtins::kKeyedLoadIC_Megamorphic
-                  : Builtins::kKeyedLoadIC);
+                  ? BuiltinIndex::kKeyedLoadIC_Megamorphic
+                  : BuiltinIndex::kKeyedLoadIC);
   }
 }
 
@@ -308,7 +308,7 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
   if (!p.feedback().IsValid()) {
     n->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
-    ReplaceWithBuiltinCall(node, Builtins::kGetProperty);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kGetProperty);
   } else if (outer_state->opcode() != IrOpcode::kFrameState) {
     n->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
@@ -316,16 +316,16 @@ void JSGenericLowering::LowerJSLoadNamed(Node* node) {
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
     ReplaceWithBuiltinCall(
         node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
-                  ? Builtins::kLoadICTrampoline_Megamorphic
-                  : Builtins::kLoadICTrampoline);
+                  ? BuiltinIndex::kLoadICTrampoline_Megamorphic
+                  : BuiltinIndex::kLoadICTrampoline);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
     ReplaceWithBuiltinCall(
         node, ShouldUseMegamorphicLoadBuiltin(p.feedback(), broker())
-                  ? Builtins::kLoadIC_Megamorphic
-                  : Builtins::kLoadIC);
+                  ? BuiltinIndex::kLoadIC_Megamorphic
+                  : BuiltinIndex::kLoadIC);
   }
 }
 
@@ -353,7 +353,7 @@ void JSGenericLowering::LowerJSLoadNamedFromSuper(Node* node) {
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.name()));
   node->InsertInput(zone(), 3,
                     jsgraph()->TaggedIndexConstant(p.feedback().index()));
-  ReplaceWithBuiltinCall(node, Builtins::kLoadSuperIC);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kLoadSuperIC);
 }
 
 void JSGenericLowering::LowerJSLoadGlobal(Node* node) {
@@ -401,7 +401,7 @@ void JSGenericLowering::LowerJSGetIterator(Node* node) {
   node->InsertInput(zone(), 1, load_slot);
   node->InsertInput(zone(), 2, call_slot);
 
-  ReplaceWithBuiltinCall(node, Builtins::kGetIteratorWithFeedback);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kGetIteratorWithFeedback);
 }
 
 void JSGenericLowering::LowerJSStoreProperty(Node* node) {
@@ -414,11 +414,11 @@ void JSGenericLowering::LowerJSStoreProperty(Node* node) {
     n->RemoveInput(n.FeedbackVectorIndex());
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kKeyedStoreICTrampoline);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kKeyedStoreICTrampoline);
   } else {
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kKeyedStoreIC);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kKeyedStoreIC);
   }
 }
 
@@ -437,12 +437,12 @@ void JSGenericLowering::LowerJSStoreNamed(Node* node) {
     node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kStoreICTrampoline);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kStoreICTrampoline);
   } else {
     node->InsertInput(zone(), 1, jsgraph()->HeapConstant(p.name()));
     node->InsertInput(zone(), 3,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kStoreIC);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kStoreIC);
   }
 }
 
@@ -480,12 +480,12 @@ void JSGenericLowering::LowerJSStoreGlobal(Node* node) {
     node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.name()));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kStoreGlobalICTrampoline);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kStoreGlobalICTrampoline);
   } else {
     node->InsertInput(zone(), 0, jsgraph()->HeapConstant(p.name()));
     node->InsertInput(zone(), 2,
                       jsgraph()->TaggedIndexConstant(p.feedback().index()));
-    ReplaceWithBuiltinCall(node, Builtins::kStoreGlobalIC);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kStoreGlobalIC);
   }
 }
 
@@ -506,11 +506,11 @@ void JSGenericLowering::LowerJSStoreInArrayLiteral(Node* node) {
   RelaxControls(node);
   node->InsertInput(zone(), 3,
                     jsgraph()->TaggedIndexConstant(p.feedback().index()));
-  ReplaceWithBuiltinCall(node, Builtins::kStoreInArrayLiteralIC);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kStoreInArrayLiteralIC);
 }
 
 void JSGenericLowering::LowerJSDeleteProperty(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kDeleteProperty);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kDeleteProperty);
 }
 
 void JSGenericLowering::LowerJSGetSuperConstructor(Node* node) {
@@ -536,7 +536,7 @@ void JSGenericLowering::LowerJSHasInPrototypeChain(Node* node) {
 }
 
 void JSGenericLowering::LowerJSOrdinaryHasInstance(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kOrdinaryHasInstance);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kOrdinaryHasInstance);
 }
 
 void JSGenericLowering::LowerJSHasContextExtension(Node* node) {
@@ -554,7 +554,7 @@ void JSGenericLowering::LowerJSStoreContext(Node* node) {
 
 
 void JSGenericLowering::LowerJSCreate(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kFastNewObject);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kFastNewObject);
 }
 
 
@@ -622,15 +622,15 @@ void JSGenericLowering::LowerJSObjectIsArray(Node* node) {
 }
 
 void JSGenericLowering::LowerJSCreateObject(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kCreateObjectWithoutProperties);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateObjectWithoutProperties);
 }
 
 void JSGenericLowering::LowerJSParseInt(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kParseInt);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kParseInt);
 }
 
 void JSGenericLowering::LowerJSRegExpTest(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kRegExpPrototypeTestFast);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kRegExpPrototypeTestFast);
 }
 
 void JSGenericLowering::LowerJSCreateClosure(Node* node) {
@@ -643,7 +643,7 @@ void JSGenericLowering::LowerJSCreateClosure(Node* node) {
 
   // Use the FastNewClosure builtin only for functions allocated in new space.
   if (p.allocation() == AllocationType::kYoung) {
-    ReplaceWithBuiltinCall(node, Builtins::kFastNewClosure);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kFastNewClosure);
   } else {
     ReplaceWithRuntimeCall(node, Runtime::kNewClosure_Tenured);
   }
@@ -671,11 +671,11 @@ void JSGenericLowering::LowerJSCreateFunctionContext(Node* node) {
 
 void JSGenericLowering::LowerJSCreateGeneratorObject(Node* node) {
   node->RemoveInput(4);  // control
-  ReplaceWithBuiltinCall(node, Builtins::kCreateGeneratorObject);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateGeneratorObject);
 }
 
 void JSGenericLowering::LowerJSCreateIterResultObject(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kCreateIterResultObject);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateIterResultObject);
 }
 
 void JSGenericLowering::LowerJSCreateStringIterator(Node* node) {
@@ -691,7 +691,7 @@ void JSGenericLowering::LowerJSCreatePromise(Node* node) {
 }
 
 void JSGenericLowering::LowerJSCreateTypedArray(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kCreateTypedArray);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateTypedArray);
 }
 
 void JSGenericLowering::LowerJSCreateLiteralArray(Node* node) {
@@ -707,7 +707,7 @@ void JSGenericLowering::LowerJSCreateLiteralArray(Node* node) {
   // without properties up to the number of elements that the stubs can handle.
   if ((p.flags() & AggregateLiteral::kIsShallow) != 0 &&
       p.length() < ConstructorBuiltins::kMaximumClonedShallowArrayElements) {
-    ReplaceWithBuiltinCall(node, Builtins::kCreateShallowArrayLiteral);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateShallowArrayLiteral);
   } else {
     ReplaceWithRuntimeCall(node, Runtime::kCreateArrayLiteral);
   }
@@ -728,7 +728,7 @@ void JSGenericLowering::LowerJSGetTemplateObject(Node* node) {
   node->InsertInput(zone(), 2,
                     jsgraph()->UintPtrConstant(p.feedback().index()));
 
-  ReplaceWithBuiltinCall(node, Builtins::kGetTemplateObject);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kGetTemplateObject);
 }
 
 void JSGenericLowering::LowerJSCreateEmptyLiteralArray(Node* node) {
@@ -738,11 +738,11 @@ void JSGenericLowering::LowerJSCreateEmptyLiteralArray(Node* node) {
   node->InsertInput(zone(), 1,
                     jsgraph()->TaggedIndexConstant(p.feedback().index()));
   node->RemoveInput(4);  // control
-  ReplaceWithBuiltinCall(node, Builtins::kCreateEmptyArrayLiteral);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateEmptyArrayLiteral);
 }
 
 void JSGenericLowering::LowerJSCreateArrayFromIterable(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kIterableToListWithSymbolLookup);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kIterableToListWithSymbolLookup);
 }
 
 void JSGenericLowering::LowerJSCreateLiteralObject(Node* node) {
@@ -759,7 +759,7 @@ void JSGenericLowering::LowerJSCreateLiteralObject(Node* node) {
   if ((p.flags() & AggregateLiteral::kIsShallow) != 0 &&
       p.length() <=
           ConstructorBuiltins::kMaximumClonedShallowObjectProperties) {
-    ReplaceWithBuiltinCall(node, Builtins::kCreateShallowObjectLiteral);
+    ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateShallowObjectLiteral);
   } else {
     ReplaceWithRuntimeCall(node, Runtime::kCreateObjectLiteral);
   }
@@ -772,11 +772,11 @@ void JSGenericLowering::LowerJSCloneObject(Node* node) {
   node->InsertInput(zone(), 1, jsgraph()->SmiConstant(p.flags()));
   node->InsertInput(zone(), 2,
                     jsgraph()->TaggedIndexConstant(p.feedback().index()));
-  ReplaceWithBuiltinCall(node, Builtins::kCloneObjectIC);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCloneObjectIC);
 }
 
 void JSGenericLowering::LowerJSCreateEmptyLiteralObject(Node* node) {
-  ReplaceWithBuiltinCall(node, Builtins::kCreateEmptyLiteralObject);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateEmptyLiteralObject);
 }
 
 void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
@@ -787,7 +787,7 @@ void JSGenericLowering::LowerJSCreateLiteralRegExp(Node* node) {
                     jsgraph()->TaggedIndexConstant(p.feedback().index()));
   node->InsertInput(zone(), 2, jsgraph()->HeapConstant(p.constant()));
   node->InsertInput(zone(), 3, jsgraph()->SmiConstant(p.flags()));
-  ReplaceWithBuiltinCall(node, Builtins::kCreateRegExpLiteral);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kCreateRegExpLiteral);
 }
 
 
@@ -864,7 +864,7 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable =
-        Builtins::CallableFor(isolate(), Builtins::kConstruct_WithFeedback);
+        Builtins::CallableFor(isolate(), BuiltinIndex::kConstruct_WithFeedback);
     // If this fails, we might need to update the parameter reordering code
     // to ensure that the additional arguments passed via stack are pushed
     // between top of stack and JS arguments.
@@ -893,7 +893,8 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
     NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
   } else {
     const int stack_argument_count = arg_count + kReceiver;
-    Callable callable = Builtins::CallableFor(isolate(), Builtins::kConstruct);
+    Callable callable =
+        Builtins::CallableFor(isolate(), BuiltinIndex::kConstruct);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
@@ -926,7 +927,7 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
     const int stack_argument_count =
         arg_count - kArgumentList + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kConstructWithArrayLike_WithFeedback);
+        isolate(), BuiltinIndex::kConstructWithArrayLike_WithFeedback);
     // If this fails, we might need to update the parameter reordering code
     // to ensure that the additional arguments passed via stack are pushed
     // between top of stack and JS arguments.
@@ -954,7 +955,7 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
   } else {
     const int stack_argument_count = arg_count - kArgumentList + kReceiver;
     Callable callable =
-        Builtins::CallableFor(isolate(), Builtins::kConstructWithArrayLike);
+        Builtins::CallableFor(isolate(), BuiltinIndex::kConstructWithArrayLike);
     // If this fails, we might need to update the parameter reordering code
     // to ensure that the additional arguments passed via stack are pushed
     // between top of stack and JS arguments.
@@ -989,7 +990,7 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kConstructWithSpread_WithFeedback);
+        isolate(), BuiltinIndex::kConstructWithSpread_WithFeedback);
     // If this fails, we might need to update the parameter reordering code
     // to ensure that the additional arguments passed via stack are pushed
     // between top of stack and JS arguments.
@@ -1122,7 +1123,7 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
       CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
     const int stack_argument_count = arg_count - kArgumentsList + kReceiver;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kCallWithArrayLike_WithFeedback);
+        isolate(), BuiltinIndex::kCallWithArrayLike_WithFeedback);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
         zone(), callable.descriptor(), stack_argument_count, flags);
     Node* stub_code = jsgraph()->HeapConstant(callable.code());
@@ -1185,7 +1186,7 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
     const int stack_argument_count =
         arg_count - kTheSpread + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
-        isolate(), Builtins::kCallWithSpread_WithFeedback);
+        isolate(), BuiltinIndex::kCallWithSpread_WithFeedback);
     // If this fails, we might need to update the parameter reordering code
     // to ensure that the additional arguments passed via stack are pushed
     // between top of stack and JS arguments.
@@ -1321,7 +1322,7 @@ void JSGenericLowering::LowerJSForInPrepare(Node* node) {
   // thus must not have any control uses. Any previously existing control
   // outputs have been replaced by the graph rewrite above.
   node->InsertInput(zone(), n.FeedbackVectorIndex(), slot);
-  ReplaceWithBuiltinCall(node, Builtins::kForInPrepare);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kForInPrepare);
 }
 
 void JSGenericLowering::LowerJSForInNext(Node* node) {
@@ -1329,7 +1330,7 @@ void JSGenericLowering::LowerJSForInNext(Node* node) {
   node->InsertInput(
       zone(), 0,
       jsgraph()->UintPtrConstant(n.Parameters().feedback().slot.ToInt()));
-  ReplaceWithBuiltinCall(node, Builtins::kForInNext);
+  ReplaceWithBuiltinCall(node, BuiltinIndex::kForInNext);
 }
 
 void JSGenericLowering::LowerJSLoadMessage(Node* node) {

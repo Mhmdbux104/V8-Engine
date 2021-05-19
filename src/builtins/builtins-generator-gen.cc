@@ -87,8 +87,8 @@ void GeneratorBuiltinsAssembler::InnerResume(
     StoreObjectFieldNoWriteBarrier(
         receiver, JSGeneratorObject::kContinuationOffset, closed);
     // Return the wrapped result.
-    args->PopAndReturn(CallBuiltin(Builtins::kCreateIterResultObject, context,
-                                   result, TrueConstant()));
+    args->PopAndReturn(CallBuiltin(BuiltinIndex::kCreateIterResultObject,
+                                   context, result, TrueConstant()));
   }
 
   BIND(&if_receiverisclosed);
@@ -97,12 +97,12 @@ void GeneratorBuiltinsAssembler::InnerResume(
     TNode<Object> result;
     switch (resume_mode) {
       case JSGeneratorObject::kNext:
-        result = CallBuiltin(Builtins::kCreateIterResultObject, context,
+        result = CallBuiltin(BuiltinIndex::kCreateIterResultObject, context,
                              UndefinedConstant(), TrueConstant());
         break;
       case JSGeneratorObject::kReturn:
-        result = CallBuiltin(Builtins::kCreateIterResultObject, context, value,
-                             TrueConstant());
+        result = CallBuiltin(BuiltinIndex::kCreateIterResultObject, context,
+                             value, TrueConstant());
         break;
       case JSGeneratorObject::kThrow:
         result = CallRuntime(Runtime::kThrow, context, value);

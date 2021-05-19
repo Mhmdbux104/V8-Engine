@@ -117,7 +117,7 @@ void BaselineAssembler::JumpIfNotSmi(Register value, Label* target,
   __ JumpIfNotSmi(value, target);
 }
 
-void BaselineAssembler::CallBuiltin(Builtins::Name builtin) {
+void BaselineAssembler::CallBuiltin(BuiltinIndex builtin) {
   //  __ CallBuiltin(static_cast<int>(builtin));
   __ RecordCommentForOffHeapTrampoline(builtin);
   ScratchRegisterScope temps(this);
@@ -127,7 +127,7 @@ void BaselineAssembler::CallBuiltin(Builtins::Name builtin) {
   __ RecordComment("]");
 }
 
-void BaselineAssembler::TailCallBuiltin(Builtins::Name builtin) {
+void BaselineAssembler::TailCallBuiltin(BuiltinIndex builtin) {
   __ RecordCommentForOffHeapTrampoline(builtin);
   ScratchRegisterScope temps(this);
   Register temp = temps.AcquireScratch();

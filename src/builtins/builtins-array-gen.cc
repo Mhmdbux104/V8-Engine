@@ -305,8 +305,8 @@ TF_BUILTIN(ArrayPrototypePop, CodeStubAssembler) {
     // from the current frame here in order to reduce register pressure on the
     // fast path.
     TNode<JSFunction> target = LoadTargetFromFrame();
-    TailCallBuiltin(Builtins::kArrayPop, context, target, UndefinedConstant(),
-                    argc);
+    TailCallBuiltin(BuiltinIndex::kArrayPop, context, target,
+                    UndefinedConstant(), argc);
   }
 }
 
@@ -430,8 +430,8 @@ TF_BUILTIN(ArrayPrototypePush, CodeStubAssembler) {
     // from the current frame here in order to reduce register pressure on the
     // fast path.
     TNode<JSFunction> target = LoadTargetFromFrame();
-    TailCallBuiltin(Builtins::kArrayPush, context, target, UndefinedConstant(),
-                    argc);
+    TailCallBuiltin(BuiltinIndex::kArrayPush, context, target,
+                    UndefinedConstant(), argc);
   }
 }
 
@@ -681,9 +681,9 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant,
     Callable callable =
         (variant == kIncludes)
             ? Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIncludesSmiOrObject)
+                                    BuiltinIndex::kArrayIncludesSmiOrObject)
             : Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIndexOfSmiOrObject);
+                                    BuiltinIndex::kArrayIndexOfSmiOrObject);
     TNode<Object> result = CallStub(callable, context, elements, search_element,
                                     array_length, SmiTag(index_var.value()));
     args.PopAndReturn(result);
@@ -694,9 +694,9 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant,
     Callable callable =
         (variant == kIncludes)
             ? Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIncludesPackedDoubles)
+                                    BuiltinIndex::kArrayIncludesPackedDoubles)
             : Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIndexOfPackedDoubles);
+                                    BuiltinIndex::kArrayIndexOfPackedDoubles);
     TNode<Object> result = CallStub(callable, context, elements, search_element,
                                     array_length, SmiTag(index_var.value()));
     args.PopAndReturn(result);
@@ -707,9 +707,9 @@ void ArrayIncludesIndexofAssembler::Generate(SearchVariant variant,
     Callable callable =
         (variant == kIncludes)
             ? Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIncludesHoleyDoubles)
+                                    BuiltinIndex::kArrayIncludesHoleyDoubles)
             : Builtins::CallableFor(isolate(),
-                                    Builtins::kArrayIndexOfHoleyDoubles);
+                                    BuiltinIndex::kArrayIndexOfHoleyDoubles);
     TNode<Object> result = CallStub(callable, context, elements, search_element,
                                     array_length, SmiTag(index_var.value()));
     args.PopAndReturn(result);
@@ -1258,7 +1258,7 @@ TF_BUILTIN(ArrayIteratorPrototypeNext, CodeStubAssembler) {
 
     // Check that the {index} is within the bounds of the {array}s "length".
     TNode<Number> length = CAST(
-        CallBuiltin(Builtins::kToLength, context,
+        CallBuiltin(BuiltinIndex::kToLength, context,
                     GetProperty(context, array, factory()->length_string())));
     GotoIfNumberGreaterThanOrEqual(index, length, &set_done);
     StoreJSArrayIteratorNextIndex(iterator, NumberInc(index));
@@ -1445,9 +1445,9 @@ class ArrayFlattenAssembler : public CodeStubAssembler {
           // 2. Set targetIndex to ? FlattenIntoArray(target, element,
           //                                          elementLen, targetIndex,
           //                                          depth - 1).
-          var_target_index = CAST(
-              CallBuiltin(Builtins::kFlattenIntoArray, context, target, element,
-                          element_length, target_index, NumberDec(depth)));
+          var_target_index = CAST(CallBuiltin(
+              BuiltinIndex::kFlattenIntoArray, context, target, element,
+              element_length, target_index, NumberDec(depth)));
           Goto(&next);
         }
 
@@ -1462,9 +1462,9 @@ class ArrayFlattenAssembler : public CodeStubAssembler {
           // 2. Set targetIndex to ? FlattenIntoArray(target, element,
           //                                          elementLen, targetIndex,
           //                                          depth - 1).
-          var_target_index = CAST(
-              CallBuiltin(Builtins::kFlattenIntoArray, context, target, element,
-                          element_length, target_index, NumberDec(depth)));
+          var_target_index = CAST(CallBuiltin(
+              BuiltinIndex::kFlattenIntoArray, context, target, element,
+              element_length, target_index, NumberDec(depth)));
           Goto(&next);
         }
 
@@ -1569,7 +1569,7 @@ TF_BUILTIN(ArrayPrototypeFlat, CodeStubAssembler) {
   const TNode<JSReceiver> a = Construct(context, constructor, SmiConstant(0));
 
   // 6. Perform ? FlattenIntoArray(A, O, sourceLen, 0, depthNum).
-  CallBuiltin(Builtins::kFlattenIntoArray, context, a, o, source_length,
+  CallBuiltin(BuiltinIndex::kFlattenIntoArray, context, a, o, source_length,
               SmiConstant(0), var_depth_num.value());
 
   // 7. Return A.
@@ -1606,7 +1606,7 @@ TF_BUILTIN(ArrayPrototypeFlatMap, CodeStubAssembler) {
   const TNode<JSReceiver> a = Construct(context, constructor, SmiConstant(0));
 
   // 6. Perform ? FlattenIntoArray(A, O, sourceLen, 0, 1, mapperFunction, T).
-  CallBuiltin(Builtins::kFlatMapIntoArray, context, a, o, source_length,
+  CallBuiltin(BuiltinIndex::kFlatMapIntoArray, context, a, o, source_length,
               SmiConstant(0), SmiConstant(1), mapper_function, t);
 
   // 7. Return A.
@@ -1631,7 +1631,7 @@ TF_BUILTIN(ArrayConstructor, ArrayBuiltinsAssembler) {
 
   // Run the native code for the Array function called as a normal function.
   TNode<Oddball> no_gc_site = UndefinedConstant();
-  TailCallBuiltin(Builtins::kArrayConstructorImpl, context, function,
+  TailCallBuiltin(BuiltinIndex::kArrayConstructorImpl, context, function,
                   new_target, argc, no_gc_site);
 }
 
