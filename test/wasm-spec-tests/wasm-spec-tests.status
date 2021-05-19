@@ -39,6 +39,9 @@
   'proposals/memory64/data': [FAIL],
   'proposals/memory64/elem': [FAIL],
   'proposals/memory64/imports': [FAIL],
+
+  # Tests that need to run sequentially.
+  'proposals/simd/simd_f32x4*': [PASS, HEAVY],
 }],  # ALWAYS
 
 ['arch == arm and not simulator_run', {
