@@ -677,6 +677,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Access to top context (where the current function object was created).
   Context context() const { return thread_local_top()->context_; }
+  Context next_available_context() const { return thread_local_top()->raw_next_available_context(); }
   inline void set_context(Context context);
   Context* context_address() { return &thread_local_top()->context_; }
 

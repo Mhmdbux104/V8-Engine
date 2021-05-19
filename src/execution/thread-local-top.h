@@ -94,6 +94,16 @@ class ThreadLocalTop {
 
   void Free();
 
+  Context raw_next_available_context() const {
+    Context current = context_;
+    Address fp = c_entry_fp_;
+    while (!current.IsHeapObject() || current.is_null()) {
+      fp = *reinterpret_cast<Address*>(fp);
+      current = *reinterpret_cast<Context*>(fp-8);
+    }
+    return current;
+  }
+
   Isolate* isolate_;
   // The context where the current execution method is created and for variable
   // lookups.

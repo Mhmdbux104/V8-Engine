@@ -1573,7 +1573,7 @@ void OptimizedFrame::Summarize(std::vector<FrameSummary>* frames) const {
   DeoptimizationData const data = GetDeoptimizationData(&deopt_index);
   if (deopt_index == Safepoint::kNoDeoptimizationIndex) {
     CHECK(data.is_null());
-    FATAL("Missing deoptimization information for OptimizedFrame::Summarize.");
+    // FATAL("Missing deoptimization information for OptimizedFrame::Summarize.");
   }
 
   // Prepare iteration over translation. Note that the below iteration might

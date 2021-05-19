@@ -134,6 +134,7 @@ class SafepointTable {
 
   // Returns the entry for the given pc.
   SafepointEntry FindEntry(Address pc) const;
+  SafepointEntry FindEntryNoNone(Address pc) const;
 
   void PrintEntry(unsigned index, std::ostream& os) const;
 

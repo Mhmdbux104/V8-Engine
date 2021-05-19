@@ -810,18 +810,27 @@ class ElementsAccessorBase : public InternalElementsAccessor {
       ElementsKind from_kind, uint32_t capacity, uint32_t src_index,
       uint32_t dst_index) {
     Isolate* isolate = object->GetIsolate();
+    // if (isolate->context().is_null())
+    //   base::OS::DebugBreak();
+    // Context other = isolate->thread_local_top()->FindContext();
+    // if (other.is_null())
+    //   base::OS::DebugBreak();
     Handle<FixedArrayBase> new_elements;
     // TODO(victorgomes): Retrieve native context in optimized code
     // and remove the check isolate->context().is_null().
     if (IsDoubleElementsKind(kind())) {
-      if (!isolate->context().is_null() &&
+      if (//!isolate->context().is_null() &&
           !base::IsInRange(capacity, 0, FixedDoubleArray::kMaxLength)) {
         return isolate->Throw<FixedArrayBase>(isolate->factory()->NewRangeError(
             MessageTemplate::kInvalidArrayLength));
       }
       new_elements = isolate->factory()->NewFixedDoubleArray(capacity);
     } else {
-      if (!isolate->context().is_null() &&
+      // if (isolate->context().is_null()) {
+      //   return isolate->Throw<FixedArrayBase>(isolate->factory()->NewRangeError(
+      //       MessageTemplate::kInvalidArrayLength));
+      // }
+      if (//!isolate->context().is_null() &&
           !base::IsInRange(capacity, 0, FixedArray::kMaxLength)) {
         return isolate->Throw<FixedArrayBase>(isolate->factory()->NewRangeError(
             MessageTemplate::kInvalidArrayLength));

@@ -67,6 +67,29 @@ SafepointEntry SafepointTable::FindEntry(Address pc) const {
   UNREACHABLE();
 }
 
+SafepointEntry SafepointTable::FindEntryNoNone(Address pc) const {
+  unsigned pc_offset = static_cast<unsigned>(pc - instruction_start_);
+  // We use kMaxUInt32 as sentinel value, so check that we don't hit that.
+  DCHECK_NE(kMaxUInt32, pc_offset);
+  unsigned len = length();
+  CHECK_GT(len, 0);
+  // If pc == kMaxUInt32, then this entry covers all call sites in the function.
+  if (len == 1 && GetPcOffset(0) == kMaxUInt32) return GetEntry(0);
+  for (unsigned i = 0; i < len; i++) {
+    // TODO(kasperl): Replace the linear search with binary search.
+    if (GetPcOffset(i) == pc_offset ||
+        (has_deopt_ &&
+         GetTrampolinePcOffset(i) == static_cast<int>(pc_offset))) {
+      auto e = GetEntry(i);
+      if (!e.has_deoptimization_index() && i > 0) {
+        return GetEntry(i-1);
+      }
+      return GetEntry(i);
+    }
+  }
+  UNREACHABLE();
+}
+
 void SafepointTable::PrintEntry(unsigned index, std::ostream& os) const {
   disasm::NameConverter converter;
   SafepointEntry entry = GetEntry(index);

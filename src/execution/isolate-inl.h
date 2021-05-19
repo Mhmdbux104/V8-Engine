@@ -25,13 +25,17 @@ void Isolate::set_context(Context context) {
 }
 
 Handle<NativeContext> Isolate::native_context() {
-  DCHECK(!context().is_null());
-  return handle(context().native_context(), this);
+  // DCHECK(!context().is_null());
+  return handle(raw_native_context(), this);
 }
 
 NativeContext Isolate::raw_native_context() {
-  DCHECK(!context().is_null());
-  return context().native_context();
+  // DCHECK(!context().is_null());
+  // DCHECK(!next_available_context().is_null());
+  Context context = next_available_context();
+  CHECK(context.IsContext());
+  return context.native_context();
+  // return context().native_context();
 }
 
 Object Isolate::pending_exception() {

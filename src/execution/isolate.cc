@@ -816,6 +816,7 @@ class StackTraceBuilder {
 
   bool IsInSameSecurityContext(Handle<JSFunction> function) {
     if (!check_security_context_) return true;
+    if (isolate_->context().is_null()) return true;
     return isolate_->context().HasSameSecurityTokenAs(function->context());
   }
 
@@ -2164,6 +2165,8 @@ bool Isolate::ComputeLocation(MessageLocation* target) {
   wasm::WasmCodeRefScope code_ref_scope;
 #endif  // V8_ENABLE_WEBASSEMBLY
   frame->Summarize(&frames);
+  if (frames.size() == 0)
+    return false;
   FrameSummary& summary = frames.back();
   Handle<SharedFunctionInfo> shared;
   Handle<Object> script = summary.script();
