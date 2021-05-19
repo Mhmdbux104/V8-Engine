@@ -181,12 +181,41 @@ assertEquals(0, fast_c_api.slow_call_count());
 
 // Test function overloads
 function overloaded_add_all(should_fallback = false) {
-  return fast_c_api.overloaded_add_all(should_fallback,
+  let result_under = fast_c_api.overloaded_add_all(should_fallback,
+    -42, 45, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER);
+  let result_5args = fast_c_api.overloaded_add_all(should_fallback,
+    -42, 45, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER,
+    max_safe_float * 0.5);
+  let result_6args = fast_c_api.overloaded_add_all(should_fallback,
     -42, 45, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER,
     max_safe_float * 0.5, Math.PI);
+  let result_over = fast_c_api.overloaded_add_all(should_fallback,
+    -42, 45, Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER,
+    max_safe_float * 0.5, Math.PI, 42);
+
+  return [result_under, result_5args, result_6args, result_over];
 }
 
+const add_all_result_5args = -42 + 45 + Number.MIN_SAFE_INTEGER +
+  Number.MAX_SAFE_INTEGER + max_safe_float * 0.5;
+
 %PrepareFunctionForOptimization(overloaded_add_all);
-assertEquals(add_all_result, overloaded_add_all());
+let result = overloaded_add_all();
+assertTrue(isNaN(result[0]));
+//assertEquals(add_all_result_5args, result[1]); // NaN?
+assertEquals(add_all_result, result[2]);
+assertEquals(add_all_result, result[3]);
+
+fast_c_api.reset_counts();
 %OptimizeFunctionOnNextCall(overloaded_add_all);
-assertEquals(add_all_result, overloaded_add_all());
+result = overloaded_add_all();
+assertOptimized(overloaded_add_all);
+
+// Only the call with less arguments goes falls back to the slow path.
+assertEquals(3, fast_c_api.fast_call_count());
+assertEquals(1, fast_c_api.slow_call_count());
+
+assertTrue(isNaN(result[0]));
+assertEquals(add_all_result_5args, result[1]);
+assertEquals(add_all_result, result[2]);
+assertEquals(add_all_result, result[3]);
