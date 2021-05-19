@@ -16,6 +16,40 @@
       "message": "lgtm from my side",
       "revId": "0454904e0f75e6125fd652d4b1608fc3acba980c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faf563da_af93f3b2",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3976,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-19T13:36:12Z",
+      "side": 1,
+      "message": "Same here: Do we need the TODO?",
+      "revId": "0454904e0f75e6125fd652d4b1608fc3acba980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ab4f699_bb38f3a8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5345,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-19T13:36:12Z",
+      "side": 1,
+      "message": "There already exists a CL for that? Should we remove the TODO here?",
+      "revId": "0454904e0f75e6125fd652d4b1608fc3acba980c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
