@@ -33,6 +33,24 @@
       "message": "Georg, there do seem to be some failures from removing the graph trimming from before effect-control-linearization on the bots. Looking into this, it doesn\u0027t seem to be an issue with the scheduler, but instead a problem with TryCloneBranch in effect-control-linearization where it looks at uses of the merge node and potentially finds dead nodes (the reason this is fine in TurboProp is because we don\u0027t perform branch cloning in TurboProp since we are maintaining the schedule). We could probably check for dead nodes within TryCloneBranch and fix it up there, but this seems a bit unmaintainable so I\u0027d propose we just keep this graph trimming, and maybe update the comment to specify that it is branch cloning (not the scheduler) that it is required for. WDYT?\n",
       "revId": "71fbbfb29ea5ed219141d5d5e07817b9fe1e7344",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c51795_b774056f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-19T08:55:53Z",
+      "side": 1,
+      "message": "Abandoning this CL in favour of https://chromium-review.googlesource.com/c/v8/v8/+/2903162 which removes the Early/Late trimming which do seem to be unecessary, and updating the comment on this effect-control-linearizer trimming.",
+      "parentUuid": "4eeb6cbb_76d03472",
+      "revId": "71fbbfb29ea5ed219141d5d5e07817b9fe1e7344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
