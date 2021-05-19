@@ -94,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f691412f_bdbb1aeb",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-19T08:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f78d6018_e17a3359",
+      "range": {
+        "startLine": 225,
+        "startChar": 13,
+        "endLine": 225,
+        "endChar": 16
+      },
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a3cc2b2_3e528467",
@@ -147,6 +171,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51de6297_5d9f4ca9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-19T08:08:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65791b03_63b2841d",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "785cd11e_0b84c87c",
@@ -160,6 +202,24 @@
       "writtenOn": "2021-05-18T17:18:55Z",
       "side": 1,
       "message": "curious - can these be static asserts?",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c863f6c9_aba23f19",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-19T08:08:33Z",
+      "side": 1,
+      "message": "I tried, but since flags is computed at runtime (at least according to the compiler), it can\u0027t be part of a static_assert condition, as it\u0027s not const. I made a few attempts to make it work, but couldn\u0027t come up with a way.\n\n@Camillo do you have some idea if those can be turned to static_asserts without declaring flags as const?",
+      "parentUuid": "785cd11e_0b84c87c",
       "revId": "63816658351235442039cfcfde9caf592599366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
