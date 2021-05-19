@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294fc432_32f80d0d",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-19T13:37:26Z",
+      "side": 1,
+      "message": "Hi Camillo,\n\nWe are getting his compilation error on gcc: \n\n```\nerror: call to non-\u0027constexpr\u0027 function \u0027void V8_Fatal(const char*, ...)\u0027\n```\n\nIs it possible to make this function non-constexpr or remove UNREACHABLE?",
+      "revId": "2a43f8c4c76988ea5f7aec5855dc93e26480ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7758d1_d423505b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-19T13:37:26Z",
+      "side": 1,
+      "message": "Same with this line.",
+      "revId": "2a43f8c4c76988ea5f7aec5855dc93e26480ff1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
