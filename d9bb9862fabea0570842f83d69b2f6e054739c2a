@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7651508c_3e5fce36",
+        "filename": "src/torque/cpp-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "default or nullptr constructed, so you could PrintDefinition(stream, {}); to print an empty definition. But we can certainly change this to a DCHECK instead. wdyt?",
+      "parentUuid": "38739be2_b9f53f37",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccd6b8b5_ae10c680",
         "filename": "src/torque/cpp-builder.cc",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-18T16:57:36Z",
       "side": 1,
       "message": "Should `override` go on the declaration instead of the definition?",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae93c8a_f8e4d5eb",
+        "filename": "src/torque/cpp-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "Indeed!",
+      "parentUuid": "ccd6b8b5_ae10c680",
       "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc21eca7_48b33fa4",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a98fa9f_afc32f39",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb9fa7fa_0a587865",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-05-18T16:57:36Z",
       "side": 1,
       "message": "nit: default_value",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340e6372_995bf3ca",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb9fa7fa_0a587865",
       "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00abc0c2_6a62325e",
+        "filename": "src/torque/cpp-builder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "Oh yeah wow... using camelCase on a few other projects...\nWonder why this is not detected by presubmit.",
+      "parentUuid": "d9b734ce_fbfb27a6",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1589710_376f4d02",
@@ -133,6 +223,24 @@
       "writtenOn": "2021-05-18T16:57:36Z",
       "side": 1,
       "message": "Looks like this has to be _s to appease MSVC",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63acb43_3ac13270",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "I\u0027m actually very confused by this MSVC error. I\u0027m trying to pull in the standard library\u0027s implementation here. I\u0027m not defining a \"user defined\" one. I cannot use _s here, because there is no operator\"\"_s in namespace std::string_literals.\n\nIs this a compiler bug?",
+      "parentUuid": "d1589710_376f4d02",
       "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -162,6 +270,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bff3b74d_2efc1e38",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "This is indeed something that requires some thoughts. Currently, Print[Declaration|Definition] immediately print to the stream, however, I was considering caching these builders and only print at the very end, so that we can do additional things (like printing includes first once we know all of them, do some formatting of the classes/files, like sorting functions by name and such, ...). In this case references might be dangling if capturing local variables. That was the reason I switched to copy capture mid way.\n\nBut I\u0027ll agree that it should be consistent, so for now, I\u0027ll change this to \u0026 until we are actually considering caching the builders.",
+      "parentUuid": "02f2011f_c59b350a",
+      "range": {
+        "startLine": 3975,
+        "startChar": 30,
+        "endLine": 3975,
+        "endChar": 31
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43fbd070_b00bc377",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -173,6 +305,30 @@
       "writtenOn": "2021-05-18T16:57:36Z",
       "side": 1,
       "message": "nit: this has been renamed to PtrComprCageBase",
+      "range": {
+        "startLine": 4301,
+        "startChar": 66,
+        "endLine": 4301,
+        "endChar": 77
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b00f8e_ba238e2f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 4301,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-19T08:58:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43fbd070_b00bc377",
       "range": {
         "startLine": 4301,
         "startChar": 66,
