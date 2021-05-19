@@ -302,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d1187d_0d171a62",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 24
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0fafab_8a264357",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 41
+      },
+      "revId": "8cd7042fbb13074188a96073c9bf784425d59f94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6be9b007_28e54ff7",

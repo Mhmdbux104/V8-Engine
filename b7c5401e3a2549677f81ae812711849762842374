@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "070ae7eb_dc40421d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3911,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87152be6_0df34ecb",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19fb5df1_f0209e21",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-19T06:49:52Z",
       "side": 1,
       "message": "That\u0027s not true, is it? The existing optimization only applies to CreateArguments.",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae186ff3_b3ee57f0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Ops... true! I started doing this only for JSCreateArguments and now that case is not considered at all.",
+      "parentUuid": "19fb5df1_f0209e21",
       "revId": "b7c5401e3a2549677f81ae812711849762842374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9619396f_80b68674",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4047,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773cee9a_96c2f453",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06af8099_2ae1667f",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-05-19T06:49:52Z",
       "side": 1,
       "message": "... and here invert the condition and call a new ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments function containing all the remaining code for this exotic case.",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d70f2f3_ce82f585",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06af8099_2ae1667f",
       "revId": "b7c5401e3a2549677f81ae812711849762842374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f5a643_2f575f5e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72133aea_d6f804e8",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c497e04_26775eb4",
@@ -99,6 +189,24 @@
       "writtenOn": "2021-05-19T06:49:52Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4e4fab_dc7d4e92",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 27
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-19T23:38:56Z",
+      "side": 1,
+      "message": "I tested this more, and it is actually a problem in the test code that use %ObserveNode(): with --stress-concurrent-inlining calls in these tests get inlined and the JSCall node is transformed into a different kind of nodes.",
+      "parentUuid": "2c497e04_26775eb4",
       "revId": "b7c5401e3a2549677f81ae812711849762842374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
