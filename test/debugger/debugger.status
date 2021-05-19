@@ -32,6 +32,9 @@
 
   # forcing weak callback in asan build change break order
   'debug/debug-stepin-builtin-callback': [['asan == True or msan == True', SKIP]],
+
+  # Memory-heavy tests.
+  'regress/regress-2318': [PASS, HEAVY],
 }],  # ALWAYS
 
 ##############################################################################
