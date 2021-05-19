@@ -47,6 +47,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d95d7ab_2ac9bd51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-19T13:34:07Z",
+      "side": 1,
+      "message": "Nit: site instead of sote.",
+      "revId": "9174ee70c2c2c520036821279424921d895e1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eacd3315_eec1d60d",
