@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87152be6_0df34ecb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3911,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "Nit: move this up",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fb5df1_f0209e21",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "That\u0027s not true, is it? The existing optimization only applies to CreateArguments.",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773cee9a_96c2f453",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4047,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "I think it would be nicer if you move the InlineCallOrConstructWithArrayLikeOrSpread code here and remove the InlineCallOrConstructWithArrayLikeOrSpread function...",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06af8099_2ae1667f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 4055,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "... and here invert the condition and call a new ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments function containing all the remaining code for this exotic case.",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72133aea_d6f804e8",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "Let\u0027s make that false in this CL and have a separate CL that turns it on in case it needs to be reverted by a tree sheriff later.",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c497e04_26775eb4",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 27
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-19T06:49:52Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
