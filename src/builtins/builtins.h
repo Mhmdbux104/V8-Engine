@@ -34,7 +34,22 @@ static constexpr T FirstFromVarArgs(T x, ...) noexcept {
 
 // Convenience macro to avoid generating named accessors for all builtins.
 #define BUILTIN_CODE(isolate, name) \
-  (isolate)->builtins()->builtin_handle(Builtins::k##name)
+  (isolate)->builtins()->builtin_handle(BuiltinIndex::k##name)
+
+enum BuiltinIndex : int32_t {
+  kNoBuiltinId = -1,
+#define DEF_ENUM(Name, ...) k##Name,
+  BUILTIN_LIST(DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM,
+               DEF_ENUM)
+#undef DEF_ENUM
+      kBuiltinCount,
+
+#define EXTRACT_NAME(Name, ...) k##Name,
+  // Define kFirstBytecodeHandler,
+  kFirstBytecodeHandler =
+      FirstFromVarArgs(BUILTIN_LIST_BYTECODE_HANDLERS(EXTRACT_NAME) 0)
+#undef EXTRACT_NAME
+};
 
 class Builtins {
  public:
@@ -48,68 +63,57 @@ class Builtins {
   // Disassembler support.
   const char* Lookup(Address pc);
 
-  enum Name : int32_t {
-    kNoBuiltinId = -1,
-#define DEF_ENUM(Name, ...) k##Name,
-    BUILTIN_LIST(DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM,
-                 DEF_ENUM)
-#undef DEF_ENUM
-        builtin_count,
-
-#define EXTRACT_NAME(Name, ...) k##Name,
-    // Define kFirstBytecodeHandler,
-    kFirstBytecodeHandler =
-        FirstFromVarArgs(BUILTIN_LIST_BYTECODE_HANDLERS(EXTRACT_NAME) 0)
-#undef EXTRACT_NAME
-  };
+  static constexpr int kBuiltinCount =
+      static_cast<int>(BuiltinIndex::kBuiltinCount);
 
   static constexpr int kFirstWideBytecodeHandler =
-      kFirstBytecodeHandler + kNumberOfBytecodeHandlers;
+      BuiltinIndex::kFirstBytecodeHandler + kNumberOfBytecodeHandlers;
   static constexpr int kFirstExtraWideBytecodeHandler =
       kFirstWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
   static constexpr int kLastBytecodeHandlerPlusOne =
       kFirstExtraWideBytecodeHandler + kNumberOfWideBytecodeHandlers;
-  STATIC_ASSERT(kLastBytecodeHandlerPlusOne == builtin_count);
+  STATIC_ASSERT(kLastBytecodeHandlerPlusOne == kBuiltinCount);
 
   static constexpr bool IsBuiltinId(int maybe_id) {
     STATIC_ASSERT(kNoBuiltinId == -1);
     return static_cast<uint32_t>(maybe_id) <
-           static_cast<uint32_t>(builtin_count);
+           static_cast<uint32_t>(kBuiltinCount);
   }
 
   // The different builtin kinds are documented in builtins-definitions.h.
   enum Kind { CPP, TFJ, TFC, TFS, TFH, BCH, ASM };
 
-  static BytecodeOffset GetContinuationBytecodeOffset(Name name);
-  static Name GetBuiltinFromBytecodeOffset(BytecodeOffset);
+  static BytecodeOffset GetContinuationBytecodeOffset(BuiltinIndex index);
+  static BuiltinIndex GetBuiltinFromBytecodeOffset(BytecodeOffset);
 
-  static Name GetRecordWriteStub(RememberedSetAction remembered_set_action,
-                                 SaveFPRegsMode fp_mode) {
+  static constexpr BuiltinIndex GetRecordWriteStub(
+      RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode) {
     switch (remembered_set_action) {
       case RememberedSetAction::kEmit:
         switch (fp_mode) {
           case SaveFPRegsMode::kIgnore:
-            return Builtins::kRecordWriteEmitRememberedSetIgnoreFP;
+            return BuiltinIndex::kRecordWriteEmitRememberedSetIgnoreFP;
           case SaveFPRegsMode::kSave:
-            return Builtins::kRecordWriteEmitRememberedSetSaveFP;
+            return BuiltinIndex::kRecordWriteEmitRememberedSetSaveFP;
         }
       case RememberedSetAction::kOmit:
         switch (fp_mode) {
           case SaveFPRegsMode::kIgnore:
-            return Builtins::kRecordWriteOmitRememberedSetIgnoreFP;
+            return BuiltinIndex::kRecordWriteOmitRememberedSetIgnoreFP;
           case SaveFPRegsMode::kSave:
-            return Builtins::kRecordWriteOmitRememberedSetSaveFP;
+            return BuiltinIndex::kRecordWriteOmitRememberedSetSaveFP;
         }
     }
     UNREACHABLE();
   }
 
-  static constexpr Name GetEphemeronKeyBarrierStub(SaveFPRegsMode fp_mode) {
+  static constexpr BuiltinIndex GetEphemeronKeyBarrierStub(
+      SaveFPRegsMode fp_mode) {
     switch (fp_mode) {
       case SaveFPRegsMode::kIgnore:
-        return Builtins::kEphemeronKeyBarrierIgnoreFP;
+        return BuiltinIndex::kEphemeronKeyBarrierIgnoreFP;
       case SaveFPRegsMode::kSave:
-        return Builtins::kEphemeronKeyBarrierSaveFP;
+        return BuiltinIndex::kEphemeronKeyBarrierSaveFP;
     }
     UNREACHABLE();
   }
@@ -128,11 +132,12 @@ class Builtins {
   V8_EXPORT_PRIVATE Code builtin(int index);
   V8_EXPORT_PRIVATE Handle<Code> builtin_handle(int index);
 
-  static CallInterfaceDescriptor CallInterfaceDescriptorFor(Name name);
-  V8_EXPORT_PRIVATE static Callable CallableFor(Isolate* isolate, Name name);
+  static CallInterfaceDescriptor CallInterfaceDescriptorFor(BuiltinIndex index);
+  V8_EXPORT_PRIVATE static Callable CallableFor(Isolate* isolate,
+                                                BuiltinIndex index);
   static bool HasJSLinkage(int index);
 
-  static int GetStackParameterCount(Name name);
+  static int GetStackParameterCount(BuiltinIndex index);
 
   static const char* name(int index);
 
@@ -145,6 +150,7 @@ class Builtins {
   static Address CppEntryOf(int index);
 
   static Kind KindOf(int index);
+  static Kind KindOf(BuiltinIndex index);
   static const char* KindNameOf(int index);
 
   static bool IsCpp(int index);
@@ -287,7 +293,7 @@ class Builtins {
   friend class SetupIsolateDelegate;
 };
 
-Builtins::Name ExampleBuiltinForTorqueFunctionPointerType(
+BuiltinIndex ExampleBuiltinForTorqueFunctionPointerType(
     size_t function_pointer_type_id);
 
 }  // namespace internal

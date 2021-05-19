@@ -5383,7 +5383,7 @@ TNode<Float64T> CodeStubAssembler::TruncateTaggedToFloat64(
     BIND(&if_valueisnotnumber);
     {
       // Convert the {value} to a Number first.
-      var_value = CallBuiltin(Builtins::kNonNumberToNumber, context, value);
+      var_value = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, value);
       Goto(&loop);
     }
   }
@@ -5468,8 +5468,8 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
       GotoIf(InstanceTypeEqual(instance_type, ODDBALL_TYPE), &is_oddball);
       // Not an oddball either -> convert.
       auto builtin = conversion == Object::Conversion::kToNumeric
-                         ? Builtins::kNonNumberToNumeric
-                         : Builtins::kNonNumberToNumber;
+                         ? BuiltinIndex::kNonNumberToNumeric
+                         : BuiltinIndex::kNonNumberToNumber;
       var_value = CallBuiltin(builtin, context, value);
       OverwriteFeedback(var_feedback, BinaryOperationFeedback::kAny);
       Goto(&loop);
@@ -5734,7 +5734,7 @@ TNode<String> CodeStubAssembler::ToThisString(TNode<Context> context,
       Label if_valueisnullorundefined(this, Label::kDeferred);
       GotoIf(IsNullOrUndefined(value), &if_valueisnullorundefined);
       // Convert the {value} to a String.
-      var_value = CallBuiltin(Builtins::kToString, context, value);
+      var_value = CallBuiltin(BuiltinIndex::kToString, context, value);
       Goto(&if_valueisstring);
 
       BIND(&if_valueisnullorundefined);
@@ -5748,7 +5748,7 @@ TNode<String> CodeStubAssembler::ToThisString(TNode<Context> context,
   BIND(&if_valueissmi);
   {
     // The {value} is a Smi, convert it to a String.
-    var_value = CallBuiltin(Builtins::kNumberToString, context, value);
+    var_value = CallBuiltin(BuiltinIndex::kNumberToString, context, value);
     Goto(&if_valueisstring);
   }
   BIND(&if_valueisstring);
@@ -5799,8 +5799,8 @@ TNode<Int32T> CodeStubAssembler::ChangeTaggedNonSmiToInt32(
         return Signed(TruncateFloat64ToWord32(LoadHeapNumberValue(input)));
       },
       [=] {
-        return TruncateNumberToWord32(
-            CAST(CallBuiltin(Builtins::kNonNumberToNumber, context, input)));
+        return TruncateNumberToWord32(CAST(
+            CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input)));
       });
 }
 
@@ -5818,8 +5818,8 @@ TNode<Float64T> CodeStubAssembler::ChangeTaggedToFloat64(TNode<Context> context,
       IsHeapNumber(CAST(input)),
       [=] { return LoadHeapNumberValue(CAST(input)); },
       [=] {
-        return ChangeNumberToFloat64(
-            CAST(CallBuiltin(Builtins::kNonNumberToNumber, context, input)));
+        return ChangeNumberToFloat64(CAST(
+            CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input)));
       });
   Goto(&end);
 
@@ -7388,7 +7388,7 @@ TNode<Number> CodeStubAssembler::ToNumber_Inline(TNode<Context> context,
         IsHeapNumber(CAST(input)), [=] { return CAST(input); },
         [=] {
           return CAST(
-              CallBuiltin(Builtins::kNonNumberToNumber, context, input));
+              CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input));
         });
     Goto(&end);
   }
@@ -7534,8 +7534,8 @@ void CodeStubAssembler::TaggedToNumeric(TNode<Context> context,
 
   // {heap_object_value} is not a Numeric yet.
   GotoIf(Word32Equal(instance_type, Int32Constant(ODDBALL_TYPE)), &if_oddball);
-  *var_numeric = CAST(
-      CallBuiltin(Builtins::kNonNumberToNumeric, context, heap_object_value));
+  *var_numeric = CAST(CallBuiltin(BuiltinIndex::kNonNumberToNumeric, context,
+                                  heap_object_value));
   OverwriteFeedback(var_feedback, BinaryOperationFeedback::kAny);
   Goto(&done);
 
@@ -7676,7 +7676,7 @@ TNode<String> CodeStubAssembler::ToString_Inline(TNode<Context> context,
   Branch(IsString(CAST(input)), &out, &stub_call);
 
   BIND(&stub_call);
-  var_result = CallBuiltin(Builtins::kToString, context, input);
+  var_result = CallBuiltin(BuiltinIndex::kToString, context, input);
   Goto(&out);
 
   BIND(&out);
@@ -7685,7 +7685,7 @@ TNode<String> CodeStubAssembler::ToString_Inline(TNode<Context> context,
 
 TNode<JSReceiver> CodeStubAssembler::ToObject(TNode<Context> context,
                                               TNode<Object> input) {
-  return CAST(CallBuiltin(Builtins::kToObject, context, input));
+  return CAST(CallBuiltin(BuiltinIndex::kToObject, context, input));
 }
 
 TNode<JSReceiver> CodeStubAssembler::ToObject_Inline(TNode<Context> context,
@@ -7717,7 +7717,9 @@ TNode<Number> CodeStubAssembler::ToLength_Inline(TNode<Context> context,
   TNode<Smi> smi_zero = SmiConstant(0);
   return Select<Number>(
       TaggedIsSmi(input), [=] { return SmiMax(CAST(input), smi_zero); },
-      [=] { return CAST(CallBuiltin(Builtins::kToLength, context, input)); });
+      [=] {
+        return CAST(CallBuiltin(BuiltinIndex::kToLength, context, input));
+      });
 }
 
 TNode<Object> CodeStubAssembler::OrdinaryToPrimitive(
@@ -9438,7 +9440,8 @@ TNode<Object> CodeStubAssembler::CallGetterIfAccessor(
         TNode<NativeContext> creation_context =
             GetCreationContext(CAST(holder), if_bailout);
         var_value = CallBuiltin(
-            Builtins::kCallFunctionTemplate_CheckAccessAndCompatibleReceiver,
+            BuiltinIndex::
+                kCallFunctionTemplate_CheckAccessAndCompatibleReceiver,
             creation_context, getter, IntPtrConstant(0), receiver);
         Goto(&done);
 
@@ -10611,7 +10614,7 @@ TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
 
   BIND(&convert);
   {
-    var_input = CallBuiltin(Builtins::kNonNumberToNumber, context, input);
+    var_input = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input);
     Goto(&loop);
   }
 
@@ -10659,7 +10662,7 @@ TNode<Float32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float32T>(
 
   BIND(&convert);
   {
-    var_input = CallBuiltin(Builtins::kNonNumberToNumber, context, input);
+    var_input = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input);
     Goto(&loop);
   }
 
@@ -10706,7 +10709,7 @@ TNode<Float64T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float64T>(
 
   BIND(&convert);
   {
-    var_input = CallBuiltin(Builtins::kNonNumberToNumber, context, input);
+    var_input = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context, input);
     Goto(&loop);
   }
 
@@ -11685,7 +11688,7 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
         // ToNumeric(right) will by itself already invoke ToPrimitive with
         // a Number hint.
         var_right =
-            CallBuiltin(Builtins::kNonNumberToNumeric, context(), right);
+            CallBuiltin(BuiltinIndex::kNonNumberToNumeric, context(), right);
         Goto(&loop);
       }
     }
@@ -11731,7 +11734,7 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
           // ToNumeric(left) will by itself already invoke ToPrimitive with
           // a Number hint.
           var_left =
-              CallBuiltin(Builtins::kNonNumberToNumeric, context(), left);
+              CallBuiltin(BuiltinIndex::kNonNumberToNumeric, context(), left);
           Goto(&loop);
         }
       }
@@ -11786,8 +11789,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
             // dedicated ToPrimitive(right, hint Number) operation, as the
             // ToNumeric(right) will by itself already invoke ToPrimitive with
             // a Number hint.
-            var_right =
-                CallBuiltin(Builtins::kNonNumberToNumeric, context(), right);
+            var_right = CallBuiltin(BuiltinIndex::kNonNumberToNumeric,
+                                    context(), right);
             Goto(&loop);
           }
         }
@@ -11841,8 +11844,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
             // dedicated ToPrimitive(right, hint Number) operation, as the
             // ToNumeric(right) will by itself already invoke ToPrimitive with
             // a Number hint.
-            var_right =
-                CallBuiltin(Builtins::kNonNumberToNumeric, context(), right);
+            var_right = CallBuiltin(BuiltinIndex::kNonNumberToNumeric,
+                                    context(), right);
             Goto(&loop);
           }
         }
@@ -11857,19 +11860,19 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
 
           // Both {left} and {right} are strings.
           CombineFeedback(var_type_feedback, CompareOperationFeedback::kString);
-          Builtins::Name builtin;
+          BuiltinIndex builtin;
           switch (op) {
             case Operation::kLessThan:
-              builtin = Builtins::kStringLessThan;
+              builtin = BuiltinIndex::kStringLessThan;
               break;
             case Operation::kLessThanOrEqual:
-              builtin = Builtins::kStringLessThanOrEqual;
+              builtin = BuiltinIndex::kStringLessThanOrEqual;
               break;
             case Operation::kGreaterThan:
-              builtin = Builtins::kStringGreaterThan;
+              builtin = BuiltinIndex::kStringGreaterThan;
               break;
             case Operation::kGreaterThanOrEqual:
-              builtin = Builtins::kStringGreaterThanOrEqual;
+              builtin = BuiltinIndex::kStringGreaterThanOrEqual;
               break;
             default:
               UNREACHABLE();
@@ -11893,8 +11896,8 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
                    &if_right_receiver);
 
             var_left =
-                CallBuiltin(Builtins::kNonNumberToNumeric, context(), left);
-            var_right = CallBuiltin(Builtins::kToNumeric, context(), right);
+                CallBuiltin(BuiltinIndex::kNonNumberToNumeric, context(), left);
+            var_right = CallBuiltin(BuiltinIndex::kToNumeric, context(), right);
             Goto(&loop);
 
             BIND(&if_right_bigint);
@@ -11957,9 +11960,9 @@ TNode<Oddball> CodeStubAssembler::RelationalComparison(
           GotoIf(IsJSReceiverInstanceType(left_instance_type),
                  &if_left_receiver);
 
-          var_right = CallBuiltin(Builtins::kToNumeric, context(), right);
+          var_right = CallBuiltin(BuiltinIndex::kToNumeric, context(), right);
           var_left =
-              CallBuiltin(Builtins::kNonNumberToNumeric, context(), left);
+              CallBuiltin(BuiltinIndex::kNonNumberToNumeric, context(), left);
           Goto(&loop);
 
           BIND(&if_left_receiver);
@@ -12267,8 +12270,8 @@ TNode<Oddball> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
       BIND(&if_left_string);
       {
         GotoIfNot(IsStringInstanceType(right_type), &use_symmetry);
-        result =
-            CAST(CallBuiltin(Builtins::kStringEqual, context(), left, right));
+        result = CAST(
+            CallBuiltin(BuiltinIndex::kStringEqual, context(), left, right));
         CombineFeedback(var_type_feedback,
                         SmiOr(CollectFeedbackForString(left_type),
                               CollectFeedbackForString(right_type)));
@@ -12528,7 +12531,7 @@ TNode<Oddball> CodeStubAssembler::Equal(TNode<Object> left, TNode<Object> right,
         CombineFeedback(var_type_feedback,
                         CollectFeedbackForString(right_type));
       }
-      var_right = CallBuiltin(Builtins::kStringToNumber, context(), right);
+      var_right = CallBuiltin(BuiltinIndex::kStringToNumber, context(), right);
       Goto(&loop);
     }
 
@@ -12733,7 +12736,7 @@ TNode<Oddball> CodeStubAssembler::StrictEqual(
                     CollectFeedbackForString(rhs_instance_type);
                 *var_type_feedback = SmiOr(lhs_feedback, rhs_feedback);
               }
-              result = CAST(CallBuiltin(Builtins::kStringEqual,
+              result = CAST(CallBuiltin(BuiltinIndex::kStringEqual,
                                         NoContextConstant(), lhs, rhs));
               Goto(&end);
             }
@@ -13010,7 +13013,7 @@ void CodeStubAssembler::BranchIfSameValue(TNode<Object> lhs, TNode<Object> rhs,
               // with the same sequence of characters.
               GotoIfNot(IsString(CAST(rhs)), if_false);
               const TNode<Object> result = CallBuiltin(
-                  Builtins::kStringEqual, NoContextConstant(), lhs, rhs);
+                  BuiltinIndex::kStringEqual, NoContextConstant(), lhs, rhs);
               Branch(IsTrue(result), if_true, if_false);
             }
 
@@ -13095,13 +13098,13 @@ TNode<Oddball> CodeStubAssembler::HasProperty(TNode<Context> context,
 
   BIND(&if_proxy);
   {
-    TNode<Name> name = CAST(CallBuiltin(Builtins::kToName, context, key));
+    TNode<Name> name = CAST(CallBuiltin(BuiltinIndex::kToName, context, key));
     switch (mode) {
       case kHasProperty:
         GotoIf(IsPrivateSymbol(name), &return_false);
 
-        result = CAST(
-            CallBuiltin(Builtins::kProxyHasProperty, context, object, name));
+        result = CAST(CallBuiltin(BuiltinIndex::kProxyHasProperty, context,
+                                  object, name));
         Goto(&end);
         break;
       case kForInHasProperty:
@@ -13391,8 +13394,8 @@ TNode<Oddball> CodeStubAssembler::InstanceOf(TNode<Object> object,
     GotoIfNot(IsCallable(CAST(callable)), &if_notcallable);
 
     // Use the OrdinaryHasInstance algorithm.
-    var_result = CAST(
-        CallBuiltin(Builtins::kOrdinaryHasInstance, context, callable, object));
+    var_result = CAST(CallBuiltin(BuiltinIndex::kOrdinaryHasInstance, context,
+                                  callable, object));
     Goto(&return_result);
   }
 
@@ -14094,7 +14097,7 @@ TNode<BoolT> CodeStubAssembler::NeedsAnyPromiseHooks(TNode<Uint32T> flags) {
 }
 
 TNode<Code> CodeStubAssembler::LoadBuiltin(TNode<Smi> builtin_id) {
-  CSA_ASSERT(this, SmiBelow(builtin_id, SmiConstant(Builtins::builtin_count)));
+  CSA_ASSERT(this, SmiBelow(builtin_id, SmiConstant(Builtins::kBuiltinCount)));
 
   TNode<IntPtrT> offset =
       ElementOffsetFromIndex(SmiToBInt(builtin_id), SYSTEM_POINTER_ELEMENTS);
@@ -14121,7 +14124,7 @@ TNode<Code> CodeStubAssembler::GetSharedFunctionInfoCode(
     *data_type_out = Uint16Constant(0);
   }
   if (if_compile_lazy) {
-    GotoIf(SmiEqual(CAST(sfi_data), SmiConstant(Builtins::kCompileLazy)),
+    GotoIf(SmiEqual(CAST(sfi_data), SmiConstant(BuiltinIndex::kCompileLazy)),
            if_compile_lazy);
   }
   sfi_code = LoadBuiltin(CAST(sfi_data));

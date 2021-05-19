@@ -116,11 +116,12 @@ bool JSFunction::ActiveTierIsIgnition() const {
   bool result = (GetActiveTier() == CodeKind::INTERPRETED_FUNCTION);
 #ifdef DEBUG
   Code code = this->code(kAcquireLoad);
-  DCHECK_IMPLIES(result, code.is_interpreter_trampoline_builtin() ||
-                             (CodeKindIsOptimizedJSFunction(code.kind()) &&
-                              code.marked_for_deoptimization()) ||
-                             (code.builtin_index() == Builtins::kCompileLazy &&
-                              shared().IsInterpreted()));
+  DCHECK_IMPLIES(result,
+                 code.is_interpreter_trampoline_builtin() ||
+                     (CodeKindIsOptimizedJSFunction(code.kind()) &&
+                      code.marked_for_deoptimization()) ||
+                     (code.builtin_index() == BuiltinIndex::kCompileLazy &&
+                      shared().IsInterpreted()));
 #endif  // DEBUG
   return result;
 }

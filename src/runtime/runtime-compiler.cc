@@ -172,8 +172,8 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   shared->set_is_asm_wasm_broken(true);
 #endif
   DCHECK(function->code() ==
-         isolate->builtins()->builtin(Builtins::kInstantiateAsmJs));
-  function->set_code(isolate->builtins()->builtin(Builtins::kCompileLazy));
+         isolate->builtins()->builtin(BuiltinIndex::kInstantiateAsmJs));
+  function->set_code(isolate->builtins()->builtin(BuiltinIndex::kCompileLazy));
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }

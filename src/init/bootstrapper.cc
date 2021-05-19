@@ -381,7 +381,7 @@ void Bootstrapper::DetachGlobal(Handle<Context> env) {
 namespace {
 
 #ifdef DEBUG
-bool IsFunctionMapOrSpecialBuiltin(Handle<Map> map, Builtins::Name builtin_id,
+bool IsFunctionMapOrSpecialBuiltin(Handle<Map> map, BuiltinIndex builtin_id,
                                    Handle<Context> context) {
   // During bootstrapping some of these maps could be not created yet.
   return ((*map == context->get(Context::STRICT_FUNCTION_MAP_INDEX)) ||
@@ -392,14 +392,14 @@ bool IsFunctionMapOrSpecialBuiltin(Handle<Map> map, Builtins::Name builtin_id,
                Context::STRICT_FUNCTION_WITH_READONLY_PROTOTYPE_MAP_INDEX)) ||
           // Check if it's a creation of an empty or Proxy function during
           // bootstrapping.
-          (builtin_id == Builtins::kEmptyFunction ||
-           builtin_id == Builtins::kProxyConstructor));
+          (builtin_id == BuiltinIndex::kEmptyFunction ||
+           builtin_id == BuiltinIndex::kProxyConstructor));
 }
 #endif  // DEBUG
 
 V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltin(
     Isolate* isolate, Handle<String> name, Handle<Map> map,
-    Builtins::Name builtin_id) {
+    BuiltinIndex builtin_id) {
   Factory* factory = isolate->factory();
   Handle<NativeContext> context(isolate->native_context());
   DCHECK(IsFunctionMapOrSpecialBuiltin(map, builtin_id, context));
@@ -414,7 +414,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltin(
 }
 
 V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithPrototype(
-    Isolate* isolate, Handle<String> name, Builtins::Name builtin_id,
+    Isolate* isolate, Handle<String> name, BuiltinIndex builtin_id,
     Handle<HeapObject> prototype, InstanceType type, int instance_size,
     int inobject_properties, MutableMode prototype_mutability) {
   Factory* factory = isolate->factory();
@@ -459,7 +459,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithPrototype(
 }
 
 V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithoutPrototype(
-    Isolate* isolate, Handle<String> name, Builtins::Name builtin_id) {
+    Isolate* isolate, Handle<String> name, BuiltinIndex builtin_id) {
   Factory* factory = isolate->factory();
   Handle<NativeContext> context(isolate->native_context());
   Handle<Map> map = isolate->strict_function_without_prototype_map();
@@ -477,7 +477,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunctionForBuiltinWithoutPrototype(
 V8_NOINLINE Handle<JSFunction> CreateFunction(
     Isolate* isolate, Handle<String> name, InstanceType type, int instance_size,
     int inobject_properties, Handle<HeapObject> prototype,
-    Builtins::Name builtin_id) {
+    BuiltinIndex builtin_id) {
   DCHECK(Builtins::HasJSLinkage(builtin_id));
 
   Handle<JSFunction> result = CreateFunctionForBuiltinWithPrototype(
@@ -497,7 +497,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunction(
 V8_NOINLINE Handle<JSFunction> CreateFunction(
     Isolate* isolate, const char* name, InstanceType type, int instance_size,
     int inobject_properties, Handle<HeapObject> prototype,
-    Builtins::Name builtin_id) {
+    BuiltinIndex builtin_id) {
   return CreateFunction(
       isolate, isolate->factory()->InternalizeUtf8String(name), type,
       instance_size, inobject_properties, prototype, builtin_id);
@@ -506,7 +506,7 @@ V8_NOINLINE Handle<JSFunction> CreateFunction(
 V8_NOINLINE Handle<JSFunction> InstallFunction(
     Isolate* isolate, Handle<JSObject> target, Handle<String> name,
     InstanceType type, int instance_size, int inobject_properties,
-    Handle<HeapObject> prototype, Builtins::Name call) {
+    Handle<HeapObject> prototype, BuiltinIndex call) {
   DCHECK(Builtins::HasJSLinkage(call));
   Handle<JSFunction> function = CreateFunction(
       isolate, name, type, instance_size, inobject_properties, prototype, call);
@@ -517,7 +517,7 @@ V8_NOINLINE Handle<JSFunction> InstallFunction(
 V8_NOINLINE Handle<JSFunction> InstallFunction(
     Isolate* isolate, Handle<JSObject> target, const char* name,
     InstanceType type, int instance_size, int inobject_properties,
-    Handle<HeapObject> prototype, Builtins::Name call) {
+    Handle<HeapObject> prototype, BuiltinIndex call) {
   return InstallFunction(isolate, target,
                          isolate->factory()->InternalizeUtf8String(name), type,
                          instance_size, inobject_properties, prototype, call);
@@ -531,7 +531,7 @@ V8_NOINLINE Handle<JSFunction> InstallFunction(
 V8_NOINLINE Handle<JSFunction> InstallConstructor(
     Isolate* isolate, Handle<JSObject> target, const char* name,
     InstanceType type, int instance_size, int inobject_properties,
-    Handle<HeapObject> prototype, Builtins::Name call,
+    Handle<HeapObject> prototype, BuiltinIndex call,
     InstanceType constructor_type) {
   Handle<JSFunction> function = InstallFunction(
       isolate, target, isolate->factory()->InternalizeUtf8String(name), type,
@@ -543,8 +543,8 @@ V8_NOINLINE Handle<JSFunction> InstallConstructor(
 
 V8_NOINLINE Handle<JSFunction> SimpleCreateFunction(Isolate* isolate,
                                                     Handle<String> name,
-                                                    Builtins::Name call,
-                                                    int len, bool adapt) {
+                                                    BuiltinIndex call, int len,
+                                                    bool adapt) {
   DCHECK(Builtins::HasJSLinkage(call));
   name = String::Flatten(isolate, name, AllocationType::kOld);
   Handle<JSFunction> fun =
@@ -564,7 +564,7 @@ V8_NOINLINE Handle<JSFunction> SimpleCreateFunction(Isolate* isolate,
 
 V8_NOINLINE Handle<JSFunction> InstallFunctionWithBuiltinId(
     Isolate* isolate, Handle<JSObject> base, const char* name,
-    Builtins::Name call, int len, bool adapt) {
+    BuiltinIndex call, int len, bool adapt) {
   Handle<String> internalized_name =
       isolate->factory()->InternalizeUtf8String(name);
   Handle<JSFunction> fun =
@@ -575,7 +575,7 @@ V8_NOINLINE Handle<JSFunction> InstallFunctionWithBuiltinId(
 
 V8_NOINLINE Handle<JSFunction> SimpleInstallFunction(
     Isolate* isolate, Handle<JSObject> base, const char* name,
-    Builtins::Name call, int len, bool adapt,
+    BuiltinIndex call, int len, bool adapt,
     PropertyAttributes attrs = DONT_ENUM) {
   // Although function name does not have to be internalized the property name
   // will be internalized during property addition anyway, so do it here now.
@@ -589,7 +589,7 @@ V8_NOINLINE Handle<JSFunction> SimpleInstallFunction(
 
 V8_NOINLINE Handle<JSFunction> InstallFunctionAtSymbol(
     Isolate* isolate, Handle<JSObject> base, Handle<Symbol> symbol,
-    const char* symbol_string, Builtins::Name call, int len, bool adapt,
+    const char* symbol_string, BuiltinIndex call, int len, bool adapt,
     PropertyAttributes attrs = DONT_ENUM) {
   Handle<String> internalized_symbol =
       isolate->factory()->InternalizeUtf8String(symbol_string);
@@ -602,8 +602,8 @@ V8_NOINLINE Handle<JSFunction> InstallFunctionAtSymbol(
 V8_NOINLINE void SimpleInstallGetterSetter(Isolate* isolate,
                                            Handle<JSObject> base,
                                            Handle<String> name,
-                                           Builtins::Name call_getter,
-                                           Builtins::Name call_setter) {
+                                           BuiltinIndex call_getter,
+                                           BuiltinIndex call_setter) {
   Handle<String> getter_name =
       Name::ToFunctionName(isolate, name, isolate->factory()->get_string())
           .ToHandleChecked();
@@ -620,8 +620,8 @@ V8_NOINLINE void SimpleInstallGetterSetter(Isolate* isolate,
 }
 
 void SimpleInstallGetterSetter(Isolate* isolate, Handle<JSObject> base,
-                               const char* name, Builtins::Name call_getter,
-                               Builtins::Name call_setter) {
+                               const char* name, BuiltinIndex call_getter,
+                               BuiltinIndex call_setter) {
   SimpleInstallGetterSetter(isolate, base,
                             isolate->factory()->InternalizeUtf8String(name),
                             call_getter, call_setter);
@@ -629,7 +629,7 @@ void SimpleInstallGetterSetter(Isolate* isolate, Handle<JSObject> base,
 
 V8_NOINLINE Handle<JSFunction> SimpleInstallGetter(
     Isolate* isolate, Handle<JSObject> base, Handle<Name> name,
-    Handle<Name> property_name, Builtins::Name call, bool adapt) {
+    Handle<Name> property_name, BuiltinIndex call, bool adapt) {
   Handle<String> getter_name =
       Name::ToFunctionName(isolate, name, isolate->factory()->get_string())
           .ToHandleChecked();
@@ -647,7 +647,7 @@ V8_NOINLINE Handle<JSFunction> SimpleInstallGetter(
 V8_NOINLINE Handle<JSFunction> SimpleInstallGetter(Isolate* isolate,
                                                    Handle<JSObject> base,
                                                    Handle<Name> name,
-                                                   Builtins::Name call,
+                                                   BuiltinIndex call,
                                                    bool adapt) {
   return SimpleInstallGetter(isolate, base, name, name, call, adapt);
 }
@@ -673,7 +673,7 @@ V8_NOINLINE void InstallSpeciesGetter(Isolate* isolate,
   // TODO(adamk): We should be able to share a SharedFunctionInfo
   // between all these JSFunctins.
   SimpleInstallGetter(isolate, constructor, factory->symbol_species_string(),
-                      factory->species_symbol(), Builtins::kReturnReceiver,
+                      factory->species_symbol(), BuiltinIndex::kReturnReceiver,
                       true);
 }
 
@@ -701,9 +701,9 @@ Handle<JSFunction> Genesis::CreateEmptyFunction() {
 
   // Allocate the empty function as the prototype for function according to
   // ES#sec-properties-of-the-function-prototype-object
-  Handle<JSFunction> empty_function =
-      CreateFunctionForBuiltin(isolate(), factory()->empty_string(),
-                               empty_function_map, Builtins::kEmptyFunction);
+  Handle<JSFunction> empty_function = CreateFunctionForBuiltin(
+      isolate(), factory()->empty_string(), empty_function_map,
+      BuiltinIndex::kEmptyFunction);
   native_context()->set_empty_function(*empty_function);
 
   // --- E m p t y ---
@@ -755,7 +755,7 @@ Handle<JSFunction> Genesis::GetThrowTypeErrorIntrinsic() {
   }
   Handle<String> name = factory()->empty_string();
   Handle<JSFunction> function = CreateFunctionForBuiltinWithoutPrototype(
-      isolate(), name, Builtins::kStrictPoisonPillThrower);
+      isolate(), name, BuiltinIndex::kStrictPoisonPillThrower);
   function->shared().DontAdaptArguments();
 
   // %ThrowTypeError% must have a name property with an empty string value. Per
@@ -833,9 +833,10 @@ void Genesis::CreateObjectFunction(Handle<JSFunction> empty_function) {
   int inobject_properties = JSObject::kInitialGlobalObjectUnusedPropertiesCount;
   int instance_size = JSObject::kHeaderSize + kTaggedSize * inobject_properties;
 
-  Handle<JSFunction> object_fun = CreateFunction(
-      isolate_, factory->Object_string(), JS_OBJECT_TYPE, instance_size,
-      inobject_properties, factory->null_value(), Builtins::kObjectConstructor);
+  Handle<JSFunction> object_fun =
+      CreateFunction(isolate_, factory->Object_string(), JS_OBJECT_TYPE,
+                     instance_size, inobject_properties, factory->null_value(),
+                     BuiltinIndex::kObjectConstructor);
   object_fun->shared().set_length(1);
   object_fun->shared().DontAdaptArguments();
   native_context()->set_object_function(*object_fun);
@@ -915,7 +916,7 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
 
   InstallFunctionAtSymbol(isolate(), iterator_prototype,
                           factory()->iterator_symbol(), "[Symbol.iterator]",
-                          Builtins::kReturnReceiver, 0, true);
+                          BuiltinIndex::kReturnReceiver, 0, true);
   native_context()->set_initial_iterator_prototype(*iterator_prototype);
   CHECK_NE(iterator_prototype->map().ptr(),
            isolate_->initial_object_prototype()->map().ptr());
@@ -944,17 +945,17 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
                         static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
   InstallToStringTag(isolate(), generator_object_prototype, "Generator");
   SimpleInstallFunction(isolate(), generator_object_prototype, "next",
-                        Builtins::kGeneratorPrototypeNext, 1, false);
+                        BuiltinIndex::kGeneratorPrototypeNext, 1, false);
   SimpleInstallFunction(isolate(), generator_object_prototype, "return",
-                        Builtins::kGeneratorPrototypeReturn, 1, false);
+                        BuiltinIndex::kGeneratorPrototypeReturn, 1, false);
   SimpleInstallFunction(isolate(), generator_object_prototype, "throw",
-                        Builtins::kGeneratorPrototypeThrow, 1, false);
+                        BuiltinIndex::kGeneratorPrototypeThrow, 1, false);
 
   // Internal version of generator_prototype_next, flagged as non-native such
   // that it doesn't show up in Error traces.
   Handle<JSFunction> generator_next_internal =
       SimpleCreateFunction(isolate(), factory()->next_string(),
-                           Builtins::kGeneratorPrototypeNext, 1, false);
+                           BuiltinIndex::kGeneratorPrototypeNext, 1, false);
   generator_next_internal->shared().set_native(false);
   native_context()->set_generator_next_internal(*generator_next_internal);
 
@@ -963,21 +964,21 @@ void Genesis::CreateIteratorMaps(Handle<JSFunction> empty) {
   {
     Handle<JSFunction> async_module_evaluate_internal =
         SimpleCreateFunction(isolate(), factory()->next_string(),
-                             Builtins::kAsyncModuleEvaluate, 1, false);
+                             BuiltinIndex::kAsyncModuleEvaluate, 1, false);
     async_module_evaluate_internal->shared().set_native(false);
     native_context()->set_async_module_evaluate_internal(
         *async_module_evaluate_internal);
 
     Handle<JSFunction> call_async_module_fulfilled =
         SimpleCreateFunction(isolate(), factory()->empty_string(),
-                             Builtins::kCallAsyncModuleFulfilled, 1, false);
+                             BuiltinIndex::kCallAsyncModuleFulfilled, 1, false);
     call_async_module_fulfilled->shared().set_native(false);
     native_context()->set_call_async_module_fulfilled(
         *call_async_module_fulfilled);
 
     Handle<JSFunction> call_async_module_rejected =
         SimpleCreateFunction(isolate(), factory()->empty_string(),
-                             Builtins::kCallAsyncModuleRejected, 1, false);
+                             BuiltinIndex::kCallAsyncModuleRejected, 1, false);
     call_async_module_rejected->shared().set_native(false);
     native_context()->set_call_async_module_rejected(
         *call_async_module_rejected);
@@ -1016,7 +1017,7 @@ void Genesis::CreateAsyncIteratorMaps(Handle<JSFunction> empty) {
 
   InstallFunctionAtSymbol(
       isolate(), async_iterator_prototype, factory()->async_iterator_symbol(),
-      "[Symbol.asyncIterator]", Builtins::kReturnReceiver, 0, true);
+      "[Symbol.asyncIterator]", BuiltinIndex::kReturnReceiver, 0, true);
   native_context()->set_initial_async_iterator_prototype(
       *async_iterator_prototype);
 
@@ -1025,13 +1026,13 @@ void Genesis::CreateAsyncIteratorMaps(Handle<JSFunction> empty) {
   Handle<JSObject> async_from_sync_iterator_prototype = factory()->NewJSObject(
       isolate()->object_function(), AllocationType::kOld);
   SimpleInstallFunction(isolate(), async_from_sync_iterator_prototype, "next",
-                        Builtins::kAsyncFromSyncIteratorPrototypeNext, 1,
+                        BuiltinIndex::kAsyncFromSyncIteratorPrototypeNext, 1,
                         false);
   SimpleInstallFunction(isolate(), async_from_sync_iterator_prototype, "return",
-                        Builtins::kAsyncFromSyncIteratorPrototypeReturn, 1,
+                        BuiltinIndex::kAsyncFromSyncIteratorPrototypeReturn, 1,
                         false);
   SimpleInstallFunction(isolate(), async_from_sync_iterator_prototype, "throw",
-                        Builtins::kAsyncFromSyncIteratorPrototypeThrow, 1,
+                        BuiltinIndex::kAsyncFromSyncIteratorPrototypeThrow, 1,
                         false);
 
   InstallToStringTag(isolate(), async_from_sync_iterator_prototype,
@@ -1081,11 +1082,11 @@ void Genesis::CreateAsyncIteratorMaps(Handle<JSFunction> empty) {
   InstallToStringTag(isolate(), async_generator_object_prototype,
                      "AsyncGenerator");
   SimpleInstallFunction(isolate(), async_generator_object_prototype, "next",
-                        Builtins::kAsyncGeneratorPrototypeNext, 1, false);
+                        BuiltinIndex::kAsyncGeneratorPrototypeNext, 1, false);
   SimpleInstallFunction(isolate(), async_generator_object_prototype, "return",
-                        Builtins::kAsyncGeneratorPrototypeReturn, 1, false);
+                        BuiltinIndex::kAsyncGeneratorPrototypeReturn, 1, false);
   SimpleInstallFunction(isolate(), async_generator_object_prototype, "throw",
-                        Builtins::kAsyncGeneratorPrototypeThrow, 1, false);
+                        BuiltinIndex::kAsyncGeneratorPrototypeThrow, 1, false);
 
   // Create maps for generator functions and their prototypes.  Store those
   // maps in the native context. The "prototype" property descriptor is
@@ -1297,8 +1298,8 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
     Handle<JSObject> prototype =
         factory()->NewFunctionPrototype(isolate()->object_function());
     js_global_object_function = CreateFunctionForBuiltinWithPrototype(
-        isolate(), name, Builtins::kIllegal, prototype, JS_GLOBAL_OBJECT_TYPE,
-        JSGlobalObject::kHeaderSize, 0, MUTABLE);
+        isolate(), name, BuiltinIndex::kIllegal, prototype,
+        JS_GLOBAL_OBJECT_TYPE, JSGlobalObject::kHeaderSize, 0, MUTABLE);
 #ifdef DEBUG
     LookupIterator it(isolate(), prototype, factory()->constructor_string(),
                       LookupIterator::OWN_SKIP_INTERCEPTOR);
@@ -1327,7 +1328,7 @@ Handle<JSGlobalObject> Genesis::CreateNewGlobals(
   if (global_proxy_template.IsEmpty()) {
     Handle<String> name = factory()->empty_string();
     global_proxy_function = CreateFunctionForBuiltinWithPrototype(
-        isolate(), name, Builtins::kIllegal, factory()->the_hole_value(),
+        isolate(), name, BuiltinIndex::kIllegal, factory()->the_hole_value(),
         JS_GLOBAL_PROXY_TYPE, JSGlobalProxy::SizeWithEmbedderFields(0), 0,
         MUTABLE);
   } else {
@@ -1407,7 +1408,7 @@ static void InstallWithIntrinsicDefaultProto(Isolate* isolate,
 static void InstallError(
     Isolate* isolate, Handle<JSObject> global, Handle<String> name,
     int context_index,
-    Builtins::Name error_constructor = Builtins::kErrorConstructor,
+    BuiltinIndex error_constructor = BuiltinIndex::kErrorConstructor,
     int error_function_length = 1, int in_object_properties = 2) {
   Factory* factory = isolate->factory();
 
@@ -1427,7 +1428,7 @@ static void InstallError(
 
   if (context_index == Context::ERROR_FUNCTION_INDEX) {
     SimpleInstallFunction(isolate, error_fun, "captureStackTrace",
-                          Builtins::kErrorCaptureStackTrace, 2, false);
+                          BuiltinIndex::kErrorCaptureStackTrace, 2, false);
   }
 
   InstallWithIntrinsicDefaultProto(isolate, error_fun, context_index);
@@ -1450,7 +1451,7 @@ static void InstallError(
     if (context_index == Context::ERROR_FUNCTION_INDEX) {
       Handle<JSFunction> to_string_fun =
           SimpleInstallFunction(isolate, prototype, "toString",
-                                Builtins::kErrorPrototypeToString, 0, true);
+                                BuiltinIndex::kErrorPrototypeToString, 0, true);
       isolate->native_context()->set_error_to_string(*to_string_fun);
       isolate->native_context()->set_initial_error_prototype(*prototype);
     } else {
@@ -1541,95 +1542,98 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           DONT_ENUM);
 
     SimpleInstallFunction(isolate_, object_function, "assign",
-                          Builtins::kObjectAssign, 2, false);
+                          BuiltinIndex::kObjectAssign, 2, false);
     SimpleInstallFunction(isolate_, object_function, "getOwnPropertyDescriptor",
-                          Builtins::kObjectGetOwnPropertyDescriptor, 2, false);
-    SimpleInstallFunction(isolate_, object_function,
-                          "getOwnPropertyDescriptors",
-                          Builtins::kObjectGetOwnPropertyDescriptors, 1, false);
+                          BuiltinIndex::kObjectGetOwnPropertyDescriptor, 2,
+                          false);
+    SimpleInstallFunction(
+        isolate_, object_function, "getOwnPropertyDescriptors",
+        BuiltinIndex::kObjectGetOwnPropertyDescriptors, 1, false);
     SimpleInstallFunction(isolate_, object_function, "getOwnPropertyNames",
-                          Builtins::kObjectGetOwnPropertyNames, 1, true);
+                          BuiltinIndex::kObjectGetOwnPropertyNames, 1, true);
     SimpleInstallFunction(isolate_, object_function, "getOwnPropertySymbols",
-                          Builtins::kObjectGetOwnPropertySymbols, 1, false);
-    SimpleInstallFunction(isolate_, object_function, "is", Builtins::kObjectIs,
-                          2, true);
+                          BuiltinIndex::kObjectGetOwnPropertySymbols, 1, false);
+    SimpleInstallFunction(isolate_, object_function, "is",
+                          BuiltinIndex::kObjectIs, 2, true);
     SimpleInstallFunction(isolate_, object_function, "preventExtensions",
-                          Builtins::kObjectPreventExtensions, 1, true);
+                          BuiltinIndex::kObjectPreventExtensions, 1, true);
     SimpleInstallFunction(isolate_, object_function, "seal",
-                          Builtins::kObjectSeal, 1, false);
+                          BuiltinIndex::kObjectSeal, 1, false);
 
-    Handle<JSFunction> object_create = SimpleInstallFunction(
-        isolate_, object_function, "create", Builtins::kObjectCreate, 2, false);
+    Handle<JSFunction> object_create =
+        SimpleInstallFunction(isolate_, object_function, "create",
+                              BuiltinIndex::kObjectCreate, 2, false);
     native_context()->set_object_create(*object_create);
 
     SimpleInstallFunction(isolate_, object_function, "defineProperties",
-                          Builtins::kObjectDefineProperties, 2, true);
+                          BuiltinIndex::kObjectDefineProperties, 2, true);
 
     SimpleInstallFunction(isolate_, object_function, "defineProperty",
-                          Builtins::kObjectDefineProperty, 3, true);
+                          BuiltinIndex::kObjectDefineProperty, 3, true);
 
     SimpleInstallFunction(isolate_, object_function, "freeze",
-                          Builtins::kObjectFreeze, 1, false);
+                          BuiltinIndex::kObjectFreeze, 1, false);
 
     SimpleInstallFunction(isolate_, object_function, "getPrototypeOf",
-                          Builtins::kObjectGetPrototypeOf, 1, true);
+                          BuiltinIndex::kObjectGetPrototypeOf, 1, true);
     SimpleInstallFunction(isolate_, object_function, "setPrototypeOf",
-                          Builtins::kObjectSetPrototypeOf, 2, true);
+                          BuiltinIndex::kObjectSetPrototypeOf, 2, true);
 
     SimpleInstallFunction(isolate_, object_function, "isExtensible",
-                          Builtins::kObjectIsExtensible, 1, true);
+                          BuiltinIndex::kObjectIsExtensible, 1, true);
     SimpleInstallFunction(isolate_, object_function, "isFrozen",
-                          Builtins::kObjectIsFrozen, 1, false);
+                          BuiltinIndex::kObjectIsFrozen, 1, false);
 
     SimpleInstallFunction(isolate_, object_function, "isSealed",
-                          Builtins::kObjectIsSealed, 1, false);
+                          BuiltinIndex::kObjectIsSealed, 1, false);
 
     SimpleInstallFunction(isolate_, object_function, "keys",
-                          Builtins::kObjectKeys, 1, true);
+                          BuiltinIndex::kObjectKeys, 1, true);
     SimpleInstallFunction(isolate_, object_function, "entries",
-                          Builtins::kObjectEntries, 1, true);
+                          BuiltinIndex::kObjectEntries, 1, true);
     SimpleInstallFunction(isolate_, object_function, "fromEntries",
-                          Builtins::kObjectFromEntries, 1, false);
+                          BuiltinIndex::kObjectFromEntries, 1, false);
     SimpleInstallFunction(isolate_, object_function, "values",
-                          Builtins::kObjectValues, 1, true);
+                          BuiltinIndex::kObjectValues, 1, true);
 
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "__defineGetter__", Builtins::kObjectDefineGetter, 2,
-                          true);
+                          "__defineGetter__", BuiltinIndex::kObjectDefineGetter,
+                          2, true);
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "__defineSetter__", Builtins::kObjectDefineSetter, 2,
-                          true);
+                          "__defineSetter__", BuiltinIndex::kObjectDefineSetter,
+                          2, true);
+    SimpleInstallFunction(
+        isolate_, isolate_->initial_object_prototype(), "hasOwnProperty",
+        BuiltinIndex::kObjectPrototypeHasOwnProperty, 1, true);
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "hasOwnProperty",
-                          Builtins::kObjectPrototypeHasOwnProperty, 1, true);
+                          "__lookupGetter__", BuiltinIndex::kObjectLookupGetter,
+                          1, true);
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "__lookupGetter__", Builtins::kObjectLookupGetter, 1,
-                          true);
-    SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "__lookupSetter__", Builtins::kObjectLookupSetter, 1,
-                          true);
+                          "__lookupSetter__", BuiltinIndex::kObjectLookupSetter,
+                          1, true);
     SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
                           "isPrototypeOf",
-                          Builtins::kObjectPrototypeIsPrototypeOf, 1, true);
+                          BuiltinIndex::kObjectPrototypeIsPrototypeOf, 1, true);
     SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "propertyIsEnumerable",
-        Builtins::kObjectPrototypePropertyIsEnumerable, 1, false);
+        BuiltinIndex::kObjectPrototypePropertyIsEnumerable, 1, false);
     Handle<JSFunction> object_to_string = SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "toString",
-        Builtins::kObjectPrototypeToString, 0, true);
+        BuiltinIndex::kObjectPrototypeToString, 0, true);
     native_context()->set_object_to_string(*object_to_string);
     Handle<JSFunction> object_value_of = SimpleInstallFunction(
         isolate_, isolate_->initial_object_prototype(), "valueOf",
-        Builtins::kObjectPrototypeValueOf, 0, true);
+        BuiltinIndex::kObjectPrototypeValueOf, 0, true);
     native_context()->set_object_value_of_function(*object_value_of);
 
-    SimpleInstallGetterSetter(
-        isolate_, isolate_->initial_object_prototype(), factory->proto_string(),
-        Builtins::kObjectPrototypeGetProto, Builtins::kObjectPrototypeSetProto);
+    SimpleInstallGetterSetter(isolate_, isolate_->initial_object_prototype(),
+                              factory->proto_string(),
+                              BuiltinIndex::kObjectPrototypeGetProto,
+                              BuiltinIndex::kObjectPrototypeSetProto);
 
-    SimpleInstallFunction(isolate_, isolate_->initial_object_prototype(),
-                          "toLocaleString",
-                          Builtins::kObjectPrototypeToLocaleString, 0, true);
+    SimpleInstallFunction(
+        isolate_, isolate_->initial_object_prototype(), "toLocaleString",
+        BuiltinIndex::kObjectPrototypeToLocaleString, 0, true);
   }
 
   Handle<JSObject> global(native_context()->global_object(), isolate());
@@ -1639,7 +1643,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> function_fun =
         InstallFunction(isolate_, global, "Function", JS_FUNCTION_TYPE,
                         JSFunction::kSizeWithPrototype, 0, prototype,
-                        Builtins::kFunctionConstructor);
+                        BuiltinIndex::kFunctionConstructor);
     // Function instances are sloppy by default.
     function_fun->set_prototype_or_initial_map(*isolate_->sloppy_function_map(),
                                                kReleaseStore);
@@ -1653,21 +1657,21 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                           function_fun, DONT_ENUM);
     Handle<JSFunction> function_prototype_apply =
         SimpleInstallFunction(isolate_, prototype, "apply",
-                              Builtins::kFunctionPrototypeApply, 2, false);
+                              BuiltinIndex::kFunctionPrototypeApply, 2, false);
     native_context()->set_function_prototype_apply(*function_prototype_apply);
     SimpleInstallFunction(isolate_, prototype, "bind",
-                          Builtins::kFastFunctionPrototypeBind, 1, false);
+                          BuiltinIndex::kFastFunctionPrototypeBind, 1, false);
     SimpleInstallFunction(isolate_, prototype, "call",
-                          Builtins::kFunctionPrototypeCall, 1, false);
-    Handle<JSFunction> function_to_string =
-        SimpleInstallFunction(isolate_, prototype, "toString",
-                              Builtins::kFunctionPrototypeToString, 0, false);
+                          BuiltinIndex::kFunctionPrototypeCall, 1, false);
+    Handle<JSFunction> function_to_string = SimpleInstallFunction(
+        isolate_, prototype, "toString",
+        BuiltinIndex::kFunctionPrototypeToString, 0, false);
     native_context()->set_function_to_string(*function_to_string);
 
     // Install the @@hasInstance function.
     Handle<JSFunction> has_instance = InstallFunctionAtSymbol(
         isolate_, prototype, factory->has_instance_symbol(),
-        "[Symbol.hasInstance]", Builtins::kFunctionPrototypeHasInstance, 1,
+        "[Symbol.hasInstance]", BuiltinIndex::kFunctionPrototypeHasInstance, 1,
         true,
         static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY));
     native_context()->set_function_has_instance(*has_instance);
@@ -1692,7 +1696,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // --- A r r a y ---
     Handle<JSFunction> array_function = InstallConstructor(
         isolate_, global, "Array", JS_ARRAY_TYPE, JSArray::kHeaderSize, 0,
-        isolate_->initial_object_prototype(), Builtins::kArrayConstructor,
+        isolate_->initial_object_prototype(), BuiltinIndex::kArrayConstructor,
         JS_ARRAY_CONSTRUCTOR_TYPE);
     array_function->shared().DontAdaptArguments();
 
@@ -1734,91 +1738,93 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_initial_array_prototype(*proto);
 
     SimpleInstallFunction(isolate_, array_function, "isArray",
-                          Builtins::kArrayIsArray, 1, true);
+                          BuiltinIndex::kArrayIsArray, 1, true);
     SimpleInstallFunction(isolate_, array_function, "from",
-                          Builtins::kArrayFrom, 1, false);
-    SimpleInstallFunction(isolate_, array_function, "of", Builtins::kArrayOf, 0,
-                          false);
+                          BuiltinIndex::kArrayFrom, 1, false);
+    SimpleInstallFunction(isolate_, array_function, "of",
+                          BuiltinIndex::kArrayOf, 0, false);
 
     JSObject::AddProperty(isolate_, proto, factory->constructor_string(),
                           array_function, DONT_ENUM);
 
-    SimpleInstallFunction(isolate_, proto, "concat", Builtins::kArrayConcat, 1,
-                          false);
+    SimpleInstallFunction(isolate_, proto, "concat", BuiltinIndex::kArrayConcat,
+                          1, false);
     SimpleInstallFunction(isolate_, proto, "copyWithin",
-                          Builtins::kArrayPrototypeCopyWithin, 2, false);
+                          BuiltinIndex::kArrayPrototypeCopyWithin, 2, false);
     SimpleInstallFunction(isolate_, proto, "fill",
-                          Builtins::kArrayPrototypeFill, 1, false);
+                          BuiltinIndex::kArrayPrototypeFill, 1, false);
     SimpleInstallFunction(isolate_, proto, "find",
-                          Builtins::kArrayPrototypeFind, 1, false);
+                          BuiltinIndex::kArrayPrototypeFind, 1, false);
     SimpleInstallFunction(isolate_, proto, "findIndex",
-                          Builtins::kArrayPrototypeFindIndex, 1, false);
+                          BuiltinIndex::kArrayPrototypeFindIndex, 1, false);
     SimpleInstallFunction(isolate_, proto, "lastIndexOf",
-                          Builtins::kArrayPrototypeLastIndexOf, 1, false);
-    SimpleInstallFunction(isolate_, proto, "pop", Builtins::kArrayPrototypePop,
-                          0, false);
+                          BuiltinIndex::kArrayPrototypeLastIndexOf, 1, false);
+    SimpleInstallFunction(isolate_, proto, "pop",
+                          BuiltinIndex::kArrayPrototypePop, 0, false);
     SimpleInstallFunction(isolate_, proto, "push",
-                          Builtins::kArrayPrototypePush, 1, false);
+                          BuiltinIndex::kArrayPrototypePush, 1, false);
     SimpleInstallFunction(isolate_, proto, "reverse",
-                          Builtins::kArrayPrototypeReverse, 0, false);
+                          BuiltinIndex::kArrayPrototypeReverse, 0, false);
     SimpleInstallFunction(isolate_, proto, "shift",
-                          Builtins::kArrayPrototypeShift, 0, false);
+                          BuiltinIndex::kArrayPrototypeShift, 0, false);
     SimpleInstallFunction(isolate_, proto, "unshift",
-                          Builtins::kArrayPrototypeUnshift, 1, false);
+                          BuiltinIndex::kArrayPrototypeUnshift, 1, false);
     SimpleInstallFunction(isolate_, proto, "slice",
-                          Builtins::kArrayPrototypeSlice, 2, false);
+                          BuiltinIndex::kArrayPrototypeSlice, 2, false);
     SimpleInstallFunction(isolate_, proto, "sort",
-                          Builtins::kArrayPrototypeSort, 1, false);
+                          BuiltinIndex::kArrayPrototypeSort, 1, false);
     SimpleInstallFunction(isolate_, proto, "splice",
-                          Builtins::kArrayPrototypeSplice, 2, false);
-    SimpleInstallFunction(isolate_, proto, "includes", Builtins::kArrayIncludes,
-                          1, false);
-    SimpleInstallFunction(isolate_, proto, "indexOf", Builtins::kArrayIndexOf,
-                          1, false);
+                          BuiltinIndex::kArrayPrototypeSplice, 2, false);
+    SimpleInstallFunction(isolate_, proto, "includes",
+                          BuiltinIndex::kArrayIncludes, 1, false);
+    SimpleInstallFunction(isolate_, proto, "indexOf",
+                          BuiltinIndex::kArrayIndexOf, 1, false);
     SimpleInstallFunction(isolate_, proto, "join",
-                          Builtins::kArrayPrototypeJoin, 1, false);
+                          BuiltinIndex::kArrayPrototypeJoin, 1, false);
 
     {  // Set up iterator-related properties.
       Handle<JSFunction> keys = InstallFunctionWithBuiltinId(
-          isolate_, proto, "keys", Builtins::kArrayPrototypeKeys, 0, true);
+          isolate_, proto, "keys", BuiltinIndex::kArrayPrototypeKeys, 0, true);
       native_context()->set_array_keys_iterator(*keys);
 
       Handle<JSFunction> entries = InstallFunctionWithBuiltinId(
-          isolate_, proto, "entries", Builtins::kArrayPrototypeEntries, 0,
+          isolate_, proto, "entries", BuiltinIndex::kArrayPrototypeEntries, 0,
           true);
       native_context()->set_array_entries_iterator(*entries);
 
       Handle<JSFunction> values = InstallFunctionWithBuiltinId(
-          isolate_, proto, "values", Builtins::kArrayPrototypeValues, 0, true);
+          isolate_, proto, "values", BuiltinIndex::kArrayPrototypeValues, 0,
+          true);
       JSObject::AddProperty(isolate_, proto, factory->iterator_symbol(), values,
                             DONT_ENUM);
       native_context()->set_array_values_iterator(*values);
     }
 
     Handle<JSFunction> for_each_fun = SimpleInstallFunction(
-        isolate_, proto, "forEach", Builtins::kArrayForEach, 1, false);
+        isolate_, proto, "forEach", BuiltinIndex::kArrayForEach, 1, false);
     native_context()->set_array_for_each_iterator(*for_each_fun);
-    SimpleInstallFunction(isolate_, proto, "filter", Builtins::kArrayFilter, 1,
-                          false);
+    SimpleInstallFunction(isolate_, proto, "filter", BuiltinIndex::kArrayFilter,
+                          1, false);
     SimpleInstallFunction(isolate_, proto, "flat",
-                          Builtins::kArrayPrototypeFlat, 0, false);
+                          BuiltinIndex::kArrayPrototypeFlat, 0, false);
     SimpleInstallFunction(isolate_, proto, "flatMap",
-                          Builtins::kArrayPrototypeFlatMap, 1, false);
-    SimpleInstallFunction(isolate_, proto, "map", Builtins::kArrayMap, 1,
+                          BuiltinIndex::kArrayPrototypeFlatMap, 1, false);
+    SimpleInstallFunction(isolate_, proto, "map", BuiltinIndex::kArrayMap, 1,
                           false);
-    SimpleInstallFunction(isolate_, proto, "every", Builtins::kArrayEvery, 1,
+    SimpleInstallFunction(isolate_, proto, "every", BuiltinIndex::kArrayEvery,
+                          1, false);
+    SimpleInstallFunction(isolate_, proto, "some", BuiltinIndex::kArraySome, 1,
                           false);
-    SimpleInstallFunction(isolate_, proto, "some", Builtins::kArraySome, 1,
-                          false);
-    SimpleInstallFunction(isolate_, proto, "reduce", Builtins::kArrayReduce, 1,
-                          false);
+    SimpleInstallFunction(isolate_, proto, "reduce", BuiltinIndex::kArrayReduce,
+                          1, false);
     SimpleInstallFunction(isolate_, proto, "reduceRight",
-                          Builtins::kArrayReduceRight, 1, false);
+                          BuiltinIndex::kArrayReduceRight, 1, false);
     SimpleInstallFunction(isolate_, proto, "toLocaleString",
-                          Builtins::kArrayPrototypeToLocaleString, 0, false);
+                          BuiltinIndex::kArrayPrototypeToLocaleString, 0,
+                          false);
     array_prototype_to_string_fun =
         SimpleInstallFunction(isolate_, proto, "toString",
-                              Builtins::kArrayPrototypeToString, 0, false);
+                              BuiltinIndex::kArrayPrototypeToString, 0, false);
 
     Handle<JSObject> unscopables = factory->NewJSObjectWithNullProto();
     InstallTrueValuedProperty(isolate_, unscopables, "copyWithin");
@@ -1857,13 +1863,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                        factory->ArrayIterator_string());
 
     InstallFunctionWithBuiltinId(isolate_, array_iterator_prototype, "next",
-                                 Builtins::kArrayIteratorPrototypeNext, 0,
+                                 BuiltinIndex::kArrayIteratorPrototypeNext, 0,
                                  true);
 
     Handle<JSFunction> array_iterator_function =
         CreateFunction(isolate_, factory->ArrayIterator_string(),
                        JS_ARRAY_ITERATOR_TYPE, JSArrayIterator::kHeaderSize, 0,
-                       array_iterator_prototype, Builtins::kIllegal);
+                       array_iterator_prototype, BuiltinIndex::kIllegal);
     array_iterator_function->shared().set_native(false);
 
     native_context()->set_initial_array_iterator_map(
@@ -1876,7 +1882,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> number_fun = InstallFunction(
         isolate_, global, "Number", JS_PRIMITIVE_WRAPPER_TYPE,
         JSPrimitiveWrapper::kHeaderSize, 0,
-        isolate_->initial_object_prototype(), Builtins::kNumberConstructor);
+        isolate_->initial_object_prototype(), BuiltinIndex::kNumberConstructor);
     number_fun->shared().DontAdaptArguments();
     number_fun->shared().set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, number_fun,
@@ -1894,39 +1900,42 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the Number.prototype methods.
     SimpleInstallFunction(isolate_, prototype, "toExponential",
-                          Builtins::kNumberPrototypeToExponential, 1, false);
+                          BuiltinIndex::kNumberPrototypeToExponential, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "toFixed",
-                          Builtins::kNumberPrototypeToFixed, 1, false);
+                          BuiltinIndex::kNumberPrototypeToFixed, 1, false);
     SimpleInstallFunction(isolate_, prototype, "toPrecision",
-                          Builtins::kNumberPrototypeToPrecision, 1, false);
+                          BuiltinIndex::kNumberPrototypeToPrecision, 1, false);
     SimpleInstallFunction(isolate_, prototype, "toString",
-                          Builtins::kNumberPrototypeToString, 1, false);
+                          BuiltinIndex::kNumberPrototypeToString, 1, false);
     SimpleInstallFunction(isolate_, prototype, "valueOf",
-                          Builtins::kNumberPrototypeValueOf, 0, true);
+                          BuiltinIndex::kNumberPrototypeValueOf, 0, true);
 
     SimpleInstallFunction(isolate_, prototype, "toLocaleString",
-                          Builtins::kNumberPrototypeToLocaleString, 0, false);
+                          BuiltinIndex::kNumberPrototypeToLocaleString, 0,
+                          false);
 
     // Install the Number functions.
     SimpleInstallFunction(isolate_, number_fun, "isFinite",
-                          Builtins::kNumberIsFinite, 1, true);
+                          BuiltinIndex::kNumberIsFinite, 1, true);
     SimpleInstallFunction(isolate_, number_fun, "isInteger",
-                          Builtins::kNumberIsInteger, 1, true);
-    SimpleInstallFunction(isolate_, number_fun, "isNaN", Builtins::kNumberIsNaN,
-                          1, true);
+                          BuiltinIndex::kNumberIsInteger, 1, true);
+    SimpleInstallFunction(isolate_, number_fun, "isNaN",
+                          BuiltinIndex::kNumberIsNaN, 1, true);
     SimpleInstallFunction(isolate_, number_fun, "isSafeInteger",
-                          Builtins::kNumberIsSafeInteger, 1, true);
+                          BuiltinIndex::kNumberIsSafeInteger, 1, true);
 
     // Install Number.parseFloat and Global.parseFloat.
     Handle<JSFunction> parse_float_fun =
         SimpleInstallFunction(isolate_, number_fun, "parseFloat",
-                              Builtins::kNumberParseFloat, 1, true);
+                              BuiltinIndex::kNumberParseFloat, 1, true);
     JSObject::AddProperty(isolate_, global_object, "parseFloat",
                           parse_float_fun, DONT_ENUM);
 
     // Install Number.parseInt and Global.parseInt.
-    Handle<JSFunction> parse_int_fun = SimpleInstallFunction(
-        isolate_, number_fun, "parseInt", Builtins::kNumberParseInt, 2, true);
+    Handle<JSFunction> parse_int_fun =
+        SimpleInstallFunction(isolate_, number_fun, "parseInt",
+                              BuiltinIndex::kNumberParseInt, 2, true);
     JSObject::AddProperty(isolate_, global_object, "parseInt", parse_int_fun,
                           DONT_ENUM);
 
@@ -1957,10 +1966,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   }
 
   {  // --- B o o l e a n ---
-    Handle<JSFunction> boolean_fun = InstallFunction(
-        isolate_, global, "Boolean", JS_PRIMITIVE_WRAPPER_TYPE,
-        JSPrimitiveWrapper::kHeaderSize, 0,
-        isolate_->initial_object_prototype(), Builtins::kBooleanConstructor);
+    Handle<JSFunction> boolean_fun =
+        InstallFunction(isolate_, global, "Boolean", JS_PRIMITIVE_WRAPPER_TYPE,
+                        JSPrimitiveWrapper::kHeaderSize, 0,
+                        isolate_->initial_object_prototype(),
+                        BuiltinIndex::kBooleanConstructor);
     boolean_fun->shared().DontAdaptArguments();
     boolean_fun->shared().set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, boolean_fun,
@@ -1978,16 +1988,16 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the Boolean.prototype methods.
     SimpleInstallFunction(isolate_, prototype, "toString",
-                          Builtins::kBooleanPrototypeToString, 0, true);
+                          BuiltinIndex::kBooleanPrototypeToString, 0, true);
     SimpleInstallFunction(isolate_, prototype, "valueOf",
-                          Builtins::kBooleanPrototypeValueOf, 0, true);
+                          BuiltinIndex::kBooleanPrototypeValueOf, 0, true);
   }
 
   {  // --- S t r i n g ---
     Handle<JSFunction> string_fun = InstallFunction(
         isolate_, global, "String", JS_PRIMITIVE_WRAPPER_TYPE,
         JSPrimitiveWrapper::kHeaderSize, 0,
-        isolate_->initial_object_prototype(), Builtins::kStringConstructor);
+        isolate_->initial_object_prototype(), BuiltinIndex::kStringConstructor);
     string_fun->shared().DontAdaptArguments();
     string_fun->shared().set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, string_fun,
@@ -2009,15 +2019,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the String.fromCharCode function.
     SimpleInstallFunction(isolate_, string_fun, "fromCharCode",
-                          Builtins::kStringFromCharCode, 1, false);
+                          BuiltinIndex::kStringFromCharCode, 1, false);
 
     // Install the String.fromCodePoint function.
     SimpleInstallFunction(isolate_, string_fun, "fromCodePoint",
-                          Builtins::kStringFromCodePoint, 1, false);
+                          BuiltinIndex::kStringFromCodePoint, 1, false);
 
     // Install the String.raw function.
-    SimpleInstallFunction(isolate_, string_fun, "raw", Builtins::kStringRaw, 1,
-                          false);
+    SimpleInstallFunction(isolate_, string_fun, "raw", BuiltinIndex::kStringRaw,
+                          1, false);
 
     // Create the %StringPrototype%
     Handle<JSPrimitiveWrapper> prototype = Handle<JSPrimitiveWrapper>::cast(
@@ -2032,129 +2042,133 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the String.prototype methods.
     SimpleInstallFunction(isolate_, prototype, "anchor",
-                          Builtins::kStringPrototypeAnchor, 1, false);
+                          BuiltinIndex::kStringPrototypeAnchor, 1, false);
     SimpleInstallFunction(isolate_, prototype, "big",
-                          Builtins::kStringPrototypeBig, 0, false);
+                          BuiltinIndex::kStringPrototypeBig, 0, false);
     SimpleInstallFunction(isolate_, prototype, "blink",
-                          Builtins::kStringPrototypeBlink, 0, false);
+                          BuiltinIndex::kStringPrototypeBlink, 0, false);
     SimpleInstallFunction(isolate_, prototype, "bold",
-                          Builtins::kStringPrototypeBold, 0, false);
+                          BuiltinIndex::kStringPrototypeBold, 0, false);
     SimpleInstallFunction(isolate_, prototype, "charAt",
-                          Builtins::kStringPrototypeCharAt, 1, true);
+                          BuiltinIndex::kStringPrototypeCharAt, 1, true);
     SimpleInstallFunction(isolate_, prototype, "charCodeAt",
-                          Builtins::kStringPrototypeCharCodeAt, 1, true);
+                          BuiltinIndex::kStringPrototypeCharCodeAt, 1, true);
     SimpleInstallFunction(isolate_, prototype, "codePointAt",
-                          Builtins::kStringPrototypeCodePointAt, 1, true);
+                          BuiltinIndex::kStringPrototypeCodePointAt, 1, true);
     SimpleInstallFunction(isolate_, prototype, "concat",
-                          Builtins::kStringPrototypeConcat, 1, false);
+                          BuiltinIndex::kStringPrototypeConcat, 1, false);
     SimpleInstallFunction(isolate_, prototype, "endsWith",
-                          Builtins::kStringPrototypeEndsWith, 1, false);
+                          BuiltinIndex::kStringPrototypeEndsWith, 1, false);
     SimpleInstallFunction(isolate_, prototype, "fontcolor",
-                          Builtins::kStringPrototypeFontcolor, 1, false);
+                          BuiltinIndex::kStringPrototypeFontcolor, 1, false);
     SimpleInstallFunction(isolate_, prototype, "fontsize",
-                          Builtins::kStringPrototypeFontsize, 1, false);
+                          BuiltinIndex::kStringPrototypeFontsize, 1, false);
     SimpleInstallFunction(isolate_, prototype, "fixed",
-                          Builtins::kStringPrototypeFixed, 0, false);
+                          BuiltinIndex::kStringPrototypeFixed, 0, false);
     SimpleInstallFunction(isolate_, prototype, "includes",
-                          Builtins::kStringPrototypeIncludes, 1, false);
+                          BuiltinIndex::kStringPrototypeIncludes, 1, false);
     SimpleInstallFunction(isolate_, prototype, "indexOf",
-                          Builtins::kStringPrototypeIndexOf, 1, false);
+                          BuiltinIndex::kStringPrototypeIndexOf, 1, false);
     SimpleInstallFunction(isolate_, prototype, "italics",
-                          Builtins::kStringPrototypeItalics, 0, false);
+                          BuiltinIndex::kStringPrototypeItalics, 0, false);
     SimpleInstallFunction(isolate_, prototype, "lastIndexOf",
-                          Builtins::kStringPrototypeLastIndexOf, 1, false);
+                          BuiltinIndex::kStringPrototypeLastIndexOf, 1, false);
     SimpleInstallFunction(isolate_, prototype, "link",
-                          Builtins::kStringPrototypeLink, 1, false);
+                          BuiltinIndex::kStringPrototypeLink, 1, false);
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "localeCompare",
-                          Builtins::kStringPrototypeLocaleCompare, 1, false);
+                          BuiltinIndex::kStringPrototypeLocaleCompare, 1,
+                          false);
 #else
     SimpleInstallFunction(isolate_, prototype, "localeCompare",
-                          Builtins::kStringPrototypeLocaleCompare, 1, true);
+                          BuiltinIndex::kStringPrototypeLocaleCompare, 1, true);
 #endif  // V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "match",
-                          Builtins::kStringPrototypeMatch, 1, true);
+                          BuiltinIndex::kStringPrototypeMatch, 1, true);
     SimpleInstallFunction(isolate_, prototype, "matchAll",
-                          Builtins::kStringPrototypeMatchAll, 1, true);
+                          BuiltinIndex::kStringPrototypeMatchAll, 1, true);
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "normalize",
-                          Builtins::kStringPrototypeNormalizeIntl, 0, false);
+                          BuiltinIndex::kStringPrototypeNormalizeIntl, 0,
+                          false);
 #else
     SimpleInstallFunction(isolate_, prototype, "normalize",
-                          Builtins::kStringPrototypeNormalize, 0, false);
+                          BuiltinIndex::kStringPrototypeNormalize, 0, false);
 #endif  // V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "padEnd",
-                          Builtins::kStringPrototypePadEnd, 1, false);
+                          BuiltinIndex::kStringPrototypePadEnd, 1, false);
     SimpleInstallFunction(isolate_, prototype, "padStart",
-                          Builtins::kStringPrototypePadStart, 1, false);
+                          BuiltinIndex::kStringPrototypePadStart, 1, false);
     SimpleInstallFunction(isolate_, prototype, "repeat",
-                          Builtins::kStringPrototypeRepeat, 1, true);
+                          BuiltinIndex::kStringPrototypeRepeat, 1, true);
     SimpleInstallFunction(isolate_, prototype, "replace",
-                          Builtins::kStringPrototypeReplace, 2, true);
+                          BuiltinIndex::kStringPrototypeReplace, 2, true);
     SimpleInstallFunction(isolate(), prototype, "replaceAll",
-                          Builtins::kStringPrototypeReplaceAll, 2, true);
+                          BuiltinIndex::kStringPrototypeReplaceAll, 2, true);
     SimpleInstallFunction(isolate_, prototype, "search",
-                          Builtins::kStringPrototypeSearch, 1, true);
+                          BuiltinIndex::kStringPrototypeSearch, 1, true);
     SimpleInstallFunction(isolate_, prototype, "slice",
-                          Builtins::kStringPrototypeSlice, 2, false);
+                          BuiltinIndex::kStringPrototypeSlice, 2, false);
     SimpleInstallFunction(isolate_, prototype, "small",
-                          Builtins::kStringPrototypeSmall, 0, false);
+                          BuiltinIndex::kStringPrototypeSmall, 0, false);
     SimpleInstallFunction(isolate_, prototype, "split",
-                          Builtins::kStringPrototypeSplit, 2, false);
+                          BuiltinIndex::kStringPrototypeSplit, 2, false);
     SimpleInstallFunction(isolate_, prototype, "strike",
-                          Builtins::kStringPrototypeStrike, 0, false);
+                          BuiltinIndex::kStringPrototypeStrike, 0, false);
     SimpleInstallFunction(isolate_, prototype, "sub",
-                          Builtins::kStringPrototypeSub, 0, false);
+                          BuiltinIndex::kStringPrototypeSub, 0, false);
     SimpleInstallFunction(isolate_, prototype, "substr",
-                          Builtins::kStringPrototypeSubstr, 2, false);
+                          BuiltinIndex::kStringPrototypeSubstr, 2, false);
     SimpleInstallFunction(isolate_, prototype, "substring",
-                          Builtins::kStringPrototypeSubstring, 2, false);
+                          BuiltinIndex::kStringPrototypeSubstring, 2, false);
     SimpleInstallFunction(isolate_, prototype, "sup",
-                          Builtins::kStringPrototypeSup, 0, false);
+                          BuiltinIndex::kStringPrototypeSup, 0, false);
     SimpleInstallFunction(isolate_, prototype, "startsWith",
-                          Builtins::kStringPrototypeStartsWith, 1, false);
+                          BuiltinIndex::kStringPrototypeStartsWith, 1, false);
     SimpleInstallFunction(isolate_, prototype, "toString",
-                          Builtins::kStringPrototypeToString, 0, true);
+                          BuiltinIndex::kStringPrototypeToString, 0, true);
     SimpleInstallFunction(isolate_, prototype, "trim",
-                          Builtins::kStringPrototypeTrim, 0, false);
+                          BuiltinIndex::kStringPrototypeTrim, 0, false);
 
     // Install `String.prototype.trimStart` with `trimLeft` alias.
-    Handle<JSFunction> trim_start_fun =
-        SimpleInstallFunction(isolate_, prototype, "trimStart",
-                              Builtins::kStringPrototypeTrimStart, 0, false);
+    Handle<JSFunction> trim_start_fun = SimpleInstallFunction(
+        isolate_, prototype, "trimStart",
+        BuiltinIndex::kStringPrototypeTrimStart, 0, false);
     JSObject::AddProperty(isolate_, prototype, "trimLeft", trim_start_fun,
                           DONT_ENUM);
 
     // Install `String.prototype.trimEnd` with `trimRight` alias.
     Handle<JSFunction> trim_end_fun =
         SimpleInstallFunction(isolate_, prototype, "trimEnd",
-                              Builtins::kStringPrototypeTrimEnd, 0, false);
+                              BuiltinIndex::kStringPrototypeTrimEnd, 0, false);
     JSObject::AddProperty(isolate_, prototype, "trimRight", trim_end_fun,
                           DONT_ENUM);
 
     SimpleInstallFunction(isolate_, prototype, "toLocaleLowerCase",
-                          Builtins::kStringPrototypeToLocaleLowerCase, 0,
+                          BuiltinIndex::kStringPrototypeToLocaleLowerCase, 0,
                           false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleUpperCase",
-                          Builtins::kStringPrototypeToLocaleUpperCase, 0,
+                          BuiltinIndex::kStringPrototypeToLocaleUpperCase, 0,
                           false);
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "toLowerCase",
-                          Builtins::kStringPrototypeToLowerCaseIntl, 0, true);
+                          BuiltinIndex::kStringPrototypeToLowerCaseIntl, 0,
+                          true);
     SimpleInstallFunction(isolate_, prototype, "toUpperCase",
-                          Builtins::kStringPrototypeToUpperCaseIntl, 0, false);
+                          BuiltinIndex::kStringPrototypeToUpperCaseIntl, 0,
+                          false);
 #else
     SimpleInstallFunction(isolate_, prototype, "toLowerCase",
-                          Builtins::kStringPrototypeToLowerCase, 0, false);
+                          BuiltinIndex::kStringPrototypeToLowerCase, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toUpperCase",
-                          Builtins::kStringPrototypeToUpperCase, 0, false);
+                          BuiltinIndex::kStringPrototypeToUpperCase, 0, false);
 #endif
     SimpleInstallFunction(isolate_, prototype, "valueOf",
-                          Builtins::kStringPrototypeValueOf, 0, true);
+                          BuiltinIndex::kStringPrototypeValueOf, 0, true);
 
     InstallFunctionAtSymbol(
         isolate_, prototype, factory->iterator_symbol(), "[Symbol.iterator]",
-        Builtins::kStringPrototypeIterator, 0, true, DONT_ENUM);
+        BuiltinIndex::kStringPrototypeIterator, 0, true, DONT_ENUM);
   }
 
   {  // --- S t r i n g I t e r a t o r ---
@@ -2172,13 +2186,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, string_iterator_prototype, "String Iterator");
 
     InstallFunctionWithBuiltinId(isolate_, string_iterator_prototype, "next",
-                                 Builtins::kStringIteratorPrototypeNext, 0,
+                                 BuiltinIndex::kStringIteratorPrototypeNext, 0,
                                  true);
 
     Handle<JSFunction> string_iterator_function = CreateFunction(
         isolate_, factory->InternalizeUtf8String("StringIterator"),
         JS_STRING_ITERATOR_TYPE, JSStringIterator::kHeaderSize, 0,
-        string_iterator_prototype, Builtins::kIllegal);
+        string_iterator_prototype, BuiltinIndex::kIllegal);
     string_iterator_function->shared().set_native(false);
     native_context()->set_initial_string_iterator_map(
         string_iterator_function->initial_map());
@@ -2190,16 +2204,16 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> symbol_fun = InstallFunction(
         isolate_, global, "Symbol", JS_PRIMITIVE_WRAPPER_TYPE,
         JSPrimitiveWrapper::kHeaderSize, 0, factory->the_hole_value(),
-        Builtins::kSymbolConstructor);
+        BuiltinIndex::kSymbolConstructor);
     symbol_fun->shared().set_length(0);
     symbol_fun->shared().DontAdaptArguments();
     native_context()->set_symbol_function(*symbol_fun);
 
     // Install the Symbol.for and Symbol.keyFor functions.
-    SimpleInstallFunction(isolate_, symbol_fun, "for", Builtins::kSymbolFor, 1,
-                          false);
+    SimpleInstallFunction(isolate_, symbol_fun, "for", BuiltinIndex::kSymbolFor,
+                          1, false);
     SimpleInstallFunction(isolate_, symbol_fun, "keyFor",
-                          Builtins::kSymbolKeyFor, 1, false);
+                          BuiltinIndex::kSymbolKeyFor, 1, false);
 
     // Install well-known symbols.
     InstallConstant(isolate_, symbol_fun, "asyncIterator",
@@ -2232,37 +2246,39 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the Symbol.prototype methods.
     InstallFunctionWithBuiltinId(isolate_, prototype, "toString",
-                                 Builtins::kSymbolPrototypeToString, 0, true);
+                                 BuiltinIndex::kSymbolPrototypeToString, 0,
+                                 true);
     InstallFunctionWithBuiltinId(isolate_, prototype, "valueOf",
-                                 Builtins::kSymbolPrototypeValueOf, 0, true);
+                                 BuiltinIndex::kSymbolPrototypeValueOf, 0,
+                                 true);
 
     // Install the Symbol.prototype.description getter.
     SimpleInstallGetter(isolate_, prototype,
                         factory->InternalizeUtf8String("description"),
-                        Builtins::kSymbolPrototypeDescriptionGetter, true);
+                        BuiltinIndex::kSymbolPrototypeDescriptionGetter, true);
 
     // Install the @@toPrimitive function.
     InstallFunctionAtSymbol(
         isolate_, prototype, factory->to_primitive_symbol(),
-        "[Symbol.toPrimitive]", Builtins::kSymbolPrototypeToPrimitive, 1, true,
-        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+        "[Symbol.toPrimitive]", BuiltinIndex::kSymbolPrototypeToPrimitive, 1,
+        true, static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
   }
 
   {  // --- D a t e ---
     Handle<JSFunction> date_fun = InstallFunction(
         isolate_, global, "Date", JS_DATE_TYPE, JSDate::kHeaderSize, 0,
-        factory->the_hole_value(), Builtins::kDateConstructor);
+        factory->the_hole_value(), BuiltinIndex::kDateConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, date_fun,
                                      Context::DATE_FUNCTION_INDEX);
     date_fun->shared().set_length(7);
     date_fun->shared().DontAdaptArguments();
 
     // Install the Date.now, Date.parse and Date.UTC functions.
-    SimpleInstallFunction(isolate_, date_fun, "now", Builtins::kDateNow, 0,
+    SimpleInstallFunction(isolate_, date_fun, "now", BuiltinIndex::kDateNow, 0,
                           false);
-    SimpleInstallFunction(isolate_, date_fun, "parse", Builtins::kDateParse, 1,
-                          false);
-    SimpleInstallFunction(isolate_, date_fun, "UTC", Builtins::kDateUTC, 7,
+    SimpleInstallFunction(isolate_, date_fun, "parse", BuiltinIndex::kDateParse,
+                          1, false);
+    SimpleInstallFunction(isolate_, date_fun, "UTC", BuiltinIndex::kDateUTC, 7,
                           false);
 
     // Setup %DatePrototype%.
@@ -2271,122 +2287,128 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     // Install the Date.prototype methods.
     SimpleInstallFunction(isolate_, prototype, "toString",
-                          Builtins::kDatePrototypeToString, 0, false);
+                          BuiltinIndex::kDatePrototypeToString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toDateString",
-                          Builtins::kDatePrototypeToDateString, 0, false);
+                          BuiltinIndex::kDatePrototypeToDateString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toTimeString",
-                          Builtins::kDatePrototypeToTimeString, 0, false);
+                          BuiltinIndex::kDatePrototypeToTimeString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toISOString",
-                          Builtins::kDatePrototypeToISOString, 0, false);
-    Handle<JSFunction> to_utc_string =
-        SimpleInstallFunction(isolate_, prototype, "toUTCString",
-                              Builtins::kDatePrototypeToUTCString, 0, false);
+                          BuiltinIndex::kDatePrototypeToISOString, 0, false);
+    Handle<JSFunction> to_utc_string = SimpleInstallFunction(
+        isolate_, prototype, "toUTCString",
+        BuiltinIndex::kDatePrototypeToUTCString, 0, false);
     JSObject::AddProperty(isolate_, prototype, "toGMTString", to_utc_string,
                           DONT_ENUM);
     SimpleInstallFunction(isolate_, prototype, "getDate",
-                          Builtins::kDatePrototypeGetDate, 0, true);
+                          BuiltinIndex::kDatePrototypeGetDate, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setDate",
-                          Builtins::kDatePrototypeSetDate, 1, false);
+                          BuiltinIndex::kDatePrototypeSetDate, 1, false);
     SimpleInstallFunction(isolate_, prototype, "getDay",
-                          Builtins::kDatePrototypeGetDay, 0, true);
+                          BuiltinIndex::kDatePrototypeGetDay, 0, true);
     SimpleInstallFunction(isolate_, prototype, "getFullYear",
-                          Builtins::kDatePrototypeGetFullYear, 0, true);
+                          BuiltinIndex::kDatePrototypeGetFullYear, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setFullYear",
-                          Builtins::kDatePrototypeSetFullYear, 3, false);
+                          BuiltinIndex::kDatePrototypeSetFullYear, 3, false);
     SimpleInstallFunction(isolate_, prototype, "getHours",
-                          Builtins::kDatePrototypeGetHours, 0, true);
+                          BuiltinIndex::kDatePrototypeGetHours, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setHours",
-                          Builtins::kDatePrototypeSetHours, 4, false);
+                          BuiltinIndex::kDatePrototypeSetHours, 4, false);
     SimpleInstallFunction(isolate_, prototype, "getMilliseconds",
-                          Builtins::kDatePrototypeGetMilliseconds, 0, true);
+                          BuiltinIndex::kDatePrototypeGetMilliseconds, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setMilliseconds",
-                          Builtins::kDatePrototypeSetMilliseconds, 1, false);
+                          BuiltinIndex::kDatePrototypeSetMilliseconds, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "getMinutes",
-                          Builtins::kDatePrototypeGetMinutes, 0, true);
+                          BuiltinIndex::kDatePrototypeGetMinutes, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setMinutes",
-                          Builtins::kDatePrototypeSetMinutes, 3, false);
+                          BuiltinIndex::kDatePrototypeSetMinutes, 3, false);
     SimpleInstallFunction(isolate_, prototype, "getMonth",
-                          Builtins::kDatePrototypeGetMonth, 0, true);
+                          BuiltinIndex::kDatePrototypeGetMonth, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setMonth",
-                          Builtins::kDatePrototypeSetMonth, 2, false);
+                          BuiltinIndex::kDatePrototypeSetMonth, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getSeconds",
-                          Builtins::kDatePrototypeGetSeconds, 0, true);
+                          BuiltinIndex::kDatePrototypeGetSeconds, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setSeconds",
-                          Builtins::kDatePrototypeSetSeconds, 2, false);
+                          BuiltinIndex::kDatePrototypeSetSeconds, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getTime",
-                          Builtins::kDatePrototypeGetTime, 0, true);
+                          BuiltinIndex::kDatePrototypeGetTime, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setTime",
-                          Builtins::kDatePrototypeSetTime, 1, false);
+                          BuiltinIndex::kDatePrototypeSetTime, 1, false);
     SimpleInstallFunction(isolate_, prototype, "getTimezoneOffset",
-                          Builtins::kDatePrototypeGetTimezoneOffset, 0, true);
+                          BuiltinIndex::kDatePrototypeGetTimezoneOffset, 0,
+                          true);
     SimpleInstallFunction(isolate_, prototype, "getUTCDate",
-                          Builtins::kDatePrototypeGetUTCDate, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCDate, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCDate",
-                          Builtins::kDatePrototypeSetUTCDate, 1, false);
+                          BuiltinIndex::kDatePrototypeSetUTCDate, 1, false);
     SimpleInstallFunction(isolate_, prototype, "getUTCDay",
-                          Builtins::kDatePrototypeGetUTCDay, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCDay, 0, true);
     SimpleInstallFunction(isolate_, prototype, "getUTCFullYear",
-                          Builtins::kDatePrototypeGetUTCFullYear, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCFullYear, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCFullYear",
-                          Builtins::kDatePrototypeSetUTCFullYear, 3, false);
+                          BuiltinIndex::kDatePrototypeSetUTCFullYear, 3, false);
     SimpleInstallFunction(isolate_, prototype, "getUTCHours",
-                          Builtins::kDatePrototypeGetUTCHours, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCHours, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCHours",
-                          Builtins::kDatePrototypeSetUTCHours, 4, false);
+                          BuiltinIndex::kDatePrototypeSetUTCHours, 4, false);
     SimpleInstallFunction(isolate_, prototype, "getUTCMilliseconds",
-                          Builtins::kDatePrototypeGetUTCMilliseconds, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCMilliseconds, 0,
+                          true);
     SimpleInstallFunction(isolate_, prototype, "setUTCMilliseconds",
-                          Builtins::kDatePrototypeSetUTCMilliseconds, 1, false);
+                          BuiltinIndex::kDatePrototypeSetUTCMilliseconds, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "getUTCMinutes",
-                          Builtins::kDatePrototypeGetUTCMinutes, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCMinutes, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCMinutes",
-                          Builtins::kDatePrototypeSetUTCMinutes, 3, false);
+                          BuiltinIndex::kDatePrototypeSetUTCMinutes, 3, false);
     SimpleInstallFunction(isolate_, prototype, "getUTCMonth",
-                          Builtins::kDatePrototypeGetUTCMonth, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCMonth, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCMonth",
-                          Builtins::kDatePrototypeSetUTCMonth, 2, false);
+                          BuiltinIndex::kDatePrototypeSetUTCMonth, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getUTCSeconds",
-                          Builtins::kDatePrototypeGetUTCSeconds, 0, true);
+                          BuiltinIndex::kDatePrototypeGetUTCSeconds, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setUTCSeconds",
-                          Builtins::kDatePrototypeSetUTCSeconds, 2, false);
+                          BuiltinIndex::kDatePrototypeSetUTCSeconds, 2, false);
     SimpleInstallFunction(isolate_, prototype, "valueOf",
-                          Builtins::kDatePrototypeValueOf, 0, true);
+                          BuiltinIndex::kDatePrototypeValueOf, 0, true);
     SimpleInstallFunction(isolate_, prototype, "getYear",
-                          Builtins::kDatePrototypeGetYear, 0, true);
+                          BuiltinIndex::kDatePrototypeGetYear, 0, true);
     SimpleInstallFunction(isolate_, prototype, "setYear",
-                          Builtins::kDatePrototypeSetYear, 1, false);
+                          BuiltinIndex::kDatePrototypeSetYear, 1, false);
     SimpleInstallFunction(isolate_, prototype, "toJSON",
-                          Builtins::kDatePrototypeToJson, 1, false);
+                          BuiltinIndex::kDatePrototypeToJson, 1, false);
 
 #ifdef V8_INTL_SUPPORT
     SimpleInstallFunction(isolate_, prototype, "toLocaleString",
-                          Builtins::kDatePrototypeToLocaleString, 0, false);
+                          BuiltinIndex::kDatePrototypeToLocaleString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleDateString",
-                          Builtins::kDatePrototypeToLocaleDateString, 0, false);
+                          BuiltinIndex::kDatePrototypeToLocaleDateString, 0,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleTimeString",
-                          Builtins::kDatePrototypeToLocaleTimeString, 0, false);
+                          BuiltinIndex::kDatePrototypeToLocaleTimeString, 0,
+                          false);
 #else
     // Install Intl fallback functions.
     SimpleInstallFunction(isolate_, prototype, "toLocaleString",
-                          Builtins::kDatePrototypeToString, 0, false);
+                          BuiltinIndex::kDatePrototypeToString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleDateString",
-                          Builtins::kDatePrototypeToDateString, 0, false);
+                          BuiltinIndex::kDatePrototypeToDateString, 0, false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleTimeString",
-                          Builtins::kDatePrototypeToTimeString, 0, false);
+                          BuiltinIndex::kDatePrototypeToTimeString, 0, false);
 #endif  // V8_INTL_SUPPORT
 
     // Install the @@toPrimitive function.
     InstallFunctionAtSymbol(
         isolate_, prototype, factory->to_primitive_symbol(),
-        "[Symbol.toPrimitive]", Builtins::kDatePrototypeToPrimitive, 1, true,
-        static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
+        "[Symbol.toPrimitive]", BuiltinIndex::kDatePrototypeToPrimitive, 1,
+        true, static_cast<PropertyAttributes>(DONT_ENUM | READ_ONLY));
   }
 
   {  // -- P r o m i s e
     Handle<JSFunction> promise_fun = InstallConstructor(
         isolate_, global, "Promise", JS_PROMISE_TYPE,
         JSPromise::kSizeWithEmbedderFields, 0, factory->the_hole_value(),
-        Builtins::kPromiseConstructor, JS_PROMISE_CONSTRUCTOR_TYPE);
+        BuiltinIndex::kPromiseConstructor, JS_PROMISE_CONSTRUCTOR_TYPE);
     InstallWithIntrinsicDefaultProto(isolate_, promise_fun,
                                      Context::PROMISE_FUNCTION_INDEX);
 
@@ -2397,24 +2419,25 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallSpeciesGetter(isolate_, promise_fun);
 
     Handle<JSFunction> promise_all = InstallFunctionWithBuiltinId(
-        isolate_, promise_fun, "all", Builtins::kPromiseAll, 1, true);
+        isolate_, promise_fun, "all", BuiltinIndex::kPromiseAll, 1, true);
     native_context()->set_promise_all(*promise_all);
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "allSettled",
-                                 Builtins::kPromiseAllSettled, 1, true);
+                                 BuiltinIndex::kPromiseAllSettled, 1, true);
 
     Handle<JSFunction> promise_any = InstallFunctionWithBuiltinId(
-        isolate_, promise_fun, "any", Builtins::kPromiseAny, 1, true);
+        isolate_, promise_fun, "any", BuiltinIndex::kPromiseAny, 1, true);
     native_context()->set_promise_any(*promise_any);
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "race",
-                                 Builtins::kPromiseRace, 1, true);
+                                 BuiltinIndex::kPromiseRace, 1, true);
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "resolve",
-                                 Builtins::kPromiseResolveTrampoline, 1, true);
+                                 BuiltinIndex::kPromiseResolveTrampoline, 1,
+                                 true);
 
     InstallFunctionWithBuiltinId(isolate_, promise_fun, "reject",
-                                 Builtins::kPromiseReject, 1, true);
+                                 BuiltinIndex::kPromiseReject, 1, true);
 
     // Setup %PromisePrototype%.
     Handle<JSObject> prototype(
@@ -2424,14 +2447,16 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, prototype, factory->Promise_string());
 
     Handle<JSFunction> promise_then = InstallFunctionWithBuiltinId(
-        isolate_, prototype, "then", Builtins::kPromisePrototypeThen, 2, true);
+        isolate_, prototype, "then", BuiltinIndex::kPromisePrototypeThen, 2,
+        true);
     native_context()->set_promise_then(*promise_then);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "catch",
-                                 Builtins::kPromisePrototypeCatch, 1, true);
+                                 BuiltinIndex::kPromisePrototypeCatch, 1, true);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "finally",
-                                 Builtins::kPromisePrototypeFinally, 1, true);
+                                 BuiltinIndex::kPromisePrototypeFinally, 1,
+                                 true);
 
     DCHECK(promise_fun->HasFastProperties());
 
@@ -2450,7 +2475,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         isolate_, global, "RegExp", JS_REG_EXP_TYPE,
         JSRegExp::kHeaderSize + JSRegExp::kInObjectFieldCount * kTaggedSize,
         JSRegExp::kInObjectFieldCount, factory->the_hole_value(),
-        Builtins::kRegExpConstructor, JS_REG_EXP_CONSTRUCTOR_TYPE);
+        BuiltinIndex::kRegExpConstructor, JS_REG_EXP_CONSTRUCTOR_TYPE);
     InstallWithIntrinsicDefaultProto(isolate_, regexp_fun,
                                      Context::REGEXP_FUNCTION_INDEX);
     Handle<SharedFunctionInfo> shared(regexp_fun->shared(), isolate_);
@@ -2466,40 +2491,40 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       {
         Handle<JSFunction> fun =
             SimpleInstallFunction(isolate_, prototype, "exec",
-                                  Builtins::kRegExpPrototypeExec, 1, true);
+                                  BuiltinIndex::kRegExpPrototypeExec, 1, true);
         native_context()->set_regexp_exec_function(*fun);
         DCHECK_EQ(JSRegExp::kExecFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
       }
 
       SimpleInstallGetter(isolate_, prototype, factory->dotAll_string(),
-                          Builtins::kRegExpPrototypeDotAllGetter, true);
+                          BuiltinIndex::kRegExpPrototypeDotAllGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->flags_string(),
-                          Builtins::kRegExpPrototypeFlagsGetter, true);
+                          BuiltinIndex::kRegExpPrototypeFlagsGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->global_string(),
-                          Builtins::kRegExpPrototypeGlobalGetter, true);
+                          BuiltinIndex::kRegExpPrototypeGlobalGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->ignoreCase_string(),
-                          Builtins::kRegExpPrototypeIgnoreCaseGetter, true);
+                          BuiltinIndex::kRegExpPrototypeIgnoreCaseGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->multiline_string(),
-                          Builtins::kRegExpPrototypeMultilineGetter, true);
+                          BuiltinIndex::kRegExpPrototypeMultilineGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->source_string(),
-                          Builtins::kRegExpPrototypeSourceGetter, true);
+                          BuiltinIndex::kRegExpPrototypeSourceGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->sticky_string(),
-                          Builtins::kRegExpPrototypeStickyGetter, true);
+                          BuiltinIndex::kRegExpPrototypeStickyGetter, true);
       SimpleInstallGetter(isolate_, prototype, factory->unicode_string(),
-                          Builtins::kRegExpPrototypeUnicodeGetter, true);
+                          BuiltinIndex::kRegExpPrototypeUnicodeGetter, true);
 
       SimpleInstallFunction(isolate_, prototype, "compile",
-                            Builtins::kRegExpPrototypeCompile, 2, true);
+                            BuiltinIndex::kRegExpPrototypeCompile, 2, true);
       SimpleInstallFunction(isolate_, prototype, "toString",
-                            Builtins::kRegExpPrototypeToString, 0, false);
+                            BuiltinIndex::kRegExpPrototypeToString, 0, false);
       SimpleInstallFunction(isolate_, prototype, "test",
-                            Builtins::kRegExpPrototypeTest, 1, true);
+                            BuiltinIndex::kRegExpPrototypeTest, 1, true);
 
       {
         Handle<JSFunction> fun = InstallFunctionAtSymbol(
             isolate_, prototype, factory->match_symbol(), "[Symbol.match]",
-            Builtins::kRegExpPrototypeMatch, 1, true);
+            BuiltinIndex::kRegExpPrototypeMatch, 1, true);
         native_context()->set_regexp_match_function(*fun);
         DCHECK_EQ(JSRegExp::kSymbolMatchFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
@@ -2508,7 +2533,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       {
         Handle<JSFunction> fun = InstallFunctionAtSymbol(
             isolate_, prototype, factory->match_all_symbol(),
-            "[Symbol.matchAll]", Builtins::kRegExpPrototypeMatchAll, 1, true);
+            "[Symbol.matchAll]", BuiltinIndex::kRegExpPrototypeMatchAll, 1,
+            true);
         native_context()->set_regexp_match_all_function(*fun);
         DCHECK_EQ(JSRegExp::kSymbolMatchAllFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
@@ -2517,7 +2543,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       {
         Handle<JSFunction> fun = InstallFunctionAtSymbol(
             isolate_, prototype, factory->replace_symbol(), "[Symbol.replace]",
-            Builtins::kRegExpPrototypeReplace, 2, false);
+            BuiltinIndex::kRegExpPrototypeReplace, 2, false);
         native_context()->set_regexp_replace_function(*fun);
         DCHECK_EQ(JSRegExp::kSymbolReplaceFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
@@ -2526,7 +2552,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       {
         Handle<JSFunction> fun = InstallFunctionAtSymbol(
             isolate_, prototype, factory->search_symbol(), "[Symbol.search]",
-            Builtins::kRegExpPrototypeSearch, 1, true);
+            BuiltinIndex::kRegExpPrototypeSearch, 1, true);
         native_context()->set_regexp_search_function(*fun);
         DCHECK_EQ(JSRegExp::kSymbolSearchFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
@@ -2535,7 +2561,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       {
         Handle<JSFunction> fun = InstallFunctionAtSymbol(
             isolate_, prototype, factory->split_symbol(), "[Symbol.split]",
-            Builtins::kRegExpPrototypeSplit, 2, false);
+            BuiltinIndex::kRegExpPrototypeSplit, 2, false);
         native_context()->set_regexp_split_function(*fun);
         DCHECK_EQ(JSRegExp::kSymbolSplitFunctionDescriptorIndex,
                   prototype->map().LastAdded().as_int());
@@ -2560,44 +2586,44 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       // Static properties set by a successful match.
 
       SimpleInstallGetterSetter(isolate_, regexp_fun, factory->input_string(),
-                                Builtins::kRegExpInputGetter,
-                                Builtins::kRegExpInputSetter);
+                                BuiltinIndex::kRegExpInputGetter,
+                                BuiltinIndex::kRegExpInputSetter);
       SimpleInstallGetterSetter(isolate_, regexp_fun, "$_",
-                                Builtins::kRegExpInputGetter,
-                                Builtins::kRegExpInputSetter);
+                                BuiltinIndex::kRegExpInputGetter,
+                                BuiltinIndex::kRegExpInputSetter);
 
       SimpleInstallGetterSetter(isolate_, regexp_fun, "lastMatch",
-                                Builtins::kRegExpLastMatchGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLastMatchGetter,
+                                BuiltinIndex::kEmptyFunction);
       SimpleInstallGetterSetter(isolate_, regexp_fun, "$&",
-                                Builtins::kRegExpLastMatchGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLastMatchGetter,
+                                BuiltinIndex::kEmptyFunction);
 
       SimpleInstallGetterSetter(isolate_, regexp_fun, "lastParen",
-                                Builtins::kRegExpLastParenGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLastParenGetter,
+                                BuiltinIndex::kEmptyFunction);
       SimpleInstallGetterSetter(isolate_, regexp_fun, "$+",
-                                Builtins::kRegExpLastParenGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLastParenGetter,
+                                BuiltinIndex::kEmptyFunction);
 
       SimpleInstallGetterSetter(isolate_, regexp_fun, "leftContext",
-                                Builtins::kRegExpLeftContextGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLeftContextGetter,
+                                BuiltinIndex::kEmptyFunction);
       SimpleInstallGetterSetter(isolate_, regexp_fun, "$`",
-                                Builtins::kRegExpLeftContextGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpLeftContextGetter,
+                                BuiltinIndex::kEmptyFunction);
 
       SimpleInstallGetterSetter(isolate_, regexp_fun, "rightContext",
-                                Builtins::kRegExpRightContextGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpRightContextGetter,
+                                BuiltinIndex::kEmptyFunction);
       SimpleInstallGetterSetter(isolate_, regexp_fun, "$'",
-                                Builtins::kRegExpRightContextGetter,
-                                Builtins::kEmptyFunction);
+                                BuiltinIndex::kRegExpRightContextGetter,
+                                BuiltinIndex::kEmptyFunction);
 
-#define INSTALL_CAPTURE_GETTER(i)                                \
-  SimpleInstallGetterSetter(isolate_, regexp_fun, "$" #i,        \
-                            Builtins::kRegExpCapture##i##Getter, \
-                            Builtins::kEmptyFunction)
+#define INSTALL_CAPTURE_GETTER(i)                                    \
+  SimpleInstallGetterSetter(isolate_, regexp_fun, "$" #i,            \
+                            BuiltinIndex::kRegExpCapture##i##Getter, \
+                            BuiltinIndex::kEmptyFunction)
       INSTALL_CAPTURE_GETTER(1);
       INSTALL_CAPTURE_GETTER(2);
       INSTALL_CAPTURE_GETTER(3);
@@ -2649,13 +2675,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                        "RegExp String Iterator");
 
     SimpleInstallFunction(isolate(), regexp_string_iterator_prototype, "next",
-                          Builtins::kRegExpStringIteratorPrototypeNext, 0,
+                          BuiltinIndex::kRegExpStringIteratorPrototypeNext, 0,
                           true);
 
     Handle<JSFunction> regexp_string_iterator_function = CreateFunction(
         isolate(), "RegExpStringIterator", JS_REG_EXP_STRING_ITERATOR_TYPE,
         JSRegExpStringIterator::kHeaderSize, 0,
-        regexp_string_iterator_prototype, Builtins::kIllegal);
+        regexp_string_iterator_prototype, BuiltinIndex::kIllegal);
     regexp_string_iterator_function->shared().set_native(false);
     native_context()->set_initial_regexp_string_iterator_prototype_map(
         regexp_string_iterator_function->initial_map());
@@ -2668,7 +2694,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   // -- A g g r e g a t e E r r o r
   InstallError(isolate_, global, factory->AggregateError_string(),
                Context::AGGREGATE_ERROR_FUNCTION_INDEX,
-               Builtins::kAggregateErrorConstructor, 2, 2);
+               BuiltinIndex::kAggregateErrorConstructor, 2, 2);
 
   // -- E v a l E r r o r
   InstallError(isolate_, global, factory->EvalError_string(),
@@ -2725,10 +2751,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSObject> json_object =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
     JSObject::AddProperty(isolate_, global, "JSON", json_object, DONT_ENUM);
-    SimpleInstallFunction(isolate_, json_object, "parse", Builtins::kJsonParse,
-                          2, false);
+    SimpleInstallFunction(isolate_, json_object, "parse",
+                          BuiltinIndex::kJsonParse, 2, false);
     SimpleInstallFunction(isolate_, json_object, "stringify",
-                          Builtins::kJsonStringify, 3, true);
+                          BuiltinIndex::kJsonStringify, 3, true);
     InstallToStringTag(isolate_, json_object, "JSON");
   }
 
@@ -2736,57 +2762,77 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSObject> math =
         factory->NewJSObject(isolate_->object_function(), AllocationType::kOld);
     JSObject::AddProperty(isolate_, global, "Math", math, DONT_ENUM);
-    SimpleInstallFunction(isolate_, math, "abs", Builtins::kMathAbs, 1, true);
-    SimpleInstallFunction(isolate_, math, "acos", Builtins::kMathAcos, 1, true);
-    SimpleInstallFunction(isolate_, math, "acosh", Builtins::kMathAcosh, 1,
+    SimpleInstallFunction(isolate_, math, "abs", BuiltinIndex::kMathAbs, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "asin", Builtins::kMathAsin, 1, true);
-    SimpleInstallFunction(isolate_, math, "asinh", Builtins::kMathAsinh, 1,
+    SimpleInstallFunction(isolate_, math, "acos", BuiltinIndex::kMathAcos, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "atan", Builtins::kMathAtan, 1, true);
-    SimpleInstallFunction(isolate_, math, "atanh", Builtins::kMathAtanh, 1,
+    SimpleInstallFunction(isolate_, math, "acosh", BuiltinIndex::kMathAcosh, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "atan2", Builtins::kMathAtan2, 2,
+    SimpleInstallFunction(isolate_, math, "asin", BuiltinIndex::kMathAsin, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "ceil", Builtins::kMathCeil, 1, true);
-    SimpleInstallFunction(isolate_, math, "cbrt", Builtins::kMathCbrt, 1, true);
-    SimpleInstallFunction(isolate_, math, "expm1", Builtins::kMathExpm1, 1,
+    SimpleInstallFunction(isolate_, math, "asinh", BuiltinIndex::kMathAsinh, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "clz32", Builtins::kMathClz32, 1,
+    SimpleInstallFunction(isolate_, math, "atan", BuiltinIndex::kMathAtan, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "cos", Builtins::kMathCos, 1, true);
-    SimpleInstallFunction(isolate_, math, "cosh", Builtins::kMathCosh, 1, true);
-    SimpleInstallFunction(isolate_, math, "exp", Builtins::kMathExp, 1, true);
+    SimpleInstallFunction(isolate_, math, "atanh", BuiltinIndex::kMathAtanh, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "atan2", BuiltinIndex::kMathAtan2, 2,
+                          true);
+    SimpleInstallFunction(isolate_, math, "ceil", BuiltinIndex::kMathCeil, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "cbrt", BuiltinIndex::kMathCbrt, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "expm1", BuiltinIndex::kMathExpm1, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "clz32", BuiltinIndex::kMathClz32, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "cos", BuiltinIndex::kMathCos, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "cosh", BuiltinIndex::kMathCosh, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "exp", BuiltinIndex::kMathExp, 1,
+                          true);
     Handle<JSFunction> math_floor = SimpleInstallFunction(
-        isolate_, math, "floor", Builtins::kMathFloor, 1, true);
+        isolate_, math, "floor", BuiltinIndex::kMathFloor, 1, true);
     native_context()->set_math_floor(*math_floor);
-    SimpleInstallFunction(isolate_, math, "fround", Builtins::kMathFround, 1,
-                          true);
-    SimpleInstallFunction(isolate_, math, "hypot", Builtins::kMathHypot, 2,
+    SimpleInstallFunction(isolate_, math, "fround", BuiltinIndex::kMathFround,
+                          1, true);
+    SimpleInstallFunction(isolate_, math, "hypot", BuiltinIndex::kMathHypot, 2,
                           false);
-    SimpleInstallFunction(isolate_, math, "imul", Builtins::kMathImul, 2, true);
-    SimpleInstallFunction(isolate_, math, "log", Builtins::kMathLog, 1, true);
-    SimpleInstallFunction(isolate_, math, "log1p", Builtins::kMathLog1p, 1,
+    SimpleInstallFunction(isolate_, math, "imul", BuiltinIndex::kMathImul, 2,
                           true);
-    SimpleInstallFunction(isolate_, math, "log2", Builtins::kMathLog2, 1, true);
-    SimpleInstallFunction(isolate_, math, "log10", Builtins::kMathLog10, 1,
+    SimpleInstallFunction(isolate_, math, "log", BuiltinIndex::kMathLog, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "max", Builtins::kMathMax, 2, false);
-    SimpleInstallFunction(isolate_, math, "min", Builtins::kMathMin, 2, false);
+    SimpleInstallFunction(isolate_, math, "log1p", BuiltinIndex::kMathLog1p, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "log2", BuiltinIndex::kMathLog2, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "log10", BuiltinIndex::kMathLog10, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "max", BuiltinIndex::kMathMax, 2,
+                          false);
+    SimpleInstallFunction(isolate_, math, "min", BuiltinIndex::kMathMin, 2,
+                          false);
     Handle<JSFunction> math_pow = SimpleInstallFunction(
-        isolate_, math, "pow", Builtins::kMathPow, 2, true);
+        isolate_, math, "pow", BuiltinIndex::kMathPow, 2, true);
     native_context()->set_math_pow(*math_pow);
-    SimpleInstallFunction(isolate_, math, "random", Builtins::kMathRandom, 0,
+    SimpleInstallFunction(isolate_, math, "random", BuiltinIndex::kMathRandom,
+                          0, true);
+    SimpleInstallFunction(isolate_, math, "round", BuiltinIndex::kMathRound, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "round", Builtins::kMathRound, 1,
+    SimpleInstallFunction(isolate_, math, "sign", BuiltinIndex::kMathSign, 1,
                           true);
-    SimpleInstallFunction(isolate_, math, "sign", Builtins::kMathSign, 1, true);
-    SimpleInstallFunction(isolate_, math, "sin", Builtins::kMathSin, 1, true);
-    SimpleInstallFunction(isolate_, math, "sinh", Builtins::kMathSinh, 1, true);
-    SimpleInstallFunction(isolate_, math, "sqrt", Builtins::kMathSqrt, 1, true);
-    SimpleInstallFunction(isolate_, math, "tan", Builtins::kMathTan, 1, true);
-    SimpleInstallFunction(isolate_, math, "tanh", Builtins::kMathTanh, 1, true);
-    SimpleInstallFunction(isolate_, math, "trunc", Builtins::kMathTrunc, 1,
+    SimpleInstallFunction(isolate_, math, "sin", BuiltinIndex::kMathSin, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "sinh", BuiltinIndex::kMathSinh, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "sqrt", BuiltinIndex::kMathSqrt, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "tan", BuiltinIndex::kMathTan, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "tanh", BuiltinIndex::kMathTanh, 1,
+                          true);
+    SimpleInstallFunction(isolate_, math, "trunc", BuiltinIndex::kMathTrunc, 1,
                           true);
 
     // Install math constants.
@@ -2814,7 +2860,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     Handle<NativeContext> context(isolate()->native_context());
     Handle<SharedFunctionInfo> info =
-        factory->NewSharedFunctionInfoForBuiltin(name, Builtins::kIllegal);
+        factory->NewSharedFunctionInfoForBuiltin(name, BuiltinIndex::kIllegal);
     info->set_language_mode(LanguageMode::kStrict);
 
     Handle<JSFunction> cons =
@@ -2825,52 +2871,52 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSObject> console = factory->NewJSObject(cons, AllocationType::kOld);
     DCHECK(console->IsJSObject());
     JSObject::AddProperty(isolate_, global, name, console, DONT_ENUM);
-    SimpleInstallFunction(isolate_, console, "debug", Builtins::kConsoleDebug,
+    SimpleInstallFunction(isolate_, console, "debug",
+                          BuiltinIndex::kConsoleDebug, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "error",
+                          BuiltinIndex::kConsoleError, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "info", BuiltinIndex::kConsoleInfo,
                           0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "error", Builtins::kConsoleError,
+    SimpleInstallFunction(isolate_, console, "log", BuiltinIndex::kConsoleLog,
                           0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "info", Builtins::kConsoleInfo, 0,
-                          false, NONE);
-    SimpleInstallFunction(isolate_, console, "log", Builtins::kConsoleLog, 0,
-                          false, NONE);
-    SimpleInstallFunction(isolate_, console, "warn", Builtins::kConsoleWarn, 0,
-                          false, NONE);
-    SimpleInstallFunction(isolate_, console, "dir", Builtins::kConsoleDir, 0,
-                          false, NONE);
-    SimpleInstallFunction(isolate_, console, "dirxml", Builtins::kConsoleDirXml,
+    SimpleInstallFunction(isolate_, console, "warn", BuiltinIndex::kConsoleWarn,
                           0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "table", Builtins::kConsoleTable,
+    SimpleInstallFunction(isolate_, console, "dir", BuiltinIndex::kConsoleDir,
                           0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "trace", Builtins::kConsoleTrace,
-                          0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "group", Builtins::kConsoleGroup,
-                          0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "dirxml",
+                          BuiltinIndex::kConsoleDirXml, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "table",
+                          BuiltinIndex::kConsoleTable, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "trace",
+                          BuiltinIndex::kConsoleTrace, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "group",
+                          BuiltinIndex::kConsoleGroup, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "groupCollapsed",
-                          Builtins::kConsoleGroupCollapsed, 0, false, NONE);
+                          BuiltinIndex::kConsoleGroupCollapsed, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "groupEnd",
-                          Builtins::kConsoleGroupEnd, 0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "clear", Builtins::kConsoleClear,
-                          0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "count", Builtins::kConsoleCount,
-                          0, false, NONE);
+                          BuiltinIndex::kConsoleGroupEnd, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "clear",
+                          BuiltinIndex::kConsoleClear, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "count",
+                          BuiltinIndex::kConsoleCount, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "countReset",
-                          Builtins::kConsoleCountReset, 0, false, NONE);
+                          BuiltinIndex::kConsoleCountReset, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "assert",
-                          Builtins::kFastConsoleAssert, 0, false, NONE);
+                          BuiltinIndex::kFastConsoleAssert, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "profile",
-                          Builtins::kConsoleProfile, 0, false, NONE);
+                          BuiltinIndex::kConsoleProfile, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "profileEnd",
-                          Builtins::kConsoleProfileEnd, 0, false, NONE);
-    SimpleInstallFunction(isolate_, console, "time", Builtins::kConsoleTime, 0,
-                          false, NONE);
+                          BuiltinIndex::kConsoleProfileEnd, 0, false, NONE);
+    SimpleInstallFunction(isolate_, console, "time", BuiltinIndex::kConsoleTime,
+                          0, false, NONE);
     SimpleInstallFunction(isolate_, console, "timeLog",
-                          Builtins::kConsoleTimeLog, 0, false, NONE);
+                          BuiltinIndex::kConsoleTimeLog, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "timeEnd",
-                          Builtins::kConsoleTimeEnd, 0, false, NONE);
+                          BuiltinIndex::kConsoleTimeEnd, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "timeStamp",
-                          Builtins::kConsoleTimeStamp, 0, false, NONE);
+                          BuiltinIndex::kConsoleTimeStamp, 0, false, NONE);
     SimpleInstallFunction(isolate_, console, "context",
-                          Builtins::kConsoleContext, 1, true, NONE);
+                          BuiltinIndex::kConsoleContext, 1, true, NONE);
     InstallToStringTag(isolate_, console, "Object");
   }
 
@@ -2886,13 +2932,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, intl, "Intl");
 
     SimpleInstallFunction(isolate(), intl, "getCanonicalLocales",
-                          Builtins::kIntlGetCanonicalLocales, 1, false);
+                          BuiltinIndex::kIntlGetCanonicalLocales, 1, false);
 
     {  // -- D a t e T i m e F o r m a t
       Handle<JSFunction> date_time_format_constructor = InstallFunction(
           isolate_, intl, "DateTimeFormat", JS_DATE_TIME_FORMAT_TYPE,
           JSDateTimeFormat::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kDateTimeFormatConstructor);
+          BuiltinIndex::kDateTimeFormatConstructor);
       date_time_format_constructor->shared().set_length(0);
       date_time_format_constructor->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
@@ -2901,37 +2947,37 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
       SimpleInstallFunction(
           isolate(), date_time_format_constructor, "supportedLocalesOf",
-          Builtins::kDateTimeFormatSupportedLocalesOf, 1, false);
+          BuiltinIndex::kDateTimeFormatSupportedLocalesOf, 1, false);
 
       Handle<JSObject> prototype(
           JSObject::cast(date_time_format_constructor->prototype()), isolate_);
 
       InstallToStringTag(isolate_, prototype, "Intl.DateTimeFormat");
 
-      SimpleInstallFunction(isolate_, prototype, "resolvedOptions",
-                            Builtins::kDateTimeFormatPrototypeResolvedOptions,
-                            0, false);
+      SimpleInstallFunction(
+          isolate_, prototype, "resolvedOptions",
+          BuiltinIndex::kDateTimeFormatPrototypeResolvedOptions, 0, false);
 
       SimpleInstallFunction(isolate_, prototype, "formatToParts",
-                            Builtins::kDateTimeFormatPrototypeFormatToParts, 1,
-                            false);
+                            BuiltinIndex::kDateTimeFormatPrototypeFormatToParts,
+                            1, false);
 
       SimpleInstallGetter(isolate_, prototype, factory->format_string(),
-                          Builtins::kDateTimeFormatPrototypeFormat, false);
+                          BuiltinIndex::kDateTimeFormatPrototypeFormat, false);
 
       SimpleInstallFunction(isolate_, prototype, "formatRange",
-                            Builtins::kDateTimeFormatPrototypeFormatRange, 2,
-                            false);
+                            BuiltinIndex::kDateTimeFormatPrototypeFormatRange,
+                            2, false);
       SimpleInstallFunction(
           isolate_, prototype, "formatRangeToParts",
-          Builtins::kDateTimeFormatPrototypeFormatRangeToParts, 2, false);
+          BuiltinIndex::kDateTimeFormatPrototypeFormatRangeToParts, 2, false);
     }
 
     {  // -- N u m b e r F o r m a t
       Handle<JSFunction> number_format_constructor = InstallFunction(
           isolate_, intl, "NumberFormat", JS_NUMBER_FORMAT_TYPE,
           JSNumberFormat::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kNumberFormatConstructor);
+          BuiltinIndex::kNumberFormatConstructor);
       number_format_constructor->shared().set_length(0);
       number_format_constructor->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
@@ -2940,7 +2986,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
       SimpleInstallFunction(
           isolate(), number_format_constructor, "supportedLocalesOf",
-          Builtins::kNumberFormatSupportedLocalesOf, 1, false);
+          BuiltinIndex::kNumberFormatSupportedLocalesOf, 1, false);
 
       Handle<JSObject> prototype(
           JSObject::cast(number_format_constructor->prototype()), isolate_);
@@ -2948,27 +2994,28 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       InstallToStringTag(isolate_, prototype, "Intl.NumberFormat");
 
       SimpleInstallFunction(isolate_, prototype, "resolvedOptions",
-                            Builtins::kNumberFormatPrototypeResolvedOptions, 0,
-                            false);
+                            BuiltinIndex::kNumberFormatPrototypeResolvedOptions,
+                            0, false);
 
       SimpleInstallFunction(isolate_, prototype, "formatToParts",
-                            Builtins::kNumberFormatPrototypeFormatToParts, 1,
-                            false);
+                            BuiltinIndex::kNumberFormatPrototypeFormatToParts,
+                            1, false);
       SimpleInstallGetter(isolate_, prototype, factory->format_string(),
-                          Builtins::kNumberFormatPrototypeFormatNumber, false);
+                          BuiltinIndex::kNumberFormatPrototypeFormatNumber,
+                          false);
     }
 
     {  // -- C o l l a t o r
       Handle<JSFunction> collator_constructor = InstallFunction(
           isolate_, intl, "Collator", JS_COLLATOR_TYPE, JSCollator::kHeaderSize,
-          0, factory->the_hole_value(), Builtins::kCollatorConstructor);
+          0, factory->the_hole_value(), BuiltinIndex::kCollatorConstructor);
       collator_constructor->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(isolate_, collator_constructor,
                                        Context::INTL_COLLATOR_FUNCTION_INDEX);
 
-      SimpleInstallFunction(isolate(), collator_constructor,
-                            "supportedLocalesOf",
-                            Builtins::kCollatorSupportedLocalesOf, 1, false);
+      SimpleInstallFunction(
+          isolate(), collator_constructor, "supportedLocalesOf",
+          BuiltinIndex::kCollatorSupportedLocalesOf, 1, false);
 
       Handle<JSObject> prototype(
           JSObject::cast(collator_constructor->prototype()), isolate_);
@@ -2976,62 +3023,65 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       InstallToStringTag(isolate_, prototype, "Intl.Collator");
 
       SimpleInstallFunction(isolate_, prototype, "resolvedOptions",
-                            Builtins::kCollatorPrototypeResolvedOptions, 0,
+                            BuiltinIndex::kCollatorPrototypeResolvedOptions, 0,
                             false);
 
       SimpleInstallGetter(isolate_, prototype, factory->compare_string(),
-                          Builtins::kCollatorPrototypeCompare, false);
+                          BuiltinIndex::kCollatorPrototypeCompare, false);
     }
 
     {  // -- V 8 B r e a k I t e r a t o r
       Handle<JSFunction> v8_break_iterator_constructor = InstallFunction(
           isolate_, intl, "v8BreakIterator", JS_V8_BREAK_ITERATOR_TYPE,
           JSV8BreakIterator::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kV8BreakIteratorConstructor);
+          BuiltinIndex::kV8BreakIteratorConstructor);
       v8_break_iterator_constructor->shared().DontAdaptArguments();
 
       SimpleInstallFunction(
           isolate_, v8_break_iterator_constructor, "supportedLocalesOf",
-          Builtins::kV8BreakIteratorSupportedLocalesOf, 1, false);
+          BuiltinIndex::kV8BreakIteratorSupportedLocalesOf, 1, false);
 
       Handle<JSObject> prototype(
           JSObject::cast(v8_break_iterator_constructor->prototype()), isolate_);
 
       InstallToStringTag(isolate_, prototype, factory->Object_string());
 
-      SimpleInstallFunction(isolate_, prototype, "resolvedOptions",
-                            Builtins::kV8BreakIteratorPrototypeResolvedOptions,
-                            0, false);
+      SimpleInstallFunction(
+          isolate_, prototype, "resolvedOptions",
+          BuiltinIndex::kV8BreakIteratorPrototypeResolvedOptions, 0, false);
 
       SimpleInstallGetter(isolate_, prototype, factory->adoptText_string(),
-                          Builtins::kV8BreakIteratorPrototypeAdoptText, false);
+                          BuiltinIndex::kV8BreakIteratorPrototypeAdoptText,
+                          false);
 
       SimpleInstallGetter(isolate_, prototype, factory->first_string(),
-                          Builtins::kV8BreakIteratorPrototypeFirst, false);
+                          BuiltinIndex::kV8BreakIteratorPrototypeFirst, false);
 
       SimpleInstallGetter(isolate_, prototype, factory->next_string(),
-                          Builtins::kV8BreakIteratorPrototypeNext, false);
+                          BuiltinIndex::kV8BreakIteratorPrototypeNext, false);
 
       SimpleInstallGetter(isolate_, prototype, factory->current_string(),
-                          Builtins::kV8BreakIteratorPrototypeCurrent, false);
+                          BuiltinIndex::kV8BreakIteratorPrototypeCurrent,
+                          false);
 
       SimpleInstallGetter(isolate_, prototype, factory->breakType_string(),
-                          Builtins::kV8BreakIteratorPrototypeBreakType, false);
+                          BuiltinIndex::kV8BreakIteratorPrototypeBreakType,
+                          false);
     }
 
     {  // -- P l u r a l R u l e s
       Handle<JSFunction> plural_rules_constructor = InstallFunction(
           isolate_, intl, "PluralRules", JS_PLURAL_RULES_TYPE,
           JSPluralRules::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kPluralRulesConstructor);
+          BuiltinIndex::kPluralRulesConstructor);
       plural_rules_constructor->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
           isolate_, plural_rules_constructor,
           Context::INTL_PLURAL_RULES_FUNCTION_INDEX);
 
-      SimpleInstallFunction(isolate(), plural_rules_constructor,
-                            "supportedLocalesOf",
-                            Builtins::kPluralRulesSupportedLocalesOf, 1, false);
+      SimpleInstallFunction(
+          isolate(), plural_rules_constructor, "supportedLocalesOf",
+          BuiltinIndex::kPluralRulesSupportedLocalesOf, 1, false);
 
       Handle<JSObject> prototype(
           JSObject::cast(plural_rules_constructor->prototype()), isolate_);
@@ -3039,18 +3089,19 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       InstallToStringTag(isolate_, prototype, "Intl.PluralRules");
 
       SimpleInstallFunction(isolate_, prototype, "resolvedOptions",
-                            Builtins::kPluralRulesPrototypeResolvedOptions, 0,
-                            false);
+                            BuiltinIndex::kPluralRulesPrototypeResolvedOptions,
+                            0, false);
 
       SimpleInstallFunction(isolate_, prototype, "select",
-                            Builtins::kPluralRulesPrototypeSelect, 1, false);
+                            BuiltinIndex::kPluralRulesPrototypeSelect, 1,
+                            false);
     }
 
     {  // -- R e l a t i v e T i m e F o r m a t
       Handle<JSFunction> relative_time_format_fun = InstallFunction(
           isolate(), intl, "RelativeTimeFormat", JS_RELATIVE_TIME_FORMAT_TYPE,
           JSRelativeTimeFormat::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kRelativeTimeFormatConstructor);
+          BuiltinIndex::kRelativeTimeFormatConstructor);
       relative_time_format_fun->shared().set_length(0);
       relative_time_format_fun->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
@@ -3059,7 +3110,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
       SimpleInstallFunction(
           isolate(), relative_time_format_fun, "supportedLocalesOf",
-          Builtins::kRelativeTimeFormatSupportedLocalesOf, 1, false);
+          BuiltinIndex::kRelativeTimeFormatSupportedLocalesOf, 1, false);
 
       // Setup %RelativeTimeFormatPrototype%.
       Handle<JSObject> prototype(
@@ -3070,27 +3121,28 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
       SimpleInstallFunction(
           isolate(), prototype, "resolvedOptions",
-          Builtins::kRelativeTimeFormatPrototypeResolvedOptions, 0, false);
+          BuiltinIndex::kRelativeTimeFormatPrototypeResolvedOptions, 0, false);
       SimpleInstallFunction(isolate(), prototype, "format",
-                            Builtins::kRelativeTimeFormatPrototypeFormat, 2,
+                            BuiltinIndex::kRelativeTimeFormatPrototypeFormat, 2,
                             false);
-      SimpleInstallFunction(isolate(), prototype, "formatToParts",
-                            Builtins::kRelativeTimeFormatPrototypeFormatToParts,
-                            2, false);
+      SimpleInstallFunction(
+          isolate(), prototype, "formatToParts",
+          BuiltinIndex::kRelativeTimeFormatPrototypeFormatToParts, 2, false);
     }
 
     {  // -- L i s t F o r m a t
       Handle<JSFunction> list_format_fun = InstallFunction(
           isolate(), intl, "ListFormat", JS_LIST_FORMAT_TYPE,
           JSListFormat::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kListFormatConstructor);
+          BuiltinIndex::kListFormatConstructor);
       list_format_fun->shared().set_length(0);
       list_format_fun->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
           isolate_, list_format_fun, Context::INTL_LIST_FORMAT_FUNCTION_INDEX);
 
       SimpleInstallFunction(isolate(), list_format_fun, "supportedLocalesOf",
-                            Builtins::kListFormatSupportedLocalesOf, 1, false);
+                            BuiltinIndex::kListFormatSupportedLocalesOf, 1,
+                            false);
 
       // Setup %ListFormatPrototype%.
       Handle<JSObject> prototype(
@@ -3099,19 +3151,19 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       InstallToStringTag(isolate(), prototype, "Intl.ListFormat");
 
       SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
-                            Builtins::kListFormatPrototypeResolvedOptions, 0,
-                            false);
+                            BuiltinIndex::kListFormatPrototypeResolvedOptions,
+                            0, false);
       SimpleInstallFunction(isolate(), prototype, "format",
-                            Builtins::kListFormatPrototypeFormat, 1, false);
+                            BuiltinIndex::kListFormatPrototypeFormat, 1, false);
       SimpleInstallFunction(isolate(), prototype, "formatToParts",
-                            Builtins::kListFormatPrototypeFormatToParts, 1,
+                            BuiltinIndex::kListFormatPrototypeFormatToParts, 1,
                             false);
     }
 
     {  // -- L o c a l e
       Handle<JSFunction> locale_fun = InstallFunction(
           isolate(), intl, "Locale", JS_LOCALE_TYPE, JSLocale::kHeaderSize, 0,
-          factory->the_hole_value(), Builtins::kLocaleConstructor);
+          factory->the_hole_value(), BuiltinIndex::kLocaleConstructor);
       InstallWithIntrinsicDefaultProto(isolate(), locale_fun,
                                        Context::INTL_LOCALE_FUNCTION_INDEX);
       locale_fun->shared().set_length(1);
@@ -3124,41 +3176,41 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       InstallToStringTag(isolate(), prototype, "Intl.Locale");
 
       SimpleInstallFunction(isolate(), prototype, "toString",
-                            Builtins::kLocalePrototypeToString, 0, false);
+                            BuiltinIndex::kLocalePrototypeToString, 0, false);
       SimpleInstallFunction(isolate(), prototype, "maximize",
-                            Builtins::kLocalePrototypeMaximize, 0, false);
+                            BuiltinIndex::kLocalePrototypeMaximize, 0, false);
       SimpleInstallFunction(isolate(), prototype, "minimize",
-                            Builtins::kLocalePrototypeMinimize, 0, false);
+                            BuiltinIndex::kLocalePrototypeMinimize, 0, false);
       // Base locale getters.
       SimpleInstallGetter(isolate(), prototype, factory->language_string(),
-                          Builtins::kLocalePrototypeLanguage, true);
+                          BuiltinIndex::kLocalePrototypeLanguage, true);
       SimpleInstallGetter(isolate(), prototype, factory->script_string(),
-                          Builtins::kLocalePrototypeScript, true);
+                          BuiltinIndex::kLocalePrototypeScript, true);
       SimpleInstallGetter(isolate(), prototype, factory->region_string(),
-                          Builtins::kLocalePrototypeRegion, true);
+                          BuiltinIndex::kLocalePrototypeRegion, true);
       SimpleInstallGetter(isolate(), prototype, factory->baseName_string(),
-                          Builtins::kLocalePrototypeBaseName, true);
+                          BuiltinIndex::kLocalePrototypeBaseName, true);
       // Unicode extension getters.
       SimpleInstallGetter(isolate(), prototype, factory->calendar_string(),
-                          Builtins::kLocalePrototypeCalendar, true);
+                          BuiltinIndex::kLocalePrototypeCalendar, true);
       SimpleInstallGetter(isolate(), prototype, factory->caseFirst_string(),
-                          Builtins::kLocalePrototypeCaseFirst, true);
+                          BuiltinIndex::kLocalePrototypeCaseFirst, true);
       SimpleInstallGetter(isolate(), prototype, factory->collation_string(),
-                          Builtins::kLocalePrototypeCollation, true);
+                          BuiltinIndex::kLocalePrototypeCollation, true);
       SimpleInstallGetter(isolate(), prototype, factory->hourCycle_string(),
-                          Builtins::kLocalePrototypeHourCycle, true);
+                          BuiltinIndex::kLocalePrototypeHourCycle, true);
       SimpleInstallGetter(isolate(), prototype, factory->numeric_string(),
-                          Builtins::kLocalePrototypeNumeric, true);
+                          BuiltinIndex::kLocalePrototypeNumeric, true);
       SimpleInstallGetter(isolate(), prototype,
                           factory->numberingSystem_string(),
-                          Builtins::kLocalePrototypeNumberingSystem, true);
+                          BuiltinIndex::kLocalePrototypeNumberingSystem, true);
     }
 
     {  // -- D i s p l a y N a m e s
       Handle<JSFunction> display_names_fun = InstallFunction(
           isolate(), intl, "DisplayNames", JS_DISPLAY_NAMES_TYPE,
           JSDisplayNames::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kDisplayNamesConstructor);
+          BuiltinIndex::kDisplayNamesConstructor);
       display_names_fun->shared().set_length(2);
       display_names_fun->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(
@@ -3166,7 +3218,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
           Context::INTL_DISPLAY_NAMES_FUNCTION_INDEX);
 
       SimpleInstallFunction(isolate(), display_names_fun, "supportedLocalesOf",
-                            Builtins::kDisplayNamesSupportedLocalesOf, 1,
+                            BuiltinIndex::kDisplayNamesSupportedLocalesOf, 1,
                             false);
 
       {
@@ -3176,12 +3228,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
         InstallToStringTag(isolate(), prototype, "Intl.DisplayNames");
 
-        SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
-                              Builtins::kDisplayNamesPrototypeResolvedOptions,
-                              0, false);
+        SimpleInstallFunction(
+            isolate(), prototype, "resolvedOptions",
+            BuiltinIndex::kDisplayNamesPrototypeResolvedOptions, 0, false);
 
         SimpleInstallFunction(isolate(), prototype, "of",
-                              Builtins::kDisplayNamesPrototypeOf, 1, false);
+                              BuiltinIndex::kDisplayNamesPrototypeOf, 1, false);
       }
     }
 
@@ -3189,13 +3241,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
       Handle<JSFunction> segmenter_fun = InstallFunction(
           isolate(), intl, "Segmenter", JS_SEGMENTER_TYPE,
           JSSegmenter::kHeaderSize, 0, factory->the_hole_value(),
-          Builtins::kSegmenterConstructor);
+          BuiltinIndex::kSegmenterConstructor);
       segmenter_fun->shared().set_length(0);
       segmenter_fun->shared().DontAdaptArguments();
       InstallWithIntrinsicDefaultProto(isolate_, segmenter_fun,
                                        Context::INTL_SEGMENTER_FUNCTION_INDEX);
       SimpleInstallFunction(isolate(), segmenter_fun, "supportedLocalesOf",
-                            Builtins::kSegmenterSupportedLocalesOf, 1, false);
+                            BuiltinIndex::kSegmenterSupportedLocalesOf, 1,
+                            false);
       {
         // Setup %SegmenterPrototype%.
         Handle<JSObject> prototype(
@@ -3208,10 +3261,11 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         // "Intl.Segmenter".
         InstallToStringTag(isolate(), prototype, "Intl.Segmenter");
         SimpleInstallFunction(isolate(), prototype, "resolvedOptions",
-                              Builtins::kSegmenterPrototypeResolvedOptions, 0,
-                              false);
+                              BuiltinIndex::kSegmenterPrototypeResolvedOptions,
+                              0, false);
         SimpleInstallFunction(isolate(), prototype, "segment",
-                              Builtins::kSegmenterPrototypeSegment, 1, false);
+                              BuiltinIndex::kSegmenterPrototypeSegment, 1,
+                              false);
       }
       {
         // Setup %SegmentsPrototype%.
@@ -3222,16 +3276,17 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                 .ToHandleChecked();
         Handle<JSFunction> segments_fun = CreateFunction(
             isolate(), name_string, JS_SEGMENTS_TYPE, JSSegments::kHeaderSize,
-            0, prototype, Builtins::kIllegal);
+            0, prototype, BuiltinIndex::kIllegal);
         segments_fun->shared().set_native(false);
         segments_fun->shared().set_length(0);
         segments_fun->shared().DontAdaptArguments();
         SimpleInstallFunction(isolate(), prototype, "containing",
-                              Builtins::kSegmentsPrototypeContaining, 1, false);
+                              BuiltinIndex::kSegmentsPrototypeContaining, 1,
+                              false);
         InstallFunctionAtSymbol(isolate_, prototype, factory->iterator_symbol(),
                                 "[Symbol.iterator]",
-                                Builtins::kSegmentsPrototypeIterator, 0, true,
-                                DONT_ENUM);
+                                BuiltinIndex::kSegmentsPrototypeIterator, 0,
+                                true, DONT_ENUM);
         Handle<Map> segments_map(segments_fun->initial_map(), isolate());
         native_context()->set_intl_segments_map(*segments_map);
       }
@@ -3250,15 +3305,16 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         // "Segmenter String Iterator".
         InstallToStringTag(isolate(), prototype, "Segmenter String Iterator");
         SimpleInstallFunction(isolate(), prototype, "next",
-                              Builtins::kSegmentIteratorPrototypeNext, 0,
+                              BuiltinIndex::kSegmentIteratorPrototypeNext, 0,
                               false);
         // Setup SegmentIterator constructor.
         Handle<String> name_string =
             Name::ToFunctionName(isolate(), factory->SegmentIterator_string())
                 .ToHandleChecked();
-        Handle<JSFunction> segment_iterator_fun = CreateFunction(
-            isolate(), name_string, JS_SEGMENT_ITERATOR_TYPE,
-            JSSegmentIterator::kHeaderSize, 0, prototype, Builtins::kIllegal);
+        Handle<JSFunction> segment_iterator_fun =
+            CreateFunction(isolate(), name_string, JS_SEGMENT_ITERATOR_TYPE,
+                           JSSegmentIterator::kHeaderSize, 0, prototype,
+                           BuiltinIndex::kIllegal);
         segment_iterator_fun->shared().set_native(false);
         Handle<Map> segment_iterator_map(segment_iterator_fun->initial_map(),
                                          isolate());
@@ -3280,7 +3336,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
         isolate_,
         factory->InternalizeUtf8String(
             "arrayBufferConstructor_DoNotInitialize"),
-        Builtins::kArrayBufferConstructor_DoNotInitialize, 1, false);
+        BuiltinIndex::kArrayBufferConstructor_DoNotInitialize, 1, false);
     native_context()->set_array_buffer_noinit_fun(*array_buffer_noinit_fun);
   }
 
@@ -3318,47 +3374,47 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     native_context()->set_atomics_object(*atomics_object);
 
     SimpleInstallFunction(isolate_, atomics_object, "load",
-                          Builtins::kAtomicsLoad, 2, true);
+                          BuiltinIndex::kAtomicsLoad, 2, true);
     SimpleInstallFunction(isolate_, atomics_object, "store",
-                          Builtins::kAtomicsStore, 3, true);
+                          BuiltinIndex::kAtomicsStore, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "add",
-                          Builtins::kAtomicsAdd, 3, true);
+                          BuiltinIndex::kAtomicsAdd, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "sub",
-                          Builtins::kAtomicsSub, 3, true);
+                          BuiltinIndex::kAtomicsSub, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "and",
-                          Builtins::kAtomicsAnd, 3, true);
-    SimpleInstallFunction(isolate_, atomics_object, "or", Builtins::kAtomicsOr,
-                          3, true);
+                          BuiltinIndex::kAtomicsAnd, 3, true);
+    SimpleInstallFunction(isolate_, atomics_object, "or",
+                          BuiltinIndex::kAtomicsOr, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "xor",
-                          Builtins::kAtomicsXor, 3, true);
+                          BuiltinIndex::kAtomicsXor, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "exchange",
-                          Builtins::kAtomicsExchange, 3, true);
+                          BuiltinIndex::kAtomicsExchange, 3, true);
     SimpleInstallFunction(isolate_, atomics_object, "compareExchange",
-                          Builtins::kAtomicsCompareExchange, 4, true);
+                          BuiltinIndex::kAtomicsCompareExchange, 4, true);
     SimpleInstallFunction(isolate_, atomics_object, "isLockFree",
-                          Builtins::kAtomicsIsLockFree, 1, true);
+                          BuiltinIndex::kAtomicsIsLockFree, 1, true);
     SimpleInstallFunction(isolate_, atomics_object, "wait",
-                          Builtins::kAtomicsWait, 4, true);
+                          BuiltinIndex::kAtomicsWait, 4, true);
     SimpleInstallFunction(isolate(), atomics_object, "waitAsync",
-                          Builtins::kAtomicsWaitAsync, 4, true);
+                          BuiltinIndex::kAtomicsWaitAsync, 4, true);
     SimpleInstallFunction(isolate_, atomics_object, "notify",
-                          Builtins::kAtomicsNotify, 3, true);
+                          BuiltinIndex::kAtomicsNotify, 3, true);
   }
 
   {  // -- T y p e d A r r a y
     Handle<JSFunction> typed_array_fun = CreateFunction(
         isolate_, factory->InternalizeUtf8String("TypedArray"),
         JS_TYPED_ARRAY_TYPE, JSTypedArray::kHeaderSize, 0,
-        factory->the_hole_value(), Builtins::kTypedArrayBaseConstructor);
+        factory->the_hole_value(), BuiltinIndex::kTypedArrayBaseConstructor);
     typed_array_fun->shared().set_native(false);
     typed_array_fun->shared().set_length(0);
     InstallSpeciesGetter(isolate_, typed_array_fun);
     native_context()->set_typed_array_function(*typed_array_fun);
 
     SimpleInstallFunction(isolate_, typed_array_fun, "of",
-                          Builtins::kTypedArrayOf, 0, false);
+                          BuiltinIndex::kTypedArrayOf, 0, false);
     SimpleInstallFunction(isolate_, typed_array_fun, "from",
-                          Builtins::kTypedArrayFrom, 1, false);
+                          BuiltinIndex::kTypedArrayFrom, 1, false);
 
     // Setup %TypedArrayPrototype%.
     Handle<JSObject> prototype(
@@ -3368,73 +3424,78 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Install the "buffer", "byteOffset", "byteLength", "length"
     // and @@toStringTag getters on the {prototype}.
     SimpleInstallGetter(isolate_, prototype, factory->buffer_string(),
-                        Builtins::kTypedArrayPrototypeBuffer, false);
+                        BuiltinIndex::kTypedArrayPrototypeBuffer, false);
     SimpleInstallGetter(isolate_, prototype, factory->byte_length_string(),
-                        Builtins::kTypedArrayPrototypeByteLength, true);
+                        BuiltinIndex::kTypedArrayPrototypeByteLength, true);
     SimpleInstallGetter(isolate_, prototype, factory->byte_offset_string(),
-                        Builtins::kTypedArrayPrototypeByteOffset, true);
+                        BuiltinIndex::kTypedArrayPrototypeByteOffset, true);
     SimpleInstallGetter(isolate_, prototype, factory->length_string(),
-                        Builtins::kTypedArrayPrototypeLength, true);
+                        BuiltinIndex::kTypedArrayPrototypeLength, true);
     SimpleInstallGetter(isolate_, prototype, factory->to_string_tag_symbol(),
-                        Builtins::kTypedArrayPrototypeToStringTag, true);
+                        BuiltinIndex::kTypedArrayPrototypeToStringTag, true);
 
     // Install "keys", "values" and "entries" methods on the {prototype}.
     InstallFunctionWithBuiltinId(isolate_, prototype, "entries",
-                                 Builtins::kTypedArrayPrototypeEntries, 0,
+                                 BuiltinIndex::kTypedArrayPrototypeEntries, 0,
                                  true);
 
     InstallFunctionWithBuiltinId(isolate_, prototype, "keys",
-                                 Builtins::kTypedArrayPrototypeKeys, 0, true);
+                                 BuiltinIndex::kTypedArrayPrototypeKeys, 0,
+                                 true);
 
     Handle<JSFunction> values = InstallFunctionWithBuiltinId(
-        isolate_, prototype, "values", Builtins::kTypedArrayPrototypeValues, 0,
-        true);
+        isolate_, prototype, "values", BuiltinIndex::kTypedArrayPrototypeValues,
+        0, true);
     JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
                           values, DONT_ENUM);
 
     // TODO(caitp): alphasort accessors/methods
     SimpleInstallFunction(isolate_, prototype, "copyWithin",
-                          Builtins::kTypedArrayPrototypeCopyWithin, 2, false);
+                          BuiltinIndex::kTypedArrayPrototypeCopyWithin, 2,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "every",
-                          Builtins::kTypedArrayPrototypeEvery, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeEvery, 1, false);
     SimpleInstallFunction(isolate_, prototype, "fill",
-                          Builtins::kTypedArrayPrototypeFill, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeFill, 1, false);
     SimpleInstallFunction(isolate_, prototype, "filter",
-                          Builtins::kTypedArrayPrototypeFilter, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeFilter, 1, false);
     SimpleInstallFunction(isolate_, prototype, "find",
-                          Builtins::kTypedArrayPrototypeFind, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeFind, 1, false);
     SimpleInstallFunction(isolate_, prototype, "findIndex",
-                          Builtins::kTypedArrayPrototypeFindIndex, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeFindIndex, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "forEach",
-                          Builtins::kTypedArrayPrototypeForEach, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeForEach, 1, false);
     SimpleInstallFunction(isolate_, prototype, "includes",
-                          Builtins::kTypedArrayPrototypeIncludes, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeIncludes, 1, false);
     SimpleInstallFunction(isolate_, prototype, "indexOf",
-                          Builtins::kTypedArrayPrototypeIndexOf, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeIndexOf, 1, false);
     SimpleInstallFunction(isolate_, prototype, "join",
-                          Builtins::kTypedArrayPrototypeJoin, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeJoin, 1, false);
     SimpleInstallFunction(isolate_, prototype, "lastIndexOf",
-                          Builtins::kTypedArrayPrototypeLastIndexOf, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeLastIndexOf, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "map",
-                          Builtins::kTypedArrayPrototypeMap, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeMap, 1, false);
     SimpleInstallFunction(isolate_, prototype, "reverse",
-                          Builtins::kTypedArrayPrototypeReverse, 0, false);
+                          BuiltinIndex::kTypedArrayPrototypeReverse, 0, false);
     SimpleInstallFunction(isolate_, prototype, "reduce",
-                          Builtins::kTypedArrayPrototypeReduce, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeReduce, 1, false);
     SimpleInstallFunction(isolate_, prototype, "reduceRight",
-                          Builtins::kTypedArrayPrototypeReduceRight, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeReduceRight, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "set",
-                          Builtins::kTypedArrayPrototypeSet, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeSet, 1, false);
     SimpleInstallFunction(isolate_, prototype, "slice",
-                          Builtins::kTypedArrayPrototypeSlice, 2, false);
+                          BuiltinIndex::kTypedArrayPrototypeSlice, 2, false);
     SimpleInstallFunction(isolate_, prototype, "some",
-                          Builtins::kTypedArrayPrototypeSome, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeSome, 1, false);
     SimpleInstallFunction(isolate_, prototype, "sort",
-                          Builtins::kTypedArrayPrototypeSort, 1, false);
+                          BuiltinIndex::kTypedArrayPrototypeSort, 1, false);
     SimpleInstallFunction(isolate_, prototype, "subarray",
-                          Builtins::kTypedArrayPrototypeSubArray, 2, false);
+                          BuiltinIndex::kTypedArrayPrototypeSubArray, 2, false);
     SimpleInstallFunction(isolate_, prototype, "toLocaleString",
-                          Builtins::kTypedArrayPrototypeToLocaleString, 0,
+                          BuiltinIndex::kTypedArrayPrototypeToLocaleString, 0,
                           false);
     JSObject::AddProperty(isolate_, prototype, factory->toString_string(),
                           array_prototype_to_string_fun, DONT_ENUM);
@@ -3457,7 +3518,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> data_view_fun = InstallFunction(
         isolate_, global, "DataView", JS_DATA_VIEW_TYPE,
         JSDataView::kSizeWithEmbedderFields, 0, factory->the_hole_value(),
-        Builtins::kDataViewConstructor);
+        BuiltinIndex::kDataViewConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, data_view_fun,
                                      Context::DATA_VIEW_FUN_INDEX);
     data_view_fun->shared().set_length(1);
@@ -3472,58 +3533,62 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Install the "buffer", "byteOffset" and "byteLength" getters
     // on the {prototype}.
     SimpleInstallGetter(isolate_, prototype, factory->buffer_string(),
-                        Builtins::kDataViewPrototypeGetBuffer, false);
+                        BuiltinIndex::kDataViewPrototypeGetBuffer, false);
     SimpleInstallGetter(isolate_, prototype, factory->byte_length_string(),
-                        Builtins::kDataViewPrototypeGetByteLength, false);
+                        BuiltinIndex::kDataViewPrototypeGetByteLength, false);
     SimpleInstallGetter(isolate_, prototype, factory->byte_offset_string(),
-                        Builtins::kDataViewPrototypeGetByteOffset, false);
+                        BuiltinIndex::kDataViewPrototypeGetByteOffset, false);
 
     SimpleInstallFunction(isolate_, prototype, "getInt8",
-                          Builtins::kDataViewPrototypeGetInt8, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetInt8, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setInt8",
-                          Builtins::kDataViewPrototypeSetInt8, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetInt8, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getUint8",
-                          Builtins::kDataViewPrototypeGetUint8, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetUint8, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setUint8",
-                          Builtins::kDataViewPrototypeSetUint8, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetUint8, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getInt16",
-                          Builtins::kDataViewPrototypeGetInt16, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetInt16, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setInt16",
-                          Builtins::kDataViewPrototypeSetInt16, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetInt16, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getUint16",
-                          Builtins::kDataViewPrototypeGetUint16, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetUint16, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setUint16",
-                          Builtins::kDataViewPrototypeSetUint16, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetUint16, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getInt32",
-                          Builtins::kDataViewPrototypeGetInt32, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetInt32, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setInt32",
-                          Builtins::kDataViewPrototypeSetInt32, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetInt32, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getUint32",
-                          Builtins::kDataViewPrototypeGetUint32, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetUint32, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setUint32",
-                          Builtins::kDataViewPrototypeSetUint32, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetUint32, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getFloat32",
-                          Builtins::kDataViewPrototypeGetFloat32, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetFloat32, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setFloat32",
-                          Builtins::kDataViewPrototypeSetFloat32, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetFloat32, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getFloat64",
-                          Builtins::kDataViewPrototypeGetFloat64, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetFloat64, 1, false);
     SimpleInstallFunction(isolate_, prototype, "setFloat64",
-                          Builtins::kDataViewPrototypeSetFloat64, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetFloat64, 2, false);
     SimpleInstallFunction(isolate_, prototype, "getBigInt64",
-                          Builtins::kDataViewPrototypeGetBigInt64, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetBigInt64, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "setBigInt64",
-                          Builtins::kDataViewPrototypeSetBigInt64, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetBigInt64, 2,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "getBigUint64",
-                          Builtins::kDataViewPrototypeGetBigUint64, 1, false);
+                          BuiltinIndex::kDataViewPrototypeGetBigUint64, 1,
+                          false);
     SimpleInstallFunction(isolate_, prototype, "setBigUint64",
-                          Builtins::kDataViewPrototypeSetBigUint64, 2, false);
+                          BuiltinIndex::kDataViewPrototypeSetBigUint64, 2,
+                          false);
   }
 
   {  // -- M a p
     Handle<JSFunction> js_map_fun = InstallFunction(
         isolate_, global, "Map", JS_MAP_TYPE, JSMap::kHeaderSize, 0,
-        factory->the_hole_value(), Builtins::kMapConstructor);
+        factory->the_hole_value(), BuiltinIndex::kMapConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, js_map_fun,
                                      Context::JS_MAP_FUN_INDEX);
 
@@ -3538,40 +3603,41 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, prototype, factory->Map_string());
 
     Handle<JSFunction> map_get = SimpleInstallFunction(
-        isolate_, prototype, "get", Builtins::kMapPrototypeGet, 1, true);
+        isolate_, prototype, "get", BuiltinIndex::kMapPrototypeGet, 1, true);
     native_context()->set_map_get(*map_get);
 
     Handle<JSFunction> map_set = SimpleInstallFunction(
-        isolate_, prototype, "set", Builtins::kMapPrototypeSet, 2, true);
+        isolate_, prototype, "set", BuiltinIndex::kMapPrototypeSet, 2, true);
     // Check that index of "set" function in JSCollection is correct.
     DCHECK_EQ(JSCollection::kAddFunctionDescriptorIndex,
               prototype->map().LastAdded().as_int());
     native_context()->set_map_set(*map_set);
 
     Handle<JSFunction> map_has = SimpleInstallFunction(
-        isolate_, prototype, "has", Builtins::kMapPrototypeHas, 1, true);
+        isolate_, prototype, "has", BuiltinIndex::kMapPrototypeHas, 1, true);
     native_context()->set_map_has(*map_has);
 
-    Handle<JSFunction> map_delete = SimpleInstallFunction(
-        isolate_, prototype, "delete", Builtins::kMapPrototypeDelete, 1, true);
+    Handle<JSFunction> map_delete =
+        SimpleInstallFunction(isolate_, prototype, "delete",
+                              BuiltinIndex::kMapPrototypeDelete, 1, true);
     native_context()->set_map_delete(*map_delete);
 
     SimpleInstallFunction(isolate_, prototype, "clear",
-                          Builtins::kMapPrototypeClear, 0, true);
+                          BuiltinIndex::kMapPrototypeClear, 0, true);
     Handle<JSFunction> entries =
         SimpleInstallFunction(isolate_, prototype, "entries",
-                              Builtins::kMapPrototypeEntries, 0, true);
+                              BuiltinIndex::kMapPrototypeEntries, 0, true);
     JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
                           entries, DONT_ENUM);
     SimpleInstallFunction(isolate_, prototype, "forEach",
-                          Builtins::kMapPrototypeForEach, 1, false);
+                          BuiltinIndex::kMapPrototypeForEach, 1, false);
     SimpleInstallFunction(isolate_, prototype, "keys",
-                          Builtins::kMapPrototypeKeys, 0, true);
+                          BuiltinIndex::kMapPrototypeKeys, 0, true);
     SimpleInstallGetter(isolate_, prototype,
                         factory->InternalizeUtf8String("size"),
-                        Builtins::kMapPrototypeGetSize, true);
+                        BuiltinIndex::kMapPrototypeGetSize, true);
     SimpleInstallFunction(isolate_, prototype, "values",
-                          Builtins::kMapPrototypeValues, 0, true);
+                          BuiltinIndex::kMapPrototypeValues, 0, true);
 
     native_context()->set_initial_map_prototype_map(prototype->map());
 
@@ -3586,7 +3652,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> bigint_fun = InstallFunction(
         isolate_, global, "BigInt", JS_PRIMITIVE_WRAPPER_TYPE,
         JSPrimitiveWrapper::kHeaderSize, 0, factory->the_hole_value(),
-        Builtins::kBigIntConstructor);
+        BuiltinIndex::kBigIntConstructor);
     bigint_fun->shared().DontAdaptArguments();
     bigint_fun->shared().set_length(1);
     InstallWithIntrinsicDefaultProto(isolate_, bigint_fun,
@@ -3595,10 +3661,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Install the properties of the BigInt constructor.
     // asUintN(bits, bigint)
     SimpleInstallFunction(isolate_, bigint_fun, "asUintN",
-                          Builtins::kBigIntAsUintN, 2, false);
+                          BuiltinIndex::kBigIntAsUintN, 2, false);
     // asIntN(bits, bigint)
     SimpleInstallFunction(isolate_, bigint_fun, "asIntN",
-                          Builtins::kBigIntAsIntN, 2, false);
+                          BuiltinIndex::kBigIntAsIntN, 2, false);
 
     // Set up the %BigIntPrototype%.
     Handle<JSObject> prototype(JSObject::cast(bigint_fun->instance_prototype()),
@@ -3609,13 +3675,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // "constructor" is created implicitly by InstallFunction() above.
     // toLocaleString([reserved1 [, reserved2]])
     SimpleInstallFunction(isolate_, prototype, "toLocaleString",
-                          Builtins::kBigIntPrototypeToLocaleString, 0, false);
+                          BuiltinIndex::kBigIntPrototypeToLocaleString, 0,
+                          false);
     // toString([radix])
     SimpleInstallFunction(isolate_, prototype, "toString",
-                          Builtins::kBigIntPrototypeToString, 0, false);
+                          BuiltinIndex::kBigIntPrototypeToString, 0, false);
     // valueOf()
     SimpleInstallFunction(isolate_, prototype, "valueOf",
-                          Builtins::kBigIntPrototypeValueOf, 0, false);
+                          BuiltinIndex::kBigIntPrototypeValueOf, 0, false);
     // @@toStringTag
     InstallToStringTag(isolate_, prototype, factory->BigInt_string());
   }
@@ -3623,7 +3690,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // -- S e t
     Handle<JSFunction> js_set_fun = InstallFunction(
         isolate_, global, "Set", JS_SET_TYPE, JSSet::kHeaderSize, 0,
-        factory->the_hole_value(), Builtins::kSetConstructor);
+        factory->the_hole_value(), BuiltinIndex::kSetConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, js_set_fun,
                                      Context::JS_SET_FUN_INDEX);
 
@@ -3638,31 +3705,33 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, prototype, factory->Set_string());
 
     Handle<JSFunction> set_has = SimpleInstallFunction(
-        isolate_, prototype, "has", Builtins::kSetPrototypeHas, 1, true);
+        isolate_, prototype, "has", BuiltinIndex::kSetPrototypeHas, 1, true);
     native_context()->set_set_has(*set_has);
 
     Handle<JSFunction> set_add = SimpleInstallFunction(
-        isolate_, prototype, "add", Builtins::kSetPrototypeAdd, 1, true);
+        isolate_, prototype, "add", BuiltinIndex::kSetPrototypeAdd, 1, true);
     // Check that index of "add" function in JSCollection is correct.
     DCHECK_EQ(JSCollection::kAddFunctionDescriptorIndex,
               prototype->map().LastAdded().as_int());
     native_context()->set_set_add(*set_add);
 
-    Handle<JSFunction> set_delete = SimpleInstallFunction(
-        isolate_, prototype, "delete", Builtins::kSetPrototypeDelete, 1, true);
+    Handle<JSFunction> set_delete =
+        SimpleInstallFunction(isolate_, prototype, "delete",
+                              BuiltinIndex::kSetPrototypeDelete, 1, true);
     native_context()->set_set_delete(*set_delete);
 
     SimpleInstallFunction(isolate_, prototype, "clear",
-                          Builtins::kSetPrototypeClear, 0, true);
+                          BuiltinIndex::kSetPrototypeClear, 0, true);
     SimpleInstallFunction(isolate_, prototype, "entries",
-                          Builtins::kSetPrototypeEntries, 0, true);
+                          BuiltinIndex::kSetPrototypeEntries, 0, true);
     SimpleInstallFunction(isolate_, prototype, "forEach",
-                          Builtins::kSetPrototypeForEach, 1, false);
+                          BuiltinIndex::kSetPrototypeForEach, 1, false);
     SimpleInstallGetter(isolate_, prototype,
                         factory->InternalizeUtf8String("size"),
-                        Builtins::kSetPrototypeGetSize, true);
-    Handle<JSFunction> values = SimpleInstallFunction(
-        isolate_, prototype, "values", Builtins::kSetPrototypeValues, 0, true);
+                        BuiltinIndex::kSetPrototypeGetSize, true);
+    Handle<JSFunction> values =
+        SimpleInstallFunction(isolate_, prototype, "values",
+                              BuiltinIndex::kSetPrototypeValues, 0, true);
     JSObject::AddProperty(isolate_, prototype, factory->keys_string(), values,
                           DONT_ENUM);
     JSObject::AddProperty(isolate_, prototype, factory->iterator_symbol(),
@@ -3735,7 +3804,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // -- W e a k M a p
     Handle<JSFunction> cons = InstallFunction(
         isolate_, global, "WeakMap", JS_WEAK_MAP_TYPE, JSWeakMap::kHeaderSize,
-        0, factory->the_hole_value(), Builtins::kWeakMapConstructor);
+        0, factory->the_hole_value(), BuiltinIndex::kWeakMapConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, cons,
                                      Context::JS_WEAK_MAP_FUN_INDEX);
 
@@ -3748,20 +3817,21 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                                isolate());
 
     SimpleInstallFunction(isolate_, prototype, "delete",
-                          Builtins::kWeakMapPrototypeDelete, 1, true);
+                          BuiltinIndex::kWeakMapPrototypeDelete, 1, true);
     Handle<JSFunction> weakmap_get = SimpleInstallFunction(
-        isolate_, prototype, "get", Builtins::kWeakMapGet, 1, true);
+        isolate_, prototype, "get", BuiltinIndex::kWeakMapGet, 1, true);
     native_context()->set_weakmap_get(*weakmap_get);
 
-    Handle<JSFunction> weakmap_set = SimpleInstallFunction(
-        isolate_, prototype, "set", Builtins::kWeakMapPrototypeSet, 2, true);
+    Handle<JSFunction> weakmap_set =
+        SimpleInstallFunction(isolate_, prototype, "set",
+                              BuiltinIndex::kWeakMapPrototypeSet, 2, true);
     // Check that index of "set" function in JSWeakCollection is correct.
     DCHECK_EQ(JSWeakCollection::kAddFunctionDescriptorIndex,
               prototype->map().LastAdded().as_int());
 
     native_context()->set_weakmap_set(*weakmap_set);
     SimpleInstallFunction(isolate_, prototype, "has",
-                          Builtins::kWeakMapPrototypeHas, 1, true);
+                          BuiltinIndex::kWeakMapPrototypeHas, 1, true);
 
     InstallToStringTag(isolate_, prototype, "WeakMap");
 
@@ -3771,7 +3841,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
   {  // -- W e a k S e t
     Handle<JSFunction> cons = InstallFunction(
         isolate_, global, "WeakSet", JS_WEAK_SET_TYPE, JSWeakSet::kHeaderSize,
-        0, factory->the_hole_value(), Builtins::kWeakSetConstructor);
+        0, factory->the_hole_value(), BuiltinIndex::kWeakSetConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, cons,
                                      Context::JS_WEAK_SET_FUN_INDEX);
 
@@ -3784,12 +3854,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                                isolate());
 
     SimpleInstallFunction(isolate_, prototype, "delete",
-                          Builtins::kWeakSetPrototypeDelete, 1, true);
+                          BuiltinIndex::kWeakSetPrototypeDelete, 1, true);
     SimpleInstallFunction(isolate_, prototype, "has",
-                          Builtins::kWeakSetPrototypeHas, 1, true);
+                          BuiltinIndex::kWeakSetPrototypeHas, 1, true);
 
-    Handle<JSFunction> weakset_add = SimpleInstallFunction(
-        isolate_, prototype, "add", Builtins::kWeakSetPrototypeAdd, 1, true);
+    Handle<JSFunction> weakset_add =
+        SimpleInstallFunction(isolate_, prototype, "add",
+                              BuiltinIndex::kWeakSetPrototypeAdd, 1, true);
     // Check that index of "add" function in JSWeakCollection is correct.
     DCHECK_EQ(JSWeakCollection::kAddFunctionDescriptorIndex,
               prototype->map().LastAdded().as_int());
@@ -3812,7 +3883,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
 
     Handle<String> name = factory->Proxy_string();
     Handle<JSFunction> proxy_function = CreateFunctionForBuiltin(
-        isolate(), name, proxy_function_map, Builtins::kProxyConstructor);
+        isolate(), name, proxy_function_map, BuiltinIndex::kProxyConstructor);
 
     isolate_->proxy_map()->SetConstructor(*proxy_function);
 
@@ -3825,7 +3896,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     DCHECK(!proxy_function->has_prototype_property());
 
     SimpleInstallFunction(isolate_, proxy_function, "revocable",
-                          Builtins::kProxyRevocable, 2, true);
+                          BuiltinIndex::kProxyRevocable, 2, true);
   }
 
   {  // -- R e f l e c t
@@ -3836,37 +3907,39 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, reflect, reflect_string);
 
     SimpleInstallFunction(isolate_, reflect, "defineProperty",
-                          Builtins::kReflectDefineProperty, 3, true);
+                          BuiltinIndex::kReflectDefineProperty, 3, true);
 
     SimpleInstallFunction(isolate_, reflect, "deleteProperty",
-                          Builtins::kReflectDeleteProperty, 2, true);
+                          BuiltinIndex::kReflectDeleteProperty, 2, true);
 
     Handle<JSFunction> apply = SimpleInstallFunction(
-        isolate_, reflect, "apply", Builtins::kReflectApply, 3, false);
+        isolate_, reflect, "apply", BuiltinIndex::kReflectApply, 3, false);
     native_context()->set_reflect_apply(*apply);
 
-    Handle<JSFunction> construct = SimpleInstallFunction(
-        isolate_, reflect, "construct", Builtins::kReflectConstruct, 2, false);
+    Handle<JSFunction> construct =
+        SimpleInstallFunction(isolate_, reflect, "construct",
+                              BuiltinIndex::kReflectConstruct, 2, false);
     native_context()->set_reflect_construct(*construct);
 
-    SimpleInstallFunction(isolate_, reflect, "get", Builtins::kReflectGet, 2,
-                          false);
+    SimpleInstallFunction(isolate_, reflect, "get", BuiltinIndex::kReflectGet,
+                          2, false);
     SimpleInstallFunction(isolate_, reflect, "getOwnPropertyDescriptor",
-                          Builtins::kReflectGetOwnPropertyDescriptor, 2, true);
-    SimpleInstallFunction(isolate_, reflect, "getPrototypeOf",
-                          Builtins::kReflectGetPrototypeOf, 1, true);
-    SimpleInstallFunction(isolate_, reflect, "has", Builtins::kReflectHas, 2,
+                          BuiltinIndex::kReflectGetOwnPropertyDescriptor, 2,
                           true);
+    SimpleInstallFunction(isolate_, reflect, "getPrototypeOf",
+                          BuiltinIndex::kReflectGetPrototypeOf, 1, true);
+    SimpleInstallFunction(isolate_, reflect, "has", BuiltinIndex::kReflectHas,
+                          2, true);
     SimpleInstallFunction(isolate_, reflect, "isExtensible",
-                          Builtins::kReflectIsExtensible, 1, true);
+                          BuiltinIndex::kReflectIsExtensible, 1, true);
     SimpleInstallFunction(isolate_, reflect, "ownKeys",
-                          Builtins::kReflectOwnKeys, 1, true);
+                          BuiltinIndex::kReflectOwnKeys, 1, true);
     SimpleInstallFunction(isolate_, reflect, "preventExtensions",
-                          Builtins::kReflectPreventExtensions, 1, true);
-    SimpleInstallFunction(isolate_, reflect, "set", Builtins::kReflectSet, 3,
-                          false);
+                          BuiltinIndex::kReflectPreventExtensions, 1, true);
+    SimpleInstallFunction(isolate_, reflect, "set", BuiltinIndex::kReflectSet,
+                          3, false);
     SimpleInstallFunction(isolate_, reflect, "setPrototypeOf",
-                          Builtins::kReflectSetPrototypeOf, 2, true);
+                          BuiltinIndex::kReflectSetPrototypeOf, 2, true);
   }
 
   {  // --- B o u n d F u n c t i o n
@@ -3905,7 +3978,8 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> finalization_registry_fun = InstallFunction(
         isolate_, global, factory->FinalizationRegistry_string(),
         JS_FINALIZATION_REGISTRY_TYPE, JSFinalizationRegistry::kHeaderSize, 0,
-        factory->the_hole_value(), Builtins::kFinalizationRegistryConstructor);
+        factory->the_hole_value(),
+        BuiltinIndex::kFinalizationRegistryConstructor);
     InstallWithIntrinsicDefaultProto(
         isolate_, finalization_registry_fun,
         Context::JS_FINALIZATION_REGISTRY_FUNCTION_INDEX);
@@ -3921,11 +3995,12 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
                        factory->FinalizationRegistry_string());
 
     SimpleInstallFunction(isolate_, finalization_registry_prototype, "register",
-                          Builtins::kFinalizationRegistryRegister, 2, false);
+                          BuiltinIndex::kFinalizationRegistryRegister, 2,
+                          false);
 
-    SimpleInstallFunction(isolate_, finalization_registry_prototype,
-                          "unregister",
-                          Builtins::kFinalizationRegistryUnregister, 1, false);
+    SimpleInstallFunction(
+        isolate_, finalization_registry_prototype, "unregister",
+        BuiltinIndex::kFinalizationRegistryUnregister, 1, false);
 
     // The cleanupSome function is created but not exposed, as it is used
     // internally by InvokeFinalizationRegistryCleanupFromTask.
@@ -3933,14 +4008,14 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // It is exposed by FLAG_harmony_weak_refs_with_cleanup_some.
     Handle<JSFunction> cleanup_some_fun = SimpleCreateFunction(
         isolate_, factory->InternalizeUtf8String("cleanupSome"),
-        Builtins::kFinalizationRegistryPrototypeCleanupSome, 0, false);
+        BuiltinIndex::kFinalizationRegistryPrototypeCleanupSome, 0, false);
     native_context()->set_finalization_registry_cleanup_some(*cleanup_some_fun);
   }
 
   {  // -- W e a k R e f
     Handle<JSFunction> weak_ref_fun = InstallFunction(
         isolate_, global, "WeakRef", JS_WEAK_REF_TYPE, JSWeakRef::kHeaderSize,
-        0, factory->the_hole_value(), Builtins::kWeakRefConstructor);
+        0, factory->the_hole_value(), BuiltinIndex::kWeakRefConstructor);
     InstallWithIntrinsicDefaultProto(isolate_, weak_ref_fun,
                                      Context::JS_WEAK_REF_FUNCTION_INDEX);
 
@@ -3953,13 +4028,13 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallToStringTag(isolate_, weak_ref_prototype, factory->WeakRef_string());
 
     SimpleInstallFunction(isolate_, weak_ref_prototype, "deref",
-                          Builtins::kWeakRefDeref, 0, true);
+                          BuiltinIndex::kWeakRefDeref, 0, true);
   }
 
   {  // --- sloppy arguments map
     Handle<String> arguments_string = factory->Arguments_string();
     Handle<JSFunction> function = CreateFunctionForBuiltinWithPrototype(
-        isolate(), arguments_string, Builtins::kIllegal,
+        isolate(), arguments_string, BuiltinIndex::kIllegal,
         isolate()->initial_object_prototype(), JS_ARGUMENTS_OBJECT_TYPE,
         JSSloppyArgumentsObject::kSize, 2, MUTABLE);
     Handle<Map> map(function->initial_map(), isolate());
@@ -4055,7 +4130,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     Handle<JSFunction> context_extension_fun =
         CreateFunction(isolate_, factory->empty_string(),
                        JS_CONTEXT_EXTENSION_OBJECT_TYPE, JSObject::kHeaderSize,
-                       0, factory->the_hole_value(), Builtins::kIllegal);
+                       0, factory->the_hole_value(), BuiltinIndex::kIllegal);
     native_context()->set_context_extension_function(*context_extension_fun);
   }
 
@@ -4063,15 +4138,15 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // Set up the call-as-function delegate.
     Handle<JSFunction> delegate =
         SimpleCreateFunction(isolate_, factory->empty_string(),
-                             Builtins::kHandleApiCallAsFunction, 0, false);
+                             BuiltinIndex::kHandleApiCallAsFunction, 0, false);
     native_context()->set_call_as_function_delegate(*delegate);
   }
 
   {
     // Set up the call-as-constructor delegate.
-    Handle<JSFunction> delegate =
-        SimpleCreateFunction(isolate_, factory->empty_string(),
-                             Builtins::kHandleApiCallAsConstructor, 0, false);
+    Handle<JSFunction> delegate = SimpleCreateFunction(
+        isolate_, factory->empty_string(),
+        BuiltinIndex::kHandleApiCallAsConstructor, 0, false);
     native_context()->set_call_as_constructor_delegate(*delegate);
   }
 }  // NOLINT(readability/fn_size)
@@ -4089,7 +4164,7 @@ Handle<JSFunction> Genesis::InstallTypedArray(const char* name,
   Handle<JSFunction> result = InstallConstructor(
       isolate(), global, name, JS_TYPED_ARRAY_TYPE,
       JSTypedArray::kSizeWithEmbedderFields, 0, factory()->the_hole_value(),
-      Builtins::kTypedArrayConstructor, type);
+      BuiltinIndex::kTypedArrayConstructor, type);
   result->initial_map().set_elements_kind(elements_kind);
 
   result->shared().DontAdaptArguments();
@@ -4202,7 +4277,7 @@ void Genesis::InitializeIteratorFunctions() {
     Handle<JSFunction> generator_function_function = CreateFunction(
         isolate, "GeneratorFunction", JS_FUNCTION_TYPE,
         JSFunction::kSizeWithPrototype, 0, generator_function_prototype,
-        Builtins::kGeneratorFunctionConstructor);
+        BuiltinIndex::kGeneratorFunctionConstructor);
     generator_function_function->set_prototype_or_initial_map(
         native_context->generator_function_map(), kReleaseStore);
     generator_function_function->shared().DontAdaptArguments();
@@ -4231,7 +4306,7 @@ void Genesis::InitializeIteratorFunctions() {
     Handle<JSFunction> async_generator_function_function = CreateFunction(
         isolate, "AsyncGeneratorFunction", JS_FUNCTION_TYPE,
         JSFunction::kSizeWithPrototype, 0, async_generator_function_prototype,
-        Builtins::kAsyncGeneratorFunctionConstructor);
+        BuiltinIndex::kAsyncGeneratorFunctionConstructor);
     async_generator_function_function->set_prototype_or_initial_map(
         native_context->async_generator_function_map(), kReleaseStore);
     async_generator_function_function->shared().DontAdaptArguments();
@@ -4262,7 +4337,8 @@ void Genesis::InitializeIteratorFunctions() {
 
     // Install the next function on the {prototype}.
     InstallFunctionWithBuiltinId(isolate, prototype, "next",
-                                 Builtins::kSetIteratorPrototypeNext, 0, true);
+                                 BuiltinIndex::kSetIteratorPrototypeNext, 0,
+                                 true);
     native_context->set_initial_set_iterator_prototype(*prototype);
     CHECK_NE(prototype->map().ptr(),
              isolate_->initial_object_prototype()->map().ptr());
@@ -4271,7 +4347,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Setup SetIterator constructor.
     Handle<JSFunction> set_iterator_function = CreateFunction(
         isolate, "SetIterator", JS_SET_VALUE_ITERATOR_TYPE,
-        JSSetIterator::kHeaderSize, 0, prototype, Builtins::kIllegal);
+        JSSetIterator::kHeaderSize, 0, prototype, BuiltinIndex::kIllegal);
     set_iterator_function->shared().set_native(false);
 
     Handle<Map> set_value_iterator_map(set_iterator_function->initial_map(),
@@ -4295,7 +4371,8 @@ void Genesis::InitializeIteratorFunctions() {
 
     // Install the next function on the {prototype}.
     InstallFunctionWithBuiltinId(isolate, prototype, "next",
-                                 Builtins::kMapIteratorPrototypeNext, 0, true);
+                                 BuiltinIndex::kMapIteratorPrototypeNext, 0,
+                                 true);
     native_context->set_initial_map_iterator_prototype(*prototype);
     CHECK_NE(prototype->map().ptr(),
              isolate_->initial_object_prototype()->map().ptr());
@@ -4304,7 +4381,7 @@ void Genesis::InitializeIteratorFunctions() {
     // Setup MapIterator constructor.
     Handle<JSFunction> map_iterator_function = CreateFunction(
         isolate, "MapIterator", JS_MAP_KEY_ITERATOR_TYPE,
-        JSMapIterator::kHeaderSize, 0, prototype, Builtins::kIllegal);
+        JSMapIterator::kHeaderSize, 0, prototype, BuiltinIndex::kIllegal);
     map_iterator_function->shared().set_native(false);
 
     Handle<Map> map_key_iterator_map(map_iterator_function->initial_map(),
@@ -4332,7 +4409,7 @@ void Genesis::InitializeIteratorFunctions() {
     Handle<JSFunction> async_function_constructor = CreateFunction(
         isolate, "AsyncFunction", JS_FUNCTION_TYPE,
         JSFunction::kSizeWithPrototype, 0, async_function_prototype,
-        Builtins::kAsyncFunctionConstructor);
+        BuiltinIndex::kAsyncFunctionConstructor);
     async_function_constructor->set_prototype_or_initial_map(
         native_context->async_function_map(), kReleaseStore);
     async_function_constructor->shared().DontAdaptArguments();
@@ -4373,7 +4450,7 @@ void Genesis::InitializeCallSiteBuiltins() {
 
   Handle<JSFunction> callsite_fun = CreateFunction(
       isolate(), "CallSite", JS_OBJECT_TYPE, JSObject::kHeaderSize, 0,
-      factory->the_hole_value(), Builtins::kUnsupportedThrower);
+      factory->the_hole_value(), BuiltinIndex::kUnsupportedThrower);
   callsite_fun->shared().DontAdaptArguments();
   isolate()->native_context()->set_callsite_function(*callsite_fun);
 
@@ -4383,34 +4460,34 @@ void Genesis::InitializeCallSiteBuiltins() {
 
   struct FunctionInfo {
     const char* name;
-    Builtins::Name id;
+    BuiltinIndex id;
   };
 
   FunctionInfo infos[] = {
-      {"getColumnNumber", Builtins::kCallSitePrototypeGetColumnNumber},
+      {"getColumnNumber", BuiltinIndex::kCallSitePrototypeGetColumnNumber},
       {"getEnclosingColumnNumber",
-        Builtins::kCallSitePrototypeGetEnclosingColumnNumber},
+       BuiltinIndex::kCallSitePrototypeGetEnclosingColumnNumber},
       {"getEnclosingLineNumber",
-        Builtins::kCallSitePrototypeGetEnclosingLineNumber},
-      {"getEvalOrigin", Builtins::kCallSitePrototypeGetEvalOrigin},
-      {"getFileName", Builtins::kCallSitePrototypeGetFileName},
-      {"getFunction", Builtins::kCallSitePrototypeGetFunction},
-      {"getFunctionName", Builtins::kCallSitePrototypeGetFunctionName},
-      {"getLineNumber", Builtins::kCallSitePrototypeGetLineNumber},
-      {"getMethodName", Builtins::kCallSitePrototypeGetMethodName},
-      {"getPosition", Builtins::kCallSitePrototypeGetPosition},
-      {"getPromiseIndex", Builtins::kCallSitePrototypeGetPromiseIndex},
+       BuiltinIndex::kCallSitePrototypeGetEnclosingLineNumber},
+      {"getEvalOrigin", BuiltinIndex::kCallSitePrototypeGetEvalOrigin},
+      {"getFileName", BuiltinIndex::kCallSitePrototypeGetFileName},
+      {"getFunction", BuiltinIndex::kCallSitePrototypeGetFunction},
+      {"getFunctionName", BuiltinIndex::kCallSitePrototypeGetFunctionName},
+      {"getLineNumber", BuiltinIndex::kCallSitePrototypeGetLineNumber},
+      {"getMethodName", BuiltinIndex::kCallSitePrototypeGetMethodName},
+      {"getPosition", BuiltinIndex::kCallSitePrototypeGetPosition},
+      {"getPromiseIndex", BuiltinIndex::kCallSitePrototypeGetPromiseIndex},
       {"getScriptNameOrSourceURL",
-       Builtins::kCallSitePrototypeGetScriptNameOrSourceURL},
-      {"getThis", Builtins::kCallSitePrototypeGetThis},
-      {"getTypeName", Builtins::kCallSitePrototypeGetTypeName},
-      {"isAsync", Builtins::kCallSitePrototypeIsAsync},
-      {"isConstructor", Builtins::kCallSitePrototypeIsConstructor},
-      {"isEval", Builtins::kCallSitePrototypeIsEval},
-      {"isNative", Builtins::kCallSitePrototypeIsNative},
-      {"isPromiseAll", Builtins::kCallSitePrototypeIsPromiseAll},
-      {"isToplevel", Builtins::kCallSitePrototypeIsToplevel},
-      {"toString", Builtins::kCallSitePrototypeToString}};
+       BuiltinIndex::kCallSitePrototypeGetScriptNameOrSourceURL},
+      {"getThis", BuiltinIndex::kCallSitePrototypeGetThis},
+      {"getTypeName", BuiltinIndex::kCallSitePrototypeGetTypeName},
+      {"isAsync", BuiltinIndex::kCallSitePrototypeIsAsync},
+      {"isConstructor", BuiltinIndex::kCallSitePrototypeIsConstructor},
+      {"isEval", BuiltinIndex::kCallSitePrototypeIsEval},
+      {"isNative", BuiltinIndex::kCallSitePrototypeIsNative},
+      {"isPromiseAll", BuiltinIndex::kCallSitePrototypeIsPromiseAll},
+      {"isToplevel", BuiltinIndex::kCallSitePrototypeIsToplevel},
+      {"toString", BuiltinIndex::kCallSitePrototypeToString}};
 
   PropertyAttributes attrs =
       static_cast<PropertyAttributes>(DONT_ENUM | DONT_DELETE | READ_ONLY);
@@ -4501,7 +4578,7 @@ void Genesis::InitializeGlobal_harmony_regexp_match_indices() {
 
   Handle<JSObject> prototype(native_context()->regexp_prototype(), isolate());
   SimpleInstallGetter(isolate(), prototype, factory()->has_indices_string(),
-                      Builtins::kRegExpPrototypeHasIndicesGetter, true);
+                      BuiltinIndex::kRegExpPrototypeHasIndicesGetter, true);
 
   // Store regexp prototype map again after change.
   native_context()->set_regexp_prototype_map(prototype->map());
@@ -4515,7 +4592,7 @@ void Genesis::InitializeGlobal_regexp_linear_flag() {
       JSObject::cast(regexp_fun->instance_prototype()), isolate());
   SimpleInstallGetter(isolate(), regexp_prototype,
                       isolate()->factory()->linear_string(),
-                      Builtins::kRegExpPrototypeLinearGetter, true);
+                      BuiltinIndex::kRegExpPrototypeLinearGetter, true);
 
   // Store regexp prototype map again after change.
   native_context()->set_regexp_prototype_map(regexp_prototype->map());
@@ -4531,7 +4608,7 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
         JSObject::cast(array_function->instance_prototype()), isolate());
 
     SimpleInstallFunction(isolate(), array_prototype, "at",
-                          Builtins::kArrayPrototypeAt, 1, true);
+                          BuiltinIndex::kArrayPrototypeAt, 1, true);
 
     Handle<JSObject> unscopables = Handle<JSObject>::cast(
         JSReceiver::GetProperty(isolate(), array_prototype,
@@ -4547,7 +4624,7 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
         JSObject::cast(string_function->instance_prototype()), isolate());
 
     SimpleInstallFunction(isolate(), string_prototype, "at",
-                          Builtins::kStringPrototypeAt, 1, true);
+                          BuiltinIndex::kStringPrototypeAt, 1, true);
   }
 
   {
@@ -4557,7 +4634,7 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
         JSObject::cast(typed_array_function->instance_prototype()), isolate());
 
     SimpleInstallFunction(isolate(), typed_array_prototype, "at",
-                          Builtins::kTypedArrayPrototypeAt, 1, true);
+                          BuiltinIndex::kTypedArrayPrototypeAt, 1, true);
   }
 }
 
@@ -4569,20 +4646,20 @@ void Genesis::InitializeGlobal_harmony_intl_locale_info() {
       JSObject::cast(native_context()->intl_locale_function().prototype()),
       isolate_);
   SimpleInstallGetter(isolate(), prototype, factory()->calendars_string(),
-                      Builtins::kLocalePrototypeCalendars, true);
+                      BuiltinIndex::kLocalePrototypeCalendars, true);
   SimpleInstallGetter(isolate(), prototype, factory()->collations_string(),
-                      Builtins::kLocalePrototypeCollations, true);
+                      BuiltinIndex::kLocalePrototypeCollations, true);
   SimpleInstallGetter(isolate(), prototype, factory()->hourCycles_string(),
-                      Builtins::kLocalePrototypeHourCycles, true);
+                      BuiltinIndex::kLocalePrototypeHourCycles, true);
   SimpleInstallGetter(isolate(), prototype,
                       factory()->numberingSystems_string(),
-                      Builtins::kLocalePrototypeNumberingSystems, true);
+                      BuiltinIndex::kLocalePrototypeNumberingSystems, true);
   SimpleInstallGetter(isolate(), prototype, factory()->textInfo_string(),
-                      Builtins::kLocalePrototypeTextInfo, true);
+                      BuiltinIndex::kLocalePrototypeTextInfo, true);
   SimpleInstallGetter(isolate(), prototype, factory()->timeZones_string(),
-                      Builtins::kLocalePrototypeTimeZones, true);
+                      BuiltinIndex::kLocalePrototypeTimeZones, true);
   SimpleInstallGetter(isolate(), prototype, factory()->weekInfo_string(),
-                      Builtins::kLocalePrototypeWeekInfo, true);
+                      BuiltinIndex::kLocalePrototypeWeekInfo, true);
 }
 
 #endif  // V8_INTL_SUPPORT
@@ -4612,7 +4689,7 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
   Handle<JSFunction> array_buffer_fun =
       CreateFunction(isolate(), name, JS_ARRAY_BUFFER_TYPE,
                      JSArrayBuffer::kSizeWithEmbedderFields, 0, prototype,
-                     Builtins::kArrayBufferConstructor);
+                     BuiltinIndex::kArrayBufferConstructor);
   array_buffer_fun->shared().DontAdaptArguments();
   array_buffer_fun->shared().set_length(1);
 
@@ -4623,47 +4700,49 @@ Handle<JSFunction> Genesis::CreateArrayBuffer(
   switch (array_buffer_kind) {
     case ARRAY_BUFFER:
       InstallFunctionWithBuiltinId(isolate(), array_buffer_fun, "isView",
-                                   Builtins::kArrayBufferIsView, 1, true);
+                                   BuiltinIndex::kArrayBufferIsView, 1, true);
 
       // Install the "byteLength" getter on the {prototype}.
       SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtins::kArrayBufferPrototypeGetByteLength, false);
+                          BuiltinIndex::kArrayBufferPrototypeGetByteLength,
+                          false);
 
       SimpleInstallFunction(isolate(), prototype, "slice",
-                            Builtins::kArrayBufferPrototypeSlice, 2, true);
+                            BuiltinIndex::kArrayBufferPrototypeSlice, 2, true);
       break;
 
     case SHARED_ARRAY_BUFFER:
       // Install the "byteLength" getter on the {prototype}.
-      SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtins::kSharedArrayBufferPrototypeGetByteLength,
-                          false);
+      SimpleInstallGetter(
+          isolate(), prototype, factory()->byte_length_string(),
+          BuiltinIndex::kSharedArrayBufferPrototypeGetByteLength, false);
 
       SimpleInstallFunction(isolate(), prototype, "slice",
-                            Builtins::kSharedArrayBufferPrototypeSlice, 2,
+                            BuiltinIndex::kSharedArrayBufferPrototypeSlice, 2,
                             true);
       break;
     case RESIZABLE_ARRAY_BUFFER:
-      SimpleInstallGetter(isolate(), prototype, factory()->byte_length_string(),
-                          Builtins::kResizableArrayBufferPrototypeGetByteLength,
-                          false);
+      SimpleInstallGetter(
+          isolate(), prototype, factory()->byte_length_string(),
+          BuiltinIndex::kResizableArrayBufferPrototypeGetByteLength, false);
       SimpleInstallGetter(
           isolate(), prototype, factory()->max_byte_length_string(),
-          Builtins::kResizableArrayBufferPrototypeGetMaxByteLength, false);
+          BuiltinIndex::kResizableArrayBufferPrototypeGetMaxByteLength, false);
       SimpleInstallFunction(isolate(), prototype, "resize",
-                            Builtins::kResizableArrayBufferPrototypeResize, 1,
-                            true);
+                            BuiltinIndex::kResizableArrayBufferPrototypeResize,
+                            1, true);
       break;
     case GROWABLE_SHARED_ARRAY_BUFFER:
       SimpleInstallGetter(
           isolate(), prototype, factory()->byte_length_string(),
-          Builtins::kGrowableSharedArrayBufferPrototypeGetByteLength, true);
+          BuiltinIndex::kGrowableSharedArrayBufferPrototypeGetByteLength, true);
       SimpleInstallGetter(
           isolate(), prototype, factory()->max_byte_length_string(),
-          Builtins::kGrowableSharedArrayBufferPrototypeGetMaxByteLength, false);
-      SimpleInstallFunction(isolate(), prototype, "grow",
-                            Builtins::kGrowableSharedArrayBufferPrototypeGrow,
-                            1, true);
+          BuiltinIndex::kGrowableSharedArrayBufferPrototypeGetMaxByteLength,
+          false);
+      SimpleInstallFunction(
+          isolate(), prototype, "grow",
+          BuiltinIndex::kGrowableSharedArrayBufferPrototypeGrow, 1, true);
       break;
   }
 
@@ -4717,42 +4796,44 @@ bool Genesis::InstallABunchOfRandomThings() {
 
   // Install Global.decodeURI.
   InstallFunctionWithBuiltinId(isolate(), global_object, "decodeURI",
-                               Builtins::kGlobalDecodeURI, 1, false);
+                               BuiltinIndex::kGlobalDecodeURI, 1, false);
 
   // Install Global.decodeURIComponent.
   InstallFunctionWithBuiltinId(isolate(), global_object, "decodeURIComponent",
-                               Builtins::kGlobalDecodeURIComponent, 1, false);
+                               BuiltinIndex::kGlobalDecodeURIComponent, 1,
+                               false);
 
   // Install Global.encodeURI.
   InstallFunctionWithBuiltinId(isolate(), global_object, "encodeURI",
-                               Builtins::kGlobalEncodeURI, 1, false);
+                               BuiltinIndex::kGlobalEncodeURI, 1, false);
 
   // Install Global.encodeURIComponent.
   InstallFunctionWithBuiltinId(isolate(), global_object, "encodeURIComponent",
-                               Builtins::kGlobalEncodeURIComponent, 1, false);
+                               BuiltinIndex::kGlobalEncodeURIComponent, 1,
+                               false);
 
   // Install Global.escape.
   InstallFunctionWithBuiltinId(isolate(), global_object, "escape",
-                               Builtins::kGlobalEscape, 1, false);
+                               BuiltinIndex::kGlobalEscape, 1, false);
 
   // Install Global.unescape.
   InstallFunctionWithBuiltinId(isolate(), global_object, "unescape",
-                               Builtins::kGlobalUnescape, 1, false);
+                               BuiltinIndex::kGlobalUnescape, 1, false);
 
   // Install Global.eval.
   {
     Handle<JSFunction> eval = SimpleInstallFunction(
-        isolate(), global_object, "eval", Builtins::kGlobalEval, 1, false);
+        isolate(), global_object, "eval", BuiltinIndex::kGlobalEval, 1, false);
     native_context()->set_global_eval_fun(*eval);
   }
 
   // Install Global.isFinite
   InstallFunctionWithBuiltinId(isolate(), global_object, "isFinite",
-                               Builtins::kGlobalIsFinite, 1, true);
+                               BuiltinIndex::kGlobalIsFinite, 1, true);
 
   // Install Global.isNaN
   InstallFunctionWithBuiltinId(isolate(), global_object, "isNaN",
-                               Builtins::kGlobalIsNaN, 1, true);
+                               BuiltinIndex::kGlobalIsNaN, 1, true);
 
   // Install Array builtin functions.
   {
@@ -5003,11 +5084,11 @@ bool Genesis::InstallExtrasBindings() {
 
   // binding.isTraceCategoryEnabled(category)
   SimpleInstallFunction(isolate(), extras_binding, "isTraceCategoryEnabled",
-                        Builtins::kIsTraceCategoryEnabled, 1, true);
+                        BuiltinIndex::kIsTraceCategoryEnabled, 1, true);
 
   // binding.trace(phase, category, name, id, data)
-  SimpleInstallFunction(isolate(), extras_binding, "trace", Builtins::kTrace, 5,
-                        true);
+  SimpleInstallFunction(isolate(), extras_binding, "trace",
+                        BuiltinIndex::kTrace, 5, true);
 
   native_context()->set_extras_binding_object(*extras_binding);
 

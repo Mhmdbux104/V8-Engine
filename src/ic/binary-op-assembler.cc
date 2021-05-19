@@ -172,8 +172,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
         var_type_feedback = SmiConstant(BinaryOperationFeedback::kString);
         UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(),
                        slot_id, update_feedback_mode);
-        var_result =
-            CallBuiltin(Builtins::kStringAdd_CheckNone, context(), lhs, rhs);
+        var_result = CallBuiltin(BuiltinIndex::kStringAdd_CheckNone, context(),
+                                 lhs, rhs);
 
         Goto(&end);
       }
@@ -195,7 +195,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
   {
     // Both {lhs} and {rhs} are of BigInt type.
     Label bigint_too_big(this);
-    var_result = CallBuiltin(Builtins::kBigIntAddNoThrow, context(), lhs, rhs);
+    var_result =
+        CallBuiltin(BuiltinIndex::kBigIntAddNoThrow, context(), lhs, rhs);
     // Check for sentinel that signals BigIntTooBig exception.
     GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
 
@@ -229,7 +230,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
   {
     UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
                    update_feedback_mode);
-    var_result = CallBuiltin(Builtins::kAdd, context(), lhs, rhs);
+    var_result = CallBuiltin(BuiltinIndex::kAdd, context(), lhs, rhs);
     Goto(&end);
   }
 
@@ -401,8 +402,8 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
                    update_feedback_mode);
     if (op == Operation::kSubtract) {
       Label bigint_too_big(this);
-      var_result =
-          CallBuiltin(Builtins::kBigIntSubtractNoThrow, context(), lhs, rhs);
+      var_result = CallBuiltin(BuiltinIndex::kBigIntSubtractNoThrow, context(),
+                               lhs, rhs);
 
       // Check for sentinel that signals BigIntTooBig exception.
       GotoIf(TaggedIsSmi(var_result.value()), &bigint_too_big);
@@ -435,16 +436,16 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     TNode<Object> result;
     switch (op) {
       case Operation::kSubtract:
-        result = CallBuiltin(Builtins::kSubtract, context(), lhs, rhs);
+        result = CallBuiltin(BuiltinIndex::kSubtract, context(), lhs, rhs);
         break;
       case Operation::kMultiply:
-        result = CallBuiltin(Builtins::kMultiply, context(), lhs, rhs);
+        result = CallBuiltin(BuiltinIndex::kMultiply, context(), lhs, rhs);
         break;
       case Operation::kDivide:
-        result = CallBuiltin(Builtins::kDivide, context(), lhs, rhs);
+        result = CallBuiltin(BuiltinIndex::kDivide, context(), lhs, rhs);
         break;
       case Operation::kModulus:
-        result = CallBuiltin(Builtins::kModulus, context(), lhs, rhs);
+        result = CallBuiltin(BuiltinIndex::kModulus, context(), lhs, rhs);
         break;
       default:
         UNREACHABLE();
@@ -580,7 +581,7 @@ TNode<Object> BinaryOpAssembler::Generate_ExponentiateWithFeedback(
   TNode<Smi> dummy_feedback = SmiConstant(BinaryOperationFeedback::kAny);
   UpdateFeedback(dummy_feedback, maybe_feedback_vector(), slot_id,
                  update_feedback_mode);
-  return CallBuiltin(Builtins::kExponentiate, context(), base, exponent);
+  return CallBuiltin(BuiltinIndex::kExponentiate, context(), base, exponent);
 }
 
 TNode<Object> BinaryOpAssembler::Generate_BitwiseBinaryOpWithOptionalFeedback(

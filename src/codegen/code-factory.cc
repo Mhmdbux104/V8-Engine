@@ -70,61 +70,62 @@ Handle<Code> CodeFactory::CEntry(Isolate* isolate, int result_size,
 
 // static
 Callable CodeFactory::ApiGetter(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallApiGetter);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallApiGetter);
 }
 
 // static
 Callable CodeFactory::CallApiCallback(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallApiCallback);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallApiCallback);
 }
 
 // static
 Callable CodeFactory::LoadGlobalIC(Isolate* isolate, TypeofMode typeof_mode) {
   return typeof_mode == TypeofMode::kNotInside
-             ? Builtins::CallableFor(isolate, Builtins::kLoadGlobalICTrampoline)
+             ? Builtins::CallableFor(isolate,
+                                     BuiltinIndex::kLoadGlobalICTrampoline)
              : Builtins::CallableFor(
-                   isolate, Builtins::kLoadGlobalICInsideTypeofTrampoline);
+                   isolate, BuiltinIndex::kLoadGlobalICInsideTypeofTrampoline);
 }
 
 // static
 Callable CodeFactory::LoadGlobalICInOptimizedCode(Isolate* isolate,
                                                   TypeofMode typeof_mode) {
   return typeof_mode == TypeofMode::kNotInside
-             ? Builtins::CallableFor(isolate, Builtins::kLoadGlobalIC)
+             ? Builtins::CallableFor(isolate, BuiltinIndex::kLoadGlobalIC)
              : Builtins::CallableFor(isolate,
-                                     Builtins::kLoadGlobalICInsideTypeof);
+                                     BuiltinIndex::kLoadGlobalICInsideTypeof);
 }
 
 Callable CodeFactory::StoreOwnIC(Isolate* isolate) {
   // TODO(ishell): Currently we use StoreOwnIC only for storing properties that
   // already exist in the boilerplate therefore we can use StoreIC.
-  return Builtins::CallableFor(isolate, Builtins::kStoreICTrampoline);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kStoreICTrampoline);
 }
 
 Callable CodeFactory::StoreOwnICInOptimizedCode(Isolate* isolate) {
   // TODO(ishell): Currently we use StoreOwnIC only for storing properties that
   // already exist in the boilerplate therefore we can use StoreIC.
-  return Builtins::CallableFor(isolate, Builtins::kStoreIC);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kStoreIC);
 }
 
 Callable CodeFactory::KeyedStoreIC_SloppyArguments(Isolate* isolate,
                                                    KeyedAccessStoreMode mode) {
-  Builtins::Name builtin_index;
+  BuiltinIndex builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin_index = Builtins::kKeyedStoreIC_SloppyArguments_Standard;
+      builtin_index = BuiltinIndex::kKeyedStoreIC_SloppyArguments_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
       builtin_index =
-          Builtins::kKeyedStoreIC_SloppyArguments_GrowNoTransitionHandleCOW;
+          BuiltinIndex::kKeyedStoreIC_SloppyArguments_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
       builtin_index =
-          Builtins::kKeyedStoreIC_SloppyArguments_NoTransitionIgnoreOOB;
+          BuiltinIndex::kKeyedStoreIC_SloppyArguments_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
       builtin_index =
-          Builtins::kKeyedStoreIC_SloppyArguments_NoTransitionHandleCOW;
+          BuiltinIndex::kKeyedStoreIC_SloppyArguments_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
@@ -134,22 +135,22 @@ Callable CodeFactory::KeyedStoreIC_SloppyArguments(Isolate* isolate,
 
 Callable CodeFactory::ElementsTransitionAndStore(Isolate* isolate,
                                                  KeyedAccessStoreMode mode) {
-  Builtins::Name builtin_index;
+  BuiltinIndex builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin_index = Builtins::kElementsTransitionAndStore_Standard;
+      builtin_index = BuiltinIndex::kElementsTransitionAndStore_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
       builtin_index =
-          Builtins::kElementsTransitionAndStore_GrowNoTransitionHandleCOW;
+          BuiltinIndex::kElementsTransitionAndStore_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
       builtin_index =
-          Builtins::kElementsTransitionAndStore_NoTransitionIgnoreOOB;
+          BuiltinIndex::kElementsTransitionAndStore_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
       builtin_index =
-          Builtins::kElementsTransitionAndStore_NoTransitionHandleCOW;
+          BuiltinIndex::kElementsTransitionAndStore_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
@@ -159,19 +160,20 @@ Callable CodeFactory::ElementsTransitionAndStore(Isolate* isolate,
 
 Callable CodeFactory::StoreFastElementIC(Isolate* isolate,
                                          KeyedAccessStoreMode mode) {
-  Builtins::Name builtin_index;
+  BuiltinIndex builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin_index = Builtins::kStoreFastElementIC_Standard;
+      builtin_index = BuiltinIndex::kStoreFastElementIC_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
-      builtin_index = Builtins::kStoreFastElementIC_GrowNoTransitionHandleCOW;
+      builtin_index =
+          BuiltinIndex::kStoreFastElementIC_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
-      builtin_index = Builtins::kStoreFastElementIC_NoTransitionIgnoreOOB;
+      builtin_index = BuiltinIndex::kStoreFastElementIC_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
-      builtin_index = Builtins::kStoreFastElementIC_NoTransitionHandleCOW;
+      builtin_index = BuiltinIndex::kStoreFastElementIC_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
@@ -183,27 +185,27 @@ Callable CodeFactory::StoreFastElementIC(Isolate* isolate,
 Callable CodeFactory::BinaryOperation(Isolate* isolate, Operation op) {
   switch (op) {
     case Operation::kShiftRight:
-      return Builtins::CallableFor(isolate, Builtins::kShiftRight);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kShiftRight);
     case Operation::kShiftLeft:
-      return Builtins::CallableFor(isolate, Builtins::kShiftLeft);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kShiftLeft);
     case Operation::kShiftRightLogical:
-      return Builtins::CallableFor(isolate, Builtins::kShiftRightLogical);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kShiftRightLogical);
     case Operation::kAdd:
-      return Builtins::CallableFor(isolate, Builtins::kAdd);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kAdd);
     case Operation::kSubtract:
-      return Builtins::CallableFor(isolate, Builtins::kSubtract);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kSubtract);
     case Operation::kMultiply:
-      return Builtins::CallableFor(isolate, Builtins::kMultiply);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kMultiply);
     case Operation::kDivide:
-      return Builtins::CallableFor(isolate, Builtins::kDivide);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kDivide);
     case Operation::kModulus:
-      return Builtins::CallableFor(isolate, Builtins::kModulus);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kModulus);
     case Operation::kBitwiseOr:
-      return Builtins::CallableFor(isolate, Builtins::kBitwiseOr);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kBitwiseOr);
     case Operation::kBitwiseAnd:
-      return Builtins::CallableFor(isolate, Builtins::kBitwiseAnd);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kBitwiseAnd);
     case Operation::kBitwiseXor:
-      return Builtins::CallableFor(isolate, Builtins::kBitwiseXor);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kBitwiseXor);
     default:
       break;
   }
@@ -228,18 +230,21 @@ Callable CodeFactory::OrdinaryToPrimitive(Isolate* isolate,
 Callable CodeFactory::StringAdd(Isolate* isolate, StringAddFlags flags) {
   switch (flags) {
     case STRING_ADD_CHECK_NONE:
-      return Builtins::CallableFor(isolate, Builtins::kStringAdd_CheckNone);
+      return Builtins::CallableFor(isolate, BuiltinIndex::kStringAdd_CheckNone);
     case STRING_ADD_CONVERT_LEFT:
-      return Builtins::CallableFor(isolate, Builtins::kStringAddConvertLeft);
+      return Builtins::CallableFor(isolate,
+                                   BuiltinIndex::kStringAddConvertLeft);
     case STRING_ADD_CONVERT_RIGHT:
-      return Builtins::CallableFor(isolate, Builtins::kStringAddConvertRight);
+      return Builtins::CallableFor(isolate,
+                                   BuiltinIndex::kStringAddConvertRight);
   }
   UNREACHABLE();
 }
 
 // static
 Callable CodeFactory::ResumeGenerator(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kResumeGeneratorTrampoline);
+  return Builtins::CallableFor(isolate,
+                               BuiltinIndex::kResumeGeneratorTrampoline);
 }
 
 // static
@@ -248,10 +253,10 @@ Callable CodeFactory::FastNewFunctionContext(Isolate* isolate,
   switch (scope_type) {
     case ScopeType::EVAL_SCOPE:
       return Builtins::CallableFor(isolate,
-                                   Builtins::kFastNewFunctionContextEval);
+                                   BuiltinIndex::kFastNewFunctionContextEval);
     case ScopeType::FUNCTION_SCOPE:
-      return Builtins::CallableFor(isolate,
-                                   Builtins::kFastNewFunctionContextFunction);
+      return Builtins::CallableFor(
+          isolate, BuiltinIndex::kFastNewFunctionContextFunction);
     default:
       UNREACHABLE();
   }
@@ -268,25 +273,26 @@ Callable CodeFactory::Call_WithFeedback(Isolate* isolate,
   switch (mode) {
     case ConvertReceiverMode::kNullOrUndefined:
       return Builtins::CallableFor(
-          isolate, Builtins::kCall_ReceiverIsNullOrUndefined_WithFeedback);
+          isolate, BuiltinIndex::kCall_ReceiverIsNullOrUndefined_WithFeedback);
     case ConvertReceiverMode::kNotNullOrUndefined:
       return Builtins::CallableFor(
-          isolate, Builtins::kCall_ReceiverIsNotNullOrUndefined_WithFeedback);
+          isolate,
+          BuiltinIndex::kCall_ReceiverIsNotNullOrUndefined_WithFeedback);
     case ConvertReceiverMode::kAny:
-      return Builtins::CallableFor(isolate,
-                                   Builtins::kCall_ReceiverIsAny_WithFeedback);
+      return Builtins::CallableFor(
+          isolate, BuiltinIndex::kCall_ReceiverIsAny_WithFeedback);
   }
   UNREACHABLE();
 }
 
 // static
 Callable CodeFactory::CallWithArrayLike(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallWithArrayLike);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallWithArrayLike);
 }
 
 // static
 Callable CodeFactory::CallWithSpread(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallWithSpread);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallWithSpread);
 }
 
 // static
@@ -297,48 +303,49 @@ Callable CodeFactory::CallFunction(Isolate* isolate, ConvertReceiverMode mode) {
 
 // static
 Callable CodeFactory::CallVarargs(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallVarargs);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallVarargs);
 }
 
 // static
 Callable CodeFactory::CallForwardVarargs(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallForwardVarargs);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kCallForwardVarargs);
 }
 
 // static
 Callable CodeFactory::CallFunctionForwardVarargs(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kCallFunctionForwardVarargs);
+  return Builtins::CallableFor(isolate,
+                               BuiltinIndex::kCallFunctionForwardVarargs);
 }
 
 // static
 Callable CodeFactory::Construct(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kConstruct);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kConstruct);
 }
 
 // static
 Callable CodeFactory::ConstructWithSpread(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kConstructWithSpread);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kConstructWithSpread);
 }
 
 // static
 Callable CodeFactory::ConstructFunction(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kConstructFunction);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kConstructFunction);
 }
 
 // static
 Callable CodeFactory::ConstructVarargs(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kConstructVarargs);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kConstructVarargs);
 }
 
 // static
 Callable CodeFactory::ConstructForwardVarargs(Isolate* isolate) {
-  return Builtins::CallableFor(isolate, Builtins::kConstructForwardVarargs);
+  return Builtins::CallableFor(isolate, BuiltinIndex::kConstructForwardVarargs);
 }
 
 // static
 Callable CodeFactory::ConstructFunctionForwardVarargs(Isolate* isolate) {
   return Builtins::CallableFor(isolate,
-                               Builtins::kConstructFunctionForwardVarargs);
+                               BuiltinIndex::kConstructFunctionForwardVarargs);
 }
 
 // static
@@ -352,16 +359,16 @@ Callable CodeFactory::InterpreterPushArgsThenCall(
       UNREACHABLE();
     case InterpreterPushArgsMode::kWithFinalSpread:
       return Builtins::CallableFor(
-          isolate, Builtins::kInterpreterPushArgsThenCallWithFinalSpread);
+          isolate, BuiltinIndex::kInterpreterPushArgsThenCallWithFinalSpread);
     case InterpreterPushArgsMode::kOther:
       switch (receiver_mode) {
         case ConvertReceiverMode::kNullOrUndefined:
           return Builtins::CallableFor(
-              isolate, Builtins::kInterpreterPushUndefinedAndArgsThenCall);
+              isolate, BuiltinIndex::kInterpreterPushUndefinedAndArgsThenCall);
         case ConvertReceiverMode::kNotNullOrUndefined:
         case ConvertReceiverMode::kAny:
-          return Builtins::CallableFor(isolate,
-                                       Builtins::kInterpreterPushArgsThenCall);
+          return Builtins::CallableFor(
+              isolate, BuiltinIndex::kInterpreterPushArgsThenCall);
       }
   }
   UNREACHABLE();
@@ -373,13 +380,15 @@ Callable CodeFactory::InterpreterPushArgsThenConstruct(
   switch (mode) {
     case InterpreterPushArgsMode::kArrayFunction:
       return Builtins::CallableFor(
-          isolate, Builtins::kInterpreterPushArgsThenConstructArrayFunction);
+          isolate,
+          BuiltinIndex::kInterpreterPushArgsThenConstructArrayFunction);
     case InterpreterPushArgsMode::kWithFinalSpread:
       return Builtins::CallableFor(
-          isolate, Builtins::kInterpreterPushArgsThenConstructWithFinalSpread);
+          isolate,
+          BuiltinIndex::kInterpreterPushArgsThenConstructWithFinalSpread);
     case InterpreterPushArgsMode::kOther:
-      return Builtins::CallableFor(isolate,
-                                   Builtins::kInterpreterPushArgsThenConstruct);
+      return Builtins::CallableFor(
+          isolate, BuiltinIndex::kInterpreterPushArgsThenConstruct);
   }
   UNREACHABLE();
 }
@@ -401,14 +410,14 @@ Callable CodeFactory::InterpreterCEntry(Isolate* isolate, int result_size) {
 // static
 Callable CodeFactory::InterpreterOnStackReplacement(Isolate* isolate) {
   return Builtins::CallableFor(isolate,
-                               Builtins::kInterpreterOnStackReplacement);
+                               BuiltinIndex::kInterpreterOnStackReplacement);
 }
 
 // static
 Callable CodeFactory::InterpreterOnStackReplacement_ToBaseline(
     Isolate* isolate) {
   return Builtins::CallableFor(
-      isolate, Builtins::kInterpreterOnStackReplacement_ToBaseline);
+      isolate, BuiltinIndex::kInterpreterOnStackReplacement_ToBaseline);
 }
 
 // static
@@ -418,8 +427,8 @@ Callable CodeFactory::ArrayNoArgumentConstructor(
 #define CASE(kind_caps, kind_camel, mode_camel) \
   case kind_caps:                               \
     return Builtins::CallableFor(               \
-        isolate,                                \
-        Builtins::kArrayNoArgumentConstructor_##kind_camel##_##mode_camel);
+        isolate, BuiltinIndex::                 \
+                     kArrayNoArgumentConstructor_##kind_camel##_##mode_camel);
   if (override_mode == DONT_OVERRIDE && AllocationSite::ShouldTrack(kind)) {
     DCHECK(IsSmiElementsKind(kind));
     switch (kind) {
@@ -453,7 +462,8 @@ Callable CodeFactory::ArraySingleArgumentConstructor(
   case kind_caps:                               \
     return Builtins::CallableFor(               \
         isolate,                                \
-        Builtins::kArraySingleArgumentConstructor_##kind_camel##_##mode_camel)
+        BuiltinIndex::                          \
+            kArraySingleArgumentConstructor_##kind_camel##_##mode_camel)
   if (override_mode == DONT_OVERRIDE && AllocationSite::ShouldTrack(kind)) {
     DCHECK(IsSmiElementsKind(kind));
     switch (kind) {

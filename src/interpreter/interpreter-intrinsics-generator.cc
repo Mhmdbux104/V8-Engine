@@ -44,7 +44,7 @@ class IntrinsicsGenerator {
                                    InstanceTypeCompareMode mode);
   TNode<Object> IntrinsicAsBuiltinCall(
       const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
-      Builtins::Name name, int arg_count);
+      BuiltinIndex name, int arg_count);
   void AbortIfArgCountMismatch(int expected, TNode<Word32T> actual);
 
 #define DECLARE_INTRINSIC_HELPER(name, lower_case, count)               \
@@ -143,7 +143,7 @@ TNode<Oddball> IntrinsicsGenerator::IsInstanceType(TNode<Object> input,
 
 TNode<Object> IntrinsicsGenerator::IntrinsicAsBuiltinCall(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
-    Builtins::Name name, int arg_count) {
+    BuiltinIndex name, int arg_count) {
   Callable callable = Builtins::CallableFor(isolate_, name);
   switch (arg_count) {
     case 1:
@@ -195,34 +195,36 @@ TNode<Object> IntrinsicsGenerator::IsSmi(
 TNode<Object> IntrinsicsGenerator::CopyDataProperties(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kCopyDataProperties,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kCopyDataProperties, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::CreateIterResultObject(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context,
-                                Builtins::kCreateIterResultObject, arg_count);
+  return IntrinsicAsBuiltinCall(
+      args, context, BuiltinIndex::kCreateIterResultObject, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::HasProperty(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kHasProperty,
+  return IntrinsicAsBuiltinCall(args, context, BuiltinIndex::kHasProperty,
                                 arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::ToLength(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kToLength, arg_count);
+  return IntrinsicAsBuiltinCall(args, context, BuiltinIndex::kToLength,
+                                arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::ToObject(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kToObject, arg_count);
+  return IntrinsicAsBuiltinCall(args, context, BuiltinIndex::kToObject,
+                                arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::Call(
@@ -262,8 +264,8 @@ TNode<Object> IntrinsicsGenerator::CreateAsyncFromSyncIterator(
 TNode<Object> IntrinsicsGenerator::CreateJSGeneratorObject(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kCreateGeneratorObject,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(
+      args, context, BuiltinIndex::kCreateGeneratorObject, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::GeneratorGetResumeMode(
@@ -297,71 +299,71 @@ TNode<Object> IntrinsicsGenerator::GetImportMetaObject(
 TNode<Object> IntrinsicsGenerator::AsyncFunctionAwaitCaught(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context,
-                                Builtins::kAsyncFunctionAwaitCaught, arg_count);
+  return IntrinsicAsBuiltinCall(
+      args, context, BuiltinIndex::kAsyncFunctionAwaitCaught, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncFunctionAwaitUncaught(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
   return IntrinsicAsBuiltinCall(
-      args, context, Builtins::kAsyncFunctionAwaitUncaught, arg_count);
+      args, context, BuiltinIndex::kAsyncFunctionAwaitUncaught, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncFunctionEnter(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncFunctionEnter,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kAsyncFunctionEnter, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncFunctionReject(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncFunctionReject,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kAsyncFunctionReject, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncFunctionResolve(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncFunctionResolve,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kAsyncFunctionResolve, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncGeneratorAwaitCaught(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
   return IntrinsicAsBuiltinCall(
-      args, context, Builtins::kAsyncGeneratorAwaitCaught, arg_count);
+      args, context, BuiltinIndex::kAsyncGeneratorAwaitCaught, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncGeneratorAwaitUncaught(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
   return IntrinsicAsBuiltinCall(
-      args, context, Builtins::kAsyncGeneratorAwaitUncaught, arg_count);
+      args, context, BuiltinIndex::kAsyncGeneratorAwaitUncaught, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncGeneratorReject(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncGeneratorReject,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kAsyncGeneratorReject, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncGeneratorResolve(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncGeneratorResolve,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(
+      args, context, BuiltinIndex::kAsyncGeneratorResolve, arg_count);
 }
 
 TNode<Object> IntrinsicsGenerator::AsyncGeneratorYield(
     const InterpreterAssembler::RegListNodePair& args, TNode<Context> context,
     int arg_count) {
-  return IntrinsicAsBuiltinCall(args, context, Builtins::kAsyncGeneratorYield,
-                                arg_count);
+  return IntrinsicAsBuiltinCall(args, context,
+                                BuiltinIndex::kAsyncGeneratorYield, arg_count);
 }
 
 void IntrinsicsGenerator::AbortIfArgCountMismatch(int expected,
