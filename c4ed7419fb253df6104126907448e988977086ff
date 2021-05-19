@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808a6d71_14f21ac7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-19T04:13:10Z",
+      "side": 1,
+      "message": "Hi,\n\nHere is my patch to add jump-table optimization to switch statements (discussion referenced from https://groups.google.com/g/v8-dev/c/-HrR-PkXI04/m/wo0J0r8mAQAJ). \n\nThank you so much in advance!\n\n",
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
