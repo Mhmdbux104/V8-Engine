@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f650639_826164f6",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T09:29:06Z",
+      "side": 1,
+      "message": "why `BuiltinIndex` and not just `Builtin`? \"Index\" kinda doesn\u0027t make sense for an enum class that is explicitly avoiding being confused with a raw integer.",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54021958_830d65a0",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-19T09:29:06Z",
+      "side": 1,
+      "message": "you can remove this, and use the following trick to get kBuiltinCount\n\n    #define ADD_ONE(Name, ...) + 1\n    static constexpr int kBuiltinCount \u003d 0 BUILTIN_LIST(ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE) ;",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
