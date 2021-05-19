@@ -3172,15 +3172,24 @@ class AstNodeFactory final {
       target->AsVariableProxy()->set_is_assigned();
     }
 
+    Assignment* ret;
     if (op == Token::ASSIGN || op == Token::INIT) {
-      return zone_->New<Assignment>(AstNode::kAssignment, op, target, value,
-                                    pos);
+      ret =
+          zone_->New<Assignment>(AstNode::kAssignment, op, target, value, pos);
     } else {
-      return zone_->New<CompoundAssignment>(
+      ret = zone_->New<CompoundAssignment>(
           op, target, value, pos,
           NewBinaryOperation(Token::BinaryOpForAssignment(op), target, value,
                              pos + 1));
     }
+
+    if (target->IsVariableProxy()) {
+      VariableProxy* vp = static_cast<VariableProxy*>(target);
+      if (vp->is_resolved()) {
+        vp->var()->initializer() = ret;
+      }
+    }
+    return ret;
   }
 
   Suspend* NewYield(Expression* expression, int pos,

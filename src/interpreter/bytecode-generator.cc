@@ -4,6 +4,13 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
 #include "src/api/api-inl.h"
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
@@ -1792,54 +1799,174 @@ void BytecodeGenerator::VisitWithStatement(WithStatement* stmt) {
   VisitInScope(stmt->statement(), stmt->scope());
 }
 
+static inline std::pair<bool, Smi> IrreducibleSmi() {
+  return std::pair<bool, Smi>(false, Smi::FromInt(0));
+}
+
+static std::pair<bool, Smi> ReduceToSmi(Expression* expr) {
+  if (expr->IsVariableProxy()) {
+    if (static_cast<VariableProxy*>(expr)->var()->mode() !=
+        VariableMode::kConst) {
+      return IrreducibleSmi();
+    }
+    Assignment* iter = static_cast<VariableProxy*>(expr)->var()->initializer();
+    if (iter == nullptr) {
+      return IrreducibleSmi();
+    } else {
+      expr = iter->value();
+    }
+  }
+
+  if (expr->IsSmiLiteral()) {
+    return std::pair<bool, Smi>(true,
+                                static_cast<Literal*>(expr)->AsSmiLiteral());
+  } else {
+    return IrreducibleSmi();
+  }
+}
+
+static inline bool IsSpreadAcceptable(int spread, int ncases) {
+  return (spread / ncases) < 3;
+}
+
+static const std::size_t INFO_MIN_IDX = 0;
+static const std::size_t INFO_MAX_IDX = 1;
+
+static const int DEFAULT_NOT_FOUND = -1;
+
+static void IsSwitchOptimizable(SwitchStatement* stmt, std::vector<int>& info,
+                                std::unordered_set<int>& covered_cases,
+                                int& default_case) {
+  ZonePtrList<CaseClause>* cases = stmt->cases();
+  if (cases->length() < 5) {  // how many cases is right?
+    info.clear();
+    return;
+  }
+
+  // check spread
+  bool all_cases_const = true;
+  int min = INT_MAX;
+  int max = INT_MIN;
+
+  info.resize(2 + (cases->length()));
+
+  for (int i = 0; i < cases->length(); ++i) {
+    if (cases->at(i)->is_default()) {
+      default_case = i;
+      continue;
+    }
+    auto pr = ReduceToSmi(cases->at(i)->label());
+    if (!(pr.first)) {
+      info.clear();
+      return;
+    }
+
+    int value = pr.second.value();
+    covered_cases.insert(value);
+    info[i + 2] = value;
+
+    min = std::min(min, value);
+    max = std::max(max, value);
+  }
+
+  info[INFO_MIN_IDX] = min;
+  info[INFO_MAX_IDX] = max;
+
+  if (!(all_cases_const && IsSpreadAcceptable(max - min, cases->length()))) {
+    info.clear();
+    return;
+  }
+}
+
 void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   // We need this scope because we visit for register values. We have to
   // maintain a execution result scope where registers can be allocated.
   ZonePtrList<CaseClause>* clauses = stmt->cases();
-  SwitchBuilder switch_builder(builder(), block_coverage_builder_, stmt,
-                               clauses->length());
-  ControlScopeForBreakable scope(this, stmt, &switch_builder);
-  int default_index = -1;
 
-  builder()->SetStatementPosition(stmt);
+  std::vector<int> info;
+  std::unordered_set<int> covered_cases;
+  int default_case = DEFAULT_NOT_FOUND;
 
-  // Keep the switch value in a register until a case matches.
-  Register tag = VisitForRegisterValue(stmt->tag());
-  FeedbackSlot slot = clauses->length() > 0
-                          ? feedback_spec()->AddCompareICSlot()
-                          : FeedbackSlot::Invalid();
+  IsSwitchOptimizable(stmt, info, covered_cases, default_case);
+  if (info.size() > 0) {
+    BytecodeJumpTable* jump_table = builder()->AllocateJumpTable(
+        info[INFO_MAX_IDX] - info[INFO_MIN_IDX] + 1, info[INFO_MIN_IDX]);
+    JmpTblBuilder jtbl_builder(builder(), block_coverage_builder_, stmt,
+                               clauses->length(), jump_table);
+    ControlScopeForBreakable scope(this, stmt, &jtbl_builder);
+    builder()->SetStatementPosition(stmt);
 
-  // Iterate over all cases and create nodes for label comparison.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
+    // check whether fits in smi
+    VisitForAccumulatorValue(stmt->tag());
+    builder()->SwitchOnSmiNoFeedback(jump_table);
 
-    // The default is not a test, remember index.
-    if (clause->is_default()) {
-      default_index = i;
-      continue;
+    if (default_case == DEFAULT_NOT_FOUND) {
+      jtbl_builder.Break();
+    } else {
+      // jump to the default label
+      jtbl_builder.JumpToDefault();
     }
 
-    // Perform label comparison as if via '===' with tag.
-    VisitForAccumulatorValue(clause->label());
-    builder()->CompareOperation(Token::Value::EQ_STRICT, tag,
-                                feedback_index(slot));
-    switch_builder.Case(ToBooleanMode::kAlreadyBoolean, i);
-  }
-
-  if (default_index >= 0) {
-    // Emit default jump if there is a default case.
-    switch_builder.DefaultAt(default_index);
+    for (int i = 0; i < clauses->length(); ++i) {
+      if (i != default_case) {
+        jtbl_builder.SetCaseTarget(info[2 + i], clauses->at(i));
+      } else {
+        // guaranteed to occur only once
+        for (int j = info[INFO_MIN_IDX]; j <= info[INFO_MAX_IDX]; ++j) {
+          if (covered_cases.find(j) == covered_cases.end()) {
+            jtbl_builder.SetCaseTarget(j, nullptr);
+          }
+        }
+        jtbl_builder.BindDefault();
+      }
+      VisitStatements(clauses->at(i)->statements());
+    }
   } else {
-    // Otherwise if we have reached here none of the cases matched, so jump to
-    // the end.
-    switch_builder.Break();
-  }
+    SwitchBuilder switch_builder(builder(), block_coverage_builder_, stmt,
+                                 clauses->length());
+    ControlScopeForBreakable scope(this, stmt, &switch_builder);
+    int default_index = -1;
 
-  // Iterate over all cases and create the case bodies.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
-    switch_builder.SetCaseTarget(i, clause);
-    VisitStatements(clause->statements());
+    builder()->SetStatementPosition(stmt);
+
+    // Keep the switch value in a register until a case matches.
+    Register tag = VisitForRegisterValue(stmt->tag());
+    FeedbackSlot slot = clauses->length() > 0
+                            ? feedback_spec()->AddCompareICSlot()
+                            : FeedbackSlot::Invalid();
+
+    // Iterate over all cases and create nodes for label comparison.
+    for (int i = 0; i < clauses->length(); i++) {
+      CaseClause* clause = clauses->at(i);
+
+      // The default is not a test, remember index.
+      if (clause->is_default()) {
+        default_index = i;
+        continue;
+      }
+
+      // Perform label comparison as if via '===' with tag.
+      VisitForAccumulatorValue(clause->label());
+      builder()->CompareOperation(Token::Value::EQ_STRICT, tag,
+                                  feedback_index(slot));
+      switch_builder.Case(ToBooleanMode::kAlreadyBoolean, i);
+    }
+
+    if (default_index >= 0) {
+      // Emit default jump if there is a default case.
+      switch_builder.DefaultAt(default_index);
+    } else {
+      // Otherwise if we have reached here none of the cases matched, so jump to
+      // the end.
+      switch_builder.Break();
+    }
+
+    // Iterate over all cases and create the case bodies.
+    for (int i = 0; i < clauses->length(); i++) {
+      CaseClause* clause = clauses->at(i);
+      switch_builder.SetCaseTarget(i, clause);
+      VisitStatements(clause->statements());
+    }
   }
 }
 

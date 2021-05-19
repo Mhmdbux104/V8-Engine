@@ -2226,16 +2226,50 @@ IGNITION_HANDLER(JumpLoop, InterpreterAssembler) {
 // case_value falls outside of the table |table_length|, fall-through to the
 // next bytecode.
 IGNITION_HANDLER(SwitchOnSmiNoFeedback, InterpreterAssembler) {
+  // The accumulator must be a Smi.
+  // TODO(leszeks): Add a bytecode with type feedback that allows other
+  // accumulator values.
   TNode<Object> acc = GetAccumulator();
   TNode<UintPtrT> table_start = BytecodeOperandIdx(0);
   TNode<UintPtrT> table_length = BytecodeOperandUImmWord(1);
   TNode<IntPtrT> case_value_base = BytecodeOperandImmIntPtr(2);
 
-  Label fall_through(this);
+  /*
+  if(TaggedSmi(acc)){
+    continue
+  } else {
+    if(IsSafeInteger(acc)){
+      convert
+      continue
+    } else {
+      go directly to fall through
+    }
+  }
 
-  // The accumulator must be a Smi.
-  // TODO(leszeks): Add a bytecode with type feedback that allows other
-  // accumulator values.
+  Branch(TaggedSmi(acc), &is_smi_already, &is_not_smi);
+  BIND(&is_not_smi);
+  Branch(IsSafeInteger(acc), &convert, &fall_through)
+  BIND(&convert);
+  <my_conversion>
+
+  */
+  Label fall_through(this), convert(this), low_check(this), high_check(this),
+      is_not_smi(this);
+  Branch(TaggedIsSmi(acc), &convert, &is_not_smi);
+
+  BIND(&is_not_smi);
+  Branch(IsSafeInteger(acc), &low_check, &fall_through);
+
+  BIND(&low_check);
+  BranchIfNumberGreaterThanOrEqual(CAST(acc), SmiConstant(Smi::kMinValue),
+                                   &high_check, &fall_through);
+
+  BIND(&high_check);
+  BranchIfNumberLessThanOrEqual(CAST(acc), SmiConstant(Smi::kMaxValue),
+                                &convert, &fall_through);
+
+  BIND(&convert);
+  acc = SmiFromInt32(TruncateNumberToWord32(CAST(acc)));
   CSA_ASSERT(this, TaggedIsSmi(acc));
 
   TNode<IntPtrT> case_value = IntPtrSub(SmiUntag(CAST(acc)), case_value_base);

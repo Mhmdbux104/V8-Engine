@@ -18,13 +18,17 @@ namespace internal {
 // variables. Variables themselves are never directly referred to from the AST,
 // they are maintained by scopes, and referred to from VariableProxies and Slots
 // after binding and variable allocation.
+
+class Assignment;
+
 class Variable final : public ZoneObject {
  public:
   Variable(Scope* scope, const AstRawString* name, VariableMode mode,
            VariableKind kind, InitializationFlag initialization_flag,
            MaybeAssignedFlag maybe_assigned_flag = kNotAssigned,
            IsStaticFlag is_static_flag = IsStaticFlag::kNotStatic)
-      : scope_(scope),
+      : initializer_(nullptr),
+        scope_(scope),
         name_(name),
         local_if_not_shadowed_(nullptr),
         next_(nullptr),
@@ -248,7 +252,11 @@ class Variable final : public ZoneObject {
 
   using List = base::ThreadedList<Variable>;
 
+  Assignment*& initializer() { return initializer_; }
+
  private:
+  Assignment* initializer_;
+
   Scope* scope_;
   const AstRawString* name_;
 
