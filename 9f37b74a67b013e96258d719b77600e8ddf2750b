@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acf742b_090e0187",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-19T08:02:23Z",
+      "side": 1,
+      "message": "This also happens when there\u0027s a race and growing fails because of it, I thought this is sufficiently generic. :) But now I slightly overengineered it to return a different error in the race case and changed this to \"Out of memory\".)",
+      "parentUuid": "1f26d30b_a19bcc4e",
+      "revId": "9f37b74a67b013e96258d719b77600e8ddf2750b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1a3cb4_102633f2",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4692d39d_3eb56122",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 642,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-19T08:02:23Z",
+      "side": 1,
+      "message": "Haha, I had that in a previous version and was confused by it (since I thought: surely SetPermissions already handles this case, why is this needed) so I changed it to be more explicit. But alright, went back to that version, the comment should make it clear enough.",
+      "parentUuid": "3e1a3cb4_102633f2",
+      "revId": "9f37b74a67b013e96258d719b77600e8ddf2750b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83fef105_4c5a5d5d",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-05-19T01:17:20Z",
       "side": 1,
       "message": "Same as above, seems like a special case of new_byte_length \u003d\u003d byte_length_.",
+      "revId": "9f37b74a67b013e96258d719b77600e8ddf2750b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9cf2cc_60ec62e0",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-05-19T08:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83fef105_4c5a5d5d",
       "revId": "9f37b74a67b013e96258d719b77600e8ddf2750b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
