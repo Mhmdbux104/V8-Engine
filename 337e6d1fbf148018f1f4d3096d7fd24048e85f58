@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8a24e8_b78cd207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-19T12:34:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "337e6d1fbf148018f1f4d3096d7fd24048e85f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68588a1_078f6a1d",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-19T12:34:47Z",
+      "side": 1,
+      "message": "Unrelated: Why are the private fields at the top?\n\nhttps://google.github.io/styleguide/cppguide.html#Declaration_Order",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "337e6d1fbf148018f1f4d3096d7fd24048e85f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc66599_60dabd1b",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-19T12:34:47Z",
+      "side": 1,
+      "message": "nit: Must not be called when WasGCRequested() \u003d\u003d true?",
+      "revId": "337e6d1fbf148018f1f4d3096d7fd24048e85f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c661b822_e9e5d321",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-19T12:34:47Z",
+      "side": 1,
+      "message": "Unrelated: Remove default case (assuming the enum is fully handled)",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 250,
+        "endChar": 24
+      },
+      "revId": "337e6d1fbf148018f1f4d3096d7fd24048e85f58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
