@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b8afca_664fec53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-20T08:39:22Z",
+      "side": 1,
+      "message": "Preview: I could imagine landing something like this - it\u0027s not ideal since we need to introduce a new runtime reference equality check; but that will be replaced by the new compilation dependency mechanism, once it exists. Wdyt?",
+      "revId": "13ba7b3ae734858addfd877b1bcaef46166bd77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
