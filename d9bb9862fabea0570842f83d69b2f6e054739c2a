@@ -283,6 +283,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0dff07b_9b59df1a",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-20T15:27:02Z",
+      "side": 1,
+      "message": "I dried this already, but presubmit rejects it because using namespace is generally not allowed.\n\nBtw. I found this bug report here: https://developercommunity.visualstudio.com/t/Incorrect-warning-when-using-standard-st/673948",
+      "parentUuid": "94515c6f_3e916c45",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02f2011f_c59b350a",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
@@ -342,6 +360,30 @@
       "side": 1,
       "message": "Oh, interesting idea! Another possibility would be to print the function body immediately to a stringstream, and then combine those stringstreams into the final file at the end. It might take more temporary memory, but might also avoid any late-execution surprises with these callbacks.",
       "parentUuid": "bff3b74d_2efc1e38",
+      "range": {
+        "startLine": 3975,
+        "startChar": 30,
+        "endLine": 3975,
+        "endChar": 31
+      },
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d461380b_63a95c7f",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3975,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-20T15:27:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1cfadbbc_5bf63c64",
       "range": {
         "startLine": 3975,
         "startChar": 30,
