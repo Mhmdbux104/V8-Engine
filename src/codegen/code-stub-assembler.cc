@@ -1504,6 +1504,37 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
   }
 }
 
+TNode<RawPtrT> CodeStubAssembler::LoadCagedPointerFromObject(
+    TNode<HeapObject> object, TNode<IntPtrT> offset) {
+  TNode<ExternalReference> array_buffer_cage_base_address = ExternalConstant(
+      ExternalReference::array_buffer_cage_base_address(isolate()));
+  TNode<IntPtrT> base = Load<IntPtrT>(array_buffer_cage_base_address);
+  TNode<IntPtrT> pointer = LoadObjectField<IntPtrT>(object, offset);
+#ifdef DEBUG
+  pointer = UncheckedCast<IntPtrT>(
+      WordXor(pointer, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  // CSA_ASSERT(this, WordNotEqual(pointer, IntPtrConstant(kNullAddress)));
+  pointer =
+      IntPtrAdd(base, WordAnd(pointer, IntPtrConstant(kArrayBufferCageMask)));
+  return ReinterpretCast<RawPtrT>(pointer);
+}
+
+void CodeStubAssembler::StoreCagedPointerToObject(TNode<HeapObject> object,
+                                                  TNode<IntPtrT> offset,
+                                                  TNode<RawPtrT> pointer) {
+  // Needed to compensate for the dummy cage base, see isolate-data.h
+  // TNode<IntPtrT> value = WordAnd(ReinterpretCast<IntPtrT>(pointer),
+  //                               IntPtrConstant(kArrayBufferCageMask));
+  TNode<IntPtrT> value = IntPtrSub(ReinterpretCast<IntPtrT>(pointer),
+                                   IntPtrConstant(kArrayBufferCageBase));
+#ifdef DEBUG
+  value = UncheckedCast<IntPtrT>(
+      WordXor(value, IntPtrConstant(kArrayBufferCageSalt)));
+#endif
+  StoreObjectFieldNoWriteBarrier<IntPtrT>(object, offset, value);
+}
+
 TNode<ExternalPointerT> CodeStubAssembler::ChangeUint32ToExternalPointer(
     TNode<Uint32T> value) {
   STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
@@ -13633,9 +13664,8 @@ void CodeStubAssembler::ThrowIfArrayBufferViewBufferIsDetached(
 
 TNode<RawPtrT> CodeStubAssembler::LoadJSArrayBufferBackingStorePtr(
     TNode<JSArrayBuffer> array_buffer) {
-  return LoadExternalPointerFromObject(array_buffer,
-                                       JSArrayBuffer::kBackingStoreOffset,
-                                       kArrayBufferBackingStoreTag);
+  return LoadCagedPointerFromObject(array_buffer,
+                                    JSArrayBuffer::kBackingStoreOffset);
 }
 
 TNode<JSArrayBuffer> CodeStubAssembler::LoadJSArrayBufferViewBuffer(
