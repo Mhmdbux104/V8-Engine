@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0a6124_928e7ca3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-20T23:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12634ea2_305d3f56",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773cee9a_96c2f453",
@@ -243,6 +261,24 @@
       "side": 1,
       "message": "Hmm, what gets inlined? It would be nice to avoid the exclusion of this test from stress_concurrent_inlining.",
       "parentUuid": "ff4e4fab_dc7d4e92",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4666335_d09226da",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 27
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-20T23:02:28Z",
+      "side": 1,
+      "message": "Actually there were problems with the JS code in the tests; there were a few missing \"%PrepareFunctionForOptimization() which caused the different behavior with --stress-concurrent-inlining. It should be fixed now.",
+      "parentUuid": "40cd7911_0cc24b38",
       "revId": "b7c5401e3a2549677f81ae812711849762842374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
