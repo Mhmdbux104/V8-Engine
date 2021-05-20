@@ -16,6 +16,23 @@
       "message": "Jakob: ptal at CSA and execution\nMichael: ptal at rest.",
       "revId": "818aa299b052b2da295e67cf03e394cc4e71851f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85224420_8bb92ed6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-20T12:25:22Z",
+      "side": 1,
+      "message": "lgtm, this is how we should do it in first place :) ",
+      "revId": "818aa299b052b2da295e67cf03e394cc4e71851f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
