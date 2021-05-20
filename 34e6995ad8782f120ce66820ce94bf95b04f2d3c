@@ -51,6 +51,24 @@
       "parentUuid": "64dcb0d6_b88e44df",
       "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9284d7c6_1dba6e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-20T19:58:48Z",
+      "side": 1,
+      "message": "I did, and have not been able to reproduce it (using options from https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8847414101605859440/+/u/Check_-_extra/define-private-class-field-stress, modulo use_goma)\n\ncould just be a bad test, it wouldn\u0027t surprise me at all if I\u0027m mixing up stress testing patterns between JSC and v8",
+      "parentUuid": "dd205639_4089f666",
+      "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
