@@ -79,7 +79,7 @@ Interpreter::Interpreter(Isolate* isolate)
 
 namespace {
 
-int BuiltinIndexFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
+int BuiltinFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
   int index = static_cast<int>(bytecode);
   if (operand_scale == OperandScale::kSingle) {
     if (Bytecodes::IsShortStar(bytecode)) {
@@ -93,7 +93,7 @@ int BuiltinIndexFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
     // kIllegalBytecodeHandlerEncoding for illegal bytecode/scale combinations.
     uint8_t offset = kWideBytecodeToBuiltinsMapping[index];
     if (offset == kIllegalBytecodeHandlerEncoding) {
-      return Builtins::kIllegalHandler;
+      return Builtin::kIllegalHandler;
     } else {
       index = kNumberOfBytecodeHandlers + offset;
       if (operand_scale == OperandScale::kQuadruple) {
@@ -101,14 +101,14 @@ int BuiltinIndexFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
       }
     }
   }
-  return Builtins::kFirstBytecodeHandler + index;
+  return Builtin::kFirstBytecodeHandler + index;
 }
 
 }  // namespace
 
 Code Interpreter::GetBytecodeHandler(Bytecode bytecode,
                                      OperandScale operand_scale) {
-  int builtin_index = BuiltinIndexFromBytecode(bytecode, operand_scale);
+  int builtin_index = BuiltinFromBytecode(bytecode, operand_scale);
   Builtins* builtins = isolate_->builtins();
   return builtins->builtin(builtin_index);
 }
@@ -342,7 +342,7 @@ void Interpreter::Initialize() {
 
   // Initialize the dispatch table.
   ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
-    int builtin_id = BuiltinIndexFromBytecode(bytecode, operand_scale);
+    int builtin_id = BuiltinFromBytecode(bytecode, operand_scale);
     Code handler = builtins->builtin(builtin_id);
     if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
 #ifdef DEBUG
