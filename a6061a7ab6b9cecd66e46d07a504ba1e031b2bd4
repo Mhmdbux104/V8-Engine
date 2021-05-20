@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae3ca79_da91b9d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:52:36Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\nBTW, is it normal that https://pinpoint-dot-chromeperf.appspot.com/job/16389fc8320000 just says \"Parsing HTML...\" forever?",
+      "revId": "a6061a7ab6b9cecd66e46d07a504ba1e031b2bd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
