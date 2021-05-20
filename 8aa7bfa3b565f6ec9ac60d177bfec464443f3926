@@ -100,6 +100,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc4cb54_3cec13db",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-20T10:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4a1b260_94cd36c1",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc93b02_5c96ae98",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-20T10:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3364785d_399737d7",
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54021958_830d65a0",
@@ -113,6 +155,30 @@
       "writtenOn": "2021-05-19T09:29:06Z",
       "side": 1,
       "message": "you can remove this, and use the following trick to get kBuiltinCount\n\n    #define ADD_ONE(Name, ...) + 1\n    static constexpr int kBuiltinCount \u003d 0 BUILTIN_LIST(ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE,ADD_ONE) ;",
+      "range": {
+        "startLine": 45,
+        "startChar": 6,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "8aa7bfa3b565f6ec9ac60d177bfec464443f3926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8816e334_2f0333df",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-20T10:27:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54021958_830d65a0",
       "range": {
         "startLine": 45,
         "startChar": 6,
