@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f765803_2abe7e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T20:43:54Z",
+      "side": 1,
+      "message": "PTAL. This is now ready for review. Main reviewers:\nLiviu + Tamer for code + tests.\nAlmothana for tests and status file changes.\n",
+      "revId": "cc42a9e62c31cc1a198821163d7fc6e478762a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522bcc25_fd063c73",
+        "filename": "tools/unittests/testdata/testroot3/test/sweet/testcfg.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T20:43:54Z",
+      "side": 1,
+      "message": "c/p from testroot1 - we can\u0027t easily share this yet",
+      "revId": "cc42a9e62c31cc1a198821163d7fc6e478762a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959c0ad7_bd36a790",
+        "filename": "tools/unittests/testdata/testroot3/v8_build_config.json",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T20:43:54Z",
+      "side": 1,
+      "message": "c/p from testroot1 - we can\u0027t easily share this yet",
+      "revId": "cc42a9e62c31cc1a198821163d7fc6e478762a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
