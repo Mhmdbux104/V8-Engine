@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5e44c2_2bf03359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-05-20T09:31:26Z",
+      "side": 1,
+      "message": "I am sorry for the long delay Igor, it somehow just skipped my list and forgot about this one. PTAL.",
+      "revId": "8d87221e594123571b57ea0169b867cd48d34166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9f96db_863ae5a2",
+        "filename": "test/mjsunit/regress/regress-crbug-1197053.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-05-20T09:31:26Z",
+      "side": 1,
+      "message": "After I fixed d8 to return global proxy instead of global object this throws. I think that is the expected behaviour right since the global is detached?",
+      "revId": "8d87221e594123571b57ea0169b867cd48d34166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
