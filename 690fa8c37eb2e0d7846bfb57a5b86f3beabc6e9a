@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b844658f_f7811cf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T07:30:57Z",
+      "side": 1,
+      "message": "Hey, not a review yet. Just a quick high-level heads up. Could you, sheriffs + Jakob + Clemens just have a look at the CL description for feedback on the general approach?\n\nThe context of this is a code red we kinda have on the waterfall with flaky timeouts. The resource demand is only a hypothesis so far (e.g. see https://crbug.com/1210463), so I\u0027m not entirely sure this will help (but recent try runs are promising). This feature has been requested a long time ago already (https://crbug.com/v8/5861).\n\nI wonder if we could have a better automatism to identify resource-hungry tests...",
+      "revId": "690fa8c37eb2e0d7846bfb57a5b86f3beabc6e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
