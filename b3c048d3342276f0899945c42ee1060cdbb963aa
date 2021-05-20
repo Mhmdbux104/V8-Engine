@@ -303,6 +303,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecf984b3_d5fe354f",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-20T15:49:37Z",
+      "side": 1,
+      "message": "Yes, this constant can prevent some very big memory blocks (ex. mmaped with 8G,4G,10G size when pointer compression enabled) to be allocated with HP. \nThe code region(128MB) will be applied with HP here (because the \"\u003c\u003d\" operator in the code).\nI can add some comments here to say what this constant is for. Is it OK?",
+      "parentUuid": "5961e8d2_cf80e700",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d08db95_562814ce",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 3
