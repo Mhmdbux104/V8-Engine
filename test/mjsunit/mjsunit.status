@@ -599,6 +599,7 @@
   # Slow tests.
   'compiler/regress-1125145': [SKIP],
   'compiler/regress-crbug-11564': [PASS, SLOW],
+  'd8/d8-worker-shutdown*': [PASS, SLOW],
   'es6/block-conflicts-sloppy': [PASS, SLOW],
   'math-floor-part1': [PASS, SLOW],
   'regress/regress-430201': [SKIP],
@@ -1458,6 +1459,12 @@
 ['arch not in (x64, arm64, ia32, arm)', {
   'baseline/*': [SKIP],
 }],
+
+##############################################################################
+# Skip baseline for no-lazy-feedback-allocation
+['variant == no_lfa or variant == stress_concurrent_inlining', {
+  'baseline/*': [SKIP],
+}],  # variant == no_lfa or variant == stress_concurrent_inlining
 
 ##############################################################################
 ['variant == experimental_regexp', {

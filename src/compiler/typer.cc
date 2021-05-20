@@ -1517,287 +1517,287 @@ Type Typer::Visitor::JSCallTyper(Type fun, Typer* t) {
     return Type::NonInternal();
   }
   switch (function.shared().builtin_id()) {
-    case Builtins::kMathRandom:
+    case BuiltinIndex::kMathRandom:
       return Type::PlainNumber();
-    case Builtins::kMathFloor:
-    case Builtins::kMathCeil:
-    case Builtins::kMathRound:
-    case Builtins::kMathTrunc:
+    case BuiltinIndex::kMathFloor:
+    case BuiltinIndex::kMathCeil:
+    case BuiltinIndex::kMathRound:
+    case BuiltinIndex::kMathTrunc:
       return t->cache_->kIntegerOrMinusZeroOrNaN;
     // Unary math functions.
-    case Builtins::kMathAbs:
-    case Builtins::kMathExp:
+    case BuiltinIndex::kMathAbs:
+    case BuiltinIndex::kMathExp:
       return Type::Union(Type::PlainNumber(), Type::NaN(), t->zone());
-    case Builtins::kMathAcos:
-    case Builtins::kMathAcosh:
-    case Builtins::kMathAsin:
-    case Builtins::kMathAsinh:
-    case Builtins::kMathAtan:
-    case Builtins::kMathAtanh:
-    case Builtins::kMathCbrt:
-    case Builtins::kMathCos:
-    case Builtins::kMathExpm1:
-    case Builtins::kMathFround:
-    case Builtins::kMathLog:
-    case Builtins::kMathLog1p:
-    case Builtins::kMathLog10:
-    case Builtins::kMathLog2:
-    case Builtins::kMathSin:
-    case Builtins::kMathSqrt:
-    case Builtins::kMathTan:
+    case BuiltinIndex::kMathAcos:
+    case BuiltinIndex::kMathAcosh:
+    case BuiltinIndex::kMathAsin:
+    case BuiltinIndex::kMathAsinh:
+    case BuiltinIndex::kMathAtan:
+    case BuiltinIndex::kMathAtanh:
+    case BuiltinIndex::kMathCbrt:
+    case BuiltinIndex::kMathCos:
+    case BuiltinIndex::kMathExpm1:
+    case BuiltinIndex::kMathFround:
+    case BuiltinIndex::kMathLog:
+    case BuiltinIndex::kMathLog1p:
+    case BuiltinIndex::kMathLog10:
+    case BuiltinIndex::kMathLog2:
+    case BuiltinIndex::kMathSin:
+    case BuiltinIndex::kMathSqrt:
+    case BuiltinIndex::kMathTan:
       return Type::Number();
-    case Builtins::kMathSign:
+    case BuiltinIndex::kMathSign:
       return t->cache_->kMinusOneToOneOrMinusZeroOrNaN;
     // Binary math functions.
-    case Builtins::kMathAtan2:
-    case Builtins::kMathPow:
-    case Builtins::kMathMax:
-    case Builtins::kMathMin:
-    case Builtins::kMathHypot:
+    case BuiltinIndex::kMathAtan2:
+    case BuiltinIndex::kMathPow:
+    case BuiltinIndex::kMathMax:
+    case BuiltinIndex::kMathMin:
+    case BuiltinIndex::kMathHypot:
       return Type::Number();
-    case Builtins::kMathImul:
+    case BuiltinIndex::kMathImul:
       return Type::Signed32();
-    case Builtins::kMathClz32:
+    case BuiltinIndex::kMathClz32:
       return t->cache_->kZeroToThirtyTwo;
     // Date functions.
-    case Builtins::kDateNow:
+    case BuiltinIndex::kDateNow:
       return t->cache_->kTimeValueType;
-    case Builtins::kDatePrototypeGetDate:
+    case BuiltinIndex::kDatePrototypeGetDate:
       return t->cache_->kJSDateDayType;
-    case Builtins::kDatePrototypeGetDay:
+    case BuiltinIndex::kDatePrototypeGetDay:
       return t->cache_->kJSDateWeekdayType;
-    case Builtins::kDatePrototypeGetFullYear:
+    case BuiltinIndex::kDatePrototypeGetFullYear:
       return t->cache_->kJSDateYearType;
-    case Builtins::kDatePrototypeGetHours:
+    case BuiltinIndex::kDatePrototypeGetHours:
       return t->cache_->kJSDateHourType;
-    case Builtins::kDatePrototypeGetMilliseconds:
+    case BuiltinIndex::kDatePrototypeGetMilliseconds:
       return Type::Union(Type::Range(0.0, 999.0, t->zone()), Type::NaN(),
                          t->zone());
-    case Builtins::kDatePrototypeGetMinutes:
+    case BuiltinIndex::kDatePrototypeGetMinutes:
       return t->cache_->kJSDateMinuteType;
-    case Builtins::kDatePrototypeGetMonth:
+    case BuiltinIndex::kDatePrototypeGetMonth:
       return t->cache_->kJSDateMonthType;
-    case Builtins::kDatePrototypeGetSeconds:
+    case BuiltinIndex::kDatePrototypeGetSeconds:
       return t->cache_->kJSDateSecondType;
-    case Builtins::kDatePrototypeGetTime:
+    case BuiltinIndex::kDatePrototypeGetTime:
       return t->cache_->kJSDateValueType;
 
     // Symbol functions.
-    case Builtins::kSymbolConstructor:
+    case BuiltinIndex::kSymbolConstructor:
       return Type::Symbol();
-    case Builtins::kSymbolPrototypeToString:
+    case BuiltinIndex::kSymbolPrototypeToString:
       return Type::String();
-    case Builtins::kSymbolPrototypeValueOf:
+    case BuiltinIndex::kSymbolPrototypeValueOf:
       return Type::Symbol();
 
     // BigInt functions.
-    case Builtins::kBigIntConstructor:
+    case BuiltinIndex::kBigIntConstructor:
       return Type::BigInt();
 
     // Number functions.
-    case Builtins::kNumberConstructor:
+    case BuiltinIndex::kNumberConstructor:
       return Type::Number();
-    case Builtins::kNumberIsFinite:
-    case Builtins::kNumberIsInteger:
-    case Builtins::kNumberIsNaN:
-    case Builtins::kNumberIsSafeInteger:
+    case BuiltinIndex::kNumberIsFinite:
+    case BuiltinIndex::kNumberIsInteger:
+    case BuiltinIndex::kNumberIsNaN:
+    case BuiltinIndex::kNumberIsSafeInteger:
       return Type::Boolean();
-    case Builtins::kNumberParseFloat:
+    case BuiltinIndex::kNumberParseFloat:
       return Type::Number();
-    case Builtins::kNumberParseInt:
+    case BuiltinIndex::kNumberParseInt:
       return t->cache_->kIntegerOrMinusZeroOrNaN;
-    case Builtins::kNumberToString:
+    case BuiltinIndex::kNumberToString:
       return Type::String();
 
     // String functions.
-    case Builtins::kStringConstructor:
+    case BuiltinIndex::kStringConstructor:
       return Type::String();
-    case Builtins::kStringPrototypeCharCodeAt:
+    case BuiltinIndex::kStringPrototypeCharCodeAt:
       return Type::Union(Type::Range(0, kMaxUInt16, t->zone()), Type::NaN(),
                          t->zone());
-    case Builtins::kStringCharAt:
+    case BuiltinIndex::kStringCharAt:
       return Type::String();
-    case Builtins::kStringPrototypeCodePointAt:
+    case BuiltinIndex::kStringPrototypeCodePointAt:
       return Type::Union(Type::Range(0.0, String::kMaxCodePoint, t->zone()),
                          Type::Undefined(), t->zone());
-    case Builtins::kStringPrototypeConcat:
-    case Builtins::kStringFromCharCode:
-    case Builtins::kStringFromCodePoint:
+    case BuiltinIndex::kStringPrototypeConcat:
+    case BuiltinIndex::kStringFromCharCode:
+    case BuiltinIndex::kStringFromCodePoint:
       return Type::String();
-    case Builtins::kStringPrototypeIndexOf:
-    case Builtins::kStringPrototypeLastIndexOf:
+    case BuiltinIndex::kStringPrototypeIndexOf:
+    case BuiltinIndex::kStringPrototypeLastIndexOf:
       return Type::Range(-1.0, String::kMaxLength, t->zone());
-    case Builtins::kStringPrototypeEndsWith:
-    case Builtins::kStringPrototypeIncludes:
+    case BuiltinIndex::kStringPrototypeEndsWith:
+    case BuiltinIndex::kStringPrototypeIncludes:
       return Type::Boolean();
-    case Builtins::kStringRaw:
-    case Builtins::kStringRepeat:
-    case Builtins::kStringPrototypeSlice:
+    case BuiltinIndex::kStringRaw:
+    case BuiltinIndex::kStringRepeat:
+    case BuiltinIndex::kStringPrototypeSlice:
       return Type::String();
-    case Builtins::kStringPrototypeStartsWith:
+    case BuiltinIndex::kStringPrototypeStartsWith:
       return Type::Boolean();
-    case Builtins::kStringPrototypeSubstr:
-    case Builtins::kStringSubstring:
-    case Builtins::kStringPrototypeToString:
+    case BuiltinIndex::kStringPrototypeSubstr:
+    case BuiltinIndex::kStringSubstring:
+    case BuiltinIndex::kStringPrototypeToString:
 #ifdef V8_INTL_SUPPORT
-    case Builtins::kStringPrototypeToLowerCaseIntl:
-    case Builtins::kStringPrototypeToUpperCaseIntl:
+    case BuiltinIndex::kStringPrototypeToLowerCaseIntl:
+    case BuiltinIndex::kStringPrototypeToUpperCaseIntl:
 #else
-    case Builtins::kStringPrototypeToLowerCase:
-    case Builtins::kStringPrototypeToUpperCase:
+    case BuiltinIndex::kStringPrototypeToLowerCase:
+    case BuiltinIndex::kStringPrototypeToUpperCase:
 #endif
-    case Builtins::kStringPrototypeTrim:
-    case Builtins::kStringPrototypeTrimEnd:
-    case Builtins::kStringPrototypeTrimStart:
-    case Builtins::kStringPrototypeValueOf:
+    case BuiltinIndex::kStringPrototypeTrim:
+    case BuiltinIndex::kStringPrototypeTrimEnd:
+    case BuiltinIndex::kStringPrototypeTrimStart:
+    case BuiltinIndex::kStringPrototypeValueOf:
       return Type::String();
 
-    case Builtins::kStringPrototypeIterator:
-    case Builtins::kStringIteratorPrototypeNext:
+    case BuiltinIndex::kStringPrototypeIterator:
+    case BuiltinIndex::kStringIteratorPrototypeNext:
       return Type::OtherObject();
 
-    case Builtins::kArrayPrototypeEntries:
-    case Builtins::kArrayPrototypeKeys:
-    case Builtins::kArrayPrototypeValues:
-    case Builtins::kTypedArrayPrototypeEntries:
-    case Builtins::kTypedArrayPrototypeKeys:
-    case Builtins::kTypedArrayPrototypeValues:
-    case Builtins::kArrayIteratorPrototypeNext:
-    case Builtins::kMapIteratorPrototypeNext:
-    case Builtins::kSetIteratorPrototypeNext:
+    case BuiltinIndex::kArrayPrototypeEntries:
+    case BuiltinIndex::kArrayPrototypeKeys:
+    case BuiltinIndex::kArrayPrototypeValues:
+    case BuiltinIndex::kTypedArrayPrototypeEntries:
+    case BuiltinIndex::kTypedArrayPrototypeKeys:
+    case BuiltinIndex::kTypedArrayPrototypeValues:
+    case BuiltinIndex::kArrayIteratorPrototypeNext:
+    case BuiltinIndex::kMapIteratorPrototypeNext:
+    case BuiltinIndex::kSetIteratorPrototypeNext:
       return Type::OtherObject();
-    case Builtins::kTypedArrayPrototypeToStringTag:
+    case BuiltinIndex::kTypedArrayPrototypeToStringTag:
       return Type::Union(Type::InternalizedString(), Type::Undefined(),
                          t->zone());
 
     // Array functions.
-    case Builtins::kArrayIsArray:
+    case BuiltinIndex::kArrayIsArray:
       return Type::Boolean();
-    case Builtins::kArrayConcat:
+    case BuiltinIndex::kArrayConcat:
       return Type::Receiver();
-    case Builtins::kArrayEvery:
+    case BuiltinIndex::kArrayEvery:
       return Type::Boolean();
-    case Builtins::kArrayPrototypeFill:
-    case Builtins::kArrayFilter:
+    case BuiltinIndex::kArrayPrototypeFill:
+    case BuiltinIndex::kArrayFilter:
       return Type::Receiver();
-    case Builtins::kArrayPrototypeFindIndex:
+    case BuiltinIndex::kArrayPrototypeFindIndex:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
-    case Builtins::kArrayForEach:
+    case BuiltinIndex::kArrayForEach:
       return Type::Undefined();
-    case Builtins::kArrayIncludes:
+    case BuiltinIndex::kArrayIncludes:
       return Type::Boolean();
-    case Builtins::kArrayIndexOf:
+    case BuiltinIndex::kArrayIndexOf:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
-    case Builtins::kArrayPrototypeJoin:
+    case BuiltinIndex::kArrayPrototypeJoin:
       return Type::String();
-    case Builtins::kArrayPrototypeLastIndexOf:
+    case BuiltinIndex::kArrayPrototypeLastIndexOf:
       return Type::Range(-1, kMaxSafeInteger, t->zone());
-    case Builtins::kArrayMap:
+    case BuiltinIndex::kArrayMap:
       return Type::Receiver();
-    case Builtins::kArrayPush:
+    case BuiltinIndex::kArrayPush:
       return t->cache_->kPositiveSafeInteger;
-    case Builtins::kArrayPrototypeReverse:
-    case Builtins::kArrayPrototypeSlice:
+    case BuiltinIndex::kArrayPrototypeReverse:
+    case BuiltinIndex::kArrayPrototypeSlice:
       return Type::Receiver();
-    case Builtins::kArraySome:
+    case BuiltinIndex::kArraySome:
       return Type::Boolean();
-    case Builtins::kArrayPrototypeSplice:
+    case BuiltinIndex::kArrayPrototypeSplice:
       return Type::Receiver();
-    case Builtins::kArrayUnshift:
+    case BuiltinIndex::kArrayUnshift:
       return t->cache_->kPositiveSafeInteger;
 
     // ArrayBuffer functions.
-    case Builtins::kArrayBufferIsView:
+    case BuiltinIndex::kArrayBufferIsView:
       return Type::Boolean();
 
     // Object functions.
-    case Builtins::kObjectAssign:
+    case BuiltinIndex::kObjectAssign:
       return Type::Receiver();
-    case Builtins::kObjectCreate:
+    case BuiltinIndex::kObjectCreate:
       return Type::OtherObject();
-    case Builtins::kObjectIs:
-    case Builtins::kObjectPrototypeHasOwnProperty:
-    case Builtins::kObjectPrototypeIsPrototypeOf:
+    case BuiltinIndex::kObjectIs:
+    case BuiltinIndex::kObjectPrototypeHasOwnProperty:
+    case BuiltinIndex::kObjectPrototypeIsPrototypeOf:
       return Type::Boolean();
-    case Builtins::kObjectToString:
+    case BuiltinIndex::kObjectToString:
       return Type::String();
 
-    case Builtins::kPromiseAll:
+    case BuiltinIndex::kPromiseAll:
       return Type::Receiver();
-    case Builtins::kPromisePrototypeThen:
+    case BuiltinIndex::kPromisePrototypeThen:
       return Type::Receiver();
-    case Builtins::kPromiseRace:
+    case BuiltinIndex::kPromiseRace:
       return Type::Receiver();
-    case Builtins::kPromiseReject:
+    case BuiltinIndex::kPromiseReject:
       return Type::Receiver();
-    case Builtins::kPromiseResolveTrampoline:
+    case BuiltinIndex::kPromiseResolveTrampoline:
       return Type::Receiver();
 
     // RegExp functions.
-    case Builtins::kRegExpPrototypeCompile:
+    case BuiltinIndex::kRegExpPrototypeCompile:
       return Type::OtherObject();
-    case Builtins::kRegExpPrototypeExec:
+    case BuiltinIndex::kRegExpPrototypeExec:
       return Type::Union(Type::Array(), Type::Null(), t->zone());
-    case Builtins::kRegExpPrototypeTest:
+    case BuiltinIndex::kRegExpPrototypeTest:
       return Type::Boolean();
-    case Builtins::kRegExpPrototypeToString:
+    case BuiltinIndex::kRegExpPrototypeToString:
       return Type::String();
 
     // Function functions.
-    case Builtins::kFunctionPrototypeBind:
+    case BuiltinIndex::kFunctionPrototypeBind:
       return Type::BoundFunction();
-    case Builtins::kFunctionPrototypeHasInstance:
+    case BuiltinIndex::kFunctionPrototypeHasInstance:
       return Type::Boolean();
 
     // Global functions.
-    case Builtins::kGlobalDecodeURI:
-    case Builtins::kGlobalDecodeURIComponent:
-    case Builtins::kGlobalEncodeURI:
-    case Builtins::kGlobalEncodeURIComponent:
-    case Builtins::kGlobalEscape:
-    case Builtins::kGlobalUnescape:
+    case BuiltinIndex::kGlobalDecodeURI:
+    case BuiltinIndex::kGlobalDecodeURIComponent:
+    case BuiltinIndex::kGlobalEncodeURI:
+    case BuiltinIndex::kGlobalEncodeURIComponent:
+    case BuiltinIndex::kGlobalEscape:
+    case BuiltinIndex::kGlobalUnescape:
       return Type::String();
-    case Builtins::kGlobalIsFinite:
-    case Builtins::kGlobalIsNaN:
+    case BuiltinIndex::kGlobalIsFinite:
+    case BuiltinIndex::kGlobalIsNaN:
       return Type::Boolean();
 
     // Map functions.
-    case Builtins::kMapPrototypeClear:
-    case Builtins::kMapPrototypeForEach:
+    case BuiltinIndex::kMapPrototypeClear:
+    case BuiltinIndex::kMapPrototypeForEach:
       return Type::Undefined();
-    case Builtins::kMapPrototypeDelete:
-    case Builtins::kMapPrototypeHas:
+    case BuiltinIndex::kMapPrototypeDelete:
+    case BuiltinIndex::kMapPrototypeHas:
       return Type::Boolean();
-    case Builtins::kMapPrototypeEntries:
-    case Builtins::kMapPrototypeKeys:
-    case Builtins::kMapPrototypeSet:
-    case Builtins::kMapPrototypeValues:
+    case BuiltinIndex::kMapPrototypeEntries:
+    case BuiltinIndex::kMapPrototypeKeys:
+    case BuiltinIndex::kMapPrototypeSet:
+    case BuiltinIndex::kMapPrototypeValues:
       return Type::OtherObject();
 
     // Set functions.
-    case Builtins::kSetPrototypeAdd:
-    case Builtins::kSetPrototypeEntries:
-    case Builtins::kSetPrototypeValues:
+    case BuiltinIndex::kSetPrototypeAdd:
+    case BuiltinIndex::kSetPrototypeEntries:
+    case BuiltinIndex::kSetPrototypeValues:
       return Type::OtherObject();
-    case Builtins::kSetPrototypeClear:
-    case Builtins::kSetPrototypeForEach:
+    case BuiltinIndex::kSetPrototypeClear:
+    case BuiltinIndex::kSetPrototypeForEach:
       return Type::Undefined();
-    case Builtins::kSetPrototypeDelete:
-    case Builtins::kSetPrototypeHas:
+    case BuiltinIndex::kSetPrototypeDelete:
+    case BuiltinIndex::kSetPrototypeHas:
       return Type::Boolean();
 
     // WeakMap functions.
-    case Builtins::kWeakMapPrototypeDelete:
-    case Builtins::kWeakMapPrototypeHas:
+    case BuiltinIndex::kWeakMapPrototypeDelete:
+    case BuiltinIndex::kWeakMapPrototypeHas:
       return Type::Boolean();
-    case Builtins::kWeakMapPrototypeSet:
+    case BuiltinIndex::kWeakMapPrototypeSet:
       return Type::OtherObject();
 
     // WeakSet functions.
-    case Builtins::kWeakSetPrototypeAdd:
+    case BuiltinIndex::kWeakSetPrototypeAdd:
       return Type::OtherObject();
-    case Builtins::kWeakSetPrototypeDelete:
-    case Builtins::kWeakSetPrototypeHas:
+    case BuiltinIndex::kWeakSetPrototypeDelete:
+    case BuiltinIndex::kWeakSetPrototypeHas:
       return Type::Boolean();
     default:
       return Type::NonInternal();

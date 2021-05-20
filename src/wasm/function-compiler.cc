@@ -330,8 +330,8 @@ void JSToWasmWrapperCompilationUnit::Execute() {
 Handle<Code> JSToWasmWrapperCompilationUnit::Finalize() {
   Handle<Code> code;
   if (use_generic_wrapper_) {
-    code =
-        isolate_->builtins()->builtin_handle(Builtins::kGenericJSToWasmWrapper);
+    code = isolate_->builtins()->builtin_handle(
+        BuiltinIndex::kGenericJSToWasmWrapper);
   } else {
     CompilationJob::Status status = job_->FinalizeJob(isolate_);
     CHECK_EQ(status, CompilationJob::SUCCEEDED);

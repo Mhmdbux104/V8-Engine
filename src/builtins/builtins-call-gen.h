@@ -31,10 +31,10 @@ class CallOrConstructBuiltinsAssembler : public CodeStubAssembler {
                                  TNode<Context> context);
 
   template <class Descriptor>
-  void CallReceiver(Builtins::Name id,
+  void CallReceiver(BuiltinIndex id,
                     base::Optional<TNode<Object>> = base::nullopt);
   template <class Descriptor>
-  void CallReceiver(Builtins::Name id, TNode<Int32T> argc, TNode<UintPtrT> slot,
+  void CallReceiver(BuiltinIndex id, TNode<Int32T> argc, TNode<UintPtrT> slot,
                     base::Optional<TNode<Object>> = base::nullopt);
 
   enum class CallFunctionTemplateMode : uint8_t {

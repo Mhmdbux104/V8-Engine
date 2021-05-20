@@ -134,13 +134,9 @@ void JSHeapBroker::Retire() {
 
 void JSHeapBroker::SetTargetNativeContextRef(
     Handle<NativeContext> native_context) {
-  // The MapData constructor uses {target_native_context_}. This creates a
-  // benign cycle that we break by setting {target_native_context_} right before
-  // starting to serialize (thus creating dummy data), and then again properly
-  // right after.
   DCHECK((mode() == kDisabled && !target_native_context_.has_value()) ||
          (mode() == kSerializing &&
-          target_native_context_->object().equals(native_context) &&
+          target_native_context_->object().is_identical_to(native_context) &&
           target_native_context_->is_unserialized_heap_object()));
   target_native_context_ = MakeRef(this, *native_context);
 }
@@ -228,18 +224,20 @@ bool JSHeapBroker::IsArrayOrObjectPrototype(Handle<JSObject> object) const {
 }
 
 ObjectData* JSHeapBroker::TryGetOrCreateData(Object object,
-                                             bool crash_on_error) {
-  return TryGetOrCreateData(CanonicalPersistentHandle(object), crash_on_error);
+                                             GetOrCreateDataFlags flags) {
+  return TryGetOrCreateData(CanonicalPersistentHandle(object), flags);
 }
 
-ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object) {
-  ObjectData* return_value = TryGetOrCreateData(object, true);
+ObjectData* JSHeapBroker::GetOrCreateData(Handle<Object> object,
+                                          GetOrCreateDataFlags flags) {
+  ObjectData* return_value = TryGetOrCreateData(object, flags | kCrashOnError);
   DCHECK_NOT_NULL(return_value);
   return return_value;
 }
 
-ObjectData* JSHeapBroker::GetOrCreateData(Object object) {
-  return GetOrCreateData(CanonicalPersistentHandle(object));
+ObjectData* JSHeapBroker::GetOrCreateData(Object object,
+                                          GetOrCreateDataFlags flags) {
+  return GetOrCreateData(CanonicalPersistentHandle(object), flags);
 }
 
 bool JSHeapBroker::StackHasOverflowed() const {
@@ -251,8 +249,12 @@ bool JSHeapBroker::StackHasOverflowed() const {
 }
 
 bool JSHeapBroker::ObjectMayBeUninitialized(Handle<Object> object) const {
-  return !IsMainThread() && object->IsHeapObject() &&
-         isolate()->heap()->IsPendingAllocation(HeapObject::cast(*object));
+  if (!object->IsHeapObject()) return false;
+  return ObjectMayBeUninitialized(HeapObject::cast(*object));
+}
+
+bool JSHeapBroker::ObjectMayBeUninitialized(HeapObject object) const {
+  return !IsMainThread() && isolate()->heap()->IsPendingAllocation(object);
 }
 
 bool CanInlineElementAccess(MapRef const& map) {

@@ -45,8 +45,8 @@ TF_BUILTIN(GlobalIsFinite, CodeStubAssembler) {
     BIND(&if_numisnotheapnumber);
     {
       // Need to convert {num_heap_object} to a Number first.
-      var_num =
-          CallBuiltin(Builtins::kNonNumberToNumber, context, num_heap_object);
+      var_num = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context,
+                            num_heap_object);
       Goto(&loop);
     }
   }
@@ -93,8 +93,8 @@ TF_BUILTIN(GlobalIsNaN, CodeStubAssembler) {
     BIND(&if_numisnotheapnumber);
     {
       // Need to convert {num_heap_object} to a Number first.
-      var_num =
-          CallBuiltin(Builtins::kNonNumberToNumber, context, num_heap_object);
+      var_num = CallBuiltin(BuiltinIndex::kNonNumberToNumber, context,
+                            num_heap_object);
       Goto(&loop);
     }
   }

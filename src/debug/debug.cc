@@ -1253,15 +1253,15 @@ class DiscardBaselineCodeVisitor : public ThreadVisitor {
         // we deoptimized in the debugger and are stepping into it.
         JavaScriptFrame* frame = it.frame();
         Address pc = frame->pc();
-        Builtins::Name builtin_index =
+        BuiltinIndex builtin_index =
             InstructionStream::TryLookupCode(isolate, pc);
-        if (builtin_index == Builtins::kBaselineEnterAtBytecode ||
-            builtin_index == Builtins::kBaselineEnterAtNextBytecode) {
+        if (builtin_index == BuiltinIndex::kBaselineEnterAtBytecode ||
+            builtin_index == BuiltinIndex::kBaselineEnterAtNextBytecode) {
           Address* pc_addr = frame->pc_address();
-          Builtins::Name advance =
-              builtin_index == Builtins::kBaselineEnterAtBytecode
-                  ? Builtins::kInterpreterEnterAtBytecode
-                  : Builtins::kInterpreterEnterAtNextBytecode;
+          BuiltinIndex advance =
+              builtin_index == BuiltinIndex::kBaselineEnterAtBytecode
+                  ? BuiltinIndex::kInterpreterEnterAtBytecode
+                  : BuiltinIndex::kInterpreterEnterAtNextBytecode;
           Address advance_pc =
               isolate->builtins()->builtin(advance).InstructionStart();
           PointerAuthentication::ReplacePC(pc_addr, advance_pc,

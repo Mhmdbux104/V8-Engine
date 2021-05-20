@@ -217,7 +217,7 @@ struct ArgumentSettingHelper<Descriptor, ArgIndex, false, Arg, Args...> {
   }
 };
 
-template <Builtins::Name kBuiltin, typename... Args>
+template <BuiltinIndex kBuiltin, typename... Args>
 void MoveArgumentsForBuiltin(BaselineAssembler* masm, Args... args) {
   using Descriptor = typename CallInterfaceDescriptorFor<kBuiltin>::type;
   CheckArgs<Descriptor>(masm, args...);
@@ -578,7 +578,7 @@ Label* BaselineCompiler::BuildForwardJumpLabel() {
   return &threaded_label->label;
 }
 
-template <Builtins::Name kBuiltin, typename... Args>
+template <BuiltinIndex kBuiltin, typename... Args>
 void BaselineCompiler::CallBuiltin(Args... args) {
   __ RecordComment("[ CallBuiltin");
   detail::MoveArgumentsForBuiltin<kBuiltin>(&basm_, args...);
@@ -586,7 +586,7 @@ void BaselineCompiler::CallBuiltin(Args... args) {
   __ RecordComment("]");
 }
 
-template <Builtins::Name kBuiltin, typename... Args>
+template <BuiltinIndex kBuiltin, typename... Args>
 void BaselineCompiler::TailCallBuiltin(Args... args) {
   detail::MoveArgumentsForBuiltin<kBuiltin>(&basm_, args...);
   __ TailCallBuiltin(kBuiltin);
@@ -602,7 +602,7 @@ void BaselineCompiler::CallRuntime(Runtime::FunctionId function, Args... args) {
 // Returns into kInterpreterAccumulatorRegister
 void BaselineCompiler::JumpIfToBoolean(bool do_jump_if_true, Label* label,
                                        Label::Distance distance) {
-  CallBuiltin<Builtins::kToBooleanForBaselineJump>(
+  CallBuiltin<BuiltinIndex::kToBooleanForBaselineJump>(
       kInterpreterAccumulatorRegister);
   // ToBooleanForBaselineJump returns the ToBoolean value into return reg 1, and
   // the original value into kInterpreterAccumulatorRegister, so we don't have
@@ -647,18 +647,18 @@ void BaselineCompiler::VisitLdaConstant() {
 }
 
 void BaselineCompiler::VisitLdaGlobal() {
-  CallBuiltin<Builtins::kLoadGlobalICBaseline>(Constant<Name>(0),  // name
-                                               IndexAsTagged(1));  // slot
+  CallBuiltin<BuiltinIndex::kLoadGlobalICBaseline>(Constant<Name>(0),  // name
+                                                   IndexAsTagged(1));  // slot
 }
 
 void BaselineCompiler::VisitLdaGlobalInsideTypeof() {
-  CallBuiltin<Builtins::kLoadGlobalICInsideTypeofBaseline>(
+  CallBuiltin<BuiltinIndex::kLoadGlobalICInsideTypeofBaseline>(
       Constant<Name>(0),  // name
       IndexAsTagged(1));  // slot
 }
 
 void BaselineCompiler::VisitStaGlobal() {
-  CallBuiltin<Builtins::kStoreGlobalICBaseline>(
+  CallBuiltin<BuiltinIndex::kStoreGlobalICBaseline>(
       Constant<Name>(0),                // name
       kInterpreterAccumulatorRegister,  // value
       IndexAsTagged(1));                // slot
@@ -735,12 +735,12 @@ void BaselineCompiler::VisitLdaLookupSlot() {
 }
 
 void BaselineCompiler::VisitLdaLookupContextSlot() {
-  CallBuiltin<Builtins::kLookupContextBaseline>(
+  CallBuiltin<BuiltinIndex::kLookupContextBaseline>(
       Constant<Name>(0), UintAsTagged(2), IndexAsTagged(1));
 }
 
 void BaselineCompiler::VisitLdaLookupGlobalSlot() {
-  CallBuiltin<Builtins::kLookupGlobalICBaseline>(
+  CallBuiltin<BuiltinIndex::kLookupGlobalICBaseline>(
       Constant<Name>(0), UintAsTagged(2), IndexAsTagged(1));
 }
 
@@ -749,12 +749,12 @@ void BaselineCompiler::VisitLdaLookupSlotInsideTypeof() {
 }
 
 void BaselineCompiler::VisitLdaLookupContextSlotInsideTypeof() {
-  CallBuiltin<Builtins::kLookupContextInsideTypeofBaseline>(
+  CallBuiltin<BuiltinIndex::kLookupContextInsideTypeofBaseline>(
       Constant<Name>(0), UintAsTagged(2), IndexAsTagged(1));
 }
 
 void BaselineCompiler::VisitLdaLookupGlobalSlotInsideTypeof() {
-  CallBuiltin<Builtins::kLookupGlobalICInsideTypeofBaseline>(
+  CallBuiltin<BuiltinIndex::kLookupGlobalICInsideTypeofBaseline>(
       Constant<Name>(0), UintAsTagged(2), IndexAsTagged(1));
 }
 
@@ -798,13 +798,14 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitLdaNamedProperty() {
-  CallBuiltin<Builtins::kLoadICBaseline>(RegisterOperand(0),  // object
-                                         Constant<Name>(1),   // name
-                                         IndexAsTagged(2));   // slot
+  CallBuiltin<BuiltinIndex::kLoadICBaseline>(RegisterOperand(0),  // object
+                                             Constant<Name>(1),   // name
+                                             IndexAsTagged(2));   // slot
 }
 
 void BaselineCompiler::VisitLdaNamedPropertyNoFeedback() {
-  CallBuiltin<Builtins::kGetProperty>(RegisterOperand(0), Constant<Name>(1));
+  CallBuiltin<BuiltinIndex::kGetProperty>(RegisterOperand(0),
+                                          Constant<Name>(1));
 }
 
 void BaselineCompiler::VisitLdaNamedPropertyFromSuper() {
@@ -812,7 +813,7 @@ void BaselineCompiler::VisitLdaNamedPropertyFromSuper() {
       LoadWithReceiverAndVectorDescriptor::LookupStartObjectRegister(),
       kInterpreterAccumulatorRegister);
 
-  CallBuiltin<Builtins::kLoadSuperICBaseline>(
+  CallBuiltin<BuiltinIndex::kLoadSuperICBaseline>(
       RegisterOperand(0),  // object
       LoadWithReceiverAndVectorDescriptor::
           LookupStartObjectRegister(),  // lookup start
@@ -821,7 +822,7 @@ void BaselineCompiler::VisitLdaNamedPropertyFromSuper() {
 }
 
 void BaselineCompiler::VisitLdaKeyedProperty() {
-  CallBuiltin<Builtins::kKeyedLoadICBaseline>(
+  CallBuiltin<BuiltinIndex::kKeyedLoadICBaseline>(
       RegisterOperand(0),               // object
       kInterpreterAccumulatorRegister,  // key
       IndexAsTagged(1));                // slot
@@ -882,7 +883,7 @@ void BaselineCompiler::VisitStaModuleVariable() {
 }
 
 void BaselineCompiler::VisitStaNamedProperty() {
-  CallBuiltin<Builtins::kStoreICBaseline>(
+  CallBuiltin<BuiltinIndex::kStoreICBaseline>(
       RegisterOperand(0),               // object
       Constant<Name>(1),                // name
       kInterpreterAccumulatorRegister,  // value
@@ -904,7 +905,7 @@ void BaselineCompiler::VisitStaNamedOwnProperty() {
 }
 
 void BaselineCompiler::VisitStaKeyedProperty() {
-  CallBuiltin<Builtins::kKeyedStoreICBaseline>(
+  CallBuiltin<BuiltinIndex::kKeyedStoreICBaseline>(
       RegisterOperand(0),               // object
       RegisterOperand(1),               // key
       kInterpreterAccumulatorRegister,  // value
@@ -912,7 +913,7 @@ void BaselineCompiler::VisitStaKeyedProperty() {
 }
 
 void BaselineCompiler::VisitStaInArrayLiteral() {
-  CallBuiltin<Builtins::kStoreInArrayLiteralICBaseline>(
+  CallBuiltin<BuiltinIndex::kStoreInArrayLiteralICBaseline>(
       RegisterOperand(0),               // object
       RegisterOperand(1),               // name
       kInterpreterAccumulatorRegister,  // value
@@ -938,143 +939,143 @@ void BaselineCompiler::VisitCollectTypeProfile() {
 }
 
 void BaselineCompiler::VisitAdd() {
-  CallBuiltin<Builtins::kAdd_Baseline>(
+  CallBuiltin<BuiltinIndex::kAdd_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitSub() {
-  CallBuiltin<Builtins::kSubtract_Baseline>(
+  CallBuiltin<BuiltinIndex::kSubtract_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitMul() {
-  CallBuiltin<Builtins::kMultiply_Baseline>(
+  CallBuiltin<BuiltinIndex::kMultiply_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitDiv() {
-  CallBuiltin<Builtins::kDivide_Baseline>(
+  CallBuiltin<BuiltinIndex::kDivide_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitMod() {
-  CallBuiltin<Builtins::kModulus_Baseline>(
+  CallBuiltin<BuiltinIndex::kModulus_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitExp() {
-  CallBuiltin<Builtins::kExponentiate_Baseline>(
+  CallBuiltin<BuiltinIndex::kExponentiate_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitBitwiseOr() {
-  CallBuiltin<Builtins::kBitwiseOr_Baseline>(
+  CallBuiltin<BuiltinIndex::kBitwiseOr_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitBitwiseXor() {
-  CallBuiltin<Builtins::kBitwiseXor_Baseline>(
+  CallBuiltin<BuiltinIndex::kBitwiseXor_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitBitwiseAnd() {
-  CallBuiltin<Builtins::kBitwiseAnd_Baseline>(
+  CallBuiltin<BuiltinIndex::kBitwiseAnd_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitShiftLeft() {
-  CallBuiltin<Builtins::kShiftLeft_Baseline>(
+  CallBuiltin<BuiltinIndex::kShiftLeft_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitShiftRight() {
-  CallBuiltin<Builtins::kShiftRight_Baseline>(
+  CallBuiltin<BuiltinIndex::kShiftRight_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitShiftRightLogical() {
-  CallBuiltin<Builtins::kShiftRightLogical_Baseline>(
+  CallBuiltin<BuiltinIndex::kShiftRightLogical_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitAddSmi() {
-  CallBuiltin<Builtins::kAdd_Baseline>(kInterpreterAccumulatorRegister,
-                                       IntAsSmi(0), Index(1));
-}
-
-void BaselineCompiler::VisitSubSmi() {
-  CallBuiltin<Builtins::kSubtract_Baseline>(kInterpreterAccumulatorRegister,
-                                            IntAsSmi(0), Index(1));
-}
-
-void BaselineCompiler::VisitMulSmi() {
-  CallBuiltin<Builtins::kMultiply_Baseline>(kInterpreterAccumulatorRegister,
-                                            IntAsSmi(0), Index(1));
-}
-
-void BaselineCompiler::VisitDivSmi() {
-  CallBuiltin<Builtins::kDivide_Baseline>(kInterpreterAccumulatorRegister,
-                                          IntAsSmi(0), Index(1));
-}
-
-void BaselineCompiler::VisitModSmi() {
-  CallBuiltin<Builtins::kModulus_Baseline>(kInterpreterAccumulatorRegister,
+  CallBuiltin<BuiltinIndex::kAdd_Baseline>(kInterpreterAccumulatorRegister,
                                            IntAsSmi(0), Index(1));
 }
 
-void BaselineCompiler::VisitExpSmi() {
-  CallBuiltin<Builtins::kExponentiate_Baseline>(kInterpreterAccumulatorRegister,
+void BaselineCompiler::VisitSubSmi() {
+  CallBuiltin<BuiltinIndex::kSubtract_Baseline>(kInterpreterAccumulatorRegister,
                                                 IntAsSmi(0), Index(1));
 }
 
+void BaselineCompiler::VisitMulSmi() {
+  CallBuiltin<BuiltinIndex::kMultiply_Baseline>(kInterpreterAccumulatorRegister,
+                                                IntAsSmi(0), Index(1));
+}
+
+void BaselineCompiler::VisitDivSmi() {
+  CallBuiltin<BuiltinIndex::kDivide_Baseline>(kInterpreterAccumulatorRegister,
+                                              IntAsSmi(0), Index(1));
+}
+
+void BaselineCompiler::VisitModSmi() {
+  CallBuiltin<BuiltinIndex::kModulus_Baseline>(kInterpreterAccumulatorRegister,
+                                               IntAsSmi(0), Index(1));
+}
+
+void BaselineCompiler::VisitExpSmi() {
+  CallBuiltin<BuiltinIndex::kExponentiate_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
+}
+
 void BaselineCompiler::VisitBitwiseOrSmi() {
-  CallBuiltin<Builtins::kBitwiseOr_Baseline>(kInterpreterAccumulatorRegister,
-                                             IntAsSmi(0), Index(1));
+  CallBuiltin<BuiltinIndex::kBitwiseOr_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitBitwiseXorSmi() {
-  CallBuiltin<Builtins::kBitwiseXor_Baseline>(kInterpreterAccumulatorRegister,
-                                              IntAsSmi(0), Index(1));
+  CallBuiltin<BuiltinIndex::kBitwiseXor_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitBitwiseAndSmi() {
-  CallBuiltin<Builtins::kBitwiseAnd_Baseline>(kInterpreterAccumulatorRegister,
-                                              IntAsSmi(0), Index(1));
+  CallBuiltin<BuiltinIndex::kBitwiseAnd_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitShiftLeftSmi() {
-  CallBuiltin<Builtins::kShiftLeft_Baseline>(kInterpreterAccumulatorRegister,
-                                             IntAsSmi(0), Index(1));
+  CallBuiltin<BuiltinIndex::kShiftLeft_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitShiftRightSmi() {
-  CallBuiltin<Builtins::kShiftRight_Baseline>(kInterpreterAccumulatorRegister,
-                                              IntAsSmi(0), Index(1));
+  CallBuiltin<BuiltinIndex::kShiftRight_Baseline>(
+      kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitShiftRightLogicalSmi() {
-  CallBuiltin<Builtins::kShiftRightLogical_Baseline>(
+  CallBuiltin<BuiltinIndex::kShiftRightLogical_Baseline>(
       kInterpreterAccumulatorRegister, IntAsSmi(0), Index(1));
 }
 
 void BaselineCompiler::VisitInc() {
-  CallBuiltin<Builtins::kIncrement_Baseline>(kInterpreterAccumulatorRegister,
-                                             Index(0));
+  CallBuiltin<BuiltinIndex::kIncrement_Baseline>(
+      kInterpreterAccumulatorRegister, Index(0));
 }
 
 void BaselineCompiler::VisitDec() {
-  CallBuiltin<Builtins::kDecrement_Baseline>(kInterpreterAccumulatorRegister,
-                                             Index(0));
+  CallBuiltin<BuiltinIndex::kDecrement_Baseline>(
+      kInterpreterAccumulatorRegister, Index(0));
 }
 
 void BaselineCompiler::VisitNegate() {
-  CallBuiltin<Builtins::kNegate_Baseline>(kInterpreterAccumulatorRegister,
-                                          Index(0));
+  CallBuiltin<BuiltinIndex::kNegate_Baseline>(kInterpreterAccumulatorRegister,
+                                              Index(0));
 }
 
 void BaselineCompiler::VisitBitwiseNot() {
-  CallBuiltin<Builtins::kBitwiseNot_Baseline>(kInterpreterAccumulatorRegister,
-                                              Index(0));
+  CallBuiltin<BuiltinIndex::kBitwiseNot_Baseline>(
+      kInterpreterAccumulatorRegister, Index(0));
 }
 
 void BaselineCompiler::VisitToBooleanLogicalNot() {
@@ -1094,23 +1095,23 @@ void BaselineCompiler::VisitLogicalNot() {
 }
 
 void BaselineCompiler::VisitTypeOf() {
-  CallBuiltin<Builtins::kTypeof>(kInterpreterAccumulatorRegister);
+  CallBuiltin<BuiltinIndex::kTypeof>(kInterpreterAccumulatorRegister);
 }
 
 void BaselineCompiler::VisitDeletePropertyStrict() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register scratch = scratch_scope.AcquireScratch();
   __ Move(scratch, kInterpreterAccumulatorRegister);
-  CallBuiltin<Builtins::kDeleteProperty>(RegisterOperand(0), scratch,
-                                         Smi::FromEnum(LanguageMode::kStrict));
+  CallBuiltin<BuiltinIndex::kDeleteProperty>(
+      RegisterOperand(0), scratch, Smi::FromEnum(LanguageMode::kStrict));
 }
 
 void BaselineCompiler::VisitDeletePropertySloppy() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register scratch = scratch_scope.AcquireScratch();
   __ Move(scratch, kInterpreterAccumulatorRegister);
-  CallBuiltin<Builtins::kDeleteProperty>(RegisterOperand(0), scratch,
-                                         Smi::FromEnum(LanguageMode::kSloppy));
+  CallBuiltin<BuiltinIndex::kDeleteProperty>(
+      RegisterOperand(0), scratch, Smi::FromEnum(LanguageMode::kSloppy));
 }
 
 void BaselineCompiler::VisitGetSuperConstructor() {
@@ -1121,31 +1122,30 @@ void BaselineCompiler::VisitGetSuperConstructor() {
 }
 
 namespace {
-constexpr Builtins::Name ConvertReceiverModeToCompactBuiltin(
+constexpr BuiltinIndex ConvertReceiverModeToCompactBuiltin(
     ConvertReceiverMode mode) {
   switch (mode) {
     case ConvertReceiverMode::kAny:
-      return Builtins::kCall_ReceiverIsAny_Baseline_Compact;
+      return BuiltinIndex::kCall_ReceiverIsAny_Baseline_Compact;
       break;
     case ConvertReceiverMode::kNullOrUndefined:
-      return Builtins::kCall_ReceiverIsNullOrUndefined_Baseline_Compact;
+      return BuiltinIndex::kCall_ReceiverIsNullOrUndefined_Baseline_Compact;
       break;
     case ConvertReceiverMode::kNotNullOrUndefined:
-      return Builtins::kCall_ReceiverIsNotNullOrUndefined_Baseline_Compact;
+      return BuiltinIndex::kCall_ReceiverIsNotNullOrUndefined_Baseline_Compact;
       break;
   }
 }
-constexpr Builtins::Name ConvertReceiverModeToBuiltin(
-    ConvertReceiverMode mode) {
+constexpr BuiltinIndex ConvertReceiverModeToBuiltin(ConvertReceiverMode mode) {
   switch (mode) {
     case ConvertReceiverMode::kAny:
-      return Builtins::kCall_ReceiverIsAny_Baseline;
+      return BuiltinIndex::kCall_ReceiverIsAny_Baseline;
       break;
     case ConvertReceiverMode::kNullOrUndefined:
-      return Builtins::kCall_ReceiverIsNullOrUndefined_Baseline;
+      return BuiltinIndex::kCall_ReceiverIsNullOrUndefined_Baseline;
       break;
     case ConvertReceiverMode::kNotNullOrUndefined:
-      return Builtins::kCall_ReceiverIsNotNullOrUndefined_Baseline;
+      return BuiltinIndex::kCall_ReceiverIsNotNullOrUndefined_Baseline;
       break;
   }
 }
@@ -1224,7 +1224,7 @@ void BaselineCompiler::VisitCallUndefinedReceiver2() {
 void BaselineCompiler::VisitCallNoFeedback() {
   interpreter::RegisterList args = iterator().GetRegisterListOperand(1);
   uint32_t arg_count = args.register_count();
-  CallBuiltin<Builtins::kCall_ReceiverIsAny>(
+  CallBuiltin<BuiltinIndex::kCall_ReceiverIsAny>(
       RegisterOperand(0),  // kFunction
       arg_count - 1,       // kActualArgumentsCount
       args);
@@ -1239,7 +1239,7 @@ void BaselineCompiler::VisitCallWithSpread() {
 
   uint32_t arg_count = args.register_count() - 1;  // Remove receiver.
 
-  CallBuiltin<Builtins::kCallWithSpread_Baseline>(
+  CallBuiltin<BuiltinIndex::kCallWithSpread_Baseline>(
       RegisterOperand(0),  // kFunction
       arg_count,           // kActualArgumentsCount
       spread_register,     // kSpread
@@ -1267,7 +1267,7 @@ void BaselineCompiler::VisitCallJSRuntime() {
   __ LoadContext(kContextRegister);
   __ LoadNativeContextSlot(kJavaScriptCallTargetRegister,
                            iterator().GetNativeContextIndexOperand(0));
-  CallBuiltin<Builtins::kCall_ReceiverIsNullOrUndefined>(
+  CallBuiltin<BuiltinIndex::kCall_ReceiverIsNullOrUndefined>(
       kJavaScriptCallTargetRegister,  // kFunction
       arg_count,                      // kActualArgumentsCount
       RootIndex::kUndefinedValue,     // kReceiver
@@ -1342,25 +1342,25 @@ void BaselineCompiler::VisitIntrinsicIsSmi(interpreter::RegisterList args) {
 
 void BaselineCompiler::VisitIntrinsicCopyDataProperties(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kCopyDataProperties>(args);
+  CallBuiltin<BuiltinIndex::kCopyDataProperties>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicCreateIterResultObject(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kCreateIterResultObject>(args);
+  CallBuiltin<BuiltinIndex::kCreateIterResultObject>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicHasProperty(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kHasProperty>(args);
+  CallBuiltin<BuiltinIndex::kHasProperty>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicToLength(interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kToLength>(args);
+  CallBuiltin<BuiltinIndex::kToLength>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicToObject(interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kToObject>(args);
+  CallBuiltin<BuiltinIndex::kToObject>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicCall(interpreter::RegisterList args) {
@@ -1372,7 +1372,7 @@ void BaselineCompiler::VisitIntrinsicCall(interpreter::RegisterList args) {
   args = args.PopLeft();
 
   uint32_t arg_count = args.register_count();
-  CallBuiltin<Builtins::kCall_ReceiverIsAny>(
+  CallBuiltin<BuiltinIndex::kCall_ReceiverIsAny>(
       kJavaScriptCallTargetRegister,  // kFunction
       arg_count - 1,                  // kActualArgumentsCount
       args);
@@ -1380,12 +1380,12 @@ void BaselineCompiler::VisitIntrinsicCall(interpreter::RegisterList args) {
 
 void BaselineCompiler::VisitIntrinsicCreateAsyncFromSyncIterator(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kCreateAsyncFromSyncIteratorBaseline>(args[0]);
+  CallBuiltin<BuiltinIndex::kCreateAsyncFromSyncIteratorBaseline>(args[0]);
 }
 
 void BaselineCompiler::VisitIntrinsicCreateJSGeneratorObject(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kCreateGeneratorObject>(args);
+  CallBuiltin<BuiltinIndex::kCreateGeneratorObject>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicGeneratorGetResumeMode(
@@ -1407,63 +1407,63 @@ void BaselineCompiler::VisitIntrinsicGeneratorClose(
 
 void BaselineCompiler::VisitIntrinsicGetImportMetaObject(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kGetImportMetaObjectBaseline>();
+  CallBuiltin<BuiltinIndex::kGetImportMetaObjectBaseline>();
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncFunctionAwaitCaught(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncFunctionAwaitCaught>(args);
+  CallBuiltin<BuiltinIndex::kAsyncFunctionAwaitCaught>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncFunctionAwaitUncaught(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncFunctionAwaitUncaught>(args);
+  CallBuiltin<BuiltinIndex::kAsyncFunctionAwaitUncaught>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncFunctionEnter(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncFunctionEnter>(args);
+  CallBuiltin<BuiltinIndex::kAsyncFunctionEnter>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncFunctionReject(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncFunctionReject>(args);
+  CallBuiltin<BuiltinIndex::kAsyncFunctionReject>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncFunctionResolve(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncFunctionResolve>(args);
+  CallBuiltin<BuiltinIndex::kAsyncFunctionResolve>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncGeneratorAwaitCaught(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncGeneratorAwaitCaught>(args);
+  CallBuiltin<BuiltinIndex::kAsyncGeneratorAwaitCaught>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncGeneratorAwaitUncaught(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncGeneratorAwaitUncaught>(args);
+  CallBuiltin<BuiltinIndex::kAsyncGeneratorAwaitUncaught>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncGeneratorReject(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncGeneratorReject>(args);
+  CallBuiltin<BuiltinIndex::kAsyncGeneratorReject>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncGeneratorResolve(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncGeneratorResolve>(args);
+  CallBuiltin<BuiltinIndex::kAsyncGeneratorResolve>(args);
 }
 
 void BaselineCompiler::VisitIntrinsicAsyncGeneratorYield(
     interpreter::RegisterList args) {
-  CallBuiltin<Builtins::kAsyncGeneratorYield>(args);
+  CallBuiltin<BuiltinIndex::kAsyncGeneratorYield>(args);
 }
 
 void BaselineCompiler::VisitConstruct() {
   interpreter::RegisterList args = iterator().GetRegisterListOperand(1);
   uint32_t arg_count = args.register_count();
-  CallBuiltin<Builtins::kConstruct_Baseline>(
+  CallBuiltin<BuiltinIndex::kConstruct_Baseline>(
       RegisterOperand(0),               // kFunction
       kInterpreterAccumulatorRegister,  // kNewTarget
       arg_count,                        // kActualArgumentsCount
@@ -1481,13 +1481,13 @@ void BaselineCompiler::VisitConstructWithSpread() {
 
   uint32_t arg_count = args.register_count();
 
-  using Descriptor =
-      CallInterfaceDescriptorFor<Builtins::kConstructWithSpread_Baseline>::type;
+  using Descriptor = CallInterfaceDescriptorFor<
+      BuiltinIndex::kConstructWithSpread_Baseline>::type;
   Register new_target =
       Descriptor::GetRegisterParameter(Descriptor::kNewTarget);
   __ Move(new_target, kInterpreterAccumulatorRegister);
 
-  CallBuiltin<Builtins::kConstructWithSpread_Baseline>(
+  CallBuiltin<BuiltinIndex::kConstructWithSpread_Baseline>(
       RegisterOperand(0),          // kFunction
       new_target,                  // kNewTarget
       arg_count,                   // kActualArgumentsCount
@@ -1498,32 +1498,32 @@ void BaselineCompiler::VisitConstructWithSpread() {
 }
 
 void BaselineCompiler::VisitTestEqual() {
-  CallBuiltin<Builtins::kEqual_Baseline>(
+  CallBuiltin<BuiltinIndex::kEqual_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitTestEqualStrict() {
-  CallBuiltin<Builtins::kStrictEqual_Baseline>(
+  CallBuiltin<BuiltinIndex::kStrictEqual_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitTestLessThan() {
-  CallBuiltin<Builtins::kLessThan_Baseline>(
+  CallBuiltin<BuiltinIndex::kLessThan_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitTestGreaterThan() {
-  CallBuiltin<Builtins::kGreaterThan_Baseline>(
+  CallBuiltin<BuiltinIndex::kGreaterThan_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitTestLessThanOrEqual() {
-  CallBuiltin<Builtins::kLessThanOrEqual_Baseline>(
+  CallBuiltin<BuiltinIndex::kLessThanOrEqual_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
 void BaselineCompiler::VisitTestGreaterThanOrEqual() {
-  CallBuiltin<Builtins::kGreaterThanOrEqual_Baseline>(
+  CallBuiltin<BuiltinIndex::kGreaterThanOrEqual_Baseline>(
       RegisterOperand(0), kInterpreterAccumulatorRegister, Index(1));
 }
 
@@ -1539,17 +1539,17 @@ void BaselineCompiler::VisitTestReferenceEqual() {
 
 void BaselineCompiler::VisitTestInstanceOf() {
   using Descriptor =
-      CallInterfaceDescriptorFor<Builtins::kInstanceOf_Baseline>::type;
+      CallInterfaceDescriptorFor<BuiltinIndex::kInstanceOf_Baseline>::type;
   Register callable = Descriptor::GetRegisterParameter(Descriptor::kRight);
   __ Move(callable, kInterpreterAccumulatorRegister);
 
-  CallBuiltin<Builtins::kInstanceOf_Baseline>(RegisterOperand(0),  // object
-                                              callable,            // callable
-                                              Index(1));           // slot
+  CallBuiltin<BuiltinIndex::kInstanceOf_Baseline>(RegisterOperand(0),  // object
+                                                  callable,   // callable
+                                                  Index(1));  // slot
 }
 
 void BaselineCompiler::VisitTestIn() {
-  CallBuiltin<Builtins::kKeyedHasICBaseline>(
+  CallBuiltin<BuiltinIndex::kKeyedHasICBaseline>(
       kInterpreterAccumulatorRegister,  // object
       RegisterOperand(0),               // name
       IndexAsTagged(1));                // slot
@@ -1763,32 +1763,32 @@ void BaselineCompiler::VisitTestTypeOf() {
 
 void BaselineCompiler::VisitToName() {
   SaveAccumulatorScope save_accumulator(&basm_);
-  CallBuiltin<Builtins::kToName>(kInterpreterAccumulatorRegister);
+  CallBuiltin<BuiltinIndex::kToName>(kInterpreterAccumulatorRegister);
   StoreRegister(0, kInterpreterAccumulatorRegister);
 }
 
 void BaselineCompiler::VisitToNumber() {
-  CallBuiltin<Builtins::kToNumber_Baseline>(kInterpreterAccumulatorRegister,
-                                            Index(0));
+  CallBuiltin<BuiltinIndex::kToNumber_Baseline>(kInterpreterAccumulatorRegister,
+                                                Index(0));
 }
 
 void BaselineCompiler::VisitToNumeric() {
-  CallBuiltin<Builtins::kToNumeric_Baseline>(kInterpreterAccumulatorRegister,
-                                             Index(0));
+  CallBuiltin<BuiltinIndex::kToNumeric_Baseline>(
+      kInterpreterAccumulatorRegister, Index(0));
 }
 
 void BaselineCompiler::VisitToObject() {
   SaveAccumulatorScope save_accumulator(&basm_);
-  CallBuiltin<Builtins::kToObject>(kInterpreterAccumulatorRegister);
+  CallBuiltin<BuiltinIndex::kToObject>(kInterpreterAccumulatorRegister);
   StoreRegister(0, kInterpreterAccumulatorRegister);
 }
 
 void BaselineCompiler::VisitToString() {
-  CallBuiltin<Builtins::kToString>(kInterpreterAccumulatorRegister);
+  CallBuiltin<BuiltinIndex::kToString>(kInterpreterAccumulatorRegister);
 }
 
 void BaselineCompiler::VisitCreateRegExpLiteral() {
-  CallBuiltin<Builtins::kCreateRegExpLiteral>(
+  CallBuiltin<BuiltinIndex::kCreateRegExpLiteral>(
       FeedbackVector(),         // feedback vector
       IndexAsTagged(1),         // slot
       Constant<HeapObject>(0),  // pattern
@@ -1801,7 +1801,7 @@ void BaselineCompiler::VisitCreateArrayLiteral() {
       interpreter::CreateArrayLiteralFlags::FlagsBits::decode(flags));
   if (flags &
       interpreter::CreateArrayLiteralFlags::FastCloneSupportedBit::kMask) {
-    CallBuiltin<Builtins::kCreateShallowArrayLiteral>(
+    CallBuiltin<BuiltinIndex::kCreateShallowArrayLiteral>(
         FeedbackVector(),          // feedback vector
         IndexAsTagged(1),          // slot
         Constant<HeapObject>(0),   // constant elements
@@ -1816,13 +1816,13 @@ void BaselineCompiler::VisitCreateArrayLiteral() {
 }
 
 void BaselineCompiler::VisitCreateArrayFromIterable() {
-  CallBuiltin<Builtins::kIterableToListWithSymbolLookup>(
+  CallBuiltin<BuiltinIndex::kIterableToListWithSymbolLookup>(
       kInterpreterAccumulatorRegister);  // iterable
 }
 
 void BaselineCompiler::VisitCreateEmptyArrayLiteral() {
-  CallBuiltin<Builtins::kCreateEmptyArrayLiteral>(FeedbackVector(),
-                                                  IndexAsTagged(0));
+  CallBuiltin<BuiltinIndex::kCreateEmptyArrayLiteral>(FeedbackVector(),
+                                                      IndexAsTagged(0));
 }
 
 void BaselineCompiler::VisitCreateObjectLiteral() {
@@ -1831,7 +1831,7 @@ void BaselineCompiler::VisitCreateObjectLiteral() {
       interpreter::CreateObjectLiteralFlags::FlagsBits::decode(flags));
   if (flags &
       interpreter::CreateObjectLiteralFlags::FastCloneSupportedBit::kMask) {
-    CallBuiltin<Builtins::kCreateShallowObjectLiteral>(
+    CallBuiltin<BuiltinIndex::kCreateShallowObjectLiteral>(
         FeedbackVector(),                           // feedback vector
         IndexAsTagged(1),                           // slot
         Constant<ObjectBoilerplateDescription>(0),  // boilerplate
@@ -1846,14 +1846,14 @@ void BaselineCompiler::VisitCreateObjectLiteral() {
 }
 
 void BaselineCompiler::VisitCreateEmptyObjectLiteral() {
-  CallBuiltin<Builtins::kCreateEmptyLiteralObject>();
+  CallBuiltin<BuiltinIndex::kCreateEmptyLiteralObject>();
 }
 
 void BaselineCompiler::VisitCloneObject() {
   uint32_t flags = Flag(1);
   int32_t raw_flags =
       interpreter::CreateObjectLiteralFlags::FlagsBits::decode(flags);
-  CallBuiltin<Builtins::kCloneObjectICBaseline>(
+  CallBuiltin<BuiltinIndex::kCloneObjectICBaseline>(
       RegisterOperand(0),       // source
       Smi::FromInt(raw_flags),  // flags
       IndexAsTagged(2));        // slot
@@ -1861,7 +1861,7 @@ void BaselineCompiler::VisitCloneObject() {
 
 void BaselineCompiler::VisitGetTemplateObject() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
-  CallBuiltin<Builtins::kGetTemplateObject>(
+  CallBuiltin<BuiltinIndex::kGetTemplateObject>(
       shared_function_info_,    // shared function info
       Constant<HeapObject>(0),  // description
       Index(1),                 // slot
@@ -1877,7 +1877,7 @@ void BaselineCompiler::VisitCreateClosure() {
 
   uint32_t flags = Flag(2);
   if (interpreter::CreateClosureFlags::FastNewClosureBit::decode(flags)) {
-    CallBuiltin<Builtins::kFastNewClosureBaseline>(
+    CallBuiltin<BuiltinIndex::kFastNewClosureBaseline>(
         Constant<SharedFunctionInfo>(0), feedback_cell);
   } else {
     Runtime::FunctionId function_id =
@@ -1904,7 +1904,8 @@ void BaselineCompiler::VisitCreateFunctionContext() {
   if (slot_count < static_cast<uint32_t>(
                        ConstructorBuiltins::MaximumFunctionContextSlots())) {
     DCHECK_EQ(info->scope_type(), ScopeType::FUNCTION_SCOPE);
-    CallBuiltin<Builtins::kFastNewFunctionContextFunction>(info, slot_count);
+    CallBuiltin<BuiltinIndex::kFastNewFunctionContextFunction>(info,
+                                                               slot_count);
   } else {
     CallRuntime(Runtime::kNewFunctionContext, Constant<ScopeInfo>(0));
   }
@@ -1916,7 +1917,7 @@ void BaselineCompiler::VisitCreateEvalContext() {
   if (slot_count < static_cast<uint32_t>(
                        ConstructorBuiltins::MaximumFunctionContextSlots())) {
     DCHECK_EQ(info->scope_type(), ScopeType::EVAL_SCOPE);
-    CallBuiltin<Builtins::kFastNewFunctionContextEval>(info, slot_count);
+    CallBuiltin<BuiltinIndex::kFastNewFunctionContextEval>(info, slot_count);
   } else {
     CallRuntime(Runtime::kNewFunctionContext, Constant<ScopeInfo>(0));
   }
@@ -1932,16 +1933,16 @@ void BaselineCompiler::VisitCreateMappedArguments() {
   if (shared_function_info_->has_duplicate_parameters()) {
     CallRuntime(Runtime::kNewSloppyArguments, __ FunctionOperand());
   } else {
-    CallBuiltin<Builtins::kFastNewSloppyArguments>(__ FunctionOperand());
+    CallBuiltin<BuiltinIndex::kFastNewSloppyArguments>(__ FunctionOperand());
   }
 }
 
 void BaselineCompiler::VisitCreateUnmappedArguments() {
-  CallBuiltin<Builtins::kFastNewStrictArguments>(__ FunctionOperand());
+  CallBuiltin<BuiltinIndex::kFastNewStrictArguments>(__ FunctionOperand());
 }
 
 void BaselineCompiler::VisitCreateRestParameter() {
-  CallBuiltin<Builtins::kFastNewRestArguments>(__ FunctionOperand());
+  CallBuiltin<BuiltinIndex::kFastNewRestArguments>(__ FunctionOperand());
 }
 
 void BaselineCompiler::VisitJumpLoop() {
@@ -1955,7 +1956,7 @@ void BaselineCompiler::VisitJumpLoop() {
   int loop_depth = iterator().GetImmediateOperand(1);
   __ CompareByte(osr_level, loop_depth);
   __ JumpIf(Condition::kUnsignedLessThanEqual, &osr_not_armed);
-  CallBuiltin<Builtins::kBaselineOnStackReplacement>();
+  CallBuiltin<BuiltinIndex::kBaselineOnStackReplacement>();
   __ RecordComment("]");
 
   __ Bind(&osr_not_armed);
@@ -2091,13 +2092,13 @@ void BaselineCompiler::VisitSwitchOnSmiNoFeedback() {
 }
 
 void BaselineCompiler::VisitForInEnumerate() {
-  CallBuiltin<Builtins::kForInEnumerate>(RegisterOperand(0));
+  CallBuiltin<BuiltinIndex::kForInEnumerate>(RegisterOperand(0));
 }
 
 void BaselineCompiler::VisitForInPrepare() {
   StoreRegister(0, kInterpreterAccumulatorRegister);
-  CallBuiltin<Builtins::kForInPrepare>(kInterpreterAccumulatorRegister,
-                                       IndexAsTagged(1), FeedbackVector());
+  CallBuiltin<BuiltinIndex::kForInPrepare>(kInterpreterAccumulatorRegister,
+                                           IndexAsTagged(1), FeedbackVector());
   interpreter::Register first = iterator().GetRegisterOperand(0);
   interpreter::Register second(first.index() + 1);
   interpreter::Register third(first.index() + 2);
@@ -2119,12 +2120,12 @@ void BaselineCompiler::VisitForInContinue() {
 void BaselineCompiler::VisitForInNext() {
   interpreter::Register cache_type, cache_array;
   std::tie(cache_type, cache_array) = iterator().GetRegisterPairOperand(2);
-  CallBuiltin<Builtins::kForInNext>(Index(3),            // vector slot
-                                    RegisterOperand(0),  // object
-                                    cache_array,         // cache array
-                                    cache_type,          // cache type
-                                    RegisterOperand(1),  // index
-                                    FeedbackVector());   // feedback vector
+  CallBuiltin<BuiltinIndex::kForInNext>(Index(3),            // vector slot
+                                        RegisterOperand(0),  // object
+                                        cache_array,         // cache array
+                                        cache_type,          // cache type
+                                        RegisterOperand(1),  // index
+                                        FeedbackVector());   // feedback vector
 }
 
 void BaselineCompiler::VisitForInStep() {
@@ -2164,7 +2165,7 @@ void BaselineCompiler::VisitReturn() {
   int parameter_count_without_receiver =
       parameter_count - 1;  // Exclude the receiver to simplify the
                             // computation. We'll account for it at the end.
-  TailCallBuiltin<Builtins::kBaselineLeaveFrame>(
+  TailCallBuiltin<BuiltinIndex::kBaselineLeaveFrame>(
       parameter_count_without_receiver, -profiling_weight);
   __ RecordComment("]");
 }
@@ -2268,7 +2269,7 @@ void BaselineCompiler::VisitSuspendGenerator() {
 
     int bytecode_offset =
         BytecodeArray::kHeaderSize + iterator().current_offset();
-    CallBuiltin<Builtins::kSuspendGeneratorBaseline>(
+    CallBuiltin<BuiltinIndex::kSuspendGeneratorBaseline>(
         generator_object,
         static_cast<int>(Uint(3)),  // suspend_id
         bytecode_offset,
@@ -2282,15 +2283,16 @@ void BaselineCompiler::VisitResumeGenerator() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register generator_object = scratch_scope.AcquireScratch();
   LoadRegister(generator_object, 0);
-  CallBuiltin<Builtins::kResumeGeneratorBaseline>(
+  CallBuiltin<BuiltinIndex::kResumeGeneratorBaseline>(
       generator_object,
       static_cast<int>(RegisterCount(2)));  // register_count
 }
 
 void BaselineCompiler::VisitGetIterator() {
-  CallBuiltin<Builtins::kGetIteratorBaseline>(RegisterOperand(0),  // receiver
-                                              IndexAsTagged(1),    // load_slot
-                                              IndexAsTagged(2));   // call_slot
+  CallBuiltin<BuiltinIndex::kGetIteratorBaseline>(
+      RegisterOperand(0),  // receiver
+      IndexAsTagged(1),    // load_slot
+      IndexAsTagged(2));   // call_slot
 }
 
 void BaselineCompiler::VisitDebugger() {
@@ -2300,7 +2302,7 @@ void BaselineCompiler::VisitDebugger() {
 
 void BaselineCompiler::VisitIncBlockCounter() {
   SaveAccumulatorScope accumulator_scope(&basm_);
-  CallBuiltin<Builtins::kIncBlockCounter>(
+  CallBuiltin<BuiltinIndex::kIncBlockCounter>(
       __ FunctionOperand(),
       IndexAsSmi(0));  // coverage array slot
 }

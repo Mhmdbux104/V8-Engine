@@ -887,7 +887,8 @@ void SharedFunctionInfo::SharedFunctionInfoVerify(ReadOnlyRoots roots) {
     CHECK(!construct_as_builtin());
   } else {
     int id = builtin_id();
-    if (id != Builtins::kCompileLazy && id != Builtins::kEmptyFunction) {
+    if (id != BuiltinIndex::kCompileLazy &&
+        id != BuiltinIndex::kEmptyFunction) {
       CHECK(construct_as_builtin());
     } else {
       CHECK(!construct_as_builtin());
@@ -1342,7 +1343,7 @@ void JSRegExp::JSRegExpVerify(Isolate* isolate) {
       bool is_compiled = latin1_code.IsCode();
       if (is_compiled) {
         CHECK_EQ(Code::cast(latin1_code).builtin_index(),
-                 Builtins::kRegExpExperimentalTrampoline);
+                 BuiltinIndex::kRegExpExperimentalTrampoline);
         CHECK_EQ(uc16_code, latin1_code);
 
         CHECK(latin1_bytecode.IsByteArray());
@@ -1626,7 +1627,8 @@ void WasmExportedFunctionData::WasmExportedFunctionDataVerify(
   CHECK(wrapper_code().kind() == CodeKind::JS_TO_WASM_FUNCTION ||
         wrapper_code().kind() == CodeKind::C_WASM_ENTRY ||
         (wrapper_code().is_builtin() &&
-         wrapper_code().builtin_index() == Builtins::kGenericJSToWasmWrapper));
+         wrapper_code().builtin_index() ==
+             BuiltinIndex::kGenericJSToWasmWrapper));
 }
 
 USE_TORQUE_VERIFIER(WasmModuleObject)
@@ -1639,6 +1641,7 @@ USE_TORQUE_VERIFIER(WasmGlobalObject)
 
 USE_TORQUE_VERIFIER(WasmExceptionObject)
 
+USE_TORQUE_VERIFIER(WasmCapiFunctionData)
 USE_TORQUE_VERIFIER(WasmJSFunctionData)
 
 USE_TORQUE_VERIFIER(WasmIndirectFunctionTable)
@@ -1744,6 +1747,12 @@ void StackFrameInfo::StackFrameInfoVerify(Isolate* isolate) {
   CHECK_IMPLIES(IsAsync(), !IsWasm());
   CHECK_IMPLIES(IsConstructor(), !IsWasm());
 #endif  // V8_ENABLE_WEBASSEMBLY
+}
+
+void FunctionTemplateRareData::FunctionTemplateRareDataVerify(
+    Isolate* isolate) {
+  CHECK(c_function_overloads().IsFixedArray() ||
+        c_function_overloads().IsUndefined(isolate));
 }
 
 #endif  // VERIFY_HEAP

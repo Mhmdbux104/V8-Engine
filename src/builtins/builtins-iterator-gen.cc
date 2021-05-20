@@ -305,10 +305,11 @@ TF_BUILTIN(IterableToListMayPreserveHoles, IteratorBuiltinsAssembler) {
   GotoIfNot(IsFastJSArrayWithNoCustomIteration(context, iterable), &slow_path);
 
   // The fast path will copy holes to the new array.
-  TailCallBuiltin(Builtins::kCloneFastJSArray, context, iterable);
+  TailCallBuiltin(BuiltinIndex::kCloneFastJSArray, context, iterable);
 
   BIND(&slow_path);
-  TailCallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn);
+  TailCallBuiltin(BuiltinIndex::kIterableToList, context, iterable,
+                  iterator_fn);
 }
 
 void IteratorBuiltinsAssembler::FastIterableToList(
@@ -322,8 +323,8 @@ void IteratorBuiltinsAssembler::FastIterableToList(
       &check_string);
 
   // Fast path for fast JSArray.
-  *var_result = CAST(
-      CallBuiltin(Builtins::kCloneFastJSArrayFillingHoles, context, iterable));
+  *var_result = CAST(CallBuiltin(BuiltinIndex::kCloneFastJSArrayFillingHoles,
+                                 context, iterable));
   Goto(&done);
 
   BIND(&check_string);
@@ -339,7 +340,8 @@ void IteratorBuiltinsAssembler::FastIterableToList(
     GotoIf(
         IntPtrGreaterThan(length, IntPtrConstant(JSArray::kMaxFastArrayLength)),
         slow);
-    *var_result = CAST(CallBuiltin(Builtins::kStringToList, context, iterable));
+    *var_result =
+        CAST(CallBuiltin(BuiltinIndex::kStringToList, context, iterable));
     Goto(&done);
   }
 
@@ -351,7 +353,7 @@ void IteratorBuiltinsAssembler::FastIterableToList(
 
     BIND(&map_fast_call);
     *var_result =
-        CAST(CallBuiltin(Builtins::kMapIteratorToList, context, iterable));
+        CAST(CallBuiltin(BuiltinIndex::kMapIteratorToList, context, iterable));
     Goto(&done);
   }
 
@@ -362,8 +364,8 @@ void IteratorBuiltinsAssembler::FastIterableToList(
                                                  &set_fast_call, slow);
 
     BIND(&set_fast_call);
-    *var_result =
-        CAST(CallBuiltin(Builtins::kSetOrSetIteratorToList, context, iterable));
+    *var_result = CAST(
+        CallBuiltin(BuiltinIndex::kSetOrSetIteratorToList, context, iterable));
     Goto(&done);
   }
 
@@ -403,7 +405,8 @@ TF_BUILTIN(IterableToListWithSymbolLookup, IteratorBuiltinsAssembler) {
   BIND(&slow_path);
   {
     TNode<Object> iterator_fn = GetIteratorMethod(context, iterable);
-    TailCallBuiltin(Builtins::kIterableToList, context, iterable, iterator_fn);
+    TailCallBuiltin(BuiltinIndex::kIterableToList, context, iterable,
+                    iterator_fn);
   }
 }
 
@@ -418,7 +421,7 @@ TF_BUILTIN(GetIteratorWithFeedbackLazyDeoptContinuation,
 
   // Note, that the builtin also expects the call_slot as a Smi.
   TNode<Object> result =
-      CallBuiltin(Builtins::kCallIteratorWithFeedback, context, receiver,
+      CallBuiltin(BuiltinIndex::kCallIteratorWithFeedback, context, receiver,
                   iterator_method, call_slot_smi, feedback);
   Return(result);
 }
@@ -431,7 +434,7 @@ TF_BUILTIN(IterableToFixedArrayWithSymbolLookupSlow,
   auto iterable = Parameter<Object>(Descriptor::kIterable);
 
   TNode<Object> iterator_fn = GetIteratorMethod(context, iterable);
-  TailCallBuiltin(Builtins::kIterableToFixedArray, context, iterable,
+  TailCallBuiltin(BuiltinIndex::kIterableToFixedArray, context, iterable,
                   iterator_fn);
 }
 
