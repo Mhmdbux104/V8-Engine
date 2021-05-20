@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d58703_8949b38c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T07:06:07Z",
+      "side": 1,
+      "message": "Principally lg, one suggestion below.",
+      "revId": "5e40280dc520c256b7769fa59ed7d0c1b0c57fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d6d955_ab217048",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-20T07:06:07Z",
+      "side": 1,
+      "message": "Can we shrink the details on the bots? We\u0027ve had slowdown problems in the past with too much I/O and I mitigated those with reducing the log output. Now in a normal testing output I count over 700 lines with this very detailed output.\n\nEither you could use the detailed version only with:\nself._test_config.verbose\nor better would be to add the option --swarming to the self._test_config (https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/testrunner/test_config.py;l\u003d10), which is passed only on our bots.\n\nThen maybe the output could look like, long version:\nmjsunit/regress/regress-3176 jitless: pass (expected failure, Rule INCOMPATIBLE_FLAGS_PER_VARIANT[\"jitless\"] in tools/testrunner/local/variants.py expected a flag contradiction error with --opt.)\n\nshort version:\nmjsunit/regress/regress-3176 jitless: pass (flag contradiction: --opt)",
+      "range": {
+        "startLine": 208,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 70
+      },
+      "revId": "5e40280dc520c256b7769fa59ed7d0c1b0c57fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
