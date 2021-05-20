@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "1015b24f5e316eec94567aa354331b52e62542e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb11e6da_b3c7a9d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-20T11:05:47Z",
+      "side": 1,
+      "message": "LGTM thanks ",
+      "revId": "1015b24f5e316eec94567aa354331b52e62542e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d51b421_71a22d9b",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-20T11:05:47Z",
+      "side": 1,
+      "message": "could you add a brief comment here describing why it is safe.",
+      "revId": "1015b24f5e316eec94567aa354331b52e62542e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
