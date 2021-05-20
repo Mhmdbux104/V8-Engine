@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db770767_e29ecf71",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-20T04:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49a66761_47d988b4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "9174ee70c2c2c520036821279424921d895e1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f31a4bd2_fa6233f7",
@@ -60,6 +84,48 @@
       "writtenOn": "2021-05-19T13:34:07Z",
       "side": 1,
       "message": "Nit: site instead of sote.",
+      "revId": "9174ee70c2c2c520036821279424921d895e1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "440caf45_4346c18b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-20T04:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d95d7ab_2ac9bd51",
+      "revId": "9174ee70c2c2c520036821279424921d895e1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc58309_603bd749",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-20T04:54:49Z",
+      "side": 1,
+      "message": "There is no tracking bug for this change. The TODO task (disable allocation-site allocation) is removed as well. As discussed with Dominik offline, disabling allocation-site allocations will not be my short-term goal. Should I still create a tracking bug for this CL?",
+      "parentUuid": "f31a4bd2_fa6233f7",
+      "range": {
+        "startLine": 15,
+        "startChar": 92,
+        "endLine": 15,
+        "endChar": 93
+      },
       "revId": "9174ee70c2c2c520036821279424921d895e1d59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +177,30 @@
       "writtenOn": "2021-05-18T16:13:06Z",
       "side": 1,
       "message": "Should this and other places also use V8_ALLOCATION_SITE_TRACKING_BOOL?",
+      "range": {
+        "startLine": 609,
+        "startChar": 11,
+        "endLine": 609,
+        "endChar": 40
+      },
+      "revId": "9174ee70c2c2c520036821279424921d895e1d59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da0b8c7d_94e347b2",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-20T04:54:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19329a53_456b2398",
       "range": {
         "startLine": 609,
         "startChar": 11,
