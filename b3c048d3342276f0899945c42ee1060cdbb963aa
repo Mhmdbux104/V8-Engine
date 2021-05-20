@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70b2250_7d1ea2b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-20T10:09:58Z",
+      "side": 1,
+      "message": "Fair point, then please just mention the page size increase and the restriction around requiring the default v8 platform.",
+      "parentUuid": "d8e72333_34ed5878",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7fd47293_8ee3e1eb",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "such assert is not needed, as this impl can work well with pointer compression.",
       "parentUuid": "b3cb7168_fcfbaf72",
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1512f0b_d8d12845",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-20T10:09:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "46b3e208_007e3030",
       "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -170,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1955ca58_0e66af41",
+        "filename": "src/base/build_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-20T10:09:58Z",
+      "side": 1,
+      "message": "Thanks, I was under the impression that such memory would be immediately commited. \n\nIf that is not the case then this is not needed.",
+      "parentUuid": "f7b4df6b_a5f9814d",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 79
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80719d6_b593e070",
@@ -207,6 +267,30 @@
       "side": 1,
       "message": "This constant is kMaximalCodeRangeSize( in src/common/globals.h) in fact.\nBut we can\u0027t access that constant here.\nAs said in the design document, this is the maximal allocation size from node.js in normal situation.\nWe need to check this size limit during allocate() because D8 will try to mmap()\n8GB/4GB/10GB space, and we should not call madvise(MADV_HUGEPAGE) for those big 8GB/4GB/10GB memory region.",
       "parentUuid": "c80719d6_b593e070",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5961e8d2_cf80e700",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-20T10:09:58Z",
+      "side": 1,
+      "message": "Again, we cannot have an arbitrary constant here without good explanation.\n\nThis will also prevent the pointer compression cage to be allocated with HP, right?\n\nIf we have a good reason to avoid HP for certain things like e.g. the code range, then we should probably have a flag and let the caller decide to opt out (stating the reason).",
+      "parentUuid": "476996ee_b892238d",
       "range": {
         "startLine": 165,
         "startChar": 20,
