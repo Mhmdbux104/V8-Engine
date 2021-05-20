@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12634ea2_305d3f56",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 3915,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:08:13Z",
+      "side": 1,
+      "message": "Please add a test or two for the class of programs for which we previously bailed out here.",
+      "parentUuid": "ae186ff3_b3ee57f0",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "773cee9a_96c2f453",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 27
@@ -207,6 +225,24 @@
       "side": 1,
       "message": "I tested this more, and it is actually a problem in the test code that use %ObserveNode(): with --stress-concurrent-inlining calls in these tests get inlined and the JSCall node is transformed into a different kind of nodes.",
       "parentUuid": "2c497e04_26775eb4",
+      "revId": "b7c5401e3a2549677f81ae812711849762842374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40cd7911_0cc24b38",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 27
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:08:13Z",
+      "side": 1,
+      "message": "Hmm, what gets inlined? It would be nice to avoid the exclusion of this test from stress_concurrent_inlining.",
+      "parentUuid": "ff4e4fab_dc7d4e92",
       "revId": "b7c5401e3a2549677f81ae812711849762842374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

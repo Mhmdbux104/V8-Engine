@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc7d388_c9720e39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:08:13Z",
+      "side": 1,
+      "message": "Thanks for the patience. The code looks great now, just a few requests regarding the tests.",
+      "revId": "434568bac15d0dc6d1d47a13f73b519837cbe093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba5f24e_b1ee28b4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 3901,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:08:13Z",
+      "side": 1,
+      "message": "Please start the function with\nDCHECK_EQ(arguments_list-\u003eopcode(), IrOpcode::kJSCreateArguments)",
+      "revId": "434568bac15d0dc6d1d47a13f73b519837cbe093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbecd44f_0123d2d4",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread-2.js",
+        "patchSetId": 28
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-20T07:08:13Z",
+      "side": 1,
+      "message": "Nice, thanks! Please add another version where the prototype is modified AFTER compilation, i.e. where the code dependency comes into play.",
+      "revId": "434568bac15d0dc6d1d47a13f73b519837cbe093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
