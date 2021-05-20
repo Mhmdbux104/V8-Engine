@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20538de3_72f368aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-20T10:37:37Z",
+      "side": 1,
+      "message": "Good idea, I like it!\n\n\u003e I wonder if we could have a better automatism to identify resource-hungry tests...\n\nMaybe; at least a manually-invoked tool that runs a given test and monitors its resource consumption, to confirm or reject the hypothesis that that may be a source of flaky failures. That said, I think our preferred option should always be to avoid heavy tests; so I\u0027d be opposed to a system that automatically marks tests as heavy. Instead, it should flag heavy-looking tests, ping their author, and politely ask them to make the test leaner (and only mark it heavy as a last resort).",
+      "revId": "690fa8c37eb2e0d7846bfb57a5b86f3beabc6e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc79d28e_123d7fe5",
