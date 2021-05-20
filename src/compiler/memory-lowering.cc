@@ -338,6 +338,21 @@ Reduction MemoryLowering::ReduceLoadElement(Node* node) {
   return Changed(node);
 }
 
+Node* MemoryLowering::UnshiftShiftedLength(Node* node) {
+  DCHECK(node->opcode() == IrOpcode::kLoad ||
+         node->opcode() == IrOpcode::kPoisonedLoad);
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
+  __ InitializeEffectControl(effect, control);
+
+  // Clone the load node and put it here.
+  // TODO(turbofan): consider adding GraphAssembler::Clone() suitable for
+  // cloning nodes from arbitrary locaions in effect/control chains.
+  Node* shifted_length = __ AddNode(graph()->CloneNode(node));
+  return __ WordShr(shifted_length,
+                    __ UintPtrConstant(kArrayBufferCageSizeShift));
+}
+
 Node* MemoryLowering::DecodeExternalPointer(
     Node* node, ExternalPointerTag external_pointer_tag) {
 #ifdef V8_HEAP_SANDBOX
@@ -427,6 +442,10 @@ Reduction MemoryLowering::ReduceLoadField(Node* node) {
     return Replace(node);
   } else {
     DCHECK(!access.type.Is(Type::SandboxedExternalPointer()));
+  }
+  if (access.needs_shifting) {
+    node = UnshiftShiftedLength(node);
+    return Replace(node);
   }
   return Changed(node);
 }

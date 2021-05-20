@@ -396,12 +396,13 @@ FieldAccess AccessBuilder::ForJSArrayBufferViewByteOffset() {
 // static
 FieldAccess AccessBuilder::ForJSTypedArrayLength() {
   FieldAccess access = {kTaggedBase,
-                        JSTypedArray::kLengthOffset,
+                        JSTypedArray::kShiftedLengthOffset,
                         MaybeHandle<Name>(),
                         MaybeHandle<Map>(),
                         TypeCache::Get()->kJSTypedArrayLengthType,
                         MachineType::UintPtr(),
                         kNoWriteBarrier};
+  access.needs_shifting = true;
   return access;
 }
 

@@ -13658,7 +13658,9 @@ TNode<UintPtrT> CodeStubAssembler::LoadJSArrayBufferViewByteOffset(
 
 TNode<UintPtrT> CodeStubAssembler::LoadJSTypedArrayLength(
     TNode<JSTypedArray> typed_array) {
-  return LoadObjectField<UintPtrT>(typed_array, JSTypedArray::kLengthOffset);
+  TNode<UintPtrT> length = LoadObjectField<UintPtrT>(
+      typed_array, JSTypedArray::kShiftedLengthOffset);
+  return WordShr(length, UintPtrConstant(kArrayBufferCageSizeShift));
 }
 
 // ES #sec-integerindexedobjectlength

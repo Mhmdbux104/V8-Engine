@@ -61,7 +61,7 @@ bitfield struct JSTypedArrayFlags extends uint32 {
 
 @generateCppClass
 extern class JSTypedArray extends JSArrayBufferView {
-  length: uintptr;
+  shifted_length: uintptr;
   external_pointer: ExternalPointer;
   base_pointer: ByteArray|Smi;
   bit_field: JSTypedArrayFlags;
@@ -69,6 +69,8 @@ extern class JSTypedArray extends JSArrayBufferView {
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
   @ifnot(TAGGED_SIZE_8_BYTES) optional_padding: void;
 }
+
+extern operator '.length' macro LoadJSTypedArrayLength(JSTypedArray): uintptr;
 
 @export
 macro IsVariableLengthTypedArray(array: JSTypedArray): bool {

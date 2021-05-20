@@ -340,13 +340,7 @@ void MemoryOptimizer::VisitLoadField(Node* node, AllocationState const* state) {
   // lowering, so we can proceed iterating the graph from the node uses.
   EnqueueUses(node, state);
 
-  // Node can be replaced under two cases:
-  //   1. V8_HEAP_SANDBOX_BOOL is enabled and loading an external pointer value.
-  //   2. V8_MAP_PACKING_BOOL is enabled.
-  DCHECK_IMPLIES(!V8_HEAP_SANDBOX_BOOL && !V8_MAP_PACKING_BOOL,
-                 reduction.replacement() == node);
-  if ((V8_HEAP_SANDBOX_BOOL || V8_MAP_PACKING_BOOL) &&
-      reduction.replacement() != node) {
+  if (reduction.replacement() != node) {
     ReplaceUsesAndKillNode(node, reduction.replacement());
   }
 }

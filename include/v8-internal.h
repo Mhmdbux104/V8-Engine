@@ -150,6 +150,8 @@ enum ExternalPointerTag : uint64_t {
 
 constexpr uint64_t kExternalPointerTagMask = 0xffff000000000000;
 
+constexpr size_t kArrayBufferCageSizeShift = 16;
+
 #ifdef V8_31BIT_SMIS_ON_64BIT_ARCH
 using PlatformSmiTagging = SmiTagging<kApiInt32Size>;
 #else

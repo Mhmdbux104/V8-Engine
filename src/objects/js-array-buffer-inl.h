@@ -228,15 +228,15 @@ void JSTypedArray::AllocateExternalPointerEntries(Isolate* isolate) {
 size_t JSTypedArray::length() const {
   DCHECK(!is_length_tracking());
   DCHECK(!is_backed_by_rab());
-  return ReadField<size_t>(kLengthOffset);
+  return ReadField<size_t>(kShiftedLengthOffset) >> kArrayBufferCageSizeShift;
 }
 
 size_t JSTypedArray::LengthUnchecked() const {
-  return ReadField<size_t>(kLengthOffset);
+  return ReadField<size_t>(kShiftedLengthOffset) >> kArrayBufferCageSizeShift;
 }
 
 void JSTypedArray::set_length(size_t value) {
-  WriteField<size_t>(kLengthOffset, value);
+  WriteField<size_t>(kShiftedLengthOffset, value << kArrayBufferCageSizeShift);
 }
 
 DEF_GETTER(JSTypedArray, external_pointer, Address) {
