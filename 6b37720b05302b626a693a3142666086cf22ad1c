@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97f3700_68e05c58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-20T06:30:43Z",
+      "side": 1,
+      "message": "A proposal for extending verbose testrunner progress reports, wdyt? ",
+      "revId": "6b37720b05302b626a693a3142666086cf22ad1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
