@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7551db_4d95615f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-20T16:05:16Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "31fa19be_ba69b890",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f78d6018_e17a3359",
@@ -274,6 +292,24 @@
       "side": 1,
       "message": "it can be done if we compute the flags differently.\n\n  template \u003ctypename... Rest\u003e\n  static constexpr CTypeInfo::Flags mergeFlags(CTypeInfo::Flags flags, Rest... rest) {\n    return CTypeInfo::Flags(uint8_t(flags) | uint8_t(mergeFlags(rest...)));\n  }\n\n  static constexpr CTypeInfo::Flags mergeFlags() {\n    return CTypeInfo::Flags(0);\n  }\n\n  static constexpr CTypeInfo Build() {\n    constexpr CTypeInfo::Flags kFlags \u003d mergeFlags(TypeInfoHelper\u003cT\u003e::Flags(), Flags...);\n\n    // Obviously not what we want, but changing this condition will make it compile / not compile\n    static_assert((uint8_t(kFlags) \u0026 1) !\u003d 0, \"\");\n\n    // Return the same type with the merged flags.\n    return CTypeInfo(TypeInfoHelper\u003cT\u003e::Type(), kFlags);\n  }",
       "parentUuid": "8a33de44_550606ae",
+      "revId": "63816658351235442039cfcfde9caf592599366a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c205a5_a7778ce9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-20T16:05:16Z",
+      "side": 1,
+      "message": "For now, I\u0027ve split the SequenceType as a separate enum class and left the rest of the flag values in Flags. This and Austin\u0027s suggestion made the code and the checking a more readable IMO.",
+      "parentUuid": "a69262e5_f3737bf7",
       "revId": "63816658351235442039cfcfde9caf592599366a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

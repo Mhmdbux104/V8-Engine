@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd42d2ba_6a454a1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-20T16:05:16Z",
+      "side": 1,
+      "message": "Thanks for the reviews! More checks are about to come if you like the current way the flags are defined, so PTAL, thanks!",
+      "revId": "163654bf2e723ce6a4d8082f558ab4c280b9ac08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

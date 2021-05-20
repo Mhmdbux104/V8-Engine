@@ -39,6 +39,30 @@
       },
       "revId": "4b13531c34cd4a5821b3a7d948fb0967ccf20525",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ca9ab46_e471e120",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-20T16:05:16Z",
+      "side": 1,
+      "message": "As discussed offline, BitField is currently in src/base/, but I\u0027m up for moving it to a place that is reachable by include/.",
+      "parentUuid": "f8df94f2_4723c164",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 47
+      },
+      "revId": "4b13531c34cd4a5821b3a7d948fb0967ccf20525",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
