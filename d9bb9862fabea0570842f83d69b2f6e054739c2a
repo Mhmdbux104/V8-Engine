@@ -301,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9743375e_3145cc93",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-05-20T15:38:02Z",
+      "side": 1,
+      "message": "Oh, good find. Well that\u0027s disappointing; I guess we\u0027re stuck calling std::string(\"...\") every time.",
+      "parentUuid": "d0dff07b_9b59df1a",
+      "revId": "d9bb9862fabea0570842f83d69b2f6e054739c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02f2011f_c59b350a",
         "filename": "src/torque/implementation-visitor.cc",
         "patchSetId": 7
