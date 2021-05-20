@@ -178,6 +178,35 @@
  * To be supported types:
  *  - arrays of C types
  *  - arrays of embedder types
+ *
+ *
+ * The API offers a limited support for function overloads:
+ *
+ * \code
+ *    void FastMethod2(int param, bool another_param);
+ *    void FastMethod3(int param, bool another_param, int third_param);
+ *
+ *    v8::CFunction fast_method2_c_func = MakeV8CFunction(FastMethod2);
+ *    v8::CFunction fast_method3_c_func =
+ *         MakeV8CFunction(FastCApiObjectFastMethod3);
+ *    const v8::CFunction fast_method_overloads[] = {fast_method2_c_func,
+ *                                                   fast_method3_c_func};
+ *    Local<v8::FunctionTemplate> method_template =
+ *        v8::FunctionTemplate::NewWithCFunctionOverloads(
+ *            isolate, SlowCallback, data, signature, length,
+ *            constructor_behavior, side_effect_type,
+ *            {fast_method_overloads, 2});
+ * \endcode
+ *
+ * In this example a single FunctionTemplate is associated to multiple C++
+ * functions. The overload resolution is currently only based on the number of
+ * arguments passed in a call. For example, if this method_template is
+ * registered with a wrapper JS object as described above, a call with two
+ * arguments:
+ *    obj.method(42, true);
+ * would call FastMethod2, while a call with three or more arguments:
+ *    obj.method(42, true, 11);
+ * would call FastMethod3.
  */
 
 #ifndef INCLUDE_V8_FAST_API_CALLS_H_
