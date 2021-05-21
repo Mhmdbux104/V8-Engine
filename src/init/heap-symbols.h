@@ -15,6 +15,7 @@
   V(_, calendars_string, "calendars")                               \
   V(_, cardinal_string, "cardinal")                                 \
   V(_, caseFirst_string, "caseFirst")                               \
+  V(_, ceiling_string, "ceiling")                                   \
   V(_, compare_string, "compare")                                   \
   V(_, collation_string, "collation")                               \
   V(_, collations_string, "collations")                             \
@@ -27,6 +28,7 @@
   V(_, dateTimeField_string, "dateTimeField")                       \
   V(_, day_string, "day")                                           \
   V(_, dayPeriod_string, "dayPeriod")                               \
+  V(_, down_string, "down")                                         \
   V(_, decimal_string, "decimal")                                   \
   V(_, direction_string, "direction")                               \
   V(_, endRange_string, "endRange")                                 \
@@ -39,6 +41,7 @@
   V(_, fallback_string, "fallback")                                 \
   V(_, first_string, "first")                                       \
   V(_, firstDay_string, "firstDay")                                 \
+  V(_, floor_string, "floor")                                       \
   V(_, format_string, "format")                                     \
   V(_, fraction_string, "fraction")                                 \
   V(_, fractionalSecond_string, "fractionalSecond")                 \
@@ -51,6 +54,9 @@
   V(_, h12_string, "h12")                                           \
   V(_, h23_string, "h23")                                           \
   V(_, h24_string, "h24")                                           \
+  V(_, halfDown_string, "halfDown")                                 \
+  V(_, halfEven_string, "halfEven")                                 \
+  V(_, halfUp_string, "halfUp")                                     \
   V(_, hour_string, "hour")                                         \
   V(_, hour12_string, "hour12")                                     \
   V(_, hourCycle_string, "hourCycle")                               \
@@ -71,6 +77,7 @@
   V(_, ltr_string, "ltr")                                           \
   V(_, maximumFractionDigits_string, "maximumFractionDigits")       \
   V(_, maximumSignificantDigits_string, "maximumSignificantDigits") \
+  V(_, min2_string, "min2")                                         \
   V(_, minimalDays_string, "minimalDays")                           \
   V(_, minimumFractionDigits_string, "minimumFractionDigits")       \
   V(_, minimumIntegerDigits_string, "minimumIntegerDigits")         \
@@ -94,6 +101,7 @@
   V(_, region_string, "region")                                     \
   V(_, relatedYear_string, "relatedYear")                           \
   V(_, rtl_string, "rtl")                                           \
+  V(_, roundingMode_string, "roundingMode")                         \
   V(_, scientific_string, "scientific")                             \
   V(_, second_string, "second")                                     \
   V(_, segment_string, "segment")                                   \
@@ -115,6 +123,7 @@
   V(_, timeZoneName_string, "timeZoneName")                         \
   V(_, type_string, "type")                                         \
   V(_, unknown_string, "unknown")                                   \
+  V(_, up_string, "up")                                             \
   V(_, upper_string, "upper")                                       \
   V(_, usage_string, "usage")                                       \
   V(_, useGrouping_string, "useGrouping")                           \
