@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b19638_9cf07373",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-21T12:13:33Z",
+      "side": 1,
+      "message": "Agreed! Additionally to going manually through the recent flakes I also wrote this helper CL now (https://crrev.com/c/2910791 - hacky, not going to land like this) to check for allocation numbers and sizes and see to which degree the output aligns with the flakes we see.\n\nIt mostly does. I added a couple of more entries just based on this output: http://shortn/_Hq6gcOT2Tj",
+      "parentUuid": "49993123_be3cd717",
+      "revId": "07c1e2a0b6104ed11498bf4023500355672bdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f309589_db713cb8",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-05-21T10:56:42Z",
       "side": 1,
       "message": "nit: maybe we cab have a test case for this?",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "07c1e2a0b6104ed11498bf4023500355672bdffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "246d5d86_49f547be",
+        "filename": "tools/testrunner/testproc/sequence.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-21T12:13:33Z",
+      "side": 1,
+      "message": "Added a unit tests.",
+      "parentUuid": "8f309589_db713cb8",
       "range": {
         "startLine": 26,
         "startChar": 4,
