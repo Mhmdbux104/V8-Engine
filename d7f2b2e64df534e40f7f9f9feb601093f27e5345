@@ -37,6 +37,108 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c07e855_6f3521f0",
+        "filename": "src/baseline/baseline-batch-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "Afaiu, given that you\u0027re passing in a function to compile here in a Handle\u003c\u003e that keeps it alive strongly this can\u0027t fail. If you are going to compile it would make sense to pass function into CompileBatch instead of pushing it on the compilation queue imho to avoid unnecessary overhead.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c51bd99_f62fd815",
+        "filename": "src/baseline/baseline-batch-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "There\u0027s no need to count if we take a JSFunction in and will at least compile that one. Just return void instead.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295c53a7_e9fc88a9",
+        "filename": "src/baseline/baseline-batch-compilation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "I think it would be better to use a global handle to a WeakFixedArray instead. That way you could drop the WeakHandle changes again too.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfc3e527_dc4e2c67",
+        "filename": "src/baseline/baseline-osr-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "DCHECK_EQ(kCompileImmediate, compilation_mode);\n\nImho it would make sense to switch over the compilation_mode here instead. That would immediately fail compilation if a new mode is added, rather than relying on a failing test.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8e3928_916489ad",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "it would make sense to add\n if (!FLAG_sparkplug) return false;\n\nas the first line of this function imho.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778bdc7d_614d62ca",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-05-21T10:23:06Z",
+      "side": 1,
+      "message": "BaselineBatchCompiler in line with compiler_dispatcher etc?",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a52acde_aabb229e",
         "filename": "src/handles/global-handles-inl.h",
         "patchSetId": 7
