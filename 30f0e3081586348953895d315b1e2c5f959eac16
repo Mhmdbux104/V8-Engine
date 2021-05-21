@@ -33,6 +33,24 @@
       "message": "Please do assertUnoptimized(foo) here. This is critical because the generated code is no longer correct.",
       "revId": "30f0e3081586348953895d315b1e2c5f959eac16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7385e384_317e4f96",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread-3.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-21T08:55:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0928aa5f_4a761f0d",
+      "revId": "30f0e3081586348953895d315b1e2c5f959eac16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
