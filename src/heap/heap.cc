@@ -3260,6 +3260,9 @@ void Heap::OnMoveEvent(HeapObject target, HeapObject source,
     }
   } else if (FLAG_fuzzer_gc_analysis) {
     ++allocations_count_;
+  } else if (FLAG_print_allocation_size) {
+    ++allocations_count_;
+    allocations_size_ += size_in_bytes;
   }
 }
 
@@ -5544,6 +5547,10 @@ void Heap::PrintAllocationsHash() {
   PrintF("\n### Allocations = %u, hash = 0x%08x\n", allocations_count(), hash);
 }
 
+void Heap::PrintAllocationsSize() {
+  PrintF("\n### Allocations = %u, size = %lu\n", allocations_count(), allocations_size());
+}
+
 void Heap::PrintMaxMarkingLimitReached() {
   PrintF("\n### Maximum marking limit reached = %.02lf\n",
          max_marking_limit_reached_);
@@ -5715,6 +5722,10 @@ void Heap::TearDown() {
     if (FLAG_stress_scavenge > 0) {
       PrintMaxNewSpaceSizeReached();
     }
+  }
+
+  if (FLAG_print_allocation_size) {
+    PrintAllocationsSize();
   }
 
   if (new_space()) {

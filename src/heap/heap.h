@@ -621,6 +621,9 @@ class Heap {
   // Number of "runtime allocations" done so far.
   uint32_t allocations_count() { return allocations_count_; }
 
+  // Size of "runtime allocations" in bytes.
+  unsigned long allocations_size() { return allocations_size_; }
+
   // Print short heap statistics.
   void PrintShortHeapStatistics();
 
@@ -1835,6 +1838,7 @@ class Heap {
   inline void UpdateAllocationsHash(HeapObject object);
   inline void UpdateAllocationsHash(uint32_t value);
   void PrintAllocationsHash();
+  void PrintAllocationsSize();
 
   void PrintMaxMarkingLimitReached();
   void PrintMaxNewSpaceSizeReached();
@@ -2200,6 +2204,9 @@ class Heap {
 
   // How many "runtime allocations" happened.
   uint32_t allocations_count_ = 0;
+
+  // Size of "runtime allocations" in bytes.
+  unsigned long allocations_size_ = 0;
 
   // Running hash over allocations performed.
   uint32_t raw_allocations_hash_ = 0;
