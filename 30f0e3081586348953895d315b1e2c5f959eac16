@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4a08713_88bd3b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-21T07:04:09Z",
+      "side": 1,
+      "message": "lgtm after the comment is addressed. Thanks!",
+      "revId": "30f0e3081586348953895d315b1e2c5f959eac16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0928aa5f_4a761f0d",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread-3.js",
+        "patchSetId": 29
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-21T07:04:09Z",
+      "side": 1,
+      "message": "Please do assertUnoptimized(foo) here. This is critical because the generated code is no longer correct.",
+      "revId": "30f0e3081586348953895d315b1e2c5f959eac16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
