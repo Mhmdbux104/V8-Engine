@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a49b2318_cdbd0e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-21T10:29:58Z",
+      "side": 1,
+      "message": "Thanks for the comments!\n\nAs discussed offline with Camillo, I\u0027ll also add cctests to this CL and as a follow-up work will split the interface into public and internal parts. The enums and the Flags struct will be part of the public interface, while internally we\u0027ll represent them as a BitField.",
+      "revId": "60299429de7c3dc16adfa6d11b3a4b6985c8a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
