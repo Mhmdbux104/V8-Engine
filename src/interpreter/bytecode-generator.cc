@@ -4,6 +4,13 @@
 
 #include "src/interpreter/bytecode-generator.h"
 
+#include <algorithm>
+#include <climits>
+#include <iostream>
+#include <unordered_set>
+#include <utility>
+#include <vector>
+
 #include "src/api/api-inl.h"
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
@@ -1792,54 +1799,143 @@ void BytecodeGenerator::VisitWithStatement(WithStatement* stmt) {
   VisitInScope(stmt->statement(), stmt->scope());
 }
 
+// kind of misleading, gets the smi but makes into an integer
+static inline int ReduceToSmi(Expression* expr) {
+  return static_cast<Literal*>(expr)->AsSmiLiteral().value();
+}
+
+static inline bool IsSmi(Expression* expr) { return expr->IsSmiLiteral(); }
+
+static inline bool IsSpreadAcceptable(int spread, int ncases) {
+  return (spread / ncases) < 3;
+}
+
+static const int DEFAULT_NOT_FOUND = -1;
+
+static bool IsSwitchOptimizable(SwitchStatement* stmt,
+                                std::unordered_set<int>* covered_cases,
+                                int* min_case, int* max_case,
+                                int* default_case) {
+  ZonePtrList<CaseClause>* cases = stmt->cases();
+
+  // check spread
+  *min_case = INT_MAX;
+  *max_case = INT_MIN;
+
+  for (int i = 0; i < cases->length(); ++i) {
+    if (cases->at(i)->is_default()) {
+      *default_case = i;
+      continue;
+    }
+
+    if (IsSmi(cases->at(i)->label())) {
+      int value = ReduceToSmi(cases->at(i)->label());
+      covered_cases->insert(value);
+
+      *min_case = std::min(*min_case, value);
+      *max_case = std::max(*max_case, value);
+    }
+  }
+
+  return covered_cases->size() >= 5 &&
+         IsSpreadAcceptable(*max_case - *min_case, cases->length());
+}
+
 void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   // We need this scope because we visit for register values. We have to
   // maintain a execution result scope where registers can be allocated.
   ZonePtrList<CaseClause>* clauses = stmt->cases();
-  SwitchBuilder switch_builder(builder(), block_coverage_builder_, stmt,
-                               clauses->length());
-  ControlScopeForBreakable scope(this, stmt, &switch_builder);
-  int default_index = -1;
 
+  std::unordered_set<int> covered_cases;
+  int default_case = DEFAULT_NOT_FOUND;
+  int min_case, max_case;
+
+  bool use_jump_table = IsSwitchOptimizable(stmt, &covered_cases, &min_case,
+                                            &max_case, &default_case);
+  BytecodeJumpTable* jump_table =
+      use_jump_table
+          ? builder()->AllocateJumpTable(max_case - min_case + 1, min_case)
+          : nullptr;
+
+  SwitchBuilder switch_builder(builder(), block_coverage_builder_, stmt,
+                               clauses->length(), jump_table);
+  ControlScopeForBreakable scope(this, stmt, &switch_builder);
   builder()->SetStatementPosition(stmt);
 
-  // Keep the switch value in a register until a case matches.
-  Register tag = VisitForRegisterValue(stmt->tag());
-  FeedbackSlot slot = clauses->length() > 0
-                          ? feedback_spec()->AddCompareICSlot()
-                          : FeedbackSlot::Invalid();
+  bool use_jumps = !use_jump_table ||
+                   static_cast<int>(covered_cases.size() +
+                                    (default_case != DEFAULT_NOT_FOUND)) !=
+                       clauses->length();
 
-  // Iterate over all cases and create nodes for label comparison.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
+  // if at all we are using jump table, do it first.
 
-    // The default is not a test, remember index.
-    if (clause->is_default()) {
-      default_index = i;
-      continue;
-    }
+  Register tag_holder;
+  FeedbackSlot slot;
 
-    // Perform label comparison as if via '===' with tag.
-    VisitForAccumulatorValue(clause->label());
-    builder()->CompareOperation(Token::Value::EQ_STRICT, tag,
-                                feedback_index(slot));
-    switch_builder.Case(ToBooleanMode::kAlreadyBoolean, i);
-  }
-
-  if (default_index >= 0) {
-    // Emit default jump if there is a default case.
-    switch_builder.DefaultAt(default_index);
+  if (use_jump_table) {
+    VisitForAccumulatorValue(stmt->tag());
   } else {
-    // Otherwise if we have reached here none of the cases matched, so jump to
-    // the end.
-    switch_builder.Break();
+    tag_holder = VisitForRegisterValue(stmt->tag());
+  }
+  if (use_jumps) {
+    if (use_jump_table) {
+      tag_holder = register_allocator()->NewRegister();
+    }
+    slot = clauses->length() > 0 ? feedback_spec()->AddCompareICSlot()
+                                 : FeedbackSlot::Invalid();
+    if (use_jump_table) {
+      builder()->StoreAccumulatorInRegister(tag_holder);
+    }
+  }
+  if (use_jump_table) {
+    builder()->SwitchOnSmiNoFeedback(jump_table);
   }
 
-  // Iterate over all cases and create the case bodies.
-  for (int i = 0; i < clauses->length(); i++) {
-    CaseClause* clause = clauses->at(i);
-    switch_builder.SetCaseTarget(i, clause);
-    VisitStatements(clause->statements());
+  // avoid for common case- if its a switch with smi's ALL the cases are smi's.
+  if (use_jumps) {
+    for (int i = 0; i < clauses->length(); ++i) {
+      CaseClause* clause = clauses->at(i);
+      if (!clause->is_default() &&
+          (!use_jump_table || !IsSmi(clause->label()))) {
+        // Perform label comparison as if via '===' with tag.
+        VisitForAccumulatorValue(clause->label());
+        builder()->CompareOperation(Token::Value::EQ_STRICT, tag_holder,
+                                    feedback_index(slot));
+        switch_builder.MarkUnoptimizedCase(ToBooleanMode::kAlreadyBoolean, i);
+      }
+    }
+  }
+
+  if (default_case == DEFAULT_NOT_FOUND) {
+    switch_builder.Break();
+  } else {
+    switch_builder.JumpToDefault();
+  }
+
+  for (int i = 0; i < clauses->length(); ++i) {
+    if (i != default_case) {
+      switch_builder.SetCaseTarget(
+          i, clauses->at(i), use_jump_table && IsSmi(clauses->at(i)->label()));
+    } else {
+      // guaranteed to occur only once
+      if (use_jump_table) {
+        for (int j = min_case; j <= max_case; ++j) {
+          if (covered_cases.find(j) == covered_cases.end()) {
+            switch_builder.SetCaseTarget(j, nullptr, true);
+          }
+        }
+      }
+      switch_builder.BindDefault(clauses->at(i));
+    }
+    VisitStatements(clauses->at(i)->statements());
+  }
+
+  if (use_jump_table && default_case == DEFAULT_NOT_FOUND) {
+    for (int j = min_case; j <= max_case; ++j) {
+      if (covered_cases.find(j) == covered_cases.end()) {
+        switch_builder.SetCaseTarget(j, nullptr, true);
+      }
+    }
   }
 }
 
