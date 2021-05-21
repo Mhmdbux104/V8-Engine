@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ebfce1_31268176",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-21T12:41:00Z",
+      "side": 1,
+      "message": "Oops, thanks!",
+      "parentUuid": "0f760edf_c9b6fef4",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 22
+      },
+      "revId": "60299429de7c3dc16adfa6d11b3a4b6985c8a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3876feae_04c194f6",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07ce320d_bb14175c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-21T12:41:00Z",
+      "side": 1,
+      "message": "I already added one more (complex) condition below this, so I\u0027d rather keep the current structure, as it will make adding more conditions (which is anticipated) easier.",
+      "parentUuid": "3876feae_04c194f6",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 16
+      },
+      "revId": "60299429de7c3dc16adfa6d11b3a4b6985c8a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43d797d2_8ff96d21",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 8
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-21T12:10:22Z",
       "side": 1,
       "message": "maybe STATIC_ASSERT_IMPLIES to be more in sync with the DCHECK_IMPLIES and friends?",
+      "range": {
+        "startLine": 534,
+        "startChar": 8,
+        "endLine": 534,
+        "endChar": 24
+      },
+      "revId": "60299429de7c3dc16adfa6d11b3a4b6985c8a3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c05ff3_4a78ebb6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-21T12:41:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43d797d2_8ff96d21",
       "range": {
         "startLine": 534,
         "startChar": 8,

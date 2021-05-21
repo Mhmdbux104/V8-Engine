@@ -99,6 +99,24 @@
       "parentUuid": "609f3b82_10331429",
       "revId": "e54f8a59a678d0a2c578d91ef30d046be23813f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d9b71f_f6a15fe2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-21T12:41:00Z",
+      "side": 1,
+      "message": "Good point, I didn\u0027t think of that initially, but I\u0027ve added it now.",
+      "parentUuid": "abd5c5c4_2bdd59ae",
+      "revId": "e54f8a59a678d0a2c578d91ef30d046be23813f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
