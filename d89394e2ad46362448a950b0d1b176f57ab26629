@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "475cf1e1_f23f8bab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T08:30:38Z",
+      "side": 1,
+      "message": "lgtm with +1 to Simon\u0027s comment.",
+      "revId": "d89394e2ad46362448a950b0d1b176f57ab26629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9312d5c_b8f4db4f",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-05-21T05:39:35Z",
       "side": 1,
       "message": "Would it make sense to move this code into a \"CreateDebugEvaluateScope\", instead of morphing an existing ScopeInfo? (as a follow-up cleanup)",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 5
+      },
+      "revId": "d89394e2ad46362448a950b0d1b176f57ab26629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b916c7a_61600879",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T08:30:38Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c9312d5c_b8f4db4f",
       "range": {
         "startLine": 257,
         "startChar": 0,
