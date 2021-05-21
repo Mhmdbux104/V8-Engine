@@ -33,6 +33,24 @@
       "message": "After I fixed d8 to return global proxy instead of global object this throws. I think that is the expected behaviour right since the global is detached?",
       "revId": "8d87221e594123571b57ea0169b867cd48d34166",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0de9a0_9d2e2585",
+        "filename": "test/mjsunit/regress/regress-crbug-1197053.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-21T17:14:11Z",
+      "side": 1,
+      "message": "I agree.",
+      "parentUuid": "ca9f96db_863ae5a2",
+      "revId": "8d87221e594123571b57ea0169b867cd48d34166",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
