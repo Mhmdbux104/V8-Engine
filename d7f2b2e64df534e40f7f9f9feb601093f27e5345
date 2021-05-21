@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f839f65_f0566390",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-21T09:40:45Z",
+      "side": 1,
+      "message": "(Only checking global-handles parts :))",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a52acde_aabb229e",
+        "filename": "src/handles/global-handles-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-21T09:40:45Z",
+      "side": 1,
+      "message": "Creation and destruction are relatively slow operations, can we move them to the .cc file?",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb8127d_77b36085",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-21T09:40:45Z",
+      "side": 1,
+      "message": "We already have v8::Global on the public API that serves as weak handle. I guess that\u0027s to cumbersome to use because of handle conversion and missing MaybeLocal API?\n\nI am fine with adding an abstraction here as I guess it can be useful to have a type that directly indicates that a handle is weak. (I played with the idea of introducing something like v8::WeakGlobal as well for quite some time now.)",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 375,
+        "endChar": 16
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc612b3_05ca2424",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-21T09:40:45Z",
+      "side": 1,
+      "message": "nit: inline to indicate where the definition can be found.",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 13
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
