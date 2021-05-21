@@ -16,6 +16,57 @@
       "message": "PTAL",
       "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05aa49be_ad9ad1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-21T16:36:24Z",
+      "side": 1,
+      "message": "FYI, in the epic benchmark this change effects about 10% of all memory accesses.",
+      "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a46c79_fd44bb42",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-21T16:36:24Z",
+      "side": 1,
+      "message": "Is this DCHECK not just a side effect of trap handlers being only supported so far on x64 and arm64? Why should there be an implication from UnalignedLoadSupported() to kTrapHandler?",
+      "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e150eee_41abc5e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4185,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-05-21T16:36:24Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
