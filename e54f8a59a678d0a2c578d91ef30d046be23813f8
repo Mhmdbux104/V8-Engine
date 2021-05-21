@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530bec21_4f0bde59",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-21T09:34:33Z",
+      "side": 1,
+      "message": "same number",
+      "range": {
+        "startLine": 343,
+        "startChar": 7,
+        "endLine": 343,
+        "endChar": 13
+      },
+      "revId": "e54f8a59a678d0a2c578d91ef30d046be23813f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93039a25_d5b82270",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-21T09:34:33Z",
+      "side": 1,
+      "message": "From the loop above we already know that the two sequence types are distinct.",
+      "revId": "e54f8a59a678d0a2c578d91ef30d046be23813f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
