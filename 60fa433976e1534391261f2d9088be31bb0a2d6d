@@ -1,0 +1,533 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e4d7f3_343d8286",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "oh cool, is this where the threshold came from?",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df41bc2a_346c92a0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "good point -- maybe ReduceToSmiValue? I would also be fine just inlining these two methods, they don\u0027t add much to readability here.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 3,
+        "endLine": 1802,
+        "endChar": 61
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2b5ecf_f7ef803a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: this can be expr-\u003eAsLiteral()-\u003eAsSmiLiteral() (we use this pattern elsewhere, it\u0027s a bit weird I know)",
+      "range": {
+        "startLine": 1804,
+        "startChar": 9,
+        "endLine": 1804,
+        "endChar": 36
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b533e4b4_a77c6928",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: we prefer anonymous namespaces over methods being marked \"static\"",
+      "range": {
+        "startLine": 1809,
+        "startChar": 0,
+        "endLine": 1809,
+        "endChar": 6
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f988f51a_c92e8ac2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "I think `spread \u003c 3 * ncases` might be better for both rounding an the negligible performance improvement.",
+      "range": {
+        "startLine": 1810,
+        "startChar": 27,
+        "endLine": 1810,
+        "endChar": 28
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "322542c3_ed2398a0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: the naming convention for constants is kDefaultNotFound",
+      "range": {
+        "startLine": 1813,
+        "startChar": 17,
+        "endLine": 1813,
+        "endChar": 34
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935364b4_f2f2a215",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: put these outputs in a single output struct rather than having four separate pointers. Then, optionally, DEFAULT_NOT_FOUND can be a static on that struct",
+      "range": {
+        "startLine": 1817,
+        "startChar": 32,
+        "endLine": 1818,
+        "endChar": 49
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44f24b2_08ffc238",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "this check is slightly too strict, because it excludes -0. Note also that -0 \u003d\u003d\u003d 0, so up to you how you want to deal with that, since it\u0027s valid for a switch to have both `case 0` and `case -0`, and whichever is first will match both 0 and -0.\n\nSpeaking of which, could you add a test for a couple of combinations of switch, 0 and -0?",
+      "range": {
+        "startLine": 1831,
+        "startChar": 8,
+        "endLine": 1831,
+        "endChar": 13
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f5a56f_8f47e242",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "you need to early break if IsSmi is false, because of cases like:\n\n    var x \u003d 3;\n    var y \u003d 3;\n\n    switch(x) {\n        case y: print(\"case y\"); break;\n        case 3: print(\"case 3\"); break;\n    }\n\nor \n\n    switch(x) {\n        case function_with_side_effects(): break;\n        case 3: print(\"case 3\"); break;\n    }\n\nYou can still do the jump table for any Smi literal cases that precede non Smi cases though; you could also consider not breaking early for case values that are known to a) not match early, and b) not have side effects, e.g. heap numbers and strings.",
+      "range": {
+        "startLine": 1837,
+        "startChar": 4,
+        "endLine": 1837,
+        "endChar": 5
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce2dab1_d2b8c654",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "could you add a bit of documentation explaining this optimization? A block comment with and example switch with both Smi and non-Smi cases, and example emitted bytecode (or at least, some pseudo-bytecode).",
+      "range": {
+        "startLine": 1853,
+        "startChar": 7,
+        "endLine": 1853,
+        "endChar": 21
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12cbde3_033de7ed",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "code-style nit:\n\n    BytecodeJumpTable* jump_table \u003d nullptr;\n    if (IsSwitchOptimizable(stmt, \u0026covered_cases, \u0026min_case,\n                                                \u0026max_case, \u0026default_case)) {\n       jump_table \u003d ...Allocate...\n    }\n\n    //optionally, or just inline this check\n    bool use_jump_table \u003d jump_table !\u003d\u003d nullptr;",
+      "range": {
+        "startLine": 1855,
+        "startChar": 21,
+        "endLine": 1855,
+        "endChar": 31
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a288d63_21f7bfef",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "I think with the changes below, this can be added to just before `if (use_jumps) {` -- it\u0027s still good to keep it on a separate variable though, though you may want to reconsider the naming or add a small explanation comment.",
+      "range": {
+        "startLine": 1865,
+        "startChar": 7,
+        "endLine": 1865,
+        "endChar": 16
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2196765_07372ca3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "You don\u0027t strictly need this here -- SwitchOnSmiNoFeedback preserves the accumulator value, so you can simply unconditionally VisitForAccumulatorValue, and do\n\n    Register tag \u003d register_allocator()-\u003eNewRegister();\n    builder()-\u003eStoreAccumulatorInRegister(tag);\n\nin the use_jumps fallthrough path.",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 52
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b540d77_53ac0775",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "this is necessarily true when use_jumps is true, right?",
+      "range": {
+        "startLine": 1884,
+        "startChar": 11,
+        "endLine": 1884,
+        "endChar": 32
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00ea44f_66158911",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "extract to method on switch_builder",
+      "range": {
+        "startLine": 1890,
+        "startChar": 0,
+        "endLine": 1892,
+        "endChar": 3
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f70b8c_6e2ada81",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "please extract to helper, since this is duplicated with below. Also, given the `case y:;case 3:` example above, you\u0027ll also probably need a way to differentiate Smis before and after the first dynamically calculated value.",
+      "range": {
+        "startLine": 1899,
+        "startChar": 11,
+        "endLine": 1899,
+        "endChar": 54
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ff1850_a43581f2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "maybe rename to smth like JumpToCaseIfTrue",
+      "range": {
+        "startLine": 1904,
+        "startChar": 23,
+        "endLine": 1904,
+        "endChar": 42
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee94b34c_7780879f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "maybe split this into two methods, switch_builder.SetCaseTargetForJumpTable and switch_builder.SetCaseTargetForCompareJump. Could be clearer to rename them too, to something like switch_builder.BindCaseTarget",
+      "range": {
+        "startLine": 1917,
+        "startChar": 21,
+        "endLine": 1917,
+        "endChar": 34
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc991b33_f0442260",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: add this as a helper to switch_builder, something like `BindJumpTableHoles(covered_cases)` or similar.",
+      "range": {
+        "startLine": 1922,
+        "startChar": 0,
+        "endLine": 1926,
+        "endChar": 9
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b79b5e_58fd5904",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "this, and the equivalent loop in the default case, need to jump to the use_jumps comparisons, else you\u0027ll miss cases like\n\n    var x \u003d 3;\n    var y \u003d 4;\n    switch(x) {\n        case 3: print(\"case 3\"); break;\n        case y: print(\"case y\"); break;\n    }\n\nyou could keep these loops where they are in the non-use_jumps case though, to save a jump",
+      "range": {
+        "startLine": 1936,
+        "startChar": 8,
+        "endLine": 1936,
+        "endChar": 55
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024ac797_0cf79c25",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "this is overallocating quite a bit. It should probably be \"number of uncovered cases\" or similar? You may want to use your use_jump calculation for this.",
+      "range": {
+        "startLine": 154,
+        "startChar": 48,
+        "endLine": 154,
+        "endChar": 63
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cebe66_e246859d",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "nit: initialize in above initializer list, use a fuller variable name (e.g. jump_table) and add a _ suffix for class members\n\ni.e. make this:\n\n    ...\n    default_(builder-\u003ezone()),\n    jump_table_(jump_table) {\n    ...",
+      "range": {
+        "startLine": 159,
+        "startChar": 10,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8110894_a0ffc28d",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "Please rename this to TryTaggedToInt32AsIntPtr or similar -- IntPtrT is a specific type that is equivalent to C++\u0027s intptr_t, i.e. int32_t on 32-bit and int64_t on 64-bit.",
+      "range": {
+        "startLine": 2238,
+        "startChar": 30,
+        "endLine": 2238,
+        "endChar": 49
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

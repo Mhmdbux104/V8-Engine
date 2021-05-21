@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79aa0e90_9d8a60e6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "3 sounds like a perfectly reasonable default. Flag means global flag, yeah, see flag-definitions.h",
+      "parentUuid": "4ddbb47d_93e09765",
+      "range": {
+        "startLine": 1829,
+        "startChar": 29,
+        "endLine": 1829,
+        "endChar": 30
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "70fe542b_7e8b526b",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 2
@@ -372,6 +396,30 @@
       "side": 1,
       "message": "I\u0027m not sure about this, but wouldn\u0027t fall-through behavior force emitting in order?",
       "parentUuid": "4d8afbb0_cac812af",
+      "range": {
+        "startLine": 1907,
+        "startChar": 19,
+        "endLine": 1907,
+        "endChar": 32
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad218b2_b6e82a32",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1907,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-21T10:08:02Z",
+      "side": 1,
+      "message": "you\u0027re very correct, and I forgot to remove this comment :)",
+      "parentUuid": "b2e96ac5_b7c0b2e8",
       "range": {
         "startLine": 1907,
         "startChar": 19,
