@@ -521,8 +521,9 @@ void InstructionSelector::VisitStore(Node* node) {
     InstructionOperand value_operand =
         g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseRegister(value);
     inputs[input_count++] = value_operand;
+    InstructionOperand temps[] = {g.TempRegister()};
     Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count,
-         inputs);
+         inputs, arraysize(temps), temps);
   }
 }
 
@@ -542,7 +543,9 @@ void InstructionSelector::VisitProtectedStore(Node* node) {
   InstructionOperand value_operand =
       g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseRegister(value);
   inputs[input_count++] = value_operand;
-  Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count, inputs);
+  InstructionOperand temps[] = {g.TempRegister()};
+  Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count, inputs,
+       arraysize(temps), temps);
 }
 
 // Architecture supports unaligned access, therefore VisitLoad is used instead

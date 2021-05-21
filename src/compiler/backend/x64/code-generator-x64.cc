@@ -2131,6 +2131,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         __ StoreTaggedField(operand, i.InputImmediate(index));
       } else {
         __ StoreTaggedField(operand, i.InputRegister(index));
+        __ leaq(i.TempRegister(0), operand);
       }
       break;
     }
