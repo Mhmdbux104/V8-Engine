@@ -117,12 +117,24 @@ extern class WasmTypeInfo extends Foreign {
   instance_size: Smi;
 }
 
-@generateCppClass
-extern class WasmStruct extends HeapObject {
+// WasmObject corresponds to data ref types which are WasmStruct and WasmArray
+// and optionally some other internal V8 types.
+// TODO(ishell): consider splitting JSReceiver into JSReceiver and
+// JSReceiverWithPropertiesBackingStore if we ever need to introduce internal
+// data ref types. Otherwise these types will get unnecessary properties backing
+// store field.
+@abstract
+extern class WasmObject extends JSReceiver {
 }
 
 @generateCppClass
-extern class WasmArray extends HeapObject {
+@highestInstanceTypeWithinParentClassRange
+extern class WasmStruct extends WasmObject {
+}
+
+@generateCppClass
+@lowestInstanceTypeWithinParentClassRange
+extern class WasmArray extends WasmObject {
   length: uint32;
 
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;

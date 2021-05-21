@@ -423,20 +423,12 @@ class WasmGraphAssembler : public GraphAssembler {
   Node* IsDataRefMap(Node* map) {
     Node* instance_type = LoadInstanceType(map);
     // We're going to test a range of instance types with a single unsigned
-    // comparison. Statically assert that this is safe, i.e. that there are
-    // no instance types between array and struct types that might possibly
-    // occur (i.e. internal types are OK, types of Wasm objects are not).
-    // At the time of this writing:
-    // WASM_ARRAY_TYPE = 184
-    // WASM_STRUCT_TYPE = 185
-    // The specific values don't matter; the relative order does.
-    static_assert(
-        WASM_STRUCT_TYPE == static_cast<InstanceType>(WASM_ARRAY_TYPE + 1),
-        "Relying on specific InstanceType values here");
+    // comparison.
     Node* comparison_value =
-        Int32Sub(instance_type, Int32Constant(WASM_ARRAY_TYPE));
+        Int32Sub(instance_type, Int32Constant(FIRST_WASM_OBJECT_TYPE));
     return Uint32LessThanOrEqual(
-        comparison_value, Int32Constant(WASM_STRUCT_TYPE - WASM_ARRAY_TYPE));
+        comparison_value,
+        Int32Constant(LAST_WASM_OBJECT_TYPE - FIRST_WASM_OBJECT_TYPE));
   }
 
   // Generic HeapObject helpers.
@@ -5538,16 +5530,11 @@ Node* WasmGraphBuilder::StructNewWithRtt(uint32_t struct_index,
   for (uint32_t i = 0; i < type->field_count(); i++) {
     gasm_->StoreStructField(s, type, i, fields[i]);
   }
-  if (type->field_count() == 0) {
-    static_assert(Heap::kMinObjectSizeInTaggedWords == 2 &&
-                      WasmStruct::kHeaderSize == kTaggedSize,
-                  "empty structs need exactly one padding field");
-    wasm::ValueType fake_type = wasm::kWasmAnyRef;
-    Node* padding_offset = gasm_->IntPtrConstant(
-        wasm::ObjectAccess::ToTagged(WasmStruct::kHeaderSize));
-    gasm_->StoreToObject(ObjectAccessForGCStores(fake_type), s, padding_offset,
-                         RefNull());
-  }
+  // If this assert fails, then initialization of padding field might be
+  // necessary.
+  static_assert(Heap::kMinObjectSizeInTaggedWords == 2 &&
+                    WasmStruct::kHeaderSize == 2 * kTaggedSize,
+                "empty structs might require initialization of padding field");
   return s;
 }
 
@@ -6254,6 +6241,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   // through JavaScript, where they show up as opaque boxes. This will disappear
   // once we have a proper WasmGC <-> JS interaction story.
   Node* BuildAllocateObjectWrapper(Node* input) {
+    if (FLAG_wasm_gc_js_interop) return input;
     return gasm_->CallBuiltin(
         Builtins::kWasmAllocateObjectWrapper, Operator::kEliminatable, input,
         LOAD_INSTANCE_FIELD(NativeContext, MachineType::TaggedPointer()));
@@ -6264,6 +6252,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   // {wasm_wrapped_object_symbol} in {input}, or {input} itself if the property
   // is not found.
   Node* BuildUnpackObjectWrapper(Node* input) {
+    if (FLAG_wasm_gc_js_interop) return input;
     Node* obj = gasm_->CallBuiltin(
         Builtins::kWasmGetOwnProperty, Operator::kEliminatable, input,
         LOAD_ROOT(wasm_wrapped_object_symbol, wasm_wrapped_object_symbol),
