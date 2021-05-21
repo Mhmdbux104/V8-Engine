@@ -920,6 +920,15 @@ class ModuleDecoderImpl : public Decoder {
                 ? consume_element_expr()
                 : WasmInitExpr::RefFuncConst(consume_element_func_index());
         if (failed()) return;
+        if (init.kind() == WasmInitExpr::kRefNullConst &&
+            !IsSubtypeOf(TypeOf(init), segment.type, module_.get())) {
+          errorf(pc_,
+                 "Invalid type in the init expression. A ref.null of type '%s' "
+                 "is expected, but the actual type is '%s'.",
+                 segment.type.heap_type().name().c_str(),
+                 HeapType(init.immediate().heap_type).name().c_str());
+          return;
+        }
         segment.entries.push_back(std::move(init));
       }
       module_->elem_segments.push_back(std::move(segment));
