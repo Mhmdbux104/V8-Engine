@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5322f9_e7c542e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-21T07:12:12Z",
+      "side": 1,
+      "message": "Hey Clemens, can you please take a look at my huge change to src/base/flags.h and LGTM it, thanks!",
+      "revId": "1bdcf0f9f9669db8357a4b9c9cfa51351f63285f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
