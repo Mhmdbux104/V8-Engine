@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "420a4906_3986f78e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-21T18:12:58Z",
+      "side": 1,
+      "message": "Clemens, could you please take a look? Also: since this potentially changes the security properties (the code space is writable for longer stretches of time than before), should we somehow measure/evaluate this as a \"security regression\" as well?",
+      "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
