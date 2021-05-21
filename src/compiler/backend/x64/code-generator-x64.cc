@@ -2130,6 +2130,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       if (HasImmediateInput(instr, index)) {
         __ StoreTaggedField(operand, i.InputImmediate(index));
       } else {
+        __ leaq(i.TempRegister(0), operand);
         __ StoreTaggedField(operand, i.InputRegister(index));
       }
       break;
