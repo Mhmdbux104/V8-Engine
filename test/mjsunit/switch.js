@@ -262,6 +262,25 @@ assertEquals(2016, f6(64), "largeSwitch.64");
 assertEquals(4032, f6(128), "largeSwitch.128");
 assertEquals(4222, f6(148), "largeSwitch.148");
 
+function fhole(x) {
+  switch(x){
+    case 0:
+      x = 2;
+    case 2:
+      x = 3;
+    case 3:
+      x = 4;
+    case 4:
+      x = 5;
+      break;
+    case 5:
+      x = 6;
+      break;
+  }
+  return x;
+}
+
+assertEquals(1, fhole(1), "fhole.jumptablehole");
 
 function f7(value) {
   switch (value) {
