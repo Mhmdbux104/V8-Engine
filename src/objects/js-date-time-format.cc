@@ -2052,56 +2052,13 @@ Handle<String> JSDateTimeFormat::HourCycleAsString() const {
   }
 }
 
-enum Source { kShared, kStartRange, kEndRange };
-
 namespace {
-
-class SourceTracker {
- public:
-  SourceTracker() { start_[0] = start_[1] = limit_[0] = limit_[1] = 0; }
-  void Add(int32_t field, int32_t start, int32_t limit) {
-    DCHECK_LT(field, 2);
-    start_[field] = start;
-    limit_[field] = limit;
-  }
-
-  Source GetSource(int32_t start, int32_t limit) const {
-    Source source = Source::kShared;
-    if (FieldContains(0, start, limit)) {
-      source = Source::kStartRange;
-    } else if (FieldContains(1, start, limit)) {
-      source = Source::kEndRange;
-    }
-    return source;
-  }
-
- private:
-  int32_t start_[2];
-  int32_t limit_[2];
-
-  bool FieldContains(int32_t field, int32_t start, int32_t limit) const {
-    DCHECK_LT(field, 2);
-    return (start_[field] <= start) && (start <= limit_[field]) &&
-           (start_[field] <= limit) && (limit <= limit_[field]);
-  }
-};
-
-Handle<String> SourceString(Isolate* isolate, Source source) {
-  switch (source) {
-    case Source::kShared:
-      return ReadOnlyRoots(isolate).shared_string_handle();
-    case Source::kStartRange:
-      return ReadOnlyRoots(isolate).startRange_string_handle();
-    case Source::kEndRange:
-      return ReadOnlyRoots(isolate).endRange_string_handle();
-      UNREACHABLE();
-  }
-}
 
 Maybe<bool> AddPartForFormatRange(Isolate* isolate, Handle<JSArray> array,
                                   const icu::UnicodeString& string,
                                   int32_t index, int32_t field, int32_t start,
-                                  int32_t end, const SourceTracker& tracker) {
+                                  int32_t end,
+                                  const Intl::SourceTracker& tracker) {
   Handle<String> substring;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(isolate, substring,
                                    Intl::ToString(isolate, string, start, end),
@@ -2109,7 +2066,7 @@ Maybe<bool> AddPartForFormatRange(Isolate* isolate, Handle<JSArray> array,
   Intl::AddElement(isolate, array, index,
                    IcuDateFieldIdToDateType(field, isolate), substring,
                    isolate->factory()->source_string(),
-                   SourceString(isolate, tracker.GetSource(start, end)));
+                   Intl::SourceString(isolate, tracker.GetSource(start, end)));
   return Just(true);
 }
 
@@ -2144,7 +2101,7 @@ MaybeHandle<JSArray> FormattedDateIntervalToJSArray(
   icu::ConstrainedFieldPosition cfpos;
   int index = 0;
   int32_t previous_end_pos = 0;
-  SourceTracker tracker;
+  Intl::SourceTracker tracker;
   *outputRange = false;
   while (formatted.nextPosition(cfpos, status)) {
     int32_t category = cfpos.getCategory();
