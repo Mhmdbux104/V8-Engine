@@ -560,6 +560,14 @@ MaybeHandle<Object> Object::ToNumeric(Isolate* isolate, Handle<Object> input) {
 }
 
 // static
+MaybeHandle<Object> Object::ToIntlMathematicalValue(Isolate* isolate,
+                                                    Handle<Object> input) {
+  if (input->IsNumber() || input->IsBigInt() || input->IsString())
+    return input;  // Shortcut.
+  return ConvertToIntlMathematicalValue(isolate, input);
+}
+
+// static
 MaybeHandle<Object> Object::ToInteger(Isolate* isolate, Handle<Object> input) {
   if (input->IsSmi()) return input;
   return ConvertToInteger(isolate, input);
