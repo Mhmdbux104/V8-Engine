@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdcdb09_e84d0808",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7063,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-23T15:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9128799f_69b81f68",
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeda825c_e30ed68a",
@@ -71,6 +89,30 @@
       "writtenOn": "2021-05-14T13:11:52Z",
       "side": 1,
       "message": "Hm? 😄",
+      "range": {
+        "startLine": 7333,
+        "startChar": 27,
+        "endLine": 7333,
+        "endChar": 37
+      },
+      "revId": "4780c4c7c7ce706b9c8e14f9a0d0822d3f96c3cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb1d378_6060e347",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 7333,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-23T15:31:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeda825c_e30ed68a",
       "range": {
         "startLine": 7333,
         "startChar": 27,
