@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b82ef39_4a523e3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Yes, I was playing with GCC and saw that when I got to 5 cases it was using jump tables.",
+      "parentUuid": "f9e4d7f3_343d8286",
+      "range": {
+        "startLine": 13,
+        "startChar": 30,
+        "endLine": 13,
+        "endChar": 44
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df41bc2a_346c92a0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "good point -- maybe ReduceToSmiValue? I would also be fine just inlining these two methods, they don\u0027t add much to readability here.",
+      "range": {
+        "startLine": 1802,
+        "startChar": 3,
+        "endLine": 1802,
+        "endChar": 61
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a064f4a_4e288ce4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done - I changed it to ReduceToSmiValue. Also, I inlined IsSmi, but the expressions I was calling ReduceToSmi on were already long, i.e. cases-\u003eat(i)-\u003elabel(), and I\u0027m not sure but I feel that it would make it kind of hard to read to have three more chained functions called on it.",
+      "parentUuid": "df41bc2a_346c92a0",
       "range": {
         "startLine": 1802,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ac38fe_b1ba0021",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1804,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2b5ecf_f7ef803a",
+      "range": {
+        "startLine": 1804,
+        "startChar": 9,
+        "endLine": 1804,
+        "endChar": 36
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b533e4b4_a77c6928",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "nit: we prefer anonymous namespaces over methods being marked \"static\"",
+      "range": {
+        "startLine": 1809,
+        "startChar": 0,
+        "endLine": 1809,
+        "endChar": 6
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b5822a_b9bd303b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1809,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b533e4b4_a77c6928",
       "range": {
         "startLine": 1809,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27494616_e15614c0",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f988f51a_c92e8ac2",
+      "range": {
+        "startLine": 1810,
+        "startChar": 27,
+        "endLine": 1810,
+        "endChar": 28
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "322542c3_ed2398a0",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "nit: the naming convention for constants is kDefaultNotFound",
+      "range": {
+        "startLine": 1813,
+        "startChar": 17,
+        "endLine": 1813,
+        "endChar": 34
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad30ba5_7137f500",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "322542c3_ed2398a0",
       "range": {
         "startLine": 1813,
         "startChar": 17,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4aa91a_6eeef20f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1818,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "935364b4_f2f2a215",
+      "range": {
+        "startLine": 1817,
+        "startChar": 32,
+        "endLine": 1818,
+        "endChar": 49
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b44f24b2_08ffc238",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "this check is slightly too strict, because it excludes -0. Note also that -0 \u003d\u003d\u003d 0, so up to you how you want to deal with that, since it\u0027s valid for a switch to have both `case 0` and `case -0`, and whichever is first will match both 0 and -0.\n\nSpeaking of which, could you add a test for a couple of combinations of switch, 0 and -0?",
+      "range": {
+        "startLine": 1831,
+        "startChar": 8,
+        "endLine": 1831,
+        "endChar": 13
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47db35d4_7432a007",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1831,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done - I added the test cases to test/mjstest/switch.js after the f7() function.",
+      "parentUuid": "b44f24b2_08ffc238",
       "range": {
         "startLine": 1831,
         "startChar": 8,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59fa509_28447c95",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f5a56f_8f47e242",
+      "range": {
+        "startLine": 1837,
+        "startChar": 4,
+        "endLine": 1837,
+        "endChar": 5
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ce2dab1_d2b8c654",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "could you add a bit of documentation explaining this optimization? A block comment with and example switch with both Smi and non-Smi cases, and example emitted bytecode (or at least, some pseudo-bytecode).",
+      "range": {
+        "startLine": 1853,
+        "startChar": 7,
+        "endLine": 1853,
+        "endChar": 21
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410f4829_d7284984",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1853,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ce2dab1_d2b8c654",
       "range": {
         "startLine": 1853,
         "startChar": 7,
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b088f318_8820e017",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12cbde3_033de7ed",
+      "range": {
+        "startLine": 1855,
+        "startChar": 21,
+        "endLine": 1855,
+        "endChar": 31
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a288d63_21f7bfef",
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0872836c_2ed2cb4f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1865,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a288d63_21f7bfef",
+      "range": {
+        "startLine": 1865,
+        "startChar": 7,
+        "endLine": 1865,
+        "endChar": 16
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2196765_07372ca3",
@@ -290,6 +578,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "You don\u0027t strictly need this here -- SwitchOnSmiNoFeedback preserves the accumulator value, so you can simply unconditionally VisitForAccumulatorValue, and do\n\n    Register tag \u003d register_allocator()-\u003eNewRegister();\n    builder()-\u003eStoreAccumulatorInRegister(tag);\n\nin the use_jumps fallthrough path.",
+      "range": {
+        "startLine": 1878,
+        "startChar": 4,
+        "endLine": 1878,
+        "endChar": 52
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08661845_2529910d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2196765_07372ca3",
       "range": {
         "startLine": 1878,
         "startChar": 4,
@@ -325,6 +637,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b9fdca0_d1c788ee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure but I think that since use_jumps or use_jump_table must be true, and use_jump_table will definetly be false if the switch cases are empty, then it is possible that clauses-\u003elength() \u003d\u003d 0 if use_jumps is true.",
+      "parentUuid": "7b540d77_53ac0775",
+      "range": {
+        "startLine": 1884,
+        "startChar": 11,
+        "endLine": 1884,
+        "endChar": 32
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d00ea44f_66158911",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 4
@@ -336,6 +672,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "extract to method on switch_builder",
+      "range": {
+        "startLine": 1890,
+        "startChar": 0,
+        "endLine": 1892,
+        "endChar": 3
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe29c431_8fccea1e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1892,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00ea44f_66158911",
       "range": {
         "startLine": 1890,
         "startChar": 0,
@@ -369,6 +729,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f3eebf_401443bf",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1899,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40f70b8c_6e2ada81",
+      "range": {
+        "startLine": 1899,
+        "startChar": 11,
+        "endLine": 1899,
+        "endChar": 54
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62ff1850_a43581f2",
@@ -382,6 +766,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "maybe rename to smth like JumpToCaseIfTrue",
+      "range": {
+        "startLine": 1904,
+        "startChar": 23,
+        "endLine": 1904,
+        "endChar": 42
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b38670e3_5138846b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1904,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62ff1850_a43581f2",
       "range": {
         "startLine": 1904,
         "startChar": 23,
@@ -415,6 +823,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "653be73b_a4a74e18",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1917,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee94b34c_7780879f",
+      "range": {
+        "startLine": 1917,
+        "startChar": 21,
+        "endLine": 1917,
+        "endChar": 34
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc991b33_f0442260",
@@ -428,6 +860,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "nit: add this as a helper to switch_builder, something like `BindJumpTableHoles(covered_cases)` or similar.",
+      "range": {
+        "startLine": 1922,
+        "startChar": 0,
+        "endLine": 1926,
+        "endChar": 9
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a9f583_3320f11f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1926,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc991b33_f0442260",
       "range": {
         "startLine": 1922,
         "startChar": 0,
@@ -461,6 +917,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737df184_8e65549f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1936,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b79b5e_58fd5904",
+      "range": {
+        "startLine": 1936,
+        "startChar": 8,
+        "endLine": 1936,
+        "endChar": 55
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "024ac797_0cf79c25",
@@ -474,6 +954,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "this is overallocating quite a bit. It should probably be \"number of uncovered cases\" or similar? You may want to use your use_jump calculation for this.",
+      "range": {
+        "startLine": 154,
+        "startChar": 48,
+        "endLine": 154,
+        "endChar": 63
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd87712_e7dc26bd",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "024ac797_0cf79c25",
       "range": {
         "startLine": 154,
         "startChar": 48,
@@ -507,6 +1011,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10005f4a_fb2b6722",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3cebe66_e246859d",
+      "range": {
+        "startLine": 159,
+        "startChar": 10,
+        "endLine": 159,
+        "endChar": 14
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8110894_a0ffc28d",
@@ -520,6 +1048,30 @@
       "writtenOn": "2021-05-21T10:08:02Z",
       "side": 1,
       "message": "Please rename this to TryTaggedToInt32AsIntPtr or similar -- IntPtrT is a specific type that is equivalent to C++\u0027s intptr_t, i.e. int32_t on 32-bit and int64_t on 64-bit.",
+      "range": {
+        "startLine": 2238,
+        "startChar": 30,
+        "endLine": 2238,
+        "endChar": 49
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d646175b_25170ee0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2238,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8110894_a0ffc28d",
       "range": {
         "startLine": 2238,
         "startChar": 30,

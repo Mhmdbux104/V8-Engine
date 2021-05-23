@@ -218,6 +218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eef72e_06359b85",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79aa0e90_9d8a60e6",
+      "range": {
+        "startLine": 1829,
+        "startChar": 29,
+        "endLine": 1829,
+        "endChar": 30
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70fe542b_7e8b526b",
@@ -302,6 +326,30 @@
       "side": 1,
       "message": "I just realized that there is a test (cctest/interpreter/test-bytecode-generator, TEST(Switch)) which checks the exact bytecode generated (i.e. checks if a sequence of jumps is generated) for small switch statements (without the jump table optimization). Currently with a threshold of 5, those test cases are too small, but with the proposed threshold of 3, the switch statements get optimized and thus fail. I was wondering, should I modify that test as well?",
       "parentUuid": "bdaf3ec1_43f99bb8",
+      "range": {
+        "startLine": 1841,
+        "startChar": 30,
+        "endLine": 1841,
+        "endChar": 57
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8328314_db8c6d24",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8715da7_4ad0ffa3",
       "range": {
         "startLine": 1841,
         "startChar": 30,
@@ -561,6 +609,30 @@
       "side": 1,
       "message": "Done - after merging the two switch into one (as suggested in your earlier comment), both rely on the SwitchBuilder (which is modified).",
       "parentUuid": "50f7f3d9_b426dd92",
+      "range": {
+        "startLine": 183,
+        "startChar": 24,
+        "endLine": 183,
+        "endChar": 37
+      },
+      "revId": "c4ed7419fb253df6104126907448e988977086ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e90eddd_6de5a1a7",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-23T04:45:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13576dde_3d298cc4",
       "range": {
         "startLine": 183,
         "startChar": 24,
