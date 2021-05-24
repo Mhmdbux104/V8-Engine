@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5368df_7e6f2987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-05-24T12:39:56Z",
+      "side": 1,
+      "message": "These changes look good to me overall. I just have the one comment about the scratch registers. For this changeset, you must have reviewed the usage carefully, so perhaps while that is fresh in your mind it would be nice to try to document it. These scratch registers always seem fragile when making changes and it would be great if there was some good documentation about how/why they are chosen as they are.",
+      "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c6ac39c_86cf1017",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-05-24T12:27:30Z",
       "side": 1,
       "message": "Why you changed it like this?",
+      "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978e3515_3bcd8341",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-05-24T12:39:56Z",
+      "side": 1,
+      "message": "These various places where we specify registers for scratch usage worry me for future maintenance. It is not easy to figure out which registers are safe to use. Can we do anything to improve or document this better?",
       "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
