@@ -16,6 +16,23 @@
       "message": "PTAL.\nRelanding as-is. Reason for reland: was speculatively reverted.",
       "revId": "71606e9d869967e9766dbc454b4fdbf4cf00168e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd268ed_e341947e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-05-24T08:33:08Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "revId": "71606e9d869967e9766dbc454b4fdbf4cf00168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
