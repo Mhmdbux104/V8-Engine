@@ -167,6 +167,27 @@ void* Allocate(void* hint, size_t size, OS::MemoryPermission access,
   int flags = GetFlagsForMemoryPermission(access, page_type);
   void* result = mmap(hint, size, prot, flags, kMmapFd, kMmapFdOffset);
   if (result == MAP_FAILED) return nullptr;
+#if ENABLE_HUGEPAGE
+  // constant kReservedCodeRegionSize is the maximal allocation size from
+  // node.js in normal situation. The checking below (the requested size not
+  // greater than this constant) is to prevent the pointer-compression
+  // cage(8GB/4GB size etc.) to be allocated with hugepage.
+  const size_t kReservedCodeRegionSize = size_t(1) << 27;
+  if (result != nullptr && size >= kHugePageSize &&
+      size <= kReservedCodeRegionSize) {
+    const uintptr_t huge_start =
+        RoundUp(reinterpret_cast<uintptr_t>(result), kHugePageSize);
+    const uintptr_t huge_end =
+        RoundDown(reinterpret_cast<uintptr_t>(result) + size, kHugePageSize);
+    if (huge_end > huge_start) {
+      // Bail out in case the aligned addresses do not provide a block of at
+      // least kHugePageSize size.
+      madvise(reinterpret_cast<void*>(huge_start), huge_end - huge_start,
+              MADV_HUGEPAGE);
+    }
+  }
+#endif
+
   return result;
 }
 
