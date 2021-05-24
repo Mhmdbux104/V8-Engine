@@ -4193,8 +4193,13 @@ void RepresentationSelector::InsertUnreachableIfNecessary<LOWER>(Node* node) {
       if (edge.from() == unreachable) continue;
       // Avoid messing up the exceptional path.
       if (edge.from()->opcode() == IrOpcode::kIfException) {
-        DCHECK(!node->op()->HasProperty(Operator::kNoThrow));
-        DCHECK_EQ(NodeProperties::GetControlInput(edge.from()), node);
+#ifdef DEBUG
+        Node* control_input = NodeProperties::GetControlInput(edge.from());
+        if (control_input->opcode() != IrOpcode::kDead) {
+          DCHECK(!node->op()->HasProperty(Operator::kNoThrow));
+          DCHECK_EQ(control_input, node);
+        }
+#endif  // DEBUG
         continue;
       }
 
