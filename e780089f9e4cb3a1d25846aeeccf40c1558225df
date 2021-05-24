@@ -34,6 +34,24 @@
       "parentUuid": "a743933e_c4053f64",
       "revId": "e780089f9e4cb3a1d25846aeeccf40c1558225df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23533ecd_443313fd",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-05-24T09:04:20Z",
+      "side": 1,
+      "message": "In offline discussion, Igor pointed that the actual problem is we are returning global objects from Realm.global but we should return global proxy instead.So this fix is incorrect and no longer needed.",
+      "parentUuid": "6c145632_f575d250",
+      "revId": "e780089f9e4cb3a1d25846aeeccf40c1558225df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
