@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d1e56c_8bec622c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-24T08:30:54Z",
+      "side": 1,
+      "message": "PTAL.\nRelanding as-is. Reason for reland: was speculatively reverted.",
+      "revId": "71606e9d869967e9766dbc454b4fdbf4cf00168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
