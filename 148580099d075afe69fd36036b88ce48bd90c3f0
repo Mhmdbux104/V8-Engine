@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be4f610_125393f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-05-24T21:25:15Z",
+      "side": 1,
+      "message": "This should fix lite-mode builds broken by https://chromium-review.googlesource.com/c/v8/v8/+/2805623.",
+      "revId": "148580099d075afe69fd36036b88ce48bd90c3f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
