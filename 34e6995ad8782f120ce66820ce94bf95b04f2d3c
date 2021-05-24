@@ -69,6 +69,24 @@
       "parentUuid": "dd205639_4089f666",
       "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac2ed8bd_cf3727f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-05-24T14:01:03Z",
+      "side": 1,
+      "message": "However, it looks like it was either a flake, or a problem with the infra at the time of the first build",
+      "parentUuid": "9284d7c6_1dba6e7d",
+      "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
