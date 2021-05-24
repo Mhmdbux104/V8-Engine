@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "6856b0178c5b363a6904517c6c8a963d055a304b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d2202a_cfe7853a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-24T06:47:04Z",
+      "side": 1,
+      "message": "Thanks for fixing this. PTAL with one last comment.",
+      "revId": "6856b0178c5b363a6904517c6c8a963d055a304b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7e5b69_795c215a",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-24T06:47:04Z",
+      "side": 1,
+      "message": "One last thing: You could just use segment.type.name().c_str() and TypeOf(init).name().c_str(). Sorry for noticing just now.",
+      "revId": "6856b0178c5b363a6904517c6c8a963d055a304b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
