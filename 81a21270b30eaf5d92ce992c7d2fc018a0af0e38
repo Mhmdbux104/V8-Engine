@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603deb43_8e0bb840",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315032
+      },
+      "writtenOn": "2021-05-24T21:10:54Z",
+      "side": 1,
+      "message": "Another simple improvement to WebAssembly codegen: if the table size is known to never change it can be optimized to a constant, instead of requiring a load.",
+      "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
