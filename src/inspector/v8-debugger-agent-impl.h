@@ -152,7 +152,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   void didPause(int contextId, v8::Local<v8::Value> exception,
                 const std::vector<v8::debug::BreakpointId>& hitBreakpoints,
                 v8::debug::ExceptionType exceptionType, bool isUncaught,
-                bool isOOMBreak, bool isAssert);
+                bool isOOMBreak, bool isAssert, bool forScheduledBreak);
   void didContinue();
   void didParseSource(std::unique_ptr<V8DebuggerScript>, bool success);
 
@@ -241,6 +241,13 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
   std::unordered_map<String16, std::vector<std::pair<int, int>>>
       m_blackboxedPositions;
   std::unordered_map<String16, std::vector<std::pair<int, int>>> m_skipList;
+
+  // If true, the next resume pauses. This is used to generate an instrument
+  // pause followed by a non-instrumentation pause.
+  bool m_nextResumeShouldPause = false;
+  // Only valid if `m_nextResumeShouldPause` is true, and corresponds to the
+  // contextId supplied to didPause().
+  int m_contextIdForPauseFromResume = 0;
 };
 
 }  // namespace v8_inspector
