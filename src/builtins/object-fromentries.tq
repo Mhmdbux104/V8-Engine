@@ -22,7 +22,7 @@ transitioning macro ObjectFromEntriesFastCase(implicit context: Context)(
         // Symbol.toPrimitive, toString, and valueOf, which could
         // invalidate assumptions about the iterable.
         if (Is<JSReceiver>(pair.key)) goto IfSlow;
-        FastCreateDataProperty(result, pair.key, pair.value);
+        SetPropertyInLiteral(result, pair.key, pair.value);
       }
       return result;
     }
@@ -52,7 +52,7 @@ ObjectFromEntries(
         const iteratorValue: JSAny =
             iterator::IteratorValue(step, fastIteratorResultMap);
         const pair: KeyValuePair = collections::LoadKeyValuePair(iteratorValue);
-        FastCreateDataProperty(result, pair.key, pair.value);
+        SetPropertyInLiteral(result, pair.key, pair.value);
       }
       return result;
     } catch (e) deferred {
