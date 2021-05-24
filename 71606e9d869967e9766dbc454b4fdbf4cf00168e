@@ -33,6 +33,24 @@
       "message": "LGTM, thanks.",
       "revId": "71606e9d869967e9766dbc454b4fdbf4cf00168e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0429b014_f7e91656",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-24T09:27:49Z",
+      "side": 1,
+      "message": "Please add that to the CL description.",
+      "parentUuid": "79d1e56c_8bec622c",
+      "revId": "71606e9d869967e9766dbc454b4fdbf4cf00168e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
