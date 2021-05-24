@@ -16,6 +16,23 @@
       "message": "Zhi PTAL",
       "revId": "b6bb981a6f9a2d6fa4d3a5016238032905c2b452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ea22280_1ac003f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-05-24T16:36:58Z",
+      "side": 1,
+      "message": "This change LGTM, but I think I\u0027m missing some context for this change. The arm64 code only saves kDRegSizeInBits, so it is not saving the full SIMD register (would be kQRegSizeInBits). So is that wrong too?",
+      "revId": "b6bb981a6f9a2d6fa4d3a5016238032905c2b452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
