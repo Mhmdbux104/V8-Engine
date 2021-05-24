@@ -380,7 +380,7 @@ void V8DebuggerAgentImpl::enableImpl() {
 
   if (isPaused()) {
     didPause(0, v8::Local<v8::Value>(), std::vector<v8::debug::BreakpointId>(),
-             v8::debug::kException, false, false, false);
+             v8::debug::kException, false, false, false, false);
   }
 }
 
@@ -1137,6 +1137,14 @@ Response V8DebuggerAgentImpl::pause() {
 
 Response V8DebuggerAgentImpl::resume(Maybe<bool> terminateOnResume) {
   if (!isPaused()) return Response::ServerError(kDebuggerNotPaused);
+
+  if (m_nextResumeShouldPause) {
+    m_nextResumeShouldPause = false;
+    didPause(m_contextIdForPauseFromResume, {}, {},
+             v8::debug::ExceptionType::kException, false, false, false, false);
+    return Response::Success();
+  }
+
   m_session->releaseObjectGroup(kBacktraceObjectGroup);
   m_debugger->continueProgram(m_session->contextGroupId(),
                               terminateOnResume.fromMaybe(false));
@@ -1741,7 +1749,7 @@ void V8DebuggerAgentImpl::didPause(
     int contextId, v8::Local<v8::Value> exception,
     const std::vector<v8::debug::BreakpointId>& hitBreakpoints,
     v8::debug::ExceptionType exceptionType, bool isUncaught, bool isOOMBreak,
-    bool isAssert) {
+    bool isAssert, bool forScheduledBreak) {
   v8::HandleScope handles(m_isolate);
 
   std::vector<BreakReason> hitReasons;
@@ -1810,6 +1818,12 @@ void V8DebuggerAgentImpl::didPause(
   if (hitReasons.size() == 1) {
     breakReason = hitReasons[0].first;
     breakAuxData = std::move(hitReasons[0].second);
+    if (breakReason ==
+            protocol::Debugger::Paused::ReasonEnum::Instrumentation &&
+        forScheduledBreak) {
+      m_nextResumeShouldPause = true;
+      m_contextIdForPauseFromResume = contextId;
+    }
   } else if (hitReasons.size() > 1) {
     breakReason = protocol::Debugger::Paused::ReasonEnum::Ambiguous;
     std::unique_ptr<protocol::ListValue> reasons =
