@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb2ecdf3_47c3554c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "Didn\u0027t manage to finish the review but overall this lg",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d306b9f7_326c4c10",
@@ -43,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c29c4f35_8b7d99b5",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "Unrelated: Why do we need a platform at all?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee36fed3_f12eef99",
         "filename": "src/heap/gc-tracer.cc",
         "patchSetId": 3
@@ -59,6 +99,116 @@
         "startChar": 15,
         "endLine": 1305,
         "endChar": 32
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc2b6940_7ba14606",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee36fed3_f12eef99",
+      "range": {
+        "startLine": 1305,
+        "startChar": 15,
+        "endLine": 1305,
+        "endChar": 32
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb9145da_af70acb4",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "Can we rewrite this as\n\n  DCHECK(...)\n  memcpy(\u0026metrics, \u0026cppgc_metrics, sizeof(...)\n\nIt would be great if they are compatible.",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3dea6bb_a8032f2e",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "Suggestion: `metrics_report_pending`, wdyt?",
+      "range": {
+        "startLine": 487,
+        "startChar": 7,
+        "endLine": 487,
+        "endChar": 40
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6ec28d_5b42bbf0",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "nit: Maybe add a `kNoPlatform` helper?",
+      "range": {
+        "startLine": 63,
+        "startChar": 33,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc7a69d5_14a9efc4",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T16:18:02Z",
+      "side": 1,
+      "message": "nit: `\u003d default` and `\u003d nullptr` at field declaration.",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 25
       },
       "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
