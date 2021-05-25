@@ -16,6 +16,23 @@
       "message": "ptal. The test passes locally and on the bots.",
       "revId": "a51eb00907e41d001ab3a65305cfcd1abe7ab8f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb588cd0_49ec5f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-25T08:36:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a51eb00907e41d001ab3a65305cfcd1abe7ab8f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
