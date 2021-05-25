@@ -86,6 +86,24 @@
       "parentUuid": "978e3515_3bcd8341",
       "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee0352e_1e74caf4",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-05-25T05:37:21Z",
+      "side": 1,
+      "message": "OK, got your idea.  Could you please consider about the document advice? Perhaps a  google doc for it would be fine.\n\nBTW, LGTM.",
+      "parentUuid": "97c367b3_1edaa392",
+      "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
