@@ -33,6 +33,41 @@
       "message": "Nice, thanks!\nI see two different mail addresses attached to this CL, and only of of them (alessandro@leaningtech.com) is in the AUTHORS file. Let\u0027s see if the presubmit checks like this.",
       "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c16b3e_eb5dfe4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315032
+      },
+      "writtenOn": "2021-05-25T16:42:15Z",
+      "side": 1,
+      "message": "Hi, the CL owner should not be fixed, apologies for this mistake\n\nAlessandro",
+      "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "400013a4_b9432f18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315032
+      },
+      "writtenOn": "2021-05-25T16:42:15Z",
+      "side": 1,
+      "message": "Apologies for this silly mistake. The intention was to only use alessandro@leaningtech.com. I think that I have now correctly set the Owner of the CL, which might make the presubmit check pass.",
+      "parentUuid": "49db6522_04b6a4d4",
+      "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
