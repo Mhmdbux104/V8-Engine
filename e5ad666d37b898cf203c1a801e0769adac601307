@@ -586,6 +586,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4336d8f1_4e4b68b4",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-25T11:56:08Z",
+      "side": 1,
+      "message": "All of the tests from the mjsunit corpus (including test/mjsunit/compiler/fast-api-calls.js) are fed into ClusterFuzz for coming up with new, untested combinations and modifications of existing tests, with the attempt to find bugs in code paths that are not (yet) covered by tests. That means that one of the mutators might call this function with an object as the first argument.\n\nGoing back to my suggestion for introducing a Wasm-specific version of AddAllSlowCallback, having a CHECK might be bad too, because ClusterFuzz will report the crash as an issue. You might instead want to throw an exception - the fuzzer usually attempts to put new code in try-catch blocks or simply doesn\u0027t report exceptions as issues.",
+      "parentUuid": "231f378b_ad71d4ec",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54055f19_e6f804f5",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 20
