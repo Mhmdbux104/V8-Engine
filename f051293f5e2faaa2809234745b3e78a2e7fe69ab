@@ -34,6 +34,23 @@
       "parentUuid": "97f28067_91bd539a",
       "revId": "f051293f5e2faaa2809234745b3e78a2e7fe69ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57bdbb5_dd8f1e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-25T16:56:51Z",
+      "side": 1,
+      "message": "Looks like this broke lite mode:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux%20-%20arm%20-%20sim%20-%20lite%20-%20debug/14347",
+      "revId": "f051293f5e2faaa2809234745b3e78a2e7fe69ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
