@@ -1,0 +1,487 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a321ed97_501f0f54",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "really nitty nit: throughout, capitalise comments and finish with a full stop.",
+      "range": {
+        "startLine": 1800,
+        "startChar": 3,
+        "endLine": 1800,
+        "endChar": 4
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2633c419_2392fb1c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "why make this a map from int to clause, instead of a set of ints? If you want to keep it as a map from int to clause, then you might not need duplicate_cases, since you already know a clause is duplicate if its value is covered but it\u0027s not actually the right clause.",
+      "range": {
+        "startLine": 1813,
+        "startChar": 16,
+        "endLine": 1813,
+        "endChar": 27
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6877a4b0_d3d46e0b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "nit: these and the below aren\u0027t simple getters, so give them CamelCase names",
+      "range": {
+        "startLine": 1819,
+        "startChar": 7,
+        "endLine": 1819,
+        "endChar": 21
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a8c8805_5c23ab4a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this is expected to do?",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1849,
+        "endChar": 3
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd448c4e_4e53b6a6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "this is in fact the only case, other \"heap numbers\" that alias Smis (like 1.0) are actually converted to Smis during parsing. So, you can get rid of this set and either just treat \"-0\" as identical to \"0\" (making ReduceToSmiValue additionally check for -0), or by having a \"minus_zero_was_seen\" bool that prevents positive zero from being covered.",
+      "range": {
+        "startLine": 1852,
+        "startChar": 5,
+        "endLine": 1852,
+        "endChar": 30
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de5442a_687d2780",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "it may be cleaner to replace this boolean by an early break in this loop, and a second loop over the remaining cases, i.e. something like\n\n    int i;\n    for (i \u003d 0; i \u003c cases-\u003elength(); ++i) {\n      \u003cif default\u003e\n\n      if (Smi) { ... }\n      else { break; }\n    }\n    // In case of early break, find the default case in the remaining cases.\n    for (; i \u003c cases-\u003elength(); ++i) {\n      \u003cif default\u003e\n    }\n\nThat said, I\u0027m not even sure you have to look for a default here at all -- you could look for the default in the use_jumps branch (otherwise the case where you have a big non-Smi switch will do an extra unnecessary loop)",
+      "range": {
+        "startLine": 1861,
+        "startChar": 9,
+        "endLine": 1861,
+        "endChar": 28
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e7ef36_0a6ce1f8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "if you `insert` into covered_cases, you should get a return value of `std::pair\u003citerator, bool\u003e` where the bool tells you if the insert actually happened. That plus getting rid of heap_num_cases should help you get rid of the double covered_cases lookup here.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 16,
+        "endLine": 1869,
+        "endChar": 29
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824e5140_d9e83b20",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "is this check needed? you already check case_exists, I don\u0027t think you can have is_duplicate true when case_exists is false.",
+      "range": {
+        "startLine": 1900,
+        "startChar": 9,
+        "endLine": 1900,
+        "endChar": 36
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "285dfc49_1a8219c8",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "nit: use `//` instead of `/*` comments.",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 2
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce92030_7339de7e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "maybe add non-Smi followed by Smi in this example, to show that the latter is then compared with a jump not the jump table?",
+      "range": {
+        "startLine": 1923,
+        "startChar": 0,
+        "endLine": 1923,
+        "endChar": 1
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d7ef99_4ea86a65",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "nit: in this particular case, you wouldn\u0027t emit 5, right? you probably want a Smi case for 4 and a hole (i.e. fallthrough jump) for 5.",
+      "range": {
+        "startLine": 1928,
+        "startChar": 55,
+        "endLine": 1928,
+        "endChar": 70
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a85aa3_73b3da6d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "nit: this probably wants to be on a new line. it may be worthwhile even writing the clauses with labels, so that you can make the jump targets explicit e.g.\n\n      SwitchOnSmi {1:@case_1, 2:@case_2, 3:@case_3, 4:@case_4, 5:@fallthrough}\n    fallthrough:\n      Star r1\n      LdaConstant [-0]\n      JumpIfStrictEqual r1 \u003c@case_minus_0\u003e\n      LdaConstant [0.5]\n      JumpIfStrictEqual r1 \u003c@case_0_5\u003e\n      jump_if_strict_equal 0.5 (to target)\n      Jump \u003c@default\u003e\n    case_minus_0:\n      \u003cout \u003d 10; break\u003e\n    case_1:\n      \u003cout \u003d 11; break\u003e\n    case_0:\n      \u003cout \u003d 12; break\u003e\n    case_2:\n      \u003cout \u003d 13\u003e\n    case_3:\n      \u003cout \u003d 14; break\u003e\n    case_0_5:\n      \u003cout \u003d 15; break\u003e\n    case_4:\n      \u003cout \u003d 16; break\u003e\n    default:\n      \u003cout \u003d 17; break\u003e",
+      "range": {
+        "startLine": 1932,
+        "startChar": 16,
+        "endLine": 1932,
+        "endChar": 44
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46536ac7_48dd12c4",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "make this an explicit `default_exists ? 1 : 0`",
+      "range": {
+        "startLine": 1950,
+        "startChar": 42,
+        "endLine": 1950,
+        "endChar": 63
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86bd070d_5a231e56",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "n_comp_cases should probably be clauses-\u003elength() when use_jump_table is false. You could set it to that by default above, near `jump_table \u003d nullptr`, and subtract the various SwitchInfo values in the if (use_jump_table) above.",
+      "range": {
+        "startLine": 1950,
+        "startChar": 6,
+        "endLine": 1950,
+        "endChar": 18
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e8991c_45f07a21",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "why would you want to \"use jumps\" for the case where use_jump_table \u003d\u003d false and n_comp_cases \u003d\u003d 0?",
+      "range": {
+        "startLine": 1956,
+        "startChar": 19,
+        "endLine": 1956,
+        "endChar": 55
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b8942a9_16af5f84",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "It\u0027d be nice if we could get rid of this set. It\u0027s only needed to avoid double-binding duplicate jump table values, where we could just check whether the jump table entry is already bound (if we exposed a method to check if the entry in the constant pool is a bound entry). Could you add a TODO for this? Feel free to put my name on the TODO.",
+      "range": {
+        "startLine": 2002,
+        "startChar": 16,
+        "endLine": 2002,
+        "endChar": 28
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9718fb79_086ed297",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "I\u0027m worried this counter could go out of sync with the one above. Can you add a DEBUG-only (i.e. with #ifdef DEBUG) map from clause index to case_compare_ctr value, initialise it in the loop above, and DCHECK it in this one?",
+      "range": {
+        "startLine": 2006,
+        "startChar": 54,
+        "endLine": 2006,
+        "endChar": 70
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399d307a_9c9df4c3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "including case_exists, you\u0027re looking up covered_cases twice here, and calling ReduceToSmiValue three times total. Can you change this to call ReduceToSmiValue once and only look up covered_cases once?",
+      "range": {
+        "startLine": 2008,
+        "startChar": 24,
+        "endLine": 2008,
+        "endChar": 34
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3ec8fe1_b2cd0d42",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "also, you should probably restore `CaseClause* clause \u003d clauses-\u003eat(i);` to only call clauses-\u003eat(i) once.",
+      "range": {
+        "startLine": 2012,
+        "startChar": 57,
+        "endLine": 2012,
+        "endChar": 71
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58e6688_d26139aa",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "this TODO is effectively done :)",
+      "range": {
+        "startLine": 2230,
+        "startChar": 0,
+        "endLine": 2231,
+        "endChar": 24
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143abd43_ee6ed66e",
+        "filename": "test/mjsunit/switch.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "this test needs a \"case 1\" otherwise it doesn\u0027t catch the possible bug with 1 skipping over y--.",
+      "range": {
+        "startLine": 417,
+        "startChar": 4,
+        "endLine": 417,
+        "endChar": 11
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

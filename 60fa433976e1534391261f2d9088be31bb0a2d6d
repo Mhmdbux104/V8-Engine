@@ -659,6 +659,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd120181_43c076f6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-25T10:00:01Z",
+      "side": 1,
+      "message": "See comment below -- there\u0027s no reason to have use_jumps be true when use_jump_table is false and clauses-\u003elength() \u003d\u003d 0",
+      "parentUuid": "7b9fdca0_d1c788ee",
+      "range": {
+        "startLine": 1884,
+        "startChar": 11,
+        "endLine": 1884,
+        "endChar": 32
+      },
+      "revId": "60fa433976e1534391261f2d9088be31bb0a2d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d00ea44f_66158911",
