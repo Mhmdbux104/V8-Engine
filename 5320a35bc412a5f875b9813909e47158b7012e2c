@@ -16,6 +16,23 @@
       "message": "Clemens, could you please take a look? Also: since this potentially changes the security properties (the code space is writable for longer stretches of time than before), should we somehow measure/evaluate this as a \"security regression\" as well?",
       "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e128a80b_63ea25e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T15:28:27Z",
+      "side": 1,
+      "message": "Nice, LGTM. I assume you tested this locally (since we don\u0027t have CQ coverage for this, only the FYI waterfall bot).",
+      "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
