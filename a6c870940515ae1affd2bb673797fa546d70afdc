@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d08a72_d7cd63fe",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:36:11Z",
+      "side": 1,
+      "message": "Our standalone implementation of the TRACE_EVENT macros uses this field.\nIt\u0027s unclear from the code so I added a comment.",
+      "parentUuid": "c29c4f35_8b7d99b5",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee36fed3_f12eef99",
@@ -147,6 +171,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e1eb393_2c1e77ed",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:36:11Z",
+      "side": 1,
+      "message": "The structs are aligned right now(as of patchset 4) but I\u0027m concerned about using memcpy here. There are 2 potential issues imo:\n1) These are 2 distinct structs with no formal connection between them. One can change without the other and would silently break the alignment.\n2) The compiler is also free to change one struct without changing the other (although it probably has no reason to).\n\nWe can make the cppgc structs aliases of the v8 structs.\nWe initially opted against it to keep cppgc independent and avoid another dependency on v8.\nwdyt?",
+      "parentUuid": "fb9145da_af70acb4",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3dea6bb_a8032f2e",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 3
@@ -158,6 +200,30 @@
       "writtenOn": "2021-05-25T16:18:02Z",
       "side": 1,
       "message": "Suggestion: `metrics_report_pending`, wdyt?",
+      "range": {
+        "startLine": 487,
+        "startChar": 7,
+        "endLine": 487,
+        "endChar": 40
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f6ab9a_54abae5c",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3dea6bb_a8032f2e",
       "range": {
         "startLine": 487,
         "startChar": 7,
@@ -191,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "406c2645_f9d9e48b",
+        "filename": "test/unittests/heap/cppgc/heap-growing-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:36:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f6ec28d_5b42bbf0",
+      "range": {
+        "startLine": 63,
+        "startChar": 33,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc7a69d5_14a9efc4",
@@ -204,6 +294,30 @@
       "writtenOn": "2021-05-25T16:18:02Z",
       "side": 1,
       "message": "nit: `\u003d default` and `\u003d nullptr` at field declaration.",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "939c859e_80580728",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:36:11Z",
+      "side": 1,
+      "message": "`\u003dnullptr` at field declaration won\u0027t work here.\n|stats| is not a pointer. It is an object of type StatsCollector. This is calling the StatsCollector ctor with a nullptr platform.\nWe can add a default ctor to StatsCollector that doesn\u0027t take any arguments and implicitly initializes the platform to nullptr, but I don\u0027t think there\u0027s a use case for that outside of these tests.",
+      "parentUuid": "bc7a69d5_14a9efc4",
       "range": {
         "startLine": 21,
         "startChar": 23,
