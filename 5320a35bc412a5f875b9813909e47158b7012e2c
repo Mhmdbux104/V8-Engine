@@ -33,6 +33,24 @@
       "message": "Nice, LGTM. I assume you tested this locally (since we don\u0027t have CQ coverage for this, only the FYI waterfall bot).",
       "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c0d0029_a94166dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-25T17:11:29Z",
+      "side": 1,
+      "message": "Yes, I ran the tests with gm x64.release.check --extra-flags\u003d\u0027--wasm-write-protect-code-memory\u0027. All tests passed except one which says \"Flag --wasm_write_protect_code_memory: value implied by --perf_prof conflicts with explicit specification\", i.e., that is only due to incompatible flags.\n\nRegarding CQ coverage: Didn\u0027t you add a variant that tests --wasm-write-protect-code-memory here?: https://crrev.com/c/2839562",
+      "parentUuid": "e128a80b_63ea25e4",
+      "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
