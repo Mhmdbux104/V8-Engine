@@ -68,6 +68,24 @@
       "parentUuid": "49db6522_04b6a4d4",
       "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9878bf51_cffa37e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T17:09:24Z",
+      "side": 1,
+      "message": "Looks good in Gerrit now!",
+      "parentUuid": "400013a4_b9432f18",
+      "revId": "81a21270b30eaf5d92ce992c7d2fc018a0af0e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
