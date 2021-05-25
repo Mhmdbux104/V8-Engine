@@ -56,6 +56,30 @@
       },
       "revId": "ef7d7a1a8285fb98e1cac1063a7dc3d4240d7ba4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ac8ff0_37309397",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T15:40:21Z",
+      "side": 1,
+      "message": "We can (and I think should) but it\u0027s another cut and the CL would grow a lot.\n\nShould definitely be a follow up.",
+      "parentUuid": "cb6e72d2_278c93df",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "ef7d7a1a8285fb98e1cac1063a7dc3d4240d7ba4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
