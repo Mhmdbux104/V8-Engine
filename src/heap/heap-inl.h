@@ -340,6 +340,9 @@ void Heap::OnAllocationEvent(HeapObject object, int size_in_bytes) {
     }
   } else if (FLAG_fuzzer_gc_analysis) {
     ++allocations_count_;
+  } else if (FLAG_print_allocation_size) {
+    ++allocations_count_;
+    allocations_size_ += size_in_bytes;
   } else if (FLAG_trace_allocation_stack_interval > 0) {
     ++allocations_count_;
     if (allocations_count_ % FLAG_trace_allocation_stack_interval == 0) {

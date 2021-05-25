@@ -27,6 +27,7 @@
 
 [
 [ALWAYS, {
+  '*': [SKIP],
   # We don't parse RegExps at scanning time, so we can't fail on octal
   # escapes (we need to parse to distinguish octal escapes from valid
   # back-references).

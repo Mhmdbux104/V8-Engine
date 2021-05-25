@@ -24,6 +24,7 @@ from testrunner.objects import predictable
 from testrunner.testproc.execution import ExecutionProc
 from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
 from testrunner.testproc.loader import LoadProc
+from testrunner.testproc.progress import AllocationsTracker
 from testrunner.testproc.seed import SeedProc
 from testrunner.testproc.variant import VariantProc
 
@@ -50,7 +51,7 @@ VARIANT_ALIASES = {
 }
 
 # Extra flags passed to all tests using the standard test runner.
-EXTRA_DEFAULT_FLAGS = ['--testing-d8-test-runner']
+EXTRA_DEFAULT_FLAGS = ['--testing-d8-test-runner', '--print-allocation-size']
 
 GC_STRESS_FLAGS = ['--gc-interval=500', '--stress-compaction',
                    '--concurrent-recompilation-queue-length=64',
@@ -297,6 +298,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     execproc = ExecutionProc(jobs, outproc_factory)
     sigproc = self._create_signal_proc()
 
+    alloc = AllocationsTracker()
+
     procs = [
       loader,
       NameFilterProc(args) if args else None,
@@ -309,6 +312,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
       sigproc,
     ] + indicators + [
       results,
+      alloc,
       self._create_timeout_proc(options),
       self._create_rerun_proc(options),
       execproc,
@@ -321,6 +325,8 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     # This starts up worker processes and blocks until all tests are
     # processed.
     execproc.run()
+
+    alloc.finished()
 
     for indicator in indicators:
       indicator.finished()

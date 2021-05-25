@@ -35,13 +35,14 @@ from ..local import utils
 class Output(object):
 
   def __init__(self, exit_code=0, timed_out=False, stdout=None, stderr=None,
-               pid=None, duration=None):
+               pid=None, duration=None, max_threads=0):
     self.exit_code = exit_code
     self.timed_out = timed_out
     self.stdout = stdout
     self.stderr = stderr
     self.pid = pid
     self.duration = duration
+    self.max_threads = max_threads
 
   def without_text(self):
     """Returns copy of the output without stdout and stderr."""

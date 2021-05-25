@@ -10,11 +10,15 @@ import datetime
 import json
 import os
 import platform
+import re
 import sys
 import time
 
 from . import base
 from . import util
+
+
+ALLOC_RE = re.compile(r'### Allocations = (\d+), size = (\d+)')
 
 
 def print_failure_header(test):
@@ -50,6 +54,39 @@ class ResultsTracker(base.TestProcObserver):
       if self.max_failures and self.failed >= self.max_failures:
         print('>>> Too many failures, exiting...')
         self.stop()
+
+
+class AllocationsTracker(base.TestProcObserver):
+  def __init__(self):
+    super(AllocationsTracker, self).__init__()
+    self.tests_by_alloc = util.FixedSizeTopList(50, key=lambda rec: rec[1])
+    self.tests_by_size = util.FixedSizeTopList(50, key=lambda rec: rec[1])
+    self.tests_by_threads = util.FixedSizeTopList(50, key=lambda rec: rec[1])
+
+  def _get_size(self, result):
+    for line in reversed(result.output.stdout.splitlines()):
+      if line.startswith('### Allocations = '):
+        match = ALLOC_RE.match(line)
+        return int(match.group(1)), long(match.group(2))
+    return 0, 0
+
+  def _on_result_for(self, test, result):
+    alloc, size = self._get_size(result)
+    self.tests_by_alloc.add((str(test), alloc))
+    self.tests_by_size.add((str(test), size))
+    self.tests_by_threads.add((str(test), result.output.max_threads))
+
+
+  def finished(self):
+    print('\nSort by allocations')
+    for name, n in self.tests_by_alloc.as_list():
+      print('%s %d' % (name, n))
+    print('Sort by size')
+    for name, n in self.tests_by_size.as_list():
+      print('%s %d' % (name, n))
+    print('Sort by threads')
+    for name, n in self.tests_by_threads.as_list():
+      print('%s %d' % (name, n))
 
 
 class ProgressIndicator(base.TestProcObserver):

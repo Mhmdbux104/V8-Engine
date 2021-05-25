@@ -1244,6 +1244,8 @@ DEFINE_BOOL(stress_incremental_marking, false,
 DEFINE_BOOL(fuzzer_gc_analysis, false,
             "prints number of allocations and enables analysis mode for gc "
             "fuzz testing, e.g. --stress-marking, --stress-scavenge")
+DEFINE_BOOL(print_allocation_size, false,
+            "prints number and size of allocations")
 DEFINE_INT(stress_marking, 0,
            "force marking at random points between 0 and X (inclusive) percent "
            "of the regular marking start limit")

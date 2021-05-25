@@ -67,6 +67,20 @@ def handle_sigterm(process, abort_fun, enabled):
   if abort_occured[0]:
     raise AbortException()
 
+class ThreadMonitor(object):
+  def __init__(self):
+    self.active = True
+    self.max_threads = 0
+
+  def monitor(self, pid):
+    while self.active:
+      try:
+        output = subprocess.check_output('ls /proc/%s/task' % pid, stderr=subprocess.STDOUT, shell=True)
+        self.max_threads = max(self.max_threads, len(output.strip().split()))
+      except:
+        pass
+      time.sleep(0.02)
+
 
 class BaseCommand(object):
   def __init__(self, shell, args=None, cmd_prefix=None, timeout=60, env=None,
@@ -108,9 +122,17 @@ class BaseCommand(object):
           self.timeout, self._abort, [process, timeout_occured])
       timer.start()
 
-      start_time = time.time()
-      stdout, stderr = process.communicate()
-      duration = time.time() - start_time
+      monitor = ThreadMonitor()
+      x = threading.Thread(target=monitor.monitor, args=(process.pid,))
+      x.start()
+
+      try:
+        start_time = time.time()
+        stdout, stderr = process.communicate()
+        duration = time.time() - start_time
+      finally:
+        monitor.active = False
+        x.join()
 
       timer.cancel()
 
@@ -120,7 +142,8 @@ class BaseCommand(object):
       stdout.decode('utf-8', 'replace').encode('utf-8'),
       stderr.decode('utf-8', 'replace').encode('utf-8'),
       process.pid,
-      duration
+      duration,
+      monitor.max_threads,
     )
 
   def _start_process(self):
