@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5488ac9f_c78dd402",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T14:01:46Z",
+      "side": 1,
+      "message": "ptal. Unfortunately, I don\u0027t see this on the stack trace of the flakes (it should crash immediately in eager sweeping when allocating a new object there)",
+      "revId": "8c7dcd19819a1ed4b66ac3b7ced918adb85a59f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
