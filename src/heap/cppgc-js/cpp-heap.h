@@ -39,9 +39,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   CppHeap(
       v8::Platform* platform,
       const std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>& custom_spaces,
-      const v8::WrapperDescriptor& wrapper_descriptor,
-      std::unique_ptr<cppgc::internal::MetricRecorder> metric_recorder =
-          nullptr);
+      const v8::WrapperDescriptor& wrapper_descriptor);
   ~CppHeap() final;
 
   CppHeap(const CppHeap&) = delete;
@@ -78,7 +76,22 @@ class V8_EXPORT_PRIVATE CppHeap final
   void AllocatedObjectSizeDecreased(size_t) final;
   void ResetAllocatedObjectSize(size_t) final {}
 
+  bool HasLastCppgcFullGcEvent() {
+    return last_cppgc_full_gc_event_.has_value();
+  }
+  const base::Optional<cppgc::internal::MetricRecorder::CppGCFullCycle>
+  ExtractLastCppgcFullGcEvent() {
+    return std::move(last_cppgc_full_gc_event_);
+  }
+  const base::Optional<
+      cppgc::internal::MetricRecorder::CppGCMainThreadIncrementalMark>
+  ExtractLastCppgcIncrementalMarkEvent() {
+    return std::move(last_cppgc_incremental_mark_event_);
+  }
+
  private:
+  class MetricRecorderAdapter;
+
   void FinalizeIncrementalGarbageCollectionIfNeeded(
       cppgc::Heap::StackState) final {
     // For unified heap, CppHeap shouldn't finalize independently (i.e.
@@ -103,6 +116,15 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   bool in_detached_testing_mode_ = false;
   bool force_incremental_marking_for_testing_ = false;
+
+  bool is_in_v8_marking_step_ = false;
+  base::Optional<cppgc::internal::MetricRecorder::CppGCFullCycle>
+      last_cppgc_full_gc_event_;
+  base::Optional<
+      cppgc::internal::MetricRecorder::CppGCMainThreadIncrementalMark>
+      last_cppgc_incremental_mark_event_;
+
+  friend class MetricRecorderAdapter;
 };
 
 }  // namespace internal
