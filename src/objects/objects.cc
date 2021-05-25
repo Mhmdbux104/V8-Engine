@@ -318,6 +318,35 @@ MaybeHandle<Object> Object::ConvertToNumberOrNumeric(Isolate* isolate,
 }
 
 // static
+MaybeHandle<Object> Object::ConvertToIntlMathematicalValue(
+    Isolate* isolate, Handle<Object> input) {
+  while (true) {
+    if (input->IsNumber()) {
+      return input;
+    }
+    if (input->IsString()) {
+      return input;
+    }
+    if (input->IsOddball()) {
+      return Oddball::ToNumber(isolate, Handle<Oddball>::cast(input));
+    }
+    if (input->IsSymbol()) {
+      THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kSymbolToNumber),
+                      Object);
+    }
+    if (input->IsBigInt()) {
+      THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kBigIntToNumber),
+                      Object);
+    }
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, input,
+        JSReceiver::ToPrimitive(Handle<JSReceiver>::cast(input),
+                                ToPrimitiveHint::kNumber),
+        Object);
+  }
+}
+
+// static
 MaybeHandle<Object> Object::ConvertToInteger(Isolate* isolate,
                                              Handle<Object> input) {
   ASSIGN_RETURN_ON_EXCEPTION(
