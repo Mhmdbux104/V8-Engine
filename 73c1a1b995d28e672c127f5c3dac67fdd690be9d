@@ -16,6 +16,23 @@
       "message": "Sorry, I\u0027ve notified you about this CL too fast. The failing test that caused the revert is fixed in patchset 2. PTALA.",
       "revId": "73c1a1b995d28e672c127f5c3dac67fdd690be9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0637b885_9eeb934e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T08:30:43Z",
+      "side": 1,
+      "message": "still lgtm :) ",
+      "revId": "73c1a1b995d28e672c127f5c3dac67fdd690be9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
