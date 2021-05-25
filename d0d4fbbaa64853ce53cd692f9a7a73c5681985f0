@@ -33,6 +33,23 @@
       "message": "Camillo, PTAL.\n\nThanks,\nMythri",
       "revId": "d0d4fbbaa64853ce53cd692f9a7a73c5681985f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4dfe72a_3531d42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-05-25T09:28:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d0d4fbbaa64853ce53cd692f9a7a73c5681985f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
