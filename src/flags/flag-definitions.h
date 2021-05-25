@@ -1399,6 +1399,12 @@ DEFINE_BOOL(test_small_max_function_context_stub_size, false,
 DEFINE_BOOL(inline_new, true, "use fast inline allocation")
 DEFINE_NEG_NEG_IMPLICATION(inline_new, turbo_allocation_folding)
 
+// bytecode-generator.cc
+DEFINE_UINT(switch_table_spread_threshold, 3,
+            "allow the jump table used for switch statements to span a range "
+            "of integers roughly equal to this number times the number of "
+            "clauses in the switch")
+
 // codegen-ia32.cc / codegen-arm.cc
 DEFINE_BOOL(trace, false, "trace javascript function calls")
 
