@@ -51,6 +51,24 @@
       "message": "Thanks for changing the reviewers list.\n\nDid you follow https://v8.dev/docs/contribute ?\nNamely, did you sign the CLA?",
       "revId": "09c97a4a504fa8419b1a111d1484854d2d7e7e67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b5a23d_ed38d81f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512203
+      },
+      "writtenOn": "2021-05-25T12:37:09Z",
+      "side": 1,
+      "message": "yep I have already signed the CLA, I see the pipeline complains that my name isn\u0027t in the AUTHORS file. how can I added my name there?",
+      "parentUuid": "16fa1a35_61c7ff89",
+      "revId": "09c97a4a504fa8419b1a111d1484854d2d7e7e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
