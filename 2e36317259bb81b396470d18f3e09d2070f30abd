@@ -16,6 +16,69 @@
       "message": "I\u0027ve fixed some flaky test failure. PTALA.",
       "revId": "2e36317259bb81b396470d18f3e09d2070f30abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b886f992_117f0bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T07:24:53Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2e36317259bb81b396470d18f3e09d2070f30abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae2926e_c6644307",
+        "filename": "src/heap/collection-barrier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T07:24:53Z",
+      "side": 1,
+      "message": "nit: inline getter on L100?",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "2e36317259bb81b396470d18f3e09d2070f30abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126600af_14cd60d6",
+        "filename": "src/heap/collection-barrier.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T07:24:53Z",
+      "side": 1,
+      "message": "nit: you could move those initializers to the decl site",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "2e36317259bb81b396470d18f3e09d2070f30abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
