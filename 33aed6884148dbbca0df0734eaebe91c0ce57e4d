@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "333a97a9_238122ed",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a321ed97_501f0f54",
+      "range": {
+        "startLine": 1800,
+        "startChar": 3,
+        "endLine": 1800,
+        "endChar": 4
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2633c419_2392fb1c",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd96895_06823edd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "I removed the duplicate_cases.",
+      "parentUuid": "2633c419_2392fb1c",
+      "range": {
+        "startLine": 1813,
+        "startChar": 16,
+        "endLine": 1813,
+        "endChar": 27
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6877a4b0_d3d46e0b",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "nit: these and the below aren\u0027t simple getters, so give them CamelCase names",
+      "range": {
+        "startLine": 1819,
+        "startChar": 7,
+        "endLine": 1819,
+        "endChar": 21
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd26d563_c0f17756",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6877a4b0_d3d46e0b",
       "range": {
         "startLine": 1819,
         "startChar": 7,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbaa0669_fa95cb4d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure, if we were on a 32-bit system (where doubles would plausibly be 32-bit as well), would it still work to compare to 0.0 (since JS numbers are guaranteed to be 64-bit). So I am checking if not, then do not use this optimization because it may turn out to be incorrect.",
+      "parentUuid": "1a8c8805_5c23ab4a",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1849,
+        "endChar": 3
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd448c4e_4e53b6a6",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -106,6 +202,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "this is in fact the only case, other \"heap numbers\" that alias Smis (like 1.0) are actually converted to Smis during parsing. So, you can get rid of this set and either just treat \"-0\" as identical to \"0\" (making ReduceToSmiValue additionally check for -0), or by having a \"minus_zero_was_seen\" bool that prevents positive zero from being covered.",
+      "range": {
+        "startLine": 1852,
+        "startChar": 5,
+        "endLine": 1852,
+        "endChar": 30
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246d248a_a5ef44b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1852,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd448c4e_4e53b6a6",
       "range": {
         "startLine": 1852,
         "startChar": 5,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa7d842_3712e975",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1861,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8de5442a_687d2780",
+      "range": {
+        "startLine": 1861,
+        "startChar": 9,
+        "endLine": 1861,
+        "endChar": 28
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e7ef36_0a6ce1f8",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "if you `insert` into covered_cases, you should get a return value of `std::pair\u003citerator, bool\u003e` where the bool tells you if the insert actually happened. That plus getting rid of heap_num_cases should help you get rid of the double covered_cases lookup here.",
+      "range": {
+        "startLine": 1869,
+        "startChar": 16,
+        "endLine": 1869,
+        "endChar": 29
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612c3bee_320367ab",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1869,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69e7ef36_0a6ce1f8",
       "range": {
         "startLine": 1869,
         "startChar": 16,
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584b4f4f_ab06822c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "824e5140_d9e83b20",
+      "range": {
+        "startLine": 1900,
+        "startChar": 9,
+        "endLine": 1900,
+        "endChar": 36
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "285dfc49_1a8219c8",
@@ -198,6 +390,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "nit: use `//` instead of `/*` comments.",
+      "range": {
+        "startLine": 1905,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 2
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7c1d92_47f9efac",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285dfc49_1a8219c8",
       "range": {
         "startLine": 1905,
         "startChar": 0,
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d90074_cd1aa502",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce92030_7339de7e",
+      "range": {
+        "startLine": 1923,
+        "startChar": 0,
+        "endLine": 1923,
+        "endChar": 1
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7d7ef99_4ea86a65",
@@ -254,6 +494,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4289ee1_98f4c66d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1928,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d7ef99_4ea86a65",
+      "range": {
+        "startLine": 1928,
+        "startChar": 55,
+        "endLine": 1928,
+        "endChar": 70
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57a85aa3_73b3da6d",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "nit: this probably wants to be on a new line. it may be worthwhile even writing the clauses with labels, so that you can make the jump targets explicit e.g.\n\n      SwitchOnSmi {1:@case_1, 2:@case_2, 3:@case_3, 4:@case_4, 5:@fallthrough}\n    fallthrough:\n      Star r1\n      LdaConstant [-0]\n      JumpIfStrictEqual r1 \u003c@case_minus_0\u003e\n      LdaConstant [0.5]\n      JumpIfStrictEqual r1 \u003c@case_0_5\u003e\n      jump_if_strict_equal 0.5 (to target)\n      Jump \u003c@default\u003e\n    case_minus_0:\n      \u003cout \u003d 10; break\u003e\n    case_1:\n      \u003cout \u003d 11; break\u003e\n    case_0:\n      \u003cout \u003d 12; break\u003e\n    case_2:\n      \u003cout \u003d 13\u003e\n    case_3:\n      \u003cout \u003d 14; break\u003e\n    case_0_5:\n      \u003cout \u003d 15; break\u003e\n    case_4:\n      \u003cout \u003d 16; break\u003e\n    default:\n      \u003cout \u003d 17; break\u003e",
+      "range": {
+        "startLine": 1932,
+        "startChar": 16,
+        "endLine": 1932,
+        "endChar": 44
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e82d99d_c480813c",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1932,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57a85aa3_73b3da6d",
       "range": {
         "startLine": 1932,
         "startChar": 16,
@@ -323,6 +611,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b385eb_bc93f6db",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "So since I am not guaranteed to determine if there is default ahead of time (because of the removal of search_default_only from the IsSwitchOptimizable()), I removed this part (since its only a maximum 1 slot difference in the array).",
+      "parentUuid": "46536ac7_48dd12c4",
+      "range": {
+        "startLine": 1950,
+        "startChar": 42,
+        "endLine": 1950,
+        "endChar": 63
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99590d7b_c205defa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86bd070d_5a231e56",
+      "range": {
+        "startLine": 1950,
+        "startChar": 6,
+        "endLine": 1950,
+        "endChar": 18
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0e8991c_45f07a21",
@@ -336,6 +672,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "why would you want to \"use jumps\" for the case where use_jump_table \u003d\u003d false and n_comp_cases \u003d\u003d 0?",
+      "range": {
+        "startLine": 1956,
+        "startChar": 19,
+        "endLine": 1956,
+        "endChar": 55
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bfe90d_c125f441",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1956,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e8991c_45f07a21",
       "range": {
         "startLine": 1956,
         "startChar": 19,
@@ -371,6 +731,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a61a7b8_e116da54",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "I removed the duplicate_cases set (by keeping the std::map), should I still put a TODO (for streamlining the map?)",
+      "parentUuid": "1b8942a9_16af5f84",
+      "range": {
+        "startLine": 2002,
+        "startChar": 16,
+        "endLine": 2002,
+        "endChar": 28
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9718fb79_086ed297",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -382,6 +766,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "I\u0027m worried this counter could go out of sync with the one above. Can you add a DEBUG-only (i.e. with #ifdef DEBUG) map from clause index to case_compare_ctr value, initialise it in the loop above, and DCHECK it in this one?",
+      "range": {
+        "startLine": 2006,
+        "startChar": 54,
+        "endLine": 2006,
+        "endChar": 70
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a68141b_ebe85eec",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2006,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9718fb79_086ed297",
       "range": {
         "startLine": 2006,
         "startChar": 54,
@@ -415,6 +823,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a433acf_d190dd01",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "399d307a_9c9df4c3",
+      "range": {
+        "startLine": 2008,
+        "startChar": 24,
+        "endLine": 2008,
+        "endChar": 34
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3ec8fe1_b2cd0d42",
@@ -428,6 +860,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "also, you should probably restore `CaseClause* clause \u003d clauses-\u003eat(i);` to only call clauses-\u003eat(i) once.",
+      "range": {
+        "startLine": 2012,
+        "startChar": 57,
+        "endLine": 2012,
+        "endChar": 71
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811e0acb_b76d9120",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2012,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ec8fe1_b2cd0d42",
       "range": {
         "startLine": 2012,
         "startChar": 57,
@@ -461,6 +917,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cec5991_13ad9218",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f58e6688_d26139aa",
+      "range": {
+        "startLine": 2230,
+        "startChar": 0,
+        "endLine": 2231,
+        "endChar": 24
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143abd43_ee6ed66e",
@@ -474,6 +954,30 @@
       "writtenOn": "2021-05-25T10:00:01Z",
       "side": 1,
       "message": "this test needs a \"case 1\" otherwise it doesn\u0027t catch the possible bug with 1 skipping over y--.",
+      "range": {
+        "startLine": 417,
+        "startChar": 4,
+        "endLine": 417,
+        "endChar": 11
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccc7490_4833d641",
+        "filename": "test/mjsunit/switch.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143abd43_ee6ed66e",
       "range": {
         "startLine": 417,
         "startChar": 4,

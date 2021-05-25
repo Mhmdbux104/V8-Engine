@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5993dd67_7525b8b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-25T23:48:56Z",
+      "side": 1,
+      "message": "Hi,\n\nThank you for the feedback!\nHere are my latest changes.\n\nThank you!",
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
