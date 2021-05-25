@@ -33,6 +33,24 @@
       "message": "I\u0027m not the expert on this particular piece of code, but intuitively I\u0027d have thought that we just put two subsequent main loops here, i.e.\n\n```\nif (hasAnyInstrumentationBreakpointHit) {\n  m_inspector-\u003eforEachSession(/* report only the breakpointIds for the instrumentation breakpoints */);\n  {\n    v8::Context::Scope scope(pausedContext);\n    m_inspector-\u003eclient()-\u003erunMessageLoopOnPause(contextGroupId);\n    m_pausedContextGroupId \u003d 0;\n  }\n}\n\nif (hasExceptionOrOtherBreakpointIdOrStepping) {\n  m_inspector-\u003eForEachSession(/* report other breakpointIds, exceptions, whatever */);\n  {\n    v8::Context::Scope scope(pausedContext);\n    m_inspector-\u003eclient()-\u003erunMessageLoopOnPause(contextGroupId);\n    m_pausedContextGroupId \u003d 0;\n  }\n}\n```",
       "revId": "3981d7965492041af7fe13684850c177ec593420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a25fae11_1eb98184",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-05-25T11:54:28Z",
+      "side": 1,
+      "message": "I also thought this would be the simpler solution.\n\nI suspect that the reason is that we would somehow get a confusing order of pause/resume/pause/resume? Sending the second pause upon resume would guarantee the right order?",
+      "parentUuid": "31b084f5_eea23afb",
+      "revId": "3981d7965492041af7fe13684850c177ec593420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
