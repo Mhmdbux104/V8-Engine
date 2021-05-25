@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f9e7d6_c6cbd55b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T14:47:50Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d306b9f7_326c4c10",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T14:47:50Z",
+      "side": 1,
+      "message": "When detached, we can either report with ContextId::Empty or not report.\nSince CppHeap isn\u0027t intended to run without an isolate, I think we can just not report.\nThis would mean that termination GCs don\u0027t report UMA since they run without an isolate.\n\nFor UMA reporting without an empty context id would also work, but I\u0027m not sure what that would mean for UKM.",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee36fed3_f12eef99",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T14:47:50Z",
+      "side": 1,
+      "message": "We need to make sure that both v8 and cppgc finished their GCs (specifically sweeping), otherwise we\u0027re missing data for the event.",
+      "range": {
+        "startLine": 1305,
+        "startChar": 15,
+        "endLine": 1305,
+        "endChar": 32
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
