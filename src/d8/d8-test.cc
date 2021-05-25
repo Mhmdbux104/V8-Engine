@@ -159,9 +159,8 @@ class FastCApiObject {
     CHECK_NOT_NULL(i_isolate);
     Isolate* isolate = reinterpret_cast<Isolate*>(i_isolate);
     HandleScope handle_scope(isolate);
-    return PerIsolateData::Get(isolate)
-        ->GetTestApiObjectCtor()
-        ->IsLeafTemplateForApiObject(object);
+    return PerIsolateData::Get(isolate)->GetTestApiObjectCtor()->HasInstance(
+        object);
   }
   static void IsFastCApiObjectSlowCallback(
       const FunctionCallbackInfo<Value>& args) {
@@ -186,7 +185,7 @@ class FastCApiObject {
       } else {
         result = PerIsolateData::Get(args.GetIsolate())
                      ->GetTestApiObjectCtor()
-                     ->IsLeafTemplateForApiObject(object);
+                     ->HasInstance(object);
       }
     }
 
@@ -310,14 +309,21 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::Add32BitIntSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &add_32bit_int_c_func));
-    CFunction is_valid_api_object_c_func =
-        CFunction::Make(FastCApiObject::IsFastCApiObjectFastCallback);
-    api_obj_ctor->PrototypeTemplate()->Set(
-        isolate, "is_fast_c_api_object",
-        FunctionTemplate::New(
-            isolate, FastCApiObject::IsFastCApiObjectSlowCallback,
-            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
-            SideEffectType::kHasSideEffect, &is_valid_api_object_c_func));
+    if (i::FLAG_turbo_fast_api_calls) {
+      CFunction is_valid_api_object_c_func =
+          CFunction::Make(FastCApiObject::IsFastCApiObjectFastCallback);
+      api_obj_ctor->PrototypeTemplate()->Set(
+          isolate, "is_fast_c_api_object",
+          FunctionTemplate::New(
+              isolate, FastCApiObject::IsFastCApiObjectSlowCallback,
+              Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+              SideEffectType::kHasSideEffect, &is_valid_api_object_c_func));
+    } else {
+      api_obj_ctor->PrototypeTemplate()->Set(
+          isolate, "is_fast_c_api_object",
+          FunctionTemplate::New(isolate,
+                                FastCApiObject::IsFastCApiObjectSlowCallback));
+    }
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "fast_call_count",
         FunctionTemplate::New(isolate, FastCApiObject::FastCallCount,
