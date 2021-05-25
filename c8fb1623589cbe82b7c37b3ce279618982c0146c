@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c8fb1623589cbe82b7c37b3ce279618982c0146c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6e94d74_7890d0ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-25T10:52:48Z",
+      "side": 1,
+      "message": "LGTM with a nit. Nice work!",
+      "revId": "c8fb1623589cbe82b7c37b3ce279618982c0146c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54734513_ab8a3692",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-25T10:52:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a `static_assert(kV8MaxWasmStructFields \u003c\u003d kMaxNumberOfDescriptors)` here to document this limitation more obviously (it\u0027s also enforced dynamically in Map::SetInstanceDescriptors, which is called below). \n\nFor now, kV8MaxWasmStructFields is unspec\u0027ed, and we arbitrarily set it to 999. I guess if WasmGC wants to officially specify a higher limit for the max struct field count, then we have a problem...",
+      "range": {
+        "startLine": 125,
+        "startChar": 11,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "c8fb1623589cbe82b7c37b3ce279618982c0146c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
