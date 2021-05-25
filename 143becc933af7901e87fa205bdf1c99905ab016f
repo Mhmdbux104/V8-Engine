@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38be5f5b_ca8faf65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T19:36:07Z",
+      "side": 1,
+      "message": "ptal, marked the interesting part with a comment",
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df2b3ce_6cf6d0fa",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T19:36:07Z",
+      "side": 1,
+      "message": "I just converted 1:1 here but it feels like we should maybe change this to\n  BaseSpace\u0026 space() const;\n\nReasoning: We already allow have `HeapBase\u0026 heap() const` above which allows us to get a modifiable heap from a const page, so we may as well do the same for space.",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
