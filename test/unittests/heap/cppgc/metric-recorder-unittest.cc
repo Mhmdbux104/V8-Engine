@@ -47,7 +47,7 @@ MetricRecorderImpl::CppGCMainThreadIncrementalSweep
 class MetricRecorderTest : public testing::TestWithHeap {
  public:
   MetricRecorderTest() : stats(Heap::From(GetHeap())->stats_collector()) {
-    stats->SetMetricRecorderForTesting(std::make_unique<MetricRecorderImpl>());
+    stats->SetMetricRecorder(std::make_unique<MetricRecorderImpl>());
   }
 
   void StartGC() {
