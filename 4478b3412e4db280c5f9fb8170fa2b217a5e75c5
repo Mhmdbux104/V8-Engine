@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fbc9b6a_9114c015",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3962,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T16:14:35Z",
+      "side": 1,
+      "message": "The reason for this DCHECK is that protected instructions do not distinguish between aligned/unaligned, so we can only use them on systems where all memory accesses are allowed to be unaligned. This is the case for x64, ia32, and arm (see InstructionSelector::AlignmentRequirements).\nI now\n1) restructured the code here to make this more clear,\n2) added documentation here,\n3) removed the redundant DCHECKs below, and\n4) removed the TODOs, as this is nothing to be fixed, but just a restriction of trap handlers.",
+      "parentUuid": "20a46c79_fd44bb42",
+      "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e150eee_41abc5e7",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-21T16:36:24Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f4235c_e35bfb09",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T16:14:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e150eee_41abc5e7",
       "revId": "4478b3412e4db280c5f9fb8170fa2b217a5e75c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
