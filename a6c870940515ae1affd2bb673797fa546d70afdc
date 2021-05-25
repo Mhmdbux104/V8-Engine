@@ -189,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e938b51f_6d05e63c",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T22:47:25Z",
+      "side": 1,
+      "message": "I undid the struct alignment for now as it broke some of the DCHECKs.\nI\u0027ll work on it if we decide we want to use memcpy (I\u0027m currently leaning against it).",
+      "parentUuid": "8e1eb393_2c1e77ed",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3dea6bb_a8032f2e",
         "filename": "src/heap/gc-tracer.h",
         "patchSetId": 3
