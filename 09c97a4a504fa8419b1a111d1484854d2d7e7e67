@@ -69,6 +69,24 @@
       "parentUuid": "16fa1a35_61c7ff89",
       "revId": "09c97a4a504fa8419b1a111d1484854d2d7e7e67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8948afa4_3e5a7234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512203
+      },
+      "writtenOn": "2021-05-25T13:09:36Z",
+      "side": 1,
+      "message": "I have updated the AUTHORS file manually I hope that\u0027s the correct way to do it. initially I thought it will be updated automatically.\n\nnow seems like I don\u0027t have access to run dry run.",
+      "parentUuid": "e3b5a23d_ed38d81f",
+      "revId": "09c97a4a504fa8419b1a111d1484854d2d7e7e67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
