@@ -51,6 +51,24 @@
       "parentUuid": "e128a80b_63ea25e4",
       "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a08a43_57afbded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T17:15:49Z",
+      "side": 1,
+      "message": "For running locally, I would recommend specifying the variant(s) directly: --variants\u003ddefault,wasm_write_protect_code\nThat should also fix the contradictory flags error.\n\nThat variant is only run on the two (debug + release) linux64 fyi bots. They are not part of the CQ by default. You can either add them manually using the \"CHOOSE TRYJOBS\" button, or you add this line to the CL description footer:\nCq-Include-Trybots: luci.v8.try:v8_linux64_fyi_rel_ng\n\nI think it would be a good idea to try to do this for every CL that touches any of the write protection code.",
+      "parentUuid": "2c0d0029_a94166dd",
+      "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
