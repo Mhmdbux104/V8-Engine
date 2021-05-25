@@ -51,6 +51,24 @@
       "parentUuid": "31b084f5_eea23afb",
       "revId": "3981d7965492041af7fe13684850c177ec593420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92c59bcf_13699f52",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1000763
+      },
+      "writtenOn": "2021-05-25T21:52:53Z",
+      "side": 1,
+      "message": "Updated.\n\nJust as before, I\u0027m constraining this to the scenario of hasScheduledBreakOnNextFunctionCall(). If I remove this constraint, and always do this, then we end up generating more pauses then before, because any instrumentation would generate a non-instrumentation pause.\n\nI ended up caching the instrumentation-breakpoint-ids (in sessionToInstrumentationBreakpoints). This is necessitated by V*DebuggerAgentImpl::didPause() removing the instrumentation breakpoinst: https://chromium.googlesource.com/v8/v8.git/+/refs/heads/main/src/inspector/v8-debugger-agent-impl.cc#1787 .\n\nI\u0027m not familiar with the lifetime of V8InspectorSessionImpl*. Is it ok to cache them between calls to didPause and runMessageLoopOnPause?",
+      "parentUuid": "a25fae11_1eb98184",
+      "revId": "3981d7965492041af7fe13684850c177ec593420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
