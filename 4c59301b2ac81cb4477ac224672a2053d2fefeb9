@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68111580_22b136b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-05-25T06:27:42Z",
+      "side": 1,
+      "message": "Kim, apparently Andrey didn\u0027t respond here, could you please take a look?",
+      "revId": "4c59301b2ac81cb4477ac224672a2053d2fefeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
