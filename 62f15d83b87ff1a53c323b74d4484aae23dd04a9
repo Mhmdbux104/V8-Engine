@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763f31db_53fb1d3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "Does this work with --turbo_concurrent_get_property_access_info?",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319a8e8b_ede6832e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "(It might be worth having a TryMakeRef overload for this pattern.)",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b08df904_35c260ad",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 321,
+        "startChar": 6,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7670f1d_6dda5a90",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 343,
+        "startChar": 25,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8f2069_9742bfbb",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "Are there uses of this left other than the wrapper above?",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8131c405_09af60a6",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-05-25T15:39:27Z",
+      "side": 1,
+      "message": "We can\u0027t embed non-cow elements arrays in generated code due to left-trimming.",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
