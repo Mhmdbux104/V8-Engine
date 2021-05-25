@@ -16,6 +16,41 @@
       "message": "ptal\n\nMichael: after this CL you\u0027ll become the only owner of src/libplatform. It probably make sense to find another co-owner.",
       "revId": "bcf9bee38768fe482f2e93cbe29909738fe79e7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ab6280_61d7253d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T07:31:24Z",
+      "side": 1,
+      "message": "Thanks, will reach out.",
+      "parentUuid": "46e5bf8e_95d7a7d1",
+      "revId": "bcf9bee38768fe482f2e93cbe29909738fe79e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881fac55_af02aba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T07:31:24Z",
+      "side": 1,
+      "message": "no-so-lgtm lgtm :/",
+      "revId": "bcf9bee38768fe482f2e93cbe29909738fe79e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
