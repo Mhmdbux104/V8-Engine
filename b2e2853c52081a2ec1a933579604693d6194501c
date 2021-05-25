@@ -56,6 +56,30 @@
       },
       "revId": "b2e2853c52081a2ec1a933579604693d6194501c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5a152e_c27c6ce2",
+        "filename": "src/wasm/wasm-limits.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-25T10:49:07Z",
+      "side": 1,
+      "message": "Ack, fixed.",
+      "parentUuid": "efd1afc8_53affba1",
+      "range": {
+        "startLine": 43,
+        "startChar": 58,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "b2e2853c52081a2ec1a933579604693d6194501c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
