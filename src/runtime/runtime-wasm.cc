@@ -637,5 +637,47 @@ RUNTIME_FUNCTION(Runtime_WasmAllocateRtt) {
   return *wasm::AllocateSubRtt(isolate, instance, type_index, parent);
 }
 
+RUNTIME_FUNCTION(Runtime_WasmArrayCopy) {
+  ClearThreadInWasmScope flag_scope(isolate);
+  HandleScope scope(isolate);
+  DCHECK_EQ(5, args.length());
+  CONVERT_ARG_HANDLE_CHECKED(WasmArray, dst_array, 0);
+  CONVERT_UINT32_ARG_CHECKED(dst_index, 1);
+  CONVERT_ARG_HANDLE_CHECKED(WasmArray, src_array, 2);
+  CONVERT_UINT32_ARG_CHECKED(src_index, 3);
+  CONVERT_UINT32_ARG_CHECKED(length, 4);
+  bool overlapping_ranges =
+      dst_array->ptr() == src_array->ptr() &&
+      (dst_index + length > src_index || src_index + length > dst_index);
+  wasm::ValueType element_type =
+      src_array->GcSafeType(src_array->map())->element_type();
+  if (element_type.is_reference()) {
+    ObjectSlot dst_slot = dst_array->ElementSlot(dst_index);
+    ObjectSlot src_slot = src_array->ElementSlot(src_index);
+    if (overlapping_ranges) {
+      isolate->heap()->MoveRange(*dst_array, dst_slot, src_slot, length,
+                                 UPDATE_WRITE_BARRIER);
+    } else {
+      isolate->heap()->CopyRange(*dst_array, dst_slot, src_slot, length,
+                                 UPDATE_WRITE_BARRIER);
+    }
+  } else {
+#define ARRAY_ELEMENT_ADDRESS(array, index)                          \
+  (reinterpret_cast<void*>((*array).ptr() + WasmArray::kHeaderSize - \
+                           kHeapObjectTag +                          \
+                           index * element_type.element_size_bytes()))
+    void* dst = ARRAY_ELEMENT_ADDRESS(dst_array, dst_index);
+    void* src = ARRAY_ELEMENT_ADDRESS(src_array, src_index);
+#undef ARRAY_ELEMENT_ADDRESS
+    size_t copy_size = length * element_type.element_size_bytes();
+    if (overlapping_ranges) {
+      MemMove(dst, src, copy_size);
+    } else {
+      MemCopy(dst, src, copy_size);
+    }
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 }  // namespace internal
 }  // namespace v8

@@ -663,6 +663,7 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   V(ArrayGetU, 0xfb15, _)        \
   V(ArraySet, 0xfb16, _)         \
   V(ArrayLen, 0xfb17, _)         \
+  V(ArrayCopy, 0xfb18, _)        \
   V(I31New, 0xfb20, _)           \
   V(I31GetS, 0xfb21, _)          \
   V(I31GetU, 0xfb22, _)          \

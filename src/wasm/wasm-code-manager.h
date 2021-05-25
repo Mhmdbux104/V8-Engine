@@ -96,6 +96,7 @@ struct WasmModule;
   V(RecordWriteOmitRememberedSetIgnoreFP) \
   V(ToNumber)                             \
   V(WasmAllocateArrayWithRtt)             \
+  V(WasmArrayCopy)                        \
   V(WasmAllocateRtt)                      \
   V(WasmAllocateStructWithRtt)            \
   V(WasmSubtypeCheck)                     \
