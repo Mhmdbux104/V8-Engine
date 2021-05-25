@@ -33,6 +33,24 @@
       "message": "This change LGTM, but I think I\u0027m missing some context for this change. The arm64 code only saves kDRegSizeInBits, so it is not saving the full SIMD register (would be kQRegSizeInBits). So is that wrong too?",
       "revId": "b6bb981a6f9a2d6fa4d3a5016238032905c2b452",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81d1caa_a44b0bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-25T09:55:47Z",
+      "side": 1,
+      "message": "Yes, you are right. We should have been saving the QReg (aka full VReg) rather than the DReg.\n\nTaking a second look at Arm32, we do have the NEON registers (QwNeonRegister) which are twice the double registers (DwVfpRegister). We do however, save all of the values for Arm32 (i.e. d0-d31 which is equivalent to q0-q15) https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/macro-assembler-arm.cc;l\u003d2250;drc\u003dec4fd32cf7f945923fa6bb332c061ecbdaaaa405",
+      "parentUuid": "1ea22280_1ac003f1",
+      "revId": "b6bb981a6f9a2d6fa4d3a5016238032905c2b452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
