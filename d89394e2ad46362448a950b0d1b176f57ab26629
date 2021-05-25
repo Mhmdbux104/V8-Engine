@@ -97,6 +97,30 @@
       },
       "revId": "d89394e2ad46362448a950b0d1b176f57ab26629",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b4ecb6_530fb7d1",
+        "filename": "src/debug/debug-evaluate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-25T06:05:40Z",
+      "side": 1,
+      "message": "I\u0027m not planning to keep this code, but rather following Simon/Toons plan of \"morphing existing scope infos\" on the original context chain eventually, so this code that touches the DebugEvaluate scope info will disappear anyways. It\u0027s just a baby step in the direction :-)",
+      "parentUuid": "5b916c7a_61600879",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 5
+      },
+      "revId": "d89394e2ad46362448a950b0d1b176f57ab26629",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
