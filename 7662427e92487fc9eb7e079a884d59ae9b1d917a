@@ -50,6 +50,42 @@
       "message": "These various places where we specify registers for scratch usage worry me for future maintenance. It is not easy to figure out which registers are safe to use. Can we do anything to improve or document this better?",
       "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c367b3_1edaa392",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-05-25T03:29:47Z",
+      "side": 1,
+      "message": "First i use t4 as PtrComprCageBaseRegister.\nI had replace it by s11. And add s10 to scratch_register_list which can be used in UseScratchRegisterScope.\nAnd add s8 s9 to  ALLOCATABLE_GENERAL_REGISTERS.",
+      "parentUuid": "2c6ac39c_86cf1017",
+      "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a062f1d_9df8b3a4",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1806,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-05-25T03:29:47Z",
+      "side": 1,
+      "message": "First i use t4 as PtrComprCageBaseRegister.\nI had replace it by s11. And add s10 to scratch_register_list which can be used in UseScratchRegisterScope.\nAnd add s8 s9 to  ALLOCATABLE_GENERAL_REGISTERS.",
+      "parentUuid": "978e3515_3bcd8341",
+      "revId": "7662427e92487fc9eb7e079a884d59ae9b1d917a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
