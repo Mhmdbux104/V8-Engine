@@ -125,8 +125,8 @@ void* ObjectAllocator::OutOfLineAllocateImpl(NormalPageSpace* space,
 
   // 1. If this allocation is big enough, allocate a large object.
   if (size >= kLargeObjectSizeThreshold) {
-    auto* large_space = LargePageSpace::From(
-        raw_heap_->Space(RawHeap::RegularSpaceType::kLarge));
+    auto* large_space = &LargePageSpace::From(
+        *raw_heap_->Space(RawHeap::RegularSpaceType::kLarge));
     return AllocateLargeObject(page_backend_, large_space, stats_collector_,
                                size, gcinfo);
   }
