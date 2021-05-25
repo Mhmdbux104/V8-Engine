@@ -28713,6 +28713,53 @@ TEST(FastApiCalls) {
 #endif  // V8_LITE_MODE
 }
 
+namespace {
+void FastCallback1TypedArray(v8::Local<v8::Object> receiver, int arg0,
+                             v8::FastApiTypedArray<double> arg1) {
+  // TODO(mslekova): Use the TypedArray parameter
+}
+
+void FastCallback2JSArray(v8::Local<v8::Object> receiver, int arg0,
+                          v8::Local<v8::Array> arg1) {
+  // TODO(mslekova): Use the JSArray parameter
+}
+}  // namespace
+
+TEST(FastApiSequenceOverloads) {
+#ifndef V8_LITE_MODE
+  if (i::FLAG_jitless) return;
+
+  v8::internal::FLAG_opt = true;
+  v8::internal::FLAG_turbo_fast_api_calls = true;
+  v8::internal::FLAG_allow_natives_syntax = true;
+  // Disable --always_opt, otherwise we haven't generated the necessary
+  // feedback to go down the "best optimization" path for the fast call.
+  v8::internal::FLAG_always_opt = false;
+
+  v8::CFunction typed_array_callback =
+      v8::CFunctionBuilder()
+          /* .MayDeopt() not calling it defaults to false */
+          .Fn(FastCallback1TypedArray)
+          .Arg<0, v8::CTypeInfo::Flags::kNone>()
+          .Arg<1, v8::CTypeInfo::Flags::kNone>()
+          .Arg<2, v8::CTypeInfo::Flags::kAllowSharedBit>()
+          .Build();
+  v8::CFunction js_array_callback =
+      v8::CFunctionBuilder()
+          /* .MayDeopt() not calling it defaults to false */
+          .Fn(FastCallback2JSArray)
+          .Arg<0, v8::CTypeInfo::Flags::kNone>()
+          .Arg<1, v8::CTypeInfo::Flags::kNone>()
+          .Arg<2, v8::CTypeInfo::Flags::kNone>()
+          .Build();
+
+  // TODO(mslekova): Create a FunctionTemplate with the 2 overloads.
+  USE(typed_array_callback);
+  USE(js_array_callback);
+
+#endif  // V8_LITE_MODE
+}
+
 THREADED_TEST(Recorder_GetContext) {
   using v8::Context;
   using v8::Local;
