@@ -69,6 +69,24 @@
       "parentUuid": "2c0d0029_a94166dd",
       "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ceb749_beed0742",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-05-25T17:45:19Z",
+      "side": 1,
+      "message": "Ah thanks for both tips. I confirmed that it passes the test suite locally with --variants, and added the Linux FYI release bot for good measure here. Since it turned green, submitted to CQ.",
+      "parentUuid": "10a08a43_57afbded",
+      "revId": "5320a35bc412a5f875b9813909e47158b7012e2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
