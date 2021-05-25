@@ -17,9 +17,10 @@ constexpr size_t kNoMarkedBytes = 0;
 constexpr size_t kMinReportedSize = StatsCollector::kAllocationThresholdBytes;
 
 class StatsCollectorTest : public ::testing::Test {
+  static constexpr Platform* kNoPlatform = nullptr;
+
  public:
-  StatsCollectorTest()
-      : stats(nullptr /* metric_recorder */, nullptr /* platform */) {}
+  StatsCollectorTest() : stats(kNoPlatform) {}
 
   void FakeAllocate(size_t bytes) {
     stats.NotifyAllocation(bytes);
