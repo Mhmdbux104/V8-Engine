@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89050bf1_cf3c5ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:10:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df2b3ce_6cf6d0fa",
@@ -36,6 +53,53 @@
         "startChar": 13,
         "endLine": 38,
         "endChar": 18
+      },
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7fa81c8_baa3e3ae",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:10:40Z",
+      "side": 1,
+      "message": "I agree, it makes sense.\n+1 for BaseSpace\u0026 space() const;",
+      "parentUuid": "3df2b3ce_6cf6d0fa",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20116c46_01549326",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-25T20:10:40Z",
+      "side": 1,
+      "message": "Change AllocateObjectOnSpace to take a reference?\nAlso raw_heap_-\u003eSpace?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 30
       },
       "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
