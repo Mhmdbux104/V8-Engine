@@ -453,6 +453,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "def0854a_c8b2157e",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-25T19:52:57Z",
+      "side": 1,
+      "message": "So, IIUC, then while pointer compression does work with the HP config, it will not apply HP to the cage.\n\n1) Why is that? Since V8 pages are the same size as HP, we may as well allocate the cage with HP enabled.\n\n2) If that doesn\u0027t work for some reason, then I think we should have an explicit flag on Allocate() that the callsite can switch to avoid this magic constant.",
+      "parentUuid": "c9157ed0_b0e01b25",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d08db95_562814ce",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 3
