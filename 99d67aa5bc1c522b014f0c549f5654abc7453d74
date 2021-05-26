@@ -33,6 +33,24 @@
       "message": "q: also pending_object?",
       "revId": "99d67aa5bc1c522b014f0c549f5654abc7453d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16311bf_52b369d8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2402,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-26T11:33:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc0101e_c7871b99",
+      "revId": "99d67aa5bc1c522b014f0c549f5654abc7453d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
