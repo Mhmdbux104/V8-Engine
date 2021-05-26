@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "188b207e_1c0c25f7",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b0bbc9_1992de3c",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 38
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4d34d1a_b8e1396e",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-05-25T13:16:12Z",
       "side": 1,
       "message": "nit: properties",
+      "range": {
+        "startLine": 900,
+        "startChar": 43,
+        "endLine": 900,
+        "endChar": 52
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcfbc19_8309b560",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d34d1a_b8e1396e",
       "range": {
         "startLine": 900,
         "startChar": 43,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8551d7_c2928a76",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8173a35e_b70218ad",
+      "range": {
+        "startLine": 901,
+        "startChar": 6,
+        "endLine": 901,
+        "endChar": 14
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f9bf84e_f9c9ea54",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-25T13:16:12Z",
       "side": 1,
       "message": "Please make both kRtt* values `UNREACHABLE`. They would return Map pointers, which we\u0027ll never allow. (It\u0027s still totally unclear how to handle RTTs on the JS boundary; for now we just disallow them.)",
+      "range": {
+        "startLine": 443,
+        "startChar": 4,
+        "endLine": 443,
+        "endChar": 20
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8977ec3_147d13ea",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f9bf84e_f9c9ea54",
       "range": {
         "startLine": 443,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5234e08a_44a871ca",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29c02e38_9751a7d1",
+      "range": {
+        "startLine": 946,
+        "startChar": 31,
+        "endLine": 946,
+        "endChar": 42
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfcc9e62_8e3edfb8",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-25T13:16:12Z",
       "side": 1,
       "message": "I don\u0027t think you need this. (This is the \"linear memory\", which GC\u0027ed objects don\u0027t use.)",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19d0a8c_8f82fb99",
+        "filename": "test/mjsunit/wasm/wasm-array-js-interop.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfcc9e62_8e3edfb8",
       "range": {
         "startLine": 16,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc14a062_1c2e8d92",
+        "filename": "test/mjsunit/wasm/wasm-struct-js-interop.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e8f7083_5984bfa5",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49edb096_f05235a6",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-05-25T13:16:12Z",
       "side": 1,
       "message": "assertEquals?",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "8c863e218e04461cafeab1f014b8f4c6b5dd282f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e325f8c_323cc841",
+        "filename": "test/mjsunit/wasm/wasm-struct-js-interop.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-26T13:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49edb096_f05235a6",
       "range": {
         "startLine": 75,
         "startChar": 6,
