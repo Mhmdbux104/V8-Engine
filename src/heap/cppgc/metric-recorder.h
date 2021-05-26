@@ -22,17 +22,17 @@ class MetricRecorder {
  public:
   struct CppGCFullCycle {
     struct IncrementalPhases {
-      int64_t mark_duration_us;
-      int64_t sweep_duration_us;
+      int64_t mark_duration_us = -1;
+      int64_t sweep_duration_us = -1;
     };
     struct Phases : public IncrementalPhases {
-      int64_t weak_duration_us;
-      int64_t compact_duration_us;
+      int64_t weak_duration_us = -1;
+      int64_t compact_duration_us = -1;
     };
     struct Sizes {
-      int64_t before_bytes;
-      int64_t after_bytes;
-      int64_t freed_bytes;
+      int64_t before_bytes = -1;
+      int64_t after_bytes = -1;
+      int64_t freed_bytes = -1;
     };
 
     Phases total;
@@ -47,11 +47,11 @@ class MetricRecorder {
   };
 
   struct CppGCMainThreadIncrementalMark {
-    int64_t duration_us;
+    int64_t duration_us = -1;
   };
 
   struct CppGCMainThreadIncrementalSweep {
-    int64_t duration_us;
+    int64_t duration_us = -1;
   };
 
   virtual ~MetricRecorder() = default;
