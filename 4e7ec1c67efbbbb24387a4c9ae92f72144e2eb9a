@@ -104,6 +104,24 @@
       "message": "nit: empty line above please",
       "revId": "4e7ec1c67efbbbb24387a4c9ae92f72144e2eb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9008d39b_a4806bbb",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-26T09:32:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76aca52e_6a0d227b",
+      "revId": "4e7ec1c67efbbbb24387a4c9ae92f72144e2eb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
