@@ -913,7 +913,9 @@ void JSGlobalObject::JSGlobalObjectVerify(Isolate* isolate) {
 }
 
 void Oddball::OddballVerify(Isolate* isolate) {
-  TorqueGeneratedOddball::OddballVerify(isolate);
+  // <no-torque>
+  //  TorqueGeneratedOddball::OddballVerify(isolate);
+  // </no-torque>
   Heap* heap = isolate->heap();
   Object number = to_number();
   if (number.IsHeapObject()) {

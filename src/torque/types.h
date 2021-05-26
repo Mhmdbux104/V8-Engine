@@ -668,6 +668,7 @@ class ClassType final : public AggregateType {
   std::string ToExplicitString() const override;
   std::string GetGeneratedTypeNameImpl() const override;
   std::string GetGeneratedTNodeTypeNameImpl() const override;
+  bool HasNoTorque() const { return flags_ & ClassFlag::kNoTorque; }
   bool IsExtern() const { return flags_ & ClassFlag::kExtern; }
   bool ShouldGeneratePrint() const {
     return !IsExtern() ||
