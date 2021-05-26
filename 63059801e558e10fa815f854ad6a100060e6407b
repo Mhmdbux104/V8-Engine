@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df22fadf_2673e409",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-26T09:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fadddaf_84c88bde",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "63059801e558e10fa815f854ad6a100060e6407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1a8b59_af1c2ef5",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-25T17:48:41Z",
       "side": 1,
       "message": "typo: should be kQRegSizeInBits",
+      "range": {
+        "startLine": 53,
+        "startChar": 45,
+        "endLine": 53,
+        "endChar": 60
+      },
+      "revId": "63059801e558e10fa815f854ad6a100060e6407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70bba2d7_c2e16c83",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-26T09:09:20Z",
+      "side": 1,
+      "message": "Done. Thanks for catching this! I originally had it as DReg to test the infrastructure, and forgot to change it to QReg",
+      "parentUuid": "dd1a8b59_af1c2ef5",
       "range": {
         "startLine": 53,
         "startChar": 45,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baa32d0d_362bc029",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-26T09:09:20Z",
+      "side": 1,
+      "message": "Movsd moves only 64 bits, and Movdqu moves 128. Not sure I understand the question.\n\nPS: I will land the CL . We can continue the discussion and make a follow-up CL, if needed.",
+      "parentUuid": "e8f5bc91_c112a7cb",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 12
+      },
+      "revId": "63059801e558e10fa815f854ad6a100060e6407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b583a4a1_836ef17f",
         "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
         "patchSetId": 6
@@ -117,6 +189,30 @@
       "writtenOn": "2021-05-25T17:48:41Z",
       "side": 1,
       "message": "nit: capitalize as Wasm.",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "63059801e558e10fa815f854ad6a100060e6407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3169dc8b_5814a0ce",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-26T09:09:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b583a4a1_836ef17f",
       "range": {
         "startLine": 25,
         "startChar": 11,
