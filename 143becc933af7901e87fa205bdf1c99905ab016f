@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da10671_7a07ee0b",
+        "filename": "src/heap/cppgc/heap-page.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:41:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7fa81c8_baa3e3ae",
+      "range": {
+        "startLine": 38,
+        "startChar": 13,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20116c46_01549326",
@@ -95,6 +119,30 @@
       "writtenOn": "2021-05-25T20:10:40Z",
       "side": 1,
       "message": "Change AllocateObjectOnSpace to take a reference?\nAlso raw_heap_-\u003eSpace?",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 30
+      },
+      "revId": "143becc933af7901e87fa205bdf1c99905ab016f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf2fefb_ee2535f9",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:41:59Z",
+      "side": 1,
+      "message": "Done, that required adjusting ObjectAllocator::*.\n\nThere\u0027s still more to do but I think we have a good cut in this CL.",
+      "parentUuid": "20116c46_01549326",
       "range": {
         "startLine": 77,
         "startChar": 9,
