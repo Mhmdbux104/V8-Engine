@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55d2de39_65a1f566",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-26T13:56:26Z",
+      "side": 1,
+      "message": "Good point, removed it.",
+      "parentUuid": "7e98e599_59899081",
+      "range": {
+        "startLine": 567,
+        "startChar": 34,
+        "endLine": 567,
+        "endChar": 47
+      },
+      "revId": "8b8bd9211130d3d083220028ef80aad22ef22ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d7aea1a_8e20612d",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3cba93_a812bfb3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-26T13:56:26Z",
+      "side": 1,
+      "message": "We won\u0027t support it for now. Added this to the comment, thanks.",
+      "parentUuid": "1d7aea1a_8e20612d",
+      "revId": "8b8bd9211130d3d083220028ef80aad22ef22ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b7d2ec0_3148afa1",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-05-26T11:21:52Z",
       "side": 1,
       "message": "Probably should run Flag::EnforceFlagImplications() to make sure everything is in sync.",
+      "range": {
+        "startLine": 28738,
+        "startChar": 0,
+        "endLine": 28738,
+        "endChar": 0
+      },
+      "revId": "8b8bd9211130d3d083220028ef80aad22ef22ca2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6d9fb1_39a96d6b",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 28738,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-26T13:56:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7d2ec0_3148afa1",
       "range": {
         "startLine": 28738,
         "startChar": 0,
