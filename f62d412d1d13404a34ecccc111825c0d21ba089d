@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bed9854_0650f04d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-26T06:46:26Z",
+      "side": 1,
+      "message": "+ishell for ptr compression. ",
+      "revId": "f62d412d1d13404a34ecccc111825c0d21ba089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ab94df_ac2e884a",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-26T06:46:26Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem right, see line 140 below.",
+      "revId": "f62d412d1d13404a34ecccc111825c0d21ba089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
