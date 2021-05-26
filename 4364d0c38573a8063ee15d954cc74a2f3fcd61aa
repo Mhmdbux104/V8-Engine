@@ -34,6 +34,24 @@
       "parentUuid": "fce6a5ca_350b1e87",
       "revId": "4364d0c38573a8063ee15d954cc74a2f3fcd61aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a68fb3d_05472208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-26T15:55:03Z",
+      "side": 1,
+      "message": "Not a problem, yes noticed beta branch tests are also failing (stable branch is fine).",
+      "parentUuid": "73bea387_53f7ff11",
+      "revId": "4364d0c38573a8063ee15d954cc74a2f3fcd61aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
