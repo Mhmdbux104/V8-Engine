@@ -283,7 +283,11 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
   bytes += NumRegs(list) * kSystemPointerSize;
 
   if (fp_mode == SaveFPRegsMode::kSave) {
-    bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      bytes += NumRegs(kCallerSavedDoubles) * kSimd128Size;
+    } else {
+      bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    }
   }
 
   return bytes;
@@ -308,8 +312,13 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   bytes += NumRegs(list) * kSystemPointerSize;
 
   if (fp_mode == SaveFPRegsMode::kSave) {
-    MultiPushDoubles(kCallerSavedDoubles);
-    bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      MultiPushV128(kCallerSavedDoubles);
+      bytes += NumRegs(kCallerSavedDoubles) * kSimd128Size;
+    } else {
+      MultiPushDoubles(kCallerSavedDoubles);
+      bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    }
   }
 
   return bytes;
@@ -319,8 +328,13 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                    Register exclusion2, Register exclusion3) {
   int bytes = 0;
   if (fp_mode == SaveFPRegsMode::kSave) {
-    MultiPopDoubles(kCallerSavedDoubles);
-    bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      MultiPopV128(kCallerSavedDoubles);
+      bytes += NumRegs(kCallerSavedDoubles) * kSimd128Size;
+    } else {
+      MultiPopDoubles(kCallerSavedDoubles);
+      bytes += NumRegs(kCallerSavedDoubles) * kDoubleSize;
+    }
   }
 
   RegList exclusions = 0;

@@ -57,6 +57,10 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
 
   if (fp_mode == SaveFPRegsMode::kSave) {
     bytes += kNumCallerSavedDoubles * kDoubleSize;
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      // PPC Simd registers are separate from FP registers.
+      bytes += kNumCallerSavedDoubles * kSimd128Size;
+    }
   }
 
   return bytes;
@@ -83,6 +87,11 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   if (fp_mode == SaveFPRegsMode::kSave) {
     MultiPushDoubles(kCallerSavedDoubles);
     bytes += kNumCallerSavedDoubles * kDoubleSize;
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      // PPC Simd registers are separate from FP registers.
+      MultiPushV128(kCallerSavedDoubles);
+      bytes += kNumCallerSavedDoubles * kSimd128Size;
+    }
   }
 
   return bytes;
@@ -92,6 +101,11 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                    Register exclusion2, Register exclusion3) {
   int bytes = 0;
   if (fp_mode == SaveFPRegsMode::kSave) {
+    if (CpuFeatures::SupportsWasmSimd128()) {
+      // PPC Simd registers are separate from FP registers.
+      MultiPopV128(kCallerSavedDoubles);
+      bytes += kNumCallerSavedDoubles * kSimd128Size;
+    }
     MultiPopDoubles(kCallerSavedDoubles);
     bytes += kNumCallerSavedDoubles * kDoubleSize;
   }
