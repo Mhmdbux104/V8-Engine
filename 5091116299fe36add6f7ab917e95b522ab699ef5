@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5c53f4c_161c3c38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T06:26:35Z",
+      "side": 1,
+      "message": "Around 30% total optimization time compared to the version with split optimizations, but it had similar effects to splitting in the degenerate version (20x speedup). I think it is definitely worth it.",
+      "parentUuid": "012fbd83_aac10ec1",
+      "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d73525c1_fdf8d664",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06e34bf_851ec252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T06:26:35Z",
+      "side": 1,
+      "message": "I think the current change should improve compilation times across the board with no loss of performance, so we should keep it. If you are suggesting this as an additional optimization, I am fine with that, but I am wondering if at that point we should merge the optimizations again.",
+      "parentUuid": "28fd301f_d242e849",
+      "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16d06247_42952029",
@@ -82,6 +118,30 @@
       "writtenOn": "2021-05-25T14:56:05Z",
       "side": 1,
       "message": "Do you mean \"if you want to use\"?",
+      "range": {
+        "startLine": 19,
+        "startChar": 61,
+        "endLine": 19,
+        "endChar": 67
+      },
+      "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d2879c_3ebce4c7",
+        "filename": "src/compiler/functional-list.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T06:26:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16d06247_42952029",
       "range": {
         "startLine": 19,
         "startChar": 61,
