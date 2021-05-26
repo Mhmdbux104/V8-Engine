@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7cb719_6694420f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-26T11:38:46Z",
+      "side": 1,
+      "message": "Please check the current state of the CI builder. Let\u0027s land this only when it\u0027s green.",
+      "revId": "65194406afb3241fe5fc276271d4a8fdd9b33484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a3f60c_eb810360",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-26T11:38:46Z",
+      "side": 1,
+      "message": "As such it should not be an experiment builder anymore. Could you move it to main console to the other linux64 builders?\n\nIt might not work on older branches, so you can specify that it exists first from current milestone and last milestone on.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 18
+      },
+      "revId": "65194406afb3241fe5fc276271d4a8fdd9b33484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
