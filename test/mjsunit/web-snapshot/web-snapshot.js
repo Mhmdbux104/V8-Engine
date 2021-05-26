@@ -8,25 +8,34 @@ function callString(f) {
     return '(' + f.toString() + ')()';
 }
 
-(function TestMinimal() {
+function use() {
+    result = {};
+    Realm.shared['exports'].forEach(x => result[x] = globalThis[x]);
+    return result;
+}
+
+function takeAndUseWebSnapshot(initialize, exports) {
+    // Make the exports list available across Realms.
+    Realm.shared = { 'exports': exports };
+    // Take a snapshot in Realm r1.
     const r1 = Realm.create();
+    Realm.eval(r1, callString(initialize));
+    const snapshot = Realm.takeWebSnapshot(r1, exports);
+    // Use the snapshot in Realm r2.
+    const r2 = Realm.create();
+    const success = Realm.useWebSnapshot(r2, snapshot);
+    assertTrue(success);
+    return Realm.eval(r2, callString(use));
+}
+
+(function TestMinimal() {
     function initialize() {
         globalThis.foo = {
             'str': 'hello',
             'n': 42,
         };
     }
-    Realm.eval(r1, callString(initialize));
-    const snapshot = Realm.takeWebSnapshot(r1, ['foo']);
-
-    const r2 = Realm.create();
-    function use() {
-        return globalThis.foo;
-    }
-    const success = Realm.useWebSnapshot(r2, snapshot);
-    assertTrue(success);
-
-    const foo = Realm.eval(r2, callString(use));
-    assertEquals(foo.str, 'hello');
-    assertEquals(foo.n, 42);
+    const exports = takeAndUseWebSnapshot(initialize, ['foo']);
+    assertEquals(exports.foo.str, 'hello');
+    assertEquals(exports.foo.n, 42);
 })();
