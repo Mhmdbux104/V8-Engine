@@ -39,6 +39,30 @@
       },
       "revId": "5e40280dc520c256b7769fa59ed7d0c1b0c57fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a05483_501009f8",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-26T12:26:19Z",
+      "side": 1,
+      "message": "PTAL, implemented in PS4.\n\nTo me it feels a bit wrong to change the `expected_failure_reason` based on `swarming` - the reason remains the same, we just want terser output when swarming is on. So the natural approach for me would be to use another progress mode (not \u0027verbose\u0027) on bots. Mode \u0027verbose\u0027 could print the full reason, mode \u0027for-bots\u0027 could format terse output.\n\nWdyt? Ofc it\u0027d be more work to change the progress mode used on bots.",
+      "parentUuid": "67d6d955_ab217048",
+      "range": {
+        "startLine": 208,
+        "startChar": 12,
+        "endLine": 210,
+        "endChar": 70
+      },
+      "revId": "5e40280dc520c256b7769fa59ed7d0c1b0c57fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
