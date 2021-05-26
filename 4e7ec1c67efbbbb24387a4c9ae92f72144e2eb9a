@@ -16,6 +16,40 @@
       "message": "Jakob Gruber PTAL\nRoss PTAL src/debug\nJakob Kummerow PTAL src/wasm",
       "revId": "4e7ec1c67efbbbb24387a4c9ae92f72144e2eb9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8e95a1_0cc1f2bf",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-26T07:02:36Z",
+      "side": 1,
+      "message": "Does the value matter? If not wdyt about changing to UndefinedConstant?",
+      "revId": "4e7ec1c67efbbbb24387a4c9ae92f72144e2eb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76aca52e_6a0d227b",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-26T07:02:36Z",
+      "side": 1,
+      "message": "nit: empty line above please",
+      "revId": "4e7ec1c67efbbbb24387a4c9ae92f72144e2eb9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
