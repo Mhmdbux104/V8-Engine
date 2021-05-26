@@ -33,6 +33,46 @@
       "message": "Georg FYI",
       "revId": "1052321c0b400cbb9645b894025450437ac65fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222a000c_ca32b5ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T11:56:47Z",
+      "side": 1,
+      "message": "lgtm to start and optimize when we know more on the performance",
+      "revId": "1052321c0b400cbb9645b894025450437ac65fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5333168a_a2b6443c",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T11:56:47Z",
+      "side": 1,
+      "message": "Do we actually need atomics with this approach? \n\nSame for pending_object_",
+      "range": {
+        "startLine": 281,
+        "startChar": 32,
+        "endLine": 281,
+        "endChar": 56
+      },
+      "revId": "1052321c0b400cbb9645b894025450437ac65fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
