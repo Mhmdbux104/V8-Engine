@@ -199,14 +199,24 @@ class TestCase(object):
         return any(flag.startswith(conflicting_flag[:-1]) for flag in flags)
       return False
 
+    def format_failure_reason(rule, incompatible_flag):
+      if self._test_config.swarming:
+        # Terse output on bots to reduce log sizes.
+        return "Flag contradiction"
+      return ("Rule " + rule + " in " +
+                "tools/testrunner/local/variants.py expected a flag " +
+                "contradiction error with " + incompatible_flag + ".")
+
+    # Returns True if successful, False if incompatible flags were found.
     def check_flags(incompatible_flags, actual_flags, rule):
       for incompatible_flag in incompatible_flags:
           if has_flag(incompatible_flag, actual_flags):
             self._statusfile_outcomes = outproc.OUTCOMES_FAIL
             self._expected_outcomes = outproc.OUTCOMES_FAIL
-            self.expected_failure_reason = ("Rule " + rule + " in " +
-                "tools/testrunner/local/variants.py expected a flag " +
-                "contradiction error with " + incompatible_flag + ".")
+            self.expected_failure_reason = format_failure_reason(rule,
+                    incompatible_flag)
+            return False
+      return True
 
     if not self._checked_flag_contradictions:
       self._checked_flag_contradictions = True
@@ -222,26 +232,34 @@ class TestCase(object):
         for flags in ALL_VARIANT_FLAGS[self.variant]:
           all_flags = (file_specific_flags + extra_flags
                        + normalize_flags(flags))
-          check_flags(negate_flags(all_flags), all_flags, "Flag negations")
+          if not check_flags(negate_flags(all_flags), all_flags,
+                             "Flag negations"):
+            return self._expected_outcomes
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the variant.
       if self.variant in INCOMPATIBLE_FLAGS_PER_VARIANT:
-        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant], file_specific_flags,
-                    "INCOMPATIBLE_FLAGS_PER_VARIANT[\""+self.variant+"\"]")
+        if not check_flags(
+                INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant], file_specific_flags,
+                "INCOMPATIBLE_FLAGS_PER_VARIANT[\""+self.variant+"\"]"):
+          return self._expected_outcomes
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the build.
       for variable, incompatible_flags in INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE.items():
         if self.suite.statusfile.variables[variable]:
-            check_flags(incompatible_flags, file_specific_flags,
-              "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\""+variable+"\"]")
+            if not check_flags(
+                    incompatible_flags, file_specific_flags,
+                    "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\""+variable+"\"]"):
+              return self._expected_outcomes
 
       # Contradiction: flags passed through --extra-flags are incompatible.
       for extra_flag, incompatible_flags in INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG.items():
         if has_flag(extra_flag, extra_flags):
-            check_flags(incompatible_flags, file_specific_flags,
-              "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\""+extra_flag+"\"]")
+            if not check_flags(
+                    incompatible_flags, file_specific_flags,
+                    "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\""+extra_flag+"\"]"):
+              return self._expected_outcomes
     return self._expected_outcomes
 
   @property

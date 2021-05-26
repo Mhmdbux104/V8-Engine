@@ -720,6 +720,7 @@ class BaseTestRunner(object):
         random_seed=options.random_seed,
         run_skipped=options.run_skipped,
         shell_dir=self.outdir,
+        swarming=options.swarming,
         timeout=timeout,
         verbose=options.verbose,
         regenerate_expected_files=options.regenerate_expected_files,

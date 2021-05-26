@@ -148,6 +148,8 @@ class VerboseProgressIndicator(SimpleProgressIndicator):
         outcome = 'FAIL'
     else:
       outcome = 'pass'
+      if test.expected_failure_reason != None:
+        outcome += ' (expected failure, %s)' % test.expected_failure_reason
     return '%s %s: %s' % (
       test, test.variant or 'default', outcome)
 

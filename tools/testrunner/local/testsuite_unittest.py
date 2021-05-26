@@ -33,6 +33,7 @@ class TestSuiteTest(unittest.TestCase):
         random_seed=0,
         run_skipped=False,
         shell_dir='fake_testsuite/fake_d8',
+        swarming=False,
         timeout=10,
         verbose=False,
     )

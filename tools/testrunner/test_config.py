@@ -18,6 +18,7 @@ class TestConfig(object):
                random_seed,
                run_skipped,
                shell_dir,
+               swarming,
                timeout,
                verbose,
                regenerate_expected_files=False):
@@ -31,6 +32,7 @@ class TestConfig(object):
     self.random_seed = random_seed or random_utils.random_seed()
     self.run_skipped = run_skipped
     self.shell_dir = shell_dir
+    self.swarming = swarming
     self.timeout = timeout
     self.verbose = verbose
     self.regenerate_expected_files = regenerate_expected_files
