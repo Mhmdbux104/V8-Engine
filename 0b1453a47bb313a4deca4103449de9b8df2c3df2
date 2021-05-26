@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d25f090_4195c123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-05-26T14:34:53Z",
+      "side": 1,
+      "message": "LGTM once https://crrev.com/c/2919949 has landed and has been rolled.",
+      "revId": "0b1453a47bb313a4deca4103449de9b8df2c3df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
