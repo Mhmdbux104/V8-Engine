@@ -35,6 +35,8 @@ extern runtime WasmI32AtomicWait(
 extern runtime WasmI64AtomicWait(
     Context, WasmInstanceObject, Number, BigInt, BigInt): Smi;
 extern runtime WasmAllocateRtt(Context, Smi, Map): Map;
+extern runtime WasmArrayCopy(
+    Context, WasmArray, Smi, WasmArray, Smi, Smi): JSAny;
 }
 
 namespace unsafe {
@@ -309,6 +311,32 @@ builtin WasmAllocateArrayWithRtt(
   *UnsafeConstCast(&result.map) = rtt;
   %RawDownCast<WasmArray>(result).length = length;
   return result;
+}
+
+builtin WasmArrayCopyWithChecks(
+    dstObject: Object, dstIndex: uint32, srcObject: Object, srcIndex: uint32,
+    length: uint32): JSAny {
+  if (dstObject == Null) tail ThrowWasmTrapNullDereference();
+  if (srcObject == Null) tail ThrowWasmTrapNullDereference();
+  const dstArray = %RawDownCast<WasmArray>(dstObject);
+  const srcArray = %RawDownCast<WasmArray>(srcObject);
+  // Check that the end of the copying range is in-bounds and that the range
+  // does not overflow.
+  if (dstIndex + length > dstArray.length || dstIndex + length < dstIndex ||
+      srcIndex + length > srcArray.length || srcIndex + length < srcIndex) {
+    tail ThrowWasmTrapArrayOutOfBounds();
+  }
+  tail runtime::WasmArrayCopy(
+      LoadContextFromFrame(), dstArray, SmiFromUint32(dstIndex), srcArray,
+      SmiFromUint32(srcIndex), SmiFromUint32(length));
+}
+
+builtin WasmArrayCopy(
+    dstArray: WasmArray, dstIndex: uint32, srcArray: WasmArray,
+    srcIndex: uint32, length: uint32): JSAny {
+  tail runtime::WasmArrayCopy(
+      LoadContextFromFrame(), dstArray, SmiFromUint32(dstIndex), srcArray,
+      SmiFromUint32(srcIndex), SmiFromUint32(length));
 }
 
 // Redeclaration with different typing (value is an Object, not JSAny).
