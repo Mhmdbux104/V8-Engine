@@ -73,6 +73,30 @@
       },
       "revId": "1052321c0b400cbb9645b894025450437ac65fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c992c0_5e014828",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-05-26T12:32:11Z",
+      "side": 1,
+      "message": "True, I think for PagedSpace we can remove the atomics. We still need it though for new space and large spaces (at least for the new_lo_space) for concurrent marking.",
+      "parentUuid": "5333168a_a2b6443c",
+      "range": {
+        "startLine": 281,
+        "startChar": 32,
+        "endLine": 281,
+        "endChar": 56
+      },
+      "revId": "1052321c0b400cbb9645b894025450437ac65fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
