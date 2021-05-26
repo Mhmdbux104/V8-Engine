@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e273477b_1d1ad2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-26T11:36:03Z",
+      "side": 1,
+      "message": "Please check Adam\u0027s last comment on the bug. It\u0027s not assigned to you right now...",
+      "revId": "0bc6d7c55e7b2b1d43b90d346849cfa9e5ce7ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
