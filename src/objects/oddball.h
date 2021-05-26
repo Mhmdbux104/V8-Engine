@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_ODDBALL_H_
 #define V8_OBJECTS_ODDBALL_H_
 
+#include "src/common/torque.h"
 #include "src/objects/primitive-heap-object.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -15,9 +16,38 @@ namespace internal {
 
 #include "torque-generated/src/objects/oddball-tq.inc"
 
+// Use _Number for now. TODO: Fix.
+class _Number;
+
 // The Oddball describes objects null, undefined, true, and false.
-class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
+class Oddball : public PrimitiveHeapObject {
+  friend class tq::Torque<tq::Export, tq::CustomCppClass, tq::CustomMap,
+                          tq::ApiExposedInstanceTypeValue<0x43>,
+                          tq::HighestInstanceTypeWithinParentClassRange,
+                          tq::NoTorque, tq::NoVerifier>;
+
  public:
+  inline double to_number_raw() const;
+  inline void set_to_number_raw(double value);
+
+  DECL_ACCESSORS(to_string, String)
+  DECL_ACCESSORS(to_number, Object)
+  DECL_ACCESSORS(type_of, String)
+
+  // Layout description.
+  static tq::Field<double>::Offset kToNumberRawOffset = HeapObject::kHeaderSize;
+  static tq::Field<String>::Offset kToStringOffset =
+      kToNumberRawOffset + kDoubleSize;
+  static tq::Field<_Number>::Offset kToNumberOffset =
+      kToStringOffset + kTaggedSize;
+  static tq::Field<String>::Offset kTypeOfOffset =
+      kToNumberOffset + kTaggedSize;
+  static tq::Field<Smi>::Offset kKindOffset = kTypeOfOffset + kTaggedSize;
+  static const int kSize = kKindOffset + kTaggedSize;
+
+  DECL_CAST(Oddball)
+  //  DECL_VERIFIER(Oddball)
+
   // [to_number_raw]: Cached raw to_number computed at startup.
   inline void set_to_number_raw_as_bits(uint64_t bits);
 
@@ -59,7 +89,15 @@ class Oddball : public TorqueGeneratedOddball<Oddball, PrimitiveHeapObject> {
 
   DECL_PRINTER(Oddball)
 
-  TQ_OBJECT_CONSTRUCTORS(Oddball)
+  inline static int32_t SizeFor() {
+    DCHECK(kHeaderSize == kSize && kHeaderSize == 28);
+    const int32_t size = kHeaderSize;
+    return size;
+  }
+  inline int32_t AllocatedSize() const { return SizeFor(); }
+  constexpr Oddball() = default;
+  inline explicit Oddball(Address ptr);
+  //  TQ_OBJECT_CONSTRUCTORS(Oddball)
 };
 
 }  // namespace internal

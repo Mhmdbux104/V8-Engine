@@ -11,6 +11,8 @@ from __future__ import print_function
 import subprocess
 import sys
 
+#print('run.py argument count: ', len(sys.argv))
+#print('run.py arguments: ', sys.argv[1])
 result = subprocess.call(sys.argv[1:])
 if result != 0:
   # Windows error codes such as 0xC0000005 and 0xC0000409 are much easier
