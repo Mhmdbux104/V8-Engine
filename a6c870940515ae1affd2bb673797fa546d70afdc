@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "166a9073_416a3ad9",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "I think we should report to Blink with an empty context id and then decide there what to do (filter or just report at least UMA as is).",
+      "parentUuid": "d306b9f7_326c4c10",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29c4f35_8b7d99b5",
@@ -201,6 +225,24 @@
       "side": 1,
       "message": "I undid the struct alignment for now as it broke some of the DCHECKs.\nI\u0027ll work on it if we decide we want to use memcpy (I\u0027m currently leaning against it).",
       "parentUuid": "8e1eb393_2c1e77ed",
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6bb55e0_2c65c480",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1337,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "Let\u0027s keep this for now.\n\nAlternatively, we could also provide include/cppgc/metrics.h and gets includes from include/v8-metrics.h. Not sure it\u0027s worth it.",
+      "parentUuid": "e938b51f_6d05e63c",
       "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

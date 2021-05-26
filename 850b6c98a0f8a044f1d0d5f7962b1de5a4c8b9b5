@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb0a4db0_a3b1b5df",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "I\u0027d add: This method is invoked by both, v8 and cppgc.",
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd8f4c7_b8f7e776",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "nit: const auto*?",
+      "range": {
+        "startLine": 1312,
+        "startChar": 2,
+        "endLine": 1312,
+        "endChar": 6
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b75b93_736a9160",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "I only realized now what this does. Should we make this `MetricsReportPending()` to align with the V8 version?",
+      "range": {
+        "startLine": 1314,
+        "startChar": 46,
+        "endLine": 1314,
+        "endChar": 69
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a28394_66da3297",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "nit: Can you drop the \"v8::internal\" part as all of this is in the same namespace.",
+      "range": {
+        "startLine": 1314,
+        "startChar": 7,
+        "endLine": 1314,
+        "endChar": 21
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aba3981_1ad1c695",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T10:13:48Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we just populate the cpp parts based on this conditional and then move the event over unconditionally?",
+      "range": {
+        "startLine": 1372,
+        "startChar": 14,
+        "endLine": 1372,
+        "endChar": 22
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
