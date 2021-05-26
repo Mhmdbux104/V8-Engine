@@ -117,6 +117,8 @@ static const char* const ANNOTATION_CPP_RELEASE_STORE = "@cppReleaseStore";
 // Generate C++ accessors with acquire load semantics.
 static const char* const ANNOTATION_CPP_ACQUIRE_LOAD = "@cppAcquireLoad";
 
+static const char* const ANNOTATION_NO_TORQUE = "@noTorque";
+
 inline bool IsConstexprName(const std::string& name) {
   return name.substr(0, std::strlen(CONSTEXPR_TYPE_PREFIX)) ==
          CONSTEXPR_TYPE_PREFIX;
@@ -158,6 +160,7 @@ enum class ClassFlag {
   kExport = 1 << 13,
   kDoNotGenerateCast = 1 << 14,
   kCustomMap = 1 << 15,
+  kNoTorque = 1 << 16,
 };
 using ClassFlags = base::Flags<ClassFlag>;
 

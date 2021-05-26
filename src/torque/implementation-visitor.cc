@@ -4578,6 +4578,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
     }
 
     for (const ClassType* type : TypeOracle::GetClasses()) {
+      if (type->HasNoTorque()) continue;
       auto& streams = GlobalContext::GeneratedPerFile(type->AttributedToFile());
       std::ostream& header = streams.class_definition_headerfile;
       std::ostream& inline_header = streams.class_definition_inline_headerfile;
@@ -4766,6 +4767,7 @@ void ImplementationVisitor::GeneratePrintDefinitions(
     NamespaceScope impl_namespaces(impl, {"v8", "internal"});
 
     for (const ClassType* type : TypeOracle::GetClasses()) {
+      if (type->HasNoTorque()) continue;
       if (!type->ShouldGeneratePrint()) continue;
 
       if (type->GenerateCppClassDefinitions()) {

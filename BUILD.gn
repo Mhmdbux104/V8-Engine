@@ -1506,6 +1506,7 @@ torque_files = [
   "src/objects/microtask.tq",
   "src/objects/module.tq",
   "src/objects/name.tq",
+
   "src/objects/oddball.tq",
   "src/objects/ordered-hash-table.tq",
   "src/objects/primitive-heap-object.tq",
@@ -1558,6 +1559,40 @@ if (v8_enable_webassembly) {
   ]
 }
 
+#
+# action("run_wrench") {
+#     visibility = [
+#       ":*",
+#     ]
+#
+#
+#   script = "tools/run.py"
+#
+#   destination_folder = "$target_gen_dir/wrench-generated"
+#
+#   wrench_files = [ "src/objects/oddball.h" ]
+#
+#   outputs = []
+#
+#   foreach(file, wrench_files) {
+#     filew = string_replace(file, ".h", ".tq")
+#     outputs += [
+#       "$destination_folder/$filew",
+#     ]
+#   }
+#
+# #  toolchain = v8_generator_toolchain
+#
+#   args = [
+#     "../../../clang-llvm/llvm-project/build/bin/v8-wrench",
+# #      "./" + rebase_path(
+# #              get_label_info(":torque($toolchain)", "root_out_dir") + "/wrench",
+# #              root_build_dir),
+#   ]
+#   args += wrench_files
+#
+# }
+
 # Template for running torque
 # When building with v8_verify_torque_generation_invariance=true we need
 # to be able to run torque for both 32 and 64 bits in the same build
@@ -1578,7 +1613,10 @@ template("run_torque") {
       "tools/gcmole/:*",
     ]
 
-    deps = [ ":torque($toolchain)" ]
+    deps = [
+      ":torque($toolchain)",
+      #      ":run_wrench"
+    ]
 
     script = "tools/run.py"
 
