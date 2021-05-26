@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f7edb8e_95b256bf",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb0a4db0_a3b1b5df",
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fd8f4c7_b8f7e776",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-26T10:13:48Z",
       "side": 1,
       "message": "nit: const auto*?",
+      "range": {
+        "startLine": 1312,
+        "startChar": 2,
+        "endLine": 1312,
+        "endChar": 6
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe537704_92bfbe93",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1312,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd8f4c7_b8f7e776",
       "range": {
         "startLine": 1312,
         "startChar": 2,
@@ -87,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f315f07_6fc6ee89",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68b75b93_736a9160",
+      "range": {
+        "startLine": 1314,
+        "startChar": 46,
+        "endLine": 1314,
+        "endChar": 69
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47645fc_a2780a8b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6a28394_66da3297",
+      "range": {
+        "startLine": 1314,
+        "startChar": 7,
+        "endLine": 1314,
+        "endChar": 21
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aba3981_1ad1c695",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-05-26T10:13:48Z",
       "side": 1,
       "message": "Shouldn\u0027t we just populate the cpp parts based on this conditional and then move the event over unconditionally?",
+      "range": {
+        "startLine": 1372,
+        "startChar": 14,
+        "endLine": 1372,
+        "endChar": 22
+      },
+      "revId": "850b6c98a0f8a044f1d0d5f7962b1de5a4c8b9b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7f51b38_6846bc03",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1372,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aba3981_1ad1c695",
       "range": {
         "startLine": 1372,
         "startChar": 14,

@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccef41f_cb922d23",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-26T12:32:10Z",
+      "side": 1,
+      "message": "I just realized that we can\u0027t even do that because if we don\u0027t have an Isolate then we can\u0027t get the v8::metrics::Recorder object from it (e.g. see line 250).\nWe don\u0027t have a way to report anything without an Isolate.\n\nIf we want to report via v8 and using the Recorder api, we will not be able to report UMA histogram without an Isolate unfortunately.",
+      "parentUuid": "166a9073_416a3ad9",
+      "range": {
+        "startLine": 317,
+        "startChar": 2,
+        "endLine": 317,
+        "endChar": 19
+      },
+      "revId": "a6c870940515ae1affd2bb673797fa546d70afdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c29c4f35_8b7d99b5",
