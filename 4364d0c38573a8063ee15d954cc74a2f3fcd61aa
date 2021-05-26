@@ -16,6 +16,24 @@
       "message": "I don\u0027t think we need this, a revert has already landed: https://chromium-review.googlesource.com/c/v8/v8/+/2917601",
       "revId": "4364d0c38573a8063ee15d954cc74a2f3fcd61aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bea387_53f7ff11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T15:53:02Z",
+      "side": 1,
+      "message": "Sorry, did not notice this is a back merge, my bad. Thanks for doing this.",
+      "parentUuid": "fce6a5ca_350b1e87",
+      "revId": "4364d0c38573a8063ee15d954cc74a2f3fcd61aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
