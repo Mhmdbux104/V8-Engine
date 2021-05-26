@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded9c2ec_40ad2941",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T13:17:00Z",
+      "side": 1,
+      "message": "Thanks a lot for all the patience! I think we are close and I will do the final round later today.",
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78338f35_89e57dc5",
+        "filename": "src/heap/cppgc/metric-recorder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T13:17:00Z",
+      "side": 1,
+      "message": "Only saw that now: Why the \"CppGC\" prefix in here? All of that is in cppgc::internal::*.",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f76ae0_e952b80d",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T13:17:00Z",
+      "side": 1,
+      "message": "Same as above: Shouldn\u0027t we have a conditional here that just fills out the cpp parts?",
+      "range": {
+        "startLine": 1406,
+        "startChar": 14,
+        "endLine": 1406,
+        "endChar": 22
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9949b2_da2d0c3e",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-26T13:17:00Z",
+      "side": 1,
+      "message": "Yes.",
+      "range": {
+        "startLine": 1411,
+        "startChar": 29,
+        "endLine": 1411,
+        "endChar": 40
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
