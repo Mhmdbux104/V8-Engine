@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f960738c_eea40710",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T06:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5c53f4c_161c3c38",
+      "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73525c1_fdf8d664",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-05-25T14:56:05Z",
       "side": 1,
       "message": "I would have preferred this be split in two CLs. Might still make sense now, in case you need to revert one of them.",
+      "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "924ef781_8b7b41fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-26T06:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73525c1_fdf8d664",
       "revId": "5091116299fe36add6f7ab917e95b522ab699ef5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
