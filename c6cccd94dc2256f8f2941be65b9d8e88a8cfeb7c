@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b282af5_5bcccdf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-26T19:09:51Z",
+      "side": 1,
+      "message": "Hi Zhi and Santiago,\n\nI just wanted to make sure if Push/PopCallerSaved function are never used within builtins?\nCpuFeatures::SupportsWasmSimd128() needs to evaluated during runtime, if these push/pop functions need to be called from builtins then we have to re-do this check using external references as it gets evaluated during making snapshot (compile time).\n\nWe need this runtime check as not all ppc/s390 machines support Simd.",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
