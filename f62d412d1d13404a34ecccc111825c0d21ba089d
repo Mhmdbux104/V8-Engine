@@ -33,6 +33,24 @@
       "message": "This doesn\u0027t seem right, see line 140 below.",
       "revId": "f62d412d1d13404a34ecccc111825c0d21ba089d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0faa7079_f299b65e",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-05-26T08:26:12Z",
+      "side": 1,
+      "message": "I delete it and add a conditional statements in decompression-optimizer.cc#108\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2914246/15/src/compiler/decompression-optimizer.cc#108",
+      "parentUuid": "61ab94df_ac2e884a",
+      "revId": "f62d412d1d13404a34ecccc111825c0d21ba089d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
