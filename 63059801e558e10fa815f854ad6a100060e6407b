@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8dd9b90_98e76098",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-05-26T16:24:29Z",
+      "side": 1,
+      "message": "I meant to use Movdqu (macro-assembler function), which checks for AVX and uses the AVX instruction if available, v.s. movdqu (assembler function), which always uses the SSE instruction.\nIt is good to be consistent because there can be performance penalty mixing AVX and SSE code on older hardware, but I think in this case it is not that important, we can leave this as it is. Thanks!",
+      "parentUuid": "baa32d0d_362bc029",
+      "range": {
+        "startLine": 346,
+        "startChar": 6,
+        "endLine": 346,
+        "endChar": 12
+      },
+      "revId": "63059801e558e10fa815f854ad6a100060e6407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b583a4a1_836ef17f",
