@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc59be3e_44e5c525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-05-27T09:13:10Z",
+      "side": 1,
+      "message": "Hi, Leszek and Toon,\nThere are my preliminary modification in arm64, do you agree with this change, or provide\nsome suggestions?",
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
