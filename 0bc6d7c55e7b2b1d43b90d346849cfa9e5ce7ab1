@@ -51,6 +51,23 @@
       "message": "PTAL due to https://crbug.com/v8/11824#c3",
       "revId": "0bc6d7c55e7b2b1d43b90d346849cfa9e5ce7ab1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9c83ed_9f03a120",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-27T08:19:13Z",
+      "side": 1,
+      "message": "In this case this is fine, thanks!",
+      "revId": "0bc6d7c55e7b2b1d43b90d346849cfa9e5ce7ab1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
