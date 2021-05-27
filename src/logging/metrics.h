@@ -26,6 +26,8 @@ class Recorder : public std::enable_shared_from_this<Recorder> {
       Isolate* isolate,
       const std::shared_ptr<v8::metrics::Recorder>& embedder_recorder);
 
+  V8_EXPORT_PRIVATE bool HasRecorder() const;
+
   V8_EXPORT_PRIVATE void NotifyIsolateDisposal();
 
   template <class T>
