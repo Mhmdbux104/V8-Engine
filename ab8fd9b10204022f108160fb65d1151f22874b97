@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd697165_ea2b720f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T08:49:28Z",
+      "side": 1,
+      "message": "Locally, I still observe the crash on the CppHeap side which should mean that the issue is not directly in cppgc (write barriers, live bytes) but somewhere in the interaction with V8",
+      "revId": "ab8fd9b10204022f108160fb65d1151f22874b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
