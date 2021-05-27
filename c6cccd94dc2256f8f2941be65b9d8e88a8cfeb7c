@@ -88,6 +88,24 @@
       "parentUuid": "1299da8f_d9055a9e",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750235a9_785d9d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-27T15:26:49Z",
+      "side": 1,
+      "message": "The issue can also happen the other way around, i.e `SupportsWasmSimd128` returns false when compiling but you run the generated binary on a machine with Simd available.",
+      "parentUuid": "0af33319_de77a92e",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
