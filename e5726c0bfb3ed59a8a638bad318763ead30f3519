@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d420cd03_b622efdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-05-27T06:38:23Z",
+      "side": 1,
+      "message": "Hi Jakob\n\nI think the plan is to get this CL merge first, then update https://chromium-review.googlesource.com/c/v8/v8/+/2873767 to make use of this flag.\n\nCL-2873767 currently uses FLAG_turbo_allocation_folding to check inline allocation in CodeStubAssembler::AllocateUninitializedJSArrayWithElements. This is a compile-time check and should be replaced with the flag added by this CL.\n\nJakob, if this CL looks good for you, I\u0027ll just submit it? Also, could you please take a look again at https://chromium-review.googlesource.com/c/v8/v8/+/2897326? This one does the similar thing -- adding a compile-time allocation-site-tracking flag. Thanks!\n\nCheers\n-- Wenyu",
+      "parentUuid": "eaab5b65_47367b61",
+      "revId": "e5726c0bfb3ed59a8a638bad318763ead30f3519",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b02ca66b_844548a0",
         "filename": "BUILD.gn",
         "patchSetId": 5
