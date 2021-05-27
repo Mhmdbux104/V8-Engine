@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b62595_6ca97017",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-27T23:31:33Z",
+      "side": 1,
+      "message": "ArrayIndex only go up to 2^32, while all numbers are ToString\u0027d for property names [1]. Does this also deduplicate numbers \u003e 2^32?\n\n[1] https://tc39.es/ecma262/#sec-object-initializer-runtime-semantics-evaluation",
+      "revId": "b38fa505501d448bf66ac41a03acc87fc6fa719b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
