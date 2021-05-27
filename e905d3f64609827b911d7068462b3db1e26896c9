@@ -16,6 +16,75 @@
       "message": "Thanks, Georg!",
       "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c80a90d_50e860c9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-27T16:23:37Z",
+      "side": 1,
+      "message": "Could you also add an explicit tests for this method?",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 51
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fadea0c9_7042e0cb",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-27T16:23:37Z",
+      "side": 1,
+      "message": "let\u0027s turn this into a enum, I\u0027m consistently misreading true vs false here 😊",
+      "range": {
+        "startLine": 341,
+        "startChar": 13,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ad792e_85448502",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-27T16:23:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t this contradict the above statement in the loop?\n\nIn the above loop the values !\u003d while here both have to be  CTypeInfo::SequenceType::kScalar",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
