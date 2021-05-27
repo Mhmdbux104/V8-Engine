@@ -70,6 +70,24 @@
       "parentUuid": "53b687c3_786d2776",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af33319_de77a92e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-27T15:24:09Z",
+      "side": 1,
+      "message": "This is actually a generic issue, not specific to s390 or ppc. Assume we compile V8/Nodejs on a machine with Simd enabled, `CpuFeatures::SupportsWasmSimd128()` will return true during makesnapshot (compile time) and some Simd specific codes get hard coded into the generated builtins. Then you run this binary on a machine without Simd. The hard coded Simd codes in builtins will crash at runtime as they are not available in the second machine.\n\nI assume the same would apply to x64? i.e how do you detect if AVX is available or not in order to fallback to SSE when generating builtins?",
+      "parentUuid": "1299da8f_d9055a9e",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
