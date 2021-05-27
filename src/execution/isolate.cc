@@ -98,17 +98,28 @@
 #include "unicode/uobject.h"
 #endif  // V8_INTL_SUPPORT
 
+#if V8_OS_STARBOARD
+#include "src/poems.h"
+#endif
+
 #if defined(V8_OS_WIN64)
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
 
 #ifdef V8_ENABLE_CONSERVATIVE_STACK_SCANNING
+#include "src/base/platform/wrappers.h"
 #include "src/heap/conservative-stack-visitor.h"
 #endif
 
-extern "C" const uint8_t* v8_Default_embedded_blob_code_;
+#if !defined(DISABLE_WASM_COMPILER_ISSUE_STARBOARD)
+#define CONST const
+#else
+#define CONST
+#endif
+
+extern "C" CONST uint8_t* v8_Default_embedded_blob_code_;
 extern "C" uint32_t v8_Default_embedded_blob_code_size_;
-extern "C" const uint8_t* v8_Default_embedded_blob_data_;
+extern "C" CONST uint8_t* v8_Default_embedded_blob_data_;
 extern "C" uint32_t v8_Default_embedded_blob_data_size_;
 
 namespace v8 {
@@ -126,13 +137,13 @@ namespace internal {
 #define TRACE_ISOLATE(tag)
 #endif
 
-const uint8_t* DefaultEmbeddedBlobCode() {
+CONST uint8_t* DefaultEmbeddedBlobCode() {
   return v8_Default_embedded_blob_code_;
 }
 uint32_t DefaultEmbeddedBlobCodeSize() {
   return v8_Default_embedded_blob_code_size_;
 }
-const uint8_t* DefaultEmbeddedBlobData() {
+CONST uint8_t* DefaultEmbeddedBlobData() {
   return v8_Default_embedded_blob_data_;
 }
 uint32_t DefaultEmbeddedBlobDataSize() {
@@ -168,9 +179,13 @@ namespace {
 // variables before accessing them. Different threads may race, but this is fine
 // since they all attempt to set the same values of the blob pointer and size.
 
-std::atomic<const uint8_t*> current_embedded_blob_code_(nullptr);
+#if defined(DISABLE_WASM_COMPILER_ISSUE_STARBOARD)
+// This is why we need the CONST workaround in this file: atomic can't be used
+// with const on some compiler.
+#endif
+std::atomic<CONST uint8_t*> current_embedded_blob_code_(nullptr);
 std::atomic<uint32_t> current_embedded_blob_code_size_(0);
-std::atomic<const uint8_t*> current_embedded_blob_data_(nullptr);
+std::atomic<CONST uint8_t*> current_embedded_blob_data_(nullptr);
 std::atomic<uint32_t> current_embedded_blob_data_size_(0);
 
 // The various workflows around embedded snapshots are fairly complex. We need
@@ -203,25 +218,25 @@ std::atomic<uint32_t> current_embedded_blob_data_size_(0);
 // - current_embedded_blob_refs_
 base::LazyMutex current_embedded_blob_refcount_mutex_ = LAZY_MUTEX_INITIALIZER;
 
-const uint8_t* sticky_embedded_blob_code_ = nullptr;
+CONST uint8_t* sticky_embedded_blob_code_ = nullptr;
 uint32_t sticky_embedded_blob_code_size_ = 0;
-const uint8_t* sticky_embedded_blob_data_ = nullptr;
+CONST uint8_t* sticky_embedded_blob_data_ = nullptr;
 uint32_t sticky_embedded_blob_data_size_ = 0;
 
 bool enable_embedded_blob_refcounting_ = true;
 int current_embedded_blob_refs_ = 0;
 
-const uint8_t* StickyEmbeddedBlobCode() { return sticky_embedded_blob_code_; }
+CONST uint8_t* StickyEmbeddedBlobCode() { return sticky_embedded_blob_code_; }
 uint32_t StickyEmbeddedBlobCodeSize() {
   return sticky_embedded_blob_code_size_;
 }
-const uint8_t* StickyEmbeddedBlobData() { return sticky_embedded_blob_data_; }
+CONST uint8_t* StickyEmbeddedBlobData() { return sticky_embedded_blob_data_; }
 uint32_t StickyEmbeddedBlobDataSize() {
   return sticky_embedded_blob_data_size_;
 }
 
-void SetStickyEmbeddedBlob(const uint8_t* code, uint32_t code_size,
-                           const uint8_t* data, uint32_t data_size) {
+void SetStickyEmbeddedBlob(CONST uint8_t* code, uint32_t code_size,
+                           CONST uint8_t* data, uint32_t data_size) {
   sticky_embedded_blob_code_ = code;
   sticky_embedded_blob_code_size_ = code_size;
   sticky_embedded_blob_data_ = data;
@@ -276,8 +291,8 @@ bool Isolate::CurrentEmbeddedBlobIsBinaryEmbedded() {
   return code == DefaultEmbeddedBlobCode();
 }
 
-void Isolate::SetEmbeddedBlob(const uint8_t* code, uint32_t code_size,
-                              const uint8_t* data, uint32_t data_size) {
+void Isolate::SetEmbeddedBlob(CONST uint8_t* code, uint32_t code_size,
+                              CONST uint8_t* data, uint32_t data_size) {
   CHECK_NOT_NULL(code);
   CHECK_NOT_NULL(data);
 
@@ -1599,16 +1614,16 @@ Object Isolate::ThrowInternal(Object raw_exception, MessageLocation* location) {
   Handle<Object> exception(raw_exception, this);
 
   if (FLAG_print_all_exceptions) {
-    printf("=========================================================\n");
-    printf("Exception thrown:\n");
+    PrintF("=========================================================\n");
+    PrintF("Exception thrown:\n");
     if (location) {
       Handle<Script> script = location->script();
       Handle<Object> name(script->GetNameOrSourceURL(), this);
-      printf("at ");
+      PrintF("at ");
       if (name->IsString() && String::cast(*name).length() > 0)
         String::cast(*name).PrintOn(stdout);
       else
-        printf("<anonymous>");
+        PrintF("<anonymous>");
 // Script::GetLineNumber and Script::GetColumnNumber can allocate on the heap to
 // initialize the line_ends array, so be careful when calling them.
 #ifdef DEBUG
@@ -1617,7 +1632,7 @@ Object Isolate::ThrowInternal(Object raw_exception, MessageLocation* location) {
 #else
       if ((false)) {
 #endif
-        printf(", %d:%d - %d:%d\n",
+        PrintF(", %d:%d - %d:%d\n",
                Script::GetLineNumber(script, location->start_pos()) + 1,
                Script::GetColumnNumber(script, location->start_pos()),
                Script::GetLineNumber(script, location->end_pos()) + 1,
@@ -1625,13 +1640,14 @@ Object Isolate::ThrowInternal(Object raw_exception, MessageLocation* location) {
         // Make sure to update the raw exception pointer in case it moved.
         raw_exception = *exception;
       } else {
-        printf(", line %d\n", script->GetLineNumber(location->start_pos()) + 1);
+        PrintF(", line %d\n", script->GetLineNumber(location->start_pos()) + 1);
       }
     }
     raw_exception.Print();
-    printf("Stack Trace:\n");
+    PrintF("Stack Trace:\n");
     PrintStack(stdout);
-    printf("=========================================================\n");
+
+    PrintF("=========================================================\n");
   }
 
   // Determine whether a message needs to be created for the given exception
@@ -3110,7 +3126,7 @@ void Isolate::Deinit() {
 
   heap_.TearDown();
   FILE* logfile = logger_->TearDownAndGetLogFile();
-  if (logfile != nullptr) fclose(logfile);
+  if (logfile != nullptr) base::Fclose(logfile);
 
   if (wasm_engine_) {
     wasm_engine_->RemoveIsolate(this);
@@ -3327,9 +3343,9 @@ bool IsolateIsCompatibleWithEmbeddedBlob(Isolate* isolate) {
 }  // namespace
 
 void Isolate::InitializeDefaultEmbeddedBlob() {
-  const uint8_t* code = DefaultEmbeddedBlobCode();
+  CONST uint8_t* code = DefaultEmbeddedBlobCode();
   uint32_t code_size = DefaultEmbeddedBlobCodeSize();
-  const uint8_t* data = DefaultEmbeddedBlobData();
+  CONST uint8_t* data = DefaultEmbeddedBlobData();
   uint32_t data_size = DefaultEmbeddedBlobDataSize();
 
 #ifdef V8_MULTI_SNAPSHOTS
@@ -3383,9 +3399,14 @@ void Isolate::CreateAndSetEmbeddedBlob() {
                                                       &data, &data_size);
 
     CHECK_EQ(0, current_embedded_blob_refs_);
+#if !defined(DISABLE_WASM_COMPILER_ISSUE_STARBOARD)
     const uint8_t* const_code = const_cast<const uint8_t*>(code);
     const uint8_t* const_data = const_cast<const uint8_t*>(data);
     SetEmbeddedBlob(const_code, code_size, const_data, data_size);
+#else
+    SetEmbeddedBlob(code, code_size, data, data_size);
+#endif
+
     current_embedded_blob_refs_++;
 
     SetStickyEmbeddedBlob(code, code_size, data, data_size);
@@ -3679,10 +3700,12 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (!create_heap_objects)
     Assembler::QuietNaN(ReadOnlyRoots(this).nan_value());
 
+#if !V8_OS_STARBOARD
   if (FLAG_trace_turbo) {
     // Create an empty file.
     std::ofstream(GetTurboCfgFileName(this).c_str(), std::ios_base::trunc);
   }
+#endif  // V8_OS_STARBOARD
 
   {
     HandleScope scope(this);
