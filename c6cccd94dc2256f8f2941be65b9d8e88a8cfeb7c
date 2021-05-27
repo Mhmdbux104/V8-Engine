@@ -34,6 +34,24 @@
       "parentUuid": "8b282af5_5bcccdf4",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b687c3_786d2776",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-27T14:39:36Z",
+      "side": 1,
+      "message": "Thanks for the information.\n\n`CpuFeatures::SupportsWasmSimd128()` isn\u0027t actually expensive in our case, the boolean value gets evaluated once when v8 starts, then we just return the value whenever needed.\n\nSo, correct me if i\u0027m wrong, since push/pop functions could be used when generating builtins (their result may end up in the generated embedded.S file), we can\u0027t use `CpuFeatures::SupportsWasmSimd128()` safely here and we need to fall back to a runtime check like we do here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/s390/builtins-s390.cc;l\u003d2476\n\nThe problem is running all that check whenever we push/pop registers could effect performance. Is there a way to detect if we are generating builtins, or we are at runtime (maybe using `tasm()-\u003eoptions()`) ? We could then safely use `CpuFeatures::SupportsWasmSimd128()` if we are at runtime, else fall back to the manual checks.",
+      "parentUuid": "aaa06755_f789f527",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
