@@ -211,7 +211,7 @@ constexpr RegList WriteBarrierDescriptor::ComputeSavedRegisters(
   // Only push clobbered registers.
   RegList registers = 0;
   if (object != ObjectRegister()) registers |= ObjectRegister().bit();
-  if (slot_address != SlotAddressRegister()) {
+  if (slot_address != no_reg && slot_address != SlotAddressRegister()) {
     registers |= SlotAddressRegister().bit();
   }
   return registers;

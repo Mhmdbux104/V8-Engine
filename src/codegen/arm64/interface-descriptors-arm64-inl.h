@@ -22,8 +22,12 @@ constexpr auto CallInterfaceDescriptor::DefaultRegisterArray() {
 
 // static
 constexpr auto WriteBarrierDescriptor::registers() {
+<<<<<<< HEAD
+  return RegisterArray(x1, x2, x3, x4, x5, kReturnRegister0);
+=======
   STATIC_ASSERT(kReturnRegister0 == x0);
   return RegisterArray(x1, x2, x3, x4, x0);
+>>>>>>> 5e9b1bbdbbb04dc466b9b2416a71df4c328a710b
 }
 
 // static

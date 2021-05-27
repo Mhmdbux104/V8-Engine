@@ -481,7 +481,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
   }
   CheckPageFlag(src.gp(), MemoryChunk::kPointersToHereAreInterestingMask, ne,
                 &exit);
-  CallRecordWriteStub(dst_addr,
+  CallRecordWriteStubSaveRegisters(dst_addr,
                       dst_op.IsRegisterOffset()
                           ? Operand(dst_op.regoffset().X())
                           : Operand(dst_op.offset()),

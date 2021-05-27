@@ -473,13 +473,9 @@ class StaticCallInterfaceDescriptor : public CallInterfaceDescriptor {
   static constexpr inline Register GetRegisterParameter(int i) {
     return DerivedDescriptor::registers()[i];
   }
+
   explicit StaticCallInterfaceDescriptor(CallDescriptors::Key key)
       : CallInterfaceDescriptor(key) {}
-
-#if DEBUG
-  // Overwrite in DerivedDescriptor.
-  static void Verify(CallInterfaceDescriptorData* data);
-#endif
 
  private:
   // {CallDescriptors} is allowed to call the private {Initialize} method.
@@ -1029,19 +1025,15 @@ class WriteBarrierDescriptor final
   static constexpr inline Register ValueRegister();
   static constexpr inline RegList ComputeSavedRegisters(Register object,
                                                         Register slot_address);
-#if DEBUG
-  static void Verify(CallInterfaceDescriptorData* data);
-#endif
 };
 
 #ifdef V8_IS_TSAN
 class TSANRelaxedStoreDescriptor final
     : public StaticCallInterfaceDescriptor<TSANRelaxedStoreDescriptor> {
  public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kValue, kFPMode)
-  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),       // kAddress
-                         MachineType::AnyTagged(),     // kValue
-                         MachineType::TaggedSigned())  // kFPMode
+  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kValue)
+  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),    // kAddress
+                         MachineType::AnyTagged())  // kValue
 
   DECLARE_DESCRIPTOR(TSANRelaxedStoreDescriptor)
 
