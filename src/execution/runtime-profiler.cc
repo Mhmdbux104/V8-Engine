@@ -248,6 +248,9 @@ bool ShouldOptimizeAsSmallFunction(int bytecode_size, int ticks,
 
 OptimizationReason RuntimeProfiler::ShouldOptimize(JSFunction function,
                                                    BytecodeArray bytecode) {
+  if (function.shared().is_asm_wasm_broken()) {
+    return OptimizationReason::kDoNotOptimize;
+  }
   if (function.ActiveTierIsTurbofan()) {
     return OptimizationReason::kDoNotOptimize;
   }
