@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24205ee0_43fc68bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-05-27T15:45:55Z",
+      "side": 1,
+      "message": "Will take a look at the other unconditional deopts in a follow up.",
+      "revId": "06658e777d1164abcb2ccc328e6512bae5b5d7fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
