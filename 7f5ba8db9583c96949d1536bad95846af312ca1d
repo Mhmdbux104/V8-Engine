@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aeaa9dc_87e84b8d",
+        "filename": "src/heap/cppgc/heap-visitor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T16:11:31Z",
+      "side": 1,
+      "message": "This is still a left-over where we would never expect null.",
+      "range": {
+        "startLine": 42,
+        "startChar": 25,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "7f5ba8db9583c96949d1536bad95846af312ca1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
