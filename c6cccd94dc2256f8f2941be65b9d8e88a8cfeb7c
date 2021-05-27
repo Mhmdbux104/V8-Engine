@@ -16,6 +16,24 @@
       "message": "Hi Zhi and Santiago,\n\nI just wanted to make sure if Push/PopCallerSaved function are never used within builtins?\nCpuFeatures::SupportsWasmSimd128() needs to evaluated during runtime, if these push/pop functions need to be called from builtins then we have to re-do this check using external references as it gets evaluated during making snapshot (compile time).\n\nWe need this runtime check as not all ppc/s390 machines support Simd.",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa06755_f789f527",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-27T09:06:01Z",
+      "side": 1,
+      "message": "In both ppc and s390 these push/pop functions are called in kArchSaveCallerRegisters and kArchRestoreCallerRegisters. So this could be used by torque/CSA builtins since it is happening in the code-generator. ASM builtins don\u0027t go through TF at all (including instruction selection) so these would be safe.\n\nIs `CpuFeatures::SupportsWasmSimd128()` expensive? Theres an improvement that we could do which is that the frame would tell us if it allocated a 128bit registers. That would be platform agnostic and we could have something similar to fp_mode in this part of codegen https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/s390/code-generator-s390.cc;l\u003d229;drc\u003d11069a4e321239bb814ec9472365293cbe20fb9b. In pseudocode something like:\n\n\u003e  frame()-\u003eDidAllocate128BitRegisters() ? Save128BitRegsMode::kSave\n\u003e                                        : Save128BitRegsMode::kIgnore;",
+      "parentUuid": "8b282af5_5bcccdf4",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
