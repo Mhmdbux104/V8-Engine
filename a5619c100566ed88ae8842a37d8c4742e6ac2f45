@@ -16,6 +16,276 @@
       "message": "Hi,\n\nThank you for the feedback!\nHere are my latest changes.\n\nThank you!",
       "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4900710_02bd4e88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "Ok, I think this looks great -- there\u0027s still some potential for cleanup, but we can always do that in a followup and I don\u0027t want to hold this up much longer. lgtm after remaining comments are addressed.",
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa73d34b_a1700fb9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "optional: I think you could get rid of the `zero_case` special casing below, by making this also allow NumberLiterals with value -0, and adding the -0 zero case to the covered cases.\n\nIf you do this, then please rename to something like \"ReduceToSmiSwitchCaseValue\"",
+      "range": {
+        "startLine": 1802,
+        "startChar": 11,
+        "endLine": 1802,
+        "endChar": 27
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a532be_ef2ac294",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "\"to implement a switch operation\"",
+      "range": {
+        "startLine": 1857,
+        "startChar": 45,
+        "endLine": 1857,
+        "endChar": 51
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383bb796_a85575cc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "actually only this one, thanks to the parser -- please make this explicit.",
+      "range": {
+        "startLine": 1866,
+        "startChar": 68,
+        "endLine": 1866,
+        "endChar": 72
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b348da_1d8097bc",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "nit: reduce indentation with\n\n    if (clause-\u003eis_default()) continue;",
+      "range": {
+        "startLine": 1872,
+        "startChar": 4,
+        "endLine": 1872,
+        "endChar": 30
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fcb535d_9016d61d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "nit: move this to the top, alongside if (clause-\u003eis_default()), as\n\n    if (clause-\u003elabel()-\u003eIsLiteral()) break;\n\nand add a comment along the lines of \"Don\u0027t consider Smi cases after a non-literal, because we need to evaluate the non-literal.\"",
+      "range": {
+        "startLine": 1884,
+        "startChar": 13,
+        "endLine": 1884,
+        "endChar": 47
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d0adf8_da26547e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "when this is false, please DCHECK that no other Number can alias a Smi, with:\n\n   DCHECK(!IsSmiDouble(clause-\u003elabel()-\u003eAsLiteral()-\u003eAsNumber()))",
+      "range": {
+        "startLine": 1887,
+        "startChar": 17,
+        "endLine": 1887,
+        "endChar": 64
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b509064f_757fb92e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "no need for this comment.",
+      "range": {
+        "startLine": 1983,
+        "startChar": 37,
+        "endLine": 1983,
+        "endChar": 60
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b5c3ac3_3040bed2",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "no longer needed?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c7f42e2_a694ed10",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "nit: jump_table",
+      "range": {
+        "startLine": 157,
+        "startChar": 35,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590af5d8_ab35efd9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "nit: move these implementations to the .cc file.",
+      "range": {
+        "startLine": 167,
+        "startChar": 71,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a250bb0c_df87b62b",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "nit: reduce indentation with early return.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

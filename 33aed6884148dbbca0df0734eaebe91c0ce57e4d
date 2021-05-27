@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df754c27_282da93b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "Still a couple missing.",
+      "parentUuid": "333a97a9_238122ed",
+      "range": {
+        "startLine": 1800,
+        "startChar": 3,
+        "endLine": 1800,
+        "endChar": 4
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2633c419_2392fb1c",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 6
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I wasn\u0027t sure, if we were on a 32-bit system (where doubles would plausibly be 32-bit as well), would it still work to compare to 0.0 (since JS numbers are guaranteed to be 64-bit). So I am checking if not, then do not use this optimization because it may turn out to be incorrect.",
       "parentUuid": "1a8c8805_5c23ab4a",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1849,
+        "endChar": 3
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6573c25f_c9597be3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "Ah, I see what you mean. C++ `double` is actually always 64-bit (even on 32-bit systems) so you don\u0027t need this check. Both C++ `double` and JS Number are implementations of IEEE 754 \"double precision\" floating point numbers, so they\u0027re necessarily always compatible.",
+      "parentUuid": "fbaa0669_fa95cb4d",
       "range": {
         "startLine": 1846,
         "startChar": 0,
@@ -743,6 +791,30 @@
       "side": 1,
       "message": "I removed the duplicate_cases set (by keeping the std::map), should I still put a TODO (for streamlining the map?)",
       "parentUuid": "1b8942a9_16af5f84",
+      "range": {
+        "startLine": 2002,
+        "startChar": 16,
+        "endLine": 2002,
+        "endChar": 28
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9c52d7_d940e95a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2002,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:58:06Z",
+      "side": 1,
+      "message": "It\u0027s fine, I don\u0027t think we need a TODO anymore.",
+      "parentUuid": "9a61a7b8_e116da54",
       "range": {
         "startLine": 2002,
         "startChar": 16,
