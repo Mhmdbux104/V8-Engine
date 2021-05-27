@@ -106,6 +106,41 @@
       "parentUuid": "0af33319_de77a92e",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead168d7_66c675b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-27T15:48:39Z",
+      "side": 1,
+      "message": "Georg can you assist on how to proceed with `CpuFeatures::SupportsWasmSimd128()`? There\u0027s an open comment thread about it.",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f49654e5_948fe652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-27T15:48:39Z",
+      "side": 1,
+      "message": "We use CpuFeatures::IsSupported(AVX) e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h;l\u003d39;drc\u003db0eb59fb4b2737247b874e2972df41545dd7b043\nWe use that quite often (e.g. for Movq https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d751;drc\u003da9fea11f003d5def899e30a4649a8c9866a0f498) so I\u0027d think that it is safe to do.\n\nThis is something I am not too familiar though so I am adding Georg to double check.\n\nMilad Fa FYI Tomorrow is a holiday for us, so you might not get a response until Monday.",
+      "parentUuid": "750235a9_785d9d1f",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
