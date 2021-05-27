@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3774e7bc_fbb5bafa",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1800,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df754c27_282da93b",
+      "range": {
+        "startLine": 1800,
+        "startChar": 3,
+        "endLine": 1800,
+        "endChar": 4
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2633c419_2392fb1c",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Ah, I see what you mean. C++ `double` is actually always 64-bit (even on 32-bit systems) so you don\u0027t need this check. Both C++ `double` and JS Number are implementations of IEEE 754 \"double precision\" floating point numbers, so they\u0027re necessarily always compatible.",
       "parentUuid": "fbaa0669_fa95cb4d",
+      "range": {
+        "startLine": 1846,
+        "startChar": 0,
+        "endLine": 1849,
+        "endChar": 3
+      },
+      "revId": "33aed6884148dbbca0df0734eaebe91c0ce57e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a37f890f_a190903e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1849,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6573c25f_c9597be3",
       "range": {
         "startLine": 1846,
         "startChar": 0,

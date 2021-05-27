@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0172ef_5a443acd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa73d34b_a1700fb9",
+      "range": {
+        "startLine": 1802,
+        "startChar": 11,
+        "endLine": 1802,
+        "endChar": 27
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a532be_ef2ac294",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-27T09:58:06Z",
       "side": 1,
       "message": "\"to implement a switch operation\"",
+      "range": {
+        "startLine": 1857,
+        "startChar": 45,
+        "endLine": 1857,
+        "endChar": 51
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e796c16a_9bfd9832",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1857,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a532be_ef2ac294",
       "range": {
         "startLine": 1857,
         "startChar": 45,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e3a1a9_3bb1757d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1866,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383bb796_a85575cc",
+      "range": {
+        "startLine": 1866,
+        "startChar": 68,
+        "endLine": 1866,
+        "endChar": 72
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b348da_1d8097bc",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-05-27T09:58:06Z",
       "side": 1,
       "message": "nit: reduce indentation with\n\n    if (clause-\u003eis_default()) continue;",
+      "range": {
+        "startLine": 1872,
+        "startChar": 4,
+        "endLine": 1872,
+        "endChar": 30
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc3b223_ab03b440",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1872,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b348da_1d8097bc",
       "range": {
         "startLine": 1872,
         "startChar": 4,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "030743b6_427b036d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1884,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fcb535d_9016d61d",
+      "range": {
+        "startLine": 1884,
+        "startChar": 13,
+        "endLine": 1884,
+        "endChar": 47
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d0adf8_da26547e",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "928d04af_f7ecd051",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d0adf8_da26547e",
+      "range": {
+        "startLine": 1887,
+        "startChar": 17,
+        "endLine": 1887,
+        "endChar": 64
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b509064f_757fb92e",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-05-27T09:58:06Z",
       "side": 1,
       "message": "no need for this comment.",
+      "range": {
+        "startLine": 1983,
+        "startChar": 37,
+        "endLine": 1983,
+        "endChar": 60
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2461f8_8c203fa3",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1983,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b509064f_757fb92e",
       "range": {
         "startLine": 1983,
         "startChar": 37,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82edd132_95dfd8f6",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it still be needed in the EmitJumpTable method?",
+      "parentUuid": "4b5c3ac3_3040bed2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 14
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c7f42e2_a694ed10",
         "filename": "src/interpreter/control-flow-builders.h",
         "patchSetId": 7
@@ -232,6 +424,30 @@
       "writtenOn": "2021-05-27T09:58:06Z",
       "side": 1,
       "message": "nit: jump_table",
+      "range": {
+        "startLine": 157,
+        "startChar": 35,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68f121e2_1bc82ba9",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c7f42e2_a694ed10",
       "range": {
         "startLine": 157,
         "startChar": 35,
@@ -265,6 +481,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "944968a6_d73cce2e",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "590af5d8_ab35efd9",
+      "range": {
+        "startLine": 167,
+        "startChar": 71,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a250bb0c_df87b62b",
@@ -278,6 +518,30 @@
       "writtenOn": "2021-05-27T09:58:06Z",
       "side": 1,
       "message": "nit: reduce indentation with early return.",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "a5619c100566ed88ae8842a37d8c4742e6ac2f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79de0c15_77b2c658",
+        "filename": "src/interpreter/control-flow-builders.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-05-27T21:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a250bb0c_df87b62b",
       "range": {
         "startLine": 186,
         "startChar": 4,
