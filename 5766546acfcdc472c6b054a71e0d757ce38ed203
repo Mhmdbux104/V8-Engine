@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c815ee0_d1b37d2e",
+        "filename": "src/heap/cppgc/metric-recorder.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T13:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78338f35_89e57dc5",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 14
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f76ae0_e952b80d",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ca8f98_cf98f659",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1406,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T13:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f76ae0_e952b80d",
+      "range": {
+        "startLine": 1406,
+        "startChar": 14,
+        "endLine": 1406,
+        "endChar": 22
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee9949b2_da2d0c3e",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-26T13:17:00Z",
       "side": 1,
       "message": "Yes.",
+      "range": {
+        "startLine": 1411,
+        "startChar": 29,
+        "endLine": 1411,
+        "endChar": 40
+      },
+      "revId": "5766546acfcdc472c6b054a71e0d757ce38ed203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbc1155_ded5a6b4",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1411,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T13:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee9949b2_da2d0c3e",
       "range": {
         "startLine": 1411,
         "startChar": 29,
