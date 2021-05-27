@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c93f8f_715a3899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-27T13:54:56Z",
+      "side": 1,
+      "message": "Thanks! Please watch the CI builder when landing this and ensure it is green before and after... (of course it will flip its place to the main console...)",
+      "revId": "55c27f18e4312734065c60e985baa198942d2c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60dc3d4_36deb98c",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4981,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-05-27T13:54:56Z",
+      "side": 1,
+      "message": "@Liviu, fly by question: Will this switch somewhere to be hard-coded enabled?",
+      "range": {
+        "startLine": 4978,
+        "startChar": 6,
+        "endLine": 4981,
+        "endChar": 7
+      },
+      "revId": "55c27f18e4312734065c60e985baa198942d2c88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
