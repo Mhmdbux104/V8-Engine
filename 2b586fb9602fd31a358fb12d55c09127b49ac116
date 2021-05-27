@@ -16,6 +16,23 @@
       "message": "LGTM from my side, thanks!\n\nPlease let Yang also sign off on this.",
       "revId": "2b586fb9602fd31a358fb12d55c09127b49ac116",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e983b1a5_9e6cfedb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-05-27T07:23:51Z",
+      "side": 1,
+      "message": "lgtm. Thanks!",
+      "revId": "2b586fb9602fd31a358fb12d55c09127b49ac116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
