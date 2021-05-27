@@ -525,6 +525,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83035e40_edabc894",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:45:35Z",
+      "side": 1,
+      "message": "\u003e [Daoming] We can allocate the pointer-compression cage with HP, but it will allocate lots of HP, because the cage is 4GB size (and v8/d8 will also try to  allocate 8GB/10GB some time).\n\u003e I have tried the above idea: the used HugePage\u0027s total size will reach ~1.6GB for one round of JetStream2 workload by d8, and the JetStream2 performance will increase ~3%.\n\u003e If you think that such huge page usage is acceptable, I will remove kReservedCodeRegionSize constant and the related check (size \u003c\u003d kReservedCodeRegionSize).\n\nDo I understand correctly, that the 1.6GB are due to fragmentation on the HP? So, we are using 2MB V8 pages but their payload is scattered across lots of V8 pages?\n\nOr, are we doing something suboptimal wrt to page reuse in BoundedPageAllocator?",
+      "parentUuid": "6550b6ae_1beb344c",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d08db95_562814ce",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 3
