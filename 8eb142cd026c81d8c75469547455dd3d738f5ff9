@@ -16,6 +16,115 @@
       "message": "Hi, Leszek and Toon,\nThere are my preliminary modification in arm64, do you agree with this change, or provide\nsome suggestions?",
       "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a26d2d_db963cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:32:21Z",
+      "side": 1,
+      "message": "This looks like a very clean modification -- I\u0027ve added some nits and some naming bikeshedding, but overall I\u0027m happy for you to go ahead with this.",
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "867bfab0_c5aab6a4",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:32:21Z",
+      "side": 1,
+      "message": "throughout, I\u0027d prefer \"JumpIfFoo(Condition, Arg1, Arg2, Label)\" over \"CmpFooAndBranch(Arg1 ,Arg2, Condition, Label)\"",
+      "range": {
+        "startLine": 158,
+        "startChar": 24,
+        "endLine": 158,
+        "endChar": 40
+      },
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fc7eef_27baadb7",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:32:21Z",
+      "side": 1,
+      "message": "this (and below) should check `if (skip_interrupt_label)` instead",
+      "range": {
+        "startLine": 472,
+        "startChar": 2,
+        "endLine": 472,
+        "endChar": 17
+      },
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fdd600_d5f03344",
+        "filename": "src/baseline/arm64/baseline-assembler-arm64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:32:21Z",
+      "side": 1,
+      "message": "nit: this is now \"Use compare flags set by Adds\"",
+      "range": {
+        "startLine": 473,
+        "startChar": 32,
+        "endLine": 473,
+        "endChar": 52
+      },
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a280a7be_a2f9ebd9",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-05-27T09:32:21Z",
+      "side": 1,
+      "message": "nit, rename this too (to smth like AddToInterruptBudgetAndJumpIfNotExceeded)",
+      "range": {
+        "startLine": 535,
+        "startChar": 7,
+        "endLine": 535,
+        "endChar": 27
+      },
+      "revId": "8eb142cd026c81d8c75469547455dd3d738f5ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
