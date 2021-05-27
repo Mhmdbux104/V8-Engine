@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f230358f_31d904e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-05-27T22:25:46Z",
+      "side": 1,
+      "message": "So, some recap first.\n\nThe heap verifier expects that if weak cells (the cells inside a FinalizationRegistry) have undefined in the unregister token, they also have undefined in the key_list_{prev,next}. There\u0027s a linked list because multiple cells can have the same unregister token. The unregister token is itself held weakly, since it\u0027s often the case that an object is its own unregister token, and we don\u0027t want that case to be uncollectible.\n\nWhen the unregister token itself dies, the compactor goes and clears all WeakCells that have a reference to that token. The problem is that if a cell is removed from the FR after its finalizer runs, that code currently doesn\u0027t clear all the unregister-token related fields. The heap verifier\u0027s expectation is broken for cells that were popped before their unregister token died, for unregister tokens with \u003e1 cells registered to it. Those cells end up with an undefined unregister token, because the compactor cleared it, but a non-undefined key_list_{prev,next}, because the popping code didn\u0027t clear those.\n\nHope that makes sense.",
+      "revId": "7f54a2bd00c6eb0d85e78ba60a6b426efe2dc60f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
