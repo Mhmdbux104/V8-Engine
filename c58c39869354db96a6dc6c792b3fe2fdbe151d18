@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d99d4cea_faf37da4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:06:38Z",
+      "side": 1,
+      "message": "In principle a good idea but there\u0027s no reference to the object yet as the hook runs after allocation and before the ctor of the object. Will see whether I can get a reference to the memory somehow.",
+      "parentUuid": "f381e517_fa23074d",
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ceee560_97ff5907",
@@ -76,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "291ef449_b1382326",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:06:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ceee560_97ff5907",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff68c71_3d475a94",
@@ -89,6 +131,30 @@
       "writtenOn": "2021-05-27T14:03:48Z",
       "side": 1,
       "message": "nit: Should this checks be part of CPPGC_VERIFY_LIVE_BYTES?",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 12
+      },
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c630c3_ab62a78c",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:06:38Z",
+      "side": 1,
+      "message": "I think we should run this on any DCHECK enabled build.",
+      "parentUuid": "0ff68c71_3d475a94",
       "range": {
         "startLine": 288,
         "startChar": 7,
