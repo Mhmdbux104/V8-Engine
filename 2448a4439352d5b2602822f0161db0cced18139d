@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "2448a4439352d5b2602822f0161db0cced18139d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a1bf60_da0322da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-05-27T17:03:41Z",
+      "side": 1,
+      "message": "LGTM with one api suggestion that I\u0027ll leave up to you!",
+      "revId": "2448a4439352d5b2602822f0161db0cced18139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cc8bbf_0e841b57",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-05-27T17:03:41Z",
+      "side": 1,
+      "message": "WDYT about returning std::unique_ptr in all of these functions, with nullptr signaling error? Then the interface would be uniform and you wouldn\u0027t need those out-params!",
+      "revId": "2448a4439352d5b2602822f0161db0cced18139d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
