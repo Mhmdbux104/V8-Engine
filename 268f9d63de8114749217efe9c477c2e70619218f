@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70857d98_e4cd0a52",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-27T08:38:22Z",
+      "side": 1,
+      "message": "Yes, that\u0027s a good point. This function should only be concerned with runtime resolution, which allows only the same arity. But since different arity is already handled at compile time, this should be \"true\" indeed.",
+      "parentUuid": "cc3d68f3_c715f543",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 19
+      },
+      "revId": "268f9d63de8114749217efe9c477c2e70619218f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0e2e5e2_57f712cf",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-05-26T16:48:22Z",
       "side": 1,
       "message": "we could have more than two though if they have different argument counts",
+      "range": {
+        "startLine": 1275,
+        "startChar": 6,
+        "endLine": 1277,
+        "endChar": 39
+      },
+      "revId": "268f9d63de8114749217efe9c477c2e70619218f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba3fa564_e2d52d1f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-27T08:38:22Z",
+      "side": 1,
+      "message": "Good point, will reword the comment.",
+      "parentUuid": "a0e2e5e2_57f712cf",
       "range": {
         "startLine": 1275,
         "startChar": 6,

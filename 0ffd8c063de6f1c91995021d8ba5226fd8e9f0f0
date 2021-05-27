@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9142c1_740fc006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-27T08:38:22Z",
+      "side": 1,
+      "message": "Thanks for the comments, Austin!\n\n@Camillo PTAL again, thanks!",
+      "revId": "0ffd8c063de6f1c91995021d8ba5226fd8e9f0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
