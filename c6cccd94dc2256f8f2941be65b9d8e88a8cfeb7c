@@ -141,6 +141,24 @@
       "parentUuid": "750235a9_785d9d1f",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc220fbb_48beb600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-05-27T16:00:38Z",
+      "side": 1,
+      "message": "Thanks again,\n\nIn the case like you have mentioned, yes, it should be safe to do. It\u0027s simply a matter of choosing which instructions to run (i.e AVX or SSE). i.e builtins might run SSE at all times, where runtime might choose to run AVX if available.\n\nIn our example, we need to make sure the output of `SupportsWasmSimd128()` is consistent in both the builtins and at runtime. i.e if SupportsWasmSimd128() returns false during making snapshot we will not save any of the Simd registers in builtins, no matter where this binary ends up running. However, `SupportsWasmSimd128()` might return true at runtime, and since builtins is not saving Simd registers we might get into problems.\n\nAlso adding Zhi to the conversation.",
+      "parentUuid": "f49654e5_948fe652",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
