@@ -16,6 +16,87 @@
       "message": "ptal\n\nthe test is non-trivial, as we need to to use a conservative GC (AllocationObserver runs during a ctor and the object we run it on must be found) that reliably reclaims another object (the object that triggers allocation from dtor). This is brittle, as conservative GC may always find the object that should be reclaimed in some stale register",
       "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f381e517_fa23074d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T14:03:48Z",
+      "side": 1,
+      "message": "Can\u0027t we explicitly mark the object in the ctor and then trigger a precise GC?\nThis is a unittest so we can access the header directly imo.",
+      "parentUuid": "dafc382a_f998dc83",
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3284e7b_adb2ff71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T14:03:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ceee560_97ff5907",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T14:03:48Z",
+      "side": 1,
+      "message": "duplicate",
+      "range": {
+        "startLine": 97,
+        "startChar": 32,
+        "endLine": 97,
+        "endChar": 43
+      },
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff68c71_3d475a94",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-05-27T14:03:48Z",
+      "side": 1,
+      "message": "nit: Should this checks be part of CPPGC_VERIFY_LIVE_BYTES?",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 12
+      },
+      "revId": "c58c39869354db96a6dc6c792b3fe2fdbe151d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
