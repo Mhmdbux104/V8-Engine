@@ -342,3 +342,13 @@ if (this.Worker) {
     workers[id].terminate();
   }
 }
+
+(function TestWaitTrapsOnDisallowedIsolate() {
+  let memory = new WebAssembly.Memory({initial: 1, maximum: 1, shared: true});
+  var waitMs = 100;
+  %SetAllowAtomicsWait(false)
+  assertThrows(function() {
+    WasmI32AtomicWait(memory, 0, 0, 0, waitMs*1000000)}, WebAssembly.RuntimeError);
+  assertThrows(function() {
+    WasmI64AtomicWait(memory, 0, 0, 0, waitMs*1000000)}, WebAssembly.RuntimeError);
+})();
