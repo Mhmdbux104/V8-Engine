@@ -16,6 +16,29 @@
       "message": "I\u0027ve updated the CL to use CheckedIncrement and passed the memory order as argument. PTAL",
       "revId": "ea7a4797480f175d70aec6dbff203ccb6cde97b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7c5936_16fb2b82",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:07:45Z",
+      "side": 1,
+      "message": "Can we add a DCHECK somewhere that on 32bit builds this is within 32bit range _after_ processing backings?",
+      "range": {
+        "startLine": 2143,
+        "startChar": 24,
+        "endLine": 2143,
+        "endChar": 44
+      },
+      "revId": "ea7a4797480f175d70aec6dbff203ccb6cde97b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
