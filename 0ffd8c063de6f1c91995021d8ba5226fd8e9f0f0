@@ -33,6 +33,24 @@
       "message": "The top comment (333) needs an update then.",
       "revId": "0ffd8c063de6f1c91995021d8ba5226fd8e9f0f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05352c28_811fb1d2",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-27T09:21:17Z",
+      "side": 1,
+      "message": "Thanks, done.",
+      "parentUuid": "91e3fb2a_ebdbf3dc",
+      "revId": "0ffd8c063de6f1c91995021d8ba5226fd8e9f0f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
