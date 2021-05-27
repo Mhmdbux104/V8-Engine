@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "211ca93c_8d584921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T15:05:31Z",
+      "side": 1,
+      "message": "If you expect revert/reland it may make sense to split off the refactorings. Your choice.",
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8594eb42_7f241418",
