@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa749ba2_ae381926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot for digging deep here",
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8594eb42_7f241418",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "nit: Maybe add a comment saying when we emit ourselves and when we delegate.",
+      "range": {
+        "startLine": 232,
+        "startChar": 7,
+        "endLine": 232,
+        "endChar": 25
+      },
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f5f04f_370aab43",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "nit: Same here: Comment when we delegate.",
+      "range": {
+        "startLine": 248,
+        "startChar": 7,
+        "endLine": 248,
+        "endChar": 25
+      },
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ab70e0_8246ca21",
+        "filename": "src/heap/cppgc-js/cpp-heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "nit: Should we add a comment that this is only used for reporting nested cpp events through V8? Stand-alone events would be directly emitted.",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 7
+      },
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e7d847_2ee8be85",
+        "filename": "src/logging/metrics.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "(Feel free to ignore.)\n\nUgh, that should probably be \"SetEmbedderRecorder\" and \"HasEmbedderRecorder\".",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8fa9223_47767a8c",
+        "filename": "test/unittests/heap/cppgc/stats-collector-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-05-27T14:58:09Z",
+      "side": 1,
+      "message": "nit: move below \u0027public\u0027",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "6041b6b8b545f93bc21a4a1165fc35e4c29e2721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
