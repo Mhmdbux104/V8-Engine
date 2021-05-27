@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8faec547_0dc0ecd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-05-27T05:10:44Z",
+      "side": 1,
+      "message": "LGTM from my side, thanks!\n\nPlease let Yang also sign off on this.",
+      "revId": "2b586fb9602fd31a358fb12d55c09127b49ac116",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
