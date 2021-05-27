@@ -528,6 +528,10 @@ void JSObject::PrintElements(std::ostream& os) {
       PrintSloppyArgumentElements(os, map().elements_kind(),
                                   SloppyArgumentsElements::cast(elements()));
       break;
+    case WASM_ARRAY_ELEMENTS:
+      // TODO(ishell): implement
+      UNIMPLEMENTED();
+      break;
     case NO_ELEMENTS:
       break;
   }
