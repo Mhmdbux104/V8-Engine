@@ -40,6 +40,8 @@ void Recorder::SetRecorder(
   embedder_recorder_ = embedder_recorder;
 }
 
+bool Recorder::HasRecorder() const { return embedder_recorder_.get(); }
+
 void Recorder::NotifyIsolateDisposal() {
   if (embedder_recorder_) {
     embedder_recorder_->NotifyIsolateDisposal();
