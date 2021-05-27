@@ -3312,6 +3312,55 @@ WASM_SIMD_TEST(I16x8ExtractLaneU_I8x16Splat) {
   CHECK_EQ(0xfafa, r.Call(0xfa));
 }
 
+WASM_SIMD_TEST(AddExtAddPairwise) {
+  WasmRunner<int32_t> r(execution_tier);
+  int32_t* x = r.builder().AddGlobal<int32_t>(kWasmS128);
+  int16_t* y = r.builder().AddGlobal<int16_t>(kWasmS128);
+
+  WriteLittleEndianValue<int32_t>(&x[0], 1);
+  WriteLittleEndianValue<int32_t>(&x[1], 2);
+  WriteLittleEndianValue<int32_t>(&x[2], 3);
+  WriteLittleEndianValue<int32_t>(&x[3], 4);
+
+  WriteLittleEndianValue<int16_t>(&y[0], 1);
+  WriteLittleEndianValue<int16_t>(&y[1], 2);
+  WriteLittleEndianValue<int16_t>(&y[2], 3);
+  WriteLittleEndianValue<int16_t>(&y[3], 4);
+  WriteLittleEndianValue<int16_t>(&y[4], 5);
+  WriteLittleEndianValue<int16_t>(&y[5], 6);
+  WriteLittleEndianValue<int16_t>(&y[6], 7);
+  WriteLittleEndianValue<int16_t>(&y[7], 8);
+
+  // x = i32x4.add(x, i32x4.extadd_pairwise_i16x8_s(y))
+  byte tX = r.AllocateLocal(kWasmS128);
+  byte tY = r.AllocateLocal(kWasmS128);
+  byte t1 = r.AllocateLocal(kWasmS128);
+  byte t2 = r.AllocateLocal(kWasmS128);
+  BUILD(r, WASM_LOCAL_SET(tX, WASM_GLOBAL_GET(0)),
+        WASM_LOCAL_SET(tY, WASM_GLOBAL_GET(1)),
+        WASM_LOCAL_SET(t1, WASM_SIMD_UNOP(kExprI32x4ExtAddPairwiseI16x8S,
+                                          WASM_LOCAL_GET(tY))),
+        WASM_LOCAL_SET(t2, WASM_SIMD_BINOP(kExprI32x4Add, WASM_LOCAL_GET(tX),
+                                           WASM_LOCAL_GET(t1))),
+        WASM_GLOBAL_SET(0, WASM_LOCAL_GET(t2)),
+
+        WASM_ONE);
+  r.Call();
+
+  int32_t x0 = ReadLittleEndianValue<int32_t>(&x[0]);
+  int32_t x1 = ReadLittleEndianValue<int32_t>(&x[1]);
+  int32_t x2 = ReadLittleEndianValue<int32_t>(&x[2]);
+  int32_t x3 = ReadLittleEndianValue<int32_t>(&x[3]);
+
+  // Note: This test is failing because the output is different than expected.
+  // See the actual output in comment. With high bits masked the numbers are
+  // quite close.
+  CHECK_EQ(x0, 4);   // 131076 = 0b100000000000000100 (4)
+  CHECK_EQ(x1, 9);   // 262154 = 0b1000000000000001010 (10)
+  CHECK_EQ(x2, 14);  // 393232 = 0b1100000000000010000 (16)
+  CHECK_EQ(x3, 19);  // 524310 = 0b10000000000000010110 (22)
+}
+
 #define WASM_EXTRACT_I16x8_TEST(Sign, Type)                                    \
   WASM_SIMD_TEST(I16X8ExtractLane##Sign) {                                     \
     WasmRunner<int32_t, int32_t> r(execution_tier);                            \
