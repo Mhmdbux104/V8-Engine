@@ -477,9 +477,9 @@ class LiveObjectsForVisibilityIterator final
       : graph_builder_(graph_builder) {}
 
  private:
-  bool VisitHeapObjectHeader(HeapObjectHeader* header) {
-    if (header->IsFree()) return true;
-    graph_builder_.VisitForVisibility(nullptr, *header);
+  bool VisitHeapObjectHeader(HeapObjectHeader& header) {
+    if (header.IsFree()) return true;
+    graph_builder_.VisitForVisibility(nullptr, header);
     graph_builder_.ProcessPendingObjects();
     return true;
   }
