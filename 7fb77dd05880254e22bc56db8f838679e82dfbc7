@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "730ca474_1e6b1cc2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2792,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-27T12:12:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ac8a853_c60b72e0",
+      "revId": "7fb77dd05880254e22bc56db8f838679e82dfbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0249563_953872cc",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-26T18:04:25Z",
       "side": 1,
       "message": "I wonder if we should just use the standard pattern of\n\nLiftoffRegList pinned;\nLiftoffRegister full_index \u003d pinned.set(__PopToRegister());\n\nhere and then pass {pinned} to BoundsCheckMem, the same as you do below for store. I realize that this will potentially spill a register more. However, I would guess that\u0027s not a big deal, as it is only for modules that use memory64 on 32bit systems. On the other hand, just using the standard pattern would prevent potential copy-paste errors.",
+      "range": {
+        "startLine": 2804,
+        "startChar": 71,
+        "endLine": 2804,
+        "endChar": 73
+      },
+      "revId": "7fb77dd05880254e22bc56db8f838679e82dfbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ccd14c7_f3596c48",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-05-27T12:12:56Z",
+      "side": 1,
+      "message": "The code here is actually consistent with store, and also with other memory accesses (LoadLand, AtomicStoreMem etc). We never pin {full_index}, but just the {index} after the bounds check. Refactoring this should be a separate CL, but I am not sure if that would really be a good change. Pinning as little as possible is generally a good thing.",
+      "parentUuid": "d0249563_953872cc",
       "range": {
         "startLine": 2804,
         "startChar": 71,
