@@ -52,6 +52,24 @@
       "parentUuid": "aaa06755_f789f527",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1299da8f_d9055a9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-05-27T15:08:41Z",
+      "side": 1,
+      "message": "I am not familiar with ppc/s390. Why is `CpuFeatures::SupportsWasmSimd128()` not safe to be called from builtins?",
+      "parentUuid": "53b687c3_786d2776",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
