@@ -304,7 +304,7 @@ class DelayedTasksPlatform final : public Platform {
     double delay_fraction = rng_.NextDouble();
     // Sleep up to 100ms (100000us). Square {delay_fraction} to shift
     // distribution towards shorter sleeps.
-    return 1e5 * (delay_fraction * delay_fraction);
+    return 1e6 * (delay_fraction * delay_fraction);
   }
 
   std::unique_ptr<Task> MakeDelayedTask(std::unique_ptr<Task> task) {

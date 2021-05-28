@@ -399,7 +399,7 @@ class ShellOptions {
   DisallowReassignment<bool> enable_os_system = {"enable-os-system", false};
   DisallowReassignment<bool> quiet_load = {"quiet-load", false};
   DisallowReassignment<int> thread_pool_size = {"thread-pool-size", 0};
-  DisallowReassignment<bool> stress_delay_tasks = {"stress-delay-tasks", false};
+  DisallowReassignment<bool> stress_delay_tasks = {"stress-delay-tasks", true};
   std::vector<const char*> arguments;
   DisallowReassignment<bool> include_arguments = {"arguments", true};
   DisallowReassignment<bool> cpu_profiler = {"cpu-profiler", false};
