@@ -506,6 +506,7 @@ struct EmptyRegisterArray {
 template <typename... Registers>
 constexpr std::array<Register, 1 + sizeof...(Registers)> RegisterArray(
     Register first_reg, Registers... regs) {
+  DCHECK(!AreAliased(first_reg, regs...));
   return {first_reg, regs...};
 }
 constexpr EmptyRegisterArray RegisterArray() { return {}; }
@@ -1008,10 +1009,9 @@ class WriteBarrierDescriptor final
 class TSANRelaxedStoreDescriptor final
     : public StaticCallInterfaceDescriptor<TSANRelaxedStoreDescriptor> {
  public:
-  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kValue, kFPMode)
-  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),       // kAddress
-                         MachineType::AnyTagged(),     // kValue
-                         MachineType::TaggedSigned())  // kFPMode
+  DEFINE_PARAMETERS_NO_CONTEXT(kAddress, kValue)
+  DEFINE_PARAMETER_TYPES(MachineType::Pointer(),    // kAddress
+                         MachineType::AnyTagged())  // kValue
 
   DECLARE_DESCRIPTOR(TSANRelaxedStoreDescriptor)
 

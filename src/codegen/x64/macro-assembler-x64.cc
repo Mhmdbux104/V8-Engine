@@ -473,7 +473,8 @@ void TurboAssembler::CallRecordWriteStub(
 #ifdef V8_IS_TSAN
 void TurboAssembler::CallTSANRelaxedStoreStub(Register address, Register value,
                                               SaveFPRegsMode fp_mode,
-                                              Address wasm_target) {
+                                              StubCallMode mode) {
+  DCHECK(!AreAliased(address, value));
   TSANRelaxedStoreDescriptor descriptor;
   RegList registers = descriptor.allocatable_registers();
 
@@ -483,22 +484,20 @@ void TurboAssembler::CallTSANRelaxedStoreStub(Register address, Register value,
       descriptor.GetRegisterParameter(TSANRelaxedStoreDescriptor::kAddress));
   Register value_parameter(
       descriptor.GetRegisterParameter(TSANRelaxedStoreDescriptor::kValue));
-  Register fp_mode_parameter(
-      descriptor.GetRegisterParameter(TSANRelaxedStoreDescriptor::kFPMode));
 
   // Prepare argument registers for calling RecordWrite
   // address_parameter   <= address
   // value_parameter <= value
   MovePair(address_parameter, address, value_parameter, value);
-  // fp_mode_parameter <= fp_mode
-  Move(fp_mode_parameter, Smi::FromEnum(fp_mode));
 
-  if (wasm_target != kNullAddress) {
+  if (mode == StubCallMode::kCallWasmRuntimeStub) {
     // Use {near_call} for direct Wasm call within a module.
+    auto wasm_target = wasm::WasmCode::GetTSANRelaxedStoreStub(fp_mode);
     near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
   } else {
+    auto builtin_index = Builtins::GetTSANRelaxedStoreStub(fp_mode);
     Handle<Code> code_target =
-        isolate()->builtins()->builtin_handle(Builtins::kTSANRelaxedStore);
+        isolate()->builtins()->builtin_handle(builtin_index);
     Call(code_target, RelocInfo::CODE_TARGET);
   }
 
@@ -690,7 +689,7 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == SaveFPRegsMode::kSave) {
-    bytes += kDoubleSize * XMMRegister::kNumRegisters;
+    bytes += kStackSavedSavedFPSize * XMMRegister::kNumRegisters;
   }
 
   return bytes;
@@ -712,11 +711,15 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
 
   // R12 to r15 are callee save on all platforms.
   if (fp_mode == SaveFPRegsMode::kSave) {
-    int delta = kDoubleSize * XMMRegister::kNumRegisters;
+    const int delta = kStackSavedSavedFPSize * XMMRegister::kNumRegisters;
     AllocateStackSpace(delta);
     for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
       XMMRegister reg = XMMRegister::from_code(i);
-      Movsd(Operand(rsp, i * kDoubleSize), reg);
+#if V8_ENABLE_WEBASSEMBLY
+      Movdqu(Operand(rsp, i * kStackSavedSavedFPSize), reg);
+#else
+      Movsd(Operand(rsp, i * kStackSavedSavedFPSize), reg);
+#endif  // V8_ENABLE_WEBASSEMBLY
     }
     bytes += delta;
   }
@@ -730,10 +733,14 @@ int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
   if (fp_mode == SaveFPRegsMode::kSave) {
     for (int i = 0; i < XMMRegister::kNumRegisters; i++) {
       XMMRegister reg = XMMRegister::from_code(i);
-      Movsd(reg, Operand(rsp, i * kDoubleSize));
+#if V8_ENABLE_WEBASSEMBLY
+      Movdqu(reg, Operand(rsp, i * kStackSavedSavedFPSize));
+#else
+      Movsd(reg, Operand(rsp, i * kStackSavedSavedFPSize));
+#endif  // V8_ENABLE_WEBASSEMBLY
     }
-    int delta = kDoubleSize * XMMRegister::kNumRegisters;
-    addq(rsp, Immediate(kDoubleSize * XMMRegister::kNumRegisters));
+    const int delta = kStackSavedSavedFPSize * XMMRegister::kNumRegisters;
+    addq(rsp, Immediate(delta));
     bytes += delta;
   }
 

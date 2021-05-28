@@ -27,14 +27,20 @@ constexpr auto WriteBarrierDescriptor::registers() {
 #ifdef V8_IS_TSAN
 // static
 constexpr auto TSANRelaxedStoreDescriptor::registers() {
-  return RegisterArray(arg_reg_1, arg_reg_2, arg_reg_3, kReturnRegister0);
+  return RegisterArray(arg_reg_1, arg_reg_2, kReturnRegister0);
 }
 #endif  // V8_IS_TSAN
 
 // static
 constexpr auto DynamicCheckMapsDescriptor::registers() {
+#if V8_TARGET_OS_WIN
   return RegisterArray(kReturnRegister0, arg_reg_1, arg_reg_2, arg_reg_3,
                        kRuntimeCallFunctionRegister, kContextRegister);
+#else
+  STATIC_ASSERT(kContextRegister == arg_reg_2);
+  return RegisterArray(kReturnRegister0, arg_reg_1, arg_reg_2, arg_reg_3,
+                       kRuntimeCallFunctionRegister);
+#endif  // V8_TARGET_OS_WIN
 }
 
 // static
