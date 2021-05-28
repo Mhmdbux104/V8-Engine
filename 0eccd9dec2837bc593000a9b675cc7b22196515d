@@ -16,6 +16,23 @@
       "message": "See https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1209639#c6 for description of bug.",
       "revId": "0eccd9dec2837bc593000a9b675cc7b22196515d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919b158f_96b56b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-05-28T09:21:30Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0eccd9dec2837bc593000a9b675cc7b22196515d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
