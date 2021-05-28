@@ -549,6 +549,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c849434_fdc13207",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1457668
+      },
+      "writtenOn": "2021-05-28T03:38:29Z",
+      "side": 1,
+      "message": "\u003e Do I understand correctly, that the 1.6GB are due to fragmentation on the HP? So, we are using 2MB V8 pages but their payload is scattered across lots of V8 pages?\n\u003e \n\u003e Or, are we doing something suboptimal wrt to page reuse in BoundedPageAllocator?\n\n1.6GB are not due to fragmentation on the HP, and it is the peak HugePages allocated during d8/jetstream2.\nD8 will first call allocate() to reserve the 4GB cage, which is hinted with madvise(MADV_HUGEPAGE) in all the 4GB cage in my testing code, but no hugepages are allocated at this point.\nThe hugepage allocation will occur when some region of the cage are being written   (for example, d8 writes 8MB region somewhere in the cage, THP might allocate 8MB Huge page for it).",
+      "parentUuid": "83035e40_edabc894",
+      "range": {
+        "startLine": 165,
+        "startChar": 20,
+        "endLine": 165,
+        "endChar": 43
+      },
+      "revId": "b3c048d3342276f0899945c42ee1060cdbb963aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d08db95_562814ce",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 3
