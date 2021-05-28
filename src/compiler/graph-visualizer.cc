@@ -8,6 +8,10 @@
 #include <sstream>
 #include <string>
 
+// Currently disabled due to no-usage and API leaks.
+#if !defined(DISABLE_GRAPHS_STARBOARD)
+
+#include "src/base/platform/wrappers.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/source-position.h"
 #include "src/compiler/all-nodes.h"
@@ -255,7 +259,7 @@ std::unique_ptr<char[]> GetVisualizerLogFileName(OptimizedCompilationInfo* info,
   }
 
   char* buffer = new char[full_filename.length() + 1];
-  memcpy(buffer, full_filename.begin(), full_filename.length());
+  base::Memcpy(buffer, full_filename.begin(), full_filename.length());
   buffer[full_filename.length()] = '\0';
   return std::unique_ptr<char[]>(buffer);
 }
@@ -1374,3 +1378,5 @@ std::ostream& operator<<(std::ostream& os, const InstructionSequenceAsJSON& s) {
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
+
+#endif  // DISABLE_GRAPHS_STARBOARD

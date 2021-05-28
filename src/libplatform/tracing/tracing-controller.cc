@@ -12,6 +12,10 @@
 #include "src/base/platform/mutex.h"
 #include "src/base/platform/time.h"
 
+#if V8_OS_STARBOARD
+#include "src/poems.h"
+#endif
+
 #ifdef V8_USE_PERFETTO
 #include "perfetto/ext/trace_processor/export_json.h"
 #include "perfetto/trace_processor/trace_processor.h"

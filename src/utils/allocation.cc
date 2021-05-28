@@ -1,4 +1,4 @@
-// Copyright 2012 the V8 project authors. All rights reserved.
+﻿// Copyright 2012 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -18,6 +18,12 @@
 
 #if V8_LIBC_BIONIC
 #include <malloc.h>  // NOLINT
+
+#include "src/base/platform/wrappers.h"
+#endif
+
+#if defined(V8_OS_STARBOARD)
+#include "src/poems.h"
 #endif
 
 namespace v8 {
@@ -33,6 +39,8 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
   // posix_memalign is not exposed in some Android versions, so we fall back to
   // memalign. See http://code.google.com/p/android/issues/detail?id=35391.
   ptr = memalign(alignment, size);
+#elif V8_OS_STARBOARD
+  ptr = SbMemoryAllocateAligned(alignment, size);
 #else
   if (posix_memalign(&ptr, alignment, size)) ptr = nullptr;
 #endif
@@ -93,7 +101,7 @@ void* Malloced::operator new(size_t size) {
   return result;
 }
 
-void Malloced::operator delete(void* p) { free(p); }
+void Malloced::operator delete(void* p) { base::Free(p); }
 
 char* StrDup(const char* str) {
   size_t length = strlen(str);
@@ -115,7 +123,7 @@ char* StrNDup(const char* str, size_t n) {
 void* AllocWithRetry(size_t size) {
   void* result = nullptr;
   for (int i = 0; i < kAllocationTries; ++i) {
-    result = malloc(size);
+    result = base::Malloc(size);
     if (result != nullptr) break;
     if (!OnCriticalMemoryPressure(size)) break;
   }
@@ -142,9 +150,11 @@ void AlignedFree(void* ptr) {
   _aligned_free(ptr);
 #elif V8_LIBC_BIONIC
   // Using free is not correct in general, but for V8_LIBC_BIONIC it is.
-  free(ptr);
+  base::Free(ptr);
+#elif V8_OS_STARBOARD
+  SbMemoryFreeAligned(ptr);
 #else
-  free(ptr);
+  base::Free(ptr);
 #endif
 }
 

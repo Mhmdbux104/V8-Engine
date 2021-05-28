@@ -334,7 +334,11 @@ StringTable::StringTable(Isolate* isolate)
 #endif
 {
 }
-StringTable::~StringTable() { delete data_; }
+StringTable::~StringTable() {
+  Data* data = data_.load(std::memory_order_relaxed);
+  delete data;
+}
+
 
 int StringTable::Capacity() const {
   return data_.load(std::memory_order_acquire)->capacity();
