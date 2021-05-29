@@ -604,6 +604,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8032edbc_ec0dc62a",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-29T03:07:11Z",
+      "side": 1,
+      "message": "I don\u0027t understand why calling this with a wrong first argument would be different than calling it with a wrong receiver, in the context of fuzzing. In both cases, it goes to CHECK_SELF_OR_THROW.",
+      "parentUuid": "4336d8f1_4e4b68b4",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54055f19_e6f804f5",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 20
