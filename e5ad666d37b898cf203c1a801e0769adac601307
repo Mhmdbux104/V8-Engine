@@ -622,6 +622,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31eca00f_0c53891d",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T08:03:04Z",
+      "side": 1,
+      "message": "Changing a parameter of a function is a common mutation all fuzzers make, so hitting the wrong first argument case is very probable. OTOH, I\u0027m not sure if the fuzzers will take the effort to build code that passes the wrong receiver (e.g. by calling Function.prototype.bind) and even if they do, TurboFan won\u0027t optimize to the fast path in this case, because it will fail the \"is compatible receiver\" check done early in the pipeline. Meanwhile, it doesn\u0027t perform any checks on the compatibility of the arguments.",
+      "parentUuid": "8032edbc_ec0dc62a",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54055f19_e6f804f5",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 20
