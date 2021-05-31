@@ -205,6 +205,30 @@
       },
       "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b57db56_95816b58",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T09:34:34Z",
+      "side": 1,
+      "message": "That\u0027s true, moved the check inside the loop. Unfortunately we should in any case check both sides for being scalar, which makes the code a couple of levels nested.",
+      "parentUuid": "72d3859c_6ca6129b",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
