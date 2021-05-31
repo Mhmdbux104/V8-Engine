@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09df55d_3f6dd4fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-05-31T12:53:59Z",
+      "side": 1,
+      "message": "Retrying CQ now that the upstream tests have been temporarily disabled",
+      "revId": "28406805a8f69e8d2396d7a158de4c75975244eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
