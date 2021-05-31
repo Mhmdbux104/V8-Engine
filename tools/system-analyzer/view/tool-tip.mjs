@@ -30,15 +30,14 @@ DOM.defineCustomElement(
 
       _update() {
         if (!this._targetNode || this._isHidden) return;
+        console.log('tooltip update');
         const rect = this._targetNode.getBoundingClientRect();
         rect.x += rect.width / 2;
         let atRight = this._useRight(rect.x);
         let atBottom = this._useBottom(rect.y);
-        if (atBottom) {
-          rect.y += rect.height;
-        }
+        if (atBottom) rect.y += rect.height;
         this._setPosition(rect, atRight, atBottom);
-        this.requestUpdate(true);
+        // this.requestUpdate(true);
       }
 
       set positionOrTargetNode(positionOrTargetNode) {
@@ -174,6 +173,7 @@ class TableBuilder {
   _addFooter() {
     if (this._instance === undefined) return;
     const td = this._table.createTFoot().insertRow().insertCell();
+    td.colSpan = 2;
     let button =
         td.appendChild(DOM.button('Show', this._tooltip._logEntryClickHandler));
     button.data = this._instance;
