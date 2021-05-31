@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c97894_dae1ef28",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-31T09:06:45Z",
+      "side": 1,
+      "message": "Ah yes, much nicer!",
+      "parentUuid": "8dc87570_c53cba8e",
+      "range": {
+        "startLine": 341,
+        "startChar": 13,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43ad792e_85448502",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Please note that the condition here is an \"OR\". What I want to allow in this function is:\n1) in the loop, only allow a difference at a single position;\n2) in the condition below, allow only differences between sequence types, e.g. kIsSequence and kIsTypedArray. If any of the two signatures specify a kScalar at this position, we won\u0027t have suitable code in TurboFan to make the distinction, so we want to disallow it early in the interface.",
       "parentUuid": "43ad792e_85448502",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d3859c_6ca6129b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-05-31T09:06:45Z",
+      "side": 1,
+      "message": "Ups, I misread the || as \u0026\u0026. Still, I guess this could be in the loop itself (no need to continue checking if we can support the overloaded signature if the first mismatch is a scalar, right?)",
+      "parentUuid": "65693ee7_91eafbfb",
       "range": {
         "startLine": 356,
         "startChar": 0,
