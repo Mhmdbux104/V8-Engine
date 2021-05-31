@@ -574,6 +574,18 @@ void WebSnapshotDeserializer::DeserializeMaps() {
       return;
     }
 
+    if (!property_count) {
+      Handle<JSFunction> js_function = handle(
+          JSFunction::cast(
+              isolate_->native_context()->get(Context::OBJECT_FUNCTION_INDEX)),
+          isolate_);
+      Handle<Map> empty_map =
+          handle(Map::cast(js_function->prototype_or_initial_map(kAcquireLoad)),
+                 isolate_);
+      maps_->set(i, *empty_map);
+      return;
+    }
+
     Handle<DescriptorArray> descriptors =
         isolate_->factory()->NewDescriptorArray(0, property_count);
     for (uint32_t p = 0; p < property_count; ++p) {
