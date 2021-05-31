@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474aaf45_c8c65e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-05-31T10:33:59Z",
+      "side": 1,
+      "message": "PTAL\n\nI’ll need to temporarily disable some Chromium tests before we can land this.",
+      "revId": "0603c804f6eb9d8bba10c67cf80cfde3749f20ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
