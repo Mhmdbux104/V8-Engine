@@ -1074,7 +1074,13 @@ class Heap {
   void CompleteSweepingFull();
   void CompleteSweepingYoung(GarbageCollector collector);
 
+<<<<<<< HEAD   (107621 Version 9.1.269.36)
   IncrementalMarking* incremental_marking() {
+=======
+  void EnsureSweepingCompleted();
+
+  IncrementalMarking* incremental_marking() const {
+>>>>>>> CHANGE (81181a [JSON] Fix GC issue in BuildJsonObject)
     return incremental_marking_.get();
   }
 
