@@ -457,9 +457,10 @@ assert(
     !v8_enable_pointer_compression_shared_cage || v8_enable_pointer_compression,
     "Can't share a pointer compression cage if pointers aren't compressed")
 
-assert(!v8_enable_pointer_compression_shared_cage || v8_current_cpu == "x64" ||
-           v8_current_cpu == "arm64" || v8_current_cpu == "riscv64",
-       "Sharing a pointer compression cage is only supported on x64,arm64 and riscv64")
+assert(
+    !v8_enable_pointer_compression_shared_cage || v8_current_cpu == "x64" ||
+        v8_current_cpu == "arm64" || v8_current_cpu == "riscv64",
+    "Sharing a pointer compression cage is only supported on x64,arm64 and riscv64")
 
 assert(!v8_enable_unconditional_write_barriers || !v8_disable_write_barriers,
        "Write barriers can't be both enabled and disabled")
@@ -2474,6 +2475,7 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/effect-control-linearizer.h",
     "src/compiler/escape-analysis-reducer.h",
     "src/compiler/escape-analysis.h",
+    "src/compiler/fast-api-calls.h",
     "src/compiler/feedback-source.h",
     "src/compiler/frame-states.h",
     "src/compiler/frame.h",
@@ -3472,6 +3474,7 @@ v8_compiler_sources = [
   "src/compiler/effect-control-linearizer.cc",
   "src/compiler/escape-analysis-reducer.cc",
   "src/compiler/escape-analysis.cc",
+  "src/compiler/fast-api-calls.cc",
   "src/compiler/feedback-source.cc",
   "src/compiler/frame-states.cc",
   "src/compiler/frame.cc",
