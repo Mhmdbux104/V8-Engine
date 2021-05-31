@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8185c1_e69841c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "AFAICT yes - that flag is about property accesses (not elements). All tests pass locally, also in stress and tsan modes.",
+      "parentUuid": "763f31db_53fb1d3f",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "319a8e8b_ede6832e",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f661a99_aa54b8ce",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3914,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "Done. I updated only here and one other callsite, could update the rest in a followup.",
+      "parentUuid": "319a8e8b_ede6832e",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b08df904_35c260ad",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-05-25T15:39:27Z",
       "side": 1,
       "message": "const\u0026",
+      "range": {
+        "startLine": 321,
+        "startChar": 6,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4c3372_9fb6b27f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b08df904_35c260ad",
       "range": {
         "startLine": 321,
         "startChar": 6,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8af7c6f_4a3cdb5d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7670f1d_6dda5a90",
+      "range": {
+        "startLine": 343,
+        "startChar": 25,
+        "endLine": 343,
+        "endChar": 42
+      },
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e8f2069_9742bfbb",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd16908_90d65679",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "No - removed and inlined into `elements(tag)`.",
+      "parentUuid": "2e8f2069_9742bfbb",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8131c405_09af60a6",
@@ -111,6 +213,24 @@
       "writtenOn": "2021-05-25T15:39:27Z",
       "side": 1,
       "message": "We can\u0027t embed non-cow elements arrays in generated code due to left-trimming.",
+      "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df59aba_6dee3fee",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T09:39:47Z",
+      "side": 1,
+      "message": "Good catch. I added a compilation dep.",
+      "parentUuid": "8131c405_09af60a6",
       "revId": "62f15d83b87ff1a53c323b74d4484aae23dd04a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
