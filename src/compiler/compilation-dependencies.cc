@@ -437,15 +437,16 @@ class ElementsKindDependency final : public CompilationDependency {
       : site_(site), kind_(kind) {
     DCHECK(AllocationSite::ShouldTrack(kind_));
     DCHECK_EQ(kind_, site_.PointsToLiteral()
-                         ? site_.boilerplate().value().GetElementsKind()
+                         ? site_.boilerplate().value().map().elements_kind()
                          : site_.GetElementsKind());
   }
 
   bool IsValid() const override {
     Handle<AllocationSite> site = site_.object();
-    ElementsKind kind = site->PointsToLiteral()
-                            ? site->boilerplate(kAcquireLoad).GetElementsKind()
-                            : site->GetElementsKind();
+    ElementsKind kind =
+        site->PointsToLiteral()
+            ? site->boilerplate(kAcquireLoad).map().elements_kind()
+            : site->GetElementsKind();
     return kind_ == kind;
   }
 
@@ -459,6 +460,25 @@ class ElementsKindDependency final : public CompilationDependency {
  private:
   AllocationSiteRef site_;
   ElementsKind kind_;
+};
+
+class ElementsUntilFinalizationDependency final : public CompilationDependency {
+ public:
+  ElementsUntilFinalizationDependency(const JSObjectRef& object,
+                                      const FixedArrayBaseRef& elements)
+      : object_(object), elements_(elements) {}
+
+  bool IsValid() const override {
+    return object_.object()->elements(kRelaxedLoad) == *elements_.object();
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    // This dependency has no effect after code finalization.
+  }
+
+ private:
+  JSObjectRef object_;
+  FixedArrayBaseRef elements_;
 };
 
 class InitialMapInstanceSizePredictionDependency final
@@ -620,11 +640,17 @@ void CompilationDependencies::DependOnElementsKind(
   DCHECK(!site.IsNeverSerializedHeapObject());
   // Do nothing if the object doesn't have any useful element transitions left.
   ElementsKind kind = site.PointsToLiteral()
-                          ? site.boilerplate().value().GetElementsKind()
+                          ? site.boilerplate().value().map().elements_kind()
                           : site.GetElementsKind();
   if (AllocationSite::ShouldTrack(kind)) {
     RecordDependency(zone_->New<ElementsKindDependency>(site, kind));
   }
+}
+
+void CompilationDependencies::DependOnElementsUntilFinalization(
+    const JSObjectRef& object, const FixedArrayBaseRef& elements) {
+  RecordDependency(
+      zone_->New<ElementsUntilFinalizationDependency>(object, elements));
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {

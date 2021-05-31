@@ -97,6 +97,13 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
   // Record the assumption that {site}'s {ElementsKind} doesn't change.
   void DependOnElementsKind(const AllocationSiteRef& site);
 
+  // Due to concurrency, mismatches between an object's `map` and `elements`
+  // are possible. This dependency ensures that the `elements` read on the
+  // background are the same as `elements` read on the main thread during code
+  // finalization. The dependency has no effect after finalization.
+  void DependOnElementsUntilFinalization(const JSObjectRef& object,
+                                         const FixedArrayBaseRef& elements);
+
   // For each given map, depend on the stability of (the maps of) all prototypes
   // up to (and including) the {last_prototype}.
   template <class MapContainer>

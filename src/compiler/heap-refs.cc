@@ -3056,10 +3056,9 @@ void JSObjectRef::SerializeElements() {
   data()->AsJSObject()->SerializeElements(broker());
 }
 
-bool JSObjectRef::IsElementsTenured() {
-  if (data_->should_access_heap()) {
-    Handle<FixedArrayBase> object_elements = elements().value().object();
-    return !ObjectInYoungGeneration(*object_elements);
+bool JSObjectRef::IsElementsTenured(const FixedArrayBaseRef& elements) {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+    return !ObjectInYoungGeneration(*elements.object());
   }
   return data()->AsJSObject()->cow_or_empty_elements_tenured();
 }
@@ -3871,23 +3870,10 @@ Maybe<double> ObjectRef::OddballToNumber() const {
 }
 
 base::Optional<ObjectRef> JSObjectRef::GetOwnConstantElement(
-    uint32_t index, SerializationPolicy policy) const {
+    const FixedArrayBaseRef& elements_ref, uint32_t index,
+    SerializationPolicy policy) const {
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    // `elements` are currently still serialized as members of JSObjectRef.
-    // TODO(jgruber,v8:7790): Once JSObject is no longer serialized, we must
-    // guarantee consistency between `object`, `elements_kind` and `elements`
-    // through other means (store/load order? locks? storing elements_kind in
-    // elements.map?).
-    STATIC_ASSERT(IsSerializedRef<JSObject>());
-
-    base::Optional<FixedArrayBaseRef> maybe_elements_ref = elements();
-    if (!maybe_elements_ref.has_value()) {
-      TRACE_BROKER_MISSING(broker(), "JSObject::elements" << *this);
-      return {};
-    }
-
-    FixedArrayBaseRef elements_ref = maybe_elements_ref.value();
-    ElementsKind elements_kind = GetElementsKind();
+    ElementsKind elements_kind = map().elements_kind();
 
     DCHECK_LE(index, JSObject::kMaxElementIndex);
 
@@ -3905,7 +3891,7 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnConstantElement(
     }
 
     DCHECK_EQ(result, ConcurrentLookupIterator::kPresent);
-    return MakeRef(broker(), maybe_element);
+    return TryMakeRef(broker(), maybe_element);
   } else {
     ObjectData* element =
         data()->AsJSObject()->GetOwnConstantElement(broker(), index, policy);
@@ -3924,8 +3910,7 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
   }
   ObjectData* property = data()->AsJSObject()->GetOwnFastDataProperty(
       broker(), field_representation, index, policy);
-  if (property == nullptr) return base::nullopt;
-  return ObjectRef(broker(), property);
+  return TryMakeRef<Object>(broker(), property);
 }
 
 ObjectRef JSObjectRef::GetOwnDictionaryProperty(
@@ -3961,21 +3946,14 @@ base::Optional<ObjectRef> JSArrayRef::GetOwnCowElement(
     FixedArrayBaseRef elements_ref, uint32_t index,
     SerializationPolicy policy) const {
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    // `elements` are currently still serialized as members of JSObjectRef.
-    // TODO(jgruber,v8:7790): Remove the elements equality DCHECK below once
-    // JSObject is no longer serialized.
-    static_assert(std::is_base_of<JSObject, JSArray>::value, "");
-    STATIC_ASSERT(IsSerializedRef<JSObject>());
-
-    // The elements_ref is passed in by callers to make explicit that it is
-    // also used outside of this function, and must match the `elements` used
-    // inside this function.
-    DCHECK(elements_ref.equals(elements().value()));
+    // Note: we'd like to check `elements_ref == elements()` here, but due to
+    // concurrency this may not hold. The code below must be able to deal with
+    // concurrent `elements` modifications.
 
     // Due to concurrency, the kind read here may not be consistent with
     // `elements_ref`. But consistency is guaranteed at runtime due to the
     // `elements` equality check in the caller.
-    ElementsKind elements_kind = GetElementsKind();
+    ElementsKind elements_kind = map().elements_kind();
 
     // We only inspect fixed COW arrays, which may only occur for fast
     // smi/objects elements kinds.
@@ -3998,7 +3976,7 @@ base::Optional<ObjectRef> JSArrayRef::GetOwnCowElement(
             elements_kind, length_ref.AsSmi(), index);
     if (!result.has_value()) return {};
 
-    return MakeRef(broker(), result.value());
+    return TryMakeRef(broker(), result.value());
   } else {
     DCHECK(!data_->should_access_heap());
     DCHECK(!broker()->is_concurrent_inlining());
@@ -4007,7 +3985,7 @@ base::Optional<ObjectRef> JSArrayRef::GetOwnCowElement(
     // GetOwnElement accesses the serialized `elements` field on its own.
     USE(elements_ref);
 
-    if (!elements().value().map().IsFixedCowArrayMap()) return base::nullopt;
+    if (!elements(kRelaxedLoad).value().map().IsFixedCowArrayMap()) return {};
 
     ObjectData* element =
         data()->AsJSArray()->GetOwnElement(broker(), index, policy);
@@ -4091,13 +4069,10 @@ base::Optional<JSObjectRef> AllocationSiteRef::boilerplate() const {
   }
 }
 
-ElementsKind JSObjectRef::GetElementsKind() const {
-  return map().elements_kind();
-}
-
-base::Optional<FixedArrayBaseRef> JSObjectRef::elements() const {
-  if (data_->should_access_heap()) {
-    return TryMakeRef(broker(), object()->elements());
+base::Optional<FixedArrayBaseRef> JSObjectRef::elements(
+    RelaxedLoadTag tag) const {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+    return TryMakeRef(broker(), object()->elements(tag));
   }
   const JSObjectData* d = data()->AsJSObject();
   if (!d->serialized_elements()) {
@@ -4552,8 +4527,7 @@ base::Optional<PropertyCellRef> JSGlobalObjectRef::GetPropertyCell(
   }
   ObjectData* property_cell_data = data()->AsJSGlobalObject()->GetPropertyCell(
       broker(), name.data(), policy);
-  if (property_cell_data == nullptr) return base::nullopt;
-  return PropertyCellRef(broker(), property_cell_data);
+  return TryMakeRef<PropertyCell>(broker(), property_cell_data);
 }
 
 std::ostream& operator<<(std::ostream& os, const ObjectRef& ref) {
