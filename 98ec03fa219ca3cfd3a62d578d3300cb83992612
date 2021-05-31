@@ -16,6 +16,131 @@
       "message": "PTAL",
       "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a9b854_de7f3728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be54d21_1df2e53f",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "nit: remove additional semicolon",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3c116a_812a079e",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "nit: At a first glance I was thinking isJSFunction() is called twice here.\nMaybe simplify this statement using optional chaining?\ni.e. if (!funcEntry?.isJSFunction?.())",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6449054_2188b11e",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "missing semicolon and new line?",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e054a26_225da043",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "Is this supposed to be _handleFlameMouseOver?",
+      "range": {
+        "startLine": 164,
+        "startChar": 28,
+        "endLine": 164,
+        "endChar": 50
+      },
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e252f1_22d35af8",
+        "filename": "tools/system-analyzer/view/tool-tip.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "debug leftover?",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c6f9e9_6206a25b",
+        "filename": "tools/system-analyzer/view/tool-tip.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T09:19:17Z",
+      "side": 1,
+      "message": "debug leftover?",
+      "revId": "98ec03fa219ca3cfd3a62d578d3300cb83992612",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
