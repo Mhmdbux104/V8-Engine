@@ -51,6 +51,24 @@
       "parentUuid": "2969befe_fee7bb21",
       "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cfa509_7b6024e4",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-05-31T15:44:09Z",
+      "side": 1,
+      "message": "Wouldn\u0027t a non-chromium embedder still need to follow what the CDP client supports? If this is a contract purely between the client and the embedder, is v8 the right place to put the information?",
+      "parentUuid": "cf970b10_7a0f9c57",
+      "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
