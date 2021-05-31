@@ -16,6 +16,23 @@
       "message": "PTAL\n\nI’ll need to temporarily disable some Chromium tests before we can land this.",
       "revId": "0603c804f6eb9d8bba10c67cf80cfde3749f20ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ae99fe_213f97c0",
+        "filename": "src/inspector/value-mirror.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-05-31T10:44:14Z",
+      "side": 1,
+      "message": "You might want to use JSRegExp::StringFromFlags() to avoid duplicating all the flags here (it was added recently).",
+      "revId": "0603c804f6eb9d8bba10c67cf80cfde3749f20ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
