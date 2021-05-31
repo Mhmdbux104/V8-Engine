@@ -640,6 +640,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b2d8d7_c73c623e",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-31T15:18:49Z",
+      "side": 1,
+      "message": "i still don\u0027t understand why this is incompatible with clusterfuzz. clusterfuzz calls this with the wrong first arg, CHECK_SELF_OR_THROW throws a js exception, and clusterfuzz moves on, right?",
+      "parentUuid": "31eca00f_0c53891d",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54055f19_e6f804f5",
         "filename": "test/mjsunit/compiler/fast-api-calls.js",
         "patchSetId": 20
