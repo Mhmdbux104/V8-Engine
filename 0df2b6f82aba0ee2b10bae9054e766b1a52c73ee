@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95a6991_42fbb6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-31T15:25:53Z",
+      "side": 1,
+      "message": "Nice! LGTM.",
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea73972_27e8c7fb",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-31T15:25:53Z",
+      "side": 1,
+      "message": "I think you can mark this UNREACHABLE right away; we should call WasmArrayPrint instead.",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "092f8789_f57c31af",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-31T15:25:53Z",
+      "side": 1,
+      "message": "nit: \"taken\" (or \"read\")",
+      "range": {
+        "startLine": 107,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88e034a_99192568",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-05-31T15:25:53Z",
+      "side": 1,
+      "message": "If we wanted to avoid needing this annotation, we could wrap the whole if/else cascade (lines 1215-1267) into a `do { ... } while (false)`, and then use `break` to fall through where needed. I\u0027m not convinced that\u0027s worth it though.",
+      "range": {
+        "startLine": 1230,
+        "startChar": 12,
+        "endLine": 1230,
+        "endChar": 41
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
