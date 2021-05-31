@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2969befe_fee7bb21",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-05-31T11:46:04Z",
+      "side": 1,
+      "message": "Did you consider giving this a concrete type instead of object?",
+      "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
