@@ -1938,9 +1938,10 @@ class WasmDecoder : public Decoder {
             return length + imm.length;
           }
           case kExprArrayCopy: {
-            ArrayIndexImmediate<validate> src_imm(decoder, pc + length);
             ArrayIndexImmediate<validate> dst_imm(decoder, pc + length);
-            return length + src_imm.length + dst_imm.length;
+            ArrayIndexImmediate<validate> src_imm(decoder,
+                                                  pc + length + dst_imm.length);
+            return length + dst_imm.length + src_imm.length;
           }
           case kExprBrOnCast:
           case kExprBrOnCastFail:
@@ -4181,7 +4182,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
         if (!VALIDATE(imm.array_type->element_type().is_packed())) {
           this->DecodeError(
-              "%s: Immediate array type %d has non-packed type %s. Use "
+              "%s: Immediate array type #%d has non-packed type %s. Use "
               "array.get instead.",
               WasmOpcodes::OpcodeName(opcode), imm.index,
               imm.array_type->element_type().name().c_str());
@@ -4201,7 +4202,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
         if (!VALIDATE(!imm.array_type->element_type().is_packed())) {
           this->DecodeError(
-              "array.get: Immediate array type %d has packed type %s. Use "
+              "array.get: Immediate array type #%d has packed type %s. Use "
               "array.get_s or array.get_u instead.",
               imm.index, imm.array_type->element_type().name().c_str());
           return 0;
@@ -4219,7 +4220,7 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         ArrayIndexImmediate<validate> imm(this, this->pc_ + opcode_length);
         if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
         if (!VALIDATE(imm.array_type->mutability())) {
-          this->DecodeError("array.set: immediate array type %d is immutable",
+          this->DecodeError("array.set: immediate array type #%d is immutable",
                             imm.index);
           return 0;
         }
@@ -4245,6 +4246,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         CHECK_PROTOTYPE_OPCODE(gc_experiments);
         ArrayIndexImmediate<validate> dst_imm(this, this->pc_ + opcode_length);
         if (!this->Validate(this->pc_ + opcode_length, dst_imm)) return 0;
+        if (!VALIDATE(dst_imm.array_type->mutability())) {
+          this->DecodeError(
+              "array.copy: immediate destination array type #%d is immutable",
+              dst_imm.index);
+          return 0;
+        }
         ArrayIndexImmediate<validate> src_imm(
             this, this->pc_ + opcode_length + dst_imm.length);
         if (!this->Validate(this->pc_ + opcode_length + dst_imm.length,
