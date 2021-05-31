@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c65aa7_af8ae357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T07:41:43Z",
+      "side": 1,
+      "message": "Hi Leszek, PTAL - chose you as a fellow sheriff.",
+      "revId": "6432f06af1c07e27f96da9c5105c74023455046c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
