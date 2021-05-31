@@ -656,6 +656,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c98665c_25534107",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-31T17:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b2d8d7_c73c623e",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54055f19_e6f804f5",
@@ -669,6 +687,30 @@
       "writtenOn": "2021-05-04T12:40:59Z",
       "side": 1,
       "message": "nit: It would be better to have a function in the tests that computes this and the following constant rather than hard-coding them (ideally with a comment explaining why this is the conversion used), similar to wasmI32Const.",
+      "range": {
+        "startLine": 82,
+        "startChar": 19,
+        "endLine": 82,
+        "endChar": 65
+      },
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea852ee4_af372422",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-05-31T17:26:18Z",
+      "side": 1,
+      "message": "there is already `wasmI64Const`, but it lacks the precision to convert this value. One would have to write another LEB128 converter function which works on bigints.",
+      "parentUuid": "54055f19_e6f804f5",
       "range": {
         "startLine": 82,
         "startChar": 19,
