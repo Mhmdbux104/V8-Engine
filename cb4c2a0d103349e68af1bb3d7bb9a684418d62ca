@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f3bc0d3_6d841a15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T05:53:24Z",
+      "side": 1,
+      "message": "lgtm from my side with a comment",
+      "revId": "cb4c2a0d103349e68af1bb3d7bb9a684418d62ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896b8e48_cfef0529",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3907,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-05-31T05:53:24Z",
+      "side": 1,
+      "message": "Here and all related spots, please use the define not the flag.",
+      "revId": "cb4c2a0d103349e68af1bb3d7bb9a684418d62ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
