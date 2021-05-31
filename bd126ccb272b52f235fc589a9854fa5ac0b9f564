@@ -33,6 +33,41 @@
       "message": "LGTM.\n\nI do wonder how long the current approach of defining a new builtin for each trap reason will scale... but that\u0027s certainly not for this CL to reconsider.",
       "revId": "bd126ccb272b52f235fc589a9854fa5ac0b9f564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bb70e1_1643bd98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-31T17:04:06Z",
+      "side": 1,
+      "message": "So far we have defined 3-4 for wasm-gc and it only takes 10 lined of main code each. So I think it is not becoming a concern anytime soon.",
+      "parentUuid": "e92dd78c_7bbff713",
+      "revId": "bd126ccb272b52f235fc589a9854fa5ac0b9f564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584c646c_3f841912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-05-31T17:04:06Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "bd126ccb272b52f235fc589a9854fa5ac0b9f564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
