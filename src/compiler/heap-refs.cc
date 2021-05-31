@@ -11,6 +11,7 @@
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
 #include "src/codegen/code-factory.h"
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/execution/protectors-inl.h"
@@ -491,13 +492,20 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
   return base::nullopt;
 }
 
-ObjectRef GetOwnFastDataPropertyFromHeap(JSHeapBroker* broker,
-                                         Handle<JSObject> receiver,
-                                         Representation representation,
-                                         FieldIndex field_index) {
+base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
+    JSHeapBroker* broker, Handle<JSObject> receiver,
+    Representation representation, FieldIndex field_index) {
+  Map map = receiver->map();
+  if (map.is_dictionary_map()) return base::nullopt;
   Handle<Object> constant =
       JSObject::FastPropertyAt(receiver, representation, field_index);
-  return ObjectRef(broker, constant);
+  base::Optional<ObjectRef> value = TryMakeRef(broker, constant);
+  if (!broker->IsMainThread() && value.has_value()) {
+    JSObjectRef receiver_ref = MakeRef(broker, receiver);
+    broker->dependencies()->DependOnPropertyValueSame(receiver_ref, field_index,
+                                                      *value);
+  }
+  return value;
 }
 
 ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
@@ -543,8 +551,13 @@ ObjectData* JSObjectData::GetOwnFastDataProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
-  ObjectRef property = GetOwnFastDataPropertyFromHeap(
-      broker, Handle<JSObject>::cast(object()), representation, field_index);
+  // GetOwnFastDataPropertyFromHeap will succeed here, because we are running
+  // on the main thread.
+  CHECK(broker->IsMainThread());
+  ObjectRef property =
+      GetOwnFastDataPropertyFromHeap(broker, Handle<JSObject>::cast(object()),
+                                     representation, field_index)
+          .value();
   ObjectData* result(property.data());
   own_properties_.insert(std::make_pair(field_index.property_index(), result));
   return result;
