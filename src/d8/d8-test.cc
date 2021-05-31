@@ -55,10 +55,36 @@ class FastCApiObject {
            static_cast<double>(arg_i64) + static_cast<double>(arg_u64) +
            static_cast<double>(arg_f32) + arg_f64;
   }
+
+  static double AddAllFastCallbackNoOptions(Local<Value> receiver,
+                                            Local<Value> arg, int32_t arg_i32,
+                                            uint32_t arg_u32, int64_t arg_i64,
+                                            uint64_t arg_u64, float arg_f32,
+                                            double arg_f64) {
+    CHECK(arg->IsObject());
+    FastCApiObject* self = UnwrapObject(arg.As<Object>());
+    if (!self) {
+      return 0;
+    }
+    self->fast_call_count_++;
+
+    return static_cast<double>(arg_i32) + static_cast<double>(arg_u32) +
+           static_cast<double>(arg_i64) + static_cast<double>(arg_u64) +
+           static_cast<double>(arg_f32) + arg_f64;
+  }
+
   static void AddAllSlowCallback(const FunctionCallbackInfo<Value>& args) {
     Isolate* isolate = args.GetIsolate();
 
-    FastCApiObject* self = UnwrapObject(args.This());
+    FastCApiObject* self;
+    // TODO(v8:11768): wasm doesn't support receivers, but we should be
+    // able to support bound functions whose target is a fast api function and
+    // use that here instead of passing the object parameter.
+    if (args[0]->IsObject()) {
+      self = UnwrapObject(args[0].As<Object>());
+    } else {
+      self = UnwrapObject(args.This());
+    }
     CHECK_SELF_OR_THROW();
     self->slow_call_count_++;
 
@@ -103,6 +129,15 @@ class FastCApiObject {
       options.fallback = 1;
       return 0;
     }
+
+    return arg_i32 + arg_u32;
+  }
+  static int Add32BitIntFastCallbackNoOptions(Local<Value> receiver,
+                                              Local<Value> arg, int32_t arg_i32,
+                                              uint32_t arg_u32) {
+    CHECK(arg->IsObject());
+    FastCApiObject* self = UnwrapObject(arg.As<Object>());
+    self->fast_call_count_++;
 
     return arg_i32 + arg_u32;
   }
@@ -344,12 +379,22 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         CFunction::Make(FastCApiObject::AddAll32BitIntFastCallback_5Args);
     const CFunction c_function_overloads[] = {add_all_32bit_int_6args_c_func,
                                               add_all_32bit_int_5args_c_func};
+
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "overloaded_add_all_32bit_int",
         FunctionTemplate::NewWithCFunctionOverloads(
             isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, {c_function_overloads, 2}));
+
+    CFunction add_all_no_options_c_func =
+        CFunction::Make(FastCApiObject::AddAllFastCallbackNoOptions);
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "add_all_no_options",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::AddAllSlowCallback, Local<Value>(),
+            Local<Signature>(), 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &add_all_no_options_c_func));
 
     CFunction add_32bit_int_c_func =
         CFunction::Make(FastCApiObject::Add32BitIntFastCallback);
@@ -359,6 +404,16 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::Add32BitIntSlowCallback, Local<Value>(),
             signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &add_32bit_int_c_func));
+
+    CFunction add_32bit_int_no_options_c_func =
+        CFunction::Make(FastCApiObject::Add32BitIntFastCallbackNoOptions);
+    api_obj_ctor->PrototypeTemplate()->Set(
+        isolate, "add_32bit_int_no_options",
+        FunctionTemplate::New(
+            isolate, FastCApiObject::Add32BitIntSlowCallback, Local<Value>(),
+            Local<Signature>(), 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &add_32bit_int_no_options_c_func));
+
     CFunction is_valid_api_object_c_func =
         CFunction::Make(FastCApiObject::IsFastCApiObjectFastCallback);
     api_obj_ctor->PrototypeTemplate()->Set(
@@ -367,6 +422,7 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
             isolate, FastCApiObject::IsFastCApiObjectSlowCallback,
             Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasSideEffect, &is_valid_api_object_c_func));
+
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "fast_call_count",
         FunctionTemplate::New(isolate, FastCApiObject::FastCallCount,
