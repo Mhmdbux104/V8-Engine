@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f482791_34680230",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T08:59:59Z",
+      "side": 1,
+      "message": "Very good idea, thanks! Added cctest and it already revealed a signed/unsigned issue.",
+      "parentUuid": "3c80a90d_50e860c9",
+      "range": {
+        "startLine": 336,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 51
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fadea0c9_7042e0cb",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dc87570_c53cba8e",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T08:59:59Z",
+      "side": 1,
+      "message": "Good point, added an enum class with 3 values, PTAL again.",
+      "parentUuid": "fadea0c9_7042e0cb",
+      "range": {
+        "startLine": 341,
+        "startChar": 13,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43ad792e_85448502",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 13
@@ -77,6 +125,30 @@
       "writtenOn": "2021-05-27T16:23:37Z",
       "side": 1,
       "message": "Doesn\u0027t this contradict the above statement in the loop?\n\nIn the above loop the values !\u003d while here both have to be  CTypeInfo::SequenceType::kScalar",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 5
+      },
+      "revId": "e905d3f64609827b911d7068462b3db1e26896c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65693ee7_91eafbfb",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-05-31T08:59:59Z",
+      "side": 1,
+      "message": "Please note that the condition here is an \"OR\". What I want to allow in this function is:\n1) in the loop, only allow a difference at a single position;\n2) in the condition below, allow only differences between sequence types, e.g. kIsSequence and kIsTypedArray. If any of the two signatures specify a kScalar at this position, we won\u0027t have suitable code in TurboFan to make the distinction, so we want to disallow it early in the interface.",
+      "parentUuid": "43ad792e_85448502",
       "range": {
         "startLine": 356,
         "startChar": 0,
