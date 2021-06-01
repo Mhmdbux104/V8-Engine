@@ -313,6 +313,9 @@ declare_args() {
 
   # Allow for JS promise hooks (instead of just C++).
   v8_allow_javascript_in_promise_hooks = false
+
+  # Enable global allocation site tracking.
+  v8_allocation_site_tracking = true
 }
 
 # Derived defaults.
@@ -382,6 +385,9 @@ if (v8_enable_third_party_heap) {
   v8_enable_shared_ro_heap = false
   v8_enable_pointer_compression = false
   v8_enable_pointer_compression_shared_cage = false
+}
+if (v8_enable_single_generation) {
+  v8_allocation_site_tracking = false
 }
 assert(!v8_enable_concurrent_marking || v8_enable_atomic_object_field_writes,
        "Concurrent marking requires atomic object field writes.")
@@ -850,6 +856,9 @@ config("features") {
   }
   if (v8_allow_javascript_in_promise_hooks) {
     defines += [ "V8_ALLOW_JAVASCRIPT_IN_PROMISE_HOOKS" ]
+  }
+  if (v8_allocation_site_tracking) {
+    defines += [ "V8_ALLOCATION_SITE_TRACKING" ]
   }
 }
 
