@@ -11,6 +11,7 @@
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
 #include "src/codegen/code-factory.h"
+#include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/execution/protectors-inl.h"
@@ -528,13 +529,49 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
   return base::nullopt;
 }
 
-ObjectRef GetOwnFastDataPropertyFromHeap(JSHeapBroker* broker,
-                                         Handle<JSObject> receiver,
-                                         Representation representation,
-                                         FieldIndex field_index) {
+ObjectRef GetOwnFastDataPropertyFromHeapMainThread(
+    JSHeapBroker* broker, Handle<JSObject> receiver,
+    Representation representation, FieldIndex field_index) {
+  CHECK(broker->IsMainThread());
   Handle<Object> constant =
       JSObject::FastPropertyAt(receiver, representation, field_index);
   return MakeRef(broker, constant);
+}
+
+base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
+    JSHeapBroker* broker, JSObjectRef receiver, Representation representation,
+    FieldIndex field_index) {
+  // Protect against out of bounds (of heap) reads. If the map of our receiver
+  // changed in the last safepoint, we may be at a heap boundary. If it
+  // is changing now in a race with the main thread, it is not important.
+  // We are guaranteed to see valid heap words at {field_index} even
+  // if the data is wrong.
+  DisallowGarbageCollection no_gc;
+  Map map = receiver.object()->map();
+  if (*receiver.map().object() != map) return {};
+  Object constant;
+  if (!field_index.is_inobject()) {
+    // we need to load the property backing store.
+    PropertyArray properties = receiver.object()->property_array();
+    const int index = field_index.outobject_array_index();
+    if (index >= properties.length(kAcquireLoad)) return {};
+    constant = properties.get(index);
+  } else {
+    constant = receiver.object()->RawFastPropertyAt(field_index, kRelaxedLoad);
+  }
+
+  // The value returned needs to pass the gc predicate.
+  base::Optional<ObjectRef> value = TryMakeRef(broker, constant);
+  // We either read a property value, or read filler object info because a
+  // migration is occurring in the current gc epoch. We can at least recognize
+  // FillerMap (as a Map), and throw away reads that contradict with the
+  //  representation.
+  if (!value.has_value() || value->IsMap() ||
+      (representation.IsSmi() && !value->IsSmi()) ||
+      (representation.IsDouble() && !value->IsHeapNumber())) {
+    return {};
+  }
+  return value;
 }
 
 ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
@@ -580,7 +617,7 @@ ObjectData* JSObjectData::GetOwnFastDataProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
-  ObjectRef property = GetOwnFastDataPropertyFromHeap(
+  ObjectRef property = GetOwnFastDataPropertyFromHeapMainThread(
       broker, Handle<JSObject>::cast(object()), representation, field_index);
   ObjectData* result(property.data());
   own_properties_.insert(std::make_pair(field_index.property_index(), result));
@@ -3918,9 +3955,8 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
     Representation field_representation, FieldIndex index,
     SerializationPolicy policy) const {
   if (data_->should_access_heap()) {
-    return GetOwnFastDataPropertyFromHeap(broker(),
-                                          Handle<JSObject>::cast(object()),
-                                          field_representation, index);
+    return GetOwnFastDataPropertyFromHeap(broker(), *this, field_representation,
+                                          index);
   }
   ObjectData* property = data()->AsJSObject()->GetOwnFastDataProperty(
       broker(), field_representation, index, policy);
