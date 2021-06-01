@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca138f5_e2bc54bc",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-01T11:21:29Z",
+      "side": 1,
+      "message": "I could check for the FillerMap here, as an obvious sign that something is odd.",
+      "revId": "b66e796c2bd453398cd03c3566a7c403e4c4907a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

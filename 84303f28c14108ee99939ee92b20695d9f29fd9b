@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09843d2_66709d68",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-01T11:21:29Z",
+      "side": 1,
+      "message": "Santiago: Add a disableGC scope.",
+      "revId": "84303f28c14108ee99939ee92b20695d9f29fd9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
