@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9189a65a_081af446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T11:59:58Z",
+      "side": 1,
+      "message": "cool!\nsome nits and comments",
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27aafc78_2b52a459",
@@ -35,6 +52,75 @@
         "startLine": 39,
         "startChar": 2,
         "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48aa78e_8f4045e9",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T11:59:58Z",
+      "side": 1,
+      "message": "nit: this can be written slightly shorter\n  \n  {\n    key() { ... },\n  }\n   \n   \nhere and below.",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95def22b_ec4a82fe",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T11:59:58Z",
+      "side": 1,
+      "message": "nit: let\u0027s use strings with non-numberic characters for less confusion potential",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2fcae17_eed12ba9",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T11:59:58Z",
+      "side": 1,
+      "message": "I guess you could test re.toString() directly as well",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
         "endChar": 33
       },
       "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
