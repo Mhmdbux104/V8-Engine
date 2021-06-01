@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3d6482_583e165f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-01T23:09:46Z",
+      "side": 1,
+      "message": "mlippautz@ I reverted due to TSAN failure, thus the relaxed read.",
+      "revId": "6df5b416d5d25897480c47d21e7b0489eac9b655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
