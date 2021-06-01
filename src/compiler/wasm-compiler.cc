@@ -6848,8 +6848,12 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       return false;
     }
 
-    // The callable is passed as the last parameter, after Wasm arguments.
-    Node* callable_node = Param(wasm_count + 1);
+    // The Wasm-to-JS wrapper gets passed a pair of (instance, JS callable) in
+    // parameter kWasmInstanceParameterIndex, instead of just the instance, like
+    // most wasm functions. The two elements of the pair get magically assigned
+    // to parameters kWasmInstanceParameterIndex and
+    // Linkage::kJSCallClosureParamIndex respectively at function entry.
+    Node* callable_node = Param(Linkage::kJSCallClosureParamIndex);
 
     Node* undefined_node = UndefinedValue();
 
