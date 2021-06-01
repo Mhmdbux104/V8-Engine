@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33672836_d825e9ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-01T15:36:23Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe meat of the change is disabling caching in `AllocateSubRtt` in module-instantiate.cc; the rest of the CL is just plumbing.\n\nThe tests in test/unittests/* look like many new lines, but they\u0027re just copies of existing tests with s/WASM_RTT_SUB/WASM_RTT_FRESH_SUB/.\n",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
