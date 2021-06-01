@@ -51,6 +51,46 @@
       "parentUuid": "05466a41_cd3e2453",
       "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599bc2da_5f53a803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-01T19:34:26Z",
+      "side": 1,
+      "message": "let\u0027s land this now and rename in case we get more uses\n\nI don\u0027t think this should be used outside of heap where LocalIsolate and LocalHeap are likely what users actually want.",
+      "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f0046fa_5160b1a0",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-01T19:34:26Z",
+      "side": 1,
+      "message": "2/3 in here we actually called evacuation and not compaction :)",
+      "range": {
+        "startLine": 853,
+        "startChar": 2,
+        "endLine": 853,
+        "endChar": 29
+      },
+      "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
