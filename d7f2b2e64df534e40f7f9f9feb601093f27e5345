@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43105aba_18ee6c99",
+        "filename": "src/baseline/baseline-batch-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "In theory compilation can fail when we are OOM.\nBut we don\u0027t really react to this case anyways on the call site so changed as you suggested.",
+      "parentUuid": "3c07e855_6f3521f0",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c51bd99_f62fd815",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-05-21T10:23:06Z",
       "side": 1,
       "message": "There\u0027s no need to count if we take a JSFunction in and will at least compile that one. Just return void instead.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87bfe30_0d0f54cf",
+        "filename": "src/baseline/baseline-batch-compilation.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c51bd99_f62fd815",
       "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "307cfb8f_6992c8d5",
+        "filename": "src/baseline/baseline-batch-compilation.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295c53a7_e9fc88a9",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfc3e527_dc4e2c67",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-05-21T10:23:06Z",
       "side": 1,
       "message": "DCHECK_EQ(kCompileImmediate, compilation_mode);\n\nImho it would make sense to switch over the compilation_mode here instead. That would immediately fail compilation if a new mode is added, rather than relying on a failing test.",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c465c333_296cf31e",
+        "filename": "src/baseline/baseline-osr-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc3e527_dc4e2c67",
       "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76fca5c2_ceb411d1",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8e3928_916489ad",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "778bdc7d_614d62ca",
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fbae39_a5af1afd",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1604,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "I originally named it BaselineBatchCompiler but then for some reason thought that BaselineBatchCompilation fits better. Renamed to BaselineBatchCompiler again.",
+      "parentUuid": "778bdc7d_614d62ca",
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a52acde_aabb229e",
@@ -150,6 +258,30 @@
       "writtenOn": "2021-05-21T09:40:45Z",
       "side": 1,
       "message": "Creation and destruction are relatively slow operations, can we move them to the .cc file?",
+      "range": {
+        "startLine": 15,
+        "startChar": 15,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edc724d4_72b1f810",
+        "filename": "src/handles/global-handles-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "reverted",
+      "parentUuid": "4a52acde_aabb229e",
       "range": {
         "startLine": 15,
         "startChar": 15,
@@ -183,6 +315,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11ff6f7_874602fd",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "reverted\n\nAnd yes I indeed found the use of v8::Global pretty cumbersome in an internal class.",
+      "parentUuid": "eeb8127d_77b36085",
+      "range": {
+        "startLine": 375,
+        "startChar": 6,
+        "endLine": 375,
+        "endChar": 16
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cc612b3_05ca2424",
@@ -196,6 +352,30 @@
       "writtenOn": "2021-05-21T09:40:45Z",
       "side": 1,
       "message": "nit: inline to indicate where the definition can be found.",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 13
+      },
+      "revId": "d7f2b2e64df534e40f7f9f9feb601093f27e5345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e60981_9775c53a",
+        "filename": "src/handles/global-handles.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "reverted",
+      "parentUuid": "8cc612b3_05ca2424",
       "range": {
         "startLine": 385,
         "startChar": 2,

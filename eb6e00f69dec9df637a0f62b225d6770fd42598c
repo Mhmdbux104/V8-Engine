@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b246ba38_3c4b8e0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-01T11:55:25Z",
+      "side": 1,
+      "message": "Thank you both, Michael and Toon for your feedback!\n@Michael: I reverted the changes to global-handles due to Toons suggestion of using WeakFixedArray instead. Can you maybe take a look at heap/ as owner since you are involved already? 😊",
+      "revId": "eb6e00f69dec9df637a0f62b225d6770fd42598c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
