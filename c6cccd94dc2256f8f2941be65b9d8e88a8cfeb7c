@@ -195,6 +195,24 @@
       "parentUuid": "7960df98_3e947974",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c495bf1_36a97231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-01T12:55:04Z",
+      "side": 1,
+      "message": "@Santiago thanks for the suggestion, will definitely try it.\n\n@Georg That\u0027s the variable we are going to use on builtins using external references, but since it\u0027s a bit of an expensive procedure we want o only use it when necessary (only on builtins): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/s390/builtins-s390.cc;l\u003d2479\n\nTo give a different analogy of the problem, assume we compile V8 on a pentium 2, SSE doesn\u0027t exist so `CpuFeatures::SupportsWasmSimd128()` returns false during making snapshot and builtins are hard coded not to have Simd available. Then we run the generated binary on a modern i7, at which point `CpuFeatures::SupportsWasmSimd128()` will return true and now we have a mismatch between builtins and runtime codegen.",
+      "parentUuid": "9c55ba1b_2dca3a4a",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
