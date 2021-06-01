@@ -3085,7 +3085,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
                   ? holder->GetOwnFastDataProperty(
                         access_info.field_representation(),
                         access_info.field_index(), policy)
-                  : holder->GetOwnDictionaryProperty(
+                  : holder->TryGetOwnDictionaryProperty(
                         access_info.dictionary_index(), policy);
           if (constant.has_value()) {
             result_hints->AddConstant(constant->object(), zone(), broker());

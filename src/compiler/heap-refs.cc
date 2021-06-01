@@ -4,6 +4,8 @@
 
 #include "src/compiler/heap-refs.h"
 
+#include "src/base/optional.h"
+
 #ifdef ENABLE_SLOW_DCHECKS
 #include <algorithm>
 #endif
@@ -574,12 +576,19 @@ base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
   return value;
 }
 
+base::Optional<ObjectRef> TryGetOwnDictionaryPropertyFromHeap(
+    JSHeapBroker* broker, Handle<JSObject> receiver, InternalIndex dict_index) {
+  base::Optional<Handle<Object>> maybe_constant =
+      JSObject::TryDictionaryPropertyAt(receiver, dict_index);
+  if (!maybe_constant) return {};
+  return MakeRef(broker, maybe_constant.value());
+}
+
 ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
                                            Handle<JSObject> receiver,
                                            InternalIndex dict_index) {
-  Handle<Object> constant =
-      JSObject::DictionaryPropertyAt(receiver, dict_index);
-  return MakeRef(broker, constant);
+  return TryGetOwnDictionaryPropertyFromHeap(broker, receiver, dict_index)
+      .value();
 }
 
 }  // namespace
@@ -636,6 +645,8 @@ ObjectData* JSObjectData::GetOwnDictionaryProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
+  // TODO(solanes): Would this one also use the try one? Or should it be a
+  // success every time?
   ObjectRef property = GetOwnDictionaryPropertyFromHeap(
       broker, Handle<JSObject>::cast(object()), dict_index);
   ObjectData* result(property.data());
@@ -3964,11 +3975,11 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
   return ObjectRef(broker(), property);
 }
 
-ObjectRef JSObjectRef::GetOwnDictionaryProperty(
+base::Optional<ObjectRef> JSObjectRef::TryGetOwnDictionaryProperty(
     InternalIndex index, SerializationPolicy policy) const {
   CHECK(index.is_found());
   if (data_->should_access_heap()) {
-    return GetOwnDictionaryPropertyFromHeap(
+    return TryGetOwnDictionaryPropertyFromHeap(
         broker(), Handle<JSObject>::cast(object()), index);
   }
   ObjectData* property =

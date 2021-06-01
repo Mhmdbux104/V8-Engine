@@ -10,11 +10,11 @@
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/simplified-operator.h"
-#include "src/objects/heap-number.h"
-#include "src/objects/lookup.h"
-
 #include "src/execution/isolate-inl.h"
 #include "src/objects/field-index-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/internal-index.h"
+#include "src/objects/lookup.h"
 
 namespace v8 {
 namespace internal {
@@ -155,8 +155,13 @@ Node* PropertyAccessBuilder::FoldLoadDictPrototypeConstant(
 
   JSObjectRef holder =
       MakeRef(broker(), access_info.holder().ToHandleChecked());
-  base::Optional<ObjectRef> value =
-      holder.GetOwnDictionaryProperty(access_info.dictionary_index());
+  InternalIndex index = access_info.dictionary_index();
+  base::Optional<ObjectRef> value = holder.TryGetOwnDictionaryProperty(index);
+  if (!value) return nullptr;
+  dependencies()->DependOnPropertyValueSame(
+      holder,
+      FieldIndex::ForPropertyIndex(*holder.map().object(), index.as_int()),
+      *value);
 
   for (Handle<Map> map : access_info.lookup_start_object_maps()) {
     // Non-JSReceivers that passed AccessInfoFactory::ComputePropertyAccessInfo
