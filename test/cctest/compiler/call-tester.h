@@ -24,6 +24,9 @@ class CallHelper {
   virtual ~CallHelper() = default;
 
   template <typename... Params>
+#if V8_TARGET_ARCH_PPC64
+  V8_NOINLINE
+#endif
   R Call(Params... args) {
     CSignature::VerifyParams<Params...>(csig_);
     Address entry = Generate();
