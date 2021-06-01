@@ -16,6 +16,24 @@
       "message": "ptal, this partially reverts https://chromium-review.googlesource.com/c/v8/v8/+/2839552",
       "revId": "beae1ed514f2710659dac1201feea7890b4ce6a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc50a1ad_18db7522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1489507
+      },
+      "writtenOn": "2021-06-01T21:04:24Z",
+      "side": 1,
+      "message": "\u003e ptal, this partially reverts https://chromium-review.googlesource.com/c/v8/v8/+/2839552",
+      "parentUuid": "e46bfb89_5e689e30",
+      "revId": "beae1ed514f2710659dac1201feea7890b4ce6a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
