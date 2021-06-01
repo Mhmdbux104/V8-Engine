@@ -16,6 +16,40 @@
       "message": "Thank you both, Michael and Toon for your feedback!\n@Michael: I reverted the changes to global-handles due to Toons suggestion of using WeakFixedArray instead. Can you maybe take a look at heap/ as owner since you are involved already? 😊",
       "revId": "eb6e00f69dec9df637a0f62b225d6770fd42598c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3fa3d2e_05f53d57",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-01T13:43:35Z",
+      "side": 1,
+      "message": "You don\u0027t need to wrap this into a handle, you can just:\n\n {\n   DisallowHeapAllocation no_gc;\n   estimated_instruction_size_ +\u003d BaselineCompiler::EstimateInstructionSize(shared-\u003eGetBytecodeArray(isolate_));\n }",
+      "revId": "eb6e00f69dec9df637a0f62b225d6770fd42598c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0556a14e_2b76958f",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-01T13:43:35Z",
+      "side": 1,
+      "message": "I actually wonder whether we should queue SharedFunctionInfos instead of JSFunctions. SFIs will outlives the functions likely, so they\u0027d stay in the queue even if the particular function dies. That matters for code like\n\n a.map((v)\u003d\u003e{return v+1})\n \nAlso: If the GC sees the weak reference it\u0027ll tenure (mark) the JSFunction that might be in young space. We don\u0027t handle weak references in young space. SharedFunctionInfos are always in old space so there we don\u0027t have this problem. At the same time this might actually accidentally make it work quite ok for JSFunctions in the compilation queue since they are likely to be kept alive long enough for the compilation to go through; but it does keep garbage alive and we should probably not rely on GC handling weakness this way long-term.\n \nYou don\u0027t absolutely need to do it in this CL though; I\u0027m fine with doing it in a follow-up.",
+      "revId": "eb6e00f69dec9df637a0f62b225d6770fd42598c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
