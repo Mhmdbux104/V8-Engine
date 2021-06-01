@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a557a3b_f8fedc98",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-01T10:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6729cada_1bd387c2",
+      "range": {
+        "startLine": 577,
+        "startChar": 8,
+        "endLine": 577,
+        "endChar": 23
+      },
+      "revId": "14df2c442906bea68a3a33bab1c8837b33cfffbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d40d5b9f_8ef69a4c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-01T08:47:55Z",
       "side": 1,
       "message": "As suggested by Camillo: context-\u003eobject_function().initial_map() is the right map\n\nSorry, my advice was to do this complicated thing because I didn\u0027t have the simple thing paged in :)",
+      "range": {
+        "startLine": 578,
+        "startChar": 6,
+        "endLine": 584,
+        "endChar": 27
+      },
+      "revId": "14df2c442906bea68a3a33bab1c8837b33cfffbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e2b7602_b3af8b22",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-01T10:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40d5b9f_8ef69a4c",
       "range": {
         "startLine": 578,
         "startChar": 6,
