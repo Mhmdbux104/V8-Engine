@@ -57,6 +57,7 @@ class BaselineCompiler {
 
   void GenerateCode();
   MaybeHandle<Code> Build(Isolate* isolate);
+  static int EstimateInstructionSize(Handle<BytecodeArray> bytecode);
 
  private:
   void Prologue();
