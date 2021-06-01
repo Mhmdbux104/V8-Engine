@@ -525,10 +525,17 @@ MaybeHandle<Object> Runtime::SetObjectProperty(
     Handle<Object> value, StoreOrigin store_origin,
     Maybe<ShouldThrow> should_throw) {
   if (object->IsNullOrUndefined(isolate)) {
-    THROW_NEW_ERROR(
-        isolate,
-        NewTypeError(MessageTemplate::kNonObjectPropertyStore, key, object),
-        Object);
+    Handle<Name> key_name_handle;
+    bool success = Object::ToName(isolate, key).ToHandle(&key_name_handle);
+
+    if (!isolate->has_pending_exception()) {
+      THROW_NEW_ERROR(isolate,
+                      NewTypeError(MessageTemplate::kNonObjectPropertyStore,
+                                   success ? key_name_handle : key, object),
+                      Object);
+    }
+
+    return MaybeHandle<Object>();
   }
 
   // Check if the given key is an array index.
