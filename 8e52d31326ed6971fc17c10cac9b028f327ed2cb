@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3582f36b_5eaf5a77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-01T11:59:17Z",
+      "side": 1,
+      "message": "lgtm with comment",
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27aafc78_2b52a459",
+        "filename": "test/mjsunit/web-snapshot/web-snapshot.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-01T11:59:17Z",
+      "side": 1,
+      "message": "Oops, I didn\u0027t notice this before, but:\n\nassertEquals expects the parameters to be:\nassertEquals(expected, actual)\n\n(It prints them out that way in the error message.)\n\n(Here and below)",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "8e52d31326ed6971fc17c10cac9b028f327ed2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
