@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3da7bf_643ab04a",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T10:24:03Z",
+      "side": 1,
+      "message": "I think it\u0027s because we don\u0027t have enough registers (ia32 has clearly this issue), so using the stack is a safe method since you don\u0027t clobber anything.\n\nIf we were to clean up the MacroAssembler properly, we would probably have a MovePair helper on all platforms.",
+      "parentUuid": "2998365d_41b3553d",
+      "range": {
+        "startLine": 435,
+        "startChar": 0,
+        "endLine": 439,
+        "endChar": 24
+      },
+      "revId": "42ac22b98339968c3a5df4ba9b9228dde5bd8332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd7270d3_1a886fbb",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-01T09:50:25Z",
       "side": 1,
       "message": "Let\u0027s do the same as the other archs: drop this DCHECK here and use the DCHECK with argc_reg below",
+      "range": {
+        "startLine": 3901,
+        "startChar": 0,
+        "endLine": 3903,
+        "endChar": 68
+      },
+      "revId": "42ac22b98339968c3a5df4ba9b9228dde5bd8332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df85076_860c5c6f",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3903,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T10:24:03Z",
+      "side": 1,
+      "message": "ah yes, much cleaner that way.",
+      "parentUuid": "bd7270d3_1a886fbb",
       "range": {
         "startLine": 3901,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ea44c5_5a154769",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 3274,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T10:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97cb1032_0b10ba2d",
+      "range": {
+        "startLine": 3274,
+        "startChar": 0,
+        "endLine": 3274,
+        "endChar": 34
+      },
+      "revId": "42ac22b98339968c3a5df4ba9b9228dde5bd8332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b20f83d_a3055b0d",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-01T09:50:25Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 4610,
+        "startChar": 0,
+        "endLine": 4612,
+        "endChar": 69
+      },
+      "revId": "42ac22b98339968c3a5df4ba9b9228dde5bd8332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac51693_af7380d8",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 4612,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T10:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b20f83d_a3055b0d",
       "range": {
         "startLine": 4610,
         "startChar": 0,
