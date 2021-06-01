@@ -669,6 +669,7 @@ bool V8_EXPORT_PRIVATE IsJSCompatibleSignature(const FunctionSig* sig,
   V(I31GetU, 0xfb22, _)                                            \
   V(RttCanon, 0xfb30, _)                                           \
   V(RttSub, 0xfb31, _)                                             \
+  V(RttFreshSub, 0xfb32, _) /* V8 experimental */                  \
   V(RefTest, 0xfb40, _)                                            \
   V(RefCast, 0xfb41, _)                                            \
   V(BrOnCast, 0xfb42, _)                                           \
