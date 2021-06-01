@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5d2aaa_5eb83926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-01T10:38:32Z",
+      "side": 1,
+      "message": "LGTM, thanks!\nFYI you will need OWNERs for src/wasm",
+      "revId": "5bb50b25f0f2082923a25b703ea0c2f2986848d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
