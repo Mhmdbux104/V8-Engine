@@ -51,6 +51,23 @@
       "message": "Hello, would anyone please take a look at this?",
       "revId": "e9d275c0eaeef175f73eadee51047bc3bea8c404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19e726a2_4d1a2b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-06-01T12:11:31Z",
+      "side": 1,
+      "message": "Thanks for the help! Looks like this is good to go?",
+      "revId": "e9d275c0eaeef175f73eadee51047bc3bea8c404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
