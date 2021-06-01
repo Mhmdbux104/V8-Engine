@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48c970c_5828523a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "It seems like this was not done consistently, there is still a mixture of Complete and Validate function. CL https://crrev.com/c/2922118 already merges all \"Complete\" methods into the respective \"Validate\" methods, so that should make it consistent. After rebasing, we should not introduce new Complete methods then (I don\u0027t care about the name (\"Complete\" vs \"Validate\") too much, \"Validate\" was just used way more so I kept that for all methods).",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 11
+      },
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cbac8b_81cff5b7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to do this the other way around, and always validate in the MemoryIndexImmediate? Especially with the multi-memory proposal, each memory access needs to specify the memory index anyway, and we need to validate that that memory exists.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed16f82_bb1c361b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "Thanks, this is a very nice cleanup! Left some comments, will take another look after addressing them and rebasing.",
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3089f4c8_f908df4e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "Should we say \"u32v index value\", because we should only use this base class if the u32v value is indeed an index?",
+      "range": {
+        "startLine": 473,
+        "startChar": 48,
+        "endLine": 473,
+        "endChar": 58
+      },
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbb3e7c_49954e7f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "It would be nicer to pass the \"index\" string as a parameter, so the subclasses can use custom strings (like \"exception index\").",
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f961388_02d937e2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "This comment can be dropped IMO because the depth is not an index, so it would be confusing to inherit from IndexImmediate.",
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f64f8fa_9177165d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1316,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T13:15:41Z",
+      "side": 1,
+      "message": "This is missing an argument for the \"%u\".",
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
