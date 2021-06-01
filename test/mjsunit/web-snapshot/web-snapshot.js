@@ -35,15 +35,117 @@ function takeAndUseWebSnapshot(createObjects, exports) {
       n: 42,
     };
   }
-  const exports = takeAndUseWebSnapshot(createObjects, ['foo']);
-  assertEquals(exports.foo.str, 'hello');
-  assertEquals(exports.foo.n, 42);
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.str, 'hello');
+  assertEquals(foo.n, 42);
 })();
 
 (function TestEmptyObject() {
   function createObjects() {
     globalThis.foo = {};
   }
-  const exports = takeAndUseWebSnapshot(createObjects, ['foo']);
-  assertEquals(Object.keys(exports.foo), []);
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(Object.keys(foo), []);
+})();
+
+(function TestNumbers() {
+  function createObjects() {
+    globalThis.foo = {
+      a: 6,
+      b: -7,
+      c: 7.3,
+      d: NaN,
+      e: Number.POSITIVE_INFINITY,
+      f: Number.NEGATIVE_INFINITY,
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.a, 6);
+  assertEquals(foo.b, -7);
+  assertEquals(foo.c, 7.3);
+  assertEquals(foo.d, NaN);
+  assertEquals(foo.e, Number.POSITIVE_INFINITY);
+  assertEquals(foo.f, Number.NEGATIVE_INFINITY);
+})();
+
+(function TestOddballs() {
+  function createObjects() {
+    globalThis.foo = {
+      a: true,
+      b: false,
+      c: null,
+      d: undefined,
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.a, true);
+  assertEquals(foo.b, false);
+  assertEquals(foo.c, null);
+  assertEquals(foo.d, undefined);
+})();
+
+(function TestFunction() {
+  function createObjects() {
+    globalThis.foo = {
+      key: function () { return '11525'; },
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.key(), '11525');
+})();
+
+(function TestFunctionWithContext() {
+  function createObjects() {
+    globalThis.foo = {
+      key: (function () {
+        let result = '11525';
+        function inner() { return result; }
+        return inner;
+      })(),
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.key(), '11525');
+})();
+
+(function TestInnerFunctionWithContextAndParentContext() {
+  function createObjects() {
+    globalThis.foo = {
+      key: (function () {
+        let part1 = '11';
+        function inner() {
+          let part2 = '525';
+          function innerinner() {
+            return part1 + part2;
+          }
+          return innerinner;
+        }
+        return inner();
+      })()
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertEquals(foo.key(), '11525');
+})();
+
+(function TestRegExp() {
+  function createObjects() {
+    globalThis.foo = {
+      re: /ab+c/gi,
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertTrue(foo.re.test('aBc'));
+  assertFalse(foo.re.test('ac'));
+})();
+
+(function TestRegExpNoFlags() {
+  function createObjects() {
+    globalThis.foo = {
+      re: /ab+c/,
+    };
+  }
+  const { foo } = takeAndUseWebSnapshot(createObjects, ['foo']);
+  assertTrue(foo.re.test('abc'));
+  assertFalse(foo.re.test('ac'));
 })();
