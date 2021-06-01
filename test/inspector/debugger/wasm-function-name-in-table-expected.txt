@@ -1,0 +1,15 @@
+Test wasm function names in tables
+
+Running test: test
+Waiting for wasm script to be parsed.
+Setting breakpoint in wasm.
+Running main.
+Paused in debugger.
+
+Table entries:
+  empty
+  Function name: $my_function_f4
+  Function name: $my_function_f2
+  Function name: $my_function_f1
+  Function name: $my_function_f3
+Number of entries: 5

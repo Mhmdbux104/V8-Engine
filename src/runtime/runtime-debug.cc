@@ -362,6 +362,9 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
   } else if (object->IsWasmTableObject()) {
     result = AddWasmTableObjectInternalProperties(
         isolate, result, Handle<WasmTableObject>::cast(object));
+  } else if (WasmExportedFunction::IsWasmExportedFunction(*object)) {
+    result = AddWasmExportedFunctionInternalProperties(
+        isolate, result, Handle<WasmExportedFunction>::cast(object));
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
   return isolate->factory()->NewJSArrayWithElements(

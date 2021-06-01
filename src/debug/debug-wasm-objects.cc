@@ -1132,5 +1132,15 @@ Handle<ArrayList> AddWasmTableObjectInternalProperties(
   return result;
 }
 
+Handle<ArrayList> AddWasmExportedFunctionInternalProperties(
+    Isolate* isolate, Handle<ArrayList> result,
+    Handle<WasmExportedFunction> func) {
+  result = ArrayList::Add(
+      isolate, result, isolate->factory()->NewStringFromStaticChars("[[Name]]"),
+      FunctionsProxy::GetName(isolate, handle(func->instance(), isolate),
+                              func->function_index()));
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8

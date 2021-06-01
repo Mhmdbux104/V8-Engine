@@ -33,6 +33,7 @@ class WasmFrame;
 class WasmInstanceObject;
 class WasmModuleObject;
 class WasmTableObject;
+class WasmExportedFunction;
 
 class WasmValueObject : public JSObject {
  public:
@@ -84,6 +85,10 @@ Handle<ArrayList> AddWasmModuleObjectInternalProperties(
 
 Handle<ArrayList> AddWasmTableObjectInternalProperties(
     Isolate* isolate, Handle<ArrayList> result, Handle<WasmTableObject> table);
+
+Handle<ArrayList> AddWasmExportedFunctionInternalProperties(
+    Isolate* isolate, Handle<ArrayList> result,
+    Handle<WasmExportedFunction> func);
 
 }  // namespace internal
 }  // namespace v8
