@@ -516,7 +516,7 @@ struct EmptyRegisterArray {
 // Helper method for defining an array of unique registers for the various
 // Descriptor::registers() methods.
 template <typename... Registers>
-constexpr std::array<Register, 1 + sizeof...(Registers)> RegisterArray(
+constexpr const std::array<Register, 1 + sizeof...(Registers)> RegisterArray(
     Register first_reg, Registers... regs) {
   DCHECK(!AreAliased(first_reg, regs...));
   return {first_reg, regs...};
