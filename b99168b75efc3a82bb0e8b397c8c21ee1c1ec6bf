@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05466a41_cd3e2453",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-01T18:54:35Z",
+      "side": 1,
+      "message": "The CL generally lgtm\n\nWhen I created CompactionSpace I considered it actually a mistake that I didn\u0027t call it LocalSpace from the get go. In that spirit: Wouldn\u0027t it make more sense to remove CompactionSpace and reuse LocalSpace for it\u0027s purpose?\n\nDo you think we would never need another LocalSpace? (We could keep it heap internal)",
+      "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
