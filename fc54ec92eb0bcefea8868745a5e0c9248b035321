@@ -16,6 +16,23 @@
       "message": "Clemens, could you take a look?\n\nAlso, is there a \"perf dry run\" or at least kind of benchmark suite that I can run locally to make sure this doesn\u0027t regress anything? For the Unity Wasm benchmark, results look positive: sys time goes down by 30% (2s -\u003e 1.37s) and V8.WasmTierUpModuleMicroSeconds counter goes down by 15% (1.08s -\u003e 0.92s). Other metrics do not regress. So from this limited local experiment, it looks purely beneficial.",
       "revId": "fc54ec92eb0bcefea8868745a5e0c9248b035321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d8cc82_457c2e1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-01T08:34:51Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "fc54ec92eb0bcefea8868745a5e0c9248b035321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
