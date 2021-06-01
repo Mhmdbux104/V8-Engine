@@ -258,9 +258,7 @@ class V8_EXPORT_PRIVATE PagedSpace
   inline int AreaSize() { return static_cast<int>(area_size_); }
 
   bool is_compaction_space() {
-    return base::IsInRange(compaction_space_kind_,
-                           CompactionSpaceKind::kFirstCompactionSpace,
-                           CompactionSpaceKind::kLastCompactionSpace);
+    return compaction_space_kind_ != CompactionSpaceKind::kNone;
   }
 
   CompactionSpaceKind compaction_space_kind() { return compaction_space_kind_; }
