@@ -975,15 +975,25 @@ Object ErrorUtils::ThrowLoadFromNullOrUndefined(Isolate* isolate,
     if (*key_handle == ReadOnlyRoots(isolate).iterator_symbol()) {
       error = NewIteratorError(isolate, object);
     } else {
-      error = isolate->factory()->NewTypeError(
-          MessageTemplate::kNonObjectPropertyLoad, key_handle, object);
+      Handle<Name> key_name_handle;
+      bool success =
+          Object::ToName(isolate, key_handle).ToHandle(&key_name_handle);
+      if (success) {
+        error = isolate->factory()->NewTypeError(
+            MessageTemplate::kNonObjectPropertyLoad, key_name_handle, object);
+      } else {
+        error = isolate->factory()->NewTypeError(
+            MessageTemplate::kNonObjectPropertyLoad, key_handle, object);
+      }
     }
   }
 
-  if (location_computed) {
-    isolate->ThrowAt(error, &location);
-  } else {
-    isolate->Throw(*error);
+  if (!isolate->has_pending_exception()) {
+    if (location_computed) {
+      isolate->ThrowAt(error, &location);
+    } else {
+      isolate->Throw(*error);
+    }
   }
   return ReadOnlyRoots(isolate).exception();
 }
