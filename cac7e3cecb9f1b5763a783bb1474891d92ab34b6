@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1579aee4_5ea28599",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-01T17:43:16Z",
+      "side": 1,
+      "message": "Let\u0027s use a PrimitiveArray here, we don\u0027t need to accept a full JS array internally (JSArrays make getting indivdual items more costly than necessary).",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 61
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
