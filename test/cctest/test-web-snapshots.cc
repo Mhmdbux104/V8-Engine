@@ -27,10 +27,12 @@ void TestWebSnapshotExtensive(
     v8::Context::Scope context_scope(new_context);
 
     CompileRun(snapshot_source);
-    std::vector<std::string> exports;
-    exports.push_back("foo");
+    Local<Array> exports_array = Array::New(isolate, 1);
+    Local<v8::String> export_name =
+        v8::String::NewFromUtf8(isolate, "foo").ToLocalChecked();
+    exports_array->Set(new_context, 0, export_name).FromJust();
     WebSnapshotSerializer serializer(isolate);
-    CHECK(serializer.TakeSnapshot(new_context, exports, snapshot_data));
+    CHECK(serializer.TakeSnapshot(new_context, exports_array, snapshot_data));
     CHECK(!serializer.has_error());
     CHECK_NOT_NULL(snapshot_data.buffer);
     CHECK_EQ(string_count, serializer.string_count());
@@ -327,10 +329,12 @@ TEST(SFIDeduplication) {
         "foo.inner = foo.outer('hi');";
 
     CompileRun(snapshot_source);
-    std::vector<std::string> exports;
-    exports.push_back("foo");
+    Local<Array> exports_array = Array::New(isolate, 1);
+    Local<v8::String> export_name =
+        v8::String::NewFromUtf8(isolate, "foo").ToLocalChecked();
+    exports_array->Set(new_context, 0, export_name).FromJust();
     WebSnapshotSerializer serializer(isolate);
-    CHECK(serializer.TakeSnapshot(new_context, exports, snapshot_data));
+    CHECK(serializer.TakeSnapshot(new_context, exports_array, snapshot_data));
     CHECK(!serializer.has_error());
     CHECK_NOT_NULL(snapshot_data.buffer);
   }
@@ -385,10 +389,12 @@ TEST(SFIDeduplicationAfterBytecodeFlushing) {
 
     CompileRun(snapshot_source);
 
-    std::vector<std::string> exports;
-    exports.push_back("foo");
+    Local<Array> exports_array = Array::New(isolate, 1);
+    Local<v8::String> export_name =
+        v8::String::NewFromUtf8(isolate, "foo").ToLocalChecked();
+    exports_array->Set(new_context, 0, export_name).FromJust();
     WebSnapshotSerializer serializer(isolate);
-    CHECK(serializer.TakeSnapshot(new_context, exports, snapshot_data));
+    CHECK(serializer.TakeSnapshot(new_context, exports_array, snapshot_data));
     CHECK(!serializer.has_error());
     CHECK_NOT_NULL(snapshot_data.buffer);
   }
@@ -463,10 +469,12 @@ TEST(SFIDeduplicationOfFunctionsNotInSnapshot) {
         "}\n";
 
     CompileRun(snapshot_source);
-    std::vector<std::string> exports;
-    exports.push_back("foo");
+    Local<Array> exports_array = Array::New(isolate, 1);
+    Local<v8::String> export_name =
+        v8::String::NewFromUtf8(isolate, "foo").ToLocalChecked();
+    exports_array->Set(new_context, 0, export_name).FromJust();
     WebSnapshotSerializer serializer(isolate);
-    CHECK(serializer.TakeSnapshot(new_context, exports, snapshot_data));
+    CHECK(serializer.TakeSnapshot(new_context, exports_array, snapshot_data));
     CHECK(!serializer.has_error());
     CHECK_NOT_NULL(snapshot_data.buffer);
   }

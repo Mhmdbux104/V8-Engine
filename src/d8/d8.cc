@@ -737,10 +737,20 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
         ReportException(isolate, &try_catch);
         return false;
       }
-
+      // Create a Local<Array> off the exports.
+      int size = static_cast<int>(exports.size());
+      Local<Array> exports_array = Array::New(isolate, size);
+      for (int i = 0; i < size; ++i) {
+        Local<String> export_name =
+            v8::String::NewFromUtf8(isolate, exports[i].c_str(),
+                                    NewStringType::kNormal,
+                                    static_cast<int>(exports[i].length()))
+                .ToLocalChecked();
+        exports_array->Set(context, i, export_name).FromJust();
+      }
       i::WebSnapshotSerializer serializer(isolate);
       i::WebSnapshotData snapshot_data;
-      if (serializer.TakeSnapshot(context, exports, snapshot_data)) {
+      if (serializer.TakeSnapshot(context, exports_array, snapshot_data)) {
         DCHECK_NOT_NULL(snapshot_data.buffer);
         WriteChars("web.snap", snapshot_data.buffer, snapshot_data.buffer_size);
       } else {
@@ -1824,20 +1834,7 @@ void Shell::RealmTakeWebSnapshot(
   PerIsolateData* data = PerIsolateData::Get(isolate);
   int index = data->RealmIndexOrThrow(args, 0);
   if (index == -1) return;
-  // Create a std::vector<std::string> from the list of exports.
-  // TODO(v8:11525): Add an API in the serializer that accepts a Local<String>
-  // Array.
-  Local<Context> current_context = isolate->GetCurrentContext();
-  Local<Array> exports_array = args[1].As<Array>();
-  std::vector<std::string> exports;
-  for (int i = 0, length = exports_array->Length(); i < length; ++i) {
-    Local<String> local_str = exports_array->Get(current_context, i)
-                                  .ToLocalChecked()
-                                  ->ToString(current_context)
-                                  .ToLocalChecked();
-    std::string str = ToSTLString(isolate, local_str);
-    exports.push_back(str);
-  }
+  Local<Array> exports = args[1].As<Array>();
   // Enter the realm.
   Local<Context> realm = Local<Context>::New(isolate, data->realms_[index]);
   realm->Enter();
