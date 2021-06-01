@@ -33,6 +33,24 @@
       "message": "The CL generally lgtm\n\nWhen I created CompactionSpace I considered it actually a mistake that I didn\u0027t call it LocalSpace from the get go. In that spirit: Wouldn\u0027t it make more sense to remove CompactionSpace and reuse LocalSpace for it\u0027s purpose?\n\nDo you think we would never need another LocalSpace? (We could keep it heap internal)",
       "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5aa1d7_255b8ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-01T19:19:48Z",
+      "side": 1,
+      "message": "Not sure, I see why you wanted to name it LocalSpace instead. However, we now also have LocalHeaps and LocalIsolates. Not sure if it\u0027s confusing if we then have LocalSpace as well (and it\u0027s actually used). I like that CompactionSpace is pretty clear about its use case. Your call.\n\nI think we would use/prefer LocalHeap instead of LocalSpace most of the time (at least outside src/heap). So there wouldn\u0027t be a lot of use cases for LocalSpace left.",
+      "parentUuid": "05466a41_cd3e2453",
+      "revId": "b99168b75efc3a82bb0e8b397c8c21ee1c1ec6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
