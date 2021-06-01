@@ -177,6 +177,24 @@
       "parentUuid": "bc220fbb_48beb600",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c55ba1b_2dca3a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-01T09:51:25Z",
+      "side": 1,
+      "message": "Did you see the static variable CpuFeatures::supports_wasm_simd_128_?\nYou could use that too.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d258;drc\u003d8f66920aaf192a0c627a68cf9bde1fba3b22c421",
+      "parentUuid": "7960df98_3e947974",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
