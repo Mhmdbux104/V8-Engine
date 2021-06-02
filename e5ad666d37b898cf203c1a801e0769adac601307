@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de5d9953_5129bdf6",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 7053,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-02T09:27:35Z",
+      "side": 1,
+      "message": "I think this might be fine here, but we definitely need a test, sorry that I overlooked that.\n\n@Gus please check out the existing JS tests here https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-cpu-profiler.cc;l\u003d4126?q\u003dcpu-profiler\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F and add appropriate test for the Wasm case. Thanks!",
+      "parentUuid": "130d432e_986a137f",
+      "revId": "e5ad666d37b898cf203c1a801e0769adac601307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a22619ab_95713da9",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 20
