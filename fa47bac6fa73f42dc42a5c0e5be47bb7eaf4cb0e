@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43437d89_6dc60632",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T13:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccb7ae9e_635ea4bc",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10e2fd46_62a44569",
