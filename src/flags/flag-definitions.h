@@ -280,21 +280,23 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_INPROGRESS(V) \
   HARMONY_INPROGRESS_BASE(V)  \
-  V(harmony_intl_displaynames_date_types, "Intl.DisplayNames date types") \
-  V(harmony_intl_more_timezone, "More Timezone")
+  V(harmony_intl_displaynames_v2, "Intl.DisplayNames v2")
 #else
 #define HARMONY_INPROGRESS(V) HARMONY_INPROGRESS_BASE(V)
 #endif
 
 // Features that are complete (but still behind --harmony/es-staging flag).
-#define HARMONY_STAGED_BASE(V) \
-  V(harmony_class_static_blocks, "harmony static initializer blocks")
+#define HARMONY_STAGED_BASE(V)                                        \
+  V(harmony_class_static_blocks, "harmony static initializer blocks") \
+  V(harmony_object_has_own, "Object.hasOwn")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_STAGED(V)                                 \
   HARMONY_STAGED_BASE(V)                                  \
   V(harmony_intl_best_fit_matcher, "Intl BestFitMatcher") \
-  V(harmony_intl_locale_info, "Intl locale info")
+  V(harmony_intl_locale_info, "Intl locale info")         \
+  V(harmony_intl_more_timezone,                           \
+    "Extend Intl.DateTimeFormat timeZoneName Option")
 #else
 #define HARMONY_STAGED(V) HARMONY_STAGED_BASE(V)
 #endif
@@ -417,6 +419,16 @@ DEFINE_NEG_IMPLICATION(enable_third_party_heap, concurrent_marking)
 DEFINE_BOOL_READONLY(enable_third_party_heap, V8_ENABLE_THIRD_PARTY_HEAP_BOOL,
                      "Use third-party heap")
 
+#ifdef V8_ALLOCATION_FOLDING
+#define V8_ALLOCATION_FOLDING_BOOL true
+#else
+#define V8_ALLOCATION_FOLDING_BOOL false
+#endif
+
+DEFINE_BOOL_READONLY(enable_allocation_folding, V8_ALLOCATION_FOLDING_BOOL,
+                     "Use allocation folding globally")
+DEFINE_NEG_NEG_IMPLICATION(enable_allocation_folding, turbo_allocation_folding)
+
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define V8_DISABLE_WRITE_BARRIERS_BOOL true
 #else
@@ -473,6 +485,7 @@ DEFINE_WEAK_IMPLICATION(future, super_ic)
 DEFINE_WEAK_IMPLICATION(future, turbo_inline_js_wasm_calls)
 #if ENABLE_SPARKPLUG
 DEFINE_WEAK_IMPLICATION(future, sparkplug)
+DEFINE_WEAK_IMPLICATION(future, baseline_batch_compilation)
 #endif
 #if V8_SHORT_BUILTIN_CALLS
 DEFINE_WEAK_IMPLICATION(future, short_builtin_calls)
@@ -506,6 +519,17 @@ DEFINE_BOOL(assert_types, false,
 DEFINE_BOOL(trace_code_dependencies, false, "trace code dependencies")
 // Depend on --trace-deopt-verbose for reporting dependency invalidations.
 DEFINE_IMPLICATION(trace_code_dependencies, trace_deopt_verbose)
+
+#ifdef V8_ALLOCATION_SITE_TRACKING
+#define V8_ALLOCATION_SITE_TRACKING_BOOL true
+#else
+#define V8_ALLOCATION_SITE_TRACKING_BOOL false
+#endif
+
+DEFINE_BOOL_READONLY(allocation_site_tracking, V8_ALLOCATION_SITE_TRACKING_BOOL,
+                     "Enable allocation site tracking")
+DEFINE_NEG_NEG_IMPLICATION(allocation_site_tracking,
+                           allocation_site_pretenuring)
 
 // Flags for experimental implementation features.
 DEFINE_BOOL(allocation_site_pretenuring, true,
@@ -643,6 +667,9 @@ DEFINE_BOOL(always_sparkplug, false, "directly tier up to Sparkplug code")
 DEFINE_IMPLICATION(always_sparkplug, sparkplug)
 #endif
 DEFINE_STRING(sparkplug_filter, "*", "filter for Sparkplug baseline compiler")
+DEFINE_BOOL(baseline_batch_compilation, false, "batch compile Sparkplug code")
+DEFINE_INT(baseline_batch_compilation_threshold, 4 * KB,
+           "the estimated instruction size of a batch to trigger compilation")
 DEFINE_BOOL(trace_baseline, false, "trace baseline compilation")
 
 #undef FLAG

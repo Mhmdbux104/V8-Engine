@@ -145,6 +145,9 @@
 ['mode == debug', {
   'test-persistent-handles/NewPersistentHandleFailsWhenParked': [FAIL],
   'test-persistent-handles/NewPersistentHandleFailsWhenParkedExplicit': [FAIL],
+
+  # BUG(v8:10996): Flaky on Linux64 - debug
+  'test-cpu-profiler/StartProfilingAfterOsr': [SKIP],
 }],
 
 ##############################################################################
@@ -756,6 +759,10 @@
 ['no_simd_hardware == True', {
   'test-run-wasm-simd/*': [SKIP],
   'test-run-wasm-simd-liftoff/*': [SKIP],
+  'test-gc/RunWasmLiftoff_RefTrivialCasts': [SKIP],
+  'test-gc/RunWasmTurbofan_RefTrivialCasts': [SKIP],
+  'test-run-wasm/RunWasmLiftoff_Select_s128_parameters': [SKIP],
+  'test-run-wasm/RunWasmTurbofan_Select_s128_parameters': [SKIP],
 }],  # no_simd_hardware == True
 
 ################################################################################

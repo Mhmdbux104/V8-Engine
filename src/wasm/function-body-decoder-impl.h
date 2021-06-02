@@ -1140,7 +1140,8 @@ struct ControlBase : public PcForErrors<validate> {
   F(I31GetS, const Value& input, Value* result)                                \
   F(I31GetU, const Value& input, Value* result)                                \
   F(RttCanon, uint32_t type_index, Value* result)                              \
-  F(RttSub, uint32_t type_index, const Value& parent, Value* result)           \
+  F(RttSub, uint32_t type_index, const Value& parent, Value* result,           \
+    WasmRttSubMode mode)                                                       \
   F(RefTest, const Value& obj, const Value& rtt, Value* result)                \
   F(RefCast, const Value& obj, const Value& rtt, Value* result)                \
   F(AssertNull, const Value& obj, Value* result)                               \
@@ -1343,17 +1344,12 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Complete(ExceptionIndexImmediate<validate>& imm) {
-    if (!VALIDATE(imm.index < module_->exceptions.size())) return false;
-    imm.exception = &module_->exceptions[imm.index];
-    return true;
-  }
-
   inline bool Validate(const byte* pc, ExceptionIndexImmediate<validate>& imm) {
-    if (!Complete(imm)) {
+    if (!VALIDATE(imm.index < module_->exceptions.size())) {
       DecodeError(pc, "Invalid exception index: %u", imm.index);
       return false;
     }
+    imm.exception = &module_->exceptions[imm.index];
     return true;
   }
 
@@ -1367,16 +1363,13 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Complete(StructIndexImmediate<validate>& imm) {
-    if (!VALIDATE(module_->has_struct(imm.index))) return false;
+  inline bool Validate(const byte* pc, StructIndexImmediate<validate>& imm) {
+    if (!VALIDATE(module_->has_struct(imm.index))) {
+      DecodeError(pc, "invalid struct index: %u", imm.index);
+      return false;
+    }
     imm.struct_type = module_->struct_type(imm.index);
     return true;
-  }
-
-  inline bool Validate(const byte* pc, StructIndexImmediate<validate>& imm) {
-    if (Complete(imm)) return true;
-    DecodeError(pc, "invalid struct index: %u", imm.index);
-    return false;
   }
 
   inline bool Validate(const byte* pc, FieldIndexImmediate<validate>& imm) {
@@ -1397,17 +1390,12 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Complete(ArrayIndexImmediate<validate>& imm) {
-    if (!VALIDATE(module_->has_array(imm.index))) return false;
-    imm.array_type = module_->array_type(imm.index);
-    return true;
-  }
-
   inline bool Validate(const byte* pc, ArrayIndexImmediate<validate>& imm) {
-    if (!Complete(imm)) {
+    if (!VALIDATE(module_->has_array(imm.index))) {
       DecodeError(pc, "invalid array index: %u", imm.index);
       return false;
     }
+    imm.array_type = module_->array_type(imm.index);
     return true;
   }
 
@@ -1421,23 +1409,12 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Complete(CallFunctionImmediate<validate>& imm) {
-    if (!VALIDATE(imm.index < module_->functions.size())) return false;
-    imm.sig = module_->functions[imm.index].sig;
-    return true;
-  }
-
   inline bool Validate(const byte* pc, CallFunctionImmediate<validate>& imm) {
-    if (!Complete(imm)) {
+    if (!VALIDATE(imm.index < module_->functions.size())) {
       DecodeError(pc, "invalid function index: %u", imm.index);
       return false;
     }
-    return true;
-  }
-
-  inline bool Complete(CallIndirectImmediate<validate>& imm) {
-    if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
-    imm.sig = module_->signature(imm.sig_index);
+    imm.sig = module_->functions[imm.index].sig;
     return true;
   }
 
@@ -1456,7 +1433,7 @@ class WasmDecoder : public Decoder {
     }
 
     // Validate immediate signature index.
-    if (!Complete(imm)) {
+    if (!VALIDATE(module_->has_signature(imm.sig_index))) {
       DecodeError(pc, "invalid signature index: #%u", imm.sig_index);
       return false;
     }
@@ -1471,6 +1448,8 @@ class WasmDecoder : public Decoder {
                   imm.sig_index, imm.table_index);
       return false;
     }
+
+    imm.sig = module_->signature(imm.sig_index);
     return true;
   }
 
@@ -1552,19 +1531,15 @@ class WasmDecoder : public Decoder {
     return true;
   }
 
-  inline bool Complete(BlockTypeImmediate<validate>& imm) {
-    if (imm.type != kWasmBottom) return true;
-    if (!VALIDATE(module_->has_signature(imm.sig_index))) return false;
-    imm.sig = module_->signature(imm.sig_index);
-    return true;
-  }
-
   inline bool Validate(const byte* pc, BlockTypeImmediate<validate>& imm) {
-    if (!Complete(imm)) {
+    if (imm.type != kWasmBottom) return true;
+
+    if (!VALIDATE(module_->has_signature(imm.sig_index))) {
       DecodeError(pc, "block type index %u is not a signature definition",
                   imm.sig_index);
       return false;
     }
+    imm.sig = module_->signature(imm.sig_index);
     return true;
   }
 
@@ -1938,9 +1913,10 @@ class WasmDecoder : public Decoder {
             return length + imm.length;
           }
           case kExprArrayCopy: {
-            ArrayIndexImmediate<validate> src_imm(decoder, pc + length);
             ArrayIndexImmediate<validate> dst_imm(decoder, pc + length);
-            return length + src_imm.length + dst_imm.length;
+            ArrayIndexImmediate<validate> src_imm(decoder,
+                                                  pc + length + dst_imm.length);
+            return length + dst_imm.length + src_imm.length;
           }
           case kExprBrOnCast:
           case kExprBrOnCastFail:
@@ -1951,7 +1927,8 @@ class WasmDecoder : public Decoder {
             return length + imm.length;
           }
           case kExprRttCanon:
-          case kExprRttSub: {
+          case kExprRttSub:
+          case kExprRttFreshSub: {
             TypeIndexImmediate<validate> imm(decoder, pc + length);
             return length + imm.length;
           }
@@ -2044,19 +2021,19 @@ class WasmDecoder : public Decoder {
         return {0, 1};
       case kExprCallFunction: {
         CallFunctionImmediate<validate> imm(this, pc + 1);
-        CHECK(Complete(imm));
+        CHECK(Validate(pc, imm));
         return {imm.sig->parameter_count(), imm.sig->return_count()};
       }
       case kExprCallIndirect: {
         CallIndirectImmediate<validate> imm(this->enabled_, this, pc + 1);
-        CHECK(Complete(imm));
+        CHECK(Validate(pc, imm));
         // Indirect calls pop an additional argument for the table index.
         return {imm.sig->parameter_count() + 1,
                 imm.sig->return_count()};
       }
       case kExprThrow: {
         ExceptionIndexImmediate<validate> imm(this, pc + 1);
-        CHECK(Complete(imm));
+        CHECK(Validate(pc, imm));
         DCHECK_EQ(0, imm.exception->sig->return_count());
         return {imm.exception->sig->parameter_count(), 0};
       }
@@ -2115,6 +2092,7 @@ class WasmDecoder : public Decoder {
           case kExprI31GetU:
           case kExprArrayLen:
           case kExprRttSub:
+          case kExprRttFreshSub:
             return {1, 1};
           case kExprStructSet:
             return {2, 0};
@@ -2136,8 +2114,8 @@ class WasmDecoder : public Decoder {
           case kExprArrayNewWithRtt:
             return {3, 1};
           case kExprStructNewWithRtt: {
-            StructIndexImmediate<validate> imm(this, this->pc_ + 2);
-            this->Complete(imm);
+            StructIndexImmediate<validate> imm(this, pc + 2);
+            CHECK(Validate(pc, imm));
             return {imm.struct_type->field_count() + 1, 1};
           }
           default:
@@ -4245,6 +4223,12 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         CHECK_PROTOTYPE_OPCODE(gc_experiments);
         ArrayIndexImmediate<validate> dst_imm(this, this->pc_ + opcode_length);
         if (!this->Validate(this->pc_ + opcode_length, dst_imm)) return 0;
+        if (!VALIDATE(dst_imm.array_type->mutability())) {
+          this->DecodeError(
+              "array.copy: immediate destination array type #%d is immutable",
+              dst_imm.index);
+          return 0;
+        }
         ArrayIndexImmediate<validate> src_imm(
             this, this->pc_ + opcode_length + dst_imm.length);
         if (!this->Validate(this->pc_ + opcode_length + dst_imm.length,
@@ -4302,6 +4286,13 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         Push(value);
         return opcode_length + imm.length;
       }
+      case kExprRttFreshSub:
+        if (!FLAG_experimental_wasm_gc_experiments) {
+          this->DecodeError(
+              "rtt.fresh_sub requires --experimental-wasm-gc-experiments");
+          return 0;
+        }
+        V8_FALLTHROUGH;
       case kExprRttSub: {
         TypeIndexImmediate<validate> imm(this, this->pc_ + opcode_length);
         if (!this->Validate(this->pc_ + opcode_length, imm)) return 0;
@@ -4323,7 +4314,11 @@ class WasmFullDecoder : public WasmDecoder<validate> {
                                   imm.index, parent.type.depth() + 1))
                             : CreateValue(ValueType::Rtt(imm.index));
 
-          CALL_INTERFACE_IF_OK_AND_REACHABLE(RttSub, imm.index, parent, &value);
+          WasmRttSubMode mode = opcode == kExprRttSub
+                                    ? WasmRttSubMode::kCanonicalize
+                                    : WasmRttSubMode::kFresh;
+          CALL_INTERFACE_IF_OK_AND_REACHABLE(RttSub, imm.index, parent, &value,
+                                             mode);
           Drop(parent);
           Push(value);
         }
@@ -4346,14 +4341,14 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           PopTypeError(0, obj, "subtype of (ref null func) or (ref null data)");
           return 0;
         }
-        if (!obj.type.is_bottom() && !rtt.type.is_bottom()) {
+        if (current_code_reachable_and_ok_) {
           // This logic ensures that code generation can assume that functions
           // can only be cast to function types, and data objects to data types.
           if (V8_LIKELY(ObjectRelatedWithRtt(obj, rtt))) {
-            CALL_INTERFACE_IF_OK_AND_REACHABLE(RefTest, obj, rtt, &value);
+            CALL_INTERFACE(RefTest, obj, rtt, &value);
           } else {
             // Unrelated types. Will always fail.
-            CALL_INTERFACE_IF_OK_AND_REACHABLE(I32Const, &value, 0);
+            CALL_INTERFACE(I32Const, &value, 0);
           }
         }
         Drop(2);
@@ -4375,29 +4370,34 @@ class WasmFullDecoder : public WasmDecoder<validate> {
           PopTypeError(0, obj, "subtype of (ref null func) or (ref null data)");
           return 0;
         }
-        if (!obj.type.is_bottom() && !rtt.type.is_bottom()) {
-          Value value = CreateValue(
-              ValueType::Ref(rtt.type.ref_index(), obj.type.nullability()));
+        // If either value is bottom, we emit the most specific type possible.
+        Value value =
+            CreateValue(rtt.type.is_bottom()
+                            ? kWasmBottom
+                            : ValueType::Ref(rtt.type.ref_index(),
+                                             obj.type.is_bottom()
+                                                 ? kNonNullable
+                                                 : obj.type.nullability()));
+        if (current_code_reachable_and_ok_) {
           // This logic ensures that code generation can assume that functions
           // can only be cast to function types, and data objects to data types.
           if (V8_LIKELY(ObjectRelatedWithRtt(obj, rtt))) {
-            CALL_INTERFACE_IF_OK_AND_REACHABLE(RefCast, obj, rtt, &value);
+            CALL_INTERFACE(RefCast, obj, rtt, &value);
           } else {
             // Unrelated types. The only way this will not trap is if the object
             // is null.
             if (obj.type.is_nullable()) {
               // Drop rtt from the stack, then assert that obj is null.
-              CALL_INTERFACE_IF_OK_AND_REACHABLE(Drop);
-              CALL_INTERFACE_IF_OK_AND_REACHABLE(AssertNull, obj, &value);
+              CALL_INTERFACE(Drop);
+              CALL_INTERFACE(AssertNull, obj, &value);
             } else {
-              CALL_INTERFACE_IF_OK_AND_REACHABLE(Trap,
-                                                 TrapReason::kTrapIllegalCast);
+              CALL_INTERFACE(Trap, TrapReason::kTrapIllegalCast);
               EndControl();
             }
           }
-          Drop(2);
-          Push(value);
         }
+        Drop(2);
+        Push(value);
         return opcode_length;
       }
       case kExprBrOnCast: {
@@ -4533,17 +4533,15 @@ class WasmFullDecoder : public WasmDecoder<validate> {
         ABSTRACT_TYPE_CHECK(I31)
 #undef ABSTRACT_TYPE_CHECK
 
-#define ABSTRACT_TYPE_CAST(heap_type)                                        \
-  case kExprRefAs##heap_type: {                                              \
-    Value arg = Peek(0, 0, kWasmAnyRef);                                     \
-    if (!arg.type.is_bottom()) {                                             \
-      Value result =                                                         \
-          CreateValue(ValueType::Ref(HeapType::k##heap_type, kNonNullable)); \
-      CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAs##heap_type, arg, &result);    \
-      Drop(arg);                                                             \
-      Push(result);                                                          \
-    }                                                                        \
-    return opcode_length;                                                    \
+#define ABSTRACT_TYPE_CAST(heap_type)                                      \
+  case kExprRefAs##heap_type: {                                            \
+    Value arg = Peek(0, 0, kWasmAnyRef);                                   \
+    Value result =                                                         \
+        CreateValue(ValueType::Ref(HeapType::k##heap_type, kNonNullable)); \
+    CALL_INTERFACE_IF_OK_AND_REACHABLE(RefAs##heap_type, arg, &result);    \
+    Drop(arg);                                                             \
+    Push(result);                                                          \
+    return opcode_length;                                                  \
   }
 
         ABSTRACT_TYPE_CAST(Data)
