@@ -213,6 +213,24 @@
       "parentUuid": "9c55ba1b_2dca3a4a",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06eee7f3_4da4242a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T08:37:25Z",
+      "side": 1,
+      "message": "Got it.\n\nThe way feature detection works is that at the beginning we run CpuFeatures::Probe to \"collect\" all supported features. This function takes a bool cross_compile indicating whether it\u0027s being called by mksnapshot or by V8 proper. CpuFeatures::Probe uses the architecture-specific ProbeImpl, see e.g. https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/s390/assembler-s390.cc;l\u003d170;bpv\u003d1;bpt\u003d0.\n\nIn particular:\n\n  supported_ |\u003d CpuFeaturesImpliedByCompiler();\n  icache_line_size_ \u003d 256;\n\n  // Only use statically determined features for cross compile (snapshot).\n  if (cross_compile) return;\n\nHope that helps.",
+      "parentUuid": "0c495bf1_36a97231",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
