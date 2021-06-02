@@ -16,6 +16,23 @@
       "message": "I made this change after a discussion with Jakob in which we were trying to decipher how this works. PTAL.",
       "revId": "cd85c99b67020548e61681ffd5e398b134105c2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c93810a_7c1cf573",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6853,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-02T10:45:57Z",
+      "side": 1,
+      "message": "It\u0027s not magical, this happens in {CodeGenerator::AssembleConstructFrame}, where the pair (a.k.a. tuple2) is explicitly expanded into kWasmInstanceRegister and kJSFunctionRegister. The TF call descriptor for import wrappers is then adapted to contain an additional parameter mapped to kJSFunctionRegister (in {GetWasmCallDescriptor}). So it looks like the old code was correct (I wonder why the new code even works), but I like the extended comment.\nWDYT about rewriting it to contain the information above, but reverting to \"wasm_count + 1\"?",
+      "revId": "cd85c99b67020548e61681ffd5e398b134105c2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
