@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "312a34b7_3259124d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-02T08:21:33Z",
+      "side": 1,
+      "message": "As discussed offline: ReadLines could return PrimitiveArray directly",
+      "range": {
+        "startLine": 734,
+        "startChar": 11,
+        "endLine": 734,
+        "endChar": 20
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1579aee4_5ea28599",
         "filename": "src/d8/d8.cc",
         "patchSetId": 2
@@ -19,6 +42,29 @@
         "startChar": 0,
         "endLine": 742,
         "endChar": 61
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a338d5c3_d72039dc",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-02T08:21:33Z",
+      "side": 1,
+      "message": "As discussed offline: now we are creating the string",
+      "range": {
+        "startLine": 372,
+        "startChar": 5,
+        "endLine": 372,
+        "endChar": 9
       },
       "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdc9986_0f026707",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1837,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-02T08:21:33Z",
+      "side": 0,
+      "message": "The fuzzer will make this crash, you can\u0027t assume it\u0027s a string. (And ditto for the other ToLocalChecked)",
+      "range": {
+        "startLine": 1837,
+        "startChar": 35,
+        "endLine": 1837,
+        "endChar": 51
+      },
+      "revId": "3805a698f7b6803dd6ee002cfdda71296c71b30b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
