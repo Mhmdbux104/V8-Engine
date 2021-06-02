@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8291fbf_cacceca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-02T14:08:53Z",
+      "side": 1,
+      "message": "lgtm and thanks for fixing this!!!\n\nleszek, you don\u0027t need to review",
+      "revId": "82e6658a1626ce74b73d8767ab4e81e26118b851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
