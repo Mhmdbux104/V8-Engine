@@ -69,6 +69,24 @@
       "parentUuid": "cf970b10_7a0f9c57",
       "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fd2597_06252ab7",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-02T06:50:12Z",
+      "side": 1,
+      "message": "V8 only provides a facility to attach the data, it doesn\u0027t specify it. DevTools is not the only possible client here: An embedder of V8 might have provide its own debugging too, which could use this facility as well.",
+      "parentUuid": "33cfa509_7b6024e4",
+      "revId": "9ec1eae7f262d57a1bebd8186ad480d9894109ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
