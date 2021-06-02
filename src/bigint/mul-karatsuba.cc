@@ -37,7 +37,7 @@ int RoundUpLen(int len) {
   // Round up, unless we're only just above the threshold. This smoothes
   // the steps by which time goes up as input size increases.
   int additive = ((1 << shift) - 1);
-  if ((len & additive) < (1 << (shift - 2))) {
+  if (shift >= 2 && (len & additive) < (1 << (shift - 2))) {
     return len;
   }
   return ((len + additive) >> shift) << shift;
