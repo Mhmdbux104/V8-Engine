@@ -16,6 +16,57 @@
       "message": "PTAL.\n\nThe meat of the change is disabling caching in `AllocateSubRtt` in module-instantiate.cc; the rest of the CL is just plumbing.\n\nThe tests in test/unittests/* look like many new lines, but they\u0027re just copies of existing tests with s/WASM_RTT_SUB/WASM_RTT_FRESH_SUB/.\n",
       "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f77f6b5_7a8c95b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-02T10:16:16Z",
+      "side": 1,
+      "message": "Nice! One question regarding the semantics of the new instruction.",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ae546fa_45c9a0aa",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-02T10:16:16Z",
+      "side": 1,
+      "message": "I think we should always cache a new subtype. I.e., if I request (rtt.sub_fresh $t r) and then (rtt.sub $t r), I should get the same rtt.",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b8ee48_c702a62b",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-02T10:16:16Z",
+      "side": 1,
+      "message": "nit: Use the same comment in both cases (doesn\u0027t matter which one).",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
