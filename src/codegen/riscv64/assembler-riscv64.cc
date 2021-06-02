@@ -1427,6 +1427,9 @@ void Assembler::sw(Register source, Register base, int16_t imm12) {
 // Arithmetic with immediate
 
 void Assembler::addi(Register rd, Register rs1, int16_t imm12) {
+  if (rd == s3 && rs1 == zero_reg && imm12 == 0) {
+    std::cout << "mv s3,zero_reg" << std::endl;
+  }
   GenInstrALU_ri(0b000, rd, rs1, imm12);
 }
 
