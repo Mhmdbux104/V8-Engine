@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "386cf541_7659c2c0",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-02T11:04:26Z",
+      "side": 1,
+      "message": "Interesting idea. \nMy mental model was that `rtt.fresh_sub` always returns a unique RTT, i.e. one that isn\u0027t returned anywhere else, and I like the simplicity of that. Consider:\n- What if you have a sequence (rtt.fresh_sub $t r), (rtt.fresh_sub $t r), (rtt.sub $t r), which of the two fresh RTTs should be returned by the final `rtt.sub`?\n- What if it\u0027s one function that uses (rtt.fresh_sub $t r), and another function that uses (rtt.sub $t r), and both allocate objects with these RTTs. If fresh_sub puts an entry into the cache, then that means that depending on the order in which the two functions get called, the created objects will return either 0 or 1 for `ref.test $obj $rtt`. Don\u0027t you think that such non-local effects are undesirable?",
+      "parentUuid": "0ae546fa_45c9a0aa",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21b8ee48_c702a62b",
         "filename": "src/wasm/wasm-opcodes.h",
         "patchSetId": 1
@@ -65,6 +83,24 @@
       "writtenOn": "2021-06-02T10:16:16Z",
       "side": 1,
       "message": "nit: Use the same comment in both cases (doesn\u0027t matter which one).",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d923caab_ba56a75f",
+        "filename": "src/wasm/wasm-opcodes.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-02T11:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21b8ee48_c702a62b",
       "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
