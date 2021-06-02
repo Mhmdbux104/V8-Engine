@@ -1308,12 +1308,6 @@ Local<AccessorSignature> AccessorSignature::New(
   return Utils::AccessorSignatureToLocal(Utils::OpenHandle(*receiver));
 }
 
-#define SET_FIELD_WRAPPED(isolate, obj, setter, cdata)        \
-  do {                                                        \
-    i::Handle<i::Object> foreign = FromCData(isolate, cdata); \
-    (obj)->setter(*foreign);                                  \
-  } while (false)
-
 void FunctionTemplate::SetCallHandler(
     FunctionCallback callback, v8::Local<Value> data,
     SideEffectType side_effect_type,
@@ -1325,8 +1319,8 @@ void FunctionTemplate::SetCallHandler(
   i::HandleScope scope(isolate);
   i::Handle<i::CallHandlerInfo> obj = isolate->factory()->NewCallHandlerInfo(
       side_effect_type == SideEffectType::kHasNoSideEffect);
-  SET_FIELD_WRAPPED(isolate, obj, set_callback, callback);
-  SET_FIELD_WRAPPED(isolate, obj, set_js_callback, obj->redirected_callback());
+  obj->set_callback(*FromCData(isolate, callback));
+  obj->set_js_callback(*FromCData(isolate, obj->redirected_callback()));
   if (data.IsEmpty()) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
   }
@@ -1366,16 +1360,16 @@ i::Handle<i::AccessorInfo> MakeAccessorInfo(
     v8::Local<AccessorSignature> signature, bool is_special_data_property,
     bool replace_on_access) {
   i::Handle<i::AccessorInfo> obj = isolate->factory()->NewAccessorInfo();
-  SET_FIELD_WRAPPED(isolate, obj, set_getter, getter);
+  obj->set_getter(*FromCData(isolate, getter));
   DCHECK_IMPLIES(replace_on_access,
                  is_special_data_property && setter == nullptr);
   if (is_special_data_property && setter == nullptr) {
     setter = reinterpret_cast<Setter>(&i::Accessors::ReconfigureToDataProperty);
   }
-  SET_FIELD_WRAPPED(isolate, obj, set_setter, setter);
+  obj->set_setter(*FromCData(isolate, setter));
   i::Address redirected = obj->redirected_getter();
   if (redirected != i::kNullAddress) {
-    SET_FIELD_WRAPPED(isolate, obj, set_js_getter, redirected);
+    obj->set_js_getter(*FromCData(isolate, redirected));
   }
   if (data.IsEmpty()) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
@@ -1614,15 +1608,17 @@ static i::Handle<i::InterceptorInfo> CreateInterceptorInfo(
       i::INTERCEPTOR_INFO_TYPE, i::AllocationType::kOld));
   obj->set_flags(0);
 
-  if (getter != nullptr) SET_FIELD_WRAPPED(isolate, obj, set_getter, getter);
-  if (setter != nullptr) SET_FIELD_WRAPPED(isolate, obj, set_setter, setter);
-  if (query != nullptr) SET_FIELD_WRAPPED(isolate, obj, set_query, query);
-  if (descriptor != nullptr)
-    SET_FIELD_WRAPPED(isolate, obj, set_descriptor, descriptor);
-  if (remover != nullptr) SET_FIELD_WRAPPED(isolate, obj, set_deleter, remover);
-  if (enumerator != nullptr)
-    SET_FIELD_WRAPPED(isolate, obj, set_enumerator, enumerator);
-  if (definer != nullptr) SET_FIELD_WRAPPED(isolate, obj, set_definer, definer);
+  if (getter != nullptr) obj->set_getter(*FromCData(isolate, getter));
+  if (setter != nullptr) obj->set_setter(*FromCData(isolate, setter));
+  if (query != nullptr) obj->set_query(*FromCData(isolate, query));
+  if (descriptor != nullptr) {
+    obj->set_descriptor(*FromCData(isolate, descriptor));
+  }
+  if (remover != nullptr) obj->set_deleter(*FromCData(isolate, remover));
+  if (enumerator != nullptr) {
+    obj->set_enumerator(*FromCData(isolate, enumerator));
+  }
+  if (definer != nullptr) obj->set_definer(*FromCData(isolate, definer));
   obj->set_can_intercept_symbols(
       !(static_cast<int>(flags) &
         static_cast<int>(PropertyHandlerFlags::kOnlyInterceptStrings)));
@@ -1714,7 +1710,7 @@ void ObjectTemplate::SetAccessCheckCallback(AccessCheckCallback callback,
   i::Handle<i::AccessCheckInfo> info =
       i::Handle<i::AccessCheckInfo>::cast(struct_info);
 
-  SET_FIELD_WRAPPED(isolate, info, set_callback, callback);
+  info->set_callback(*FromCData(isolate, callback));
   info->set_named_interceptor(i::Object());
   info->set_indexed_interceptor(i::Object());
 
@@ -1744,7 +1740,7 @@ void ObjectTemplate::SetAccessCheckCallbackAndHandler(
   i::Handle<i::AccessCheckInfo> info =
       i::Handle<i::AccessCheckInfo>::cast(struct_info);
 
-  SET_FIELD_WRAPPED(isolate, info, set_callback, callback);
+  info->set_callback(*FromCData(isolate, callback));
   auto named_interceptor = CreateNamedInterceptorInfo(
       isolate, named_handler.getter, named_handler.setter, named_handler.query,
       named_handler.descriptor, named_handler.deleter, named_handler.enumerator,
@@ -1788,8 +1784,8 @@ void ObjectTemplate::SetCallAsFunctionHandler(FunctionCallback callback,
   auto cons = EnsureConstructor(isolate, this);
   EnsureNotPublished(cons, "v8::ObjectTemplate::SetCallAsFunctionHandler");
   i::Handle<i::CallHandlerInfo> obj = isolate->factory()->NewCallHandlerInfo();
-  SET_FIELD_WRAPPED(isolate, obj, set_callback, callback);
-  SET_FIELD_WRAPPED(isolate, obj, set_js_callback, obj->redirected_callback());
+  obj->set_callback(*FromCData(isolate, callback));
+  obj->set_js_callback(*FromCData(isolate, obj->redirected_callback()));
   if (data.IsEmpty()) {
     data = v8::Undefined(reinterpret_cast<v8::Isolate*>(isolate));
   }
@@ -6266,13 +6262,9 @@ void Context::SetAbortScriptExecution(
     Context::AbortScriptExecutionCallback callback) {
   i::Handle<i::Context> context = Utils::OpenHandle(this);
   i::Isolate* isolate = context->GetIsolate();
-  if (callback == nullptr) {
-    context->set_script_execution_callback(
-        i::ReadOnlyRoots(isolate).undefined_value());
-  } else {
-    SET_FIELD_WRAPPED(isolate, context, set_script_execution_callback,
-                      callback);
-  }
+  context->set_script_execution_callback(
+      callback == nullptr ? i::ReadOnlyRoots(isolate).undefined_value()
+                          : *FromCData(isolate, callback));
 }
 
 Local<Value> Context::GetContinuationPreservedEmbedderData() const {
@@ -6301,9 +6293,9 @@ void v8::Context::SetPromiseHooks(Local<Function> init_hook,
   i::Isolate* isolate = context->GetIsolate();
 
   i::Handle<i::Object> init = isolate->factory()->undefined_value();
-  i::Handle<i::Object> before = isolate->factory()->undefined_value();
-  i::Handle<i::Object> after = isolate->factory()->undefined_value();
-  i::Handle<i::Object> resolve = isolate->factory()->undefined_value();
+  i::Handle<i::Object> before = init;
+  i::Handle<i::Object> after = init;
+  i::Handle<i::Object> resolve = init;
 
   bool has_hook = false;
 
@@ -6325,11 +6317,12 @@ void v8::Context::SetPromiseHooks(Local<Function> init_hook,
   }
 
   isolate->SetHasContextPromiseHooks(has_hook);
-
-  context->native_context().set_promise_hook_init_function(*init);
-  context->native_context().set_promise_hook_before_function(*before);
-  context->native_context().set_promise_hook_after_function(*after);
-  context->native_context().set_promise_hook_resolve_function(*resolve);
+  i::DisallowHeapAllocation no_gc;
+  i::NativeContext native_context = context->native_context();
+  native_context.set_promise_hook_init_function(*init);
+  native_context.set_promise_hook_before_function(*before);
+  native_context.set_promise_hook_after_function(*after);
+  native_context.set_promise_hook_resolve_function(*resolve);
 }
 
 MaybeLocal<Context> metrics::Recorder::GetContext(
@@ -6355,6 +6348,7 @@ namespace {
 i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
                                             i::FixedArray list, size_t index) {
   if (index < static_cast<size_t>(list.length())) {
+    i::DisallowGarbageCollection no_gc;
     int int_index = static_cast<int>(index);
     i::Object object = list.get(int_index);
     if (!object.IsTheHole(isolate)) {
@@ -6375,6 +6369,7 @@ i::Address* GetSerializedDataFromFixedArray(i::Isolate* isolate,
 i::Address* Context::GetDataFromSnapshotOnce(size_t index) {
   auto context = Utils::OpenHandle(this);
   i::Isolate* i_isolate = context->GetIsolate();
+  i::DisallowGarbageCollection no_gc;
   i::FixedArray list = context->serialized_objects();
   return GetSerializedDataFromFixedArray(i_isolate, list, index);
 }
@@ -10228,7 +10223,6 @@ void InvokeFinalizationRegistryCleanupFromTask(
 }
 
 // Undefine macros for jumbo build.
-#undef SET_FIELD_WRAPPED
 #undef NEW_STRING
 #undef CALLBACK_SETTER
 
