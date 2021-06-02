@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7411e597_e8a1e6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-06-02T04:12:01Z",
+      "side": 1,
+      "message": "PTAL, updated some tests after review as random seeds can generate isolates that should not allow the atomic wait operation. ",
+      "revId": "a50d54312f0d18894e7a839b5cb220f217e66374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
