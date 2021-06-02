@@ -50,6 +50,41 @@
       "message": "Hi,\n\nI realized that my code is failing whenever the always_sparkplug flag is enabled, I think it is because the SwitchOnSmi bytecode handler in the interpreter now has the conversion checks (like the IsInteger or Float64ToInt32, etc), but the Sparkplug compiler\u0027s SwitchOnSmi handler does not. I am not sure but I think in this case I would have to make similar changes to Turbofan\u0027s SwitchOnSmi handler. I can\u0027t find the corresponding handlers in the deoptimizer, but as a guess I thought that I would have to modify that too.\n\nAlso, I was wondering maybe should I use extra bytecodes to do the conversions instead of embedding into the SwitchOnSmi, since it would avoid all these potential cases?\n\nThank you!",
       "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e22aea_fa89d55a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-02T17:49:35Z",
+      "side": 1,
+      "message": "Hi sorry for the second message, this is just to unresolve my first message (I wasn\u0027t sure if it would be visible otherwise).",
+      "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2a4370_d8b7ad04",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-02T17:49:35Z",
+      "side": 1,
+      "message": "\u003cJust to unresolve the comment\u003e",
+      "parentUuid": "8570aae4_1a0d38cd",
+      "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
