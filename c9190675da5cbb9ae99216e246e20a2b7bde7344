@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9f8964_1beb7434",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-02T15:09:01Z",
+      "side": 1,
+      "message": "Alex, Simon: fyi. this was the hint I needed to identify the reason why your tests were flaking (seeing that IdentityMapBase was still refering to your detached Windows)",
+      "revId": "c9190675da5cbb9ae99216e246e20a2b7bde7344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
