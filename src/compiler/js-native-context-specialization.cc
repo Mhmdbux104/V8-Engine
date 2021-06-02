@@ -5,6 +5,7 @@
 #include "src/compiler/js-native-context-specialization.h"
 
 #include "src/api/api-inl.h"
+#include "src/base/optional.h"
 #include "src/builtins/accessors.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/string-constants.h"
@@ -1282,12 +1283,13 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     }
 
     // Generate the actual property access.
-    ValueEffectControl continuation = BuildPropertyAccess(
+    base::Optional<ValueEffectControl> continuation = TryBuildPropertyAccess(
         lookup_start_object, receiver, value, context, frame_state, effect,
         control, feedback.name(), if_exceptions, access_info, access_mode);
-    value = continuation.value();
-    effect = continuation.effect();
-    control = continuation.control();
+    if (!continuation) return NoChange();
+    value = continuation->value();
+    effect = continuation->effect();
+    control = continuation->control();
   } else {
     // The final states for every polymorphic branch. We join them with
     // Merge+Phi+EffectPhi at the bottom.
@@ -1405,13 +1407,14 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
       }
 
       // Generate the actual property access.
-      ValueEffectControl continuation = BuildPropertyAccess(
+      base::Optional<ValueEffectControl> continuation = TryBuildPropertyAccess(
           this_lookup_start_object, this_receiver, this_value, context,
           frame_state, this_effect, this_control, feedback.name(),
           if_exceptions, access_info, access_mode);
-      values.push_back(continuation.value());
-      effects.push_back(continuation.effect());
-      controls.push_back(continuation.control());
+      if (!continuation) return NoChange();
+      values.push_back(continuation->value());
+      effects.push_back(continuation->effect());
+      controls.push_back(continuation->control());
     }
 
     DCHECK_NULL(fallthrough_control);
@@ -2213,7 +2216,7 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
   ObjectRef constant = MakeRef(broker(), access_info.constant());
 
   if (access_info.IsDictionaryProtoAccessorConstant()) {
-    // For fast mode holders we recorded dependencies in BuildPropertyLoad.
+    // For fast mode holders we recorded dependencies in TryBuildPropertyLoad.
     for (const Handle<Map> map : access_info.lookup_start_object_maps()) {
       dependencies()->DependOnConstantInDictionaryPrototypeChain(
           MakeRef(broker(), map), MakeRef(broker(), access_info.name()),
@@ -2338,8 +2341,8 @@ Node* JSNativeContextSpecialization::InlineApiCall(
              graph()->NewNode(common()->Call(call_descriptor), index, inputs);
 }
 
-JSNativeContextSpecialization::ValueEffectControl
-JSNativeContextSpecialization::BuildPropertyLoad(
+base::Optional<JSNativeContextSpecialization::ValueEffectControl>
+JSNativeContextSpecialization::TryBuildPropertyLoad(
     Node* lookup_start_object, Node* receiver, Node* context, Node* frame_state,
     Node* effect, Node* control, NameRef const& name,
     ZoneVector<Node*>* if_exceptions, PropertyAccessInfo const& access_info) {
@@ -2379,7 +2382,8 @@ JSNativeContextSpecialization::BuildPropertyLoad(
            access_info.IsDictionaryProtoDataConstant());
     PropertyAccessBuilder access_builder(jsgraph(), broker(), dependencies());
     if (access_info.IsDictionaryProtoDataConstant()) {
-      value = access_builder.FoldLoadDictPrototypeConstant(access_info);
+      value = access_builder.TryFoldLoadDictPrototypeConstant(access_info);
+      if (!value) return {};
     } else {
       value = access_builder.BuildLoadDataField(
           name, access_info, lookup_start_object, &effect, &control);
@@ -2408,17 +2412,17 @@ JSNativeContextSpecialization::BuildPropertyTest(
   return ValueEffectControl(value, effect, control);
 }
 
-JSNativeContextSpecialization::ValueEffectControl
-JSNativeContextSpecialization::BuildPropertyAccess(
+base::Optional<JSNativeContextSpecialization::ValueEffectControl>
+JSNativeContextSpecialization::TryBuildPropertyAccess(
     Node* lookup_start_object, Node* receiver, Node* value, Node* context,
     Node* frame_state, Node* effect, Node* control, NameRef const& name,
     ZoneVector<Node*>* if_exceptions, PropertyAccessInfo const& access_info,
     AccessMode access_mode) {
   switch (access_mode) {
     case AccessMode::kLoad:
-      return BuildPropertyLoad(lookup_start_object, receiver, context,
-                               frame_state, effect, control, name,
-                               if_exceptions, access_info);
+      return TryBuildPropertyLoad(lookup_start_object, receiver, context,
+                                  frame_state, effect, control, name,
+                                  if_exceptions, access_info);
     case AccessMode::kStore:
     case AccessMode::kStoreInLiteral:
       DCHECK_EQ(receiver, lookup_start_object);
