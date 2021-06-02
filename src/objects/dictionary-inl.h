@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_DICTIONARY_INL_H_
 #define V8_OBJECTS_DICTIONARY_INL_H_
 
+#include "src/base/optional.h"
 #include "src/execution/isolate-utils-inl.h"
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/dictionary.h"
@@ -27,6 +28,17 @@ CAST_ACCESSOR(SimpleNumberDictionary)
 template <typename Derived, typename Shape>
 Dictionary<Derived, Shape>::Dictionary(Address ptr)
     : HashTable<Derived, Shape>(ptr) {}
+
+template <typename Derived, typename Shape>
+base::Optional<Object> Dictionary<Derived, Shape>::TryValueAt(
+    InternalIndex entry) {
+  // TODO(solanes): NumberOfElements instead of Capacity?
+  if (static_cast<unsigned>(entry.as_int()) >=
+      static_cast<unsigned>(DerivedHashTable::Capacity())) {
+    return {};
+  }
+  return ValueAt(entry);
+}
 
 template <typename Derived, typename Shape>
 Object Dictionary<Derived, Shape>::ValueAt(InternalIndex entry) {

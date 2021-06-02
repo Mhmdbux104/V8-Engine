@@ -4,6 +4,10 @@
 
 #include "src/compiler/heap-refs.h"
 
+#include "src/base/logging.h"
+#include "src/base/optional.h"
+#include "src/objects/js-objects.h"
+
 #ifdef ENABLE_SLOW_DCHECKS
 #include <algorithm>
 #endif
@@ -537,12 +541,46 @@ ObjectRef GetOwnFastDataPropertyFromHeap(JSHeapBroker* broker,
   return MakeRef(broker, constant);
 }
 
+// Checks if the map of our receiver changed in the last safepoint. If so, we
+// may be at a heap boundary. It's fine if it's changing now in a race with the
+// main thread, since we are guaranteed to see valid heap words at even if the
+// data is wrong.
+bool ObjectMayBeAtHeapBoundary(JSObjectRef receiver,
+                               const DisallowGarbageCollection& no_gc) {
+  return *receiver.map().object() != receiver.object()->map();
+}
+
+// Tries to get the property at {dict_index}. If we would read out of the bounds
+// of the object, it returns {}. If we are within bounds we are guaranteed to
+// see valid heap words at even if the data is wrong.
+base::Optional<ObjectRef> TryGetOwnDictionaryPropertyFromHeap(
+    JSHeapBroker* broker, Handle<JSObject> receiver, InternalIndex dict_index) {
+  base::Optional<Handle<Object>> maybe_constant =
+      JSObject::TryDictionaryPropertyAt(receiver, dict_index);
+  // If we are not concurrent inlining, this should always have a value.
+  DCHECK_IMPLIES(!broker->is_concurrent_inlining(), maybe_constant);
+  if (!maybe_constant) return {};
+  return MakeRef(broker, maybe_constant.value());
+}
+
 ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
                                            Handle<JSObject> receiver,
                                            InternalIndex dict_index) {
-  Handle<Object> constant =
-      JSObject::DictionaryPropertyAt(receiver, dict_index);
-  return MakeRef(broker, constant);
+  return TryGetOwnDictionaryPropertyFromHeap(broker, receiver, dict_index)
+      .value();
+}
+
+base::Optional<ObjectRef> TryGetOwnDictionaryPropertyFromHeap(
+    JSHeapBroker* broker, JSObjectRef receiver_ref, InternalIndex dict_index) {
+  DisallowGarbageCollection no_gc;
+  // Check that we are not at the heap boundary.
+  const bool heap_boundary = ObjectMayBeAtHeapBoundary(receiver_ref, no_gc);
+  DCHECK_IMPLIES(!broker->is_concurrent_inlining(), !heap_boundary);
+  if (heap_boundary) return {};
+  // TryGetOwnDictionaryPropertyFromHeap will check that we are within the
+  // bounds of the object.
+  return TryGetOwnDictionaryPropertyFromHeap(
+      broker, Handle<JSObject>::cast(receiver_ref.object()), dict_index);
 }
 
 }  // namespace
@@ -599,6 +637,8 @@ ObjectData* JSObjectData::GetOwnDictionaryProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
+  // TODO(solanes): Would this one also use the try one? Or should it be a
+  // success every time?
   ObjectRef property = GetOwnDictionaryPropertyFromHeap(
       broker, Handle<JSObject>::cast(object()), dict_index);
   ObjectData* result(property.data());
@@ -3928,12 +3968,11 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
   return ObjectRef(broker(), property);
 }
 
-ObjectRef JSObjectRef::GetOwnDictionaryProperty(
+base::Optional<ObjectRef> JSObjectRef::TryGetOwnDictionaryProperty(
     InternalIndex index, SerializationPolicy policy) const {
   CHECK(index.is_found());
   if (data_->should_access_heap()) {
-    return GetOwnDictionaryPropertyFromHeap(
-        broker(), Handle<JSObject>::cast(object()), index);
+    return TryGetOwnDictionaryPropertyFromHeap(broker(), *this, index);
   }
   ObjectData* property =
       data()->AsJSObject()->GetOwnDictionaryProperty(broker(), index, policy);

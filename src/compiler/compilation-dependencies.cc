@@ -227,6 +227,28 @@ class ConstantInDictionaryPrototypeChainDependency final
   PropertyKind kind_;
 };
 
+class PropertyValueSameDependency final : public CompilationDependency {
+ public:
+  PropertyValueSameDependency(JSObjectRef o, FieldIndex index,
+                              ObjectRef current_value)
+      : object_(o), index_(index), value_(current_value) {}
+
+  bool IsValid() const override {
+    // read property at offset_ in object_
+    Object property_value = object_.object()->RawFastPropertyAt(index_);
+    return property_value == *value_.object();
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    SLOW_DCHECK(IsValid());
+  }
+
+ private:
+  JSObjectRef object_;
+  FieldIndex index_;
+  ObjectRef value_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -625,6 +647,12 @@ void CompilationDependencies::DependOnElementsKind(
   if (AllocationSite::ShouldTrack(kind)) {
     RecordDependency(zone_->New<ElementsKindDependency>(site, kind));
   }
+}
+
+void CompilationDependencies::DependOnPropertyValueSame(
+    JSObjectRef o, FieldIndex index, ObjectRef current_value) {
+  RecordDependency(
+      zone_->New<PropertyValueSameDependency>(o, index, current_value));
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
