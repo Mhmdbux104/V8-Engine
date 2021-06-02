@@ -231,6 +231,24 @@
       "parentUuid": "0c495bf1_36a97231",
       "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c1d23f_25757576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-02T22:14:44Z",
+      "side": 1,
+      "message": "Thank you for the information.\n\nWhat we have to accomplish is essentially have some of the Simd checks of CpuFeatures, which are used in builtins, also evaluated at runtime like it is done here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/s390/builtins-s390.cc;l\u003d2479\n\nUsing `IsGeneratingEmbeddedBuiltins()` we can check if code is being emitted in builtins and if not then just use the regular runtime checks i.e `if (CpuFeatures::SupportsWasmSimd128()){}`.",
+      "parentUuid": "06eee7f3_4da4242a",
+      "revId": "c6cccd94dc2256f8f2941be65b9d8e88a8cfeb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
