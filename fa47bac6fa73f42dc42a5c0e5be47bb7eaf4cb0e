@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23f4dc17_a20b7f0a",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-02T11:43:43Z",
+      "side": 1,
+      "message": "Right but 1. I don\u0027t think it actually happens often that we expect either a real ID or not, and 2. the downside with that approach is that we don\u0027t know if we actually have a builtin id in a Builtin type variable.",
+      "parentUuid": "fbd242f9_70f8f678",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92a3eb5_076f355c",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 10
