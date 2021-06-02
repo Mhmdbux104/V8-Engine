@@ -104,6 +104,24 @@
       "message": "lgtm from my perspective for conformance; deferring to others for interpreter and IC changes",
       "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa28c9c8_cb1c5461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-02T08:05:45Z",
+      "side": 1,
+      "message": "I think this might be because the optimizing compiler hasn\u0027t finished yet -- I suspect the flake might happen under --future because concurrent inlining means that the optimizing compiler blocks the main thread less. What is this stress test trying to test? Could you trigger a manual, non-concurrent optimization instead?",
+      "parentUuid": "ac2ed8bd_cf3727f5",
+      "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
