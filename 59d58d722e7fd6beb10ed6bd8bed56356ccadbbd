@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894f0f8a_be70a748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T07:27:09Z",
+      "side": 1,
+      "message": "This CL seems to break --predictable, see https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20predictable/36818/overview",
+      "revId": "59d58d722e7fd6beb10ed6bd8bed56356ccadbbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
