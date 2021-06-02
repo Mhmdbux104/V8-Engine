@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960a6ebf_eb347c7f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-02T12:51:48Z",
+      "side": 1,
+      "message": "The current description in the prototype spec doc is: \"like rtt.sub, but never caching or canonicalizing (i.e. always returns a fresh RTT, pointer-non-identical to any other RTT in the system\". Happy to make that clearer if you have a suggestion :-)",
+      "parentUuid": "a2c244ef_43cfd22c",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b8ee48_c702a62b",
