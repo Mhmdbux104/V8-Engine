@@ -214,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3792aa8_583f77e8",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-02T11:47:12Z",
+      "side": 1,
+      "message": "That\u0027ll make Code::builtin_index() implementation a bit strange - we\u0027ll have to wrap the value into Optional using \"if\" and then unwrap it outside using another \"if\". Anyway, let\u0027s discuss this particular change off-line or in another CL.",
+      "parentUuid": "23f4dc17_a20b7f0a",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92a3eb5_076f355c",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 10
