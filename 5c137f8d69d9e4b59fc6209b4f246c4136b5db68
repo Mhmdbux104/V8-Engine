@@ -60,6 +60,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8999df78_df207c28",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7137,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "You seem to be passing it before the Wasm arguments, or I don\u0027t know what you mean by Wasm arguments.",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "173166f9_4adab361",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7144,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this can work for bound functions. Aren\u0027t you ignoring any bound arguments?",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc42155f_2df3d3e6",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 31
@@ -77,6 +111,114 @@
         "endLine": 7400,
         "endChar": 59
       },
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cb1ff26_8d8d07e8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this be an error of some sort?",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080d44f4_facc3142",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7425,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "Same here I guess.",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55692e13_2abab270",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7444,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 7444,
+        "startChar": 11,
+        "endLine": 7444,
+        "endChar": 12
+      },
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb87abce_c4be22eb",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7509,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be a loop that unrolls the bound function until bound_target_function is not a JSBoundFunction anymore?",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf5713ef_042ee4dd",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7519,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "How about moving the earlier conditions into IsSupportedWasmFastApiFunction (taking the SharedFunctionInfo or FunctionTemplateInfo as argument)?",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1b6b6e_2db64e9e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7716,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-02T06:03:50Z",
+      "side": 1,
+      "message": "Couldn\u0027t this happen via ImportWasmJSFunctionIntoTable or CompileImportWrappers?",
       "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
