@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4584cf80_8b4811ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1361388
+      },
+      "writtenOn": "2021-06-02T17:08:06Z",
+      "side": 1,
+      "message": "Sorry that was completely wrong. The change only contains adding myself to AUTHORS file. Should we revert this and make new one or follow up with new CL?",
+      "revId": "fd49617865c56d81121e3cdd9554110a662bf410",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
