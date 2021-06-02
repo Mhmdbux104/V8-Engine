@@ -10,6 +10,8 @@
 
 #include "src/api/api-inl.h"
 #include "src/ast/modules.h"
+#include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/codegen/code-factory.h"
 #include "src/compiler/graph-reducer.h"
 #include "src/compiler/js-heap-broker.h"
@@ -17,6 +19,7 @@
 #include "src/objects/descriptor-array.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
+#include "src/objects/js-objects.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/template-objects-inl.h"
 
@@ -455,9 +458,9 @@ class JSObjectData : public JSReceiverData {
       JSHeapBroker* broker, Representation representation,
       FieldIndex field_index,
       SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
-  ObjectData* GetOwnDictionaryProperty(JSHeapBroker* broker,
-                                       InternalIndex dict_index,
-                                       SerializationPolicy policy);
+  ObjectData* TryGetOwnDictionaryProperty(JSHeapBroker* broker,
+                                          InternalIndex dict_index,
+                                          SerializationPolicy policy);
 
   // This method is only used to assert our invariants.
   bool cow_or_empty_elements_tenured() const;
@@ -537,12 +540,36 @@ ObjectRef GetOwnFastDataPropertyFromHeap(JSHeapBroker* broker,
   return MakeRef(broker, constant);
 }
 
-ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
-                                           Handle<JSObject> receiver,
-                                           InternalIndex dict_index) {
-  Handle<Object> constant =
-      JSObject::DictionaryPropertyAt(receiver, dict_index);
-  return MakeRef(broker, constant);
+// Checks if the map of our receiver changed in the last safepoint. If so, we
+// may be at a heap boundary.
+// Note that it doesn't check if it's changing now in a race with the main
+// thread since that's not relevant. Even if the main thread is changing the map
+// right now, we are guaranteed to see valid heap words at even if the data is
+// wrong.
+bool ObjectMayBeAtHeapBoundary(JSObjectRef receiver,
+                               const DisallowGarbageCollection& no_gc) {
+  return *receiver.map().object() != receiver.object()->map();
+}
+
+// Tries to get the property at {dict_index}. If we would read out of the bounds
+// of the object or the heap, it returns {}. If we are within bounds we are
+// guaranteed to see valid heap words at even if the data is wrong.
+base::Optional<ObjectRef> TryGetOwnDictionaryPropertyFromHeap(
+    JSHeapBroker* broker, JSObjectRef receiver_ref, InternalIndex dict_index) {
+  DisallowGarbageCollection no_gc;
+  // Check that we are not at the heap boundary.
+  const bool heap_boundary = ObjectMayBeAtHeapBoundary(receiver_ref, no_gc);
+  DCHECK_IMPLIES(!broker->is_concurrent_inlining(), !heap_boundary);
+  if (heap_boundary) return {};
+
+  // TryDictionaryPropertyAt will check that we are within the bounds of the
+  // object.
+  base::Optional<Handle<Object>> maybe_constant =
+      JSObject::TryDictionaryPropertyAt(
+          Handle<JSObject>::cast(receiver_ref.object()), dict_index);
+  DCHECK_IMPLIES(!broker->is_concurrent_inlining(), maybe_constant);
+  if (!maybe_constant) return {};
+  return MakeRef(broker, maybe_constant.value());
 }
 
 }  // namespace
@@ -587,9 +614,9 @@ ObjectData* JSObjectData::GetOwnFastDataProperty(JSHeapBroker* broker,
   return result;
 }
 
-ObjectData* JSObjectData::GetOwnDictionaryProperty(JSHeapBroker* broker,
-                                                   InternalIndex dict_index,
-                                                   SerializationPolicy policy) {
+ObjectData* JSObjectData::TryGetOwnDictionaryProperty(
+    JSHeapBroker* broker, InternalIndex dict_index,
+    SerializationPolicy policy) {
   auto p = own_properties_.find(dict_index.as_int());
   if (p != own_properties_.end()) return p->second;
 
@@ -599,9 +626,11 @@ ObjectData* JSObjectData::GetOwnDictionaryProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
-  ObjectRef property = GetOwnDictionaryPropertyFromHeap(
-      broker, Handle<JSObject>::cast(object()), dict_index);
-  ObjectData* result(property.data());
+  // This peeks into the object even though we are in JSObjectData since it is
+  // used for serializer reasons. We should always have a non-empty value.
+  base::Optional<ObjectRef> property = TryGetOwnDictionaryPropertyFromHeap(
+      broker, MakeRef(broker, Handle<JSObject>::cast(object())), dict_index);
+  ObjectData* result(property->data());
   own_properties_.insert(std::make_pair(dict_index.as_int(), result));
   return result;
 }
@@ -3928,15 +3957,14 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
   return ObjectRef(broker(), property);
 }
 
-ObjectRef JSObjectRef::GetOwnDictionaryProperty(
+base::Optional<ObjectRef> JSObjectRef::TryGetOwnDictionaryProperty(
     InternalIndex index, SerializationPolicy policy) const {
   CHECK(index.is_found());
   if (data_->should_access_heap()) {
-    return GetOwnDictionaryPropertyFromHeap(
-        broker(), Handle<JSObject>::cast(object()), index);
+    return TryGetOwnDictionaryPropertyFromHeap(broker(), *this, index);
   }
-  ObjectData* property =
-      data()->AsJSObject()->GetOwnDictionaryProperty(broker(), index, policy);
+  ObjectData* property = data()->AsJSObject()->TryGetOwnDictionaryProperty(
+      broker(), index, policy);
   CHECK_NE(property, nullptr);
   return ObjectRef(broker(), property);
 }
