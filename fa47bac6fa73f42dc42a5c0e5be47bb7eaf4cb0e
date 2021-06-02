@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41aedcbc_a48537f3",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T11:46:38Z",
+      "side": 1,
+      "message": "true. I will try to refactor it and remove the constant to see which places actually rely on this.",
+      "parentUuid": "23f4dc17_a20b7f0a",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92a3eb5_076f355c",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 10
@@ -207,6 +225,24 @@
       "writtenOn": "2021-06-02T11:29:04Z",
       "side": 1,
       "message": "Not sure this change is intentional.",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1a8368_364af2d3",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T11:46:38Z",
+      "side": 1,
+      "message": "ugh, good catch!",
+      "parentUuid": "b92a3eb5_076f355c",
       "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +260,30 @@
       "writtenOn": "2021-06-02T11:29:04Z",
       "side": 1,
       "message": "I think it should rather be called kBuiltinIdOffset.\nAnd it looks like this particular renaming is out of scope of this CL.",
+      "range": {
+        "startLine": 250,
+        "startChar": 23,
+        "endLine": 250,
+        "endChar": 37
+      },
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6e9544_da990b01",
+        "filename": "src/execution/frame-constants.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T11:46:38Z",
+      "side": 1,
+      "message": "reverting all these renames",
+      "parentUuid": "9e1b3045_ee3a40b0",
       "range": {
         "startLine": 250,
         "startChar": 23,
@@ -257,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be256922_92bc10f2",
+        "filename": "src/interpreter/interpreter.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T11:46:38Z",
+      "side": 1,
+      "message": "reverted.",
+      "parentUuid": "36695aef_3e94b8e6",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 23
+      },
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29950028_bedff2a0",
@@ -270,6 +354,30 @@
       "writtenOn": "2021-06-02T11:29:04Z",
       "side": 1,
       "message": "I think it makes sense to not rename the offset for now to keep it in sync with the field name.",
+      "range": {
+        "startLine": 479,
+        "startChar": 4,
+        "endLine": 479,
+        "endChar": 18
+      },
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0012376_e448ec6b",
+        "filename": "src/objects/code.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-02T11:46:38Z",
+      "side": 1,
+      "message": "reverted",
+      "parentUuid": "29950028_bedff2a0",
       "range": {
         "startLine": 479,
         "startChar": 4,
