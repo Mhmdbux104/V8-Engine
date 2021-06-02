@@ -567,20 +567,35 @@ MaybeHandle<NativeContext> JSReceiver::GetCreationContext() {
 // static
 MaybeHandle<NativeContext> JSReceiver::GetFunctionRealm(
     Handle<JSReceiver> receiver) {
-  if (receiver->IsJSProxy()) {
-    return JSProxy::GetFunctionRealm(Handle<JSProxy>::cast(receiver));
-  }
-
-  if (receiver->IsJSFunction()) {
-    return JSFunction::GetFunctionRealm(Handle<JSFunction>::cast(receiver));
-  }
-
-  if (receiver->IsJSBoundFunction()) {
-    return JSBoundFunction::GetFunctionRealm(
-        Handle<JSBoundFunction>::cast(receiver));
-  }
-
-  return JSObject::GetFunctionRealm(Handle<JSObject>::cast(receiver));
+  Isolate* isolate = receiver->GetIsolate();
+  // This is implemented as a loop because it's possible to construct very
+  // long chains of bound functions or proxies where a recursive implementation
+  // would run out of stack space.
+  do {
+    DCHECK(receiver->map().is_constructor());
+    if (receiver->IsJSProxy()) {
+      Handle<JSProxy> proxy = Handle<JSProxy>::cast(receiver);
+      if (proxy->IsRevoked()) {
+        THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kProxyRevoked),
+                        NativeContext);
+      }
+      receiver = handle(JSReceiver::cast(proxy->target()), isolate);
+      continue;
+    }
+    if (receiver->IsJSFunction()) {
+      Handle<JSFunction> function = Handle<JSFunction>::cast(receiver);
+      return handle(function->context().native_context(), isolate);
+    }
+    if (receiver->IsJSBoundFunction()) {
+      Handle<JSBoundFunction> function =
+          Handle<JSBoundFunction>::cast(receiver);
+      receiver = handle(function->bound_target_function(), isolate);
+      continue;
+    }
+    Handle<JSObject> object = Handle<JSObject>::cast(receiver);
+    DCHECK(!object->IsJSFunction());
+    return object->GetCreationContext();
+  } while (true);
 }
 
 // static
@@ -3137,13 +3152,6 @@ Handle<Map> JSObject::GetElementsTransitionMap(Handle<JSObject> object,
                                                ElementsKind to_kind) {
   Handle<Map> map(object->map(), object->GetIsolate());
   return Map::TransitionElementsTo(object->GetIsolate(), map, to_kind);
-}
-
-// static
-MaybeHandle<NativeContext> JSObject::GetFunctionRealm(Handle<JSObject> object) {
-  DCHECK(object->map().is_constructor());
-  DCHECK(!object->IsJSFunction());
-  return object->GetCreationContext();
 }
 
 void JSObject::AllocateStorageForMap(Handle<JSObject> object, Handle<Map> map) {
