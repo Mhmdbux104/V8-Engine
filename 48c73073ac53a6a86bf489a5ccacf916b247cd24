@@ -33,6 +33,23 @@
       "message": "Hi,\nActually sorry it didn\u0027t let me run the Commit-Queue dry-run, can you please set this flag for me? Thank you!",
       "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8570aae4_1a0d38cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-02T17:47:57Z",
+      "side": 1,
+      "message": "Hi,\n\nI realized that my code is failing whenever the always_sparkplug flag is enabled, I think it is because the SwitchOnSmi bytecode handler in the interpreter now has the conversion checks (like the IsInteger or Float64ToInt32, etc), but the Sparkplug compiler\u0027s SwitchOnSmi handler does not. I am not sure but I think in this case I would have to make similar changes to Turbofan\u0027s SwitchOnSmi handler. I can\u0027t find the corresponding handlers in the deoptimizer, but as a guess I thought that I would have to modify that too.\n\nAlso, I was wondering maybe should I use extra bytecodes to do the conversions instead of embedding into the SwitchOnSmi, since it would avoid all these potential cases?\n\nThank you!",
+      "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
