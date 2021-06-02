@@ -16,6 +16,24 @@
       "message": "One thing that is unfortunate with this structure is that MemoryInitImmediate stores its total length, as well as both sublengths. These are used to print the correct pc in validation errors, but not elsewhere.",
       "revId": "011af3a24db0050ffc0323b96b7b1ca0f97eac25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96a1b18_804413e2",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-02T11:59:49Z",
+      "side": 1,
+      "message": "I think that\u0027s fine. Immediates should be very short-lived, and stack-allocated, so their size does not really matter.",
+      "parentUuid": "f55bd094_78f8c37e",
+      "revId": "011af3a24db0050ffc0323b96b7b1ca0f97eac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

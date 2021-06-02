@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fae2e3c_6cf5fb67",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-02T11:59:49Z",
+      "side": 1,
+      "message": "I would prefer to not move further away from that goal in this CL then. But if there is a reason to have this temporary regression, I can accept that.",
+      "parentUuid": "1b5d99c8_af892fd7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9ed16f82_bb1c361b",
@@ -190,6 +214,24 @@
       "side": 1,
       "message": "The problem is that we would also have to pass a sting at every call of the parent class. We could use the default for the parent class, but this seems inconsistent.",
       "parentUuid": "1cbb3e7c_49954e7f",
+      "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1dc907b_b6533e53",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-02T11:59:49Z",
+      "side": 1,
+      "message": "What\u0027s wrong with always passing a specific string? For most places we should be able to give something better than just \"index\". If it turns out that we indeed pass \"index\" most of the time, I would be fine with having that as the default.",
+      "parentUuid": "08495ae1_b11b0b1d",
       "revId": "2f9a293a4e57a313f047f1d6b078270d14833a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
