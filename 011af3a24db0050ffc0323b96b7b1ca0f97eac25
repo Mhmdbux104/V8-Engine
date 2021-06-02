@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55bd094_78f8c37e",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-02T10:24:11Z",
+      "side": 1,
+      "message": "One thing that is unfortunate with this structure is that MemoryInitImmediate stores its total length, as well as both sublengths. These are used to print the correct pc in validation errors, but not elsewhere.",
+      "revId": "011af3a24db0050ffc0323b96b7b1ca0f97eac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
