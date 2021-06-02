@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e7b7f84_263d940e",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-02T11:30:39Z",
+      "side": 1,
+      "message": "Those could use the standard Optional\u003cBuiltin\u003e idiom or similar alternatives.",
+      "parentUuid": "7b9a0fd7_ca7fef33",
+      "revId": "fa47bac6fa73f42dc42a5c0e5be47bb7eaf4cb0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b92a3eb5_076f355c",
         "filename": "src/codegen/arm/macro-assembler-arm.cc",
         "patchSetId": 10
