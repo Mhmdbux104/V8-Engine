@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eddcbc8_2724d06b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-02T17:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312a34b7_3259124d",
+      "range": {
+        "startLine": 734,
+        "startChar": 11,
+        "endLine": 734,
+        "endChar": 20
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1579aee4_5ea28599",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "109fcccd_5586f068",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-02T17:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1579aee4_5ea28599",
+      "range": {
+        "startLine": 742,
+        "startChar": 0,
+        "endLine": 742,
+        "endChar": 61
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a338d5c3_d72039dc",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-02T08:21:33Z",
       "side": 1,
       "message": "As discussed offline: now we are creating the string",
+      "range": {
+        "startLine": 372,
+        "startChar": 5,
+        "endLine": 372,
+        "endChar": 9
+      },
+      "revId": "cac7e3cecb9f1b5763a783bb1474891d92ab34b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3aaff7e_0400c78c",
+        "filename": "src/web-snapshot/web-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-02T17:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a338d5c3_d72039dc",
       "range": {
         "startLine": 372,
         "startChar": 5,
