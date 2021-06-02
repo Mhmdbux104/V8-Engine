@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c244ef_43cfd22c",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-02T11:32:56Z",
+      "side": 1,
+      "message": "I agree with your arguments. It is somehow counterintuitive though that rtt.sub may return a fresh rtt even though another one exists (via rtt.fresh_sub). We should document this.",
+      "parentUuid": "386cf541_7659c2c0",
+      "revId": "a62e42d87066f5e64d96af8d5b5e94447187cfbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21b8ee48_c702a62b",
