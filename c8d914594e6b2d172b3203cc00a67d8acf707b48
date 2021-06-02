@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd42bca2_6de2bfae",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2467,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-02T20:27:17Z",
+      "side": 1,
+      "message": "This check does not seem right to me. This looks like:\n\n  expected_addr \u003d sp - (argc \u003c\u003c 3);\n  if(expected_addr \u003e\u003d stack_limit) goto done;\n\nIs stack_limit a stack address that we must be above or is it a size value?\nThe ARM version does:\n\n  x10 \u003d sp - stack_limit;\n  if (x10 \u003e (argc \u003c\u003c 3)) goto done;\n\nI just realized we have a method `StackOverflowCheck` already defined. Can we just call that here?",
+      "revId": "c8d914594e6b2d172b3203cc00a67d8acf707b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
