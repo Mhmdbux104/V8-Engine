@@ -28,12 +28,18 @@ extern class FunctionTemplateRareData extends Struct {
 }
 
 bitfield struct FunctionTemplateInfoFlags extends uint31 {
+  instance_type: uint8: 8 bit;
   undetectable: bool: 1 bit;
   needs_access_check: bool: 1 bit;
   read_only_prototype: bool: 1 bit;
   remove_prototype: bool: 1 bit;
   accept_any_receiver: bool: 1 bit;
   published: bool: 1 bit;
+  // Allowed receiver ranges are used for instance type checking to check
+  // whether the receiver calling the associated JSFunction is a compatible
+  // receiver.
+  allowed_receiver_range_start: uint8: 8 bit;
+  allowed_receiver_range_end: uint8: 8 bit;
 }
 
 @generateCppClass

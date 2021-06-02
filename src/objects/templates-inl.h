@@ -38,6 +38,13 @@ BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
                AcceptAnyReceiverBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, flag, published, PublishedBit::kShift)
 
+BIT_FIELD_ACCESSORS(FunctionTemplateInfo, flag, instance_type,
+                    FunctionTemplateInfo::InstanceTypeBits)
+BIT_FIELD_ACCESSORS(FunctionTemplateInfo, flag, allowed_receiver_range_start,
+                    FunctionTemplateInfo::AllowedReceiverRangeStartBits)
+BIT_FIELD_ACCESSORS(FunctionTemplateInfo, flag, allowed_receiver_range_end,
+                    FunctionTemplateInfo::AllowedReceiverRangeEndBits)
+
 // static
 FunctionTemplateRareData FunctionTemplateInfo::EnsureFunctionTemplateRareData(
     Isolate* isolate, Handle<FunctionTemplateInfo> function_template_info) {
