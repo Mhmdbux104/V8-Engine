@@ -330,7 +330,7 @@ class JSObjectRef : public JSReceiverRef {
 
   // Return the value of the dictionary property at {index} in the dictionary
   // if {index} is known to be an own data property of the object.
-  ObjectRef GetOwnDictionaryProperty(
+  base::Optional<ObjectRef> TryGetOwnDictionaryProperty(
       InternalIndex index, SerializationPolicy policy =
                                SerializationPolicy::kAssumeSerialized) const;
 
