@@ -51,59 +51,61 @@ struct WasmModule;
 
 // Convenience macro listing all wasm runtime stubs. Note that the first few
 // elements of the list coincide with {compiler::TrapId}, order matters.
-#define WASM_RUNTIME_STUB_LIST(V, VTRAP)  \
-  FOREACH_WASM_TRAPREASON(VTRAP)          \
-  V(WasmCompileLazy)                      \
-  V(WasmTriggerTierUp)                    \
-  V(WasmDebugBreak)                       \
-  V(WasmInt32ToHeapNumber)                \
-  V(WasmTaggedNonSmiToInt32)              \
-  V(WasmFloat32ToNumber)                  \
-  V(WasmFloat64ToNumber)                  \
-  V(WasmTaggedToFloat64)                  \
-  V(WasmAllocateJSArray)                  \
-  V(WasmAllocatePair)                     \
-  V(WasmAtomicNotify)                     \
-  V(WasmI32AtomicWait32)                  \
-  V(WasmI32AtomicWait64)                  \
-  V(WasmI64AtomicWait32)                  \
-  V(WasmI64AtomicWait64)                  \
-  V(WasmGetOwnProperty)                   \
-  V(WasmRefFunc)                          \
-  V(WasmMemoryGrow)                       \
-  V(WasmTableInit)                        \
-  V(WasmTableCopy)                        \
-  V(WasmTableFill)                        \
-  V(WasmTableGrow)                        \
-  V(WasmTableGet)                         \
-  V(WasmTableSet)                         \
-  V(WasmStackGuard)                       \
-  V(WasmStackOverflow)                    \
-  V(WasmAllocateFixedArray)               \
-  V(WasmThrow)                            \
-  V(WasmRethrow)                          \
-  V(WasmTraceEnter)                       \
-  V(WasmTraceExit)                        \
-  V(WasmTraceMemory)                      \
-  V(BigIntToI32Pair)                      \
-  V(BigIntToI64)                          \
-  V(DoubleToI)                            \
-  V(I32PairToBigInt)                      \
-  V(I64ToBigInt)                          \
-  V(RecordWriteEmitRememberedSetSaveFP)   \
-  V(RecordWriteOmitRememberedSetSaveFP)   \
-  V(RecordWriteEmitRememberedSetIgnoreFP) \
-  V(RecordWriteOmitRememberedSetIgnoreFP) \
-  V(ToNumber)                             \
-  IF_TSAN(V, TSANRelaxedStoreIgnoreFP)    \
-  IF_TSAN(V, TSANRelaxedStoreSaveFP)      \
-  V(WasmAllocateArrayWithRtt)             \
-  V(WasmArrayCopy)                        \
-  V(WasmArrayCopyWithChecks)              \
-  V(WasmAllocateRtt)                      \
-  V(WasmAllocateFreshRtt)                 \
-  V(WasmAllocateStructWithRtt)            \
-  V(WasmSubtypeCheck)                     \
+#define WASM_RUNTIME_STUB_LIST(V, VTRAP)     \
+  FOREACH_WASM_TRAPREASON(VTRAP)             \
+  V(WasmCompileLazy)                         \
+  V(WasmTriggerTierUp)                       \
+  V(WasmDebugBreak)                          \
+  V(WasmInt32ToHeapNumber)                   \
+  V(WasmTaggedNonSmiToInt32)                 \
+  V(WasmFloat32ToNumber)                     \
+  V(WasmFloat64ToNumber)                     \
+  V(WasmTaggedToFloat64)                     \
+  V(WasmAllocateJSArray)                     \
+  V(WasmAllocatePair)                        \
+  V(WasmAtomicNotify)                        \
+  V(WasmI32AtomicWait32)                     \
+  V(WasmI32AtomicWait64)                     \
+  V(WasmI64AtomicWait32)                     \
+  V(WasmI64AtomicWait64)                     \
+  V(WasmGetOwnProperty)                      \
+  V(WasmRefFunc)                             \
+  V(WasmMemoryGrow)                          \
+  V(WasmTableInit)                           \
+  V(WasmTableCopy)                           \
+  V(WasmTableFill)                           \
+  V(WasmTableGrow)                           \
+  V(WasmTableGet)                            \
+  V(WasmTableSet)                            \
+  V(WasmStackGuard)                          \
+  V(WasmStackOverflow)                       \
+  V(WasmAllocateFixedArray)                  \
+  V(WasmThrow)                               \
+  V(WasmRethrow)                             \
+  V(WasmTraceEnter)                          \
+  V(WasmTraceExit)                           \
+  V(WasmTraceMemory)                         \
+  V(BigIntToI32Pair)                         \
+  V(BigIntToI64)                             \
+  V(DoubleToI)                               \
+  V(I32PairToBigInt)                         \
+  V(I64ToBigInt)                             \
+  V(RecordWriteEmitRememberedSetSaveFP)      \
+  V(RecordWriteOmitRememberedSetSaveFP)      \
+  V(RecordWriteEmitRememberedSetIgnoreFP)    \
+  V(RecordWriteOmitRememberedSetIgnoreFP)    \
+  V(ToNumber)                                \
+  IF_TSAN(V, TSANRelaxedStoreIgnoreFP32Bits) \
+  IF_TSAN(V, TSANRelaxedStoreSaveFP32Bits)   \
+  IF_TSAN(V, TSANRelaxedStoreIgnoreFP64Bits) \
+  IF_TSAN(V, TSANRelaxedStoreSaveFP64Bits)   \
+  V(WasmAllocateArrayWithRtt)                \
+  V(WasmArrayCopy)                           \
+  V(WasmArrayCopyWithChecks)                 \
+  V(WasmAllocateRtt)                         \
+  V(WasmAllocateFreshRtt)                    \
+  V(WasmAllocateStructWithRtt)               \
+  V(WasmSubtypeCheck)                        \
   V(WasmOnStackReplace)
 
 // Sorted, disjoint and non-overlapping memory regions. A region is of the
@@ -177,10 +179,18 @@ class V8_EXPORT_PRIVATE WasmCode final {
   }
 
 #ifdef V8_IS_TSAN
-  static RuntimeStubId GetTSANRelaxedStoreStub(SaveFPRegsMode fp_mode) {
-    return fp_mode == SaveFPRegsMode::kIgnore
-               ? RuntimeStubId::kTSANRelaxedStoreIgnoreFP
-               : RuntimeStubId::kTSANRelaxedStoreSaveFP;
+  static RuntimeStubId GetTSANRelaxedStoreStub(SaveFPRegsMode fp_mode,
+                                               int size) {
+    if (size == kInt32Size) {
+      return fp_mode == SaveFPRegsMode::kIgnore
+                 ? RuntimeStubId::kTSANRelaxedStoreIgnoreFP32Bits
+                 : RuntimeStubId::kTSANRelaxedStoreSaveFP32Bits;
+    } else {
+      CHECK_EQ(size, kInt64Size);
+      return fp_mode == SaveFPRegsMode::kIgnore
+                 ? RuntimeStubId::kTSANRelaxedStoreIgnoreFP64Bits
+                 : RuntimeStubId::kTSANRelaxedStoreSaveFP64Bits;
+    }
   }
 #endif  // V8_IS_TSAN
 

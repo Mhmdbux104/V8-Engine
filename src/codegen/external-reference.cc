@@ -1165,22 +1165,30 @@ FUNCTION_REFERENCE(atomic_pair_compare_exchange_function,
 // by having a relaxed store to the same address, with the same value. This is
 // done in order for TSAN to see these stores from generated code.
 // TODO(solanes): Also do this for non-kArchStoreWithWriteBarrier stores.
-static void tsan_relaxed_store(Address addr, int64_t value) {
+static void tsan_relaxed_store_32_bits(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
-  if (COMPRESS_POINTERS_BOOL) {
     base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
                         static_cast<base::Atomic32>(value));
-  } else {
-    base::Relaxed_Store(reinterpret_cast<base::Atomic64*>(addr),
-                        static_cast<base::Atomic64>(value));
-  }
 #else
   UNREACHABLE();
 #endif  // V8_TARGET_ARCH_X64
 }
+
+static void tsan_relaxed_store_64_bits(Address addr, int64_t value) {
+#if V8_TARGET_ARCH_X64
+  base::Relaxed_Store(reinterpret_cast<base::Atomic64*>(addr),
+                      static_cast<base::Atomic64>(value));
+#else
+  UNREACHABLE();
+#endif  // V8_TARGET_ARCH_X64
+}
+
 #endif  // V8_IS_TSAN
 
-IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_store_function, tsan_relaxed_store)
+IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_store_function_32_bits,
+        tsan_relaxed_store_32_bits)
+IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_store_function_64_bits,
+        tsan_relaxed_store_64_bits)
 
 static int EnterMicrotaskContextWrapper(HandleScopeImplementer* hsi,
                                         Address raw_context) {

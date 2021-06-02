@@ -420,9 +420,9 @@ class TSANRelaxedStoreCodeStubAssembler : public CodeStubAssembler {
       : CodeStubAssembler(state) {}
 };
 
-TF_BUILTIN(TSANRelaxedStoreIgnoreFP, TSANRelaxedStoreCodeStubAssembler) {
-  TNode<ExternalReference> function =
-      ExternalConstant(ExternalReference::tsan_relaxed_store_function());
+TF_BUILTIN(TSANRelaxedStoreIgnoreFP32Bits, TSANRelaxedStoreCodeStubAssembler) {
+  TNode<ExternalReference> function = ExternalConstant(
+      ExternalReference::tsan_relaxed_store_function_32_bits());
   auto address = UncheckedParameter<IntPtrT>(Descriptor::kAddress);
   TNode<IntPtrT> value =
       BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kValue));
@@ -433,9 +433,35 @@ TF_BUILTIN(TSANRelaxedStoreIgnoreFP, TSANRelaxedStoreCodeStubAssembler) {
     Return(UndefinedConstant());
 }
 
-TF_BUILTIN(TSANRelaxedStoreSaveFP, TSANRelaxedStoreCodeStubAssembler) {
-  TNode<ExternalReference> function =
-      ExternalConstant(ExternalReference::tsan_relaxed_store_function());
+TF_BUILTIN(TSANRelaxedStoreSaveFP32Bits, TSANRelaxedStoreCodeStubAssembler) {
+  TNode<ExternalReference> function = ExternalConstant(
+      ExternalReference::tsan_relaxed_store_function_32_bits());
+  auto address = UncheckedParameter<IntPtrT>(Descriptor::kAddress);
+  TNode<IntPtrT> value =
+      BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kValue));
+  CallCFunctionWithCallerSavedRegisters(
+      function, MachineType::Int32(), SaveFPRegsMode::kSave,
+      std::make_pair(MachineType::IntPtr(), address),
+      std::make_pair(MachineType::IntPtr(), value));
+  Return(UndefinedConstant());
+}
+
+TF_BUILTIN(TSANRelaxedStoreIgnoreFP64Bits, TSANRelaxedStoreCodeStubAssembler) {
+  TNode<ExternalReference> function = ExternalConstant(
+      ExternalReference::tsan_relaxed_store_function_64_bits());
+  auto address = UncheckedParameter<IntPtrT>(Descriptor::kAddress);
+  TNode<IntPtrT> value =
+      BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kValue));
+  CallCFunctionWithCallerSavedRegisters(
+      function, MachineType::Int32(), SaveFPRegsMode::kIgnore,
+      std::make_pair(MachineType::IntPtr(), address),
+      std::make_pair(MachineType::IntPtr(), value));
+  Return(UndefinedConstant());
+}
+
+TF_BUILTIN(TSANRelaxedStoreSaveFP64Bits, TSANRelaxedStoreCodeStubAssembler) {
+  TNode<ExternalReference> function = ExternalConstant(
+      ExternalReference::tsan_relaxed_store_function_64_bits());
   auto address = UncheckedParameter<IntPtrT>(Descriptor::kAddress);
   TNode<IntPtrT> value =
       BitcastTaggedToWord(UncheckedParameter<Object>(Descriptor::kValue));
