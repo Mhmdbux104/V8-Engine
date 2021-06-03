@@ -6,6 +6,7 @@
 
 #include "src/api/api.h"
 #include "src/asmjs/asm-js.h"
+#include "src/base/platform/wrappers.h"
 #include "src/logging/counters.h"
 #include "src/logging/metrics.h"
 #include "src/numbers/conversions-inl.h"
@@ -1676,7 +1677,7 @@ void InstanceBuilder::InitGlobals(Handle<WasmInstanceObject> instance) {
                             ? sizeof(double)
                             : sizeof(int32_t);
           memcpy(raw_buffer_ptr(untagged_globals_, new_offset),
-                 raw_buffer_ptr(untagged_globals_, old_offset), size);
+                       raw_buffer_ptr(untagged_globals_, old_offset), size);
         }
         break;
       }

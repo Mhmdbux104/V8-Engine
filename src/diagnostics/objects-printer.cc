@@ -22,6 +22,11 @@
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-objects-inl.h"
 
+#if defined(STARBOARD)
+#include "starboard/common/log.h"
+#include "src/poems.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
