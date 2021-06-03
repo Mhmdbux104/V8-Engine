@@ -67,14 +67,6 @@ Interpreter::Interpreter(Isolate* isolate)
     : isolate_(isolate),
       interpreter_entry_trampoline_instruction_start_(kNullAddress) {
   memset(dispatch_table_, 0, sizeof(dispatch_table_));
-
-  if (FLAG_trace_ignition_dispatches) {
-    static const int kBytecodeCount = static_cast<int>(Bytecode::kLast) + 1;
-    bytecode_dispatch_counters_table_.reset(
-        new uintptr_t[kBytecodeCount * kBytecodeCount]);
-    memset(bytecode_dispatch_counters_table_.get(), 0,
-           sizeof(uintptr_t) * kBytecodeCount * kBytecodeCount);
-  }
 }
 
 namespace {
@@ -375,8 +367,17 @@ const char* Interpreter::LookupNameOfBytecodeHandler(const Code code) {
 uintptr_t Interpreter::GetDispatchCounter(Bytecode from, Bytecode to) const {
   int from_index = Bytecodes::ToByte(from);
   int to_index = Bytecodes::ToByte(to);
-  return bytecode_dispatch_counters_table_[from_index * kNumberOfBytecodes +
-                                           to_index];
+  Handle<ByteArray> counters =
+      handle(isolate_->heap()->bytecode_dispatch_counters(), isolate_);
+  // If mksnapshot was run with the wrong flags, then there is no data.
+  if (counters->length() == 0) {
+    return 0;
+  }
+  const uintptr_t* counters_data =
+      reinterpret_cast<uintptr_t*>(counters->GetDataStartAddress());
+  int data_index = from_index * kNumberOfBytecodes + to_index;
+  DCHECK_LT(data_index, counters->DataSize() / sizeof(uintptr_t));
+  return counters_data[data_index];
 }
 
 Local<v8::Object> Interpreter::GetDispatchCountersObject() {

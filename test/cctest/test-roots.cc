@@ -47,6 +47,7 @@ bool IsInitiallyMutable(Factory* factory, Address object_address) {
   V(api_symbol_table)                     \
   V(basic_block_profiling_data)           \
   V(builtins_constants_table)             \
+  V(bytecode_dispatch_counters)           \
   V(current_microtask)                    \
   V(detached_contexts)                    \
   V(feedback_vectors_for_profiling_tools) \

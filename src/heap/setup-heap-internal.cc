@@ -1027,6 +1027,18 @@ void Heap::CreateInitialObjects() {
         CreateSharedFunctionInfo(isolate_, Builtins::kProxyRevoke, 0);
     set_proxy_revoke_shared_fun(*info);
   }
+
+  if (FLAG_count_ignition_dispatches) {
+    Handle<ByteArray> bytecode_dispatch_counters = factory->NewByteArray(
+        interpreter::Bytecodes::kBytecodeCount *
+            interpreter::Bytecodes::kBytecodeCount * kSystemPointerSize,
+        AllocationType::kOld);
+    memset(bytecode_dispatch_counters->GetDataStartAddress(), 0,
+           bytecode_dispatch_counters->DataSize());
+    set_bytecode_dispatch_counters(*bytecode_dispatch_counters);
+  } else {
+    set_bytecode_dispatch_counters(roots.empty_byte_array());
+  }
 }
 
 void Heap::CreateInternalAccessorInfoObjects() {
