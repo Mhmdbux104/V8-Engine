@@ -16,6 +16,24 @@
       "message": "Should i64_offset be passed in here?",
       "revId": "a6626a6bb28323eba7f18f2801bd1a609dca677b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b87f75da_b9da667e",
+        "filename": "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-06-03T02:01:19Z",
+      "side": 1,
+      "message": "In this cl https://chromium-review.googlesource.com/c/v8/v8/+/2917612\ni64_offset is a boolean variable used to require whether the offset register is X or W",
+      "parentUuid": "ca99a1cf_74dd4cfa",
+      "revId": "a6626a6bb28323eba7f18f2801bd1a609dca677b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
