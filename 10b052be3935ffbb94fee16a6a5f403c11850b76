@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "10b052be3935ffbb94fee16a6a5f403c11850b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6808fa2_18cc4a3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-03T06:52:29Z",
+      "side": 1,
+      "message": "Hi Clemens, since Jakob is away, could you review this? Thanks!",
+      "revId": "10b052be3935ffbb94fee16a6a5f403c11850b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
