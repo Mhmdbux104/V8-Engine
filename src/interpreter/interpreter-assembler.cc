@@ -1206,7 +1206,7 @@ void InterpreterAssembler::DispatchToBytecodeWithOptionalStarLookahead(
 
 void InterpreterAssembler::DispatchToBytecode(
     TNode<WordT> target_bytecode, TNode<IntPtrT> new_bytecode_offset) {
-  if (FLAG_trace_ignition_dispatches) {
+  if (FLAG_count_ignition_dispatches) {
     TraceBytecodeDispatch(target_bytecode);
   }
 
@@ -1239,7 +1239,7 @@ void InterpreterAssembler::DispatchWide(OperandScale operand_scale) {
   TNode<IntPtrT> next_bytecode_offset = Advance(1);
   TNode<WordT> next_bytecode = LoadBytecode(next_bytecode_offset);
 
-  if (FLAG_trace_ignition_dispatches) {
+  if (FLAG_count_ignition_dispatches) {
     TraceBytecodeDispatch(next_bytecode);
   }
 
@@ -1344,14 +1344,15 @@ void InterpreterAssembler::TraceBytecode(Runtime::FunctionId function_id) {
 }
 
 void InterpreterAssembler::TraceBytecodeDispatch(TNode<WordT> target_bytecode) {
-  TNode<ExternalReference> counters_table = ExternalConstant(
-      ExternalReference::interpreter_dispatch_counters(isolate()));
+  TNode<ByteArray> counters_object = BytecodeDispatchCountersConstant();
   TNode<IntPtrT> source_bytecode_table_index = IntPtrConstant(
       static_cast<int>(bytecode_) * (static_cast<int>(Bytecode::kLast) + 1));
 
   TNode<WordT> counter_offset = TimesSystemPointerSize(
       IntPtrAdd(source_bytecode_table_index, target_bytecode));
-  TNode<IntPtrT> old_counter = Load<IntPtrT>(counters_table, counter_offset);
+  counter_offset = IntPtrAdd(
+      counter_offset, IntPtrConstant(ByteArray::kBytesOffset - kHeapObjectTag));
+  TNode<IntPtrT> old_counter = Load<IntPtrT>(counters_object, counter_offset);
 
   Label counter_ok(this), counter_saturated(this, Label::kDeferred);
 
@@ -1362,7 +1363,7 @@ void InterpreterAssembler::TraceBytecodeDispatch(TNode<WordT> target_bytecode) {
   BIND(&counter_ok);
   {
     TNode<IntPtrT> new_counter = IntPtrAdd(old_counter, IntPtrConstant(1));
-    StoreNoWriteBarrier(MachineType::PointerRepresentation(), counters_table,
+    StoreNoWriteBarrier(MachineType::PointerRepresentation(), counters_object,
                         counter_offset, new_counter);
     Goto(&counter_saturated);
   }
