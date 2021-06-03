@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53667426_58cce190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-03T06:51:18Z",
+      "side": 1,
+      "message": "Thanks do the detailed review! PTAL if you want, otherwise I will submit later today. ",
+      "revId": "081c138e98a006fc33730e7b36f13223aa350030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
