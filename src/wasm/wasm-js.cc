@@ -12,6 +12,7 @@
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/base/overflowing-math.h"
+#include "src/base/platform/wrappers.h"
 #include "src/common/assert-scope.h"
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
@@ -2549,7 +2550,8 @@ static Handle<Object> WasmValueToObject(Isolate* isolate,
             "failed to allocate backing store");
       }
 
-      memcpy(buffer->allocation_base(), s128.bytes(), buffer->byte_length());
+      memcpy(buffer->allocation_base(), s128.bytes(),
+                   buffer->byte_length());
       return isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
                                                  buffer->byte_length());
     }

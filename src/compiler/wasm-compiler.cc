@@ -9,6 +9,7 @@
 #include "src/base/optional.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/base/platform/platform.h"
+#include "src/base/platform/wrappers.h"
 #include "src/base/small-vector.h"
 #include "src/base/v8-fallthrough.h"
 #include "src/codegen/assembler-inl.h"
@@ -7846,10 +7847,12 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
     info.set_wasm_runtime_exception_support();
   }
 
+#if !defined(DISABLE_GRAPHS_STARBOARD)
   if (info.trace_turbo_json()) {
     TurboCfgFile tcf;
     tcf << AsC1VCompilation(&info);
   }
+#endif  // DISABLE_GRAPHS_STARBOARD
 
   NodeOriginTable* node_origins =
       info.trace_turbo_json() ? zone.New<NodeOriginTable>(mcgraph->graph())
