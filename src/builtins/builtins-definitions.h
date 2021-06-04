@@ -41,8 +41,10 @@ namespace internal {
   TFC(EphemeronKeyBarrierIgnoreFP, WriteBarrier)                               \
                                                                                \
   /* TSAN support for tagged stores in generated code.*/                       \
-  IF_TSAN(TFC, TSANRelaxedStoreIgnoreFP, TSANRelaxedStore)                     \
-  IF_TSAN(TFC, TSANRelaxedStoreSaveFP, TSANRelaxedStore)                       \
+  IF_TSAN(TFC, TSANRelaxedStoreIgnoreFP32Bits, TSANRelaxedStore)               \
+  IF_TSAN(TFC, TSANRelaxedStoreSaveFP32Bits, TSANRelaxedStore)                 \
+  IF_TSAN(TFC, TSANRelaxedStoreIgnoreFP64Bits, TSANRelaxedStore)               \
+  IF_TSAN(TFC, TSANRelaxedStoreSaveFP64Bits, TSANRelaxedStore)                 \
                                                                                \
   /* Adaptor for CPP builtin */                                                \
   TFC(AdaptorWithBuiltinExitFrame, CppBuiltinAdaptor)                          \
