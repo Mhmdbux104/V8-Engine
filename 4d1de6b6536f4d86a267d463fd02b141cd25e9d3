@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11da1a12_0edc7961",
+        "filename": "test/cctest/test-concurrent-string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-04T10:44:41Z",
+      "side": 1,
+      "message": "This happens because the thin strings are not notified about the internalized string change from one byte to two bytes. When reading the string, we would dispatch to actual() which would know that it is indeed a two byte internalized string.",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "4d1de6b6536f4d86a267d463fd02b141cd25e9d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
