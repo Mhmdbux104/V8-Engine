@@ -2238,6 +2238,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         if (HasImmediateInput(instr, index)) {
           __ movq(operand, i.InputImmediate(index));
         } else {
+          __ Nop();
           __ movq(operand, i.InputRegister(index));
         }
       }
