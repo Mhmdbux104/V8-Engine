@@ -16,6 +16,108 @@
       "message": "PTAL.\n",
       "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8425284e_d29374f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "LGTM with some nits and comments.",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e092d63_c943cf44",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "This method is simple enough to be inlined everywhere, either in this CL or in a follow-up.",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc0d9aa_c77a9a55",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "{type} is only used for this switch; wouldn\u0027t it be easier to switch on {global.type.kind()}?",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c94f0ed_ae56754a",
+        "filename": "src/wasm/wasm-init-expr.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "Negating the condition and making this an early exit would simplify the code by reducing nesting:\n\nif (!operand_type.is_rtt()) return kWasmBottom;\nreturn operand_type.has_depth()\n  ? ValueType::Rtt(..., ...)\n  : ValueType::Rtt(...);",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8325480d_6a0afa6e",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "This looks unused.",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d686e7fc_76289373",
+        "filename": "src/wasm/wasm-value.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-04T11:40:26Z",
+      "side": 1,
+      "message": "If you need this include, please move it down to the others.\nAlso, please use the same Memcpy/MemCopy function below, or just avoid them both and use std::copy or std::copy_n.",
+      "revId": "6ec8326e45c2e6e24744fe5ebdde7a07a2c22e1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
