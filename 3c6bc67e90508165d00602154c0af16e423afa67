@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a03cbf5_8fa31a98",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-04T13:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b194e7ab_01ed73e1",
+      "revId": "3c6bc67e90508165d00602154c0af16e423afa67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fde768_12638fbf",
@@ -77,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f34ffbc_af1155f8",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-04T13:43:15Z",
+      "side": 1,
+      "message": "Renamed to `GetExternalReference`. WDYT?",
+      "parentUuid": "93fde768_12638fbf",
+      "range": {
+        "startLine": 423,
+        "startChar": 27,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "3c6bc67e90508165d00602154c0af16e423afa67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa926d2d_0396e9f0",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 6
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-04T13:26:51Z",
       "side": 1,
       "message": "int64_t",
+      "range": {
+        "startLine": 1167,
+        "startChar": 27,
+        "endLine": 1167,
+        "endChar": 33
+      },
+      "revId": "3c6bc67e90508165d00602154c0af16e423afa67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101255d2_ce03c1c6",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-04T13:43:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa926d2d_0396e9f0",
       "range": {
         "startLine": 1167,
         "startChar": 27,
