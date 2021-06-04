@@ -12,10 +12,14 @@
 #include <memory>
 
 #include "src/wasm/value-type.h"
+#include "src/wasm/wasm-value.h"
 
 namespace v8 {
 namespace internal {
 namespace wasm {
+
+struct WasmModule;
+class WasmFeatures;
 
 // Representation of an initializer expression.
 class WasmInitExpr {
@@ -40,7 +44,7 @@ class WasmInitExpr {
     int64_t i64_const;
     float f32_const;
     double f64_const;
-    std::array<uint8_t, kSimd128Size> s128_const;
+    int16 s128_const;
     uint32_t index;
     HeapType::Representation heap_type;
   };
@@ -59,7 +63,7 @@ class WasmInitExpr {
     immediate_.f64_const = v;
   }
   explicit WasmInitExpr(uint8_t v[kSimd128Size]) : kind_(kS128Const) {
-    base::Memcpy(immediate_.s128_const.data(), v, kSimd128Size);
+    base::Memcpy(immediate_.s128_const.val, v, kSimd128Size);
   }
 
   MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR(WasmInitExpr);
@@ -129,8 +133,13 @@ class WasmInitExpr {
         return immediate().f32_const == other.immediate().f32_const;
       case kF64Const:
         return immediate().f64_const == other.immediate().f64_const;
-      case kS128Const:
-        return immediate().s128_const == other.immediate().s128_const;
+      case kS128Const: {
+        const int64_t* bytes =
+            reinterpret_cast<const int64_t*>(immediate_.s128_const.val);
+        const int64_t* other_bytes =
+            reinterpret_cast<const int64_t*>(other.immediate_.s128_const.val);
+        return bytes[0] == other_bytes[0] && bytes[1] == other_bytes[1];
+      }
       case kRefNullConst:
         return immediate().heap_type == other.immediate().heap_type;
       case kRttSub:
@@ -143,6 +152,9 @@ class WasmInitExpr {
   V8_INLINE bool operator!=(const WasmInitExpr& other) {
     return !(*this == other);
   }
+
+  ValueType type(const WasmModule* module,
+                 const WasmFeatures& enabled_features) const;
 
  private:
   Immediate immediate_;

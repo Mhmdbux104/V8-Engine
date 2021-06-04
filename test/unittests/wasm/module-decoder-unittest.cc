@@ -289,7 +289,8 @@ TEST_F(WasmModuleVerifyTest, S128Global) {
   EXPECT_EQ(0u, global->offset);
   EXPECT_FALSE(global->mutability);
   EXPECT_EQ(WasmInitExpr::kS128Const, global->init.kind());
-  EXPECT_EQ(global->init.immediate().s128_const, v);
+  WasmInitExpr expected(v.data());
+  EXPECT_EQ(global->init, expected);
 }
 
 TEST_F(WasmModuleVerifyTest, ExternRefGlobal) {
