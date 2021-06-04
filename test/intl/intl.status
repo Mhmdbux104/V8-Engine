@@ -29,6 +29,8 @@
 [ALWAYS, {
 # TODO(jochen): The following test is flaky.
   'overrides/caching': [PASS, FAIL],
+  # Push limit of stack, too flaky with machine with more memory.
+  'regress-1130489': [PASS, FAIL],
 }],  # ALWAYS
 
 ['variant == no_wasm_traps', {
