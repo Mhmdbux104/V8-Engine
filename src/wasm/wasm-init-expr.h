@@ -12,10 +12,14 @@
 #include <memory>
 
 #include "src/wasm/value-type.h"
+#include "src/wasm/wasm-value.h"
 
 namespace v8 {
 namespace internal {
 namespace wasm {
+
+struct WasmModule;
+class WasmFeatures;
 
 // Representation of an initializer expression.
 class WasmInitExpr {
@@ -143,6 +147,9 @@ class WasmInitExpr {
   V8_INLINE bool operator!=(const WasmInitExpr& other) {
     return !(*this == other);
   }
+
+  ValueType type(const WasmModule* module,
+                 const WasmFeatures& enabled_features) const;
 
  private:
   Immediate immediate_;

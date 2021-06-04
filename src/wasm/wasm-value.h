@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/utils/memcopy.h"
 #if !V8_ENABLE_WEBASSEMBLY
 #error This header should only be included if WebAssembly is enabled.
 #endif  // !V8_ENABLE_WEBASSEMBLY
@@ -47,6 +48,11 @@ class Simd128 {
   }
   FOREACH_SIMD_TYPE(DEFINE_SIMD_TYPE_SPECIFIC_METHODS)
 #undef DEFINE_SIMD_TYPE_SPECIFIC_METHODS
+
+  explicit Simd128(byte* bytes) {
+    base::Memcpy(static_cast<void*>(val_), reinterpret_cast<void*>(bytes),
+                 kSimd128Size);
+  }
 
   const uint8_t* bytes() { return val_; }
 
@@ -126,6 +132,12 @@ class WasmValue {
   bool operator==(const WasmValue& other) const {
     return type_ == other.type_ &&
            !memcmp(bit_pattern_, other.bit_pattern_, 16);
+  }
+
+  void CopyTo(byte* to) {
+    DCHECK(type_.is_numeric());
+    MemCopy(static_cast<void*>(to), static_cast<void*>(bit_pattern_),
+            type_.element_size_bytes());
   }
 
   template <typename T>
