@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e87459d_6ce778a6",
+        "filename": "test/intl/intl.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-04T01:16:07Z",
+      "side": 1,
+      "message": "Do you think there\u0027s value in keeping the test on most configurations? If so, let\u0027s try skipping it for gc_stress first and see if it continues to flake in other configurations.",
+      "revId": "3e12732f35c84c15efef105cfcc253d0f64bd030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
