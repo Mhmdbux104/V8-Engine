@@ -1055,8 +1055,10 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtins::Name caller,
     case Builtins::kToObject:
     case Builtins::kToString:
 #ifdef V8_IS_TSAN
-    case Builtins::kTSANRelaxedStoreIgnoreFP:
-    case Builtins::kTSANRelaxedStoreSaveFP:
+    case Builtins::kTSANRelaxedStoreIgnoreFP32Bits:
+    case Builtins::kTSANRelaxedStoreSaveFP32Bits:
+    case Builtins::kTSANRelaxedStoreIgnoreFP64Bits:
+    case Builtins::kTSANRelaxedStoreSaveFP64Bits:
 #endif  // V8_IS_TSAN
     case Builtins::kWeakMapLookupHashIndex:
       return true;
