@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf103514_2ddab7c6",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-06-04T01:23:17Z",
+      "side": 1,
+      "message": "I had delete unnecessary changes about InputOrZeroRegister because these archopcode only use reg in instruction-selector",
+      "parentUuid": "a1b6b506_d882e891",
+      "revId": "c2defee0b09ffe0ac5cc292fbbc2abe4514ba744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2223ad8_0814076e",
