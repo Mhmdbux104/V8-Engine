@@ -1982,7 +1982,33 @@ v8_header_set("v8_headers") {
   deps = [ ":v8_version" ]
 }
 
-# This is split out to share basic headers with Torque.
+if (v8_generate_external_defines_header) {
+  action("gen_v8_gn") {
+    visibility = [ ":*" ]
+
+    script = "tools/gen-v8-gn.py"
+    outputs = [ "$target_gen_dir/include/v8-gn.h" ]
+
+    args = [
+      "-o",
+      rebase_path("$target_gen_dir/include/v8-gn.h", root_build_dir),
+    ]
+    foreach(define, enabled_external_defines) {
+      args += [
+        "-p",
+        define,
+      ]
+    }
+    foreach(define, disabled_external_defines) {
+      args += [
+        "-n",
+        define,
+      ]
+    }
+  }
+}
+
+# This is split out to share basic headers with Torque and everything else:(
 v8_header_set("v8_shared_internal_headers") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
   configs = [ ":internal_config" ]
@@ -4107,7 +4133,6 @@ v8_component("v8_libbase") {
     "src/base/platform/time.cc",
     "src/base/platform/time.h",
     "src/base/platform/wrappers.h",
-    "src/base/platform/wrappers_std.cc",
     "src/base/region-allocator.cc",
     "src/base/region-allocator.h",
     "src/base/ring-buffer.h",
@@ -4131,8 +4156,6 @@ v8_component("v8_libbase") {
   public_configs = [ ":libbase_config" ]
 
   deps = [ ":v8_headers" ]
-
-  public_deps = []
 
   data = []
 
@@ -4286,6 +4309,8 @@ v8_component("v8_libplatform") {
   }
 
   public_configs = [ ":libplatform_config" ]
+
+  public_deps = []
 
   deps = [
     ":v8_headers",
