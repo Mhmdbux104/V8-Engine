@@ -16,6 +16,24 @@
       "message": "Good catch, thanks Milad! LGTM",
       "revId": "a1cf5c145a928d49599736d0b38ab2d6167cddad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9033fe71_3fffaefe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-04T21:12:08Z",
+      "side": 1,
+      "message": "Not a problem.",
+      "parentUuid": "cf306681_e2534d8c",
+      "revId": "a1cf5c145a928d49599736d0b38ab2d6167cddad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
