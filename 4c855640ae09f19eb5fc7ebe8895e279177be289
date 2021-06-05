@@ -16,6 +16,24 @@
       "message": "Sorry, It seems that I link a wrong bug id in the descriptions. And the correct bug link is https://bugs.chromium.org/p/v8/issues/detail?id\u003d11850. This is my first time to contribute to v8 and I have read the contributing doc. Could you tell me how could I add correct bug id in the description? Thanks very much. Very sorry for the wrong bug link.",
       "revId": "4c855640ae09f19eb5fc7ebe8895e279177be289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bde0b9_cd51b581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513537
+      },
+      "writtenOn": "2021-06-05T11:56:50Z",
+      "side": 1,
+      "message": "I get it. v8: prefix is needed in bug id. Thanks very much",
+      "parentUuid": "24f3be77_ba9ccdaf",
+      "revId": "4c855640ae09f19eb5fc7ebe8895e279177be289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
