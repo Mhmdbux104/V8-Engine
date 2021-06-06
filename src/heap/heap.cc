@@ -2266,8 +2266,10 @@ void Heap::CompleteSweepingYoung(GarbageCollector collector) {
   array_buffer_sweeper()->EnsureFinished();
 }
 
-void Heap::EnsureSweepingCompleted() {
+void Heap::EnsureSweepingCompleted(Handle<HeapObject> object) {
+  // TODO(dinfuehr): Optimize sweeping only for object's page.
   mark_compact_collector()->EnsureSweepingCompleted();
+  USE(object);
 }
 
 void Heap::UpdateCurrentEpoch(GarbageCollector collector) {
