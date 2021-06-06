@@ -2522,7 +2522,8 @@ MaybeHandle<Object> Object::SetProperty(Isolate* isolate, Handle<Object> object,
 Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
                                         Handle<Object> value,
                                         Maybe<ShouldThrow> should_throw,
-                                        StoreOrigin store_origin, bool* found) {
+                                        StoreOrigin store_origin, bool* found,
+                                        bool* has_side_effects) {
   it->UpdateProtector();
   DCHECK(it->IsFound());
 
@@ -2561,7 +2562,8 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
           if (result.IsNothing() || result.FromJust()) return result;
         } else {
           Maybe<PropertyAttributes> maybe_attributes =
-              JSObject::GetPropertyAttributesWithInterceptor(it);
+              JSObject::GetPropertyAttributesWithInterceptor(it,
+                                                             has_side_effects);
           if (maybe_attributes.IsNothing()) return Nothing<bool>();
           if ((maybe_attributes.FromJust() & READ_ONLY) != 0) {
             return WriteToReadOnlyProperty(it, value, should_throw);
@@ -2636,11 +2638,27 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
 Maybe<bool> Object::SetProperty(LookupIterator* it, Handle<Object> value,
                                 StoreOrigin store_origin,
                                 Maybe<ShouldThrow> should_throw) {
-  if (it->IsFound()) {
+  while (it->IsFound()) {
     bool found = true;
-    Maybe<bool> result =
-        SetPropertyInternal(it, value, should_throw, store_origin, &found);
+    bool has_side_effects = false;
+    Maybe<bool> result = SetPropertyInternal(
+        it, value, should_throw, store_origin, &found, &has_side_effects);
     if (found) return result;
+    // If the SetPropertyInternal() above had side effects, then the state of
+    // the lookup iterator might not be valid anymore (the side effect could
+    // have modified the receiver). So, we reinitialize the iterator as an
+    // own propety lookup.
+    if (has_side_effects) {
+      it->RestartAsOwnLookup();
+      // Now two options possible
+      // - as a part of the side-effect the property could have been appeared
+      //   on the receiver, then the next call to SetPropertyInternal() must
+      //   handle setting the property,
+      // - if the own lookup will not find the property, then the code after
+      //   the cycle will handle the case of adding a new property.
+      continue;
+    }
+    break;
   }
 
   // If the receiver is the JSGlobalObject, the store was contextual. In case
@@ -2668,11 +2686,12 @@ Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
                                      StoreOrigin store_origin,
                                      Maybe<ShouldThrow> should_throw) {
   Isolate* isolate = it->isolate();
+  bool has_side_effects = false;
 
   if (it->IsFound()) {
     bool found = true;
-    Maybe<bool> result =
-        SetPropertyInternal(it, value, should_throw, store_origin, &found);
+    Maybe<bool> result = SetPropertyInternal(
+        it, value, should_throw, store_origin, &found, &has_side_effects);
     if (found) return result;
   }
 
@@ -2686,6 +2705,13 @@ Maybe<bool> Object::SetSuperProperty(LookupIterator* it, Handle<Object> value,
   }
   Handle<JSReceiver> receiver = Handle<JSReceiver>::cast(it->GetReceiver());
 
+  // If the SetPropertyInternal() above had side effects, then the state of
+  // the lookup iterator might not be valid anymore (the side effect could
+  // have modified the receiver). The code below handle this case just fine
+  // because it creates a fresh LookupIterator for storing own property on
+  // the receiver.
+  USE(has_side_effects);
+  // TODO(ishell): consider using it->RestartAsOwnLookup().
   LookupIterator::Configuration c = LookupIterator::OWN;
   LookupIterator own_lookup =
       it->IsElement() ? LookupIterator(isolate, receiver, it->index(), c)
