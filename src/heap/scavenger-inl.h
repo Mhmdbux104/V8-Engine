@@ -123,7 +123,9 @@ bool Scavenger::MigrateObject(Map map, HeapObject source, HeapObject target,
   heap()->CopyBlock(target.address() + kTaggedSize,
                     source.address() + kTaggedSize, size - kTaggedSize);
 
-  if (!source.release_compare_and_swap_map_word(
+  // Relaxed CAS is sufficient here. A scavenger task will not access objects
+  // copied by other tasks.
+  if (!source.relaxed_compare_and_swap_map_word(
           MapWord::FromMap(map), MapWord::FromForwardingAddress(target))) {
     // Other task migrated the object.
     return false;
@@ -229,7 +231,7 @@ bool Scavenger::HandleLargeObject(Map map, HeapObject object, int object_size,
           BasicMemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace())) {
     DCHECK_EQ(NEW_LO_SPACE,
               MemoryChunk::FromHeapObject(object)->owner_identity());
-    if (object.release_compare_and_swap_map_word(
+    if (object.relaxed_compare_and_swap_map_word(
             MapWord::FromMap(map), MapWord::FromForwardingAddress(object))) {
       surviving_new_large_objects_.insert({object, map});
       promoted_size_ += object_size;
@@ -391,8 +393,9 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
                 "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
   DCHECK(Heap::InFromPage(object));
 
-  // Synchronized load that consumes the publishing CAS of MigrateObject.
-  MapWord first_word = object.map_word(kAcquireLoad);
+  // Relaxed load of the map word. Will be updated with relaxed CAS in
+  // MigrateObject.
+  MapWord first_word = object.map_word(kRelaxedLoad);
 
   // If the first word is a forwarding address, the object has already been
   // copied.

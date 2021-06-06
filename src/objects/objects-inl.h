@@ -813,6 +813,13 @@ bool HeapObject::release_compare_and_swap_map_word(MapWord old_map_word,
   return result == static_cast<Tagged_t>(old_map_word.ptr());
 }
 
+bool HeapObject::relaxed_compare_and_swap_map_word(MapWord old_map_word,
+                                                   MapWord new_map_word) {
+  Tagged_t result =
+      MapField::Relaxed_CompareAndSwap(*this, old_map_word, new_map_word);
+  return result == static_cast<Tagged_t>(old_map_word.ptr());
+}
+
 int HeapObject::Size() const { return SizeFromMap(map()); }
 
 inline bool IsSpecialReceiverInstanceType(InstanceType instance_type) {

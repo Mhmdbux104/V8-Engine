@@ -202,6 +202,16 @@ Tagged_t TaggedField<T, kFieldOffset>::Release_CompareAndSwap(HeapObject host,
   return result;
 }
 
+template <typename T, int kFieldOffset>
+Tagged_t TaggedField<T, kFieldOffset>::Relaxed_CompareAndSwap(HeapObject host,
+                                                              T old, T value) {
+  Tagged_t old_value = full_to_tagged(old.ptr());
+  Tagged_t new_value = full_to_tagged(value.ptr());
+  Tagged_t result = AsAtomicTagged::Relaxed_CompareAndSwap(
+      location(host), old_value, new_value);
+  return result;
+}
+
 }  // namespace internal
 }  // namespace v8
 
