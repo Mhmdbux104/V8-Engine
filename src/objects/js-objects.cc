@@ -1085,10 +1085,15 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
 
-  if (it->IsElement(*holder)) {
-    result = args.CallIndexedGetter(interceptor, it->array_index());
-  } else {
-    result = args.CallNamedGetter(interceptor, it->name());
+  {
+    // base::Optional<DisallowJavascriptExecution> maybe_no_js;
+    // if (interceptor->has_no_side_effect()) maybe_no_js.emplace(isolate);
+
+    if (it->IsElement(*holder)) {
+      result = args.CallIndexedGetter(interceptor, it->array_index());
+    } else {
+      result = args.CallNamedGetter(interceptor, it->name());
+    }
   }
 
   RETURN_EXCEPTION_IF_SCHEDULED_EXCEPTION(isolate, Object);
@@ -1099,7 +1104,9 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
 }
 
 Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor) {
+    LookupIterator* it, Handle<InterceptorInfo> interceptor,
+    bool* has_side_effects) {
+  *has_side_effects = false;
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing
   // callbacks or interceptor calls.
@@ -1117,27 +1124,35 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
-  if (!interceptor->query().IsUndefined(isolate)) {
-    Handle<Object> result;
-    if (it->IsElement(*holder)) {
-      result = args.CallIndexedQuery(interceptor, it->array_index());
-    } else {
-      result = args.CallNamedQuery(interceptor, it->name());
+
+  {
+    // base::Optional<DisallowJavascriptExecution> maybe_no_js;
+    // if (interceptor->has_no_side_effect()) maybe_no_js.emplace(isolate);
+
+    if (!interceptor->query().IsUndefined(isolate)) {
+      Handle<Object> result;
+      if (it->IsElement(*holder)) {
+        result = args.CallIndexedQuery(interceptor, it->array_index());
+      } else {
+        result = args.CallNamedQuery(interceptor, it->name());
+      }
+      *has_side_effects = !interceptor->has_no_side_effect();
+      if (!result.is_null()) {
+        int32_t value;
+        CHECK(result->ToInt32(&value));
+        return Just(static_cast<PropertyAttributes>(value));
+      }
+    } else if (!interceptor->getter().IsUndefined(isolate)) {
+      // TODO(verwaest): Use GetPropertyWithInterceptor?
+      Handle<Object> result;
+      if (it->IsElement(*holder)) {
+        result = args.CallIndexedGetter(interceptor, it->array_index());
+      } else {
+        result = args.CallNamedGetter(interceptor, it->name());
+      }
+      *has_side_effects = !interceptor->has_no_side_effect();
+      if (!result.is_null()) return Just(DONT_ENUM);
     }
-    if (!result.is_null()) {
-      int32_t value;
-      CHECK(result->ToInt32(&value));
-      return Just(static_cast<PropertyAttributes>(value));
-    }
-  } else if (!interceptor->getter().IsUndefined(isolate)) {
-    // TODO(verwaest): Use GetPropertyWithInterceptor?
-    Handle<Object> result;
-    if (it->IsElement(*holder)) {
-      result = args.CallIndexedGetter(interceptor, it->array_index());
-    } else {
-      result = args.CallNamedGetter(interceptor, it->name());
-    }
-    if (!result.is_null()) return Just(DONT_ENUM);
   }
 
   RETURN_VALUE_IF_SCHEDULED_EXCEPTION(isolate, Nothing<PropertyAttributes>());
@@ -2393,8 +2408,10 @@ Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithFailedAccessCheck(
       if (result.IsJust() && result.FromJust() != ABSENT) return result;
     }
   } else {
+    bool has_side_effects;
     Maybe<PropertyAttributes> result =
-        GetPropertyAttributesWithInterceptorInternal(it, interceptor);
+        GetPropertyAttributesWithInterceptorInternal(it, interceptor,
+                                                     &has_side_effects);
     if (isolate->has_pending_exception()) return Nothing<PropertyAttributes>();
     if (result.FromMaybe(ABSENT) != ABSENT) return result;
   }
@@ -3393,7 +3410,15 @@ MaybeHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
 
 Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
     LookupIterator* it) {
-  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor());
+  bool has_side_effects;
+  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor(),
+                                                      &has_side_effects);
+}
+
+Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
+    LookupIterator* it, bool* has_side_effects) {
+  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor(),
+                                                      has_side_effects);
 }
 
 void JSObject::NormalizeProperties(Isolate* isolate, Handle<JSObject> object,
