@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65591c4d_31675f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-07T12:32:31Z",
+      "side": 1,
+      "message": "LGTM src/torque. Also a question in builtins.h.\nThx for doing this big cleanup!",
+      "revId": "ec6dee6bad91ec9dc72d257591b712abb41c7516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b64a16_b740f6f6",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-07T12:32:31Z",
+      "side": 1,
+      "message": "Will the next CL eliminate the int index accessors, so we are consistent with Builtin as the type in all usages?",
+      "revId": "ec6dee6bad91ec9dc72d257591b712abb41c7516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
