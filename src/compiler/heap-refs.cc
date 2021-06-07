@@ -529,13 +529,89 @@ base::Optional<ObjectRef> GetOwnElementFromHeap(JSHeapBroker* broker,
   return base::nullopt;
 }
 
-ObjectRef GetOwnFastDataPropertyFromHeap(JSHeapBroker* broker,
-                                         Handle<JSObject> receiver,
-                                         Representation representation,
-                                         FieldIndex field_index) {
+ObjectRef GetOwnFastDataPropertyFromHeapMainThread(
+    JSHeapBroker* broker, Handle<JSObject> receiver,
+    Representation representation, FieldIndex field_index) {
+  CHECK(broker->IsMainThread());
+  // Note that FastPropertyAt will create a wrapper object for HeapNumbers.
   Handle<Object> constant =
       JSObject::FastPropertyAt(receiver, representation, field_index);
   return MakeRef(broker, constant);
+}
+
+class OOBChecker {
+ public:
+  OOBChecker(JSHeapBroker* broker, JSObjectRef object,
+             Representation representation, FieldIndex field_index)
+      : broker_(broker),
+        object_(object),
+        representation_(representation),
+        field_index_(field_index) {}
+
+  base::Optional<ObjectRef> Check() const {
+    DisallowGarbageCollection no_gc;
+
+    // We know the map we expect.
+    Map map = object_.object()->map(kAcquireLoad);
+    if (*object_.map().object() != map) {
+      TRACE_BROKER_MISSING(broker_, "Map changed for " << object_);
+      return {};
+    }
+
+    // Read the value at offset, but don't inspect it yet.
+    Object constant;
+    if (field_index_.is_inobject()) {
+      constant =
+          object_.object()->RawFastPropertyAt(field_index_, kRelaxedLoad);
+    } else {
+      // we need to load the property backing store.
+      PropertyArray properties = object_.object()->property_array();
+      if (!TryMakeRef(broker_, Object::cast(properties)).has_value()) {
+        TRACE_BROKER_MISSING(
+            broker_, "Backing store for " << object_ << " is unsafe to read");
+        return {};
+      }
+      const int index = field_index_.outobject_array_index();
+      if (index >= properties.length()) {
+        TRACE_BROKER_MISSING(
+            broker_, "Backing store for "
+                         << object_ << " doesn't contain index " << index);
+        return {};
+      }
+      constant = properties.get(index);
+    }
+    // Re-read the map.
+    Map map_reread = object_.object()->map(kAcquireLoad);
+    if (map_reread != map) {
+      TRACE_BROKER_MISSING(
+          broker_, "Constant field in " << object_ << " is unsafe to read");
+      return {};
+    }
+    // {constant} can safely be interpreted. It first needs to pass the gc
+    // predicate.
+    base::Optional<ObjectRef> value = TryMakeRef(broker_, constant);
+    if (!value.has_value() || (representation_.IsSmi() && !value->IsSmi()) ||
+        (representation_.IsDouble() && !value->IsHeapNumber())) {
+      TRACE_BROKER_MISSING(
+          broker_, "Mismatch between representation and value in " << object_);
+      return {};
+    }
+
+    return value;
+  }
+
+ private:
+  JSHeapBroker* const broker_;
+  JSObjectRef const object_;
+  Representation const representation_;
+  FieldIndex const field_index_;
+};
+
+base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
+    JSHeapBroker* broker, JSObjectRef receiver, Representation representation,
+    FieldIndex field_index) {
+  OOBChecker checker(broker, receiver, representation, field_index);
+  return checker.Check();
 }
 
 ObjectRef GetOwnDictionaryPropertyFromHeap(JSHeapBroker* broker,
@@ -581,7 +657,7 @@ ObjectData* JSObjectData::GetOwnFastDataProperty(JSHeapBroker* broker,
     return nullptr;
   }
 
-  ObjectRef property = GetOwnFastDataPropertyFromHeap(
+  ObjectRef property = GetOwnFastDataPropertyFromHeapMainThread(
       broker, Handle<JSObject>::cast(object()), representation, field_index);
   ObjectData* result(property.data());
   own_properties_.insert(std::make_pair(field_index.property_index(), result));
@@ -3944,9 +4020,8 @@ base::Optional<ObjectRef> JSObjectRef::GetOwnFastDataProperty(
     Representation field_representation, FieldIndex index,
     SerializationPolicy policy) const {
   if (data_->should_access_heap()) {
-    return GetOwnFastDataPropertyFromHeap(broker(),
-                                          Handle<JSObject>::cast(object()),
-                                          field_representation, index);
+    return GetOwnFastDataPropertyFromHeap(broker(), *this, field_representation,
+                                          index);
   }
   ObjectData* property = data()->AsJSObject()->GetOwnFastDataProperty(
       broker(), field_representation, index, policy);
