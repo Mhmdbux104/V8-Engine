@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be49274_544b6562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-07T10:19:26Z",
+      "side": 1,
+      "message": "PTAL. Interesting points:\n\n- the boilerplate migration lock prevents concurrent migration\n- afaict we don\u0027t need addtl dependencies, neither for the boilerplate map (works as before, we create the object either fully in the old or new shape); nor for the individual constant values (the values are guaranteed constant for boilerplates % migrations).",
+      "revId": "6e553384a5cfdde164e16a27dfa00dbccd0a549c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
