@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1b0b2c_13a235f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-07T16:38:11Z",
+      "side": 1,
+      "message": "Thank you!\n\nThe CL looks good as is. I posted one more question on the design doc.",
+      "revId": "d6d84e3cd65f8b3192f049222486feae596cd63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
