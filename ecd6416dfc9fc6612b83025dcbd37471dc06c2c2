@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4009dd_c7e9227b",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T15:05:07Z",
+      "side": 1,
+      "message": "I think this is unused by now!\nGood catch.",
+      "parentUuid": "4518d6ff_aac20b98",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dc53e07_f4b62a72",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce045a47_3f055802",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T15:05:07Z",
+      "side": 1,
+      "message": "It\u0027s used for defining the subclasses custom elements:\n- timeline-track-map\n- timeline-track-tick\n\nWhich both use the timeline-track.html template (which would give them the same wrong name)",
+      "parentUuid": "2dc53e07_f4b62a72",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fdfb708_e72e2517",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-07T13:57:08Z",
       "side": 1,
       "message": "nit: i, j, k in this nested loops is not that easy to read. Can you maybe come up with more expressive names?",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87d8028_cf3ae14d",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T15:05:07Z",
+      "side": 1,
+      "message": "lazy me, yess 😊\nI left the innermost with k, as it\u0027s compact enough there.",
+      "parentUuid": "6fdfb708_e72e2517",
       "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
