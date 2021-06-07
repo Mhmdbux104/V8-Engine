@@ -5213,6 +5213,17 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
   if (old_generation_space_available > NewSpaceCapacity() &&
       (!global_memory_available ||
        global_memory_available > NewSpaceCapacity())) {
+    if (local_embedder_heap_tracer()->InUse() &&
+        !old_generation_size_configured_ && gc_count_ == 0) {
+      // At this point the embedder memory is above the activation threshold.
+      // No GC happened so far and it's thus unlikely to get a configured heap
+      // any time soon. Start a memory reducer in this case which will wait
+      // until the allocation rate is low to trigger garbage collection.
+      MemoryReducer::Event event;
+      event.type = MemoryReducer::kPossibleGarbage;
+      event.time_ms = MonotonicallyIncreasingTimeInMs();
+      memory_reducer()->NotifyPossibleGarbage(event);
+    }
     return IncrementalMarkingLimit::kNoLimit;
   }
   if (ShouldOptimizeForMemoryUsage()) {
