@@ -1099,7 +1099,9 @@ MaybeHandle<Object> GetPropertyWithInterceptorInternal(
 }
 
 Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
-    LookupIterator* it, Handle<InterceptorInfo> interceptor) {
+    LookupIterator* it, Handle<InterceptorInfo> interceptor,
+    bool* has_side_effects) {
+  *has_side_effects = false;
   Isolate* isolate = it->isolate();
   // Make sure that the top context does not change when doing
   // callbacks or interceptor calls.
@@ -1117,6 +1119,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
   }
   PropertyCallbackArguments args(isolate, interceptor->data(), *receiver,
                                  *holder, Just(kDontThrow));
+
   if (!interceptor->query().IsUndefined(isolate)) {
     Handle<Object> result;
     if (it->IsElement(*holder)) {
@@ -1124,6 +1127,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
     } else {
       result = args.CallNamedQuery(interceptor, it->name());
     }
+    *has_side_effects = true;
     if (!result.is_null()) {
       int32_t value;
       CHECK(result->ToInt32(&value));
@@ -1137,6 +1141,7 @@ Maybe<PropertyAttributes> GetPropertyAttributesWithInterceptorInternal(
     } else {
       result = args.CallNamedGetter(interceptor, it->name());
     }
+    *has_side_effects = true;
     if (!result.is_null()) return Just(DONT_ENUM);
   }
 
@@ -2393,8 +2398,10 @@ Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithFailedAccessCheck(
       if (result.IsJust() && result.FromJust() != ABSENT) return result;
     }
   } else {
+    bool has_side_effects;
     Maybe<PropertyAttributes> result =
-        GetPropertyAttributesWithInterceptorInternal(it, interceptor);
+        GetPropertyAttributesWithInterceptorInternal(it, interceptor,
+                                                     &has_side_effects);
     if (isolate->has_pending_exception()) return Nothing<PropertyAttributes>();
     if (result.FromMaybe(ABSENT) != ABSENT) return result;
   }
@@ -3393,7 +3400,15 @@ MaybeHandle<Object> JSObject::DefinePropertyOrElementIgnoreAttributes(
 
 Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
     LookupIterator* it) {
-  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor());
+  bool has_side_effects;
+  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor(),
+                                                      &has_side_effects);
+}
+
+Maybe<PropertyAttributes> JSObject::GetPropertyAttributesWithInterceptor(
+    LookupIterator* it, bool* has_side_effects) {
+  return GetPropertyAttributesWithInterceptorInternal(it, it->GetInterceptor(),
+                                                      has_side_effects);
 }
 
 void JSObject::NormalizeProperties(Isolate* isolate, Handle<JSObject> object,

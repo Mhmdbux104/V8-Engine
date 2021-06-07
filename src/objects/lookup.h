@@ -90,6 +90,11 @@ class V8_EXPORT_PRIVATE LookupIterator final {
     IsElement() ? RestartInternal<true>(state) : RestartInternal<false>(state);
   }
 
+  void RestartAsOwnLookup() {
+    configuration_ = OWN;
+    return Restart();
+  }
+
   Isolate* isolate() const { return isolate_; }
   State state() const { return state_; }
 
@@ -275,7 +280,7 @@ class V8_EXPORT_PRIVATE LookupIterator final {
 
   // If configuration_ becomes mutable, update
   // HolderIsReceiverOrHiddenPrototype.
-  const Configuration configuration_;
+  Configuration configuration_;
   State state_ = NOT_FOUND;
   bool has_property_ = false;
   InterceptorState interceptor_state_ = InterceptorState::kUninitialized;
