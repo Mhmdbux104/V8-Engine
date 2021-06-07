@@ -140,6 +140,24 @@
       "parentUuid": "fa28c9c8_cb1c5461",
       "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94207005_23b88dbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T13:45:04Z",
+      "side": 1,
+      "message": "I worry this is a timing issue, and you might not be able to repro unless your system is under load or similar. Consider replacing the loop with calls to %PrepareFunctionForOptimization and %OptimizeFunctionOnNextCall",
+      "parentUuid": "8d323fc5_98619729",
+      "revId": "34e6995ad8782f120ce66820ce94bf95b04f2d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
