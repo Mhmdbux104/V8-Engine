@@ -16,6 +16,57 @@
       "message": "PTAL (sorry for the large change).\n\nMost of timeline-track.mjs moved to timeline-track-base.mjs but it\u0027s not recognized as such :/",
       "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4518d6ff_aac20b98",
+        "filename": "tools/profile.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T13:57:08Z",
+      "side": 1,
+      "message": "nit: The logic here seems to be equivalent to TickLogEntry.extractType. Can you call this function here instead of duplicating the logic?",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc53e07_f4b62a72",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T13:57:08Z",
+      "side": 1,
+      "message": "Is this a leftover or preparation for a future update?\nI didn\u0027t see any use for this change in this CL.",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fdfb708_e72e2517",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T13:57:08Z",
+      "side": 1,
+      "message": "nit: i, j, k in this nested loops is not that easy to read. Can you maybe come up with more expressive names?",
+      "revId": "ecd6416dfc9fc6612b83025dcbd37471dc06c2c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
