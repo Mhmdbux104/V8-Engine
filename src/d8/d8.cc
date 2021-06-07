@@ -4531,21 +4531,29 @@ bool ProcessMessages(
     i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
     i::SaveAndSwitchContext saved_context(i_isolate, i::Context());
     SealHandleScope shs(isolate);
-    while (v8::platform::PumpMessageLoop(g_default_platform, isolate,
-                                         behavior())) {
-      MicrotasksScope::PerformCheckpoint(isolate);
+    // Now execute foreground tasks and microtasks (which can spawn more
+    // foreground tasks) in a loop. In predictable mode (where we have no
+    // threads), also run background tasks.
+    // Exit if two times in a row we did not execute any foreground tasks (i.e.
+    // the microtasks also did not spawn new work).
+    bool last_resort = false;
+    while (true) {
+      bool ran_foreground_task = v8::platform::PumpMessageLoop(
+          g_default_platform, isolate, behavior());
+      // In predictable mode we push all background tasks into the foreground
+      // task queue of the {kProcessGlobalPredictablePlatformWorkerTaskQueue}
+      // isolate. We execute the tasks interleaved with foreground tasks here,
+      // but in a deterministic order.
+      bool ran_background_task =
+          i::FLAG_verify_predictable &&
+          v8::platform::PumpMessageLoop(
+              g_default_platform,
+              kProcessGlobalPredictablePlatformWorkerTaskQueue,
+              platform::MessageLoopBehavior::kDoNotWait);
+      if (!ran_foreground_task && !ran_background_task && last_resort) break;
+      last_resort = !ran_foreground_task && !ran_background_task;
 
-      if (i::FLAG_verify_predictable) {
-        // In predictable mode we push all background tasks into the foreground
-        // task queue of the {kProcessGlobalPredictablePlatformWorkerTaskQueue}
-        // isolate. We execute the tasks after one foreground task has been
-        // executed.
-        while (v8::platform::PumpMessageLoop(
-            g_default_platform,
-            kProcessGlobalPredictablePlatformWorkerTaskQueue,
-            platform::MessageLoopBehavior::kDoNotWait)) {
-        }
-      }
+      MicrotasksScope::PerformCheckpoint(isolate);
     }
     if (g_default_platform->IdleTasksEnabled(isolate)) {
       v8::platform::RunIdleTasks(g_default_platform, isolate,
@@ -4558,7 +4566,6 @@ bool ProcessMessages(
 
     if (!ran_set_timeout) return true;
   }
-  return true;
 }
 }  // anonymous namespace
 
