@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45618c65_7aee6dca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T08:47:11Z",
+      "side": 1,
+      "message": "This does not require infra LGTM any more, because it just adds back all transitive implications, such that we can remove them iteratively in follow-up CLs.\n\nWill land this once the two previous fixes have landed and baked for some time.",
+      "revId": "c1e33f902c60724607909dbb63fc4941e225664a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
