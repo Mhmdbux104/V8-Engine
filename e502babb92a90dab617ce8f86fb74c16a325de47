@@ -33,6 +33,46 @@
       "message": "LGTM to RISC-V part.\nThanks!",
       "revId": "e502babb92a90dab617ce8f86fb74c16a325de47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "153e454b_7434bd6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T09:20:22Z",
+      "side": 1,
+      "message": "This looks great! One nit, otherwise lgtm",
+      "revId": "e502babb92a90dab617ce8f86fb74c16a325de47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf9217c6_e7bc3bba",
+        "filename": "src/baseline/arm/baseline-assembler-arm-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T09:20:22Z",
+      "side": 1,
+      "message": "should just be able to DCHECK this I think.",
+      "range": {
+        "startLine": 396,
+        "startChar": 26,
+        "endLine": 396,
+        "endChar": 42
+      },
+      "revId": "e502babb92a90dab617ce8f86fb74c16a325de47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
