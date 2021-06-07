@@ -946,35 +946,54 @@ class Binary {
   }
 
   emit_init_expr(expr) {
-    switch (expr.kind) {
-      case kExprGlobalGet:
-        this.emit_u8(kExprGlobalGet);
-        this.emit_u32v(expr.value);
-        break;
-      case kExprI32Const:
-        this.emit_bytes(wasmI32Const(expr.value));
-        break;
-      case kExprI64Const:
-        this.emit_bytes(wasmI64Const(expr.value));
-        break;
-      case kExprF32Const:
-        this.emit_bytes(wasmF32Const(expr.value));
-        break;
-      case kExprF64Const:
-        this.emit_bytes(wasmF64Const(expr.value));
-        break;
-      case kSimdPrefix:
-        this.emit_bytes(wasmS128Const(expr.value));
-        break;
-      case kExprRefFunc:
-        this.emit_u8(kExprRefFunc);
-        this.emit_u32v(expr.value);
-        break;
-      case kExprRefNull:
-        this.emit_u8(kExprRefNull);
-        this.emit_u32v(expr.value);
-        break;
+    function rec(expr) {
+      switch (expr.kind) {
+        case kExprGlobalGet:
+          this.emit_u8(kExprGlobalGet);
+          this.emit_u32v(expr.value);
+          break;
+        case kExprI32Const:
+          this.emit_bytes(wasmI32Const(expr.value));
+          break;
+        case kExprI64Const:
+          this.emit_bytes(wasmI64Const(expr.value));
+          break;
+        case kExprF32Const:
+          this.emit_bytes(wasmF32Const(expr.value));
+          break;
+        case kExprF64Const:
+          this.emit_bytes(wasmF64Const(expr.value));
+          break;
+        case kSimdPrefix:
+          this.emit_bytes(wasmS128Const(expr.value));
+          break;
+        case kExprRefFunc:
+          this.emit_u8(kExprRefFunc);
+          this.emit_u32v(expr.value);
+          break;
+        case kExprRefNull:
+          this.emit_u8(kExprRefNull);
+          this.emit_u32v(expr.value);
+          break;
+        case kExprStructNewWithRtt:
+          for (let operand of expr.operands) rec.call(this, operand);
+          this.emit_u8(kGCPrefix);
+          this.emit_u8(kExprStructNewWithRtt);
+          this.emit_u32v(expr.value);
+          break;
+        case kExprRttCanon:
+          this.emit_u8(kGCPrefix);
+          this.emit_u8(kExprRttCanon);
+          this.emit_u32v(expr.value);
+          break;
+        case kExprRttSub:
+          rec.call(this, expr.parent);
+          this.emit_u8(kGcPrefix);
+          this.emit_u8(kExprRttSub);
+          this.emit_u32v(expr.value);
+      }
     }
+    rec.call(this, expr);
     this.emit_u8(kExprEnd);  // end of init expression
   }
 
@@ -1099,6 +1118,15 @@ class WasmInitExpr {
   static RefNull(type) {
     return {kind: kExprRefNull, value: type};
   }
+  static StructNewWithRtt(type, args) {
+    return {kind: kExprStructNewWithRtt, value: type, operands: args};
+  }
+  static RttCanon(type) {
+    return {kind: kExprRttCanon, value: type};
+  }
+  static RttSub(type, parent) {
+    return {kind: kExprRttSub, value: type, parent: parent};
+  }
 
   static defaultFor(type) {
     switch (type) {
@@ -1113,6 +1141,9 @@ class WasmInitExpr {
       case kWasmS128:
         return this.S128Const(new Array(16).fill(0));
       default:
+        if ((typeof type) != 'number' && type.opcode != kWasmOptRef) {
+          throw new Error("Non-defaultable type");
+        }
         let heap_type = (typeof type) == 'number' ? type : type.index;
         return this.RefNull(heap_type);
     }
