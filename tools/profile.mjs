@@ -163,6 +163,15 @@ class Tick {
     this.time = time_ns;
     this.state = vmState;
     this.stack = processedStack;
+    this.type = "idle";
+    if (processedStack.length > 0) {
+      const topOfStack = processedStack[processedStack.length - 1];
+      if (topOfStack?.state) {
+        this.type = Profile.getKindFromState(topOfStack.state);
+      } else {
+        this.type = "native";
+      }
+    }
   }
 }
 
@@ -177,7 +186,6 @@ export class Profile {
   topDownTree_ = new CallTree();
   bottomUpTree_ = new CallTree();
   c_entries_ = {};
-  ticks_ = [];
   scripts_ = [];
   urlToScript_ = new Map();
 
@@ -490,7 +498,7 @@ export class Profile {
     this.bottomUpTree_.addPath(nameStack);
     nameStack.reverse();
     this.topDownTree_.addPath(nameStack);
-    this.ticks_.push(new Tick(time_ns, vmState, entryStack));
+    return entryStack;
   }
 
   /**
@@ -647,7 +655,6 @@ export class Profile {
 
   getCEntryProfile() {
     const result = [new CEntryNode("TOTAL", 0)];
-    let total_ticks = 0;
     for (let f in this.c_entries_) {
       const ticks = this.c_entries_[f];
       total_ticks += ticks;
