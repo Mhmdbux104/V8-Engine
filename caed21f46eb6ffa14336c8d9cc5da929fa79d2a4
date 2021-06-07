@@ -50,6 +50,24 @@
       "message": "I\u0027m wondering why you put this DCHECK here. Shouldn\u0027t the DCHECK already be at the entrance of the function? `behavior` already gets used in line 4534.",
       "revId": "caed21f46eb6ffa14336c8d9cc5da929fa79d2a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "204a9267_f1cf4104",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4543,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T08:12:55Z",
+      "side": 1,
+      "message": "Ack, this DCHECK does not make much sense here. Just putting it at the beginning of the function also does not help much, as we actually want to check that we *never* block in predictable mode. But even wrapping the {behavior} function to make that check on every call is wrong, as we also call this function if there are tasks to be executed, so we would not block even though kWaitForWork is returned.\n\nI just removed it now.",
+      "parentUuid": "3ff9010d_b5dba73c",
+      "revId": "caed21f46eb6ffa14336c8d9cc5da929fa79d2a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
