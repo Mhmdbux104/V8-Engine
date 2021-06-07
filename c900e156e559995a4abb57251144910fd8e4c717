@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802819c0_6f831741",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-07T18:07:22Z",
+      "side": 1,
+      "message": "(Brain dump follows)\n\nWhat you want is that the relaxed load (L565) is not reordered below this map load.\n\nFor acquire load \"... no reads or writes in the current thread can be reordered before this load\" (copy from cppreference). That\u0027s the wrong direction, as you want to prevent them from being reordered after the load.\n\nUnfortunately, C++ doesn\u0027t know something like a \"release load\". The workaround is a manual fence with\n  std::atomic_thread_fence(std::memory_order_release);\n  \nSince TSAN doesn\u0027t know about fence. This would need to be emulated with a dummy write for TSAN, similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/memory-chunk.cc;l\u003d33",
+      "range": {
+        "startLine": 584,
+        "startChar": 43,
+        "endLine": 584,
+        "endChar": 55
+      },
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
