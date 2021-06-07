@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f05b51_14c894f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-07T14:05:17Z",
+      "side": 1,
+      "message": "Me too! At first I was dreading how many places I would have to change. The benefit of having a good interface :)",
+      "parentUuid": "f58c897b_0cb033a2",
+      "revId": "a74b959e61d3848e3cdb3f2feb3932e7361d1e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdae0a64_8ea8cd66",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-07T13:00:27Z",
       "side": 1,
       "message": "I guess this could be SharedStringAccessGuardIfNeeded(isolate)?",
+      "range": {
+        "startLine": 624,
+        "startChar": 24,
+        "endLine": 624,
+        "endChar": 68
+      },
+      "revId": "a74b959e61d3848e3cdb3f2feb3932e7361d1e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d295c306_78ff6971",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-07T14:05:17Z",
+      "side": 1,
+      "message": "It could, looks cleaner and removes the need for the DCHECK. Done!",
+      "parentUuid": "fdae0a64_8ea8cd66",
       "range": {
         "startLine": 624,
         "startChar": 24,
