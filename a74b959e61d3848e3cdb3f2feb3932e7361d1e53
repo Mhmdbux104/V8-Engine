@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58c897b_0cb033a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T13:00:27Z",
+      "side": 1,
+      "message": "nice fix, thanks. I\u0027m impressed how this doesn\u0027t leak out of string.*",
+      "revId": "a74b959e61d3848e3cdb3f2feb3932e7361d1e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdae0a64_8ea8cd66",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T13:00:27Z",
+      "side": 1,
+      "message": "I guess this could be SharedStringAccessGuardIfNeeded(isolate)?",
+      "range": {
+        "startLine": 624,
+        "startChar": 24,
+        "endLine": 624,
+        "endChar": 68
+      },
+      "revId": "a74b959e61d3848e3cdb3f2feb3932e7361d1e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
