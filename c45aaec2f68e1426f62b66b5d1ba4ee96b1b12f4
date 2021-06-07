@@ -16,6 +16,86 @@
       "message": "PTAL again.. As discussed offline, validation now uses a helper method on JSObjectRef that doesn\u0027t create any new Refs. As you can see, it\u0027s pretty awkward - if we run into any similar cases in the future IMO we should make Ref construction during dep validation possible.",
       "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f626600e_06625086",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3894,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:17:17Z",
+      "side": 1,
+      "message": "We need the elements kind from (this), not that from the backing store.",
+      "range": {
+        "startLine": 3894,
+        "startChar": 32,
+        "endLine": 3894,
+        "endChar": 66
+      },
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6c9138_78f45d3f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:17:17Z",
+      "side": 1,
+      "message": "In similar cases we\u0027ve called the helper ...FromHeap (here: GetOwnConstantElementFromHeap).",
+      "range": {
+        "startLine": 328,
+        "startChar": 25,
+        "endLine": 328,
+        "endChar": 60
+      },
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6feaba_6daef5de",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:17:17Z",
+      "side": 1,
+      "message": "Nit: remove return here too (like above)",
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d30963_68b8d0b8",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1375,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:17:17Z",
+      "side": 1,
+      "message": "I think the comment of TryGetOwnConstantElement in lookup.h needs an update, it still talks about consistent inputs.",
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
