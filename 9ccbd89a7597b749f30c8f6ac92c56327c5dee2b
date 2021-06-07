@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71066bd0_89c259ad",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:57:39Z",
+      "side": 1,
+      "message": "Nit: either all const or none. I think I needed copy assignment operators for CompilationDependency at some point, that\u0027s why I didn\u0027t make any const.",
+      "range": {
+        "startLine": 499,
+        "startChar": 2,
+        "endLine": 499,
+        "endChar": 7
+      },
+      "revId": "9ccbd89a7597b749f30c8f6ac92c56327c5dee2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

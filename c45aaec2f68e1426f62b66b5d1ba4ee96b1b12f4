@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e5715c7_396f52cc",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:57:39Z",
+      "side": 1,
+      "message": "We can make it simpler by reading length atomically in either case and moving that code inside the helper.",
+      "parentUuid": "2dfe7571_90c960ee",
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f626600e_06625086",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 7
