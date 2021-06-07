@@ -32,45 +32,6 @@ namespace v8 {
 namespace internal {
 namespace wasm {
 
-using base::ReadLittleEndianValue;
-using base::WriteLittleEndianValue;
-
-uint32_t EvalUint32InitExpr(Handle<WasmInstanceObject> instance,
-                            const WasmInitExpr& expr) {
-  switch (expr.kind()) {
-    case WasmInitExpr::kI32Const:
-      return expr.immediate().i32_const;
-    case WasmInitExpr::kGlobalGet: {
-      const auto& global = instance->module()->globals[expr.immediate().index];
-      DCHECK_EQ(kWasmI32, global.type);
-      auto raw_addr = reinterpret_cast<Address>(
-                          instance->untagged_globals_buffer().backing_store()) +
-                      global.offset;
-      return ReadLittleEndianValue<uint32_t>(raw_addr);
-    }
-    default:
-      UNREACHABLE();
-  }
-}
-
-uint64_t EvalUint64InitExpr(Handle<WasmInstanceObject> instance,
-                            const WasmInitExpr& expr) {
-  switch (expr.kind()) {
-    case WasmInitExpr::kI64Const:
-      return expr.immediate().i64_const;
-    case WasmInitExpr::kGlobalGet: {
-      const auto& global = instance->module()->globals[expr.immediate().index];
-      DCHECK_EQ(kWasmI64, global.type);
-      auto raw_addr = reinterpret_cast<Address>(
-                          instance->untagged_globals_buffer().backing_store()) +
-                      global.offset;
-      return ReadLittleEndianValue<uint64_t>(raw_addr);
-    }
-    default:
-      UNREACHABLE();
-  }
-}
-
 namespace {
 
 byte* raw_buffer_ptr(MaybeHandle<JSArrayBuffer> buffer, int offset) {
@@ -364,12 +325,11 @@ class InstanceBuilder {
   // Load data segments into the memory.
   void LoadDataSegments(Handle<WasmInstanceObject> instance);
 
-  void WriteGlobalValue(const WasmGlobal& global, double value);
-  void WriteGlobalValue(const WasmGlobal& global, int64_t num);
-  void WriteGlobalValue(const WasmGlobal& global,
-                        Handle<WasmGlobalObject> value);
+  void WriteGlobalValue(const WasmGlobal& global, WasmValue value);
 
-  void WriteGlobalExternRef(const WasmGlobal& global, Handle<Object> value);
+  WasmValue DoubleToValue(double num, ValueType type);
+
+  WasmValue GlobalObjectToValue(Handle<WasmGlobalObject> value);
 
   void SanitizeImports();
 
@@ -908,14 +868,16 @@ void InstanceBuilder::LoadDataSegments(Handle<WasmInstanceObject> instance) {
 
     size_t dest_offset;
     if (module_->is_memory64) {
-      uint64_t dest_offset_64 = EvalUint64InitExpr(instance, segment.dest_addr);
+      uint64_t dest_offset_64 = static_cast<uint64_t>(
+          EvaluateInitExpression(segment.dest_addr, instance).to_i64());
       // Clamp to {std::numeric_limits<size_t>::max()}, which is always an
       // invalid offset.
       DCHECK_GT(std::numeric_limits<size_t>::max(), instance->memory_size());
       dest_offset = static_cast<size_t>(std::min(
           dest_offset_64, uint64_t{std::numeric_limits<size_t>::max()}));
     } else {
-      dest_offset = EvalUint32InitExpr(instance, segment.dest_addr);
+      dest_offset = static_cast<uint32_t>(
+          EvaluateInitExpression(segment.dest_addr, instance).to_i32());
     }
 
     if (!base::IsInBounds<size_t>(dest_offset, size, instance->memory_size())) {
@@ -928,82 +890,51 @@ void InstanceBuilder::LoadDataSegments(Handle<WasmInstanceObject> instance) {
   }
 }
 
-void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global, double num) {
-  TRACE("init [globals_start=%p + %u] = %lf, type = %s\n",
-        raw_buffer_ptr(untagged_globals_, 0), global.offset, num,
-        global.type.name().c_str());
-  switch (global.type.kind()) {
+void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
+                                       WasmValue value) {
+  TRACE("init [globals_start=%p + %u] = %s, type = %s\n",
+        raw_buffer_ptr(untagged_globals_, 0), global.offset,
+        value.to_string().c_str(), global.type.name().c_str());
+  if (global.type.is_numeric()) {
+    value.CopyTo(GetRawUntaggedGlobalPtr<byte>(global));
+  } else {
+    tagged_globals_->set(global.offset, *value.to_ref());
+  }
+}
+
+WasmValue InstanceBuilder::DoubleToValue(double num, ValueType type) {
+  switch (type.kind()) {
     case kI32:
-      WriteLittleEndianValue<int32_t>(GetRawUntaggedGlobalPtr<int32_t>(global),
-                                      DoubleToInt32(num));
-      break;
+      return WasmValue(DoubleToInt32(num));
     case kI64:
       // The Wasm-BigInt proposal currently says that i64 globals may
       // only be initialized with BigInts. See:
       // https://github.com/WebAssembly/JS-BigInt-integration/issues/12
       UNREACHABLE();
     case kF32:
-      WriteLittleEndianValue<float>(GetRawUntaggedGlobalPtr<float>(global),
-                                    DoubleToFloat32(num));
-      break;
+      return WasmValue(DoubleToFloat32(num));
     case kF64:
-      WriteLittleEndianValue<double>(GetRawUntaggedGlobalPtr<double>(global),
-                                     num);
-      break;
+      return WasmValue(num);
     default:
       UNREACHABLE();
   }
 }
 
-void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global, int64_t num) {
-  TRACE("init [globals_start=%p + %u] = %" PRId64 ", type = %s\n",
-        raw_buffer_ptr(untagged_globals_, 0), global.offset, num,
-        global.type.name().c_str());
-  DCHECK_EQ(kWasmI64, global.type);
-  WriteLittleEndianValue<int64_t>(GetRawUntaggedGlobalPtr<int64_t>(global),
-                                  num);
-}
-
-void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
-                                       Handle<WasmGlobalObject> value) {
-  TRACE("init [globals_start=%p + %u] = ", raw_buffer_ptr(untagged_globals_, 0),
-        global.offset);
-  switch (global.type.kind()) {
-    case kI32: {
-      int32_t num = value->GetI32();
-      WriteLittleEndianValue<int32_t>(GetRawUntaggedGlobalPtr<int32_t>(global),
-                                      num);
-      TRACE("%d", num);
-      break;
-    }
-    case kI64: {
-      int64_t num = value->GetI64();
-      WriteLittleEndianValue<int64_t>(GetRawUntaggedGlobalPtr<int64_t>(global),
-                                      num);
-      TRACE("%" PRId64, num);
-      break;
-    }
-    case kF32: {
-      float num = value->GetF32();
-      WriteLittleEndianValue<float>(GetRawUntaggedGlobalPtr<float>(global),
-                                    num);
-      TRACE("%f", num);
-      break;
-    }
-    case kF64: {
-      double num = value->GetF64();
-      WriteLittleEndianValue<double>(GetRawUntaggedGlobalPtr<double>(global),
-                                     num);
-      TRACE("%lf", num);
-      break;
-    }
+WasmValue InstanceBuilder::GlobalObjectToValue(Handle<WasmGlobalObject> value) {
+  switch (value->type().kind()) {
+    case kI32:
+      return WasmValue(value->GetI32());
+    case kI64:
+      return WasmValue(value->GetI64());
+    case kF32:
+      return WasmValue(value->GetF32());
+    case kF64:
+      return WasmValue(value->GetF64());
     case kRtt:
     case kRttWithDepth:
     case kRef:
-    case kOptRef: {
-      tagged_globals_->set(global.offset, *value->GetRef());
-      break;
-    }
+    case kOptRef:
+      return WasmValue(value->GetRef(), value->type());
     case kVoid:
     case kS128:
     case kBottom:
@@ -1011,12 +942,6 @@ void InstanceBuilder::WriteGlobalValue(const WasmGlobal& global,
     case kI16:
       UNREACHABLE();
   }
-  TRACE(", type = %s (from WebAssembly.Global)\n", global.type.name().c_str());
-}
-
-void InstanceBuilder::WriteGlobalExternRef(const WasmGlobal& global,
-                                           Handle<Object> value) {
-  tagged_globals_->set(global.offset, *value, UPDATE_WRITE_BARRIER);
 }
 
 void InstanceBuilder::SanitizeImports() {
@@ -1380,7 +1305,7 @@ bool InstanceBuilder::ProcessImportedWasmGlobalObject(
     return true;
   }
 
-  WriteGlobalValue(global, global_object);
+  WriteGlobalValue(global, GlobalObjectToValue(global_object));
   return true;
 }
 
@@ -1449,17 +1374,17 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
       ReportLinkError(error_message, global_index, module_name, import_name);
       return false;
     }
-    WriteGlobalExternRef(global, value);
+    WriteGlobalValue(global, WasmValue(value, global.type));
     return true;
   }
 
   if (value->IsNumber() && global.type != kWasmI64) {
-    WriteGlobalValue(global, value->Number());
+    WriteGlobalValue(global, DoubleToValue(value->Number(), global.type));
     return true;
   }
 
   if (global.type == kWasmI64 && value->IsBigInt()) {
-    WriteGlobalValue(global, BigInt::cast(*value).AsInt64());
+    WriteGlobalValue(global, WasmValue(BigInt::cast(*value).AsInt64()));
     return true;
   }
 
@@ -1638,35 +1563,11 @@ WasmValue InstanceBuilder::EvaluateInitExpression(
     }
     case WasmInitExpr::kGlobalGet: {
       const WasmGlobal& global = module_->globals[init.immediate().index];
-      switch (global.type.kind()) {
-        case kI32:
-          return WasmValue(ReadLittleEndianValue<int32_t>(
-              GetRawUntaggedGlobalPtr<int32_t>(global)));
-        case kI64:
-          return WasmValue(ReadLittleEndianValue<int64_t>(
-              GetRawUntaggedGlobalPtr<int64_t>(global)));
-        case kF32:
-          return WasmValue(ReadLittleEndianValue<float>(
-              GetRawUntaggedGlobalPtr<float>(global)));
-        case kF64:
-          return WasmValue(ReadLittleEndianValue<double>(
-              GetRawUntaggedGlobalPtr<double>(global)));
-        case kS128:
-          return WasmValue(Simd128(GetRawUntaggedGlobalPtr<byte>(global)));
-        case kRef:
-        case kOptRef:
-        case kRtt:
-        case kRttWithDepth: {
-          DCHECK(static_cast<int>(global.offset) < tagged_globals_->length());
-          return WasmValue(
-              handle(tagged_globals_->get(global.offset), isolate_),
-              init.type(module_, enabled_));
-        }
-        case kI8:
-        case kI16:
-        case kBottom:
-        case kVoid:
-          UNREACHABLE();
+      if (global.type.is_numeric()) {
+        return WasmValue(GetRawUntaggedGlobalPtr<byte>(global), global.type);
+      } else {
+        return WasmValue(handle(tagged_globals_->get(global.offset), isolate_),
+                         init.type(module_, enabled_));
       }
     }
     case WasmInitExpr::kStructNewWithRtt: {
@@ -2059,7 +1960,8 @@ void InstanceBuilder::LoadTableSegments(Handle<WasmInstanceObject> instance) {
     if (elem_segment.status != WasmElemSegment::kStatusActive) continue;
 
     uint32_t table_index = elem_segment.table_index;
-    uint32_t dst = EvalUint32InitExpr(instance, elem_segment.offset);
+    uint32_t dst = static_cast<uint32_t>(
+        EvaluateInitExpression(elem_segment.offset, instance).to_i32());
     uint32_t src = 0;
     size_t count = elem_segment.entries.size();
 
