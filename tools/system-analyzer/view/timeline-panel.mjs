@@ -21,10 +21,8 @@ DOM.defineCustomElement(
       }
 
       set nofChunks(count) {
-        const time = this.currentTime
         for (const track of this.timelineTracks) {
           track.nofChunks = count;
-          track.currentTime = time;
         }
       }
 
@@ -42,7 +40,6 @@ DOM.defineCustomElement(
       }
 
       handleTrackScroll(event) {
-        // TODO(zcankara) add forEachTrack  helper method
         for (const track of this.timelineTracks) {
           track.scrollLeft = event.detail;
         }
