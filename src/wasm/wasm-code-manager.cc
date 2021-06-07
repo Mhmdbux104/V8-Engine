@@ -178,14 +178,13 @@ std::unique_ptr<const byte[]> WasmCode::ConcatenateBytes(
   size_t total_size = 0;
   for (auto& vec : vectors) total_size += vec.size();
   // Use default-initialization (== no initialization).
-  std::unique_ptr<byte[]> result{new byte[total_size]};
-  byte* ptr = result.get();
+  byte* ptr = new byte[total_size];
   for (auto& vec : vectors) {
     if (vec.empty()) continue;  // Avoid nullptr in {memcpy}.
     memcpy(ptr, vec.begin(), vec.size());
     ptr += vec.size();
   }
-  return result;
+  return std::unique_ptr<const byte[]>(ptr);
 }
 
 void WasmCode::RegisterTrapHandlerData() {
@@ -837,7 +836,7 @@ void NativeModule::ReserveCodeTableForTesting(uint32_t max_functions) {
   auto new_table = std::make_unique<WasmCode*[]>(max_functions);
   if (module_->num_declared_functions > 0) {
     memcpy(new_table.get(), code_table_.get(),
-           module_->num_declared_functions * sizeof(WasmCode*));
+                 module_->num_declared_functions * sizeof(WasmCode*));
   }
   code_table_ = std::move(new_table);
 
@@ -914,7 +913,8 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
 
   Vector<uint8_t> dst_code_bytes =
       code_allocator_.AllocateForCode(this, instructions.size());
-  memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
+  memcpy(dst_code_bytes.begin(), instructions.begin(),
+               instructions.size());
 
   // Apply the relocation delta by iterating over the RelocInfo.
   intptr_t delta = reinterpret_cast<Address>(dst_code_bytes.begin()) -
@@ -1040,7 +1040,7 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
 
   CODE_SPACE_WRITE_SCOPE
   memcpy(dst_code_bytes.begin(), desc.buffer,
-         static_cast<size_t>(desc.instr_size));
+               static_cast<size_t>(desc.instr_size));
 
   // Apply the relocation delta by iterating over the RelocInfo.
   intptr_t delta = dst_code_bytes.begin() - desc.buffer;
@@ -1186,7 +1186,8 @@ WasmCode* NativeModule::AddDeserializedCode(
   Vector<uint8_t> dst_code_bytes =
       code_allocator_.AllocateForCode(this, instructions.size());
   UpdateCodeSize(dst_code_bytes.size(), tier, kNoDebugging);
-  memcpy(dst_code_bytes.begin(), instructions.begin(), instructions.size());
+  memcpy(dst_code_bytes.begin(), instructions.begin(),
+               instructions.size());
 
   std::unique_ptr<WasmCode> code{new WasmCode{
       this, index, dst_code_bytes, stack_slots, tagged_parameter_slots,
@@ -2079,32 +2080,44 @@ NativeModuleModificationScope::~NativeModuleModificationScope() {
   }
 }
 
+// Disabling these code currently to fix API leaks, wasm module will be removed
+// as a whole later.
+#if !defined(V8_OS_STARBOARD)
 namespace {
 thread_local WasmCodeRefScope* current_code_refs_scope = nullptr;
 }  // namespace
+#endif
 
 WasmCodeRefScope::WasmCodeRefScope()
+#if !defined(V8_OS_STARBOARD)
     : previous_scope_(current_code_refs_scope) {
   current_code_refs_scope = this;
 }
+#else
+    : previous_scope_(nullptr) {}
+#endif
 
 WasmCodeRefScope::~WasmCodeRefScope() {
+#if !defined(V8_OS_STARBOARD)
   DCHECK_EQ(this, current_code_refs_scope);
   current_code_refs_scope = previous_scope_;
   std::vector<WasmCode*> code_ptrs;
   code_ptrs.reserve(code_ptrs_.size());
   code_ptrs.assign(code_ptrs_.begin(), code_ptrs_.end());
   WasmCode::DecrementRefCount(VectorOf(code_ptrs));
+#endif
 }
 
 // static
 void WasmCodeRefScope::AddRef(WasmCode* code) {
+#if !defined(V8_OS_STARBOARD)
   DCHECK_NOT_NULL(code);
   WasmCodeRefScope* current_scope = current_code_refs_scope;
   DCHECK_NOT_NULL(current_scope);
   auto entry = current_scope->code_ptrs_.insert(code);
   // If we added a new entry, increment the ref counter.
   if (entry.second) code->IncRef();
+#endif
 }
 
 const char* GetRuntimeStubName(WasmCode::RuntimeStubId stub_id) {
