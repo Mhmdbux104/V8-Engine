@@ -107,7 +107,7 @@ BasicBlock* BasicBlock::GetCommonDominator(BasicBlock* b1, BasicBlock* b2) {
 void BasicBlock::Print() { StdoutStream{} << *this << "\n"; }
 
 std::ostream& operator<<(std::ostream& os, const BasicBlock& block) {
-  os << "B" << block.id();
+  os << block.id();
 #if DEBUG
   AssemblerDebugInfo info = block.debug_info();
   if (info.name) os << info;
@@ -117,7 +117,7 @@ std::ostream& operator<<(std::ostream& os, const BasicBlock& block) {
   const BasicBlock* current_block = &block;
   while (current_block->PredecessorCount() > 0 && i++ < kMaxDisplayedBlocks) {
     current_block = current_block->predecessors().front();
-    os << " <= B" << current_block->id();
+    os << " <= " << current_block->id();
     info = current_block->debug_info();
     if (info.name) os << info;
   }
@@ -150,7 +150,7 @@ std::ostream& operator<<(std::ostream& os, const BasicBlock::Control& c) {
 }
 
 std::ostream& operator<<(std::ostream& os, const BasicBlock::Id& id) {
-  return os << id.ToSize();
+  return os << "B" << id.ToSize();
 }
 
 Schedule::Schedule(Zone* zone, size_t node_count_hint)
@@ -200,7 +200,7 @@ BasicBlock* Schedule::NewBasicBlock() {
 void Schedule::PlanNode(BasicBlock* block, Node* node) {
   if (FLAG_trace_turbo_scheduler) {
     StdoutStream{} << "Planning #" << node->id() << ":"
-                   << node->op()->mnemonic() << " for future add to B"
+                   << node->op()->mnemonic() << " for future add to "
                    << block->id() << "\n";
   }
   DCHECK_NULL(this->block(node));
@@ -210,7 +210,7 @@ void Schedule::PlanNode(BasicBlock* block, Node* node) {
 void Schedule::AddNode(BasicBlock* block, Node* node) {
   if (FLAG_trace_turbo_scheduler) {
     StdoutStream{} << "Adding #" << node->id() << ":" << node->op()->mnemonic()
-                   << " to B" << block->id() << "\n";
+                   << " to " << block->id() << "\n";
   }
   DCHECK(this->block(node) == nullptr || this->block(node) == block);
   block->AddNode(node);
@@ -460,26 +460,28 @@ void Schedule::SetBlockForNode(BasicBlock* block, Node* node) {
   nodeid_to_block_[node->id()] = block;
 }
 
+std::ostream& operator<<(std::ostream& os, const RpoNumberOrElseId& x) {
+  BasicBlock const* block = x.block;
+  if (block->rpo_number() < 0) {
+    os << block->id();
+  } else {
+    os << "R" << block->rpo_number();
+  }
+  return os;
+}
+
 std::ostream& operator<<(std::ostream& os, const Schedule& s) {
   for (BasicBlock* block :
        ((s.RpoBlockCount() == 0) ? *s.all_blocks() : *s.rpo_order())) {
     if (block == nullptr) continue;
-    if (block->rpo_number() == -1) {
-      os << "--- BLOCK id:" << block->id().ToInt();
-    } else {
-      os << "--- BLOCK B" << block->rpo_number();
-    }
+    os << "--- BLOCK " << RpoNumberOrElseId{block};
     if (block->deferred()) os << " (deferred)";
     if (block->PredecessorCount() != 0) os << " <- ";
     bool comma = false;
     for (BasicBlock const* predecessor : block->predecessors()) {
       if (comma) os << ", ";
       comma = true;
-      if (predecessor->rpo_number() == -1) {
-        os << "id:" << predecessor->id().ToInt();
-      } else {
-        os << "B" << predecessor->rpo_number();
-      }
+      os << RpoNumberOrElseId{predecessor};
     }
     os << " ---\n";
     for (Node* node : *block) {
@@ -502,11 +504,7 @@ std::ostream& operator<<(std::ostream& os, const Schedule& s) {
       for (BasicBlock const* successor : block->successors()) {
         if (comma) os << ", ";
         comma = true;
-        if (successor->rpo_number() == -1) {
-          os << "id:" << successor->id().ToInt();
-        } else {
-          os << "B" << successor->rpo_number();
-        }
+        os << RpoNumberOrElseId{successor};
       }
       os << "\n";
     }
