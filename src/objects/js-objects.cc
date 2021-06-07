@@ -5,6 +5,7 @@
 #include "src/objects/js-objects.h"
 
 #include "src/api/api-arguments-inl.h"
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/date/date.h"
 #include "src/execution/arguments.h"
@@ -4163,15 +4164,25 @@ Handle<Object> JSObject::FastPropertyAt(Handle<JSObject> object,
 // static
 Handle<Object> JSObject::DictionaryPropertyAt(Handle<JSObject> object,
                                               InternalIndex dict_index) {
+  return TryDictionaryPropertyAt(object, dict_index).value();
+}
+
+// static
+base::Optional<Handle<Object>> JSObject::TryDictionaryPropertyAt(
+    Handle<JSObject> object, InternalIndex dict_index) {
   Isolate* isolate = object->GetIsolate();
 
+  base::Optional<Object> maybe_obj;
   if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     SwissNameDictionary dict = object->property_dictionary_swiss();
-    return handle(dict.ValueAt(dict_index), isolate);
+    maybe_obj = dict.TryValueAt(dict_index);
   } else {
     NameDictionary dict = object->property_dictionary();
-    return handle(dict.ValueAt(dict_index), isolate);
+    maybe_obj = dict.TryValueAt(dict_index);
   }
+
+  if (!maybe_obj) return {};
+  return handle(maybe_obj.value(), isolate);
 }
 
 // TODO(cbruni/jkummerow): Consider moving this into elements.cc.
