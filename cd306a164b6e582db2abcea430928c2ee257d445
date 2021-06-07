@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d82b9dc_f36f567e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T13:35:35Z",
+      "side": 1,
+      "message": "Thanks for your feedback Victor!\nThe idea behind not pushing early was that the Push is more expensive than just the move (the move is more cache friendly) and so I only added the store/restore to/from the stack for the paths were we absolutely need to.\nNow that I look at it again, I think for TailCallOptimizedCodeSlot the path where we need the Push/Pop is the most common one so Pushing earlier makes sense.\nIn the IET I think keeping it as is makes sense, since the path were we need to call RecordWrite is not that common. WDYT?",
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2c5918_9f28a404",
