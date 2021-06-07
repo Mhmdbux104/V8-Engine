@@ -51,6 +51,11 @@ class HeapObject : public Object {
   inline bool release_compare_and_swap_map_word(MapWord old_map_word,
                                                 MapWord new_map_word);
 
+  // Compare-and-swaps map word using relaxed memory ordering, returns true if
+  // the map word was actually swapped.
+  inline bool relaxed_compare_and_swap_map_word(MapWord old_map_word,
+                                                MapWord new_map_word);
+
   // Initialize the map immediately after the object is allocated.
   // Do not use this outside Heap.
   inline void set_map_after_allocation(
