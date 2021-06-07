@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f3c71f_9ba76edd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1505282
+      },
+      "writtenOn": "2021-06-07T08:58:16Z",
+      "side": 1,
+      "message": "Thanks for fixing this, Milad! 😊",
+      "revId": "f6a53a4eb4cbe74b664556669f4687d6c642bdb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
