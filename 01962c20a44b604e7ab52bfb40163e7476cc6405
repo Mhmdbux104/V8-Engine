@@ -16,6 +16,23 @@
       "message": "Hi Zhi!\n\nSending to you so you can have a first look. \nWe\u0027ll need to land https://crrev.com/c/2878742 before merging this.",
       "revId": "01962c20a44b604e7ab52bfb40163e7476cc6405",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59fdec96_78383c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-06-07T15:38:34Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to rebase this and resolve any merge conflicts (likely due to the formatting changes), then I can take a look, thanks!",
+      "revId": "01962c20a44b604e7ab52bfb40163e7476cc6405",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
