@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511403f2_89738519",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-07T10:32:22Z",
+      "side": 1,
+      "message": "Resolving to commit.",
+      "parentUuid": "0f34ffbc_af1155f8",
+      "range": {
+        "startLine": 423,
+        "startChar": 27,
+        "endLine": 423,
+        "endChar": 42
+      },
+      "revId": "3c6bc67e90508165d00602154c0af16e423afa67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa926d2d_0396e9f0",
