@@ -7,6 +7,8 @@
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
 (function TestReferenceGlobals() {
+  print(arguments.callee.name);
+
   var exporting_instance = (function() {
     var builder = new WasmModuleBuilder();
 
@@ -105,6 +107,8 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 })();
 
 (function TestStructInitExpr() {
+  print(arguments.callee.name);
+
   var builder = new WasmModuleBuilder();
   var struct_index = builder.addStruct([{type: kWasmI32, mutability: false}]);
   var composite_struct_index = builder.addStruct(
