@@ -16,6 +16,23 @@
       "message": "Sorry, I get it. \"v8:\" prefix is needed in bug id. Very sorry to bother you. Thanks very much!",
       "revId": "211a9c430199a8ddeb80f0e1fa1e436f4a32983e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a0d81b_8f060a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513537
+      },
+      "writtenOn": "2021-06-07T08:30:34Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "211a9c430199a8ddeb80f0e1fa1e436f4a32983e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
