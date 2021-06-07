@@ -4,6 +4,8 @@
 
 #include "src/compiler/scheduler.h"
 
+#include <signal.h>
+
 #include <iomanip>
 
 #include "src/base/iterator.h"
@@ -22,9 +24,16 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
-#define TRACE(...)                                       \
-  do {                                                   \
-    if (FLAG_trace_turbo_scheduler) PrintF(__VA_ARGS__); \
+struct NodeDescription {
+  Node* node;
+};
+std::ostream& operator<<(std::ostream& os, const NodeDescription& block) {
+  return os << "#" << block.node->id() << ":" << block.node->op()->mnemonic();
+}
+
+#define TRACE(...)                                                 \
+  do {                                                             \
+    if (FLAG_trace_turbo_scheduler) StdoutStream{} << __VA_ARGS__; \
   } while (false)
 
 Scheduler::Scheduler(Zone* zone, Graph* graph, Schedule* schedule, Flags flags,
@@ -194,11 +203,9 @@ void Scheduler::IncrementUnscheduledUseCount(Node* node, Node* from) {
   }
 
   ++(GetData(node)->unscheduled_count_);
-  if (FLAG_trace_turbo_scheduler) {
-    TRACE("  Use count of #%d:%s (used by #%d:%s)++ = %d\n", node->id(),
-          node->op()->mnemonic(), from->id(), from->op()->mnemonic(),
-          GetData(node)->unscheduled_count_);
-  }
+  TRACE("  Use count of " << NodeDescription{node} << " (used by "
+                          << NodeDescription{from} << ")++ = "
+                          << GetData(node)->unscheduled_count_ << "\n");
 }
 
 void Scheduler::DecrementUnscheduledUseCount(Node* node, Node* from) {
@@ -214,13 +221,11 @@ void Scheduler::DecrementUnscheduledUseCount(Node* node, Node* from) {
 
   DCHECK_LT(0, GetData(node)->unscheduled_count_);
   --(GetData(node)->unscheduled_count_);
-  if (FLAG_trace_turbo_scheduler) {
-    TRACE("  Use count of #%d:%s (used by #%d:%s)-- = %d\n", node->id(),
-          node->op()->mnemonic(), from->id(), from->op()->mnemonic(),
-          GetData(node)->unscheduled_count_);
-  }
+  TRACE("  Use count of " << NodeDescription{node} << " (used by "
+                          << NodeDescription{from} << ")-- = "
+                          << GetData(node)->unscheduled_count_ << "\n");
   if (GetData(node)->unscheduled_count_ == 0) {
-    TRACE("    newly eligible #%d:%s\n", node->id(), node->op()->mnemonic());
+    TRACE("    newly eligible " << NodeDescription{node} << "\n");
     schedule_queue_.push(node);
   }
 }
@@ -287,7 +292,7 @@ class CFGBuilder : public ZoneObject {
       // Use control dependence equivalence to find a canonical single-entry
       // single-exit region that makes up a minimal component to be scheduled.
       if (IsSingleEntrySingleExitRegion(node, exit)) {
-        TRACE("Found SESE at #%d:%s\n", node->id(), node->op()->mnemonic());
+        TRACE("Found SESE at " << NodeDescription{node} << "\n");
         DCHECK(!component_entry_);
         component_entry_ = node;
         continue;
@@ -410,8 +415,8 @@ class CFGBuilder : public ZoneObject {
     BasicBlock* block = schedule_->block(node);
     if (block == nullptr) {
       block = schedule_->NewBasicBlock();
-      TRACE("Create block id:%d for #%d:%s\n", block->id().ToInt(), node->id(),
-            node->op()->mnemonic());
+      TRACE("Create block " << block->id() << " for " << NodeDescription{node}
+                            << "\n");
       FixNode(block, node);
     }
     return block;
@@ -601,11 +606,11 @@ class CFGBuilder : public ZoneObject {
   void TraceConnect(Node* node, BasicBlock* block, BasicBlock* succ) {
     DCHECK_NOT_NULL(block);
     if (succ == nullptr) {
-      TRACE("Connect #%d:%s, id:%d -> end\n", node->id(),
-            node->op()->mnemonic(), block->id().ToInt());
+      TRACE("Connect " << NodeDescription{node} << ", " << block->id()
+                       << " -> end\n");
     } else {
-      TRACE("Connect #%d:%s, id:%d -> id:%d\n", node->id(),
-            node->op()->mnemonic(), block->id().ToInt(), succ->id().ToInt());
+      TRACE("Connect " << NodeDescription{node} << ", " << block->id() << " -> "
+                       << succ->id() << "\n");
     }
   }
 
@@ -970,19 +975,19 @@ class SpecialRPONumberer : public ZoneObject {
         BasicBlock* end = current_loop->end;
         current->set_loop_end(end == nullptr ? BeyondEndSentinel() : end);
         current_header = current_loop->header;
-        TRACE("id:%d is a loop header, increment loop depth to %d\n",
-              current->id().ToInt(), loop_depth);
+        TRACE(current->id() << " is a loop header, increment loop depth to "
+                            << loop_depth << "\n");
       }
 
       current->set_loop_depth(loop_depth);
 
       if (current->loop_header() == nullptr) {
-        TRACE("id:%d is not in a loop (depth == %d)\n", current->id().ToInt(),
-              current->loop_depth());
+        TRACE(current->id() << " is not in a loop (depth == "
+                            << current->loop_depth() << ")\n");
       } else {
-        TRACE("id:%d has loop header id:%d, (depth == %d)\n",
-              current->id().ToInt(), current->loop_header()->id().ToInt(),
-              current->loop_depth());
+        TRACE(current->id()
+              << " has loop header " << current->loop_header()->id()
+              << ", (depth == " << current->loop_depth() << ")\n");
       }
     }
   }
@@ -1046,7 +1051,7 @@ class SpecialRPONumberer : public ZoneObject {
       os << " (";
       for (size_t i = 0; i < loops_.size(); i++) {
         if (i > 0) os << " ";
-        os << "id:" << loops_[i].header->id();
+        os << loops_[i].header->id();
       }
       os << ")";
     }
@@ -1054,20 +1059,22 @@ class SpecialRPONumberer : public ZoneObject {
 
     for (BasicBlock* block = order_; block != nullptr;
          block = block->rpo_next()) {
-      os << std::setw(5) << "B" << block->rpo_number() << ":";
+      DCHECK_GE(block->rpo_number(), 0);
+      os << std::setw(5) << RpoNumberOrElseId{block} << ":";
       for (size_t i = 0; i < loops_.size(); i++) {
         bool range = loops_[i].header->LoopContains(block);
         bool membership = loops_[i].header != block && range;
         os << (membership ? " |" : "  ");
         os << (range ? "x" : " ");
       }
-      os << "  id:" << block->id() << ": ";
+      os << "  " << block->id() << ": ";
       if (block->loop_end() != nullptr) {
-        os << " range: [B" << block->rpo_number() << ", B"
-           << block->loop_end()->rpo_number() << ")";
+        DCHECK_GE(block->loop_end()->rpo_number(), 0);
+        os << " range: [" << RpoNumberOrElseId{block} << ", "
+           << RpoNumberOrElseId{block->loop_end()} << ")";
       }
       if (block->loop_header() != nullptr) {
-        os << " header: id:" << block->loop_header()->id();
+        os << " header: " << block->loop_header()->id();
       }
       if (block->loop_depth() > 0) {
         os << " depth: " << block->loop_depth();
@@ -1188,8 +1195,8 @@ void Scheduler::PropagateImmediateDominators(BasicBlock* block) {
     block->set_dominator(dominator);
     block->set_dominator_depth(dominator->dominator_depth() + 1);
     block->set_deferred(deferred | block->deferred());
-    TRACE("Block id:%d's idom is id:%d, depth = %d\n", block->id().ToInt(),
-          dominator->id().ToInt(), block->dominator_depth());
+    TRACE("Block " << block->id() << "'s idom is " << dominator->id()
+                   << ", depth = " << block->dominator_depth() << "\n");
   }
 }
 
@@ -1230,15 +1237,15 @@ class PrepareUsesVisitor {
 
  private:
   void InitializePlacement(Node* node) {
-    TRACE("Pre #%d:%s\n", node->id(), node->op()->mnemonic());
+    TRACE("Pre " << NodeDescription{node} << "\n");
     DCHECK(!Visited(node));
     if (scheduler_->InitializePlacement(node) == Scheduler::kFixed) {
       // Fixed nodes are always roots for schedule late.
       scheduler_->schedule_root_nodes_.push_back(node);
       if (!schedule_->IsScheduled(node)) {
         // Make sure root nodes are scheduled in their respective blocks.
-        TRACE("Scheduling fixed position node #%d:%s\n", node->id(),
-              node->op()->mnemonic());
+        TRACE("Scheduling fixed position node " << NodeDescription{node}
+                                                << "\n");
         IrOpcode::Value opcode = node->opcode();
         BasicBlock* block =
             opcode == IrOpcode::kParameter
@@ -1263,8 +1270,8 @@ class PrepareUsesVisitor {
       if (!Visited(to)) {
         InitializePlacement(to);
       }
-      TRACE("PostEdge #%d:%s->#%d:%s\n", node->id(), node->op()->mnemonic(),
-            to->id(), to->op()->mnemonic());
+      TRACE("PostEdge " << NodeDescription{node} << "->" << NodeDescription{to}
+                        << "\n");
       DCHECK_NE(scheduler_->GetPlacement(to), Scheduler::kUnknown);
       if (!is_scheduled && edge.index() != coupled_control_edge) {
         scheduler_->IncrementUnscheduledUseCount(to, node);
@@ -1323,10 +1330,9 @@ class ScheduleEarlyNodeVisitor {
     // Fixed nodes already know their schedule early position.
     if (scheduler_->GetPlacement(node) == Scheduler::kFixed) {
       data->minimum_block_ = schedule_->block(node);
-      TRACE("Fixing #%d:%s minimum_block = id:%d, dominator_depth = %d\n",
-            node->id(), node->op()->mnemonic(),
-            data->minimum_block_->id().ToInt(),
-            data->minimum_block_->dominator_depth());
+      TRACE("Fixing " << NodeDescription{node} << " minimum_block = "
+                      << data->minimum_block_->id() << ", dominator_depth = "
+                      << data->minimum_block_->dominator_depth() << "\n");
     }
 
     // No need to propagate unconstrained schedule early positions.
@@ -1363,10 +1369,10 @@ class ScheduleEarlyNodeVisitor {
     if (block->dominator_depth() > data->minimum_block_->dominator_depth()) {
       data->minimum_block_ = block;
       queue_.push(node);
-      TRACE("Propagating #%d:%s minimum_block = id:%d, dominator_depth = %d\n",
-            node->id(), node->op()->mnemonic(),
-            data->minimum_block_->id().ToInt(),
-            data->minimum_block_->dominator_depth());
+      TRACE("Propagating " << NodeDescription{node}
+                           << " minimum_block = " << data->minimum_block_->id()
+                           << ", dominator_depth = "
+                           << data->minimum_block_->dominator_depth() << "\n");
     }
   }
 
@@ -1393,7 +1399,7 @@ void Scheduler::ScheduleEarly() {
   if (FLAG_trace_turbo_scheduler) {
     TRACE("roots: ");
     for (Node* node : schedule_root_nodes_) {
-      TRACE("#%d:%s ", node->id(), node->op()->mnemonic());
+      TRACE(NodeDescription{node} << " ");
     }
     TRACE("\n");
   }
@@ -1459,7 +1465,7 @@ class ScheduleLateNodeVisitor {
 
     // Determine the dominating block for all of the uses of this node. It is
     // the latest block that this node can be scheduled in.
-    TRACE("Scheduling #%d:%s\n", node->id(), node->op()->mnemonic());
+    TRACE("Scheduling " << NodeDescription{node} << "\n");
     BasicBlock* block = GetCommonDominatorOfUses(node);
     DCHECK_NOT_NULL(block);
 
@@ -1467,21 +1473,21 @@ class ScheduleLateNodeVisitor {
     BasicBlock* min_block = scheduler_->GetData(node)->minimum_block_;
     DCHECK_EQ(min_block, BasicBlock::GetCommonDominator(block, min_block));
 
-    TRACE(
-        "Schedule late of #%d:%s is id:%d at loop depth %d, minimum = id:%d\n",
-        node->id(), node->op()->mnemonic(), block->id().ToInt(),
-        block->loop_depth(), min_block->id().ToInt());
+    TRACE("Schedule late of " << NodeDescription{node} << " is " << block->id()
+                              << " at loop depth " << block->loop_depth()
+                              << ", minimum = " << min_block->id() << "\n");
 
     // Hoist nodes out of loops if possible. Nodes can be hoisted iteratively
     // into enclosing loop pre-headers until they would precede their schedule
     // early position.
+    if (FLAG_trace_turbo_graph && node->id() == 11) raise(SIGTRAP);
     BasicBlock* hoist_block = GetHoistBlock(block);
     if (hoist_block &&
         hoist_block->dominator_depth() >= min_block->dominator_depth()) {
       DCHECK(scheduler_->special_rpo_->HasLoopBlocks());
       do {
-        TRACE("  hoisting #%d:%s to block id:%d\n", node->id(),
-              node->op()->mnemonic(), hoist_block->id().ToInt());
+        TRACE("  hoisting " << NodeDescription{node} << " to block "
+                            << hoist_block->id() << "\n");
         DCHECK_LT(hoist_block->loop_depth(), block->loop_depth());
         block = hoist_block;
         hoist_block = GetHoistBlock(hoist_block);
@@ -1541,8 +1547,8 @@ class ScheduleLateNodeVisitor {
       BasicBlock* use_block = GetBlockForUse(edge);
       if (use_block == nullptr || IsMarked(use_block)) continue;
       if (use_block == block) {
-        TRACE("  not splitting #%d:%s, it is used in id:%d\n", node->id(),
-              node->op()->mnemonic(), block->id().ToInt());
+        TRACE("  not splitting " << NodeDescription{node} << ", it is used in "
+                                 << block->id() << "\n");
         marking_queue_.clear();
         return block;
       }
@@ -1569,8 +1575,9 @@ class ScheduleLateNodeVisitor {
     // {block} to the end contain at least one use of {node}, and hence there's
     // no point in splitting the {node} in this case.
     if (IsMarked(block)) {
-      TRACE("  not splitting #%d:%s, its common dominator id:%d is perfect\n",
-            node->id(), node->op()->mnemonic(), block->id().ToInt());
+      TRACE("  not splitting " << NodeDescription{node}
+                               << ", its common dominator " << block->id()
+                               << "is perfect\n");
       return block;
     }
 
@@ -1592,13 +1599,13 @@ class ScheduleLateNodeVisitor {
           // Place the {node} at {use_block}.
           block = use_block;
           use_node = node;
-          TRACE("  pushing #%d:%s down to id:%d\n", node->id(),
-                node->op()->mnemonic(), block->id().ToInt());
+          TRACE("  pushing " << NodeDescription{node} << " down to "
+                             << block->id() << "\n");
         } else {
           // Place a copy of {node} at {use_block}.
           use_node = CloneNode(node);
-          TRACE("  cloning #%d:%s for id:%d\n", use_node->id(),
-                use_node->op()->mnemonic(), use_block->id().ToInt());
+          TRACE("  cloning " << NodeDescription{use_node} << " for "
+                             << use_block->id() << "\n");
           scheduler_->schedule_queue_.push(use_node);
         }
       }
@@ -1653,8 +1660,7 @@ class ScheduleLateNodeVisitor {
       // If the use is from a coupled (i.e. floating) phi, compute the common
       // dominator of its uses. This will not recurse more than one level.
       if (scheduler_->GetPlacement(use) == Scheduler::kCoupled) {
-        TRACE("  inspecting uses of coupled #%d:%s\n", use->id(),
-              use->op()->mnemonic());
+        TRACE("  inspecting uses of coupled " << NodeDescription{use} << "\n");
         // TODO(titzer): reenable once above TODO is addressed.
         //        DCHECK_EQ(edge.to(), NodeProperties::GetControlInput(use));
         return GetCommonDominatorOfUses(use);
@@ -1662,8 +1668,8 @@ class ScheduleLateNodeVisitor {
       // If the use is from a fixed (i.e. non-floating) phi, we use the
       // predecessor block of the corresponding control input to the merge.
       if (scheduler_->GetPlacement(use) == Scheduler::kFixed) {
-        TRACE("  input@%d into a fixed phi #%d:%s\n", edge.index(), use->id(),
-              use->op()->mnemonic());
+        TRACE("  input@" << edge.index() << " into a fixed phi "
+                         << NodeDescription{use} << "\n");
         Node* merge = NodeProperties::GetControlInput(use, 0);
         DCHECK(IrOpcode::IsMergeOpcode(merge->opcode()));
         Node* input = NodeProperties::GetControlInput(merge, edge.index());
@@ -1673,15 +1679,15 @@ class ScheduleLateNodeVisitor {
       // If the use is from a fixed (i.e. non-floating) merge, we use the
       // predecessor block of the current input to the merge.
       if (scheduler_->GetPlacement(use) == Scheduler::kFixed) {
-        TRACE("  input@%d into a fixed merge #%d:%s\n", edge.index(), use->id(),
-              use->op()->mnemonic());
+        TRACE("  input@" << edge.index() << " into a fixed merge "
+                         << NodeDescription{use} << "\n");
         return FindPredecessorBlock(edge.to());
       }
     }
     BasicBlock* result = schedule_->block(use);
     if (result == nullptr) return nullptr;
-    TRACE("  must dominate use #%d:%s in id:%d\n", use->id(),
-          use->op()->mnemonic(), result->id().ToInt());
+    TRACE("  must dominate use " << NodeDescription{use} << " in "
+                                 << result->id() << "\n");
     return result;
   }
 
@@ -1738,8 +1744,8 @@ class ScheduleLateNodeVisitor {
       }
     }
     Node* const copy = scheduler_->graph_->CloneNode(node);
-    TRACE(("clone #%d:%s -> #%d\n"), node->id(), node->op()->mnemonic(),
-          copy->id());
+    TRACE("clone " << NodeDescription{node} << " -> " << NodeDescription{copy}
+                   << "\n");
     scheduler_->node_data_.resize(copy->id() + 1,
                                   scheduler_->DefaultSchedulerData());
     scheduler_->node_data_[copy->id()] = scheduler_->node_data_[node->id()];
@@ -1759,7 +1765,7 @@ void Scheduler::ScheduleLate() {
   if (FLAG_trace_turbo_scheduler) {
     TRACE("roots: ");
     for (Node* node : schedule_root_nodes_) {
-      TRACE("#%d:%s ", node->id(), node->op()->mnemonic());
+      TRACE(NodeDescription{node});
     }
     TRACE("\n");
   }
@@ -1800,9 +1806,7 @@ void Scheduler::SealFinalSchedule() {
 
 void Scheduler::FuseFloatingControl(BasicBlock* block, Node* node) {
   TRACE("--- FUSE FLOATING CONTROL ----------------------------------\n");
-  if (FLAG_trace_turbo_scheduler) {
-    StdoutStream{} << "Schedule before control flow fusion:\n" << *schedule_;
-  }
+  TRACE("Schedule before control flow fusion:\n" << *schedule_);
 
   // Iterate on phase 1: Build control-flow graph.
   control_flow_builder_->Run(block, node);
@@ -1831,7 +1835,7 @@ void Scheduler::FuseFloatingControl(BasicBlock* block, Node* node) {
   if (FLAG_trace_turbo_scheduler) {
     TRACE("propagation roots: ");
     for (Node* node : propagation_roots) {
-      TRACE("#%d:%s ", node->id(), node->op()->mnemonic());
+      TRACE(NodeDescription{node});
     }
     TRACE("\n");
   }
@@ -1843,15 +1847,12 @@ void Scheduler::FuseFloatingControl(BasicBlock* block, Node* node) {
   scheduled_nodes_.resize(schedule_->BasicBlockCount());
   MovePlannedNodes(block, schedule_->block(node));
 
-  if (FLAG_trace_turbo_scheduler) {
-    StdoutStream{} << "Schedule after control flow fusion:\n" << *schedule_;
-  }
+  TRACE("Schedule after control flow fusion:\n" << *schedule_);
 }
 
 
 void Scheduler::MovePlannedNodes(BasicBlock* from, BasicBlock* to) {
-  TRACE("Move planned nodes from id:%d to id:%d\n", from->id().ToInt(),
-        to->id().ToInt());
+  TRACE("Move planned nodes from " << from->id() << " to " << to->id() << "\n");
   NodeVector* from_nodes = scheduled_nodes_[from->id().ToSize()];
   NodeVector* to_nodes = scheduled_nodes_[to->id().ToSize()];
   if (!from_nodes) return;

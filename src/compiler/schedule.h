@@ -195,6 +195,12 @@ std::ostream& operator<<(std::ostream&, const BasicBlock&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Control&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Id&);
 
+// For canonical printing of block numbers.
+struct RpoNumberOrElseId {
+  BasicBlock const* const block;
+};
+std::ostream& operator<<(std::ostream& os, const RpoNumberOrElseId& x);
+
 // A schedule represents the result of assigning nodes to basic blocks
 // and ordering them within basic blocks. Prior to computing a schedule,
 // a graph has no notion of control flow ordering other than that induced
