@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "692a7db1_428965ff",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-07T15:44:46Z",
+      "side": 1,
+      "message": "call TryMakeRef on properties. Load atomically.",
+      "revId": "b83c079b6982c05219b398779d4d301ec56dbdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142b69a5_0b9d8ada",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-07T15:44:46Z",
+      "side": 1,
+      "message": "acquire load isn\u0027t necessary or helpful, this thing is set in generated code.",
+      "revId": "b83c079b6982c05219b398779d4d301ec56dbdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d91d41_08828ce2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-07T15:44:46Z",
+      "side": 1,
+      "message": "Atomic load. (relaxed)",
+      "revId": "b83c079b6982c05219b398779d4d301ec56dbdb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
