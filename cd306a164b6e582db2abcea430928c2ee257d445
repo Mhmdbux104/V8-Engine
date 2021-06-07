@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c1e587_c3e6493f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-07T13:58:44Z",
+      "side": 1,
+      "message": "Sure, that makes sense. In IET you could do something like that:\n    \n    __ Push(xmm0, eax); // Save the argument count (currently in xmm0)\n    ReplaceClosureCodeWithOptimizedCode(masm, ecx, closure, eax, edx);\n    __ pop(eax); // Restore the argument count\n    \nWe save a move, since popping to xmm0 is:\nPop(xmm0, eax) \u003d\u003d pop(eax); movd(xmm0, eax)",
+      "parentUuid": "4d82b9dc_f36f567e",
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2c5918_9f28a404",
