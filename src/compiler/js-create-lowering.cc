@@ -1656,8 +1656,15 @@ Node* JSCreateLowering::AllocateElements(Node* effect, Node* control,
 base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
     Node* effect, Node* control, JSObjectRef boilerplate,
     AllocationType allocation) {
+  // Prevent concurrent migrations of boilerplate objects.
+  JSHeapBroker::BoilerplateMigrationGuardIfNeeded boilerplate_access_guard(
+      broker(), jsgraph()->isolate()->boilerplate_migration_access());
+
+  // Now that we hold the migration lock, get the current map.
+  MapRef boilerplate_map = MakeRefAssumeMemoryFence(
+      broker(), boilerplate.object()->map(kAcquireLoad));
+
   // Compute the in-object properties to store first (might have effects).
-  MapRef boilerplate_map = boilerplate.map();
   ZoneVector<std::pair<FieldAccess, Node*>> inobject_fields(zone());
   inobject_fields.reserve(boilerplate_map.GetInObjectProperties());
   int const boilerplate_nof = boilerplate_map.NumberOfOwnDescriptors();
@@ -1678,14 +1685,41 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteral(
                           kFullWriteBarrier,
                           LoadSensitivity::kUnsafe,
                           const_field_info};
-    ObjectRef boilerplate_value = boilerplate.RawFastPropertyAt(index);
-    bool is_uninitialized =
-        boilerplate_value.IsHeapObject() &&
+
+    // Note: the use of RawFastPropertyAt (vs. the higher-level
+    // GetOwnFastDataProperty) here is necessary, since the underlying value
+    // may be `uninitialized`, which the latter explicitly does not support.
+    base::Optional<ObjectRef> maybe_boilerplate_value =
+        boilerplate.RawFastPropertyAt(index);
+    if (!maybe_boilerplate_value.has_value()) return {};
+
+    // Note: We don't need to take a compilation dependency verifying the value
+    // of `boilerplate_value`, since boilerplate properties are constant after
+    // initialization modulo map migration. We protect against concurrent map
+    // migrations via the boilerplate_migration_access lock.
+    ObjectRef boilerplate_value = maybe_boilerplate_value.value();
+
+    // In case of double fields we use a sentinel NaN value to mark
+    // uninitialized fields. A boilerplate value with such a field may migrate
+    // from its double to a tagged representation. The sentinel value carries
+    // no special meaning when it occurs in a heap number, so we would like to
+    // recover the uninitialized value.
+    bool is_uninitialized = false;
+    if (boilerplate_value.IsHeapObject() &&
         boilerplate_value.AsHeapObject().map().oddball_type() ==
-            OddballType::kUninitialized;
-    if (is_uninitialized) {
+            OddballType::kUninitialized) {
+      is_uninitialized = true;
+      access.const_field_info = ConstFieldInfo::None();
+    } else if (!property_details.representation().IsDouble() &&
+               boilerplate_value.IsHeapNumber() &&
+               boilerplate_value.AsHeapNumber().value_as_bits() ==
+                   kHoleNanInt64) {
+      is_uninitialized = true;
+      boilerplate_value =
+          MakeRef<HeapObject>(broker(), factory()->uninitialized_value());
       access.const_field_info = ConstFieldInfo::None();
     }
+
     Node* value;
     if (boilerplate_value.IsJSObject()) {
       JSObjectRef boilerplate_object = boilerplate_value.AsJSObject();

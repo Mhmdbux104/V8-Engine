@@ -356,28 +356,44 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // occurrence. This is done to have a recursive shared lock on {mutex}.
   class V8_NODISCARD MapUpdaterGuardIfNeeded final {
    public:
-    explicit MapUpdaterGuardIfNeeded(JSHeapBroker* ptr,
-                                     base::SharedMutex* mutex)
-        : ptr_(ptr),
-          initial_map_updater_mutex_depth_(ptr->map_updater_mutex_depth_),
-          shared_mutex(mutex, should_lock()) {
-      ptr_->map_updater_mutex_depth_++;
+    MapUpdaterGuardIfNeeded(JSHeapBroker* broker, base::SharedMutex* mutex)
+        : broker_(broker),
+          initial_mutex_depth_(broker->map_updater_mutex_depth_),
+          shared_mutex_guard_(mutex, initial_mutex_depth_ == 0) {
+      broker_->map_updater_mutex_depth_++;
     }
 
     ~MapUpdaterGuardIfNeeded() {
-      ptr_->map_updater_mutex_depth_--;
-      DCHECK_EQ(initial_map_updater_mutex_depth_,
-                ptr_->map_updater_mutex_depth_);
+      broker_->map_updater_mutex_depth_--;
+      DCHECK_EQ(initial_mutex_depth_, broker_->map_updater_mutex_depth_);
     }
 
-    // Whether the MapUpdater mutex should be physically locked (if not, we
-    // already hold the lock).
-    bool should_lock() const { return initial_map_updater_mutex_depth_ == 0; }
+   private:
+    JSHeapBroker* const broker_;
+    const int initial_mutex_depth_;
+    base::SharedMutexGuardIf<base::kShared> shared_mutex_guard_;
+  };
+
+  class V8_NODISCARD BoilerplateMigrationGuardIfNeeded final {
+   public:
+    BoilerplateMigrationGuardIfNeeded(JSHeapBroker* broker,
+                                      base::SharedMutex* mutex)
+        : broker_(broker),
+          initial_mutex_depth_(broker->boilerplate_migration_mutex_depth_),
+          shared_mutex_guard_(mutex, initial_mutex_depth_ == 0) {
+      broker_->boilerplate_migration_mutex_depth_++;
+    }
+
+    ~BoilerplateMigrationGuardIfNeeded() {
+      broker_->boilerplate_migration_mutex_depth_--;
+      DCHECK_EQ(initial_mutex_depth_,
+                broker_->boilerplate_migration_mutex_depth_);
+    }
 
    private:
-    JSHeapBroker* const ptr_;
-    const int initial_map_updater_mutex_depth_;
-    base::SharedMutexGuardIf<base::kShared> shared_mutex;
+    JSHeapBroker* const broker_;
+    const int initial_mutex_depth_;
+    base::SharedMutexGuardIf<base::kShared> shared_mutex_guard_;
   };
 
  private:
@@ -502,6 +518,8 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   // holds the locking depth, i.e. how many times the mutex has been
   // recursively locked. Only the outermost locker actually locks underneath.
   int map_updater_mutex_depth_ = 0;
+  // Likewise for boilerplate migrations.
+  int boilerplate_migration_mutex_depth_ = 0;
 
   static constexpr size_t kMaxSerializedFunctionsCacheSize = 200;
   static constexpr uint32_t kMinimalRefsBucketCount = 8;
