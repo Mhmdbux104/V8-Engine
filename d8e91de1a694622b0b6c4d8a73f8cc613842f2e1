@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c95c710_8ed36737",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-07T13:38:46Z",
+      "side": 1,
+      "message": "Nice! LGTM with minor comments.",
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b79ce926_2da7ff24",
@@ -31,6 +48,93 @@
       "writtenOn": "2021-06-07T11:57:24Z",
       "side": 1,
       "message": "This does not handle packed values correctly. I have a fix but it is part of an upcoming CL.",
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1071102c_db0207aa",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-07T13:38:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b79ce926_2da7ff24",
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b818f4_33a67716",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-07T13:38:46Z",
+      "side": 1,
+      "message": "I don\u0027t feel strongly about it, but I think a const ref (`const std::vector\u003c...\u003e\u0026`) would be preferred over a const pointer (as it can\u0027t be null, see https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs, and also some of the call sites would get simpler).",
+      "range": {
+        "startLine": 126,
+        "startChar": 33,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c6d5e36_94d999fd",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-07T13:38:46Z",
+      "side": 1,
+      "message": "Suggestion: pull out function `rec` as `emit_init_expr_recursive`, then you can use regular `this.emit_init_expr_recursive` calls instead of needing `rec.call(this, ...)`.",
+      "range": {
+        "startLine": 949,
+        "startChar": 13,
+        "endLine": 949,
+        "endChar": 16
+      },
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ee8b88_305a7d08",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-07T13:38:46Z",
+      "side": 1,
+      "message": "Thanks for adding these; while you\u0027re here please also add RttFreshSub.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 9,
+        "endLine": 1127,
+        "endChar": 15
+      },
       "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
