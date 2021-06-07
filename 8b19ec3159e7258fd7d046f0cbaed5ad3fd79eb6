@@ -22,6 +22,30 @@
       },
       "revId": "8b19ec3159e7258fd7d046f0cbaed5ad3fd79eb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6469e153_cffcef8b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-07T21:14:38Z",
+      "side": 1,
+      "message": "I followed suggestions and removed the has_side_effects parameter completely in favour of using Object::SetSuperProperty().",
+      "parentUuid": "53e31995_c4e6d8c0",
+      "range": {
+        "startLine": 1139,
+        "startChar": 40,
+        "endLine": 1139,
+        "endChar": 58
+      },
+      "revId": "8b19ec3159e7258fd7d046f0cbaed5ad3fd79eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

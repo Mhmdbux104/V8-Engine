@@ -34,6 +34,24 @@
       "parentUuid": "c47625d7_9eefb53c",
       "revId": "f9857fdf743eeb263aec3944259ad811f564291b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "906ff9a4_c0813e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-07T21:14:38Z",
+      "side": 1,
+      "message": "The regression is fixed here: https://chromium-review.googlesource.com/c/v8/v8/+/2944937",
+      "parentUuid": "5be713cc_fca1c673",
+      "revId": "f9857fdf743eeb263aec3944259ad811f564291b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
