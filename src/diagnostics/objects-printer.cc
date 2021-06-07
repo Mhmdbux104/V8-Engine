@@ -22,6 +22,11 @@
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-objects-inl.h"
 
+#if defined(STARBOARD)
+// To avoid API leaks from ostreams.
+#define puts(x)
+#endif
+
 namespace v8 {
 namespace internal {
 
