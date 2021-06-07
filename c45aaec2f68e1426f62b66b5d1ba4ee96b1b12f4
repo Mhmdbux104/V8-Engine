@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "131638d0_81901df9",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-07T10:34:27Z",
+      "side": 1,
+      "message": "Why didn\u0027t you move this code into GetOwnConstantElementDirectReadImpl as well?",
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f626600e_06625086",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 7
