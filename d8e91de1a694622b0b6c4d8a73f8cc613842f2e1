@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b79ce926_2da7ff24",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1471,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-07T11:57:24Z",
+      "side": 1,
+      "message": "This does not handle packed values correctly. I have a fix but it is part of an upcoming CL.",
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
