@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "672f4259fb1bf7e826840d42a0e2b959342a8d6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a563a6_df16fa5c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-07T18:13:06Z",
+      "side": 1,
+      "message": "Now that you changed the loop to a `while (true){}`, Is this \"two times in a row\" even still necessary? In predictable mode, where would a new task come from if neither foreground nor background task was executed? In standard mode, how likely is it that some background task posts a new foreground task between two loop iterations?\n\nI see now that the difference is that MicrotasksScope::PerformCheckpoint is called one more time. But can that spawn additional tasks if it gets called twice? Once in after the previous loop iteration, and then again after no foreground and background task was executed?",
+      "range": {
+        "startLine": 4537,
+        "startChar": 15,
+        "endLine": 4537,
+        "endChar": 33
+      },
+      "revId": "672f4259fb1bf7e826840d42a0e2b959342a8d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383abd83_f320fb11",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4545,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-07T18:13:06Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this interleaved scheduling?",
+      "range": {
+        "startLine": 4545,
+        "startChar": 39,
+        "endLine": 4545,
+        "endChar": 51
+      },
+      "revId": "672f4259fb1bf7e826840d42a0e2b959342a8d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
