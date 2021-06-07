@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5938bc6a_a0e6945a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-07T15:03:31Z",
+      "side": 1,
+      "message": "This is nice. Please check the new failures in the RISC-V tests.",
+      "revId": "48a140c249086ee91d283afc4b5a0b48aed53e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4600e817_6521372e",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-07T15:03:31Z",
+      "side": 1,
+      "message": "It would be nice if we could use the function SetJalOffset instead of duplicating it here. What do you think about about using this sequence instead?\n\n  Instr instr \u003d JAL;\n  instr \u003d SetJalOffset(pos, target_pos, instr);",
+      "revId": "48a140c249086ee91d283afc4b5a0b48aed53e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
