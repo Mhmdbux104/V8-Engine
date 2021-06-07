@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968b8955_faf256db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-07T08:56:05Z",
+      "side": 1,
+      "message": "PTAL again.. As discussed offline, validation now uses a helper method on JSObjectRef that doesn\u0027t create any new Refs. As you can see, it\u0027s pretty awkward - if we run into any similar cases in the future IMO we should make Ref construction during dep validation possible.",
+      "revId": "c45aaec2f68e1426f62b66b5d1ba4ee96b1b12f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
