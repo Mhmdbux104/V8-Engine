@@ -33,6 +33,24 @@
       "message": "Will the next CL eliminate the int index accessors, so we are consistent with Builtin as the type in all usages?",
       "revId": "ec6dee6bad91ec9dc72d257591b712abb41c7516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06570106_d9eb4347",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T12:39:51Z",
+      "side": 1,
+      "message": "Yes, the idea is to get rid of all builtin_index ints",
+      "parentUuid": "00b64a16_b740f6f6",
+      "revId": "ec6dee6bad91ec9dc72d257591b712abb41c7516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
