@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cb75899_248b6fd7",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T14:34:37Z",
+      "side": 1,
+      "message": "nit: enum class",
+      "range": {
+        "startLine": 1784,
+        "startChar": 0,
+        "endLine": 1784,
+        "endChar": 4
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd531ba_383b0a02",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-07T14:34:37Z",
+      "side": 1,
+      "message": "I feel like this should go into FunctionAndArgumentsToString as it\u0027s only relevant there.\n\nAnd then probably ReadCodeTypeAndArguments \u003d\u003e ReadCodeType",
+      "range": {
+        "startLine": 1815,
+        "startChar": 1,
+        "endLine": 1819,
+        "endChar": 5
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
