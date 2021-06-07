@@ -549,8 +549,8 @@ AsyncStreamingDecoder::DecodeVarInt32::Next(AsyncStreamingDecoder* streaming) {
 
   if (value_ > max_value_) {
     std::ostringstream oss;
-    oss << "function size > maximum function size: " << value_ << " < "
-        << max_value_;
+    oss << "The value of " << value_ << " for " << field_name_
+        << "exceeds the maximum allowed value of " << max_value_;
     return streaming->Error(oss.str());
   }
 
