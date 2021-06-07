@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7c53e7_3c64ca7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1424220
+      },
+      "writtenOn": "2021-06-07T04:10:45Z",
+      "side": 1,
+      "message": "Hi Dominik, this CL skips some new tests that do not work with TPH GC. Could you please take a look? Thanks!",
+      "revId": "66ea4a7e32877fadb024418164dde850ea540727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
