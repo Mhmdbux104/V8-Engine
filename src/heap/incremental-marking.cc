@@ -150,8 +150,12 @@ bool IncrementalMarking::CanBeActivated() {
 }
 
 bool IncrementalMarking::IsBelowActivationThresholds() const {
+  const size_t embedder_size =
+      heap()->local_embedder_heap_tracer()
+          ? heap()->local_embedder_heap_tracer()->used_size()
+          : 0;
   return heap_->OldGenerationSizeOfObjects() <= kV8ActivationThreshold &&
-         heap_->GlobalSizeOfObjects() <= kGlobalActivationThreshold;
+         embedder_size <= kEmbedderActivationThreshold;
 }
 
 void IncrementalMarking::Start(GarbageCollectionReason gc_reason) {
