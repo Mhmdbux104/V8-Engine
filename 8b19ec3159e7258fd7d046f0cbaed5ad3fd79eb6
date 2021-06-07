@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e31995_c4e6d8c0",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T09:29:03Z",
+      "side": 1,
+      "message": "until now, this is a debug-only property, and afaik is intended to be an underestimate of whether side effects can happen. I dunno if we\u0027re ok promoting it to be a non-debug-only API.",
+      "range": {
+        "startLine": 1139,
+        "startChar": 40,
+        "endLine": 1139,
+        "endChar": 58
+      },
+      "revId": "8b19ec3159e7258fd7d046f0cbaed5ad3fd79eb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
