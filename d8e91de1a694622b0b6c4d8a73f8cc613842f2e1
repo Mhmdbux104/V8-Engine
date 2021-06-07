@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96282adc_ac2ec764",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-07T14:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b818f4_33a67716",
+      "range": {
+        "startLine": 126,
+        "startChar": 33,
+        "endLine": 126,
+        "endChar": 34
+      },
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6d5e36_94d999fd",
@@ -116,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65379f90_4d9ca2b2",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-07T14:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c6d5e36_94d999fd",
+      "range": {
+        "startLine": 949,
+        "startChar": 13,
+        "endLine": 949,
+        "endChar": 16
+      },
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ee8b88_305a7d08",
@@ -129,6 +177,30 @@
       "writtenOn": "2021-06-07T13:38:46Z",
       "side": 1,
       "message": "Thanks for adding these; while you\u0027re here please also add RttFreshSub.",
+      "range": {
+        "startLine": 1127,
+        "startChar": 9,
+        "endLine": 1127,
+        "endChar": 15
+      },
+      "revId": "d8e91de1a694622b0b6c4d8a73f8cc613842f2e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69c643b_b0ed9108",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-07T14:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19ee8b88_305a7d08",
       "range": {
         "startLine": 1127,
         "startChar": 9,
