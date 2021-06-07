@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0322bcfb_e4521358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T15:36:07Z",
+      "side": 1,
+      "message": "To make the bots happy, just add the new test to the \u0027not has_webassembly or variant \u003d\u003d jitless\u0027 section in cctest.status.",
+      "parentUuid": "eb627788_4fda847b",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af9c2d0_71cff01d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Because the {WasmCompilationUnit} also handles compiling with TurboFan.",
       "parentUuid": "bac45230_efd03c63",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592c0f7e_19e2d5f2",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T15:36:07Z",
+      "side": 1,
+      "message": "Oh, makes sense :)\nLGTM then.",
+      "parentUuid": "74bfdc49_b0cc2fdf",
       "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
