@@ -817,12 +817,15 @@ static void TailCallOptimizedCodeSlot(MacroAssembler* masm,
 
   // Optimized code is good, get it into the closure and link the closure
   // into the optimized functions list, then tail call the optimized code.
+  // Save xmm0 and xmm1 explicitly so we don't need to save all FP regs.
+  __ Push(xmm0, eax);
+  __ Push(xmm1, eax);
   ReplaceClosureCodeWithOptimizedCode(masm, optimized_code_entry, closure, edx,
                                       eax);
+  __ Pop(xmm1, edx);
+  __ Pop(xmm0, eax);
   static_assert(kJavaScriptCallCodeStartRegister == ecx, "ABI mismatch");
   __ LoadCodeObjectEntry(ecx, optimized_code_entry);
-  __ movd(edx, xmm1);
-  __ movd(eax, xmm0);
   __ jmp(ecx);
 
   // Optimized code slot contains deoptimized code or code is cleared and
@@ -1256,9 +1259,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     __ mov(ecx, FieldOperand(ecx, BaselineData::kBaselineCodeOffset));
     static_assert(kJavaScriptCallCodeStartRegister == ecx, "ABI mismatch");
     __ push(edx);  // Spill.
+    // Save xmm0 explicitly so we don't need to save all FP regs.
+    __ Push(xmm0, eax);
     ReplaceClosureCodeWithOptimizedCode(masm, ecx, closure, eax, edx);
+    __ Pop(xmm0, eax);
     __ pop(edx);
-    __ movd(eax, xmm0);  // Recover argument count.
     __ JumpCodeObject(ecx);
 
     __ bind(&install_baseline_code);
