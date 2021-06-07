@@ -228,6 +228,26 @@ class ConstantInDictionaryPrototypeChainDependency final
   PropertyKind kind_;
 };
 
+class PropertyValueSameDependency final : public CompilationDependency {
+ public:
+  PropertyValueSameDependency(const JSObjectRef& o, FieldIndex index,
+                              const ObjectRef& current_value)
+      : object_(o), index_(index), value_(current_value) {}
+
+  bool IsValid() const override {
+    return object_.object()->RawFastPropertyAt(index_) == *value_.object();
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {
+    SLOW_DCHECK(IsValid());
+  }
+
+ private:
+  JSObjectRef object_;
+  FieldIndex index_;
+  ObjectRef value_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -665,6 +685,12 @@ void CompilationDependencies::DependOnOwnConstantElement(
   DCHECK(holder.should_access_heap() || broker_->is_concurrent_inlining());
   RecordDependency(
       zone_->New<OwnConstantElementDependency>(holder, index, element));
+}
+
+void CompilationDependencies::DependOnPropertyValueSame(
+    const JSObjectRef& o, FieldIndex index, const ObjectRef& current_value) {
+  RecordDependency(
+      zone_->New<PropertyValueSameDependency>(o, index, current_value));
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
