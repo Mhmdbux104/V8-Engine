@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c5184a_1bc0e9cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "True, we don\u0027t need the argument count in xmm0 after this point on this path. Thanks for pointing this out!",
+      "parentUuid": "e3c1e587_c3e6493f",
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd2c5918_9f28a404",
@@ -83,6 +101,30 @@
       "writtenOn": "2021-06-07T13:08:01Z",
       "side": 1,
       "message": "Why don\u0027t we push eax and edx here?",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 802,
+        "endChar": 21
+      },
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25f98052_dcf48681",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd2c5918_9f28a404",
       "range": {
         "startLine": 801,
         "startChar": 0,
@@ -116,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b55a18_1077c230",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a7cfec_56f5de37",
+      "range": {
+        "startLine": 821,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 21
+      },
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae216780_522d7c03",
@@ -129,6 +195,30 @@
       "writtenOn": "2021-06-07T13:08:01Z",
       "side": 1,
       "message": "And we can pop directly to edx and eax here! 😊",
+      "range": {
+        "startLine": 825,
+        "startChar": 0,
+        "endLine": 826,
+        "endChar": 20
+      },
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d8fa399_9dd13b2e",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae216780_522d7c03",
       "range": {
         "startLine": 825,
         "startChar": 0,
@@ -162,6 +252,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca045de5_3f30f7ea",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06379d51_2d29eb88",
+      "range": {
+        "startLine": 835,
+        "startChar": 0,
+        "endLine": 836,
+        "endChar": 21
+      },
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eab46ea2_f4c5183a",
@@ -175,6 +289,30 @@
       "writtenOn": "2021-06-07T13:08:01Z",
       "side": 1,
       "message": "The same can be done here, you will need to be sure you pop later in all possible code paths.",
+      "range": {
+        "startLine": 1235,
+        "startChar": 2,
+        "endLine": 1235,
+        "endChar": 21
+      },
+      "revId": "cd306a164b6e582db2abcea430928c2ee257d445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfef5e49_22a903d2",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1235,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-07T14:28:57Z",
+      "side": 1,
+      "message": "As discussed, in the IET we only Push/Pop on the path were we really have to, and leave the cache-friendlier move on the other paths.",
+      "parentUuid": "eab46ea2_f4c5183a",
       "range": {
         "startLine": 1235,
         "startChar": 2,
