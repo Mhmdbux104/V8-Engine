@@ -33,6 +33,46 @@
       "message": "Michael: PTAL at factory.{h,cc}.",
       "revId": "2764b2797cb6056ff96481558ad6b707e988a75f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c2a747_f5378570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-07T16:03:21Z",
+      "side": 1,
+      "message": "heap/ lgtm",
+      "revId": "2764b2797cb6056ff96481558ad6b707e988a75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2dbfab_4d97b564",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-07T16:03:21Z",
+      "side": 1,
+      "message": "nit: we call this `map` throughout this file",
+      "range": {
+        "startLine": 1462,
+        "startChar": 54,
+        "endLine": 1462,
+        "endChar": 57
+      },
+      "revId": "2764b2797cb6056ff96481558ad6b707e988a75f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
