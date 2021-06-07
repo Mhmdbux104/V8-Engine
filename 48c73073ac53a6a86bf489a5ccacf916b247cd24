@@ -102,6 +102,24 @@
       "message": "Hi, I think I forgot to add you to the attention set in my previous reply, sorry for the extra message.\nThank you!",
       "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69503467_3a45207c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-07T10:30:17Z",
+      "side": 1,
+      "message": "Ahhhh, damn, you\u0027re right.\n\nOk, so technically my preference would be to implement the conversion in Sparkplug and TurboFan; you thankfully wouldn\u0027t need to deal with the deoptimizer, since these conversion methods aren\u0027t calling any user code that can deopt. That said, since this conversion you\u0027re doing (of \"number\" to \"equivalent Smi value that compares the same\") is a bit atypical, it would need some work in both compilers to be done correctly.\n\nSo, let\u0027s try a bytecode approach. I think you\u0027d first have to do an instance check for numbers, followed by a mask with the Smi mask (platform dependent), then compare it for equality with the original number. Let\u0027s see how much overhead that adds, and add a TODO to do this in the Switch in the future.",
+      "parentUuid": "bd2a4370_d8b7ad04",
+      "revId": "48c73073ac53a6a86bf489a5ccacf916b247cd24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
