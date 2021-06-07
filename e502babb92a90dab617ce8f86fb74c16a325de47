@@ -16,6 +16,23 @@
       "message": "Hi, Leszek and Toon,\nI has port my preliminary modification to other arches;\nDo you agree with this change, or provide some suggestions?",
       "revId": "e502babb92a90dab617ce8f86fb74c16a325de47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7638c2e4_e79b377f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-06-07T03:33:48Z",
+      "side": 1,
+      "message": "LGTM to RISC-V part.\nThanks!",
+      "revId": "e502babb92a90dab617ce8f86fb74c16a325de47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
