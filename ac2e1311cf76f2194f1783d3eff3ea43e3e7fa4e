@@ -16,6 +16,91 @@
       "message": "PTAL",
       "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb627788_4fda847b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T14:14:51Z",
+      "side": 1,
+      "message": "The overall design looks good. A few comments, and the bots are unhappy (you probably just need to skip the test if webassembly is not available).",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5af9c2d0_71cff01d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T14:14:51Z",
+      "side": 1,
+      "message": "{NextInstruction} is a pretty hot function, and we optimized it before to contain as few dynamic branches as possible. In production builds it\u0027s just the single check for {for_debugging_}. Can we put the {max_steps_} check behind {for_debugging_}, i.e. only use it when generating debug code?",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac45230_efd03c63",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T14:14:51Z",
+      "side": 1,
+      "message": "Why do we have to go via {WasmCompilationUnit} here? Can\u0027t we just call {ExecuteLiftoffCompilation} with other parameters?\nIdeally, there would only be a single call to {ExecuteLiftoffCompilation}, and the parameters are computed based on the situation we are in.",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd79c33d_19b28a1d",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T14:14:51Z",
+      "side": 1,
+      "message": "Returning a reference looks like a footgun. Can we either make this \"max_steps_ptr\", or a pair of \"set_max_steps\" and \"max_steps_ptr\"?",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "572cf4ac_88651d7e",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-07T14:14:51Z",
+      "side": 1,
+      "message": "Is this parameter ever used?",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
