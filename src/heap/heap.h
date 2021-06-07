@@ -1115,7 +1115,7 @@ class Heap {
   void CompleteSweepingFull();
   void CompleteSweepingYoung(GarbageCollector collector);
 
-  void EnsureSweepingCompleted();
+  void EnsureSweepingCompleted(Handle<HeapObject> object);
 
   IncrementalMarking* incremental_marking() const {
     return incremental_marking_.get();
