@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nThis is just a refactoring: moving the separate functions into if-blocks in a single function. No changes in observable functionality expected (aside from avoiding the stack overflow crash).\n\nNot checking in the CF regression test because it would be kind of slow, and the comment should prevent us from re-introducing the problem.",
       "revId": "f538d2c0bbd2f7ae4efd7a50a04738f8316f494b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47aa2975_eca8134f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-07T09:08:46Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "f538d2c0bbd2f7ae4efd7a50a04738f8316f494b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
