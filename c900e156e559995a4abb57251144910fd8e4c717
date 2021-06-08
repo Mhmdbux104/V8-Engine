@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c22a8b2_47170e25",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-08T12:07:48Z",
+      "side": 1,
+      "message": "I think you\u0027ll need extra wrapping around this (see JSObject::FastPropertyAt).",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "802819c0_6f831741",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 10
