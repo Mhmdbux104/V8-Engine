@@ -4,6 +4,9 @@
 
 // Flags: --allow-natives-syntax --wasm-dynamic-tiering --liftoff
 // Flags: --no-wasm-tier-up --no-stress-opt
+// We are busy waiting in this test, hence it does not work with in predictable
+// mode (where there is no background compilation).
+// Flags: --no-predictable
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
