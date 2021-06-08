@@ -16,6 +16,40 @@
       "message": "PTAL, your daily JS code :P",
       "revId": "b1a2188c336b28c61e85b6cc23f518f8558c6f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "467e193e_7df8406f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-08T08:00:06Z",
+      "side": 1,
+      "message": "LGTM with a little nit. Thanks!",
+      "revId": "b1a2188c336b28c61e85b6cc23f518f8558c6f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5837932d_7b6e00c5",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-08T08:00:06Z",
+      "side": 1,
+      "message": "nit: can you rename this variable so it is not the same as in line 76? If more code is added here in the future it might be confusing which \"flame\" is used.",
+      "revId": "b1a2188c336b28c61e85b6cc23f518f8558c6f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
