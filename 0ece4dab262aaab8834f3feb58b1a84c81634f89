@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1969c4_425780dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:06:04Z",
+      "side": 1,
+      "message": "compiler lgtm",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebe2a608_6441dac7",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:06:04Z",
+      "side": 1,
+      "message": "Can the StoreInLteral + IsPrivate case happen? If so, please add a test.",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208c48bf_69c58ce4",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:06:04Z",
+      "side": 1,
+      "message": "What is the distinction?",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdec6487_401278bb",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:06:04Z",
+      "side": 1,
+      "message": "Please wrap long lines.",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
