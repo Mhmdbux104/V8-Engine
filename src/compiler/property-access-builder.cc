@@ -4,17 +4,18 @@
 
 #include "src/compiler/property-access-builder.h"
 
+#include "src/base/optional.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/access-info.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/simplified-operator.h"
-#include "src/objects/heap-number.h"
-#include "src/objects/lookup.h"
-
 #include "src/execution/isolate-inl.h"
 #include "src/objects/field-index-inl.h"
+#include "src/objects/heap-number.h"
+#include "src/objects/internal-index.h"
+#include "src/objects/lookup.h"
 
 namespace v8 {
 namespace internal {
@@ -148,15 +149,20 @@ MachineRepresentation PropertyAccessBuilder::ConvertRepresentation(
   }
 }
 
-Node* PropertyAccessBuilder::FoldLoadDictPrototypeConstant(
+base::Optional<Node*> PropertyAccessBuilder::TryFoldLoadDictPrototypeConstant(
     PropertyAccessInfo const& access_info) {
   DCHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
   DCHECK(access_info.IsDictionaryProtoDataConstant());
 
   JSObjectRef holder =
       MakeRef(broker(), access_info.holder().ToHandleChecked());
-  base::Optional<ObjectRef> value =
-      holder.GetOwnDictionaryProperty(access_info.dictionary_index());
+  InternalIndex index = access_info.dictionary_index();
+  base::Optional<ObjectRef> value = holder.TryGetOwnDictionaryProperty(index);
+  if (!value) return {};
+  dependencies()->DependOnPropertyValueSame(
+      holder,
+      FieldIndex::ForPropertyIndex(*holder.map().object(), index.as_int()),
+      *value);
 
   for (Handle<Map> map : access_info.lookup_start_object_maps()) {
     // Non-JSReceivers that passed AccessInfoFactory::ComputePropertyAccessInfo

@@ -3057,7 +3057,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       if (fti.has_call_code()) fti.SerializeCallCode();
     }
   } else if (access_info.IsModuleExport()) {
-    // For JSNativeContextSpecialization::BuildPropertyLoad
+    // For JSNativeContextSpecialization::TryBuildPropertyLoad
     DCHECK(!access_info.constant().is_null());
     MakeRef(broker(), Handle<Cell>::cast(access_info.constant()));
   }
@@ -3080,14 +3080,23 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
 
         if (holder.has_value()) {
           SerializationPolicy policy = SerializationPolicy::kSerializeIfNeeded;
+          const bool is_fast_data_constant = access_info.IsFastDataConstant();
           base::Optional<ObjectRef> constant =
-              access_info.IsFastDataConstant()
+              is_fast_data_constant
                   ? holder->GetOwnFastDataProperty(
                         access_info.field_representation(),
                         access_info.field_index(), policy)
-                  : holder->GetOwnDictionaryProperty(
+                  : holder->TryGetOwnDictionaryProperty(
                         access_info.dictionary_index(), policy);
           if (constant.has_value()) {
+            if (!is_fast_data_constant) {
+              dependencies()->DependOnPropertyValueSame(
+                  *holder,
+                  FieldIndex::ForPropertyIndex(
+                      *holder->map().object(),
+                      access_info.dictionary_index().as_int()),
+                  *constant);
+            }
             result_hints->AddConstant(constant->object(), zone(), broker());
           }
         }
