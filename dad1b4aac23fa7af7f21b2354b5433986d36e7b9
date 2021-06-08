@@ -187,6 +187,30 @@
       },
       "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34180c7f_b3c7718a",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-08T11:15:14Z",
+      "side": 1,
+      "message": "Nah let\u0027s keep it :)",
+      "parentUuid": "1fde6e0a_85ef9cd3",
+      "range": {
+        "startLine": 1834,
+        "startChar": 4,
+        "endLine": 1834,
+        "endChar": 17
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
