@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1c9c5e_386c4f2d",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-08T19:28:29Z",
+      "side": 1,
+      "message": "It can happen with computed property keys and %CreatePrivateSymbol() / %CreatePrivateNameSymbol()  --- However, I believe previously, looking up the transition always failed before in those cases, and now it can succeed (due to using the DONT_ENUM attribute in the transition lookup).\n\nHowever, there is not any real semantic difference between the 2 cases.\n\nI\u0027ll add a test.",
+      "parentUuid": "ebe2a608_6441dac7",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "208c48bf_69c58ce4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba2932a_18307c76",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-08T19:28:29Z",
+      "side": 1,
+      "message": "\"throw if the field does not exist on an ordinary store, or already exists when attempting to define the field\" (I\u0027ve updated the comment)",
+      "parentUuid": "208c48bf_69c58ce4",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdec6487_401278bb",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-08T06:06:04Z",
       "side": 1,
       "message": "Please wrap long lines.",
+      "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b94958d_b833ce7a",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-08T19:28:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdec6487_401278bb",
       "revId": "0ece4dab262aaab8834f3feb58b1a84c81634f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
