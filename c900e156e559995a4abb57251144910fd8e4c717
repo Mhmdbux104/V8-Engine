@@ -67,6 +67,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06654017_c3be6bc5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:35:58Z",
+      "side": 1,
+      "message": "I assume there is some argument as to why (map_reread \u003d\u003d map) implies that the map didn\u0027t change, i.e., why it\u0027s impossible that the map changed from A to B and back to A again while we read the other data in state B. Please add a short comment outlining that argument.",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0973d6ea_e63ed324",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 10
