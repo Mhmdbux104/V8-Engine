@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cef749e_dccea908",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4537,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-08T08:17:00Z",
+      "side": 1,
+      "message": "Right, I thought the two runs are needed because we could have 0 foreground and background tasks, but still microtasks, but in that case the microtasks would have been executed in the previous run already.\n\nI reverted to a more simple loop now.",
+      "parentUuid": "92a563a6_df16fa5c",
+      "range": {
+        "startLine": 4537,
+        "startChar": 15,
+        "endLine": 4537,
+        "endChar": 33
+      },
+      "revId": "672f4259fb1bf7e826840d42a0e2b959342a8d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "383abd83_f320fb11",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-07T18:13:06Z",
       "side": 1,
       "message": "What\u0027s the advantage of this interleaved scheduling?",
+      "range": {
+        "startLine": 4545,
+        "startChar": 39,
+        "endLine": 4545,
+        "endChar": 51
+      },
+      "revId": "672f4259fb1bf7e826840d42a0e2b959342a8d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5a0dc8_4f82967e",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4545,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-08T08:17:00Z",
+      "side": 1,
+      "message": "I thought it\u0027s more fair to execute foreground tasks and background tasks alternately. But with going back to a more simple loop, we can also just revert to the previous behaviour, where we execute one foreground task, then microtasks, then all background tasks that are available. Did that in the latest PS.",
+      "parentUuid": "383abd83_f320fb11",
       "range": {
         "startLine": 4545,
         "startChar": 39,

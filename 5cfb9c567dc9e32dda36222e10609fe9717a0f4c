@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222216ad_7f657080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-08T08:17:00Z",
+      "side": 1,
+      "message": "Thanks for the comments, the loop was indeed more complex than necessary. PTAL.",
+      "revId": "5cfb9c567dc9e32dda36222e10609fe9717a0f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
