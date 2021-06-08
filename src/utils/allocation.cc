@@ -1,4 +1,4 @@
-// Copyright 2012 the V8 project authors. All rights reserved.
+﻿// Copyright 2012 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -13,6 +13,7 @@
 #include "src/base/page-allocator.h"
 #include "src/base/platform/platform.h"
 #include "src/base/sanitizer/lsan-page-allocator.h"
+#include "src/base/platform/wrappers.h"
 #include "src/flags/flags.h"
 #include "src/init/v8.h"
 #include "src/utils/memcopy.h"
@@ -37,6 +38,8 @@ void* AlignedAllocInternal(size_t size, size_t alignment) {
   // posix_memalign is not exposed in some Android versions, so we fall back to
   // memalign. See http://code.google.com/p/android/issues/detail?id=35391.
   ptr = memalign(alignment, size);
+#elif V8_OS_STARBOARD
+  ptr = SbMemoryAllocateAligned(alignment, size);
 #else
   if (posix_memalign(&ptr, alignment, size)) ptr = nullptr;
 #endif
@@ -147,6 +150,8 @@ void AlignedFree(void* ptr) {
 #elif V8_LIBC_BIONIC
   // Using free is not correct in general, but for V8_LIBC_BIONIC it is.
   base::Free(ptr);
+#elif V8_OS_STARBOARD
+  SbMemoryFreeAligned(ptr);
 #else
   base::Free(ptr);
 #endif
