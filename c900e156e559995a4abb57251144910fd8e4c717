@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a19ae53_888d9949",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:32:02Z",
+      "side": 1,
+      "message": "Let\u0027s remove this code and have only one direct-read version.",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "802819c0_6f831741",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 10
@@ -20,6 +37,47 @@
         "endLine": 584,
         "endChar": 55
       },
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d4fb50_8318b2f6",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:32:02Z",
+      "side": 1,
+      "message": "Can\u0027t we simply do an acquire load in 565?",
+      "parentUuid": "802819c0_6f831741",
+      "range": {
+        "startLine": 584,
+        "startChar": 43,
+        "endLine": 584,
+        "endChar": 55
+      },
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0973d6ea_e63ed324",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-08T06:32:02Z",
+      "side": 1,
+      "message": "The class is only instantiated here and only to call one method. Let\u0027s remove the class and put the code here into GetOwnFastDataPropertyFromHeap.",
       "revId": "c900e156e559995a4abb57251144910fd8e4c717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
