@@ -49,7 +49,7 @@ class Simd128 {
 #undef DEFINE_SIMD_TYPE_SPECIFIC_METHODS
 
   explicit Simd128(byte* bytes) {
-    base::Memcpy(static_cast<void*>(val_), reinterpret_cast<void*>(bytes),
+    memcpy(static_cast<void*>(val_), reinterpret_cast<void*>(bytes),
                  kSimd128Size);
   }
 
@@ -135,7 +135,7 @@ class WasmValue {
 
   void CopyTo(byte* to) {
     DCHECK(type_.is_numeric());
-    base::Memcpy(static_cast<void*>(to), static_cast<void*>(bit_pattern_),
+    memcpy(static_cast<void*>(to), static_cast<void*>(bit_pattern_),
                  type_.element_size_bytes());
   }
 
