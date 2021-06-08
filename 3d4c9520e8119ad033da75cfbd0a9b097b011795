@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb1e528_415f3ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-08T14:30:15Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "3d4c9520e8119ad033da75cfbd0a9b097b011795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "802d7548_2df84234",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-08T14:30:15Z",
+      "side": 1,
+      "message": "nit: would be nice to use `Fallback fallback, LanguageDisplay dialect` here (and several times below).\n\nIf you change the enum definition to:\n\n  enum LanguageDialect : bool { kDialect \u003d true, kStandard \u003d false };\n\nthen you can even keep the shorthand\n\n  dialect ? UDISPCTX_DIALECT_NAMES : UDISPCTX_STANDARD_NAMES\n\nwithout needing to manually compare `dialect \u003d\u003d kDialect ? ...`.",
+      "range": {
+        "startLine": 90,
+        "startChar": 56,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "3d4c9520e8119ad033da75cfbd0a9b097b011795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a0cf807_66588948",
+        "filename": "test/intl/displaynames/resolved-options-v2.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-08T14:30:15Z",
+      "side": 1,
+      "message": "nit: 80col. Three more times below.",
+      "range": {
+        "startLine": 11,
+        "startChar": 80,
+        "endLine": 11,
+        "endChar": 86
+      },
+      "revId": "3d4c9520e8119ad033da75cfbd0a9b097b011795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
