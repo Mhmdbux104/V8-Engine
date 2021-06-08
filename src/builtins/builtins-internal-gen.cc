@@ -432,15 +432,15 @@ class TSANRelaxedStoreCodeStubAssembler : public CodeStubAssembler {
   }
 
   void GenerateTSANRelaxedStore(SaveFPRegsMode fp_mode, int size) {
-    TNode<ExternalReference> function = GetExternalReference(size);
-    auto address =
-        UncheckedParameter<IntPtrT>(TSANRelaxedStoreDescriptor::kAddress);
-    TNode<IntPtrT> value = BitcastTaggedToWord(
-        UncheckedParameter<Object>(TSANRelaxedStoreDescriptor::kValue));
-    CallCFunctionWithCallerSavedRegisters(
-        function, MachineType::Int32(), fp_mode,
-        std::make_pair(MachineType::IntPtr(), address),
-        std::make_pair(MachineType::IntPtr(), value));
+    // TNode<ExternalReference> function = GetExternalReference(size);
+    // auto address =
+    //     UncheckedParameter<IntPtrT>(TSANRelaxedStoreDescriptor::kAddress);
+    // TNode<IntPtrT> value = BitcastTaggedToWord(
+    //     UncheckedParameter<Object>(TSANRelaxedStoreDescriptor::kValue));
+    // CallCFunctionWithCallerSavedRegisters(
+    //     function, MachineType::Int32(), fp_mode,
+    //     std::make_pair(MachineType::IntPtr(), address),
+    //     std::make_pair(MachineType::IntPtr(), value));
     Return(UndefinedConstant());
   }
 };

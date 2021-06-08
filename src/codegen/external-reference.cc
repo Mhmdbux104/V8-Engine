@@ -1169,8 +1169,8 @@ FUNCTION_REFERENCE(atomic_pair_compare_exchange_function,
 // static_cast inside the method will ignore the bits which will not be stored.
 static void tsan_relaxed_store_32_bits(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
-    base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
-                        static_cast<base::Atomic32>(value));
+  // base::Relaxed_Store(reinterpret_cast<base::Atomic32*>(addr),
+  //                     static_cast<base::Atomic32>(value));
 #else
   UNREACHABLE();
 #endif  // V8_TARGET_ARCH_X64
@@ -1178,8 +1178,8 @@ static void tsan_relaxed_store_32_bits(Address addr, int64_t value) {
 
 static void tsan_relaxed_store_64_bits(Address addr, int64_t value) {
 #if V8_TARGET_ARCH_X64
-  base::Relaxed_Store(reinterpret_cast<base::Atomic64*>(addr),
-                      static_cast<base::Atomic64>(value));
+  // base::Relaxed_Store(reinterpret_cast<base::Atomic64*>(addr),
+  //                     static_cast<base::Atomic64>(value));
 #else
   UNREACHABLE();
 #endif  // V8_TARGET_ARCH_X64

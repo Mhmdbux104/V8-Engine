@@ -501,6 +501,8 @@ void TurboAssembler::CallTSANRelaxedStoreStub(Register address, Register value,
   if (mode == StubCallMode::kCallWasmRuntimeStub) {
     // Use {near_call} for direct Wasm call within a module.
     auto wasm_target = wasm::WasmCode::GetTSANRelaxedStoreStub(fp_mode, size);
+    USE(wasm_target);
+    DebugBreak();
     near_call(wasm_target, RelocInfo::WASM_STUB_CALL);
   } else {
     auto builtin_index = Builtins::GetTSANRelaxedStoreStub(fp_mode, size);

@@ -105,6 +105,10 @@ bool IsUnexpectedCodeObject(Isolate* isolate, HeapObject obj) {
     case Builtins::kRecordWriteOmitRememberedSetSaveFP:
     case Builtins::kRecordWriteEmitRememberedSetIgnoreFP:
     case Builtins::kRecordWriteOmitRememberedSetIgnoreFP:
+    case Builtins::kTSANRelaxedStore32IgnoreFP:
+    case Builtins::kTSANRelaxedStore32SaveFP:
+    case Builtins::kTSANRelaxedStore64IgnoreFP:
+    case Builtins::kTSANRelaxedStore64SaveFP:
       return false;
     default:
       return true;

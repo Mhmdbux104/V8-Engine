@@ -20,6 +20,7 @@
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/osr.h"
 #include "src/heap/memory-chunk.h"
+#include "src/objects/code-kind.h"
 #include "src/objects/smi.h"
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -376,11 +377,18 @@ void EmitTSANStoreOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
                               TurboAssembler* tasm, Operand operand,
                               Register value_reg, X64OperandConverter& i,
                               StubCallMode mode, int size) {
-  Register scratch0 = i.TempRegister(0);
-  auto tsan_ool = zone->New<OutOfLineTSANRelaxedStore>(
-      codegen, operand, value_reg, scratch0, mode, size);
-  tasm->jmp(tsan_ool->entry());
-  tasm->bind(tsan_ool->exit());
+  // The code created for CodeKind::FOR_TESTING is not real code and it fails
+  // when trying to load an external reference in them and we can't call a
+  // builtin.
+  if (codegen->code_kind() == CodeKind::FOR_TESTING) return;
+
+  if (FLAG_only_turbofan) {
+    Register scratch0 = i.TempRegister(0);
+    auto tsan_ool = zone->New<OutOfLineTSANRelaxedStore>(
+        codegen, operand, value_reg, scratch0, mode, size);
+    tasm->jmp(tsan_ool->entry());
+    tasm->bind(tsan_ool->exit());
+  }
 }
 
 void EmitTSANStoreOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
@@ -1271,6 +1279,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Register value = i.InputRegister(index);
       Register scratch0 = i.TempRegister(0);
 
+      // TODO(solanes): Move this after the store for consistency.
       EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
                                DetermineStubCallMode(), kTaggedSize);
       Register scratch1 = i.TempRegister(1);
@@ -2181,9 +2190,16 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         size_t index = 0;
         Operand operand = i.MemoryOperand(&index);
         if (HasImmediateInput(instr, index)) {
-          __ movl(operand, i.InputImmediate(index));
+          Immediate value = i.InputImmediate(index);
+          __ movl(operand, value);
+          EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
+                                   DetermineStubCallMode(), kInt32Size);
         } else {
-          __ movl(operand, i.InputRegister(index));
+          Register value = i.InputRegister(index);
+          __ movl(operand, value);
+          // Emitting this call makes it fail.
+          // EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
+          //                          DetermineStubCallMode(), kInt32Size);
         }
       }
       EmitWordLoadPoisoningIfNeeded(this, opcode, instr, i);
@@ -2217,11 +2233,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Operand operand = i.MemoryOperand(&index);
       if (HasImmediateInput(instr, index)) {
         Immediate value = i.InputImmediate(index);
+        // TODO(solanes): Move this after the store for consistency.
         EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
                                  DetermineStubCallMode(), kTaggedSize);
         __ StoreTaggedField(operand, value);
       } else {
         Register value = i.InputRegister(index);
+        // TODO(solanes): Move this after the store for consistency.
         EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
                                  DetermineStubCallMode(), kTaggedSize);
         __ StoreTaggedField(operand, value);
@@ -2236,9 +2254,15 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         size_t index = 0;
         Operand operand = i.MemoryOperand(&index);
         if (HasImmediateInput(instr, index)) {
-          __ movq(operand, i.InputImmediate(index));
+          Immediate value = i.InputImmediate(index);
+          __ movq(operand, value);
+          // EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
+          //                          DetermineStubCallMode(), kInt64Size);
         } else {
-          __ movq(operand, i.InputRegister(index));
+          Register value = i.InputRegister(index);
+          __ movq(operand, value);
+          // EmitTSANStoreOOLIfNeeded(zone(), this, tasm(), operand, value, i,
+          //                          DetermineStubCallMode(), kInt64Size);
         }
       }
       EmitWordLoadPoisoningIfNeeded(this, opcode, instr, i);
