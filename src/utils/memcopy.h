@@ -87,7 +87,7 @@ inline void MemCopy(void* dest, const void* src, size_t size) {
   switch (size) {
 #define CASE(N)                 \
   case N:                       \
-    base::Memcpy(dest, src, N); \
+    memcpy(dest, src, N); \
     return;
     CASE(1)
     CASE(2)
