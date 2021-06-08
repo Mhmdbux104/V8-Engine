@@ -16,6 +16,46 @@
       "message": "Thanks for the comments, the loop was indeed more complex than necessary. PTAL.",
       "revId": "5cfb9c567dc9e32dda36222e10609fe9717a0f4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5b9d42_48014af2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-08T08:27:55Z",
+      "side": 1,
+      "message": "LGTM with question",
+      "revId": "5cfb9c567dc9e32dda36222e10609fe9717a0f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992aaa52_1c7695ec",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4538,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-08T08:27:55Z",
+      "side": 1,
+      "message": "I wonder if this condition here is necessary. Do you know, does it hurt to call {PerformCheckpoint} even when no foreground task was executed?\n\nI was wondering if a background task could create a Microtask, but I guess that\u0027s not possible, because a background task is not allowed to access the isolate.",
+      "range": {
+        "startLine": 4538,
+        "startChar": 6,
+        "endLine": 4538,
+        "endChar": 20
+      },
+      "revId": "5cfb9c567dc9e32dda36222e10609fe9717a0f4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
