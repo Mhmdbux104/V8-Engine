@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b8f2d12_a665b704",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-08T10:08:41Z",
+      "side": 1,
+      "message": "Very interesting, thanks y\u0027all. Georg, maybe that isn\u0027t sufficient because although we do control the store to that field in the object migration case, that field could be stored to by generated code (without release store capability).\n\nFor the moment it\u0027s easy to copy the InitializationMemoryFence idea in, too.",
+      "parentUuid": "e0d4fb50_8318b2f6",
+      "range": {
+        "startLine": 584,
+        "startChar": 43,
+        "endLine": 584,
+        "endChar": 55
+      },
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06654017_c3be6bc5",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 10
