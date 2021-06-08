@@ -45,6 +45,52 @@
       },
       "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75a469cd_7c94d31c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-08T07:42:56Z",
+      "side": 1,
+      "message": "You could make these helpers in Shell \n(Shell::FunctionAndArgumentsToString); then they could stay in the orig location and the diff would be easier to review.",
+      "range": {
+        "startLine": 1825,
+        "startChar": 5,
+        "endLine": 1825,
+        "endChar": 33
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa47da4_68b38b77",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-08T07:42:56Z",
+      "side": 1,
+      "message": "Instead of having the out-parameter \"source\" and returning a bool, you can return a MaybeHandle, and return an empty MaybeHandle to indicate failure.",
+      "range": {
+        "startLine": 1834,
+        "startChar": 4,
+        "endLine": 1834,
+        "endChar": 17
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
