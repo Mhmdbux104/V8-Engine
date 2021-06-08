@@ -33,6 +33,23 @@
       "message": "PTAL",
       "revId": "211a9c430199a8ddeb80f0e1fa1e436f4a32983e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3c37a7_9929d5f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-06-08T18:07:40Z",
+      "side": 1,
+      "message": "Looks like this is already fixed, per the attached bug. Apologies for not getting to this, was out Friday \u0026 Monday.",
+      "revId": "211a9c430199a8ddeb80f0e1fa1e436f4a32983e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
