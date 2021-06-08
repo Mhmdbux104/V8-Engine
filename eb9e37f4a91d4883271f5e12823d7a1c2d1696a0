@@ -33,6 +33,24 @@
       "message": "Hi Manos,\n\nI have a few questions/comments on this CL;\n\nHow come the changes are only applied on get/set globals and regular LoadMem/StoreMem are still LE enforced?\n\nWith this CL we are getting failures on 100+ Simd test cases on S390. Checking \"I8x16ReplaceLane\" as an example, it seems to be related to lane numbering.\nBesides endianness, another difference between s390 and x64 is that lane numbers are reversed, i.e this is a x64 Simd reg:\n```\n[lane_N           Lane_0]\n```\nAnd this is a S390 Simd reg:\n```\n[lane_0           Lane_N]\n```\nSo assuming a 8x16 Simd register content is [15, ... ,1 , 0] , applying this CL and storing the register in LE format will be [0 , 1, ...., 15] in memory but in BE format it will remain as [15, ... ,1 , 0] hence a mismatch. Note the original data was not loaded from memory, it was populated by passing lane numbers which differs on these platforms.\nThe current `WriteLittleEndianValue` enforces this to be in LE order on either platform once it is stored.\n\nAnd the last comment is regarding the Simd interpreter. The interpreter tests are also failing as they have similar workarounds which might need to be changed?",
       "revId": "eb9e37f4a91d4883271f5e12823d7a1c2d1696a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9cad31_eaea0129",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-08T08:23:01Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nThanks for your feedback.\n\nMemory loads and stores are different than anything else because the difference of endianness is observable. Consider the sequence\ni32.store(address, 0x01); i32.load_8(address)\nIf we do not impose little endianness in memory, this will result in 0x01 in little endian architectures and 0x00 in big endian, which is not desirable. On the other hand, globals and other storage (e.g. struct fields in wasm-gc) are not observable as bytes.\n\nUnfortunately, I missed that removing endianness is not that simple for Simd. I will try to see if there is a way to handle it uniformly with other types, otherwise I will revert Simd to the previous behavior.",
+      "parentUuid": "3d88a2e1_4b88f73e",
+      "revId": "eb9e37f4a91d4883271f5e12823d7a1c2d1696a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
