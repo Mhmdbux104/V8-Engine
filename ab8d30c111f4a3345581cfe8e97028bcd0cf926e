@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bab1996e_bf31e5c9",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1665,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-08T14:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6941b5d2_b7b22d4f",
+      "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0844a7_ce1f814a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-06-07T13:43:11Z",
       "side": 1,
       "message": "Why is this still relevant when we are protected from migration?",
+      "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6221703b_9f5ee5d1",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1706,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-08T14:07:31Z",
+      "side": 1,
+      "message": "Discussed offline: the disagreement between map and boilerplate object contents is not due to concurrency, rather that\u0027s how boilerplates work in general. The map may migrate while boilerplate contents remain the same.",
+      "parentUuid": "ef0844a7_ce1f814a",
       "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d16e674_03b3523e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-08T14:07:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdbb6fb5_c6c248c5",
+      "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "154fc825_32d36f39",
@@ -65,6 +119,24 @@
       "writtenOn": "2021-06-07T13:43:11Z",
       "side": 1,
       "message": "This and the previous class are identical modulo a mutex depth reference. It might make sense to have the common code in a base class and have two one-line subclasses that only define a constructor (in which they differ).\n\nActually I don\u0027t understand why e.g. BoilerplateMigrationGuardIfNeeded bakes in broker_-\u003eboilerplate_migration_mutex_depth_ but takes isolate()-\u003eboilerplate_migration_access() as argument.",
+      "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aab79ba_3b3e4069",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-08T14:07:31Z",
+      "side": 1,
+      "message": "No special reason - I refactored into a common base class.",
+      "parentUuid": "154fc825_32d36f39",
       "revId": "ab8d30c111f4a3345581cfe8e97028bcd0cf926e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
