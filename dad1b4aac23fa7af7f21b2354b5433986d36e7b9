@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1addea_2e36e0a8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1784,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-08T11:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cb75899_248b6fd7",
+      "range": {
+        "startLine": 1784,
+        "startChar": 0,
+        "endLine": 1784,
+        "endChar": 4
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd531ba_383b0a02",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-07T14:34:37Z",
       "side": 1,
       "message": "I feel like this should go into FunctionAndArgumentsToString as it\u0027s only relevant there.\n\nAnd then probably ReadCodeTypeAndArguments \u003d\u003e ReadCodeType",
+      "range": {
+        "startLine": 1815,
+        "startChar": 1,
+        "endLine": 1819,
+        "endChar": 5
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af36fce_8f212ff9",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1819,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-08T11:07:11Z",
+      "side": 1,
+      "message": "For this, you\u0027d need to change `FunctionAndArgumentsToString()` to have access to the `args`. I didn\u0027t add this part of the code, but I think I kinda like it this way, it\u0027s a bit more generic. What do you think?",
+      "parentUuid": "5cd531ba_383b0a02",
       "range": {
         "startLine": 1815,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c126d8c8_ad142ca1",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1825,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-08T11:07:11Z",
+      "side": 1,
+      "message": "Done! That\u0027s patch set 2 and it includes no other changes.",
+      "parentUuid": "75a469cd_7c94d31c",
+      "range": {
+        "startLine": 1825,
+        "startChar": 5,
+        "endLine": 1825,
+        "endChar": 33
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa47da4_68b38b77",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-06-08T07:42:56Z",
       "side": 1,
       "message": "Instead of having the out-parameter \"source\" and returning a bool, you can return a MaybeHandle, and return an empty MaybeHandle to indicate failure.",
+      "range": {
+        "startLine": 1834,
+        "startChar": 4,
+        "endLine": 1834,
+        "endChar": 17
+      },
+      "revId": "dad1b4aac23fa7af7f21b2354b5433986d36e7b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fde6e0a_85ef9cd3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1834,
+      "author": {
+        "id": 1455481
+      },
+      "writtenOn": "2021-06-08T11:07:11Z",
+      "side": 1,
+      "message": "I didn\u0027t change this function, only moved it. Do you still want to include this change?",
+      "parentUuid": "8aa47da4_68b38b77",
       "range": {
         "startLine": 1834,
         "startChar": 4,
