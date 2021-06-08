@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c61c3cd_4678859e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-08T10:30:41Z",
+      "side": 1,
+      "message": "Done. There were two other issues: I did not always set the debug flag in the {kLiftoffForFuzzing} tier, and some build issue on Mac because constructing a WasmValue from a {uintptr_t} was ambiguous (see mac64 bot failure in PS 1), so I used {WasmValue::FromUintPtr} in PS 4.",
+      "parentUuid": "0322bcfb_e4521358",
+      "revId": "ac2e1311cf76f2194f1783d3eff3ea43e3e7fa4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5af9c2d0_71cff01d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 1

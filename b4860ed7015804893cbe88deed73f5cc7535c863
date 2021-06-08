@@ -33,6 +33,24 @@
       "message": "This needs to go inside the {EmitDebuggingInfo} method to still allow inlining of {NextInstruction} in all callers.\n\nFor context: Since {TraceCacheState} is a no-op in release builds, this whole method just translates to \"if (for_debugging_) { EmitDebuggingInfo(...); }\", which will be inlined everywhere. It would be nice to keep that property.",
       "revId": "b4860ed7015804893cbe88deed73f5cc7535c863",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cf96fe_04572ce2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-08T10:30:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d0f565e_8d0fae6f",
+      "revId": "b4860ed7015804893cbe88deed73f5cc7535c863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
