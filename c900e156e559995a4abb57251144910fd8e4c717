@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9641c6_83b00145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-08T12:04:45Z",
+      "side": 1,
+      "message": "Now that you have it somewhat implemented, do you think this is feasible or should we reconsider the approach?",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a19ae53_888d9949",
@@ -79,6 +96,30 @@
       "side": 1,
       "message": "Very interesting, thanks y\u0027all. Georg, maybe that isn\u0027t sufficient because although we do control the store to that field in the object migration case, that field could be stored to by generated code (without release store capability).\n\nFor the moment it\u0027s easy to copy the InitializationMemoryFence idea in, too.",
       "parentUuid": "e0d4fb50_8318b2f6",
+      "range": {
+        "startLine": 584,
+        "startChar": 43,
+        "endLine": 584,
+        "endChar": 55
+      },
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60aaaaf_0772afcb",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-08T12:04:45Z",
+      "side": 1,
+      "message": "\u003e Can\u0027t we simply do an acquire load in 565?\n\nYeah, I think that\u0027d implicitly prevent and reordering across the 3 loads.\n\n\u003e For the moment it\u0027s easy to copy the InitializationMemoryFence idea in, too.\n\nIMHO, Georgs suggestion is actually simpler and it doesn\u0027t require a different execution for TSAN.",
+      "parentUuid": "2b8f2d12_a665b704",
       "range": {
         "startLine": 584,
         "startChar": 43,
