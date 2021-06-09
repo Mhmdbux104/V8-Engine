@@ -51,6 +51,24 @@
       "parentUuid": "f182dfac_1239a238",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62d28f3_fdaa7dd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-09T15:31:27Z",
+      "side": 1,
+      "message": "Thanks for the information Manos.\n\nSo it real wasm code, we will never load a global variable into a Simd register and extract a lane? Because this will not work anymore with native endianness as we have hard coded to reverse lane numbers in our codegen as you saw.\n\nWe are still getting about 20 failures, one of which being this:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/wasm/test-gc.cc;l\u003d1845\n```\nout/s390x.debug/cctest test-gc/RunWasmLiftoff_GlobalInitReferencingGlobal\n#\n# Fatal error in ../../test/cctest/wasm/test-gc.cc, line 196\n# Check failed: expected \u003d\u003d packer-\u003ePop\u003cint32_t\u003e() (42 vs. 704643072).\n#\n#\n```\n`0x2a` vs `0x2a000000`, seems like we are still reversing a load somewhere.",
+      "parentUuid": "7ed7bcae_92c83e10",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
