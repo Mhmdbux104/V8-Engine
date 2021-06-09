@@ -240,6 +240,8 @@ TEST(InspectTwoByteExternalizing) {
 // InspectOneByteExternalizing, but using thin strings.
 TEST(InspectOneByteExternalizing_ThinString) {
   if (!FLAG_thin_strings) return;
+  // Only young-gen strings can turn into ThinStrings.
+  if (FLAG_single_generation) return;
 
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
@@ -303,6 +305,8 @@ TEST(InspectOneByteExternalizing_ThinString) {
 // strings.
 TEST(InspectOneIntoTwoByteExternalizing_ThinString) {
   if (!FLAG_thin_strings) return;
+  // Only young-gen strings can turn into ThinStrings.
+  if (FLAG_single_generation) return;
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
 
@@ -365,6 +369,8 @@ TEST(InspectOneIntoTwoByteExternalizing_ThinString) {
 // InspectTwoByteExternalizing, but using thin strings.
 TEST(InspectTwoByteExternalizing_ThinString) {
   if (!FLAG_thin_strings) return;
+  // Only young-gen strings can turn into ThinStrings.
+  if (FLAG_single_generation) return;
 
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
