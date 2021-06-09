@@ -87,6 +87,24 @@
       "parentUuid": "b62d28f3_fdaa7dd9",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfaa0c6f_bc13e58d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T15:46:07Z",
+      "side": 1,
+      "message": "Yes, we will load a Simd global into a register. The idea is that now, the global is stored in BE order, so we do not have to do the reversing when loading. See changes in liftoff-compiler (which I uploaded about an hour ago). After loading into the register, a Simd value should be represented as before, and all the code should work as before.\n\nI\u0027m fine with removing the decltype code.",
+      "parentUuid": "570b0e39_d32e0265",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
