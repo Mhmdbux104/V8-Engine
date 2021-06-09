@@ -33,6 +33,24 @@
       "message": "Could this just live in runtime-call-stats.h instead of having to create a new header?",
       "revId": "bf11dd389b8594a3a33b86dfe1c73c322fa53a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d209545_f6f7c1b4",
+        "filename": "src/logging/runtime-call-stats-scope.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-09T16:40:08Z",
+      "side": 1,
+      "message": "counters.h depends on runtime-call-stats.h. This is an inline function that uses Counters so must come after the Counters dependency. Even if it were possible to push it into r-c-s.h, it would prevent the purpose of this CL in removing isolate.h from the dependency chain.\n\n(Counters has a RuntimeCallStats object as a member so can\u0027t solve it \nwith forward declarations).",
+      "parentUuid": "e2911b0a_711c0843",
+      "revId": "bf11dd389b8594a3a33b86dfe1c73c322fa53a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
