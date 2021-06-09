@@ -3493,22 +3493,21 @@ bool JSNativeContextSpecialization::InferMaps(
 
 base::Optional<MapRef> JSNativeContextSpecialization::InferRootMap(
     Node* object) const {
+  base::Optional<MapRef> result;
   HeapObjectMatcher m(object);
   if (m.HasResolvedValue()) {
     MapRef map = m.Ref(broker()).map();
-    return map.FindRootMap();
+    result = map.FindRootMap();
   } else if (m.IsJSCreate()) {
     base::Optional<MapRef> initial_map =
         NodeProperties::GetJSCreateMap(broker(), object);
-    if (initial_map.has_value()) {
-      if (!initial_map->FindRootMap().has_value()) {
-        return base::nullopt;
-      }
-      DCHECK(initial_map->equals(*initial_map->FindRootMap()));
-      return *initial_map;
-    }
+    if (!initial_map.has_value()) return {};
+    if (!initial_map->FindRootMap().has_value()) return {};
+    DCHECK(initial_map->equals(*initial_map->FindRootMap()));
+    result = *initial_map;
   }
-  return base::nullopt;
+  if (result.has_value() && result->is_abandoned_prototype_map()) return {};
+  return result;
 }
 
 Node* JSNativeContextSpecialization::BuildLoadPrototypeFromObject(
