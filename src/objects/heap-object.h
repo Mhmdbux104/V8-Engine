@@ -222,6 +222,22 @@ class HeapObject : public Object {
 OBJECT_CONSTRUCTORS_IMPL(HeapObject, Object)
 CAST_ACCESSOR(HeapObject)
 
+template <typename T>
+class NewObject {
+ public:
+  void CheckValid(T object) { DCHECK(object == object_); }
+  T get() { return object_; }
+  T* operator->() { return &object_; }
+
+ private:
+  friend class Factory;
+  explicit NewObject(T object) : object_(object) {}
+  NewObject<T>(const NewObject<T>&) = default;
+  NewObject<T>& operator=(const NewObject<T>&) = default;
+
+  T object_;
+};
+
 }  // namespace internal
 }  // namespace v8
 
