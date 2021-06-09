@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb39012_1d05476c",
+        "filename": "test/cctest/wasm/test-run-wasm-bulk-memory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2021-06-09T22:13:51Z",
+      "side": 1,
+      "message": "They are -- see line 439, null \u003d 0xDEADBEEF.",
+      "parentUuid": "29e2d203_7c31eb9a",
+      "range": {
+        "startLine": 450,
+        "startChar": 54,
+        "endLine": 450,
+        "endChar": 58
+      },
+      "revId": "fbc7357a21cc40851d1a72ad47af9dc7142da162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "150ade5a_808231e8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7201dd77_90772a2e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3013,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2021-06-09T22:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150ade5a_808231e8",
+      "range": {
+        "startLine": 3013,
+        "startChar": 27,
+        "endLine": 3013,
+        "endChar": 37
+      },
+      "revId": "fbc7357a21cc40851d1a72ad47af9dc7142da162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee6510f_d1d6ca88",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-09T16:35:08Z",
       "side": 1,
       "message": "This is an int, but the formal argument was changed to a byte.",
+      "range": {
+        "startLine": 3109,
+        "startChar": 27,
+        "endLine": 3109,
+        "endChar": 37
+      },
+      "revId": "fbc7357a21cc40851d1a72ad47af9dc7142da162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77270dd_96092c58",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3109,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2021-06-09T22:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee6510f_d1d6ca88",
       "range": {
         "startLine": 3109,
         "startChar": 27,
