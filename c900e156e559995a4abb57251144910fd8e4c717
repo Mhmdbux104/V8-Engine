@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9438563_61e78400",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f0ad19_8d49c1cd",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eecaa3d5_302db026",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-06-08T13:06:12Z",
       "side": 1,
       "message": "Do we do this elsewhere too? Not sure it\u0027s too useful given IsValid is always called before Install (and must have returned true).",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1103f0d_4ce8673f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "Right on, removed the DCHECK.",
+      "parentUuid": "eecaa3d5_302db026",
       "revId": "c900e156e559995a4abb57251144910fd8e4c717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aba0e65_2bec7032",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a19ae53_888d9949",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c22a8b2_47170e25",
@@ -100,6 +154,24 @@
       "writtenOn": "2021-06-08T12:07:48Z",
       "side": 1,
       "message": "I think you\u0027ll need extra wrapping around this (see JSObject::FastPropertyAt).",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64c9c27_596eceff",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "I did adjust this to do the wrapping, but importantly, I only wrap after the field is validated as being within the object.",
+      "parentUuid": "1c22a8b2_47170e25",
       "revId": "c900e156e559995a4abb57251144910fd8e4c717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6805b35_b82cb41d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4022,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22d7e73d_fe28a44b",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396edc79_fb64f24d",
@@ -323,6 +413,24 @@
       "writtenOn": "2021-06-08T13:06:12Z",
       "side": 1,
       "message": "Are these changes still needed?",
+      "revId": "c900e156e559995a4abb57251144910fd8e4c717",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f241dbb_bd76ff91",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "No, thank you!",
+      "parentUuid": "396edc79_fb64f24d",
       "revId": "c900e156e559995a4abb57251144910fd8e4c717",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

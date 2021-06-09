@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbc8b0e_a0681d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-09T15:49:32Z",
+      "side": 1,
+      "message": "Resolved more comments. Todo list on my side is: a test, and TSAN will likely complain about the load of the property backing store (thx Jakob for a heads up on that this morning).",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
