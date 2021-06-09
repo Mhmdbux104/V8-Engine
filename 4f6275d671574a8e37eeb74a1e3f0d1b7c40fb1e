@@ -302,6 +302,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb6569c8_380a8b22",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-09T07:23:55Z",
+      "side": 1,
+      "message": "This reasoning is slightly wrong, because if the result of an OR doesn\u0027t fit in a Smi (because it doesn\u0027t fit in 31 bits), it will be put in a HeapNumber instead. Then, your unchecked untag operation will untag the HeapNumber _pointer_, instead of the Smi value. This could lead to false matches in the jump table.",
+      "parentUuid": "5dfe5d32_bfce0548",
+      "range": {
+        "startLine": 1988,
+        "startChar": 41,
+        "endLine": 1988,
+        "endChar": 78
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0089a161_bfd13b71",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 10
@@ -337,6 +361,30 @@
       "side": 1,
       "message": "Sorry to clarify would this be in debug mode only? (Because otherwise since the cases in the map mirror the jump table and it is empty if no jump table is used)",
       "parentUuid": "0089a161_bfd13b71",
+      "range": {
+        "startLine": 2049,
+        "startChar": 23,
+        "endLine": 2049,
+        "endChar": 25
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d55fa8_bb4a571b",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-09T07:23:55Z",
+      "side": 1,
+      "message": "I was just thinking that checking the boolean is cheaper than doing the map lookup, even if empty. Doesn\u0027t massively matter though.",
+      "parentUuid": "48209319_6e3ab5d6",
       "range": {
         "startLine": 2049,
         "startChar": 23,
