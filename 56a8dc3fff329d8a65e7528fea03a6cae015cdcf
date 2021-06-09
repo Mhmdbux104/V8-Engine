@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c81f12_0dcaedad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T08:11:13Z",
+      "side": 1,
+      "message": "nit: mention the fixed test",
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f70cd336_d4401b8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T08:11:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c4796de_115ef786",
@@ -14,6 +54,40 @@
       "writtenOn": "2021-06-09T08:09:00Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e0b693_4f1cb300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T08:11:13Z",
+      "side": 1,
+      "message": "Ty, lgtm.",
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d41d5f3f_bd972f26",
+        "filename": "test/mjsunit/baseline/batch-compilation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T08:11:13Z",
+      "side": 1,
+      "message": "Perhaps add a TODO on the bug to remove the flags if we fix fuzzers?",
       "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
