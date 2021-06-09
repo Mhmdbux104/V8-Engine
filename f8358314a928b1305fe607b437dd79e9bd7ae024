@@ -16,6 +16,23 @@
       "message": "Jakob: PTAL.\nMichael: Please approve factory.cc.",
       "revId": "f8358314a928b1305fe607b437dd79e9bd7ae024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48202f8c_3d463b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-09T10:15:43Z",
+      "side": 1,
+      "message": "factory lgtm",
+      "revId": "f8358314a928b1305fe607b437dd79e9bd7ae024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
