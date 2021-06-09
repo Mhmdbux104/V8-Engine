@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6bb351_48d33001",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-09T10:49:23Z",
+      "side": 0,
+      "message": "How certain is it that it will stay that way? \n\nIf the expectation is that this can change again, then maybe we should just keep it for now.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "9c1d7308636f06151b6b23dcca8b1f9ec01f7089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
