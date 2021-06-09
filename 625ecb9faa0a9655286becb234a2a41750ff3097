@@ -159,6 +159,24 @@
       "parentUuid": "3da29df5_3a4d37b4",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c631308_cd8c67bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-09T19:03:27Z",
+      "side": 1,
+      "message": "Or alternatively, `LANE` could also be applied to the output instead:\n```\n -    CHECK_EQ(i, output[i]);\n +    CHECK_EQ(i, LANE(output, i));\n```",
+      "parentUuid": "72e051d7_5d7cde65",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
