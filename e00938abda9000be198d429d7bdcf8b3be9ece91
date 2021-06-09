@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0f0c6e_04babb88",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-06-09T17:05:32Z",
+      "side": 1,
+      "message": "nothing happens. the code is a bit hairy there but I hope to refactor this out on a future pass",
+      "parentUuid": "443994b6_d4e21b88",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a55b1ba3_3bbfa7f3",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-09T16:15:38Z",
       "side": 1,
       "message": "nit: Maybe just call it \"greedy\" until we have any other policy? I think we have greedy, log and default.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 20
+      },
+      "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c440933_cb9e5ce3",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-06-09T17:05:32Z",
+      "side": 1,
+      "message": "we have 1 more greedy that I did not extract since it was singular ... but I like this name because of that",
+      "parentUuid": "a55b1ba3_3bbfa7f3",
       "range": {
         "startLine": 314,
         "startChar": 0,
