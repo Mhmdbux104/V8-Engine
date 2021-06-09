@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f01f1be_e8cf46b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T08:55:08Z",
+      "side": 1,
+      "message": "First, I would really like to see this CL split into some smaller refactorings. That would make reviewing a lot easier.\n\nSecond (as discussed offline), the union in WasmValue introduces undefined behavior if we read a different union member than was written. (I didn\u0027t review the rest yet, as I find it difficult to get a full picture of what exactly is being changed)",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
