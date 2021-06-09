@@ -69,6 +69,24 @@
       "parentUuid": "7ed7bcae_92c83e10",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570b0e39_d32e0265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-09T15:34:26Z",
+      "side": 1,
+      "message": "Also forgot to mention, `sizeof(std::remove_pointer\u003cdecltype(ptr)\u003e::type)` is not compiling, I changed it to `sizeof(ptr[index])` for now.",
+      "parentUuid": "b62d28f3_fdaa7dd9",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
