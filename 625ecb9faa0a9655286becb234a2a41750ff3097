@@ -141,6 +141,24 @@
       "parentUuid": "c6a926ea_df23ec24",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e051d7_5d7cde65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-09T18:51:00Z",
+      "side": 1,
+      "message": "Thanks for clarifying. Yes as long as the loaded values were previously also stored in native order (i.e not stored with LE enforced) then we are fine.\n\nWith your latest changes there is only one test case failing. `Select_s128_parameters` under `wasm/test-run-wasm.cc`. The lanes are reversed when running in BE mode. Modifying the actual lanes without reversing seems to fix the issue:\n\n```\n -    LANE(g0, i) \u003d i;\n -    LANE(g1, i) \u003d i + 4;\n +    g0[i] \u003d i;\n +    g1[i] \u003d i + 4;\n...\n\nI also wanted to pint out the usage of `*reinterpret_cast\u003c\u003e` in the CL as it might cause type aliasing issues with undefined behaviour. `bit_cast` defined under `base/macros.h` could be safer.",
+      "parentUuid": "3da29df5_3a4d37b4",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
