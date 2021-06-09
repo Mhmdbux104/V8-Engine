@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7495d94b_e7a754b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-09T08:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c81f12_0dcaedad",
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f70cd336_d4401b8c",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-09T08:11:13Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 9,
+        "startChar": 44,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "623742c7_3ccb7ca4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-09T08:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f70cd336_d4401b8c",
       "range": {
         "startLine": 9,
         "startChar": 44,
@@ -88,6 +130,24 @@
       "writtenOn": "2021-06-09T08:11:13Z",
       "side": 1,
       "message": "Perhaps add a TODO on the bug to remove the flags if we fix fuzzers?",
+      "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01caec72_a0892fe0",
+        "filename": "test/mjsunit/baseline/batch-compilation.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-09T08:16:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41d5f3f_bd972f26",
       "revId": "56a8dc3fff329d8a65e7528fea03a6cae015cdcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
