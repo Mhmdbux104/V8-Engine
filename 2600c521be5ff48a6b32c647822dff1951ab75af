@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354eecc1_2eb5ee20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-09T14:47:49Z",
+      "side": 1,
+      "message": "FWIW when I was asking around for the preferred way in C++ to make STL algorithms like reverse and fill use atomic accesses, the answer from jyasskin@ was to prefer manual implementations over custom iterators, because custom iterators require understanding not just the custom iterators but also exactly how each STL algorithm is specced to use those iterators.",
+      "parentUuid": "dc5d149d_56d870de",
+      "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902442a5_ae86d97c",
