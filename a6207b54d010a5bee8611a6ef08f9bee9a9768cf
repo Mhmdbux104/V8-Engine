@@ -16,6 +16,24 @@
       "message": "The debug-single generation bot is failing since this CL: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20debug%20-%20single%20generation/410/overview",
       "revId": "a6207b54d010a5bee8611a6ef08f9bee9a9768cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822dd370_24c4be85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-09T10:28:24Z",
+      "side": 1,
+      "message": "Thanks for the heads up. It seems like we need an early return like this other test has: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-identity-map.cc;l\u003d787;drc\u003d3c508b38a21a4a26b033e04611638f0f89d90328",
+      "parentUuid": "08f9bbdb_6f98955b",
+      "revId": "a6207b54d010a5bee8611a6ef08f9bee9a9768cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
