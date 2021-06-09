@@ -123,6 +123,24 @@
       "parentUuid": "dfaa0c6f_bc13e58d",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da29df5_3a4d37b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T16:15:12Z",
+      "side": 1,
+      "message": "Maybe I do not understand something fundamental about how this used to work. This is my impression:\n\nBefore:\nLet\u0027s say you had the simd constant 0x01. Before, you would force-store it in LE in a global. I.e. a global would be stored as [0x01, 0x00, ..., 0x00]. Then, when you load it, due to BE, you initially get the constant 0x01... because you interpret it as BE. Therefore you have to call BuildChangeStoreEndianness to reverse all your bytes.\n\nNow:\nYou store a global as BE. Therefore the underlying memory is [0x00, 0x00, ..., 0x01]. When you load it, you get directly the constant you want 0x01 (the exact same as before) and you do not have to run the transformation. Any other chained operation including extract-lane will work the same as before.\n\nPlease tell me if I am missing something.\n\nI just uploaded a new version which fixes a few spots I missed.",
+      "parentUuid": "c6a926ea_df23ec24",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
