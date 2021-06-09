@@ -16,6 +16,69 @@
       "message": "PTAL\nThanks!",
       "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45fc6361_43fbe057",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-09T16:15:38Z",
+      "side": 1,
+      "message": "Thanks, nice improvements!",
+      "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443994b6_d4e21b88",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-09T16:15:38Z",
+      "side": 1,
+      "message": "I wonder why this is needed if it doesn\u0027t change anything elsewhere? Ok, for consistency, but I wonder what happens if you delete the others instead?",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 37
+      },
+      "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55b1ba3_3bbfa7f3",
+        "filename": "lib/lib.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-09T16:15:38Z",
+      "side": 1,
+      "message": "nit: Maybe just call it \"greedy\" until we have any other policy? I think we have greedy, log and default.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 20
+      },
+      "revId": "e00938abda9000be198d429d7bdcf8b3be9ece91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
