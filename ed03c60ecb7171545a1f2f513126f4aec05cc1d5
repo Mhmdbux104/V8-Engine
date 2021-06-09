@@ -33,6 +33,24 @@
       "message": "Is there some way to DCHECK that the types of {global} and {value} are \"compatible\"?",
       "revId": "ed03c60ecb7171545a1f2f513126f4aec05cc1d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459795f4_21010d99",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T13:00:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9255265d_eaef91c0",
+      "revId": "ed03c60ecb7171545a1f2f513126f4aec05cc1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
