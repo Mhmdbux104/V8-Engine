@@ -3091,44 +3091,10 @@ class TypedElementsAccessor
     // fields (external pointers, doubles and BigInt data) are not always 8-byte
     // aligned. This is relying on undefined behaviour in C++, since {data_ptr}
     // is not aligned to {alignof(ElementType)}.
-    if (!is_shared) {
-      base::WriteUnalignedValue(reinterpret_cast<Address>(data_ptr), value);
-      return;
-    }
-
-    // The JavaScript memory model allows for racy reads and writes to a
-    // SharedArrayBuffer's backing store. Using relaxed atomics is not strictly
-    // required for JavaScript, but will avoid undefined behaviour in C++ and is
-    // unlikely to introduce noticable overhead.
-    if (IsAligned(reinterpret_cast<uintptr_t>(data_ptr),
-                  alignof(std::atomic<ElementType>))) {
-      // Use a single relaxed atomic store.
-      STATIC_ASSERT(sizeof(std::atomic<ElementType>) == sizeof(ElementType));
-      reinterpret_cast<std::atomic<ElementType>*>(data_ptr)->store(
-          value, std::memory_order_relaxed);
-      return;
-    }
-
-    // Some static CHECKs (are optimized out if succeeding) to ensure that
-    // {data_ptr} is at least four byte aligned, and {std::atomic<uint32_t>}
-    // has size and alignment of four bytes, such that we can cast the
-    // {data_ptr} to it.
-    CHECK_LE(kInt32Size, alignof(ElementType));
-    CHECK_EQ(kInt32Size, alignof(std::atomic<uint32_t>));
-    CHECK_EQ(kInt32Size, sizeof(std::atomic<uint32_t>));
-    // And dynamically check that we indeed have at least four byte alignment.
-    DCHECK(IsAligned(reinterpret_cast<uintptr_t>(data_ptr), kInt32Size));
-    // Store as multiple 32-bit words. Make {kNumWords} >= 1 to avoid compiler
-    // warnings for the empty array or memcpy to an empty object.
-    constexpr size_t kNumWords =
-        std::max(size_t{1}, sizeof(ElementType) / kInt32Size);
-    uint32_t words[kNumWords];
-    CHECK_EQ(sizeof(words), sizeof(value));
-    memcpy(words, &value, sizeof(value));
-    for (size_t word = 0; word < kNumWords; ++word) {
-      STATIC_ASSERT(sizeof(std::atomic<uint32_t>) == sizeof(uint32_t));
-      reinterpret_cast<std::atomic<uint32_t>*>(data_ptr)[word].store(
-          words[word], std::memory_order_relaxed);
+    if (is_shared) {
+      *UnalignedAtomicSlot<ElementType>{data_ptr} = value;
+    } else {
+      *UnalignedSlot<ElementType>{data_ptr} = value;
     }
   }
 
@@ -3154,50 +3120,8 @@ class TypedElementsAccessor
     // TODO(ishell, v8:8875): Independent of pointer compression, 8-byte size
     // fields (external pointers, doubles and BigInt data) are not always
     // 8-byte aligned.
-    if (!is_shared) {
-      return base::ReadUnalignedValue<ElementType>(
-          reinterpret_cast<Address>(data_ptr));
-    }
-
-    // The JavaScript memory model allows for racy reads and writes to a
-    // SharedArrayBuffer's backing store. Using relaxed atomics is not strictly
-    // required for JavaScript, but will avoid undefined behaviour in C++ and is
-    // unlikely to introduce noticable overhead.
-    if (IsAligned(reinterpret_cast<uintptr_t>(data_ptr),
-                  alignof(std::atomic<ElementType>))) {
-      // Use a single relaxed atomic load.
-      STATIC_ASSERT(sizeof(std::atomic<ElementType>) == sizeof(ElementType));
-      // Note: acquire semantics are not needed here, but clang seems to merge
-      // this atomic load with the non-atomic load above if we use relaxed
-      // semantics. This will result in TSan failures.
-      return reinterpret_cast<std::atomic<ElementType>*>(data_ptr)->load(
-          std::memory_order_acquire);
-    }
-
-    // Some static CHECKs (are optimized out if succeeding) to ensure that
-    // {data_ptr} is at least four byte aligned, and {std::atomic<uint32_t>}
-    // has size and alignment of four bytes, such that we can cast the
-    // {data_ptr} to it.
-    CHECK_LE(kInt32Size, alignof(ElementType));
-    CHECK_EQ(kInt32Size, alignof(std::atomic<uint32_t>));
-    CHECK_EQ(kInt32Size, sizeof(std::atomic<uint32_t>));
-    // And dynamically check that we indeed have at least four byte alignment.
-    DCHECK(IsAligned(reinterpret_cast<uintptr_t>(data_ptr), kInt32Size));
-    // Load in multiple 32-bit words. Make {kNumWords} >= 1 to avoid compiler
-    // warnings for the empty array or memcpy to an empty object.
-    constexpr size_t kNumWords =
-        std::max(size_t{1}, sizeof(ElementType) / kInt32Size);
-    uint32_t words[kNumWords];
-    for (size_t word = 0; word < kNumWords; ++word) {
-      STATIC_ASSERT(sizeof(std::atomic<uint32_t>) == sizeof(uint32_t));
-      words[word] =
-          reinterpret_cast<std::atomic<uint32_t>*>(data_ptr)[word].load(
-              std::memory_order_relaxed);
-    }
-    ElementType result;
-    CHECK_EQ(sizeof(words), sizeof(result));
-    memcpy(&result, words, sizeof(result));
-    return result;
+    return is_shared ? *UnalignedAtomicSlot<ElementType>{data_ptr}
+                     : *UnalignedSlot<ElementType>{data_ptr};
   }
 
   static PropertyDetails GetDetailsImpl(JSObject holder, InternalIndex entry) {
