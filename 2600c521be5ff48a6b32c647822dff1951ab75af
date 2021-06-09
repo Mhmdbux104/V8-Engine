@@ -33,6 +33,24 @@
       "message": "Ah, I just looked into this yesterday, as I still have a bug assigned for this. I have another working solution (not uploaded yet) that introduces a new kind of \"Slot\" (called UnalignedAtomicSlot) such that we can keep using std::reverse and std::fill. That would move all the complex logic out of GetImpl and SetImpl, into this new Slot implementation.\nWhich solution would you prefer (also asking Igor): The one in this CL (straight-forward local fix), or a bigger refactoring to have a new slot type?",
       "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de7adef_b94829cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-09T08:42:54Z",
+      "side": 1,
+      "message": "I\u0027m fine with having both a quick fix for now and bigger refactoring later.",
+      "parentUuid": "2da0962d_9a69d9c4",
+      "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
