@@ -222,6 +222,19 @@ class HeapObject : public Object {
 OBJECT_CONSTRUCTORS_IMPL(HeapObject, Object)
 CAST_ACCESSOR(HeapObject)
 
+template <typename T>
+class NewObject {
+ public:
+  T get() { return object_; }
+  T* operator->() { return &object_; }
+
+ private:
+  friend class Factory;
+  explicit NewObject(T object) : object_(object) {}
+
+  T object_;
+};
+
 }  // namespace internal
 }  // namespace v8
 

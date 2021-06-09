@@ -794,8 +794,8 @@ class ThinString : public TorqueGeneratedThinString<ThinString, String> {
 //  - truncating sliced string to enable otherwise unneeded parent to be GC'ed.
 class SlicedString : public TorqueGeneratedSlicedString<SlicedString, String> {
  public:
-  inline void set_parent(String parent,
-                         WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+  inline static void set_parent(NewObject<SlicedString> obj, String parent,
+                                WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t
   Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;

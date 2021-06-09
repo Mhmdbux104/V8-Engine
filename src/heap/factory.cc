@@ -309,6 +309,20 @@ HeapObject Factory::New(Handle<Map> map, AllocationType allocation) {
   return result;
 }
 
+template <typename T>
+NewObject<T> Factory::New(Handle<Map> map, AllocationType allocation) {
+  DCHECK(map->instance_type() != MAP_TYPE);
+  int size = map->instance_size();
+  HeapObject result =
+      isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(size, allocation);
+  // New space objects are allocated white.
+  WriteBarrierMode write_barrier_mode = allocation == AllocationType::kYoung
+                                            ? SKIP_WRITE_BARRIER
+                                            : UPDATE_WRITE_BARRIER;
+  result.set_map_after_allocation(*map, write_barrier_mode);
+  return NewObject<T>(T::cast(result));
+}
+
 Handle<HeapObject> Factory::NewFillerObject(int size, bool double_align,
                                             AllocationType allocation,
                                             AllocationOrigin origin) {
@@ -946,13 +960,14 @@ Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
   Handle<Map> map = str->IsOneByteRepresentation()
                         ? sliced_one_byte_string_map()
                         : sliced_string_map();
-  SlicedString slice = SlicedString::cast(New(map, AllocationType::kYoung));
+  NewObject<SlicedString> slice =
+      New<SlicedString>(map, AllocationType::kYoung);
   DisallowGarbageCollection no_gc;
-  slice.set_raw_hash_field(String::kEmptyHashField);
-  slice.set_length(length);
-  slice.set_parent(*str);
-  slice.set_offset(offset);
-  return handle(slice, isolate());
+  slice->set_raw_hash_field(String::kEmptyHashField);
+  slice->set_length(length);
+  SlicedString::set_parent(slice, *str);
+  slice->set_offset(offset);
+  return handle(slice.get(), isolate());
 }
 
 MaybeHandle<String> Factory::NewExternalStringFromOneByte(
