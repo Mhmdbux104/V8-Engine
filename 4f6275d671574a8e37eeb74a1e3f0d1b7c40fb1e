@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9a66e5_8a84fcdd",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75277790_8c67e3af",
+      "range": {
+        "startLine": 1802,
+        "startChar": 5,
+        "endLine": 1802,
+        "endChar": 17
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65344976_06c9f48f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-08T11:18:24Z",
       "side": 1,
       "message": "this can instead be DCHECKed in IsSmiLiteral (or however it is renamed)",
+      "range": {
+        "startLine": 1877,
+        "startChar": 6,
+        "endLine": 1879,
+        "endChar": 42
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c232dcd_abd4776d",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1879,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65344976_06c9f48f",
       "range": {
         "startLine": 1877,
         "startChar": 6,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65c32fbb_fe60ea17",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Done - I made it a flag, and set the default as 6. I was wondering would this be a good default? (since previously, you had wanted it lower (3) but because a test was checking the exact bytecode generated and was for a very small switch we kept it at 5 to avoid having to modify that test). Also my reasoning was that it is roughly two strict equal compares plus some other operations, say 3 bytecodes cost equivalent, plus our desired threshold of 3 before.",
+      "parentUuid": "31a83a02_fa1a94ad",
+      "range": {
+        "startLine": 1885,
+        "startChar": 38,
+        "endLine": 1885,
+        "endChar": 39
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a4212f7_40b12481",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 10
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-08T11:18:24Z",
       "side": 1,
       "message": "can you add the extra bytecodes to this comment?",
+      "range": {
+        "startLine": 1919,
+        "startChar": 16,
+        "endLine": 1919,
+        "endChar": 31
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4877b5_e90ff902",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a4212f7_40b12481",
       "range": {
         "startLine": 1919,
         "startChar": 16,
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-08T11:18:24Z",
       "side": 1,
       "message": "this also needs a `if(typeof x !\u003d number) jump fallthrough`, otherwise it will coerce the given value to a number, which can have observable side-effects.",
+      "range": {
+        "startLine": 1981,
+        "startChar": 7,
+        "endLine": 1981,
+        "endChar": 18
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436539e3_22f10d19",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1981,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cce346c1_845fcef2",
       "range": {
         "startLine": 1981,
         "startChar": 7,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dfe5d32_bfce0548",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Can you please see this Google doc explaining my reasoning (the same reasoning is repeated for another comment so I thought I would put in a shared doc):\nhttps://docs.google.com/document/d/1_heBiB8XpIvnBRw6APntYMoYv62oqIDQiVdb2LmwthU/edit?usp\u003dsharing",
+      "parentUuid": "77e41224_61eabb77",
+      "range": {
+        "startLine": 1988,
+        "startChar": 41,
+        "endLine": 1988,
+        "endChar": 78
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0089a161_bfd13b71",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 10
@@ -169,6 +313,30 @@
       "writtenOn": "2021-06-08T11:18:24Z",
       "side": 1,
       "message": "this could probably include `use_jump_table \u0026\u0026 `",
+      "range": {
+        "startLine": 2049,
+        "startChar": 23,
+        "endLine": 2049,
+        "endChar": 25
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48209319_6e3ab5d6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 1,
+      "message": "Sorry to clarify would this be in debug mode only? (Because otherwise since the cases in the map mirror the jump table and it is empty if no jump table is used)",
+      "parentUuid": "0089a161_bfd13b71",
       "range": {
         "startLine": 2049,
         "startChar": 23,

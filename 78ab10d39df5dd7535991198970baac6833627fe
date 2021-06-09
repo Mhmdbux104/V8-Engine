@@ -22,6 +22,30 @@
       },
       "revId": "78ab10d39df5dd7535991198970baac6833627fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa1c34f6_448d865a",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2194,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-09T04:42:57Z",
+      "side": 0,
+      "message": "Can you please see this Google doc explaining my reasoning (the same reasoning is repeated for another comment so I thought I would put in a shared doc):\nhttps://docs.google.com/document/d/1_heBiB8XpIvnBRw6APntYMoYv62oqIDQiVdb2LmwthU/edit?usp\u003dsharing",
+      "parentUuid": "9c37e989_86442a89",
+      "range": {
+        "startLine": 2194,
+        "startChar": 2,
+        "endLine": 2194,
+        "endChar": 37
+      },
+      "revId": "78ab10d39df5dd7535991198970baac6833627fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
