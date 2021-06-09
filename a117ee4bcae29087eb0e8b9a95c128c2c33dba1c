@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f0730a4_0f8f5a03",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T07:57:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e325e38_86779d04",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 323,
+        "endChar": 44
+      },
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571460b9_85f7fe5d",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b729190d_ef344d96",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T07:57:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "571460b9_85f7fe5d",
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b48364f_c651c78d",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-06-09T06:18:27Z",
       "side": 1,
       "message": "Maybe say \"(except elements kinds transitions).\"",
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9ae533_f1139aea",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-09T07:57:44Z",
+      "side": 1,
+      "message": "I extended the comment in isolate.h.",
+      "parentUuid": "9b48364f_c651c78d",
       "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
