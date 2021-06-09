@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cade93ff_a5c24efa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-09T16:33:26Z",
+      "side": 1,
+      "message": "Overall LGTM but I\u0027d prefer we just have this in runtime-call-stats.h to avoid an extra header if possible.",
+      "revId": "bf11dd389b8594a3a33b86dfe1c73c322fa53a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2911b0a_711c0843",
+        "filename": "src/logging/runtime-call-stats-scope.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-09T16:33:26Z",
+      "side": 1,
+      "message": "Could this just live in runtime-call-stats.h instead of having to create a new header?",
+      "revId": "bf11dd389b8594a3a33b86dfe1c73c322fa53a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
