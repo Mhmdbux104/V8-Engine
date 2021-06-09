@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6605ca9d_16b55368",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T12:31:11Z",
+      "side": 1,
+      "message": "LGTM, with one question/comment.",
+      "revId": "ed03c60ecb7171545a1f2f513126f4aec05cc1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9255265d_eaef91c0",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T12:31:11Z",
+      "side": 1,
+      "message": "Is there some way to DCHECK that the types of {global} and {value} are \"compatible\"?",
+      "revId": "ed03c60ecb7171545a1f2f513126f4aec05cc1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
