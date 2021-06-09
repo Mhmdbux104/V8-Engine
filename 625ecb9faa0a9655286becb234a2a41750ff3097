@@ -33,6 +33,24 @@
       "message": "Hey Manos, our s390x machines are down yesterday unfortunately but we will be testing this shortly. We are not wasm experts here. If I understand correctly, after this change, global vars are BE, local vars are LE, therefore, it will require different code path to deal with the \"global.get\" and \"local.get\". Would it be more complicated? We currently enforce everything in wasm to be LE. If you don\u0027t mind, would you share a more detail approach with us regarding to what can be BE and what can be LE?\n",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed7bcae_92c83e10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T14:56:04Z",
+      "side": 1,
+      "message": "Hi Junliang,\nFirst, please note that I split the CL in smaller ones, and the latest version of this CL does less things than before, which should make it easier to understand. \nTo your question: in the wasm spec, the only places where LE is enforced are (1) constants in the binary format, (2) linear memory loads/stores. (1) is handled in the decoder and is not affected by this CL. (2) should also not be affected.\nOther places in V8 where we currently enforce LE are globals and WasmValue. This is not needed, and these structures can use the system\u0027s native endianness. This CL attempts to refactor these two places to simplify the code.\nTo do so we have to change the following:\n1) In wasm-compiler, the only part that was responsible for LE enforcement for globals was the invocations to BuildChangeEndiannessLoad/Store in GlobalGet/Set, which I removed. In liftoff, I changed the is_load_mem/is_store_mem parameters of Load and Store invocations to false.\n2) In C++ code, there are a few spots which manipulate globals, mainly in wasm-objects and module-instantiate.\n3) In WasmValue, LE-enforcement was happening the various constructors, which I removed.\n4) In many Simd tests, we are accessing directly the memory underlying global values. That is something that would never happen in real wasm code, and it is an artifact of the test architecture. Without LE ordering, the lanes within a Simd value are also reversed, so we have to change which lane we are loading. I did this by introducing a LANE macro for the Simd tests.\n5) In the interpreter, some points which handle WasmValue directly must also be changed. This is the part I am least confident about, but I think it will be relatively easy to get right with your help.\n\nManos",
+      "parentUuid": "f182dfac_1239a238",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
