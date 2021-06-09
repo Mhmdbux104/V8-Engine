@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e325e38_86779d04",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-09T06:18:27Z",
+      "side": 1,
+      "message": "There is another use case: avoiding allocating a new heap number in case of Double representation.",
+      "range": {
+        "startLine": 322,
+        "startChar": 43,
+        "endLine": 323,
+        "endChar": 44
+      },
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571460b9_85f7fe5d",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1735,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-09T06:18:27Z",
+      "side": 1,
+      "message": "I spent some more time yesterday evening digging into this and I think I have a better understanding now. I want to make some minor changes to this code and the old one below and clarify some comments but we can land the CL first.",
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b48364f_c651c78d",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-09T06:18:27Z",
+      "side": 1,
+      "message": "Maybe say \"(except elements kinds transitions).\"",
+      "revId": "a117ee4bcae29087eb0e8b9a95c128c2c33dba1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
