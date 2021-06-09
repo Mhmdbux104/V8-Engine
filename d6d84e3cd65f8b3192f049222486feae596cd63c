@@ -34,6 +34,41 @@
       "parentUuid": "1d1b0b2c_13a235f5",
       "revId": "d6d84e3cd65f8b3192f049222486feae596cd63c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47bc9d0_f4e2ea3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-09T14:54:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "8b47116d_6edd0517",
+      "revId": "d6d84e3cd65f8b3192f049222486feae596cd63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92e24844_5380075c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-09T14:54:31Z",
+      "side": 1,
+      "message": "Thanks a lot for providing all the numbers, explanations, and adjusting the CL.\n\nI think this now makes sense as a baseline implementation, LGTM",
+      "revId": "d6d84e3cd65f8b3192f049222486feae596cd63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
