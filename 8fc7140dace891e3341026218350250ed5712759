@@ -50,6 +50,24 @@
       "message": "Nit: Should we add a comment here that those are all values that are kept alive by this particular key?",
       "revId": "8fc7140dace891e3341026218350250ed5712759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836201a7_34ffbc4b",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-09T12:24:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "735d433f_e04c4371",
+      "revId": "8fc7140dace891e3341026218350250ed5712759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
