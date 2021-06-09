@@ -105,6 +105,24 @@
       "parentUuid": "570b0e39_d32e0265",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a926ea_df23ec24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-09T15:55:26Z",
+      "side": 1,
+      "message": "I understand that, however, will you ever run an opcode like `extract lane 0` on the loaded BE global value? the returned lane will not match x64 anymore, unless the lane number is also reversed before it is passed to us in codegen.",
+      "parentUuid": "dfaa0c6f_bc13e58d",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
