@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b238fd5c_32c1daf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T10:41:04Z",
+      "side": 1,
+      "message": "Nice, LGTM with minor comments.",
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbcf43d_5540b8a7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T10:41:04Z",
+      "side": 1,
+      "message": "There is also WasmValue::to_u64, which saves the static_cast.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914fb9a2_a79ff49b",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T10:41:04Z",
+      "side": 1,
+      "message": "same here.",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1fe82bd_413307ea",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T10:41:04Z",
+      "side": 1,
+      "message": "and here.",
+      "range": {
+        "startLine": 2027,
+        "startChar": 0,
+        "endLine": 2028,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
