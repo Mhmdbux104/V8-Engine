@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "4bb89bd20b9b458e656fbc3784c42fab53d458d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4347c1f_1ce215b9",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-09T11:35:06Z",
+      "side": 1,
+      "message": "Nit: I guess that comment isn\u0027t up-to-date anymore.",
+      "revId": "4bb89bd20b9b458e656fbc3784c42fab53d458d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6894fa6_6a99c38b",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-09T11:35:06Z",
+      "side": 1,
+      "message": "Nit: the(y) key",
+      "revId": "4bb89bd20b9b458e656fbc3784c42fab53d458d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
