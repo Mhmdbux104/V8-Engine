@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2818e957_be7a37b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T11:01:26Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bbcf43d_5540b8a7",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-06-09T10:41:04Z",
       "side": 1,
       "message": "There is also WasmValue::to_u64, which saves the static_cast.",
+      "range": {
+        "startLine": 875,
+        "startChar": 0,
+        "endLine": 876,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb5ada4_3c40a0ff",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T11:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bbcf43d_5540b8a7",
       "range": {
         "startLine": 875,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "946db626_7edc1f09",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T11:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "914fb9a2_a79ff49b",
+      "range": {
+        "startLine": 883,
+        "startChar": 0,
+        "endLine": 884,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1fe82bd_413307ea",
@@ -77,6 +142,30 @@
       "writtenOn": "2021-06-09T10:41:04Z",
       "side": 1,
       "message": "and here.",
+      "range": {
+        "startLine": 2027,
+        "startChar": 0,
+        "endLine": 2028,
+        "endChar": 72
+      },
+      "revId": "bc851f73d441506d6ce39179d5aac7b252349407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a76792f_56f75767",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2028,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-09T11:01:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1fe82bd_413307ea",
       "range": {
         "startLine": 2027,
         "startChar": 0,
