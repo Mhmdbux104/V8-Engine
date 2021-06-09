@@ -549,17 +549,37 @@ void InstructionSelector::VisitProtectedStore(Node* node) {
 
   StoreRepresentation store_rep = StoreRepresentationOf(node->op());
 
-  ArchOpcode opcode = GetStoreOpcode(store_rep);
+#ifdef V8_IS_TSAN
+  Node* base = node->InputAt(0);
+  Node* index = node->InputAt(1);
+  // On TSAN builds we require two scratch registers. Because of this we also
+  // have to modify the inputs to take into account possible aliasing and use
+  // UseUniqueRegister which is not required for non-TSAN builds.
+  AddressingMode addressing_mode;
+  InstructionOperand inputs[] = {
+      g.UseUniqueRegister(base),
+      g.GetEffectiveIndexOperand(index, &addressing_mode),
+      g.CanBeImmediate(value) ? g.UseImmediate(value)
+                              : g.UseUniqueRegister(value)};
+  size_t input_count = arraysize(inputs);
+  InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+  size_t temp_count = arraysize(temps);
+#else
   InstructionOperand inputs[4];
   size_t input_count = 0;
   AddressingMode addressing_mode =
       g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
-  InstructionCode code = opcode | AddressingModeField::encode(addressing_mode) |
-                         AccessModeField::encode(kMemoryAccessProtected);
   InstructionOperand value_operand =
       g.CanBeImmediate(value) ? g.UseImmediate(value) : g.UseRegister(value);
   inputs[input_count++] = value_operand;
-  Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count, inputs);
+  InstructionOperand* temps = nullptr;
+  size_t temp_count = 0;
+#endif  // V8_IS_TSAN
+  ArchOpcode opcode = GetStoreOpcode(store_rep);
+  InstructionCode code = opcode | AddressingModeField::encode(addressing_mode) |
+                         AccessModeField::encode(kMemoryAccessProtected);
+  Emit(code, 0, static_cast<InstructionOperand*>(nullptr), input_count, inputs,
+       temp_count, temps);
 }
 
 // Architecture supports unaligned access, therefore VisitLoad is used instead
