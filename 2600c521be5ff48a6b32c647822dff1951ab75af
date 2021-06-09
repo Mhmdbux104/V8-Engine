@@ -51,6 +51,47 @@
       "parentUuid": "2da0962d_9a69d9c4",
       "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc5d149d_56d870de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T08:51:56Z",
+      "side": 1,
+      "message": "Ack, makes sense.",
+      "parentUuid": "0de7adef_b94829cd",
+      "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902442a5_ae86d97c",
+        "filename": "src/objects/elements.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3507,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-09T08:51:56Z",
+      "side": 1,
+      "message": "Can we combine all this to:\nfor (ElementType* first \u003d data, *last \u003d data + len - 1; first \u003c last; ++first, --last) {",
+      "range": {
+        "startLine": 3504,
+        "startChar": 0,
+        "endLine": 3507,
+        "endChar": 41
+      },
+      "revId": "2600c521be5ff48a6b32c647822dff1951ab75af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
