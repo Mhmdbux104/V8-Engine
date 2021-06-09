@@ -16,6 +16,23 @@
       "message": "First, I would really like to see this CL split into some smaller refactorings. That would make reviewing a lot easier.\n\nSecond (as discussed offline), the union in WasmValue introduces undefined behavior if we read a different union member than was written. (I didn\u0027t review the rest yet, as I find it difficult to get a full picture of what exactly is being changed)",
       "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f182dfac_1239a238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-06-09T14:25:49Z",
+      "side": 1,
+      "message": "Hey Manos, our s390x machines are down yesterday unfortunately but we will be testing this shortly. We are not wasm experts here. If I understand correctly, after this change, global vars are BE, local vars are LE, therefore, it will require different code path to deal with the \"global.get\" and \"local.get\". Would it be more complicated? We currently enforce everything in wasm to be LE. If you don\u0027t mind, would you share a more detail approach with us regarding to what can be BE and what can be LE?\n",
+      "revId": "625ecb9faa0a9655286becb234a2a41750ff3097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
