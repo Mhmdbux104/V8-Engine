@@ -234,10 +234,24 @@ Handle<Object> Object::WrapForRead(Isolate* isolate, Handle<Object> object,
                                    Representation representation) {
   DCHECK(!object->IsUninitialized(isolate));
   if (!representation.IsDouble()) {
+    if (!object->FitsRepresentation(representation)) {
+      CHECK(false);
+    }
     DCHECK(object->FitsRepresentation(representation));
     return object;
   }
   return isolate->factory()->NewHeapNumberFromBits(
+      HeapNumber::cast(*object).value_as_bits());
+}
+
+Handle<Object> Object::WrapForRead(LocalIsolate* isolate, Handle<Object> object,
+                                   Representation representation) {
+  DCHECK(!object->IsUninitialized(isolate));
+  if (!representation.IsDouble()) {
+    DCHECK(object->FitsRepresentation(representation));
+    return object;
+  }
+  return isolate->factory()->NewHeapNumberFromBits<AllocationType::kOld>(
       HeapNumber::cast(*object).value_as_bits());
 }
 
