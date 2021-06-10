@@ -16,6 +16,23 @@
       "message": "Thanks Georg for reviewing the fix. A regression test is added in Patchset 2. PTAL, thanks!",
       "revId": "fe1751a32009132e4a7e358115a598803de50451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52bc3d0_c6e88400",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-10T09:02:43Z",
+      "side": 1,
+      "message": "Nice, thanks! lgtm, but please wait for Ross.",
+      "revId": "fe1751a32009132e4a7e358115a598803de50451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
