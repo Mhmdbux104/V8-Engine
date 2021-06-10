@@ -248,12 +248,153 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
   return code;
 }
 
+MaybeHandle<Code> Factory::NewEmptyBaselineCode(int buffer_size) {
+  STATIC_ASSERT(Code::kOnHeapBodyIsContiguous);
+  const int object_size = Code::SizeFor(buffer_size);
+  Heap* heap = isolate()->heap();
+
+  HeapObject result = heap->AllocateRawWith<Heap::kLightRetry>(
+      object_size, AllocationType::kCode, AllocationOrigin::kRuntime);
+  if (result.is_null()) return MaybeHandle<Code>();
+
+  Handle<ByteArray> empty_reloc_info = NewByteArray(0, AllocationType::kOld);
+
+  DisallowGarbageCollection no_gc;
+  result.set_map_after_allocation(*code_map(), SKIP_WRITE_BARRIER);
+
+  Code raw_code = Code::cast(result);
+  constexpr bool kIsNotOffHeapTrampoline = false;
+  raw_code.set_raw_instruction_size(0);
+  raw_code.set_raw_metadata_size(buffer_size);
+  raw_code.set_relocation_info(*empty_reloc_info);
+  raw_code.initialize_flags(CodeKind::BASELINE, false, 0,
+                            kIsNotOffHeapTrampoline);
+  raw_code.set_handler_table_offset(0);
+  raw_code.set_constant_pool_offset(0);
+  raw_code.set_code_comments_offset(0);
+  raw_code.set_unwinding_info_offset(0);
+
+  Handle<Code> code = handle(raw_code, isolate());
+  DCHECK(IsAligned(code->address(), kCodeAlignment));
+  DCHECK_IMPLIES(
+      !V8_ENABLE_THIRD_PARTY_HEAP_BOOL && !heap->code_region().is_empty(),
+      heap->code_region().contains(code->address()));
+
+  return code;
+}
+
 MaybeHandle<Code> Factory::CodeBuilder::TryBuild() {
   return BuildInternal(false);
 }
 
 Handle<Code> Factory::CodeBuilder::Build() {
   return BuildInternal(true).ToHandleChecked();
+}
+
+Handle<Code> Factory::CodeBuilder::FinishBaselineCode(Handle<Code> code,
+                                                      int buffer_size) {
+  DCHECK(code->kind() == CodeKind::BASELINE);
+  const auto factory = isolate_->factory();
+
+  // Allocate objects needed for code initialization.
+  Handle<ByteArray> reloc_info =
+      factory->NewByteArray(code_desc_.reloc_size, AllocationType::kOld);
+  Handle<CodeDataContainer> data_container;
+
+  // Use a canonical off-heap trampoline CodeDataContainer if possible.
+  const int32_t promise_rejection_flag =
+      Code::IsPromiseRejectionField::encode(true);
+  if (read_only_data_container_ &&
+      (kind_specific_flags_ == 0 ||
+       kind_specific_flags_ == promise_rejection_flag)) {
+    const ReadOnlyRoots roots(isolate_);
+    const auto canonical_code_data_container =
+        kind_specific_flags_ == 0
+            ? roots.trampoline_trivial_code_data_container_handle()
+            : roots.trampoline_promise_rejection_code_data_container_handle();
+    DCHECK_EQ(canonical_code_data_container->kind_specific_flags(),
+              kind_specific_flags_);
+    data_container = canonical_code_data_container;
+  } else {
+    data_container = factory->NewCodeDataContainer(
+        0, read_only_data_container_ ? AllocationType::kReadOnly
+                                     : AllocationType::kOld);
+    data_container->set_kind_specific_flags(kind_specific_flags_);
+  }
+
+  STATIC_ASSERT(Code::kOnHeapBodyIsContiguous);
+  {
+    DisallowGarbageCollection no_gc;
+    constexpr bool kIsNotOffHeapTrampoline = false;
+    code->set_raw_instruction_size(code_desc_.instruction_size());
+    code->set_raw_metadata_size(code_desc_.metadata_size());
+    code->set_relocation_info(*reloc_info);
+    code->initialize_flags(kind_, is_turbofanned_, stack_slots_,
+                           kIsNotOffHeapTrampoline);
+    code->set_builtin_index(builtin_index_);
+    code->set_inlined_bytecode_size(inlined_bytecode_size_);
+    code->set_code_data_container(*data_container, kReleaseStore);
+    code->set_deoptimization_data(*deoptimization_data_);
+    code->set_bytecode_offset_table(*position_table_);
+
+    code->set_handler_table_offset(code_desc_.handler_table_offset_relative());
+    code->set_constant_pool_offset(code_desc_.constant_pool_offset_relative());
+    code->set_code_comments_offset(code_desc_.code_comments_offset_relative());
+    code->set_unwinding_info_offset(
+        code_desc_.unwinding_info_offset_relative());
+
+    // Allow self references to created code object by patching the handle to
+    // point to the newly allocated Code object.
+    Handle<Object> self_reference;
+    if (self_reference_.ToHandle(&self_reference)) {
+      DCHECK(self_reference->IsOddball());
+      DCHECK(Oddball::cast(*self_reference).kind() ==
+             Oddball::kSelfReferenceMarker);
+      if (isolate_->IsGeneratingEmbeddedBuiltins()) {
+        isolate_->builtins_constants_table_builder()->PatchSelfReference(
+            self_reference, code);
+      }
+      self_reference.PatchValue(*code);
+    }
+
+    // Relocate
+    code->CopyRelocInfo(isolate_->heap(), code_desc_);
+
+    code->clear_padding();
+
+#ifdef VERIFY_HEAP
+    if (FLAG_verify_heap) code->ObjectVerify(isolate_);
+#endif
+
+    // Flush the instruction cache before changing the permissions.
+    // Note: we do this before setting permissions to ReadExecute because on
+    // some older ARM kernels there is a bug which causes an access error on
+    // cache flush instructions to trigger access error on non-writable memory.
+    // See https://bugs.chromium.org/p/v8/issues/detail?id=8157
+    code->FlushICache();
+  }
+
+  // Trim the rest of the buffer.
+  int old_object_size = Code::SizeFor(buffer_size);
+  int new_object_size =
+      Code::SizeFor(code_desc_.instruction_size() + code_desc_.metadata_size());
+  int size_to_trim = old_object_size - new_object_size;
+  DCHECK_GE(size_to_trim, 0);
+  if (size_to_trim > 0) {
+    isolate_->heap()->CreateFillerObjectAt(code->address() + new_object_size,
+                                           size_to_trim,
+                                           ClearRecordedSlots::kNo);
+  }
+
+  if (profiler_data_ && FLAG_turbo_profiling_verbose) {
+#ifdef ENABLE_DISASSEMBLER
+    std::ostringstream os;
+    code->Disassemble(nullptr, os, isolate_);
+    profiler_data_->SetCode(os);
+#endif  // ENABLE_DISASSEMBLER
+  }
+
+  return code;
 }
 
 HeapObject Factory::AllocateRaw(int size, AllocationType allocation,
