@@ -42,14 +42,52 @@ bool CanCompileWithBaseline(Isolate* isolate,
   return true;
 }
 
+namespace {
+MaybeHandle<Code> GenerateOnHeapCode(Isolate* isolate,
+                                     Handle<SharedFunctionInfo> shared,
+                                     Handle<BytecodeArray> bytecode) {
+  CodePageCollectionMemoryModificationScope code_allocation(isolate->heap());
+
+  // TODO(victorgomes): Estimate the maximum instruction size of each bytecode
+  // and remove this ad-hoc scale constant.
+  const int kAdhocScale = 3;
+  int estimated_size =
+      baseline::BaselineCompiler::EstimateInstructionSize(*bytecode);
+  int buffer_size = RoundUp(kAdhocScale * estimated_size, 4 * KB);
+
+  MaybeHandle<Code> code =
+      isolate->factory()->NewEmptyBaselineCode(buffer_size);
+  if (code.is_null()) return MaybeHandle<Code>();
+
+  void* buffer_start =
+      reinterpret_cast<void*>(code.ToHandleChecked()->raw_instruction_start());
+  std::unique_ptr<AssemblerBuffer> assembler_buffer =
+      ExternalAssemblerBuffer(buffer_start, buffer_size);
+
+  baseline::BaselineCompiler compiler(isolate, shared, bytecode,
+                                      std::move(assembler_buffer));
+  compiler.GenerateCode();
+  return compiler.Build(isolate, code, buffer_size);
+}
+
+MaybeHandle<Code> GenerateOffHeapCode(Isolate* isolate,
+                                      Handle<SharedFunctionInfo> shared,
+                                      Handle<BytecodeArray> bytecode) {
+  baseline::BaselineCompiler compiler(isolate, shared, bytecode);
+  compiler.GenerateCode();
+  return compiler.Build(isolate);
+}
+
+}  // namespace
+
 MaybeHandle<Code> GenerateBaselineCode(Isolate* isolate,
                                        Handle<SharedFunctionInfo> shared) {
   RCS_SCOPE(isolate, RuntimeCallCounterId::kCompileBaseline);
-  baseline::BaselineCompiler compiler(
-      isolate, shared, handle(shared->GetBytecodeArray(isolate), isolate));
-
-  compiler.GenerateCode();
-  MaybeHandle<Code> code = compiler.Build(isolate);
+  Handle<BytecodeArray> bytecode =
+      handle(shared->GetBytecodeArray(isolate), isolate);
+  MaybeHandle<Code> code = FLAG_sparkplug_on_heap
+                               ? GenerateOnHeapCode(isolate, shared, bytecode)
+                               : GenerateOffHeapCode(isolate, shared, bytecode);
   if (FLAG_print_code && !code.is_null()) {
     code.ToHandleChecked()->Print();
   }

@@ -253,11 +253,18 @@ std::unique_ptr<AssemblerBuffer> AllocateBuffer(
 BaselineCompiler::BaselineCompiler(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_function_info,
     Handle<BytecodeArray> bytecode)
+    : BaselineCompiler(isolate, shared_function_info, bytecode,
+                       AllocateBuffer(bytecode)) {}
+
+BaselineCompiler::BaselineCompiler(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared_function_info,
+    Handle<BytecodeArray> bytecode,
+    std::unique_ptr<AssemblerBuffer> assembler_buffer)
     : isolate_(isolate),
       stats_(isolate->counters()->runtime_call_stats()),
       shared_function_info_(shared_function_info),
       bytecode_(bytecode),
-      masm_(isolate, CodeObjectRequired::kNo, AllocateBuffer(bytecode)),
+      masm_(isolate, CodeObjectRequired::kNo, std::move(assembler_buffer)),
       basm_(&masm_),
       iterator_(bytecode_),
       zone_(isolate->allocator(), ZONE_NAME),
@@ -298,12 +305,21 @@ void BaselineCompiler::GenerateCode() {
   }
 }
 
-MaybeHandle<Code> BaselineCompiler::Build(Isolate* isolate) {
+MaybeHandle<Code> BaselineCompiler::Build(Isolate* isolate,
+                                          MaybeHandle<Code> code,
+                                          int buffer_size) {
   CodeDesc desc;
   __ GetCode(isolate, &desc);
   // Allocate the bytecode offset table.
   Handle<ByteArray> bytecode_offset_table =
       bytecode_offset_table_builder_.ToBytecodeOffsetTable(isolate);
+  if (!code.is_null()) {
+    // We compiled on heap, we need to finalise the code object fields.
+    // DCHECK(FLAG_sparkplug_on_heap);
+    return Factory::CodeBuilder(isolate, desc, CodeKind::BASELINE)
+        .set_bytecode_offset_table(bytecode_offset_table)
+        .FinishBaselineCode(code.ToHandleChecked(), buffer_size);
+  }
   return Factory::CodeBuilder(isolate, desc, CodeKind::BASELINE)
       .set_bytecode_offset_table(bytecode_offset_table)
       .TryBuild();

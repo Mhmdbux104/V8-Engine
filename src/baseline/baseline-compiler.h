@@ -55,8 +55,15 @@ class BaselineCompiler {
                             Handle<SharedFunctionInfo> shared_function_info,
                             Handle<BytecodeArray> bytecode);
 
+  explicit BaselineCompiler(Isolate* isolate,
+                            Handle<SharedFunctionInfo> shared_function_info,
+                            Handle<BytecodeArray> bytecode,
+                            std::unique_ptr<AssemblerBuffer> assembler_buffer);
+
   void GenerateCode();
-  MaybeHandle<Code> Build(Isolate* isolate);
+  MaybeHandle<Code> Build(Isolate* isolate,
+                          MaybeHandle<Code> code = MaybeHandle<Code>(),
+                          int buffer_size = 0);
   static int EstimateInstructionSize(BytecodeArray bytecode);
 
  private:

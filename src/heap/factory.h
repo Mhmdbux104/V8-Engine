@@ -654,6 +654,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<Code> NewOffHeapTrampolineFor(Handle<Code> code,
                                        Address off_heap_entry);
 
+  MaybeHandle<Code> NewEmptyBaselineCode(int buffer_size);
+
   Handle<Code> CopyCode(Handle<Code> code);
 
   Handle<BytecodeArray> CopyBytecodeArray(Handle<BytecodeArray>);
@@ -837,6 +839,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     // Like Build, builds a new code object. May return an empty handle if the
     // allocation fails.
     V8_WARN_UNUSED_RESULT MaybeHandle<Code> TryBuild();
+    // Expects a baseline code object and finalizes all its fields.
+    V8_WARN_UNUSED_RESULT Handle<Code> FinishBaselineCode(Handle<Code> code,
+                                                          int buffer_size);
 
     // Sets the self-reference object in which a reference to the code object is
     // stored. This allows generated code to reference its own Code object by
