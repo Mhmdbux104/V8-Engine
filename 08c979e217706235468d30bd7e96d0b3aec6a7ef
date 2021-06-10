@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9442e5e8_86c2153c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-10T14:15:33Z",
+      "side": 1,
+      "message": "PTAL.\n\nIn a first draft, I introduced a new function Factory::NewWasmUncatchableRuntimeError as you suggested on the bug, but then realized that doing so doesn\u0027t really make things simpler, so I reverted to this more minimal change.",
+      "revId": "08c979e217706235468d30bd7e96d0b3aec6a7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
