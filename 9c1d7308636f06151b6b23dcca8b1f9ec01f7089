@@ -22,6 +22,30 @@
       },
       "revId": "9c1d7308636f06151b6b23dcca8b1f9ec01f7089",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97089c92_48f5d588",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-10T07:23:14Z",
+      "side": 0,
+      "message": "We are actually deprecating SbMemoryCopy at the moment so it will soon become history. Sorry for jumping back and forth.",
+      "parentUuid": "ce6bb351_48d33001",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 19
+      },
+      "revId": "9c1d7308636f06151b6b23dcca8b1f9ec01f7089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
