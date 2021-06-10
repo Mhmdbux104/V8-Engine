@@ -33,6 +33,24 @@
       "message": "How about moving this code (134) up to line 110 and adding your new SetCallFeedbackContent from 129 into TryInitializeAsMonomorphic? Then you don\u0027t need the additional IsCleared check.",
       "revId": "3c4b768535b3e23f189e4bd7e3f1d24a77af63cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0047b3_f248b328",
+        "filename": "src/builtins/ic-callable.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-06-10T08:59:50Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Revised in Patchset 2.",
+      "parentUuid": "33813b33_49bd8df2",
+      "revId": "3c4b768535b3e23f189e4bd7e3f1d24a77af63cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

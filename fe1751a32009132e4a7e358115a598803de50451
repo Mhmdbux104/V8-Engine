@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feff75e0_43f608e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-06-10T08:59:50Z",
+      "side": 1,
+      "message": "Thanks Georg for reviewing the fix. A regression test is added in Patchset 2. PTAL, thanks!",
+      "revId": "fe1751a32009132e4a7e358115a598803de50451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
