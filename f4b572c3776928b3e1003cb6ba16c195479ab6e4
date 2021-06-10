@@ -50,6 +50,24 @@
       "message": "Nit: Values that are values that are",
       "revId": "f4b572c3776928b3e1003cb6ba16c195479ab6e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40aec481_34ca73cf",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-10T14:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd922aa6_49895a27",
+      "revId": "f4b572c3776928b3e1003cb6ba16c195479ab6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
