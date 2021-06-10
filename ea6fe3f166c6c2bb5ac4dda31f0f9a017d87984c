@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eba50e79_a784f65a",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-10T12:41:44Z",
+      "side": 1,
+      "message": "I realize this is ad-hoc. We are merely preserving status-quo here though.",
+      "range": {
+        "startLine": 459,
+        "startChar": 30,
+        "endLine": 460,
+        "endChar": 56
+      },
+      "revId": "ea6fe3f166c6c2bb5ac4dda31f0f9a017d87984c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
