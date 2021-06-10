@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee9db2aa_bad62c45",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T08:15:51Z",
+      "side": 1,
+      "message": "Added an `if (false) {` since we don\u0027t care about the Wasm case if Wasm is not enabled.",
+      "revId": "7e686216eebdb7bfcb002c0ca51a5e087453e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a35866_5cc8fefc",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T08:15:51Z",
+      "side": 1,
+      "message": "Same here, moved below the store + record write.",
+      "revId": "7e686216eebdb7bfcb002c0ca51a5e087453e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934b88bb_3b1a5a2a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2235,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T08:15:51Z",
+      "side": 1,
+      "message": "Moving these stores before the EmitTSANStoreOOLIfNeeded for consistency",
+      "range": {
+        "startLine": 2235,
+        "startChar": 11,
+        "endLine": 2235,
+        "endChar": 27
+      },
+      "revId": "06765a0f013b88e76842dd5cc3e193453d4e8ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
