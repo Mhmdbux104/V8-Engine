@@ -16,6 +16,57 @@
       "message": "I think this CL is finally ready for final review.\nClemens: PTAL overall.\nMichael: Please approve factory.cc.\nZhi: PTAL at the changes in Simd tests.",
       "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51b9046_88bae428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-10T07:48:29Z",
+      "side": 1,
+      "message": "Nice! LGTM from my side.\n\n+Zhi for the SIMD changes.",
+      "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af5ea6af_7c10c8b6",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-10T07:48:29Z",
+      "side": 1,
+      "message": "Just to double-check: Are those fields guaranteed to be aligned properly?",
+      "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2442e4_70b11125",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-10T07:48:29Z",
+      "side": 1,
+      "message": "{ptr} needs to be a byte pointer, right? We should either say this here, or add a cast.",
+      "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
