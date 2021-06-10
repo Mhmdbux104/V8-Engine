@@ -53,7 +53,8 @@ class BaselineCompiler {
  public:
   explicit BaselineCompiler(Isolate* isolate,
                             Handle<SharedFunctionInfo> shared_function_info,
-                            Handle<BytecodeArray> bytecode);
+                            Handle<BytecodeArray> bytecode,
+                            bool onHeap = false);
 
   void GenerateCode();
   MaybeHandle<Code> Build(Isolate* isolate);
