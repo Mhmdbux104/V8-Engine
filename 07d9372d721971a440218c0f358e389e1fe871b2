@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f141b1_8f47ae1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-10T08:43:41Z",
+      "side": 1,
+      "message": "Hi Camillo -- this is an initial RFC for introducing reference counting to CodeEntry objects in the V8 CPU profiler. The main intent here is to ensure that CodeEntries that are no longer alive on the heap or referenced in a profile are deallocated, saving memory and making long-lived profiling sessions viable.\n\nLet me know your thoughts on this approach -- and thanks a bunch!",
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
