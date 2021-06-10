@@ -651,9 +651,16 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   inline Object RawFastPropertyAt(FieldIndex index) const;
   inline Object RawFastPropertyAt(PtrComprCageBase cage_base,
                                   FieldIndex index) const;
-  // A specialized version of the above for use by TurboFan. Only supports
+
+  // Specialized versions of the above for use by TurboFan. Only supports
   // in-object properties.
   inline Object RawFastPropertyAt(FieldIndex index, RelaxedLoadTag) const;
+
+  // Trying to combine everything here.
+  using PropertyArrayVerifier = std::function<bool(Object)>;
+  inline base::Optional<Object> ThreadSafeRawFastPropertyAt(
+      FieldIndex index,
+      PropertyArrayVerifier verifier = PropertyArrayVerifier()) const;
 
   inline void FastPropertyAtPut(FieldIndex index, Object value,
                                 WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
