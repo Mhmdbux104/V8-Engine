@@ -179,6 +179,16 @@ class OperandGenerator {
                                         GetVReg(node)));
   }
 
+  enum class UniqueRegister { kUse, kNotUse };
+  InstructionOperand UseRegister(Node* node, UniqueRegister unique_reg) {
+    if (V8_LIKELY(unique_reg == UniqueRegister::kNotUse)) {
+      return UseRegister(node);
+    } else {
+      DCHECK_EQ(unique_reg, UniqueRegister::kUse);
+      return UseUniqueRegister(node);
+    }
+  }
+
   InstructionOperand UseFixed(Node* node, Register reg) {
     return Use(node, UnallocatedOperand(UnallocatedOperand::FIXED_REGISTER,
                                         reg.code(), GetVReg(node)));
