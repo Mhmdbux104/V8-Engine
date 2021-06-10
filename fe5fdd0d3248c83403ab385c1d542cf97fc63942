@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18d3f056_d6e31a62",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T08:35:02Z",
+      "side": 1,
+      "message": "Why doesn\u0027t FOR_TESTING work? Off the top of my head, not aware of a reason that ExtRefs/builtins shouldn\u0027t work. If possible I\u0027d like to avoid this exception (or alternatively, rephrase the comment - FOR_TESTING does contain real code).",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09aaf7e6_21b9b7a9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T08:35:02Z",
+      "side": 1,
+      "message": "nit: refactor value and EmitFoo outside the if/else, same below.",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aaaae84_cba4dea6",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T08:35:02Z",
+      "side": 1,
+      "message": "I guess you can\u0027t use GetEffectiveAddressMemoryOperand because we explicitly need base/index in registers? If so explain that here.",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dec1fe40_db30f9df",
         "filename": "test/cctest/wasm/test-run-wasm-module.cc",
         "patchSetId": 7
