@@ -33,6 +33,23 @@
       "message": "Nice, thanks! lgtm, but please wait for Ross.",
       "revId": "fe1751a32009132e4a7e358115a598803de50451",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5e55ec_9c5d56bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-10T10:16:21Z",
+      "side": 1,
+      "message": "LGTM thanks1",
+      "revId": "fe1751a32009132e4a7e358115a598803de50451",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
