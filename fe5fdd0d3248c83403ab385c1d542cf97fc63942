@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d62c84e0_b392f13c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-10T08:32:56Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dec1fe40_db30f9df",
@@ -31,6 +48,70 @@
       "writtenOn": "2021-06-10T08:15:51Z",
       "side": 1,
       "message": "nit: Should we change this to `memory_-\u003eload(...)`? Not sure if there\u0027s a reason it was `memory_[0]` and not `*memory_` before",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7146d0b_42e0681b",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-10T08:32:56Z",
+      "side": 1,
+      "message": "`memory_[0]` and `*memory_` are the same, are they not? You can argue about which one you find more beautiful. I would say that `memory_` is an array, and `*memory_` is just for handling the special case of `memory_[0]`.\n\ntldr; It does not matter, just do whatever you think is more beautiful.",
+      "parentUuid": "dec1fe40_db30f9df",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf003fb8_f30531b8",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-10T08:32:56Z",
+      "side": 1,
+      "message": "If you remove the `volatile` below you can also remove the const_cast here, can you not?",
+      "range": {
+        "startLine": 523,
+        "startChar": 31,
+        "endLine": 523,
+        "endChar": 41
+      },
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e851dc98_2e38d8e5",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-10T08:32:56Z",
+      "side": 1,
+      "message": "I think you can remove the `volatile` now. Isn\u0027t it included anyways in the std::atomic?",
+      "range": {
+        "startLine": 527,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 11
+      },
       "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
