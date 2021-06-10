@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30e6552a_acbb49d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-10T14:40:46Z",
+      "side": 1,
+      "message": "Hi folks, most comments from Jakob addressed.\n\nGeorg, would you look at the new ThreadSafeRawFastPropertyAt() function, to see what you think of that general direction?\n\nRight now, I\u0027m even thinking we might want to move more into that function -- that is, it should perhaps DO the snapshotting, rather than returning a value that still needs to be validated before reading.",
+      "revId": "8486796f6dc2fc8fe52f1beafd7ce388bd2df177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
