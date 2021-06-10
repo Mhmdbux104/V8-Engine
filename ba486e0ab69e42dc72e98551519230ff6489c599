@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43cde40_9a030861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-10T15:58:38Z",
+      "side": 1,
+      "message": "LGTM! But I don\u0027t have the rights to give a +1.",
+      "revId": "ba486e0ab69e42dc72e98551519230ff6489c599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
