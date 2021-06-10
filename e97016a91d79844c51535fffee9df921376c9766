@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9839d65_b5284807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-10T15:25:14Z",
+      "side": 1,
+      "message": "Looking further I think the only way to make the primary SCC significantly smaller (https://screenshot.googleplex.com/AK4tb224r7D7pWR), is to create a new header (or include it in objects-inl.h) with the casts and constructors for the common types used throughout the hairball.\n\nIt\u0027s sad that you\u0027d have X::cast in a different header to the rest of the X:: implementation, but I don\u0027t seen an alternative.",
+      "revId": "e97016a91d79844c51535fffee9df921376c9766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
