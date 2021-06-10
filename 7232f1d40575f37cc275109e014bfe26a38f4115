@@ -16,6 +16,40 @@
       "message": "PTAL, your daily JS CL :P",
       "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cdca0de_2ea8a23b",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-10T09:56:40Z",
+      "side": 1,
+      "message": "Not sure if intended or not: But due to the return here (and the line below) instead of setting start to Math.max(start, 0), respectively end \u003d Math.min(end, rawFlames.length), a lot of flames will never be drawn.",
+      "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a72c42_c5a8149a",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-10T09:56:40Z",
+      "side": 1,
+      "message": "Is this really supposed to be \"i \u003c end\" instead of \"i \u003c\u003d end\"? (The check in line 223 already guarantees end \u003c rawFlames.length)\nIIUC currently the flame at rawFlames[rawFlames.length-1] will never be drawn.",
+      "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
