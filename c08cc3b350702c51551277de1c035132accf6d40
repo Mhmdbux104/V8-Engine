@@ -105,6 +105,24 @@
       "parentUuid": "3f3d518b_2f549b97",
       "revId": "c08cc3b350702c51551277de1c035132accf6d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c08d888b_de275d8f",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T13:01:28Z",
+      "side": 1,
+      "message": "I think I would keep them since it would also be used in VisitLoad and I guess it can justify itself. I\u0027m also banking on the fact that we have V8_LIKELY so that the if in UseRegister(..., kind) won\u0027t matter that much.",
+      "parentUuid": "5d1db392_f1a78ed1",
+      "revId": "c08cc3b350702c51551277de1c035132accf6d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
