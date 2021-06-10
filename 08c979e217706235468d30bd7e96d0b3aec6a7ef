@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488413af_58c613cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-10T14:41:23Z",
+      "side": 1,
+      "message": "Since we have both catchable and uncatchable exceptions in the system, I don\u0027t have a better idea than continuing to carefully distinguish them by hand... :-/\n\nFWIW:\n- it wasn\u0027t so much a bug/error originally, but rather places in the code that we had forgotten to update when implementing EH. \n- runtime-wasm.cc is the bottleneck where all trap exception objects are created (aside from Trap::make in c-api.cc), and in this file we do have a helper (ThrowWasmError) that we need to use consistently (which we do now, as of this CL).",
+      "parentUuid": "61455565_d5a10b79",
+      "revId": "08c979e217706235468d30bd7e96d0b3aec6a7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf105c5d_97a92a85",
@@ -49,6 +67,24 @@
       "writtenOn": "2021-06-10T14:20:55Z",
       "side": 1,
       "message": "This code should be removed.",
+      "revId": "08c979e217706235468d30bd7e96d0b3aec6a7ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51c29c3_ae4df870",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-10T14:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf105c5d_97a92a85",
       "revId": "08c979e217706235468d30bd7e96d0b3aec6a7ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
