@@ -5,13 +5,12 @@
 #ifndef V8_STRINGS_STRING_HASHER_INL_H_
 #define V8_STRINGS_STRING_HASHER_INL_H_
 
-#include "src/strings/string-hasher.h"
-
 #include <type_traits>
 
 #include "src/objects/objects.h"
-#include "src/objects/string-inl.h"
+#include "src/objects/string.h"
 #include "src/strings/char-predicates-inl.h"
+#include "src/strings/string-hasher.h"
 #include "src/utils/utils-inl.h"
 
 namespace v8 {
