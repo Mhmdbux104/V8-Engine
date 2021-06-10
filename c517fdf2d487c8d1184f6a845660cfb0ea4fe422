@@ -39,6 +39,30 @@
       },
       "revId": "c517fdf2d487c8d1184f6a845660cfb0ea4fe422",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21921854_c5a9fe35",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-10T17:20:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8d70b6_fc7fa148",
+      "range": {
+        "startLine": 979,
+        "startChar": 15,
+        "endLine": 979,
+        "endChar": 18
+      },
+      "revId": "c517fdf2d487c8d1184f6a845660cfb0ea4fe422",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

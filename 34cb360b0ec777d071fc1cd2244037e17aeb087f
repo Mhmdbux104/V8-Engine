@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c3df2b_8dbb58f2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1661,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-10T17:20:27Z",
+      "side": 1,
+      "message": "In fact they are not, these should use ReadUnalignedValue like above. Thanks for pointing this out.",
+      "parentUuid": "af5ea6af_7c10c8b6",
+      "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e2442e4_70b11125",
@@ -82,6 +100,24 @@
       "writtenOn": "2021-06-10T07:48:29Z",
       "side": 1,
       "message": "{ptr} needs to be a byte pointer, right? We should either say this here, or add a cast.",
+      "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c67440d5_3309a23f",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-06-10T17:20:27Z",
+      "side": 1,
+      "message": "Actually no, {ptr} can be any numeric pointer. This is why the computation of the lane index takes its size into account. I clarified in the comment.",
+      "parentUuid": "0e2442e4_70b11125",
       "revId": "34cb360b0ec777d071fc1cd2244037e17aeb087f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
