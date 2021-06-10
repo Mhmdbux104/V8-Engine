@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57e3f11c_b93c4252",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T10:18:26Z",
+      "side": 1,
+      "message": "nit: one could flip the condition to simplify:\n\n if (isolate() !\u003d nullptr) {\n  ..\n }\n #ifdef ..\n  else { .. }\n #endif",
+      "revId": "c08cc3b350702c51551277de1c035132accf6d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

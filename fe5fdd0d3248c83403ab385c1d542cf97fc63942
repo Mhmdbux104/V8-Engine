@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b239fb5a_a7ec818e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T10:18:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "99e563bc_9c1db63e",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09aaf7e6_21b9b7a9",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "Value would be either an immediate or a register depending on the path, the only way I can think of refactoring it is to do a movq(scratch, immediate_value); here if TSAN is on (which is the same as what we do inside EmitTSANStoreOOLIfNeeded).",
       "parentUuid": "09aaf7e6_21b9b7a9",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2927a64_cf6b8514",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T10:18:26Z",
+      "side": 1,
+      "message": "Oh right, missed that. LGTM.",
+      "parentUuid": "1456ebf2_89b6b69d",
       "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
