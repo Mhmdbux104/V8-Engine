@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14244a1a_41782916",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-10T12:20:15Z",
+      "side": 1,
+      "message": "I\u0027m afraid that after such a change the handlers created for StoreIC and StoreOwnIC could be mixed up through megamorphic cache. Could you please create a regression test for this case?\n\nI guess we can handle this by either \n1) introducing a third (maybe smaller) megamorphic cache for StoreOWN ICs or\n2) by not copying StoreOwnIC handlers to StoreIC cache and not having the MEGAMORPHIC state at all.",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1670d730_34f23aa9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-10T12:20:15Z",
+      "side": 1,
+      "message": "I\u0027m sorry for late review.\n\nMinor nits and a question regarding correctness of using the same megamorphic stub cache for StoreICs and StoreOwnICs.",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d14134ed_ed0391fa",
+        "filename": "test/js-perf-test/ClassFields/define-public-field.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-10T12:20:15Z",
+      "side": 1,
+      "message": "Please wrap the long line.",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
