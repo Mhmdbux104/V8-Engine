@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a75ea8_64e336fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-10T03:28:06Z",
+      "side": 1,
+      "message": "Hi,\n\nHere are my updated changes (with the extra range checks protecting the bitwise or, this now passes the debug checks that were failing last time). I also added a TODO saying that these range checks could be optimized (since more range checks happen in SwitchOnSmi). \n\nThank you!",
+      "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

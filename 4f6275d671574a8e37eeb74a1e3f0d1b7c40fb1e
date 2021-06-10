@@ -159,6 +159,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91cac62f_a4694da7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-10T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c32fbb_fe60ea17",
+      "range": {
+        "startLine": 1885,
+        "startChar": 38,
+        "endLine": 1885,
+        "endChar": 39
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed0d97d2_8f247eb2",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1885,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-10T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c32fbb_fe60ea17",
+      "range": {
+        "startLine": 1885,
+        "startChar": 38,
+        "endLine": 1885,
+        "endChar": 39
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a4212f7_40b12481",
@@ -324,6 +372,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a5fbf4_cded2736",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1988,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-10T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6569c8_380a8b22",
+      "range": {
+        "startLine": 1988,
+        "startChar": 41,
+        "endLine": 1988,
+        "endChar": 78
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0089a161_bfd13b71",
@@ -385,6 +457,30 @@
       "side": 1,
       "message": "I was just thinking that checking the boolean is cheaper than doing the map lookup, even if empty. Doesn\u0027t massively matter though.",
       "parentUuid": "48209319_6e3ab5d6",
+      "range": {
+        "startLine": 2049,
+        "startChar": 23,
+        "endLine": 2049,
+        "endChar": 25
+      },
+      "revId": "4f6275d671574a8e37eeb74a1e3f0d1b7c40fb1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99fa0ee_e5265d80",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2049,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-10T03:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58d55fa8_bb4a571b",
       "range": {
         "startLine": 2049,
         "startChar": 23,
