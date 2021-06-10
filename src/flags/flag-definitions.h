@@ -293,7 +293,6 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_STAGED(V)                                 \
   HARMONY_STAGED_BASE(V)                                  \
-  V(harmony_intl_best_fit_matcher, "Intl BestFitMatcher") \
   V(harmony_intl_locale_info, "Intl locale info")         \
   V(harmony_intl_more_timezone,                           \
     "Extend Intl.DateTimeFormat timeZoneName Option")
@@ -314,6 +313,7 @@ DEFINE_BOOL(harmony_shipping, true, "enable all shipped harmony features")
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_SHIPPING(V)             \
   HARMONY_SHIPPING_BASE(V)              \
+  V(harmony_intl_best_fit_matcher, "Intl BestFitMatcher") \
   V(harmony_intl_dateformat_day_period, \
     "Add dayPeriod option to DateTimeFormat")
 #else
