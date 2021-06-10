@@ -638,21 +638,23 @@ DEFINE_BOOL(trace_generalization, false, "trace map generalization")
 
 // Flags for TurboProp.
 DEFINE_BOOL(turboprop, false, "enable experimental turboprop mid-tier compiler")
-DEFINE_BOOL(turboprop_mid_tier_reg_alloc, true,
+DEFINE_BOOL(turboprop_mid_tier_reg_alloc, false,
             "enable mid-tier register allocator for turboprop")
 DEFINE_BOOL(
     turboprop_as_toptier, false,
     "enable experimental turboprop compiler without further tierup to turbofan")
 DEFINE_IMPLICATION(turboprop_as_toptier, turboprop)
-DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 20 * KB)
+// DEFINE_VALUE_IMPLICATION(turboprop, interrupt_budget, 80 * KB)
 DEFINE_VALUE_IMPLICATION(turboprop, reuse_opt_code_count, 2)
 DEFINE_UINT_READONLY(max_minimorphic_map_checks, 4,
                      "max number of map checks to perform in minimorphic state")
 // The scale factor determines the interrupt budget when tiering up from
 // Turboprop to TurboFan. The default of 10 is approximately the ratio of
 // Turboprop to the TurboFan interrupt budget.
-DEFINE_INT(interrupt_budget_scale_factor_for_top_tier, 10,
+DEFINE_INT(interrupt_budget_scale_factor_for_top_tier, 3,
            "scale factor for profiler ticks when tiering up from midtier")
+
+DEFINE_INT(turboprop_interrupt_budget, 20 * KB, "testing....")
 
 // Flags for Sparkplug
 #undef FLAG

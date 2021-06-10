@@ -421,8 +421,10 @@ void FeedbackVector::SetInterruptBudget(FeedbackCell feedback_cell) {
   // Turboprop to TurboFan.
   if (FLAG_turboprop && vector.has_optimized_code()) {
     feedback_cell.set_interrupt_budget(
-        FLAG_interrupt_budget *
+        FLAG_turboprop_interrupt_budget *
         FLAG_interrupt_budget_scale_factor_for_top_tier);
+  } else if (FLAG_turboprop) {
+    feedback_cell.set_interrupt_budget(FLAG_turboprop_interrupt_budget);
   } else {
     feedback_cell.set_interrupt_budget(FLAG_interrupt_budget);
   }
