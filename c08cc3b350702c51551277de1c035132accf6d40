@@ -69,6 +69,24 @@
       "parentUuid": "4fa4bf66_59301d9d",
       "revId": "c08cc3b350702c51551277de1c035132accf6d40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3d518b_2f549b97",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T11:29:18Z",
+      "side": 1,
+      "message": "The solution can be seen in patchset 8..9. I did it for VisitStore, but we can do the same for VisitProtectedStore",
+      "parentUuid": "a407c98f_30e89ec7",
+      "revId": "c08cc3b350702c51551277de1c035132accf6d40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
