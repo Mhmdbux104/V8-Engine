@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99e563bc_9c1db63e",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "Updated comment. WDYT?",
+      "parentUuid": "18d3f056_d6e31a62",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09aaf7e6_21b9b7a9",
         "filename": "src/compiler/backend/x64/code-generator-x64.cc",
         "patchSetId": 7
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1456ebf2_89b6b69d",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2193,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "Value would be either an immediate or a register depending on the path, the only way I can think of refactoring it is to do a movq(scratch, immediate_value); here if TSAN is on (which is the same as what we do inside EmitTSANStoreOOLIfNeeded).",
+      "parentUuid": "09aaf7e6_21b9b7a9",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aaaae84_cba4dea6",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 7
@@ -82,6 +118,24 @@
       "writtenOn": "2021-06-10T08:35:02Z",
       "side": 1,
       "message": "I guess you can\u0027t use GetEffectiveAddressMemoryOperand because we explicitly need base/index in registers? If so explain that here.",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ae42e8_51eeb93c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "It is explained in the comment in line 555. It is because we require *unique* registers due to the possible aliasing.",
+      "parentUuid": "3aaaae84_cba4dea6",
       "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5e16a9_e13def8c",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "Ack, I will leave it as-is.",
+      "parentUuid": "c7146d0b_42e0681b",
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf003fb8_f30531b8",
@@ -144,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1ed6c8_4726a081",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf003fb8_f30531b8",
+      "range": {
+        "startLine": 523,
+        "startChar": 31,
+        "endLine": 523,
+        "endChar": 41
+      },
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e851dc98_2e38d8e5",
@@ -157,6 +253,30 @@
       "writtenOn": "2021-06-10T08:32:56Z",
       "side": 1,
       "message": "I think you can remove the `volatile` now. Isn\u0027t it included anyways in the std::atomic?",
+      "range": {
+        "startLine": 527,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 11
+      },
+      "revId": "fe5fdd0d3248c83403ab385c1d542cf97fc63942",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b28238ac_33642dc2",
+        "filename": "test/cctest/wasm/test-run-wasm-module.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-10T10:04:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e851dc98_2e38d8e5",
       "range": {
         "startLine": 527,
         "startChar": 2,
