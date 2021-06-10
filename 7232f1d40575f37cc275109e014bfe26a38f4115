@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cda811_628cb358",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-10T11:47:29Z",
+      "side": 1,
+      "message": "I guess I was a bit sleepy yesterday. Only noticed today that I actually miss out on a few elements.",
+      "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cdca0de_2ea8a23b",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa3a614_7f2ebd63",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-10T11:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cdca0de_2ea8a23b",
+      "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32a72c42_c5a8149a",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-06-10T09:56:40Z",
       "side": 1,
       "message": "Is this really supposed to be \"i \u003c end\" instead of \"i \u003c\u003d end\"? (The check in line 223 already guarantees end \u003c rawFlames.length)\nIIUC currently the flame at rawFlames[rawFlames.length-1] will never be drawn.",
+      "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbc28cd_422808d6",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-tick.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-10T11:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32a72c42_c5a8149a",
       "revId": "7232f1d40575f37cc275109e014bfe26a38f4115",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
