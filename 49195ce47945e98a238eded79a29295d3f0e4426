@@ -16,6 +16,23 @@
       "message": "ptal! 😊",
       "revId": "49195ce47945e98a238eded79a29295d3f0e4426",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68590181_a86d51b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-10T12:23:45Z",
+      "side": 1,
+      "message": "PS: The idea is that isOnHeap can be used for the assembler to know if it can bypass relocation.",
+      "revId": "49195ce47945e98a238eded79a29295d3f0e4426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
