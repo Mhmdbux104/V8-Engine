@@ -104,6 +104,23 @@
       "message": "LGTM with one optional comment",
       "revId": "42a17b41ea3b5f6b0b0547b0f3e60d0936624901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f1225_ffbfad40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-10T07:27:10Z",
+      "side": 1,
+      "message": "I discovered some more code, in CodeGenerator, that hardcodes the B syntax. I\u0027ll have to adapt that too.",
+      "revId": "42a17b41ea3b5f6b0b0547b0f3e60d0936624901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
