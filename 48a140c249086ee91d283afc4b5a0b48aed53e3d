@@ -33,6 +33,24 @@
       "message": "It would be nice if we could use the function SetJalOffset instead of duplicating it here. What do you think about about using this sequence instead?\n\n  Instr instr \u003d JAL;\n  instr \u003d SetJalOffset(pos, target_pos, instr);",
       "revId": "48a140c249086ee91d283afc4b5a0b48aed53e3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b437dcbc_c7d2e66a",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-06-10T05:14:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4600e817_6521372e",
+      "revId": "48a140c249086ee91d283afc4b5a0b48aed53e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
