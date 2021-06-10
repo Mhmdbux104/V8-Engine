@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600bf062_ed7b5d52",
+        "filename": "src/compiler/backend/instruction-selector-impl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T11:47:00Z",
+      "side": 1,
+      "message": "nit: imo this\u0027d be clearer\n\n enum class RegisterUseKind { kUseRegister, kUseUniqueRegister};\n \nor something similar (or at least switch to kUse/kDontUse value names, that was what I initially wanted to comment).",
+      "revId": "2b3c3f79bafb09a8b44f75bd574a4256cd768ad7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
