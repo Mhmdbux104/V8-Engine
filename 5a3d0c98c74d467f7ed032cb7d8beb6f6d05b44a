@@ -16,6 +16,137 @@
       "message": "Resolved more comments. Todo list on my side is: a test, and TSAN will likely complain about the load of the property backing store (thx Jakob for a heads up on that this morning).",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b9c550_22243dc0",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "nit: This depends on o.map being cached. General q, do we want to bake this assumption into compiler/? Otherwise we could be more explicit and pass the map as an arg.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56caa859_84851419",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "I wish we didn\u0027t have to do these manual re-implementations of Ref methods.  Just wanted to mention again that making it possible to access/create Refs at this point is another option..",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d91dabf8_b3338bd2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "It\u0027d be nice to wrap this if-else in the JSObject::RawFastPropertyAt method, wdyt? This code would be better to have next to the non-atomic RawFastPropertyAt impl since it\u0027s closely related.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59ab53d_d9679bdf",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "nit: Not needed, we already have a TRACE inside TryMakeRef.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "196cca7d_8207c189",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "identical",
+      "range": {
+        "startLine": 608,
+        "startChar": 19,
+        "endLine": 608,
+        "endChar": 30
+      },
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb7925a_7f1a8789",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "Not sure I understand this part; is that how IsPendingAllocation behaves? In any case, since we don\u0027t gain anything from the CHECK I\u0027d replace all this by \u0027return TryMakeRef\u0027 in L606.",
+      "range": {
+        "startLine": 608,
+        "startChar": 55,
+        "endLine": 609,
+        "endChar": 58
+      },
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df54edad_58502420",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-10T06:01:51Z",
+      "side": 1,
+      "message": "Please template this on the isolate instead of duplicating the code.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
