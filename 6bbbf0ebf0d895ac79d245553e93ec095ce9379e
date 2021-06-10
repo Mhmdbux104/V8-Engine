@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e43764_9c292803",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-10T14:45:50Z",
+      "side": 1,
+      "message": "To untangle further: Would it make sense to have a separate change for base/ + utils/ ",
+      "revId": "6bbbf0ebf0d895ac79d245553e93ec095ce9379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f4abeb_c5079b4f",
