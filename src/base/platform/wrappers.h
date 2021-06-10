@@ -33,10 +33,6 @@ inline void Free(void* memory) { return free(memory); }
 
 inline void* Calloc(size_t count, size_t size) { return calloc(count, size); }
 
-inline void* Memcpy(void* dest, const void* source, size_t count) {
-  return memcpy(dest, source, count);
-}
-
 inline FILE* Fopen(const char* filename, const char* mode) {
   return fopen(filename, mode);
 }
@@ -44,8 +40,6 @@ inline FILE* Fopen(const char* filename, const char* mode) {
 inline int Fclose(FILE* stream) { return fclose(stream); }
 
 #else  // V8_OS_STARBOARD
-
-inline void* Malloc(size_t size) { return SbMemoryAlloc(size); }
 
 inline void* Realloc(void* memory, size_t size) {
   return SbMemoryReallocate(memory, size);
