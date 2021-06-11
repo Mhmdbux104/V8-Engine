@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "99aa878a_64da4d64",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T10:31:30Z",
+      "side": 1,
+      "message": "Yes. From BUILDCONFIG.gn:\n# - is_posix is true for mac and any Unix-like system (basically everything\n#   except Fuchsia and Windows).\n\nIn fact, it\u0027s just defined as\nis_posix \u003d !is_win \u0026\u0026 !is_fuchsia\n\nIs this not what we want? This is for including the header that has the POSIX interface.",
+      "parentUuid": "242848d9_f69389f7",
+      "range": {
+        "startLine": 3299,
+        "startChar": 33,
+        "endLine": 3299,
+        "endChar": 41
+      },
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1677df4f_e001a030",
         "filename": "BUILD.gn",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-11T10:24:13Z",
       "side": 1,
       "message": "nit: above you have v8_enable_webassembly \u0026\u0026 is_posix.\n\nDoes is_posix include Android?",
+      "range": {
+        "startLine": 4198,
+        "startChar": 8,
+        "endLine": 4198,
+        "endChar": 41
+      },
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b6722a_dede28fa",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 4198,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T10:31:30Z",
+      "side": 1,
+      "message": "Ack, reversed the condition.\n\nRegarding the Android question: If I understand correctly, we would need to make sure to either add \"handler-outside-win.cc\" or \"handler-outside-posix.cc\", because otherwise the RegisterDefaultTrapHandler and RemoveTrapHandler functions are not defined. I\u0027ll pull this change out into another CL and rebase this one of top of this.",
+      "parentUuid": "1677df4f_e001a030",
       "range": {
         "startLine": 4198,
         "startChar": 8,
