@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5175960d_3406e485",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-11T10:13:43Z",
+      "side": 1,
+      "message": "Right, but that roundup makes sense for a temporary buffer, but not necessarily for an on-heap allocation; at least not if we can\u0027t give the memory back. If the other suggestion works I don\u0027t particularly care how much we try to allocate here; although aggressive limits will cause fragmentation and it may be better to just try to get the remainder of the page instead.",
+      "parentUuid": "4539f351_e1b1376a",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c67661da_affd9580",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
