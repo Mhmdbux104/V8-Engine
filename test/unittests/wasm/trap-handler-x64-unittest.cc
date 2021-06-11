@@ -173,7 +173,7 @@ class TrapHandlerTest : public TestWithIsolate,
     g_test_handler_executed = true;
     // Set the $rip to the recovery code.
     ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
-#if V8_OS_LINUX
+#if V8_OS_LINUX || V8_OS_FUCHSIA
     uc->uc_mcontext.gregs[REG_RIP] = g_recovery_address;
 #elif V8_OS_MACOSX
     uc->uc_mcontext->__ss.__rip = g_recovery_address;
