@@ -21,6 +21,7 @@
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/literal-objects-inl.h"
 #include "src/objects/property-cell.h"
+#include "src/objects/source-text-module-inl.h"
 #include "src/objects/template-objects-inl.h"
 
 namespace v8 {

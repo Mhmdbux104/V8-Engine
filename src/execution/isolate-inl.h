@@ -13,7 +13,7 @@
 #include "src/objects/property-cell.h"
 #include "src/objects/regexp-match-info.h"
 #include "src/objects/shared-function-info.h"
-#include "src/objects/source-text-module-inl.h"
+#include "src/objects/source-text-module.h"
 
 namespace v8 {
 namespace internal {

@@ -5,10 +5,11 @@
 #ifndef V8_OBJECTS_MODULE_INL_H_
 #define V8_OBJECTS_MODULE_INL_H_
 
+#include "src/objects/heap-object-inl.h"
 #include "src/objects/module.h"
 #include "src/objects/objects-inl.h"  // Needed for write barriers
 #include "src/objects/scope-info.h"
-#include "src/objects/source-text-module.h"
+#include "src/objects/source-text-module-inl.h"
 #include "src/objects/synthetic-module.h"
 
 // Has to be the last include (doesn't have include guards):
