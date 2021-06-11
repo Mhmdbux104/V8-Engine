@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c61cca_8d722260",
+        "filename": "include/v8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 8392,
+      "author": {
+        "id": 1115939
+      },
+      "writtenOn": "2021-06-11T17:58:01Z",
+      "side": 1,
+      "message": "This is a drive-by code clean-up.  We did not need three separate booleans because their usage was mutually exclusive.",
+      "range": {
+        "startLine": 8392,
+        "startChar": 9,
+        "endLine": 8392,
+        "endChar": 31
+      },
+      "revId": "cc10f3a395bde37c3170d586ae3eddda6ee337db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
