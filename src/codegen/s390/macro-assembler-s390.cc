@@ -993,6 +993,8 @@ void MacroAssembler::RecordWrite(Register object, Register address,
     pop(r14);
   }
 
+  if (FLAG_debug_code) mov(address, Operand(kZapValue));
+
   bind(&done);
 
   // Clobber clobbered registers when running with the debug-code flag
