@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2d63387_7d603a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T11:21:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "17f033bbf12be721dcc73f52cc5a6466529eda63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7d10325_64b407f9",
@@ -77,6 +94,30 @@
       "writtenOn": "2021-06-11T11:06:03Z",
       "side": 1,
       "message": "I can see how it improves performance but how does that solve a corectness issue?",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 29
+      },
+      "revId": "17f033bbf12be721dcc73f52cc5a6466529eda63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92a4b633_b104f2ce",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T11:21:31Z",
+      "side": 1,
+      "message": "(clarified offline)",
+      "parentUuid": "b6ea7638_4732d89d",
       "range": {
         "startLine": 55,
         "startChar": 8,
