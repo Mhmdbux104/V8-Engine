@@ -45,20 +45,67 @@ class V8_NODISCARD UnparkedScope {
 };
 
 class V8_NODISCARD ParkedMutexGuard {
-  base::Mutex* guard_;
+  base::Mutex* mutex_;
 
  public:
-  explicit ParkedMutexGuard(LocalIsolate* local_isolate, base::Mutex* guard)
-      : ParkedMutexGuard(local_isolate->heap(), guard) {}
+  explicit ParkedMutexGuard(LocalIsolate* local_isolate, base::Mutex* mutex)
+      : ParkedMutexGuard(local_isolate->heap(), mutex) {}
   explicit ParkedMutexGuard(LocalHeap* local_heap, base::Mutex* guard)
-      : guard_(guard) {
-    if (!guard_->TryLock()) {
+      : mutex_(guard) {
+    if (!mutex_->TryLock()) {
       ParkedScope scope(local_heap);
-      guard_->Lock();
+      mutex_->Lock();
     }
   }
 
-  ~ParkedMutexGuard() { guard_->Unlock(); }
+  ParkedMutexGuard(const ParkedMutexGuard&) = delete;
+  ParkedMutexGuard& operator=(const ParkedMutexGuard&) = delete;
+
+  ~ParkedMutexGuard() { mutex_->Unlock(); }
+};
+
+template <base::MutexSharedType kIsShared,
+          base::NullBehavior Behavior = base::NullBehavior::kRequireNotNull>
+class V8_NODISCARD ParkedSharedMutexGuardIf final {
+ public:
+  ParkedSharedMutexGuardIf(LocalIsolate* local_isolate,
+                           base::SharedMutex* mutex, bool enable_mutex)
+      : ParkedSharedMutexGuardIf(local_isolate->heap(), mutex, enable_mutex) {}
+  ParkedSharedMutexGuardIf(LocalHeap* local_heap, base::SharedMutex* mutex,
+                           bool enable_mutex)
+      : mutex_(nullptr) {
+    DCHECK_IMPLIES(Behavior == base::NullBehavior::kRequireNotNull,
+                   mutex != nullptr);
+    if (!enable_mutex) return;
+    mutex_ = mutex;
+
+    if (kIsShared) {
+      if (!mutex_->TryLockShared()) {
+        ParkedScope scope(local_heap);
+        mutex_->LockShared();
+      }
+    } else {
+      if (!mutex_->TryLockExclusive()) {
+        ParkedScope scope(local_heap);
+        mutex_->LockExclusive();
+      }
+    }
+  }
+  ParkedSharedMutexGuardIf(const ParkedSharedMutexGuardIf&) = delete;
+  ParkedSharedMutexGuardIf& operator=(const ParkedSharedMutexGuardIf&) = delete;
+
+  ~ParkedSharedMutexGuardIf() {
+    if (!mutex_) return;
+
+    if (kIsShared) {
+      mutex_->UnlockShared();
+    } else {
+      mutex_->UnlockExclusive();
+    }
+  }
+
+ private:
+  base::SharedMutex* mutex_;
 };
 
 }  // namespace internal
