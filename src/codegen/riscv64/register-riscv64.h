@@ -101,7 +101,7 @@ const RegList kCalleeSaved = 1 << 8 |   // fp/s0
                              1 << 26 |  // s10
                              1 << 27;   // s11
 
-const int kNumCalleeSaved = 12;
+const int kNumCalleeSaved = 7;
 
 const RegList kCalleeSavedFPU = 1 << 8 |   // fs0
                                 1 << 9 |   // fs1
