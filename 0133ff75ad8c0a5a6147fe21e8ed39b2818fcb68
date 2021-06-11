@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2e0a32_c23128d5",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-11T09:21:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure it makes sense to always overallocate to 4kb for on-heap buffers; that seems pretty aggressive in general. Could we allocate whatever is left over on the page with a minimum of the estimated_size?",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c67661da_affd9580",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-11T09:21:29Z",
+      "side": 1,
+      "message": "Could we give back this memory to the allocator; presuming the end of the code object equals the allocation top? I\u0027m especially thinking about the case where we\u0027ll bulk allocate and we\u0027d simply like to place Code objects back to back; and possibly even stop compiling once we\u0027ve filled up a page rather than moving it elsewhere and continuing compilation (then we\u0027d need to call mprotect more frequently than necessary).",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
