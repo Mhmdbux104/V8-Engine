@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c1d2d4_b590708d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T06:59:31Z",
+      "side": 1,
+      "message": "John, since you are out soon. Is there somebody who could take over this work?",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8075046d_61fd0fa2",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T06:59:31Z",
+      "side": 1,
+      "message": "nit: methods before field decls.",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccdd44e_15f3cd27",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T06:59:31Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it make more sense to force \n  v8_enable_builtins_profiling \u003d false\nfor Starboard?",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc8b9be6_74fcc8c2",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T06:59:31Z",
+      "side": 1,
+      "message": "We generally avoid platform specific code in the GC as much as possible.\n\nCould we have a ThreadLocalPointer\u003cT\u003e (opointer to avoid global destructor problems) in base/?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad21697_8e55b8c8",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T06:59:31Z",
+      "side": 1,
+      "message": "Would that actually do the right thing if it\u0027s not there?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
