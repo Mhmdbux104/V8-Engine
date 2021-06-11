@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc4268d3_a97d880d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-11T09:58:09Z",
+      "side": 1,
+      "message": "Is this the case? It looks like the CL eliminates the second case (B5 for block with id 5).",
+      "range": {
+        "startLine": 16,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 10
+      },
+      "revId": "4e92c7fdfa0db91e1de6c152acf0f967478c258e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "506efebd_28eaa59b",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-06-11T08:59:04Z",
       "side": 1,
       "message": "Ross, I\u0027m giving up on the original undertaking (see CL description) and am now just doing the minimal thing to resolve the ambiguity.",
+      "revId": "4e92c7fdfa0db91e1de6c152acf0f967478c258e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26df0fce_db843302",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-11T09:58:09Z",
+      "side": 1,
+      "message": "LGTM other than comment nit, thanks!",
       "revId": "4e92c7fdfa0db91e1de6c152acf0f967478c258e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
