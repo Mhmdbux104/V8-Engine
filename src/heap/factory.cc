@@ -56,6 +56,7 @@
 #include "src/objects/megadom-handler-inl.h"
 #include "src/objects/microtask-inl.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/promise-inl.h"
 #include "src/objects/property-descriptor-object-inl.h"
 #include "src/objects/scope-info.h"
@@ -950,7 +951,7 @@ Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
   DisallowGarbageCollection no_gc;
   slice.set_raw_hash_field(String::kEmptyHashField);
   slice.set_length(length);
-  slice.set_parent(*str);
+  slice.set_parent(ObjectCreationSentinel(), *str);
   slice.set_offset(offset);
   return handle(slice, isolate());
 }

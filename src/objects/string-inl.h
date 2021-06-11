@@ -853,7 +853,8 @@ inline int SeqTwoByteString::AllocatedSize() {
   return SizeFor(length(kAcquireLoad));
 }
 
-void SlicedString::set_parent(String parent, WriteBarrierMode mode) {
+void SlicedString::set_parent(ObjectCreationSentinel sentinel, String parent,
+                              WriteBarrierMode mode) {
   DCHECK(parent.IsSeqString() || parent.IsExternalString());
   TorqueGeneratedSlicedString<SlicedString, Super>::set_parent(parent, mode);
 }
