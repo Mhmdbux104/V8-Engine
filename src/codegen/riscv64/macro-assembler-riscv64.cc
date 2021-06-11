@@ -168,48 +168,40 @@ int MacroAssembler::SafepointRegisterStackIndex(int reg_code) {
 // The register 'object' contains a heap object pointer.  The heap object
 // tag is shifted away.
 void MacroAssembler::RecordWriteField(Register object, int offset,
-                                      Register value, Register dst,
-                                      RAStatus ra_status,
+                                      Register value, RAStatus ra_status,
                                       SaveFPRegsMode save_fp,
                                       RememberedSetAction remembered_set_action,
                                       SmiCheck smi_check) {
+  DCHECK(!AreAliased(object, value));
   // First, check if a write barrier is even needed. The tests below
   // catch stores of Smis.
   Label done;
 
-  // Skip barrier if writing a smi.
+  // Skip the barrier if writing a smi.
   if (smi_check == SmiCheck::kInline) {
     JumpIfSmi(value, &done);
   }
 
   // Although the object register is tagged, the offset is relative to the start
-  // of the object, so so offset must be a multiple of kSystemPointerSize.
+  // of the object, so offset must be a multiple of kTaggedSize.
   DCHECK(IsAligned(offset, kTaggedSize));
 
-  Add64(dst, object, Operand(offset - kHeapObjectTag));
   if (FLAG_debug_code) {
+    Label ok;
     UseScratchRegisterScope temps(this);
     Register scratch = temps.Acquire();
-    BlockTrampolinePoolScope block_trampoline_pool(this);
-    Label ok;
-    DCHECK(!AreAliased(value, dst, scratch, object));
-    And(scratch, dst, Operand(kTaggedSize - 1));
+    DCHECK(!AreAliased(object, value, scratch));
+    Add64(scratch, object, offset - kHeapObjectTag);
+    And(scratch, scratch, Operand(kTaggedSize - 1));
     BranchShort(&ok, eq, scratch, Operand(zero_reg));
-    ebreak();
+    Abort(AbortReason::kUnalignedCellInWriteBarrier);
     bind(&ok);
   }
 
-  RecordWrite(object, dst, value, ra_status, save_fp, remembered_set_action,
-              SmiCheck::kOmit);
+  RecordWrite(object, Operand(offset - kHeapObjectTag), value, ra_status,
+              save_fp, remembered_set_action, SmiCheck::kOmit);
 
   bind(&done);
-
-  // Clobber clobbered input registers when running with the debug-code flag
-  // turned on to provoke errors.
-  if (FLAG_debug_code) {
-    li(value, Operand(bit_cast<int64_t>(kZapValue + 4)));
-    li(dst, Operand(bit_cast<int64_t>(kZapValue + 8)));
-  }
 }
 
 void TurboAssembler::MaybeSaveRegisters(RegList registers) {
@@ -320,17 +312,21 @@ void TurboAssembler::CallRecordWriteStub(
 // Clobbers object, address, value, and ra, if (ra_status == kRAHasBeenSaved)
 // The register 'object' contains a heap object pointer.  The heap object
 // tag is shifted away.
-void MacroAssembler::RecordWrite(Register object, Register address,
+void MacroAssembler::RecordWrite(Register object, Operand offset,
                                  Register value, RAStatus ra_status,
                                  SaveFPRegsMode fp_mode,
                                  RememberedSetAction remembered_set_action,
                                  SmiCheck smi_check) {
-  DCHECK(!AreAliased(object, address, value));
+  DCHECK(!AreAliased(object, value));
+
   if (FLAG_debug_code) {
-    DCHECK(!AreAliased(object, address, value, kScratchReg));
-    LoadTaggedPointerField(kScratchReg, MemOperand(address));
-    Assert(eq, AbortReason::kWrongAddressOrValuePassedToRecordWrite,
-           kScratchReg, Operand(value));
+    UseScratchRegisterScope temps(this);
+    Register temp = temps.Acquire();
+    DCHECK(!AreAliased(object, value, temp));
+    Add64(temp, object, offset);
+    LoadTaggedPointerField(temp, MemOperand(temp));
+    Assert(eq, AbortReason::kWrongAddressOrValuePassedToRecordWrite, temp,
+           Operand(value));
   }
 
   if ((remembered_set_action == RememberedSetAction::kOmit &&
@@ -348,31 +344,37 @@ void MacroAssembler::RecordWrite(Register object, Register address,
     JumpIfSmi(value, &done);
   }
 
-  CheckPageFlag(value,
-                value,  // Used as scratch.
-                MemoryChunk::kPointersToHereAreInterestingMask, eq, &done);
-  CheckPageFlag(object,
-                value,  // Used as scratch.
-                MemoryChunk::kPointersFromHereAreInterestingMask, eq, &done);
+  {
+    UseScratchRegisterScope temps(this);
+    Register temp = temps.Acquire();
+    CheckPageFlag(value,
+                  temp,  // Used as scratch.
+                  MemoryChunk::kPointersToHereAreInterestingMask,
+                  eq,  // TODO(riscv): In arm64, it is ne
+                  &done);
 
+    CheckPageFlag(object,
+                  temp,  // Used as scratch.
+                  MemoryChunk::kPointersFromHereAreInterestingMask,
+                  eq,  // TODO(riscv): In arm64, it is ne
+                  &done);
+  }
   // Record the actual write.
   if (ra_status == kRAHasNotBeenSaved) {
     push(ra);
   }
-  CallRecordWriteStubSaveRegisters(object, address, remembered_set_action,
-                                   fp_mode);
+  Register slot_address = WriteBarrierDescriptor::SlotAddressRegister();
+  DCHECK(!AreAliased(object, slot_address, value));
+  // TODO(cbruni): Turn offset into int.
+  DCHECK(offset.IsImmediate());
+  Add64(slot_address, object, offset);
+  CallRecordWriteStub(object, slot_address, remembered_set_action, fp_mode);
   if (ra_status == kRAHasNotBeenSaved) {
     pop(ra);
   }
+  if (FLAG_debug_code) li(slot_address, Operand(kZapValue));
 
   bind(&done);
-
-  // Clobber clobbered registers when running with the debug-code flag
-  // turned on to provoke errors.
-  if (FLAG_debug_code) {
-    li(address, Operand(bit_cast<int64_t>(kZapValue + 12)));
-    li(value, Operand(bit_cast<int64_t>(kZapValue + 16)));
-  }
 }
 
 // ---------------------------------------------------------------------------
