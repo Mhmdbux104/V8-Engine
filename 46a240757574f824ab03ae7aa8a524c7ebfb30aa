@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4059e045_07d91a96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T23:30:31Z",
+      "side": 1,
+      "message": "Rest assured. I\u0027ll see these two CLs land.",
+      "parentUuid": "d7c1d2d4_b590708d",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8075046d_61fd0fa2",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-11T06:59:31Z",
       "side": 1,
       "message": "nit: methods before field decls.",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10a0e02_a342ad37",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T23:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8075046d_61fd0fa2",
       "range": {
         "startLine": 166,
         "startChar": 11,
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c032fbc2_1774fcd6",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T23:30:31Z",
+      "side": 1,
+      "message": "It looks like the profiling switches are off by default: https://source.corp.google.com/cobalt/third_party/v8/src/flags/flag-definitions.h;rcl\u003d8a873473f20e4e6ad0a507e6ae257e4d1bcc9416;l\u003d703\n\nSo we do have it off right now.\n\nCobalt doesn\u0027t like compiling std::ifstream. It creates link errors...",
+      "parentUuid": "7ccdd44e_15f3cd27",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82468251_59f9e0f2",
         "filename": "src/codegen/handler-table.cc",
         "patchSetId": 2
@@ -111,6 +177,30 @@
       "writtenOn": "2021-06-11T06:59:31Z",
       "side": 1,
       "message": "We generally avoid platform specific code in the GC as much as possible.\n\nCould we have a ThreadLocalPointer\u003cT\u003e (opointer to avoid global destructor problems) in base/?",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7cb6610_f2696556",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T23:30:31Z",
+      "side": 1,
+      "message": "I gave a try and I feel its implementation might be non-trivial. If we are set on that path we will upstream another change for ThreadLocalPointer\u003cT\u003e specifically.",
+      "parentUuid": "cc8b9be6_74fcc8c2",
       "range": {
         "startLine": 14,
         "startChar": 5,
@@ -225,6 +315,30 @@
       "writtenOn": "2021-06-11T06:59:31Z",
       "side": 1,
       "message": "Would that actually do the right thing if it\u0027s not there?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b16f6c5_c19102fe",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T23:30:31Z",
+      "side": 1,
+      "message": "std::streambuf is not found in some of our platforms\u0027 headers and thus this change. But it is indeed maybe not suitable for upstreaming. Let us skip this for now.",
+      "parentUuid": "6ad21697_8e55b8c8",
       "range": {
         "startLine": 67,
         "startChar": 2,
