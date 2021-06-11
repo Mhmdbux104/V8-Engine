@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2120851a_0b58abc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T15:11:35Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ve introduced a method SetupClientIsolateAndRunCallback to share that isolate setup code. PTALA when you have time. I will land this CL for Shu now but I can update the test...",
+      "revId": "0e851adcee4b469278fe70a35ec69b29b092e28d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
