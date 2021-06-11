@@ -1091,7 +1091,9 @@ class WasmDecoder : public Decoder {
         module_(module),
         enabled_(enabled),
         detected_(detected),
-        sig_(sig) {}
+        sig_(sig) {
+    DCHECK_LT(start, end);
+  }
 
   Zone* zone() const { return local_types_.get_allocator().zone(); }
 
