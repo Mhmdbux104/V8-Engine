@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "506efebd_28eaa59b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-11T08:59:04Z",
+      "side": 1,
+      "message": "Ross, I\u0027m giving up on the original undertaking (see CL description) and am now just doing the minimal thing to resolve the ambiguity.",
+      "revId": "4e92c7fdfa0db91e1de6c152acf0f967478c258e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
