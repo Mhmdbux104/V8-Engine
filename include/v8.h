@@ -8389,9 +8389,33 @@ class V8_EXPORT Isolate {
     OnFailure on_failure_;
     Isolate* isolate_;
 
-    bool was_execution_allowed_assert_;
-    bool was_execution_allowed_throws_;
-    bool was_execution_allowed_dump_;
+    bool was_execution_allowed_;
+  };
+
+  /**
+   * Embedders should instatiate this upon entering a Fast API Call.
+   *
+   * This is a faster but less general alternative to
+   * DisallowJavascriptExecutionScope.  Do not use this for other purposes than
+   * fast API calls because additional behaviours specific to fast API calls may
+   * be added in the future.
+   */
+  class V8_EXPORT V8_NODISCARD FastApiCallScope {
+   public:
+    explicit V8_INLINE FastApiCallScope(Isolate* isolate)
+        : isolate_(isolate), saved_state_(Enter(isolate)) {}
+    V8_INLINE ~FastApiCallScope() { Leave(isolate_, saved_state_); }
+
+    // Prevent copying of Scope objects.
+    explicit FastApiCallScope(const FastApiCallScope&) = delete;
+    FastApiCallScope& operator=(const FastApiCallScope&) = delete;
+
+   private:
+    static uint32_t Enter(Isolate*);
+    static void Leave(Isolate*, uint32_t saved_state);
+
+    Isolate* isolate_;
+    uint32_t saved_state_;
   };
 
   /**
