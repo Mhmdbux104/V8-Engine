@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06ea8a8_c574562e",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-11T21:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea73972_27e8c7fb",
+      "range": {
+        "startLine": 533,
+        "startChar": 6,
+        "endLine": 533,
+        "endChar": 19
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "092f8789_f57c31af",
@@ -83,6 +107,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "591382f1_fbf13868",
+        "filename": "src/objects/elements-kind.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-11T21:04:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092f8789_f57c31af",
+      "range": {
+        "startLine": 107,
+        "startChar": 59,
+        "endLine": 107,
+        "endChar": 64
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d88e034a_99192568",
         "filename": "src/objects/lookup.cc",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2021-05-31T15:25:53Z",
       "side": 1,
       "message": "If we wanted to avoid needing this annotation, we could wrap the whole if/else cascade (lines 1215-1267) into a `do { ... } while (false)`, and then use `break` to fall through where needed. I\u0027m not convinced that\u0027s worth it though.",
+      "range": {
+        "startLine": 1230,
+        "startChar": 12,
+        "endLine": 1230,
+        "endChar": 41
+      },
+      "revId": "0df2b6f82aba0ee2b10bae9054e766b1a52c73ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5223b57_8a377746",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-11T21:04:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "d88e034a_99192568",
       "range": {
         "startLine": 1230,
         "startChar": 12,
