@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67a339d_970bd80f",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T18:07:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5449b355_221ade03",
+      "range": {
+        "startLine": 73,
+        "startChar": 27,
+        "endLine": 73,
+        "endChar": 70
+      },
+      "revId": "6fc803ec23f98b56ded55516f91915308847ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45542907_c4409957",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-11T16:23:05Z",
       "side": 1,
       "message": "nit: Maybe move to field decl side.",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "6fc803ec23f98b56ded55516f91915308847ad55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70959695_375380c7",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T18:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45542907_c4409957",
       "range": {
         "startLine": 77,
         "startChar": 8,
