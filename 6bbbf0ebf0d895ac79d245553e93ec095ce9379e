@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "beef0339_376e09e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T02:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e43764_9c292803",
+      "revId": "6bbbf0ebf0d895ac79d245553e93ec095ce9379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f4abeb_c5079b4f",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-10T12:30:52Z",
       "side": 1,
       "message": "nit: #elif",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 4
+      },
+      "revId": "6bbbf0ebf0d895ac79d245553e93ec095ce9379e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3c8263_7207552d",
+        "filename": "src/codegen/arm/cpu-arm.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-11T02:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f4abeb_c5079b4f",
       "range": {
         "startLine": 13,
         "startChar": 0,
