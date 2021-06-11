@@ -239,10 +239,9 @@ size_t GetRecoveredTrapCount() {
   return gRecoveredTrapCount.load(std::memory_order_relaxed);
 }
 
-#if !V8_TRAP_HANDLER_SUPPORTED
-// This version is provided for systems that do not support trap handlers.
-// Otherwise, the correct one should be implemented in the appropriate
-// platform-specific handler-outside.cc.
+#if !V8_OS_POSIX && !V8_OS_WIN
+// This version is provided for systems that neither include
+// "handler-outside-posix.cc" nor "handler-outside-win.cc".
 bool RegisterDefaultTrapHandler() { return false; }
 
 void RemoveTrapHandler() {}
