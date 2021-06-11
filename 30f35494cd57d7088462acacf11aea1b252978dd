@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "30f35494cd57d7088462acacf11aea1b252978dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb710ca3_27fa5101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T11:09:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "30f35494cd57d7088462acacf11aea1b252978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a731357_8644b8d0",
+        "filename": "test/cctest/heap/test-shared-heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-11T11:09:20Z",
+      "side": 1,
+      "message": "nit: Should we factor out a SharedAllocationThreadBase?",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 53
+      },
+      "revId": "30f35494cd57d7088462acacf11aea1b252978dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
