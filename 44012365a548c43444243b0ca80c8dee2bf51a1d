@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1349521_9fc9fddb",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-11T10:39:36Z",
+      "side": 1,
+      "message": "I think the reason why all these operating systems are listed explicitly is because trap handlers are only supported on these systems. They are definitely not supported on Android. I have to admit, I don\u0027t know about the \"is_ios\" include, that one seems a bit weird.\n\nI think by using \"is_posix\" here we add dead code to Android. This may not matter because trap handlers are disabled on Android in other ways as well.",
+      "parentUuid": "99aa878a_64da4d64",
+      "range": {
+        "startLine": 3299,
+        "startChar": 33,
+        "endLine": 3299,
+        "endChar": 41
+      },
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1677df4f_e001a030",
         "filename": "BUILD.gn",
         "patchSetId": 2
