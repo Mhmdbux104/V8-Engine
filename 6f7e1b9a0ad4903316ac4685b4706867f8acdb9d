@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceeefbde_80531163",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-11T11:23:51Z",
+      "side": 1,
+      "message": "Note that before my change we don\u0027t reset constness when we see uninitialized in the Double case. This looks like a bug to me.",
+      "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
