@@ -34,6 +34,29 @@
       "parentUuid": "c9839d65_b5284807",
       "revId": "e97016a91d79844c51535fffee9df921376c9766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05cecb47_72beef43",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-11T08:00:57Z",
+      "side": 1,
+      "message": "you could go as far as making this a helper in an anonymous namespace here.",
+      "range": {
+        "startLine": 952,
+        "startChar": 17,
+        "endLine": 952,
+        "endChar": 29
+      },
+      "revId": "e97016a91d79844c51535fffee9df921376c9766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
