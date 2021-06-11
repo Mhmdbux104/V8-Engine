@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ad984f_a19d9293",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T12:29:43Z",
+      "side": 1,
+      "message": "I reverted the simplification (using \"is_posix\") in BUILD.gn. Will land this later today if there are no further comments.",
+      "revId": "0f057a153293ff8f7b9a4951a88d92689fc813e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

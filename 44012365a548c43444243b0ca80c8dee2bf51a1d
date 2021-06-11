@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "955c6457_53de830c",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T12:29:43Z",
+      "side": 1,
+      "message": "Ack, there is still the V8_TRAP_HANDLER_SUPPORTED macro which controls which platforms actually use trap handlers. But it turned out that including handler-outside-posix.cc on all POSIX systems (including Fuchsia) is tricky because we would still need to add some support for these systems, which would never be used. So I postponed that simplication for now.\n\nFor the record: What I don\u0027t like about this complex condition is that it basically repeats the logic for V8_TRAP_HANDLER_SUPPORTED in the BUILD.gn file. If just including the *-posix.cc file on all POSIX systems does not work, maybe we can generate the V8_TRA_HANDLER_SUPPORTED macro from the BUILD.gn file instead?\nAnyway, not in this CL :)",
+      "parentUuid": "b1349521_9fc9fddb",
+      "range": {
+        "startLine": 3299,
+        "startChar": 33,
+        "endLine": 3299,
+        "endChar": 41
+      },
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1677df4f_e001a030",
