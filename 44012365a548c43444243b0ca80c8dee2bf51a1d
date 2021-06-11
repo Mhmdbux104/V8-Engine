@@ -130,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d2e0c6_c6e99632",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 3299,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-11T13:03:37Z",
+      "side": 1,
+      "message": "I don\u0027t know if it matters too much. If this macro depends on BUILD.gn, you would just cause problems e.g. for google3 embedders that don\u0027t use BUILD.gn. I agree that the long condition is ugly, but I\u0027m not sure if it\u0027s worth putting effort into this.",
+      "parentUuid": "955c6457_53de830c",
+      "range": {
+        "startLine": 3299,
+        "startChar": 33,
+        "endLine": 3299,
+        "endChar": 41
+      },
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1677df4f_e001a030",
