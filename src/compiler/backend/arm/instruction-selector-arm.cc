@@ -2632,7 +2632,6 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(F32x4Le, kArmF32x4Le)                             \
   V(I64x2Add, kArmI64x2Add)                           \
   V(I64x2Sub, kArmI64x2Sub)                           \
-  V(I32x4Add, kArmI32x4Add)                           \
   V(I32x4Sub, kArmI32x4Sub)                           \
   V(I32x4Mul, kArmI32x4Mul)                           \
   V(I32x4MinS, kArmI32x4MinS)                         \
@@ -2650,7 +2649,6 @@ void InstructionSelector::VisitWord32AtomicPairCompareExchange(Node* node) {
   V(I32x4GtU, kArmI32x4GtU)                           \
   V(I32x4GeU, kArmI32x4GeU)                           \
   V(I16x8SConvertI32x4, kArmI16x8SConvertI32x4)       \
-  V(I16x8Add, kArmI16x8Add)                           \
   V(I16x8AddSatS, kArmI16x8AddSatS)                   \
   V(I16x8Sub, kArmI16x8Sub)                           \
   V(I16x8SubSatS, kArmI16x8SubSatS)                   \
@@ -2779,6 +2777,56 @@ SIMD_SHIFT_OP_LIST(SIMD_VISIT_SHIFT_OP)
 SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
 #undef SIMD_VISIT_BINOP
 #undef SIMD_BINOP_LIST
+
+void InstructionSelector::VisitI16x8Add(Node* node) {
+  ArmOperandGenerator g(this);
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+  if (left->opcode() == IrOpcode::kI16x8ExtAddPairwiseI8x16S &&
+      CanCover(node, left)) {
+    /*
+      Emit(kArmVpadal | MiscField::encode(NeonS16), g.DefineSameAsFirst(node),
+           g.UseRegister(right), g.UseRegister(left->InputAt(0)));
+      return;
+      */
+  }
+  if (left->opcode() == IrOpcode::kI16x8ExtAddPairwiseI8x16U &&
+      CanCover(node, left)) {
+    // TODO(daagra): Implement
+  }
+  if (right->opcode() == IrOpcode::kI16x8ExtAddPairwiseI8x16S &&
+      CanCover(node, right)) {
+    // TODO(daagra): Implement
+  }
+  if (right->opcode() == IrOpcode::kI16x8ExtAddPairwiseI8x16U &&
+      CanCover(node, right)) {
+    // TODO(daagra): Implement
+  }
+  VisitRRR(this, kArmI16x8Add, node);
+}
+
+void InstructionSelector::VisitI32x4Add(Node* node) {
+  ArmOperandGenerator g(this);
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+  if (left->opcode() == IrOpcode::kI32x4ExtAddPairwiseI16x8S &&
+      CanCover(node, left)) {
+    // TODO(daagra): Implement
+  }
+  if (left->opcode() == IrOpcode::kI32x4ExtAddPairwiseI16x8U &&
+      CanCover(node, left)) {
+    // TODO(daagra): Implement
+  }
+  if (right->opcode() == IrOpcode::kI32x4ExtAddPairwiseI16x8S &&
+      CanCover(node, right)) {
+    // TODO(daagra): Implement
+  }
+  if (right->opcode() == IrOpcode::kI32x4ExtAddPairwiseI16x8U &&
+      CanCover(node, right)) {
+    // TODO(daagra): Implement
+  }
+  VisitRRR(this, kArmI32x4Add, node);
+}
 
 void InstructionSelector::VisitI64x2SplatI32Pair(Node* node) {
   ArmOperandGenerator g(this);

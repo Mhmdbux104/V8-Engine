@@ -4,9 +4,8 @@
 
 #include <limits>
 
-#include "test/unittests/compiler/backend/instruction-selector-unittest.h"
-
 #include "src/objects/objects-inl.h"
+#include "test/unittests/compiler/backend/instruction-selector-unittest.h"
 
 namespace v8 {
 namespace internal {
@@ -25,11 +24,9 @@ struct DPI {
   ArchOpcode test_arch_opcode;
 };
 
-
 std::ostream& operator<<(std::ostream& os, const DPI& dpi) {
   return os << dpi.constructor_name;
 }
-
 
 const DPI kDPIs[] = {
     {&RawMachineAssembler::Word32And, "Word32And", kArmAnd, kArmAnd, kArmTst},
@@ -37,7 +34,6 @@ const DPI kDPIs[] = {
     {&RawMachineAssembler::Word32Xor, "Word32Xor", kArmEor, kArmEor, kArmTeq},
     {&RawMachineAssembler::Int32Add, "Int32Add", kArmAdd, kArmAdd, kArmCmn},
     {&RawMachineAssembler::Int32Sub, "Int32Sub", kArmSub, kArmRsb, kArmCmp}};
-
 
 // Floating point arithmetic instructions.
 struct FAI {
@@ -47,11 +43,9 @@ struct FAI {
   ArchOpcode arch_opcode;
 };
 
-
 std::ostream& operator<<(std::ostream& os, const FAI& fai) {
   return os << fai.constructor_name;
 }
-
 
 const FAI kFAIs[] = {{&RawMachineAssembler::Float32Add, "Float32Add",
                       MachineType::Float32(), kArmVaddF32},
@@ -70,7 +64,6 @@ const FAI kFAIs[] = {{&RawMachineAssembler::Float32Add, "Float32Add",
                      {&RawMachineAssembler::Float64Div, "Float64Div",
                       MachineType::Float64(), kArmVdivF64}};
 
-
 // Data processing instructions with overflow.
 struct ODPI {
   Constructor constructor;
@@ -79,17 +72,14 @@ struct ODPI {
   ArchOpcode reverse_arch_opcode;
 };
 
-
 std::ostream& operator<<(std::ostream& os, const ODPI& odpi) {
   return os << odpi.constructor_name;
 }
-
 
 const ODPI kODPIs[] = {{&RawMachineAssembler::Int32AddWithOverflow,
                         "Int32AddWithOverflow", kArmAdd, kArmAdd},
                        {&RawMachineAssembler::Int32SubWithOverflow,
                         "Int32SubWithOverflow", kArmSub, kArmRsb}};
-
 
 // Shifts.
 struct Shift {
@@ -101,11 +91,9 @@ struct Shift {
   AddressingMode r_mode;  // Operand2_R_<shift>_R
 };
 
-
 std::ostream& operator<<(std::ostream& os, const Shift& shift) {
   return os << shift.constructor_name;
 }
-
 
 const Shift kShifts[] = {{&RawMachineAssembler::Word32Sar, "Word32Sar", 1, 32,
                           kMode_Operand2_R_ASR_I, kMode_Operand2_R_ASR_R},
@@ -116,28 +104,130 @@ const Shift kShifts[] = {{&RawMachineAssembler::Word32Sar, "Word32Sar", 1, 32,
                          {&RawMachineAssembler::Word32Ror, "Word32Ror", 1, 31,
                           kMode_Operand2_R_ROR_I, kMode_Operand2_R_ROR_R}};
 
-
 // Immediates (random subset).
-const int32_t kImmediates[] = {
-    std::numeric_limits<int32_t>::min(), -2147483617, -2147483606, -2113929216,
-    -2080374784, -1996488704, -1879048192, -1459617792, -1358954496,
-    -1342177265, -1275068414, -1073741818, -1073741777, -855638016, -805306368,
-    -402653184, -268435444, -16777216, 0, 35, 61, 105, 116, 171, 245, 255, 692,
-    1216, 1248, 1520, 1600, 1888, 3744, 4080, 5888, 8384, 9344, 9472, 9792,
-    13312, 15040, 15360, 20736, 22272, 23296, 32000, 33536, 37120, 45824, 47872,
-    56320, 59392, 65280, 72704, 101376, 147456, 161792, 164864, 167936, 173056,
-    195584, 209920, 212992, 356352, 655360, 704512, 716800, 851968, 901120,
-    1044480, 1523712, 2572288, 3211264, 3588096, 3833856, 3866624, 4325376,
-    5177344, 6488064, 7012352, 7471104, 14090240, 16711680, 19398656, 22282240,
-    28573696, 30408704, 30670848, 43253760, 54525952, 55312384, 56623104,
-    68157440, 115343360, 131072000, 187695104, 188743680, 195035136, 197132288,
-    203423744, 218103808, 267386880, 268435470, 285212672, 402653185, 415236096,
-    595591168, 603979776, 603979778, 629145600, 1073741835, 1073741855,
-    1073741861, 1073741884, 1157627904, 1476395008, 1476395010, 1610612741,
-    2030043136, 2080374785, 2097152000};
+const int32_t kImmediates[] = {std::numeric_limits<int32_t>::min(),
+                               -2147483617,
+                               -2147483606,
+                               -2113929216,
+                               -2080374784,
+                               -1996488704,
+                               -1879048192,
+                               -1459617792,
+                               -1358954496,
+                               -1342177265,
+                               -1275068414,
+                               -1073741818,
+                               -1073741777,
+                               -855638016,
+                               -805306368,
+                               -402653184,
+                               -268435444,
+                               -16777216,
+                               0,
+                               35,
+                               61,
+                               105,
+                               116,
+                               171,
+                               245,
+                               255,
+                               692,
+                               1216,
+                               1248,
+                               1520,
+                               1600,
+                               1888,
+                               3744,
+                               4080,
+                               5888,
+                               8384,
+                               9344,
+                               9472,
+                               9792,
+                               13312,
+                               15040,
+                               15360,
+                               20736,
+                               22272,
+                               23296,
+                               32000,
+                               33536,
+                               37120,
+                               45824,
+                               47872,
+                               56320,
+                               59392,
+                               65280,
+                               72704,
+                               101376,
+                               147456,
+                               161792,
+                               164864,
+                               167936,
+                               173056,
+                               195584,
+                               209920,
+                               212992,
+                               356352,
+                               655360,
+                               704512,
+                               716800,
+                               851968,
+                               901120,
+                               1044480,
+                               1523712,
+                               2572288,
+                               3211264,
+                               3588096,
+                               3833856,
+                               3866624,
+                               4325376,
+                               5177344,
+                               6488064,
+                               7012352,
+                               7471104,
+                               14090240,
+                               16711680,
+                               19398656,
+                               22282240,
+                               28573696,
+                               30408704,
+                               30670848,
+                               43253760,
+                               54525952,
+                               55312384,
+                               56623104,
+                               68157440,
+                               115343360,
+                               131072000,
+                               187695104,
+                               188743680,
+                               195035136,
+                               197132288,
+                               203423744,
+                               218103808,
+                               267386880,
+                               268435470,
+                               285212672,
+                               402653185,
+                               415236096,
+                               595591168,
+                               603979776,
+                               603979778,
+                               629145600,
+                               1073741835,
+                               1073741855,
+                               1073741861,
+                               1073741884,
+                               1157627904,
+                               1476395008,
+                               1476395010,
+                               1610612741,
+                               2030043136,
+                               2080374785,
+                               2097152000};
 
 }  // namespace
-
 
 // -----------------------------------------------------------------------------
 // Data processing instructions.
@@ -156,7 +246,6 @@ TEST_P(InstructionSelectorDPITest, Parameters) {
   EXPECT_EQ(2U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
-
 
 TEST_P(InstructionSelectorDPITest, Immediate) {
   const DPI dpi = GetParam();
@@ -183,7 +272,6 @@ TEST_P(InstructionSelectorDPITest, Immediate) {
     EXPECT_EQ(1U, s[0]->OutputCount());
   }
 }
-
 
 TEST_P(InstructionSelectorDPITest, ShiftByParameter) {
   const DPI dpi = GetParam();
@@ -214,7 +302,6 @@ TEST_P(InstructionSelectorDPITest, ShiftByParameter) {
     EXPECT_EQ(1U, s[0]->OutputCount());
   }
 }
-
 
 TEST_P(InstructionSelectorDPITest, ShiftByImmediate) {
   const DPI dpi = GetParam();
@@ -252,7 +339,6 @@ TEST_P(InstructionSelectorDPITest, ShiftByImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorDPITest, BranchWithParameters) {
   const DPI dpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -270,7 +356,6 @@ TEST_P(InstructionSelectorDPITest, BranchWithParameters) {
   EXPECT_EQ(kFlags_branch, s[0]->flags_mode());
   EXPECT_EQ(kNotEqual, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchWithImmediate) {
   const DPI dpi = GetParam();
@@ -307,7 +392,6 @@ TEST_P(InstructionSelectorDPITest, BranchWithImmediate) {
     EXPECT_EQ(kNotEqual, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchWithShiftByParameter) {
   const DPI dpi = GetParam();
@@ -350,7 +434,6 @@ TEST_P(InstructionSelectorDPITest, BranchWithShiftByParameter) {
     EXPECT_EQ(kNotEqual, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchWithShiftByImmediate) {
   const DPI dpi = GetParam();
@@ -402,7 +485,6 @@ TEST_P(InstructionSelectorDPITest, BranchWithShiftByImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorDPITest, BranchIfZeroWithParameters) {
   const DPI dpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -422,7 +504,6 @@ TEST_P(InstructionSelectorDPITest, BranchIfZeroWithParameters) {
   EXPECT_EQ(kFlags_branch, s[0]->flags_mode());
   EXPECT_EQ(kEqual, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchIfNotZeroWithParameters) {
   const DPI dpi = GetParam();
@@ -444,7 +525,6 @@ TEST_P(InstructionSelectorDPITest, BranchIfNotZeroWithParameters) {
   EXPECT_EQ(kFlags_branch, s[0]->flags_mode());
   EXPECT_EQ(kNotEqual, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchIfZeroWithImmediate) {
   const DPI dpi = GetParam();
@@ -485,7 +565,6 @@ TEST_P(InstructionSelectorDPITest, BranchIfZeroWithImmediate) {
     EXPECT_EQ(kEqual, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorDPITest, BranchIfNotZeroWithImmediate) {
   const DPI dpi = GetParam();
@@ -551,7 +630,6 @@ TEST_P(InstructionSelectorODPITest, OvfWithParameters) {
   EXPECT_EQ(kOverflow, s[0]->flags_condition());
 }
 
-
 TEST_P(InstructionSelectorODPITest, OvfWithImmediate) {
   const ODPI odpi = GetParam();
   TRACED_FOREACH(int32_t, imm, kImmediates) {
@@ -583,7 +661,6 @@ TEST_P(InstructionSelectorODPITest, OvfWithImmediate) {
     EXPECT_EQ(kOverflow, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, OvfWithShiftByParameter) {
   const ODPI odpi = GetParam();
@@ -620,7 +697,6 @@ TEST_P(InstructionSelectorODPITest, OvfWithShiftByParameter) {
     EXPECT_EQ(kOverflow, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, OvfWithShiftByImmediate) {
   const ODPI odpi = GetParam();
@@ -664,7 +740,6 @@ TEST_P(InstructionSelectorODPITest, OvfWithShiftByImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorODPITest, ValWithParameters) {
   const ODPI odpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -679,7 +754,6 @@ TEST_P(InstructionSelectorODPITest, ValWithParameters) {
   EXPECT_LE(1U, s[0]->OutputCount());
   EXPECT_EQ(kFlags_none, s[0]->flags_mode());
 }
-
 
 TEST_P(InstructionSelectorODPITest, ValWithImmediate) {
   const ODPI odpi = GetParam();
@@ -710,7 +784,6 @@ TEST_P(InstructionSelectorODPITest, ValWithImmediate) {
     EXPECT_EQ(kFlags_none, s[0]->flags_mode());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, ValWithShiftByParameter) {
   const ODPI odpi = GetParam();
@@ -745,7 +818,6 @@ TEST_P(InstructionSelectorODPITest, ValWithShiftByParameter) {
     EXPECT_EQ(kFlags_none, s[0]->flags_mode());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, ValWithShiftByImmediate) {
   const ODPI odpi = GetParam();
@@ -787,7 +859,6 @@ TEST_P(InstructionSelectorODPITest, ValWithShiftByImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorODPITest, BothWithParameters) {
   const ODPI odpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -803,7 +874,6 @@ TEST_P(InstructionSelectorODPITest, BothWithParameters) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(kOverflow, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorODPITest, BothWithImmediate) {
   const ODPI odpi = GetParam();
@@ -836,7 +906,6 @@ TEST_P(InstructionSelectorODPITest, BothWithImmediate) {
     EXPECT_EQ(kOverflow, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, BothWithShiftByParameter) {
   const ODPI odpi = GetParam();
@@ -871,7 +940,6 @@ TEST_P(InstructionSelectorODPITest, BothWithShiftByParameter) {
     EXPECT_EQ(kOverflow, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorODPITest, BothWithShiftByImmediate) {
   const ODPI odpi = GetParam();
@@ -915,7 +983,6 @@ TEST_P(InstructionSelectorODPITest, BothWithShiftByImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorODPITest, BranchWithParameters) {
   const ODPI odpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -936,7 +1003,6 @@ TEST_P(InstructionSelectorODPITest, BranchWithParameters) {
   EXPECT_EQ(kFlags_branch, s[0]->flags_mode());
   EXPECT_EQ(kOverflow, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorODPITest, BranchWithImmediate) {
   const ODPI odpi = GetParam();
@@ -980,7 +1046,6 @@ TEST_P(InstructionSelectorODPITest, BranchWithImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorODPITest, BranchIfZeroWithParameters) {
   const ODPI odpi = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -1001,7 +1066,6 @@ TEST_P(InstructionSelectorODPITest, BranchIfZeroWithParameters) {
   EXPECT_EQ(kFlags_branch, s[0]->flags_mode());
   EXPECT_EQ(kNotOverflow, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorODPITest, BranchIfNotZeroWithParameters) {
   const ODPI odpi = GetParam();
@@ -1045,7 +1109,6 @@ TEST_P(InstructionSelectorShiftTest, Parameters) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-
 TEST_P(InstructionSelectorShiftTest, Immediate) {
   const Shift shift = GetParam();
   TRACED_FORRANGE(int32_t, imm, shift.i_low, shift.i_high) {
@@ -1060,7 +1123,6 @@ TEST_P(InstructionSelectorShiftTest, Immediate) {
     EXPECT_EQ(1U, s[0]->OutputCount());
   }
 }
-
 
 TEST_P(InstructionSelectorShiftTest, Word32EqualWithParameter) {
   const Shift shift = GetParam();
@@ -1095,7 +1157,6 @@ TEST_P(InstructionSelectorShiftTest, Word32EqualWithParameter) {
     EXPECT_EQ(kEqual, s[0]->flags_condition());
   }
 }
-
 
 TEST_P(InstructionSelectorShiftTest, Word32EqualWithParameterAndImmediate) {
   const Shift shift = GetParam();
@@ -1133,7 +1194,6 @@ TEST_P(InstructionSelectorShiftTest, Word32EqualWithParameterAndImmediate) {
   }
 }
 
-
 TEST_P(InstructionSelectorShiftTest, Word32EqualToZeroWithParameters) {
   const Shift shift = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -1150,7 +1210,6 @@ TEST_P(InstructionSelectorShiftTest, Word32EqualToZeroWithParameters) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(kEqual, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorShiftTest, Word32EqualToZeroWithImmediate) {
   const Shift shift = GetParam();
@@ -1243,7 +1302,6 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest, InstructionSelectorShiftTest,
 // -----------------------------------------------------------------------------
 // Memory access instructions.
 
-
 namespace {
 
 struct MemoryAccess {
@@ -1255,62 +1313,67 @@ struct MemoryAccess {
   const int32_t immediates[40];
 };
 
-
 std::ostream& operator<<(std::ostream& os, const MemoryAccess& memacc) {
   return os << memacc.type;
 }
-
 
 const MemoryAccess kMemoryAccesses[] = {
     {MachineType::Int8(),
      kArmLdrsb,
      kArmStrb,
      &InstructionSelectorTest::Stream::IsInteger,
-     {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91, -89,
-      -87, -86, -82, -44, -23, -3, 0, 7, 10, 39, 52, 69, 71, 91, 92, 107, 109,
-      115, 124, 286, 655, 1362, 1569, 2587, 3067, 3096, 3462, 3510, 4095}},
+     {-4095, -3340, -3231, -3224, -3088, -1758, -1203, -123, -117, -91,
+      -89,   -87,   -86,   -82,   -44,   -23,   -3,    0,    7,    10,
+      39,    52,    69,    71,    91,    92,    107,   109,  115,  124,
+      286,   655,   1362,  1569,  2587,  3067,  3096,  3462, 3510, 4095}},
     {MachineType::Uint8(),
      kArmLdrb,
      kArmStrb,
      &InstructionSelectorTest::Stream::IsInteger,
-     {-4095, -3914, -3536, -3234, -3185, -3169, -1073, -990, -859, -720, -434,
-      -127, -124, -122, -105, -91, -86, -64, -55, -53, -30, -10, -3, 0, 20, 28,
-      39, 58, 64, 73, 75, 100, 108, 121, 686, 963, 1363, 2759, 3449, 4095}},
+     {-4095, -3914, -3536, -3234, -3185, -3169, -1073, -990, -859, -720,
+      -434,  -127,  -124,  -122,  -105,  -91,   -86,   -64,  -55,  -53,
+      -30,   -10,   -3,    0,     20,    28,    39,    58,   64,   73,
+      75,    100,   108,   121,   686,   963,   1363,  2759, 3449, 4095}},
     {MachineType::Int16(),
      kArmLdrsh,
      kArmStrh,
      &InstructionSelectorTest::Stream::IsInteger,
-     {-255, -251, -232, -220, -144, -138, -130, -126, -116, -115, -102, -101,
-      -98, -69, -59, -56, -39, -35, -23, -19, -7, 0, 22, 26, 37, 68, 83, 87, 98,
-      102, 108, 111, 117, 171, 195, 203, 204, 245, 246, 255}},
+     {-255, -251, -232, -220, -144, -138, -130, -126, -116, -115,
+      -102, -101, -98,  -69,  -59,  -56,  -39,  -35,  -23,  -19,
+      -7,   0,    22,   26,   37,   68,   83,   87,   98,   102,
+      108,  111,  117,  171,  195,  203,  204,  245,  246,  255}},
     {MachineType::Uint16(),
      kArmLdrh,
      kArmStrh,
      &InstructionSelectorTest::Stream::IsInteger,
-     {-255, -230, -201, -172, -125, -119, -118, -105, -98, -79, -54, -42, -41,
-      -32, -12, -11, -5, -4, 0, 5, 9, 25, 28, 51, 58, 60, 89, 104, 108, 109,
-      114, 116, 120, 138, 150, 161, 166, 172, 228, 255}},
+     {-255, -230, -201, -172, -125, -119, -118, -105, -98, -79,
+      -54,  -42,  -41,  -32,  -12,  -11,  -5,   -4,   0,   5,
+      9,    25,   28,   51,   58,   60,   89,   104,  108, 109,
+      114,  116,  120,  138,  150,  161,  166,  172,  228, 255}},
     {MachineType::Int32(),
      kArmLdr,
      kArmStr,
      &InstructionSelectorTest::Stream::IsInteger,
-     {-4095, -1898, -1685, -1562, -1408, -1313, -344, -128, -116, -100, -92,
-      -80, -72, -71, -56, -25, -21, -11, -9, 0, 3, 5, 27, 28, 42, 52, 63, 88,
-      93, 97, 125, 846, 1037, 2102, 2403, 2597, 2632, 2997, 3935, 4095}},
+     {-4095, -1898, -1685, -1562, -1408, -1313, -344, -128, -116, -100,
+      -92,   -80,   -72,   -71,   -56,   -25,   -21,  -11,  -9,   0,
+      3,     5,     27,    28,    42,    52,    63,   88,   93,   97,
+      125,   846,   1037,  2102,  2403,  2597,  2632, 2997, 3935, 4095}},
     {MachineType::Float32(),
      kArmVldrF32,
      kArmVstrF32,
      &InstructionSelectorTest::Stream::IsDouble,
-     {-1020, -928, -896, -772, -728, -680, -660, -488, -372, -112, -100, -92,
-      -84, -80, -72, -64, -60, -56, -52, -48, -36, -32, -20, -8, -4, 0, 8, 20,
-      24, 40, 64, 112, 204, 388, 516, 852, 856, 976, 988, 1020}},
+     {-1020, -928, -896, -772, -728, -680, -660, -488, -372, -112,
+      -100,  -92,  -84,  -80,  -72,  -64,  -60,  -56,  -52,  -48,
+      -36,   -32,  -20,  -8,   -4,   0,    8,    20,   24,   40,
+      64,    112,  204,  388,  516,  852,  856,  976,  988,  1020}},
     {MachineType::Float64(),
      kArmVldrF64,
      kArmVstrF64,
      &InstructionSelectorTest::Stream::IsDouble,
-     {-1020, -948, -796, -696, -612, -364, -320, -308, -128, -112, -108, -104,
-      -96, -84, -80, -56, -48, -40, -20, 0, 24, 28, 36, 48, 64, 84, 96, 100,
-      108, 116, 120, 140, 156, 408, 432, 444, 772, 832, 940, 1020}}};
+     {-1020, -948, -796, -696, -612, -364, -320, -308, -128, -112,
+      -108,  -104, -96,  -84,  -80,  -56,  -48,  -40,  -20,  0,
+      24,    28,   36,   48,   64,   84,   96,   100,  108,  116,
+      120,   140,  156,  408,  432,  444,  772,  832,  940,  1020}}};
 
 }  // namespace
 
@@ -1331,7 +1394,6 @@ TEST_P(InstructionSelectorMemoryAccessTest, LoadWithParameters) {
   EXPECT_TRUE((s.*memacc.val_predicate)(s[0]->Output()));
 }
 
-
 TEST_P(InstructionSelectorMemoryAccessTest, LoadWithImmediateIndex) {
   const MemoryAccess memacc = GetParam();
   TRACED_FOREACH(int32_t, index, memacc.immediates) {
@@ -1349,7 +1411,6 @@ TEST_P(InstructionSelectorMemoryAccessTest, LoadWithImmediateIndex) {
   }
 }
 
-
 TEST_P(InstructionSelectorMemoryAccessTest, StoreWithParameters) {
   const MemoryAccess memacc = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Pointer(),
@@ -1364,7 +1425,6 @@ TEST_P(InstructionSelectorMemoryAccessTest, StoreWithParameters) {
   EXPECT_EQ(3U, s[0]->InputCount());
   EXPECT_EQ(0U, s[0]->OutputCount());
 }
-
 
 TEST_P(InstructionSelectorMemoryAccessTest, StoreWithImmediateIndex) {
   const MemoryAccess memacc = GetParam();
@@ -1426,7 +1486,6 @@ TEST_F(InstructionSelectorMemoryAccessTest, StoreWithShiftedIndex) {
 // -----------------------------------------------------------------------------
 // Conversions.
 
-
 TEST_F(InstructionSelectorTest, ChangeFloat32ToFloat64WithParameter) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float32());
   m.Return(m.ChangeFloat32ToFloat64(m.Parameter(0)));
@@ -1436,7 +1495,6 @@ TEST_F(InstructionSelectorTest, ChangeFloat32ToFloat64WithParameter) {
   EXPECT_EQ(1U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
-
 
 TEST_F(InstructionSelectorTest, TruncateFloat64ToFloat32WithParameter) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float64());
@@ -1448,10 +1506,8 @@ TEST_F(InstructionSelectorTest, TruncateFloat64ToFloat32WithParameter) {
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
 
-
 // -----------------------------------------------------------------------------
 // Comparisons.
-
 
 namespace {
 
@@ -1463,11 +1519,9 @@ struct Comparison {
   FlagsCondition commuted_flags_condition;
 };
 
-
 std::ostream& operator<<(std::ostream& os, const Comparison& cmp) {
   return os << cmp.constructor_name;
 }
-
 
 const Comparison kComparisons[] = {
     {&RawMachineAssembler::Word32Equal, "Word32Equal", kEqual, kNotEqual,
@@ -1507,7 +1561,6 @@ TEST_P(InstructionSelectorComparisonTest, Parameters) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(cmp.flags_condition, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorComparisonTest, Word32EqualWithZero) {
   {
@@ -1561,14 +1614,13 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // -----------------------------------------------------------------------------
 // Floating point comparisons.
 
-
 namespace {
 
 const Comparison kF32Comparisons[] = {
     {&RawMachineAssembler::Float32Equal, "Float32Equal", kEqual, kNotEqual,
      kEqual},
-    {&RawMachineAssembler::Float32LessThan, "Float32LessThan",
-     kFloatLessThan, kFloatGreaterThanOrEqualOrUnordered, kFloatGreaterThan},
+    {&RawMachineAssembler::Float32LessThan, "Float32LessThan", kFloatLessThan,
+     kFloatGreaterThanOrEqualOrUnordered, kFloatGreaterThan},
     {&RawMachineAssembler::Float32LessThanOrEqual, "Float32LessThanOrEqual",
      kFloatLessThanOrEqual, kFloatGreaterThanOrUnordered,
      kFloatGreaterThanOrEqual}};
@@ -1592,7 +1644,6 @@ TEST_P(InstructionSelectorF32ComparisonTest, WithParameters) {
   EXPECT_EQ(cmp.flags_condition, s[0]->flags_condition());
 }
 
-
 TEST_P(InstructionSelectorF32ComparisonTest, NegatedWithParameters) {
   const Comparison& cmp = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float32(),
@@ -1608,7 +1659,6 @@ TEST_P(InstructionSelectorF32ComparisonTest, NegatedWithParameters) {
   EXPECT_EQ(cmp.negated_flags_condition, s[0]->flags_condition());
 }
 
-
 TEST_P(InstructionSelectorF32ComparisonTest, WithImmediateZeroOnRight) {
   const Comparison& cmp = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float32());
@@ -1622,7 +1672,6 @@ TEST_P(InstructionSelectorF32ComparisonTest, WithImmediateZeroOnRight) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(cmp.flags_condition, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorF32ComparisonTest, WithImmediateZeroOnLeft) {
   const Comparison& cmp = GetParam();
@@ -1647,8 +1696,8 @@ namespace {
 const Comparison kF64Comparisons[] = {
     {&RawMachineAssembler::Float64Equal, "Float64Equal", kEqual, kNotEqual,
      kEqual},
-    {&RawMachineAssembler::Float64LessThan, "Float64LessThan",
-     kFloatLessThan, kFloatGreaterThanOrEqualOrUnordered, kFloatGreaterThan},
+    {&RawMachineAssembler::Float64LessThan, "Float64LessThan", kFloatLessThan,
+     kFloatGreaterThanOrEqualOrUnordered, kFloatGreaterThan},
     {&RawMachineAssembler::Float64LessThanOrEqual, "Float64LessThanOrEqual",
      kFloatLessThanOrEqual, kFloatGreaterThanOrUnordered,
      kFloatGreaterThanOrEqual}};
@@ -1672,7 +1721,6 @@ TEST_P(InstructionSelectorF64ComparisonTest, WithParameters) {
   EXPECT_EQ(cmp.flags_condition, s[0]->flags_condition());
 }
 
-
 TEST_P(InstructionSelectorF64ComparisonTest, NegatedWithParameters) {
   const Comparison& cmp = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float64(),
@@ -1688,7 +1736,6 @@ TEST_P(InstructionSelectorF64ComparisonTest, NegatedWithParameters) {
   EXPECT_EQ(cmp.negated_flags_condition, s[0]->flags_condition());
 }
 
-
 TEST_P(InstructionSelectorF64ComparisonTest, WithImmediateZeroOnRight) {
   const Comparison& cmp = GetParam();
   StreamBuilder m(this, MachineType::Int32(), MachineType::Float64());
@@ -1702,7 +1749,6 @@ TEST_P(InstructionSelectorF64ComparisonTest, WithImmediateZeroOnRight) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(cmp.flags_condition, s[0]->flags_condition());
 }
-
 
 TEST_P(InstructionSelectorF64ComparisonTest, WithImmediateZeroOnLeft) {
   const Comparison& cmp = GetParam();
@@ -1763,7 +1809,6 @@ TEST_F(InstructionSelectorTest, Float32Abs) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-
 TEST_F(InstructionSelectorTest, Float64Abs) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
   Node* const p0 = m.Parameter(0);
@@ -1777,7 +1822,6 @@ TEST_F(InstructionSelectorTest, Float64Abs) {
   ASSERT_EQ(1U, s[0]->OutputCount());
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
-
 
 TEST_F(InstructionSelectorTest, Float32AddWithFloat32Mul) {
   {
@@ -1824,7 +1868,6 @@ TEST_F(InstructionSelectorTest, Float32AddWithFloat32Mul) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Float64AddWithFloat64Mul) {
   {
     StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
@@ -1870,7 +1913,6 @@ TEST_F(InstructionSelectorTest, Float64AddWithFloat64Mul) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Float32SubWithFloat32Mul) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float32(),
                   MachineType::Float32(), MachineType::Float32());
@@ -1891,7 +1933,6 @@ TEST_F(InstructionSelectorTest, Float32SubWithFloat32Mul) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
   EXPECT_EQ(kFlags_none, s[0]->flags_mode());
 }
-
 
 TEST_F(InstructionSelectorTest, Float64SubWithFloat64Mul) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64(),
@@ -1914,7 +1955,6 @@ TEST_F(InstructionSelectorTest, Float64SubWithFloat64Mul) {
   EXPECT_EQ(kFlags_none, s[0]->flags_mode());
 }
 
-
 TEST_F(InstructionSelectorTest, Float32Sqrt) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float32());
   Node* const p0 = m.Parameter(0);
@@ -1929,7 +1969,6 @@ TEST_F(InstructionSelectorTest, Float32Sqrt) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
   EXPECT_EQ(kFlags_none, s[0]->flags_mode());
 }
-
 
 TEST_F(InstructionSelectorTest, Float64Sqrt) {
   StreamBuilder m(this, MachineType::Float64(), MachineType::Float64());
@@ -2185,7 +2224,6 @@ INSTANTIATE_TEST_SUITE_P(InstructionSelectorTest,
 // -----------------------------------------------------------------------------
 // Miscellaneous.
 
-
 TEST_F(InstructionSelectorTest, Int32AddWithInt32Mul) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2225,7 +2263,6 @@ TEST_F(InstructionSelectorTest, Int32AddWithInt32Mul) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Int32AddWithInt32MulHigh) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2264,7 +2301,6 @@ TEST_F(InstructionSelectorTest, Int32AddWithInt32MulHigh) {
     EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Int32AddWithWord32And) {
   {
@@ -2336,7 +2372,6 @@ TEST_F(InstructionSelectorTest, Int32AddWithWord32And) {
     EXPECT_EQ(s.ToVreg(r), s.ToVreg(s[0]->Output()));
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Int32AddWithWord32SarWithWord32Shl) {
   {
@@ -2417,7 +2452,6 @@ TEST_F(InstructionSelectorTest, Int32AddWithWord32SarWithWord32Shl) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Int32SubWithInt32Mul) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32(), MachineType::Int32());
@@ -2432,7 +2466,6 @@ TEST_F(InstructionSelectorTest, Int32SubWithInt32Mul) {
   EXPECT_EQ(s.ToVreg(s[0]->Output()), s.ToVreg(s[1]->InputAt(1)));
 }
 
-
 TEST_F(InstructionSelectorTest, Int32SubWithInt32MulForMLS) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32(), MachineType::Int32());
@@ -2444,7 +2477,6 @@ TEST_F(InstructionSelectorTest, Int32SubWithInt32MulForMLS) {
   EXPECT_EQ(1U, s[0]->OutputCount());
   EXPECT_EQ(3U, s[0]->InputCount());
 }
-
 
 TEST_F(InstructionSelectorTest, Int32DivWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2466,7 +2498,6 @@ TEST_F(InstructionSelectorTest, Int32DivWithParameters) {
   EXPECT_EQ(s.ToVreg(s[2]->Output()), s.ToVreg(s[3]->InputAt(0)));
 }
 
-
 TEST_F(InstructionSelectorTest, Int32DivWithParametersForSUDIV) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2475,7 +2506,6 @@ TEST_F(InstructionSelectorTest, Int32DivWithParametersForSUDIV) {
   ASSERT_EQ(1U, s.size());
   EXPECT_EQ(kArmSdiv, s[0]->arch_opcode());
 }
-
 
 TEST_F(InstructionSelectorTest, Int32ModWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2507,7 +2537,6 @@ TEST_F(InstructionSelectorTest, Int32ModWithParameters) {
   EXPECT_EQ(s.ToVreg(s[4]->Output()), s.ToVreg(s[5]->InputAt(1)));
 }
 
-
 TEST_F(InstructionSelectorTest, Int32ModWithParametersForSUDIV) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2529,7 +2558,6 @@ TEST_F(InstructionSelectorTest, Int32ModWithParametersForSUDIV) {
   EXPECT_EQ(s.ToVreg(s[1]->Output()), s.ToVreg(s[2]->InputAt(1)));
 }
 
-
 TEST_F(InstructionSelectorTest, Int32ModWithParametersForSUDIVAndMLS) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2547,7 +2575,6 @@ TEST_F(InstructionSelectorTest, Int32ModWithParametersForSUDIVAndMLS) {
   EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(2)));
 }
 
-
 TEST_F(InstructionSelectorTest, Int32MulWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2558,7 +2585,6 @@ TEST_F(InstructionSelectorTest, Int32MulWithParameters) {
   EXPECT_EQ(2U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
-
 
 TEST_F(InstructionSelectorTest, Int32MulWithImmediate) {
   // x * (2^k + 1) -> x + (x >> k)
@@ -2615,7 +2641,6 @@ TEST_F(InstructionSelectorTest, Int32MulWithImmediate) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Int32MulHighWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2633,7 +2658,6 @@ TEST_F(InstructionSelectorTest, Int32MulHighWithParameters) {
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->Output()));
 }
 
-
 TEST_F(InstructionSelectorTest, Uint32MulHighWithParameters) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
                   MachineType::Uint32());
@@ -2650,7 +2674,6 @@ TEST_F(InstructionSelectorTest, Uint32MulHighWithParameters) {
   ASSERT_EQ(2U, s[0]->OutputCount());
   EXPECT_EQ(s.ToVreg(n), s.ToVreg(s[0]->OutputAt(1)));
 }
-
 
 TEST_F(InstructionSelectorTest, Uint32DivWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2672,7 +2695,6 @@ TEST_F(InstructionSelectorTest, Uint32DivWithParameters) {
   EXPECT_EQ(s.ToVreg(s[2]->Output()), s.ToVreg(s[3]->InputAt(0)));
 }
 
-
 TEST_F(InstructionSelectorTest, Uint32DivWithParametersForSUDIV) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2681,7 +2703,6 @@ TEST_F(InstructionSelectorTest, Uint32DivWithParametersForSUDIV) {
   ASSERT_EQ(1U, s.size());
   EXPECT_EQ(kArmUdiv, s[0]->arch_opcode());
 }
-
 
 TEST_F(InstructionSelectorTest, Uint32ModWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
@@ -2713,7 +2734,6 @@ TEST_F(InstructionSelectorTest, Uint32ModWithParameters) {
   EXPECT_EQ(s.ToVreg(s[4]->Output()), s.ToVreg(s[5]->InputAt(1)));
 }
 
-
 TEST_F(InstructionSelectorTest, Uint32ModWithParametersForSUDIV) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2735,7 +2755,6 @@ TEST_F(InstructionSelectorTest, Uint32ModWithParametersForSUDIV) {
   EXPECT_EQ(s.ToVreg(s[1]->Output()), s.ToVreg(s[2]->InputAt(1)));
 }
 
-
 TEST_F(InstructionSelectorTest, Uint32ModWithParametersForSUDIVAndMLS) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2752,7 +2771,6 @@ TEST_F(InstructionSelectorTest, Uint32ModWithParametersForSUDIVAndMLS) {
   EXPECT_EQ(s.ToVreg(s[0]->InputAt(1)), s.ToVreg(s[1]->InputAt(1)));
   EXPECT_EQ(s.ToVreg(s[0]->InputAt(0)), s.ToVreg(s[1]->InputAt(2)));
 }
-
 
 TEST_F(InstructionSelectorTest, Word32ShlWord32SarForSbfx) {
   TRACED_FORRANGE(int32_t, shl, 1, 31) {
@@ -2771,7 +2789,6 @@ TEST_F(InstructionSelectorTest, Word32ShlWord32SarForSbfx) {
     }
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Word32AndWithUbfxImmediateForARMv7) {
   TRACED_FORRANGE(int32_t, width, 9, 23) {
@@ -2799,7 +2816,6 @@ TEST_F(InstructionSelectorTest, Word32AndWithUbfxImmediateForARMv7) {
     EXPECT_EQ(width, s.ToInt32(s[0]->InputAt(2)));
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Word32AndWithBfcImmediateForARMv7) {
   TRACED_FORRANGE(int32_t, lsb, 0, 31) {
@@ -2869,7 +2885,6 @@ TEST_F(InstructionSelectorTest, Word32AndWith0xFFFF) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Word32SarWithWord32Shl) {
   {
     StreamBuilder m(this, MachineType::Int32(), MachineType::Int32());
@@ -2902,7 +2917,6 @@ TEST_F(InstructionSelectorTest, Word32SarWithWord32Shl) {
     EXPECT_EQ(s.ToVreg(r), s.ToVreg(s[0]->Output()));
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Word32ShrWithWord32AndWithImmediateForARMv7) {
   TRACED_FORRANGE(int32_t, lsb, 0, 31) {
@@ -2966,7 +2980,6 @@ TEST_F(InstructionSelectorTest, Word32AndWithWord32BitwiseNot) {
   }
 }
 
-
 TEST_F(InstructionSelectorTest, Word32EqualWithParameters) {
   StreamBuilder m(this, MachineType::Int32(), MachineType::Int32(),
                   MachineType::Int32());
@@ -2980,7 +2993,6 @@ TEST_F(InstructionSelectorTest, Word32EqualWithParameters) {
   EXPECT_EQ(kFlags_set, s[0]->flags_mode());
   EXPECT_EQ(kEqual, s[0]->flags_condition());
 }
-
 
 TEST_F(InstructionSelectorTest, Word32EqualWithImmediate) {
   TRACED_FOREACH(int32_t, imm, kImmediates) {
@@ -3012,7 +3024,6 @@ TEST_F(InstructionSelectorTest, Word32EqualWithImmediate) {
     EXPECT_EQ(kEqual, s[0]->flags_condition());
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Word32EqualWithZero) {
   {
@@ -3055,7 +3066,6 @@ TEST_F(InstructionSelectorTest, Word32BitwiseNotWithParameter) {
   EXPECT_EQ(1U, s[0]->InputCount());
   EXPECT_EQ(1U, s[0]->OutputCount());
 }
-
 
 TEST_F(InstructionSelectorTest, Word32AndWithWord32ShrWithImmediateForARMv7) {
   TRACED_FORRANGE(int32_t, lsb, 1, 31) {
@@ -3145,7 +3155,6 @@ TEST_F(InstructionSelectorTest, Word32AndWithWord32ShrAnd0xFFFF) {
     EXPECT_EQ(shr * 8, s.ToInt32(s[0]->InputAt(1)));
   }
 }
-
 
 TEST_F(InstructionSelectorTest, Word32Clz) {
   StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32());
