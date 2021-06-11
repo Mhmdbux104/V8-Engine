@@ -74,6 +74,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d606c0a_39cbde82",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T13:29:39Z",
+      "side": 1,
+      "message": "nit: don\u0027t we usually use snake_case or start with an upper-case character?",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c1d246_ffdae1ca",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T13:29:39Z",
+      "side": 1,
+      "message": "I think we need to make use here of NotifyObjectLayoutChange before updating that object.",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c67661da_affd9580",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
@@ -139,6 +173,24 @@
       "side": 1,
       "message": "Thanks! That makes sense! 😊 \nThis should be possible, right Dominik?",
       "parentUuid": "0f9b0ab5_c7c896ba",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8fcacd_dfe2d040",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T13:29:39Z",
+      "side": 1,
+      "message": "Right that should be possible. We don\u0027t have this at the moment in the GC, I guess we can add this in a subsequent CL though. This flag isn\u0027t enabled by default right now anyways AFAICS.",
+      "parentUuid": "431d88d7_6b510bd4",
       "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
