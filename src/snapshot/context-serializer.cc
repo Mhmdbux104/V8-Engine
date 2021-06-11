@@ -150,7 +150,12 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
   // Pointers from the context snapshot to the objects in the startup snapshot
   // should go through the root array or through the startup object cache.
   // If this is not the case you may have to add something to the root array.
-  DCHECK(!startup_serializer_->ReferenceMapContains(obj));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    DCHECK(obj->IsCodeDataContainer() ||
+           !startup_serializer_->ReferenceMapContains(obj));
+  } else {
+    DCHECK(!startup_serializer_->ReferenceMapContains(obj));
+  }
   // All the internalized strings that the context snapshot needs should be
   // either in the root table or in the startup object cache.
   DCHECK(!obj->IsInternalizedString());
@@ -180,7 +185,7 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
       if (closure->shared().HasBaselineData()) {
         closure->shared().flush_baseline_data();
       }
-      closure->set_code(closure->shared().GetCode(), kReleaseStore);
+      closure->SetCode(closure->shared().GetCode());
     }
   }
 

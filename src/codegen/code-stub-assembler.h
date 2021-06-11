@@ -9,6 +9,7 @@
 
 #include "src/base/macros.h"
 #include "src/codegen/bailout-reason.h"
+#include "src/codegen/tnode.h"
 #include "src/common/external-pointer.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
@@ -779,6 +780,40 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                   std::initializer_list<ExtraNode> extra_nodes = {});
 
   void FastCheck(TNode<BoolT> condition);
+
+  TNode<BoolT> IsCodeTMap(TNode<Map> map) {
+    return V8_EXTERNAL_CODE_SPACE_BOOL ? IsCodeDataContainerMap(map)
+                                       : IsCodeMap(map);
+  }
+  TNode<BoolT> IsCodeT(TNode<HeapObject> object) {
+    return IsCodeTMap(LoadMap(object));
+  }
+
+  TNode<Code> FromCodeT(TNode<CodeT> code) {
+    return V8_EXTERNAL_CODE_SPACE_BOOL
+               ? LoadObjectField<Code>(code, CodeDataContainer::kCodeOffset)
+               : ReinterpretCast<Code>(code);
+  }
+
+  TNode<CodeDataContainer> CodeDataContainerFromCodeT(TNode<CodeT> code) {
+    return V8_EXTERNAL_CODE_SPACE_BOOL
+               ? ReinterpretCast<CodeDataContainer>(code)
+               : LoadObjectField<CodeDataContainer>(
+                     code, Code::kCodeDataContainerOffset);
+  }
+
+  TNode<CodeT> ToCodeT(TNode<Code> code) {
+    return V8_EXTERNAL_CODE_SPACE_BOOL
+               ? LoadObjectField<CodeT>(code, Code::kCodeDataContainerOffset)
+               : ReinterpretCast<CodeT>(code);
+  }
+
+  TNode<CodeT> ToCodeT(TNode<Code> code,
+                       TNode<CodeDataContainer> code_data_container) {
+    return V8_EXTERNAL_CODE_SPACE_BOOL
+               ? ReinterpretCast<CodeT>(code_data_container)
+               : ReinterpretCast<CodeT>(code);
+  }
 
   // The following Call wrappers call an object according to the semantics that
   // one finds in the EcmaScript spec, operating on an Callable (e.g. a

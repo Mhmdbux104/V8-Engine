@@ -22,7 +22,7 @@ CodeKinds JSFunction::GetAttachedCodeKinds() const {
   // Note: There's a special case when bytecode has been aged away. After
   // flushing the bytecode, the JSFunction will still have the interpreter
   // entry trampoline attached, but the bytecode is no longer available.
-  Code code = this->code(kAcquireLoad);
+  Code code = this->GetCode();
   if (code.is_interpreter_trampoline_builtin()) {
     return CodeKindFlag::INTERPRETED_FUNCTION;
   }
@@ -115,7 +115,7 @@ bool JSFunction::ActiveTierIsIgnition() const {
   if (!shared().HasBytecodeArray()) return false;
   bool result = (GetActiveTier() == CodeKind::INTERPRETED_FUNCTION);
 #ifdef DEBUG
-  Code code = this->code(kAcquireLoad);
+  Code code = this->GetCode();
   DCHECK_IMPLIES(result, code.is_interpreter_trampoline_builtin() ||
                              (CodeKindIsOptimizedJSFunction(code.kind()) &&
                               code.marked_for_deoptimization()) ||
@@ -181,7 +181,7 @@ bool JSFunction::CanDiscardCompiled() const {
   //
   // Note that when the function has not yet been compiled we also return
   // false; that's fine, since nothing must be discarded in that case.
-  if (CodeKindIsOptimizedJSFunction(code().kind())) return true;
+  if (CodeKindIsOptimizedJSFunction(GetCode().kind())) return true;
   CodeKinds result = GetAvailableCodeKinds();
   return (result & kJSFunctionCodeKindsMask) != 0;
 }

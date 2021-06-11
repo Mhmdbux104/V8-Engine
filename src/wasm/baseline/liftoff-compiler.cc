@@ -5912,8 +5912,12 @@ class LiftoffCompiler {
                          wasm::ObjectAccess::ToTagged(
                              WasmJSFunctionData::kWasmToJsWrapperCodeOffset),
                          pinned);
-    __ emit_ptrsize_addi(target.gp(), target.gp(),
-                         wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      __ LoadCodeDataContainerEntry(target.gp(), target.gp());
+    } else {
+      __ emit_ptrsize_addi(target.gp(), target.gp(),
+                           wasm::ObjectAccess::ToTagged(Code::kHeaderSize));
+    }
     // Fall through to {perform_call}.
 
     __ bind(&perform_call);

@@ -4,11 +4,13 @@
 
 #include "src/objects/feedback-vector.h"
 
+#include "src/common/globals.h"
 #include "src/diagnostics/code-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/ic/handler-configuration-inl.h"
 #include "src/ic/ic-inl.h"
+#include "src/objects/code.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/feedback-vector-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -394,8 +396,14 @@ void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
   // re-mark the function for non-concurrent optimization after an OSR. We
   // should avoid these cases and also check that marker isn't
   // kCompileOptimized or kCompileOptimizedConcurrent.
-  vector->set_maybe_optimized_code(HeapObjectReference::Weak(*code),
-                                   kReleaseStore);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    vector->set_maybe_optimized_code(
+        HeapObjectReference::Weak(code->code_data_container(kAcquireLoad)),
+        kReleaseStore);
+  } else {
+    vector->set_maybe_optimized_code(HeapObjectReference::Weak(*code),
+                                     kReleaseStore);
+  }
   int32_t state = vector->flags();
   state = OptimizationTierBits::update(state, GetTierForCodeKind(code->kind()));
   state = OptimizationMarkerBits::update(state, OptimizationMarker::kNone);
@@ -474,7 +482,12 @@ void FeedbackVector::EvictOptimizedCodeMarkedForDeoptimization(
     return;
   }
 
-  Code code = Code::cast(slot->GetHeapObject());
+  Code code;
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    code = CodeDataContainer::cast(slot->GetHeapObject()).code();
+  } else {
+    code = Code::cast(slot->GetHeapObject());
+  }
   if (code.marked_for_deoptimization()) {
     Deoptimizer::TraceEvictFromOptimizedCodeCache(shared, reason);
     if (!code.deopt_already_counted()) {
@@ -1243,8 +1256,13 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
         if (mode != STANDARD_STORE) return mode;
         continue;
       } else {
-        handler = handle(Code::cast(data_handler->smi_handler()),
-                         vector().GetIsolate());
+        Code code;
+        if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+          code = CodeDataContainer::cast(data_handler->smi_handler()).code();
+        } else {
+          code = Code::cast(data_handler->smi_handler());
+        }
+        handler = handle(code, vector().GetIsolate());
       }
 
     } else if (maybe_code_handler.object()->IsSmi()) {
@@ -1258,7 +1276,13 @@ KeyedAccessStoreMode FeedbackNexus::GetKeyedAccessStoreMode() const {
       continue;
     } else {
       // Element store without prototype chain check.
-      handler = Handle<Code>::cast(maybe_code_handler.object());
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        Code code =
+            CodeDataContainer::cast(*maybe_code_handler.object()).code();
+        handler = handle(code, vector().GetIsolate());
+      } else {
+        handler = Handle<Code>::cast(maybe_code_handler.object());
+      }
     }
 
     if (handler->is_builtin()) {

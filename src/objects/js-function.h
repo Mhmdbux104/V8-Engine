@@ -84,9 +84,13 @@ class JSFunction : public JSFunctionOrBoundFunction {
   // optimized code object, or when reading from the background thread.
   // Storing a builtin doesn't require release semantics because these objects
   // are fully initialized.
-  inline Code code() const;
-  inline void set_code(Code code);
-  DECL_RELEASE_ACQUIRE_ACCESSORS(code, Code)
+  inline CodeT code() const;
+  inline void set_code(CodeT code);
+  DECL_RELEASE_ACQUIRE_ACCESSORS(code, CodeT)
+
+  inline CodeDataContainer code_data_container() const;
+  inline Code GetCode() const;
+  inline void SetCode(Code code);
 
   // Get the abstract code associated with the function, which will either be
   // a Code object or a BytecodeArray.

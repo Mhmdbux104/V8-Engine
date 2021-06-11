@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_JS_FUNCTION_INL_H_
 #define V8_OBJECTS_JS_FUNCTION_INL_H_
 
+#include "src/common/globals.h"
 #include "src/objects/js-function.h"
 
 // Include other inline headers *after* including js-function.h, such that e.g.
@@ -55,7 +56,11 @@ void JSFunction::ClearOptimizationMarker() {
 }
 
 bool JSFunction::ChecksOptimizationMarker() {
-  return code(kAcquireLoad).checks_optimization_marker();
+#if V8_EXTERNAL_CODE_SPACE
+  return GetCode().checks_optimization_marker();
+#else
+  return code().checks_optimization_marker();
+#endif
 }
 
 bool JSFunction::IsMarkedForOptimization() {
@@ -135,17 +140,17 @@ AbstractCode JSFunction::abstract_code(IsolateT* isolate) {
   if (ActiveTierIsIgnition()) {
     return AbstractCode::cast(shared().GetBytecodeArray(isolate));
   } else {
-    return AbstractCode::cast(code(kAcquireLoad));
+    return AbstractCode::cast(GetCode());
   }
 }
 
 int JSFunction::length() { return shared().length(); }
 
-Code JSFunction::code() const {
-  return Code::cast(RELAXED_READ_FIELD(*this, kCodeOffset));
+CodeT JSFunction::code() const {
+  return CodeT::cast(RELAXED_READ_FIELD(*this, kCodeOffset));
 }
 
-void JSFunction::set_code(Code value) {
+void JSFunction::set_code(CodeT value) {
   DCHECK(!ObjectInYoungGeneration(value));
   RELAXED_WRITE_FIELD(*this, kCodeOffset, value);
 #ifndef V8_DISABLE_WRITE_BARRIERS
@@ -153,7 +158,31 @@ void JSFunction::set_code(Code value) {
 #endif
 }
 
-RELEASE_ACQUIRE_ACCESSORS(JSFunction, code, Code, kCodeOffset)
+RELEASE_ACQUIRE_ACCESSORS(JSFunction, code, CodeT, kCodeOffset)
+
+CodeDataContainer JSFunction::code_data_container() const {
+#if V8_EXTERNAL_CODE_SPACE
+  return code();
+#else
+  UNREACHABLE();
+#endif
+}
+
+Code JSFunction::GetCode() const {
+#if V8_EXTERNAL_CODE_SPACE
+  return code(kAcquireLoad).code();
+#else
+  return code(kAcquireLoad);
+#endif
+}
+
+void JSFunction::SetCode(Code code) {
+#if V8_EXTERNAL_CODE_SPACE
+  set_code(code.code_data_container(kAcquireLoad), kReleaseStore);
+#else
+  set_code(code, kReleaseStore);
+#endif
+}
 
 // TODO(ishell): Why relaxed read but release store?
 DEF_GETTER(JSFunction, shared, SharedFunctionInfo) {
@@ -269,7 +298,7 @@ DEF_GETTER(JSFunction, prototype, Object) {
 }
 
 bool JSFunction::is_compiled() const {
-  return code(kAcquireLoad).builtin_index() != Builtin::kCompileLazy &&
+  return GetCode().builtin_index() != Builtin::kCompileLazy &&
          shared().is_compiled();
 }
 
@@ -278,14 +307,13 @@ bool JSFunction::NeedsResetDueToFlushedBytecode() {
   // called on a concurrent thread and the JSFunction might not be fully
   // initialized yet.
   Object maybe_shared = ACQUIRE_READ_FIELD(*this, kSharedFunctionInfoOffset);
-  Object maybe_code = RELAXED_READ_FIELD(*this, kCodeOffset);
+  if (!maybe_shared.IsSharedFunctionInfo()) return false;
 
-  if (!maybe_shared.IsSharedFunctionInfo() || !maybe_code.IsCode()) {
-    return false;
-  }
+  Object maybe_code = RELAXED_READ_FIELD(*this, kCodeOffset);
+  if (!maybe_code.IsCodeT()) return false;
+  Code code = FromCodeT(CodeT::cast(maybe_code));
 
   SharedFunctionInfo shared = SharedFunctionInfo::cast(maybe_shared);
-  Code code = Code::cast(maybe_code);
   return !shared.is_compiled() && code.builtin_index() != Builtin::kCompileLazy;
 }
 
@@ -296,7 +324,7 @@ void JSFunction::ResetIfBytecodeFlushed(
   if (FLAG_flush_bytecode && NeedsResetDueToFlushedBytecode()) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    set_code(GetIsolate()->builtins()->builtin(i::Builtin::kCompileLazy));
+    SetCode(*BUILTIN_CODE(GetIsolate(), CompileLazy));
     raw_feedback_cell().reset_feedback_vector(gc_notify_updated_slot);
   }
 }

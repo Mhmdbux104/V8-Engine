@@ -5,9 +5,10 @@
 #ifndef V8_IC_HANDLER_CONFIGURATION_INL_H_
 #define V8_IC_HANDLER_CONFIGURATION_INL_H_
 
-#include "src/ic/handler-configuration.h"
-
+#include "src/builtins/builtins.h"
+#include "src/common/globals.h"
 #include "src/handles/handles-inl.h"
+#include "src/ic/handler-configuration.h"
 #include "src/objects/data-handler-inl.h"
 #include "src/objects/field-index-inl.h"
 #include "src/objects/objects-inl.h"
@@ -18,6 +19,15 @@
 
 namespace v8 {
 namespace internal {
+
+inline Handle<Object> MakeCodeHandler(Isolate* isolate, Builtin builtin) {
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    Code code = isolate->builtins()->builtin(builtin);
+    return handle(code.code_data_container(kAcquireLoad), isolate);
+  } else {
+    return isolate->builtins()->builtin_handle(builtin);
+  }
+}
 
 OBJECT_CONSTRUCTORS_IMPL(LoadHandler, DataHandler)
 
@@ -150,6 +160,70 @@ Handle<Smi> StoreHandler::StoreNormal(Isolate* isolate) {
 Handle<Smi> StoreHandler::StoreInterceptor(Isolate* isolate) {
   int config = KindBits::encode(kInterceptor);
   return handle(Smi::FromInt(config), isolate);
+}
+
+Builtin StoreHandler::StoreSloppyArguments(KeyedAccessStoreMode mode) {
+  Builtin builtin;
+  switch (mode) {
+    case STANDARD_STORE:
+      builtin = Builtin::kKeyedStoreIC_SloppyArguments_Standard;
+      break;
+    case STORE_AND_GROW_HANDLE_COW:
+      builtin =
+          Builtin::kKeyedStoreIC_SloppyArguments_GrowNoTransitionHandleCOW;
+      break;
+    case STORE_IGNORE_OUT_OF_BOUNDS:
+      builtin = Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionIgnoreOOB;
+      break;
+    case STORE_HANDLE_COW:
+      builtin = Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionHandleCOW;
+      break;
+    default:
+      UNREACHABLE();
+  }
+  return builtin;
+}
+
+Builtin StoreHandler::StoreFastElement(KeyedAccessStoreMode mode) {
+  Builtin builtin;
+  switch (mode) {
+    case STANDARD_STORE:
+      builtin = Builtin::kStoreFastElementIC_Standard;
+      break;
+    case STORE_AND_GROW_HANDLE_COW:
+      builtin = Builtin::kStoreFastElementIC_GrowNoTransitionHandleCOW;
+      break;
+    case STORE_IGNORE_OUT_OF_BOUNDS:
+      builtin = Builtin::kStoreFastElementIC_NoTransitionIgnoreOOB;
+      break;
+    case STORE_HANDLE_COW:
+      builtin = Builtin::kStoreFastElementIC_NoTransitionHandleCOW;
+      break;
+    default:
+      UNREACHABLE();
+  }
+  return builtin;
+}
+
+Builtin StoreHandler::ElementsTransitionAndStore(KeyedAccessStoreMode mode) {
+  Builtin builtin;
+  switch (mode) {
+    case STANDARD_STORE:
+      builtin = Builtin::kElementsTransitionAndStore_Standard;
+      break;
+    case STORE_AND_GROW_HANDLE_COW:
+      builtin = Builtin::kElementsTransitionAndStore_GrowNoTransitionHandleCOW;
+      break;
+    case STORE_IGNORE_OUT_OF_BOUNDS:
+      builtin = Builtin::kElementsTransitionAndStore_NoTransitionIgnoreOOB;
+      break;
+    case STORE_HANDLE_COW:
+      builtin = Builtin::kElementsTransitionAndStore_NoTransitionHandleCOW;
+      break;
+    default:
+      UNREACHABLE();
+  }
+  return builtin;
 }
 
 Handle<Smi> StoreHandler::StoreSlow(Isolate* isolate,

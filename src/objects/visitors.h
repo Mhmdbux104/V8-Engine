@@ -155,6 +155,9 @@ class ObjectVisitor {
   // Visits an external reference.
   virtual void VisitExternalReference(Foreign host, Address* p) {}
 
+  // Visits an external reference embedded into a code data container object.
+  virtual void VisitCodeEntryPoint(CodeDataContainer host, Address* p) {}
+
   // Visits an (encoded) internal reference.
   virtual void VisitInternalReference(Code host, RelocInfo* rinfo) {}
 

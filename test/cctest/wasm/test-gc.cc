@@ -1486,8 +1486,8 @@ WASM_COMPILED_EXEC_TEST(FunctionRefs) {
   Handle<JSFunction> cast_function_reference =
       Handle<JSFunction>::cast(result_cast_reference);
 
-  CHECK_EQ(cast_function->code().raw_instruction_start(),
-           cast_function_reference->code().raw_instruction_start());
+  CHECK_EQ(cast_function->GetCode().raw_instruction_start(),
+           cast_function_reference->GetCode().raw_instruction_start());
 
   tester.CheckResult(test, 1);
   tester.CheckResult(test_fail_1, 0);

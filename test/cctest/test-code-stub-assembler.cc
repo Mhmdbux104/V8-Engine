@@ -2956,7 +2956,7 @@ TEST(AllocateFunctionWithMapAndContext) {
   CHECK_EQ(isolate->factory()
                ->promise_capability_default_resolve_shared_fun()
                ->GetCode(),
-           fun->code());
+           fun->GetCode());
 }
 
 TEST(CreatePromiseGetCapabilitiesExecutorContext) {

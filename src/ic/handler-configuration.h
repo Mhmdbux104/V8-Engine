@@ -343,6 +343,10 @@ class StoreHandler final : public DataHandler {
   // Creates a Smi-handler for storing a property to an interceptor.
   static inline Handle<Smi> StoreInterceptor(Isolate* isolate);
 
+  static inline Builtin StoreSloppyArguments(KeyedAccessStoreMode mode);
+  static inline Builtin StoreFastElement(KeyedAccessStoreMode mode);
+  static inline Builtin ElementsTransitionAndStore(KeyedAccessStoreMode mode);
+
   // Creates a Smi-handler for storing a property.
   static inline Handle<Smi> StoreSlow(
       Isolate* isolate, KeyedAccessStoreMode store_mode = STANDARD_STORE);

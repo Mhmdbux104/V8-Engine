@@ -923,6 +923,11 @@ void Serializer::ObjectSerializer::VisitExternalReference(Foreign host,
   bytes_processed_so_far_ += kExternalPointerSize;
 }
 
+void Serializer::ObjectSerializer::VisitCodeEntryPoint(CodeDataContainer host,
+                                                       Address* p) {
+  // TODO(ishell): serialize kNullAddress value here.
+}
+
 class Serializer::ObjectSerializer::RelocInfoObjectPreSerializer {
  public:
   explicit RelocInfoObjectPreSerializer(Serializer* serializer)

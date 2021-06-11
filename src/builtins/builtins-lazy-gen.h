@@ -6,6 +6,7 @@
 #define V8_BUILTINS_BUILTINS_LAZY_GEN_H_
 
 #include "src/codegen/code-stub-assembler.h"
+#include "src/objects/code.h"
 
 namespace v8 {
 namespace internal {

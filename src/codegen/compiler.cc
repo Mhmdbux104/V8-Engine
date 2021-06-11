@@ -1060,12 +1060,12 @@ Handle<Code> ContinuationForConcurrentOptimization(
       // into the feedback vector.
       STATIC_ASSERT(
           FeedbackVector::kFeedbackVectorMaybeOptimizedCodeIsStoreRelease);
-      function->set_code(function->feedback_vector().optimized_code());
+      function->SetCode(function->feedback_vector().optimized_code());
     }
-    return handle(function->code(), isolate);
+    return handle(function->GetCode(), isolate);
   } else if (function->shared().HasBaselineData()) {
     Code baseline_code = function->shared().baseline_data().baseline_code();
-    function->set_code(baseline_code);
+    function->SetCode(baseline_code);
     return handle(baseline_code, isolate);
   }
   DCHECK(function->ActiveTierIsIgnition());
@@ -1915,7 +1915,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   }
 
   // Install code on closure.
-  function->set_code(*code, kReleaseStore);
+  function->SetCode(*code);
 
   // Install a feedback vector if necessary.
   if (code->kind() == CodeKind::BASELINE) {
@@ -1995,7 +1995,7 @@ bool Compiler::CompileBaseline(Isolate* isolate, Handle<JSFunction> function,
 
   Code baseline_code = shared->baseline_data().baseline_code(isolate);
   DCHECK_EQ(baseline_code.kind(), CodeKind::BASELINE);
-  function->set_code(baseline_code);
+  function->SetCode(baseline_code);
 
   return true;
 }
@@ -2076,7 +2076,7 @@ bool Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
     code = ContinuationForConcurrentOptimization(isolate, function);
   }
 
-  function->set_code(*code, kReleaseStore);
+  function->SetCode(*code);
 
   // Check postconditions on success.
   DCHECK(!isolate->has_pending_exception());
@@ -3219,8 +3219,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
       if (V8_LIKELY(use_result)) {
         InsertCodeIntoOptimizedCodeCache(compilation_info);
         CompilerTracer::TraceCompletedJob(isolate, compilation_info);
-        compilation_info->closure()->set_code(*compilation_info->code(),
-                                              kReleaseStore);
+        compilation_info->closure()->SetCode(*compilation_info->code());
       }
       return CompilationJob::SUCCEEDED;
     }
@@ -3229,7 +3228,7 @@ bool Compiler::FinalizeOptimizedCompilationJob(OptimizedCompilationJob* job,
   DCHECK_EQ(job->state(), CompilationJob::State::kFailed);
   CompilerTracer::TraceAbortedJob(isolate, compilation_info);
   if (V8_LIKELY(use_result)) {
-    compilation_info->closure()->set_code(shared->GetCode(), kReleaseStore);
+    compilation_info->closure()->SetCode(shared->GetCode());
     // Clear the InOptimizationQueue marker, if it exists.
     if (compilation_info->closure()->IsInOptimizationQueue()) {
       compilation_info->closure()->ClearOptimizationMarker();
@@ -3269,7 +3268,7 @@ void Compiler::PostInstantiation(Handle<JSFunction> function) {
         // stored with release semantics into the vector
         STATIC_ASSERT(
             FeedbackVector::kFeedbackVectorMaybeOptimizedCodeIsStoreRelease);
-        function->set_code(code);
+        function->SetCode(code);
       }
     }
 
