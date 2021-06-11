@@ -3294,12 +3294,9 @@ v8_header_set("v8_internal_headers") {
       "src/wasm/baseline/x64/liftoff-assembler-x64.h",
     ]
 
-    # iOS Xcode simulator builds run on an x64 target. iOS and macOS are both
-    # based on Darwin and thus POSIX-compliant to a similar degree.
-    if (is_linux || is_chromeos || is_mac || is_ios || target_os == "freebsd") {
+    if (is_posix) {
       sources += [ "src/trap-handler/handler-inside-posix.h" ]
-    }
-    if (is_win) {
+    } else if (is_win) {
       sources += [
         "src/diagnostics/unwinding-info-win64.h",
         "src/trap-handler/handler-inside-win.h",
@@ -4193,20 +4190,21 @@ v8_source_set("v8_base_without_compiler") {
       "src/regexp/x64/regexp-macro-assembler-x64.cc",
     ]
 
-    # iOS Xcode simulator builds run on an x64 target. iOS and macOS are both
-    # based on Darwin and thus POSIX-compliant to a similar degree.
-    if (is_linux || is_chromeos || is_mac || is_ios || target_os == "freebsd") {
+    # Fuchsia implements a sufficient subset of POSIX.
+    if (is_posix || is_fuchsia) {
       sources += [
         "src/trap-handler/handler-inside-posix.cc",
         "src/trap-handler/handler-outside-posix.cc",
       ]
-    }
-    if (is_win) {
+    } else if (is_win) {
       sources += [
         "src/diagnostics/unwinding-info-win64.cc",
         "src/trap-handler/handler-inside-win.cc",
         "src/trap-handler/handler-outside-win.cc",
       ]
+    } else {
+      assert(false,
+             "no trap-handler implementation available (!is_posix && !is_win)")
     }
   } else if (v8_current_cpu == "arm") {
     sources += [  ### gcmole(arch:arm) ###
