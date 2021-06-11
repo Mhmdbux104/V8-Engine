@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e53cca_480cc46d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T10:12:42Z",
+      "side": 1,
+      "message": "PTAL, Andreas as trap-handler owner, Jakob for src/execution.",
+      "revId": "44012365a548c43444243b0ca80c8dee2bf51a1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
