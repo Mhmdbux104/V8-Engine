@@ -52,8 +52,10 @@ class V8_NODISCARD ParkedMutexGuard {
       : ParkedMutexGuard(local_isolate->heap(), guard) {}
   explicit ParkedMutexGuard(LocalHeap* local_heap, base::Mutex* guard)
       : guard_(guard) {
-    ParkedScope scope(local_heap);
-    guard_->Lock();
+    if (!guard_->TryLock()) {
+      ParkedScope scope(local_heap);
+      guard_->Lock();
+    }
   }
 
   ~ParkedMutexGuard() { guard_->Unlock(); }
