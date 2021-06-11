@@ -89,7 +89,11 @@ class StdoutStream : public std::ostream {
 #else
 class StdoutStream : public OFStream {
  public:
+#if defined(STARBOARD)
+  StdoutStream() : OFStream(nullptr) {}
+#else
   StdoutStream() : OFStream(stdout) {}
+#endif
 
  private:
   static V8_EXPORT_PRIVATE base::RecursiveMutex* GetStdoutMutex();
