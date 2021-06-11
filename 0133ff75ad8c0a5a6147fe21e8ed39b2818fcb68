@@ -69,6 +69,24 @@
       "parentUuid": "c67661da_affd9580",
       "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9b0ab5_c7c896ba",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-11T10:07:59Z",
+      "side": 1,
+      "message": "I think Toon is suggesting that the GC could add a hook to CreateFillerObjectAt which checks if the filler is just before the current LAB, and if it is, immediately shift the bump pointer to the start of the filler.",
+      "parentUuid": "5db8fa9f_90e53cc2",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
