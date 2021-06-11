@@ -8428,16 +8428,13 @@ Isolate::DisallowJavascriptExecutionScope::DisallowJavascriptExecutionScope(
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   switch (on_failure_) {
     case CRASH_ON_FAILURE:
-      i::DisallowJavascriptExecution::Open(i_isolate,
-                                           &was_execution_allowed_assert_);
+      i::DisallowJavascriptExecution::Open(i_isolate, &was_execution_allowed_);
       break;
     case THROW_ON_FAILURE:
-      i::ThrowOnJavascriptExecution::Open(i_isolate,
-                                          &was_execution_allowed_throws_);
+      i::ThrowOnJavascriptExecution::Open(i_isolate, &was_execution_allowed_);
       break;
     case DUMP_ON_FAILURE:
-      i::DumpOnJavascriptExecution::Open(i_isolate,
-                                         &was_execution_allowed_dump_);
+      i::DumpOnJavascriptExecution::Open(i_isolate, &was_execution_allowed_);
       break;
     default:
       UNREACHABLE();
@@ -8448,20 +8445,50 @@ Isolate::DisallowJavascriptExecutionScope::~DisallowJavascriptExecutionScope() {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate_);
   switch (on_failure_) {
     case CRASH_ON_FAILURE:
-      i::DisallowJavascriptExecution::Close(i_isolate,
-                                            was_execution_allowed_assert_);
+      i::DisallowJavascriptExecution::Close(i_isolate, was_execution_allowed_);
       break;
     case THROW_ON_FAILURE:
-      i::ThrowOnJavascriptExecution::Close(i_isolate,
-                                           was_execution_allowed_throws_);
+      i::ThrowOnJavascriptExecution::Close(i_isolate, was_execution_allowed_);
       break;
     case DUMP_ON_FAILURE:
-      i::DumpOnJavascriptExecution::Close(i_isolate,
-                                          was_execution_allowed_dump_);
+      i::DumpOnJavascriptExecution::Close(i_isolate, was_execution_allowed_);
       break;
     default:
       UNREACHABLE();
   }
+}
+
+uint32_t Isolate::FastApiCallScope::Enter(Isolate* isolate,
+                                          cppgc::HeapHandle& heap_handle) {
+  // This method is factored out of the constructor for performance reasons.
+  // This code cannot be inlined in v8.h because it accesses the
+  // internal representation of `isolate`. However, by having the constructor
+  // and destructor inlined, compilers are able to keep the data
+  // members stored in registers in optimized builds. Since the data members
+  // are passed as arguments to this static method, they never need to be
+  // committed to memory.
+  // Demonstration of this optimization: https://godbolt.org/z/Yajz8jKsj
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  uint32_t old_state = i_isolate->per_isolate_assert_data();
+
+  // TODO(junov): Here we get a CPU pipeline stall because old_state is
+  // immediately used as an operand and there are no other operations in this
+  // method that the compiler can use to interleave these dependent
+  // instructions. We would probably get a significant performance boost if the
+  // JAVASCRIPT_EXECUTION_ASSERT flag were stored in a standalone bool rather
+  // than in a bitfield.
+  i_isolate->set_per_isolate_assert_data(
+      base::BitField<bool, i::JAVASCRIPT_EXECUTION_ASSERT, 1>::update(old_state,
+                                                                      false));
+  return old_state;
+}
+
+void Isolate::FastApiCallScope::Leave(Isolate* isolate, uint32_t saved_state,
+                                      cppgc::HeapHandle& heap_handle) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  auto& heap_base = internal::HeapBase::From(heap_handle);
+  i_isolate->set_per_isolate_assert_data(saved_state);
+  heap_base.disallow_gc_scope_++;
 }
 
 Isolate::AllowJavascriptExecutionScope::AllowJavascriptExecutionScope(
