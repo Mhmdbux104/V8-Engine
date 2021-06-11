@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbc9fc9b_9bdc9e9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-11T13:27:06Z",
+      "side": 1,
+      "message": "The main changes look good. Just a few comments to clean it up a bit more.",
+      "revId": "02e4d28b00955ef51788532be92ca7a60fc816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213f7f4f_9a4a8eee",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-11T13:27:06Z",
+      "side": 1,
+      "message": "This change is unrelated to this changeset (related to https://chromium-review.googlesource.com/c/v8/v8/+/2944795). I\u0027d prefer if it was in a separate PR.",
+      "revId": "02e4d28b00955ef51788532be92ca7a60fc816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e3f1db_f68ae7eb",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-11T13:27:06Z",
+      "side": 1,
+      "message": "In ARM64, if cc is ne, CheckPageFlag will branch to done if no bits in the mask are set. In RISC-V, it uses cc for a comparison with 0, so if no bits are set, and cc is eq, it will branch to done. So these are equivalent: it is correct that RISC-V uses eq and ARM64 uses ne, but it is definitely confusing. Maybe we should just modify CheckPageFlag to match ARM64\u0027s behavior and remove this TODO?",
+      "revId": "02e4d28b00955ef51788532be92ca7a60fc816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e178585_8af59f91",
+        "filename": "src/regexp/riscv64/regexp-macro-assembler-riscv64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-11T13:27:06Z",
+      "side": 1,
+      "message": "This change should go together with the earlier one I commented on in a new changeset.",
+      "revId": "02e4d28b00955ef51788532be92ca7a60fc816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
