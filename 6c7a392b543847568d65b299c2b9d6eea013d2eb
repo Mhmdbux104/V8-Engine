@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf31859d_8c7ae506",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-11T14:18:37Z",
+      "side": 1,
+      "message": "nit: Alpha-sort\n\nThere are already some violating entries above, so feel free to sort it all in a follow up instead. This is between two buildtools entries...",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 118
+      },
+      "revId": "6c7a392b543847568d65b299c2b9d6eea013d2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
