@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98dd5b0_30fb4b31",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4128,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-06-11T22:12:46Z",
+      "side": 1,
+      "message": "I think you might have some typos here:\n\nVPADDL_S is 0b0100 (0x4) * B7 \nVPADDL_U is 0b0101 (0x5) * B7\n \nVPADAL_S is 0b1100 (0xC) * B7\nVPADAL_U is 0b1101 (0xD) * B7\n\nSo i think you mixed up the cases, which is why you\u0027re seeing the existing extaddpairwise tests (without this optimization) fail too.\n\nIt might help to look at \"A7.4.5 Two registers, miscellaneous\" on ARM DDI 0406C.d page A7-264, this has a table of the encoding of instructions too.",
+      "range": {
+        "startLine": 4121,
+        "startChar": 0,
+        "endLine": 4128,
+        "endChar": 29
+      },
+      "revId": "e9fb71c479d78753e219823b46d9b70b4d006ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
