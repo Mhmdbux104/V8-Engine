@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b26480_0aab1ec1",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T11:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d10325_64b407f9",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 6
+      },
+      "revId": "17f033bbf12be721dcc73f52cc5a6466529eda63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afff60a0_286a6955",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-11T11:06:48Z",
       "side": 1,
       "message": "nit: Shouldn\u0027t this be called \"mutex\"?",
+      "range": {
+        "startLine": 51,
+        "startChar": 70,
+        "endLine": 51,
+        "endChar": 75
+      },
+      "revId": "17f033bbf12be721dcc73f52cc5a6466529eda63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1608c06_3e48f553",
+        "filename": "src/heap/parked-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T11:35:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afff60a0_286a6955",
       "range": {
         "startLine": 51,
         "startChar": 70,

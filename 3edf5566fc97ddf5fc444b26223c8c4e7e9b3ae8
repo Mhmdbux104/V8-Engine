@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023bff54_c82f4419",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-11T11:35:04Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ve renamed that field to mutex_ and moved that field down.",
+      "revId": "3edf5566fc97ddf5fc444b26223c8c4e7e9b3ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
