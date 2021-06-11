@@ -805,6 +805,14 @@ class MapWord {
   Address value_;
 };
 
+class ObjectCreationSentinel final {
+ private:
+  ObjectCreationSentinel() = default;
+  ObjectCreationSentinel(const ObjectCreationSentinel&) V8_NOEXCEPT = default;
+
+  friend class Factory;
+};
+
 template <int start_offset, int end_offset, int size>
 class FixedBodyDescriptor;
 
