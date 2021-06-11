@@ -43,6 +43,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7bed410_8a3bafb5",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "Why are these includes needed? I don\u0027t see a single occurrence of \"Torque\" in this file.",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ccdd44e_15f3cd27",
         "filename": "src/builtins/profile-data-reader.cc",
         "patchSetId": 2
@@ -60,6 +77,23 @@
         "endLine": 46,
         "endChar": 12
       },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82468251_59f9e0f2",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "Can you move this to the other comparison operators above, and use consistent naming (\"other\" vs \"rhs\")?",
       "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +123,97 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5d57648_8a8cf987",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "replace these two lines by \"UNIMPLEMENTED()\" (also below)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6629bbe_677d49a6",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "This comment seems wrong. Did clang-format add this?",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0384e2ce_15a1218f",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "Why is this change needed? Can you add a comment?\n\nFYI, I opened an issue to exclude the whole src/trap-handler directory from compilation if webassembly is disabled: https://crbug.com/v8/11877",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6273a0_1eaf7a21",
+        "filename": "src/utils/memcopy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "nit: please add a space after \"#elif\".",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb7eb00_5809e5b7",
+        "filename": "src/utils/memcopy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ad21697_8e55b8c8",
         "filename": "src/utils/ostreams.h",
         "patchSetId": 2
@@ -106,6 +231,23 @@
         "endLine": 67,
         "endChar": 14
       },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98066dd1_9ac5c1aa",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-11T08:54:58Z",
+      "side": 1,
+      "message": "I think it would make more sense to just provide a (mostly) empty StdoutStream implementation for Starboard, i.e. change the \"#else\" above to:\n#elif defined(V8_OS_STARBOARD)\nclass StdoutStream : public std::ostream {...}\n#else\n\nMaybe then also change to OFStream is not needed?",
       "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
