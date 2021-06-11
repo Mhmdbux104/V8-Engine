@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efa921d_40215c61",
+        "filename": "src/objects/string.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-11T13:05:27Z",
+      "side": 1,
+      "message": "In chrome, your Sentinel is called a PassKey:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/types/pass_key.h;l\u003d38;drc\u003d796cde2c635afe64dce414878eb9f4ca89c4353b\n\nWe could duplicate that to our base.",
+      "range": {
+        "startLine": 797,
+        "startChar": 2,
+        "endLine": 798,
+        "endChar": 71
+      },
+      "revId": "448788a42129cf871938e03ba27debadab231591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
