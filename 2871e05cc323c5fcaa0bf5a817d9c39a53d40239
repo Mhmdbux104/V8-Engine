@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33edc966_6771fc99",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-06-12T18:07:10Z",
+      "side": 1,
+      "message": "Somehow these break compilation of V8 in Node.js with MSVC.\n\nFound while updating to V8 9.2 in https://github.com/nodejs/node/pull/38990\nSee for example https://ci.nodejs.org/job/node-compile-windows/40869/nodes\u003dwin-vs2019/console\n\n13:40:02 C:\\workspace\\node-compile-windows\\node\\deps\\v8\\src\\codegen\\interface-descriptors.h(462,31): error C3779: \u0027v8::internal::StaticCallInterfaceDescriptor\u003cv8::internal::BigIntToI32PairDescriptor\u003e::registers\u0027: a function that returns \u0027auto\u0027 cannot be used before it is defined [C:\\workspace\\node-compile-windows\\node\\tools\\v8_gypfiles\\v8_compiler.vcxproj]\n13:40:02 C:\\workspace\\node-compile-windows\\node\\deps\\v8\\src\\codegen\\interface-descriptors.h(422): message : see declaration of \u0027v8::internal::StaticCallInterfaceDescriptor\u003cv8::internal::BigIntToI32PairDescriptor\u003e::registers\u0027 [C:\\workspace\\node-compile-windows\\node\\tools\\v8_gypfiles\\v8_compiler.vcxproj]\n13:40:02 C:\\workspace\\node-compile-windows\\node\\deps\\v8\\src\\codegen\\interface-descriptors.h(461): message : while compiling class template member function \u0027v8::internal::Register v8::internal::StaticCallInterfaceDescriptor\u003cv8::internal::BigIntToI32PairDescriptor\u003e::GetRegisterParameter(int)\u0027 [C:\\workspace\\node-compile-windows\\node\\tools\\v8_gypfiles\\v8_compiler.vcxproj]\n13:40:02 C:\\workspace\\node-compile-windows\\node\\deps\\v8\\src\\codegen\\interface-descriptors.h(1771): message : see reference to class template instantiation \u0027v8::internal::StaticCallInterfaceDescriptor\u003cv8::internal::BigIntToI32PairDescriptor\u003e\u0027 being compiled [C:\\workspace\\node-compile-windows\\node\\tools\\v8_gypfiles\\v8_compiler.vcxproj]",
+      "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
