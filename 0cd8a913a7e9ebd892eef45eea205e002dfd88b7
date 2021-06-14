@@ -52,6 +52,24 @@
       "parentUuid": "8913be14_e2a1cd5a",
       "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b670f2_193e15c6",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1465144
+      },
+      "writtenOn": "2021-06-14T11:33:08Z",
+      "side": 1,
+      "message": "I\u0027ll try to come up with a repro. In the mean time, do you know if it\u0027s safe to leave this assertion disabled in our fork?",
+      "parentUuid": "ea8efbb6_97c561ee",
+      "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
