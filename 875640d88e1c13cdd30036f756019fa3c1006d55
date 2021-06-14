@@ -135,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "828d1a86_13955c4d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T10:31:07Z",
+      "side": 1,
+      "message": "Hm reading it again I may have been confused - I thought there\u0027s a contradiction between \u0027data prop\u0027 and \u0027dict prop\u0027 but of course that\u0027s not the case. Never mind :)",
+      "parentUuid": "c1184be4_08ffbf8f",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b53b8b66_e105dc64",
@@ -166,6 +184,24 @@
       "side": 1,
       "message": "Ah you mean since we are serializing we shouldn\u0027t need to?",
       "parentUuid": "b53b8b66_e105dc64",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa2b1ca_4b2fc524",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T10:31:07Z",
+      "side": 1,
+      "message": "Indeed, we should only take dependencies when needed by generated code. Unless I\u0027m missing something I don\u0027t think it\u0027s necessary here.",
+      "parentUuid": "ce777d4a_be965458",
       "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
