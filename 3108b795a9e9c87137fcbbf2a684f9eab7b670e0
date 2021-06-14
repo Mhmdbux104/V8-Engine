@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce568010_5c14618a",
+        "filename": ".bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "I don\u0027t know these flags, but can this be a build error if not clang? What if the user types tries to force gcc, then presumably it will override this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6ca89d74_0f5d1f46",
@@ -14,6 +37,155 @@
       "writtenOn": "2021-06-14T14:05:38Z",
       "side": 1,
       "message": "ptal!",
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d89cd2_4881c50f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "Great work!",
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993ab8fe_6fc1f0e7",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2226,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "presumably not?",
+      "range": {
+        "startLine": 2226,
+        "startChar": 54,
+        "endLine": 2226,
+        "endChar": 56
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7410e6ba_e2d8c813",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "nit: Add TODOs assuming these are getting fixed later. Same below",
+      "range": {
+        "startLine": 2231,
+        "startChar": 8,
+        "endLine": 2232,
+        "endChar": 34
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6a05f7_73f1cc54",
+        "filename": "bazel/BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "What\u0027s this? If it has to exist, can it have a comment?",
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5cce3c2_697ae4fb",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "wrap",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 116
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2780e4_539146a3",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "wrap",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 103
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddaee82_9bf95e0e",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-14T14:43:28Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 166,
+        "startChar": 8,
+        "endLine": 166,
+        "endChar": 64
+      },
       "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
