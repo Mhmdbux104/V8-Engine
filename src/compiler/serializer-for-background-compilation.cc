@@ -3066,7 +3066,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       if (fti.has_call_code()) fti.SerializeCallCode();
     }
   } else if (access_info.IsModuleExport()) {
-    // For JSNativeContextSpecialization::BuildPropertyLoad
+    // For JSNativeContextSpecialization::TryBuildPropertyLoad
     DCHECK(!access_info.constant().is_null());
     MakeRef(broker(), Handle<Cell>::cast(access_info.constant()));
   }
@@ -3094,7 +3094,7 @@ SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
                   ? holder->GetOwnFastDataProperty(
                         access_info.field_representation(),
                         access_info.field_index(), policy)
-                  : holder->GetOwnDictionaryProperty(
+                  : holder->TryGetOwnDictionaryProperty(
                         access_info.dictionary_index(), policy);
           if (constant.has_value()) {
             result_hints->AddConstant(constant->object(), zone(), broker());
