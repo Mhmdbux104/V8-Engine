@@ -16,6 +16,24 @@
       "message": "We\u0027ve started seeing this assertion hit in out product :( I\u0027ve attempted to send a mail to ulan@chromium.org to find out more about it, but the mailer deamon complains it cannot deliver to ulan@google.com, so I\u0027m hijacking this review in hope of contact.\n\nWe don\u0027t yet have a minimized reproduction case, but it hits on Android x86 Emulator while running V8 from chromium\u0027s browser process. I can provide more info.",
       "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8913be14_e2a1cd5a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T10:02:50Z",
+      "side": 1,
+      "message": "+dinfuehr@ since ulan@ no longer works on chromium.",
+      "parentUuid": "fe702711_be8f55c1",
+      "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
