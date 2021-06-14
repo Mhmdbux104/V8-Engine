@@ -16,6 +16,75 @@
       "message": "Hi,\n\nHere are my updated changes (with the extra range checks protecting the bitwise or, this now passes the debug checks that were failing last time). I also added a TODO saying that these range checks could be optimized (since more range checks happen in SwitchOnSmi). \n\nThank you!",
       "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a3f798_aad98349",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1810,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-14T08:30:02Z",
+      "side": 1,
+      "message": "this should never happen",
+      "range": {
+        "startLine": 1810,
+        "startChar": 11,
+        "endLine": 1810,
+        "endChar": 19
+      },
+      "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "600ea54a_12ba49b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-14T08:30:02Z",
+      "side": 1,
+      "message": "DCHECK this",
+      "range": {
+        "startLine": 1821,
+        "startChar": 4,
+        "endLine": 1821,
+        "endChar": 48
+      },
+      "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c87911_b0cbcd47",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-14T08:30:02Z",
+      "side": 1,
+      "message": "why not just define the flag as an int?",
+      "range": {
+        "startLine": 1828,
+        "startChar": 18,
+        "endLine": 1828,
+        "endChar": 34
+      },
+      "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
