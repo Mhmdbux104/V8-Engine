@@ -16,6 +16,115 @@
       "message": "Hi Camillo -- this is an initial RFC for introducing reference counting to CodeEntry objects in the V8 CPU profiler. The main intent here is to ensure that CodeEntries that are no longer alive on the heap or referenced in a profile are deallocated, saving memory and making long-lived profiling sessions viable.\n\nLet me know your thoughts on this approach -- and thanks a bunch!",
       "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe07b666_c31c65a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T07:59:29Z",
+      "side": 1,
+      "message": "first round of comments, going over the original bug tracker entry today for more context",
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f416102_896977c9",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T07:59:29Z",
+      "side": 1,
+      "message": "nit: these \"auto xxx\" assignments just got a bit more confusing since we no longer have the type on the right side:\n\na) rename storage_ to code_entries_, and/or\nb) use the explicit type CodeEntry instead of auto",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 8
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c42f31_4b7e6742",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T07:59:29Z",
+      "side": 1,
+      "message": "IMO you can drop these comments, these functions are short enough 😊",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32dcc48_090f9354",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T07:59:29Z",
+      "side": 1,
+      "message": "How about renaming this to code_entries everywhere, then also the following code is more clear:\n\n  auto entry ...-\u003ecode_entries()-\u003eCreate(...);",
+      "range": {
+        "startLine": 393,
+        "startChar": 20,
+        "endLine": 393,
+        "endChar": 27
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d951fe_b9e004e2",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T07:59:29Z",
+      "side": 1,
+      "message": "I think you can drop this comment as well. I really like the class-level comments though! (as for the rest, I\u0027m more worried about stale and thus misguiding comments than slight underdocumentation)",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 77
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
