@@ -91,6 +91,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc6068a6_0fb64b6f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:18:50Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8c1d246_ffdae1ca",
         "filename": "src/heap/factory.cc",
         "patchSetId": 5
@@ -102,6 +125,70 @@
       "writtenOn": "2021-06-11T13:29:39Z",
       "side": 1,
       "message": "I think we need to make use here of NotifyObjectLayoutChange before updating that object.",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "670d4321_6a12513f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:18:50Z",
+      "side": 1,
+      "message": "+1, changing size requires that the marker doesn\u0027t look at it anymore.",
+      "parentUuid": "c8c1d246_ffdae1ca",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0912831b_d155aa0b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:18:50Z",
+      "side": 1,
+      "message": "I think we also need to finish sweeping the page here. Similar to recent problems, a currently running concurrent sweeper may see a weird size and expect a filler in the unused tail.",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6b0659_204315b8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:18:50Z",
+      "side": 1,
+      "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 351,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 12
+      },
       "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -191,6 +278,24 @@
       "side": 1,
       "message": "Right that should be possible. We don\u0027t have this at the moment in the GC, I guess we can add this in a subsequent CL though. This flag isn\u0027t enabled by default right now anyways AFAICS.",
       "parentUuid": "431d88d7_6b510bd4",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bb9df3_c8142fb5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:18:50Z",
+      "side": 1,
+      "message": "(+1 to follow up as we need to figure out what the impact here actually is.)",
+      "parentUuid": "6d8fcacd_dfe2d040",
       "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
