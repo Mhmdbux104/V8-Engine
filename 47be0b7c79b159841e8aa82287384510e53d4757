@@ -63,6 +63,30 @@
       },
       "revId": "47be0b7c79b159841e8aa82287384510e53d4757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fbcb0f_5c66421b",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8392,
+      "author": {
+        "id": 1115939
+      },
+      "writtenOn": "2021-06-14T13:14:20Z",
+      "side": 1,
+      "message": "Yes. This is just a drive-by code simplification. The three bools are mutually exclusive.  As a reader of this code, at first I was confuse by why there were three separate variables. Therefore I feel it\u0027s a readability issue.",
+      "parentUuid": "969d90f7_5d68b886",
+      "range": {
+        "startLine": 8392,
+        "startChar": 9,
+        "endLine": 8392,
+        "endChar": 31
+      },
+      "revId": "47be0b7c79b159841e8aa82287384510e53d4757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
