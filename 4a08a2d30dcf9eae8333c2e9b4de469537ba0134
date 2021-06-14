@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fdbfdd_9e3eff82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-14T20:28:40Z",
+      "side": 1,
+      "message": "Awesome work, thanks!\n\nRegarding this being usable in Envoy, there are a few missing features compared to the GN-driven build that we currently use (https://github.com/envoyproxy/envoy/blob/main/bazel/external/wee8.genrule_cmd):\n1. Support for macOS and Windows (work in progress).\n2. Support for other CPU architecutres (aarch64, ppc64le, s390x).\n3. Support for sanitizers.\n\nThe first two should be relatively easy to add, since Bazel has builtin defines for them, which you already use for x86_64.\n\nThe last one is a bit more tricky. For integration with Envoy, I think it might \"just work\", since Envoy\u0027s Bazel \"asan\" config already defines \"ADDRESS_SANITIZER\" (same for other sanitizers), and there doesn\u0027t seem to be any conditional files included in builds, so \"MEMORY_TOOL_REPLACES_ALLOCATOR\" define might be the only thing that\u0027s missing in Envoy. As for builds with sanitizers in V8, you need to define your own configs in .bazelrc (e.g. https://github.com/envoyproxy/envoy/blob/cfc26054d31e2721d4d1c86411578a823b088b22/.bazelrc#L39-L71).",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9e3778_fc9eb568",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-14T20:28:40Z",
+      "side": 1,
+      "message": "If those libraries can be replaced by their non-bundled versions, then you should use the original versions:\n\n1) gtest has native support for Bazel, so it\u0027s easy:\n   - fetch googletest from GitHub using http_archive in the WORKSPACE.\n   - use \"@com_google_googletest//:gtest_prod\" in \"deps\".\n\n2) zlib doesn\u0027t have native Bazel support, so you can leave the existing \"third_party_zlib\" target, but then bind it in your WORSPACE to \"//external:zlib\", and use it in \"deps\", so that other workspaces that already import zlib can override it with their own version.",
+      "range": {
+        "startLine": 2320,
+        "startChar": 0,
+        "endLine": 2320,
+        "endChar": 8
+      },
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803323dc_f4692b7e",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-14T20:28:40Z",
+      "side": 1,
+      "message": "Could we add \"wee8\" library? It\u0027s critical for our use case, and it should be only a few extra lines.",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
