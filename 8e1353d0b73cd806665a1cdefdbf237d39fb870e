@@ -33,6 +33,23 @@
       "message": "Thanks again!",
       "revId": "8e1353d0b73cd806665a1cdefdbf237d39fb870e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06cfda6c_2cfd6c41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T16:13:10Z",
+      "side": 1,
+      "message": "Adding Hannes as top level owner!",
+      "revId": "8e1353d0b73cd806665a1cdefdbf237d39fb870e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
