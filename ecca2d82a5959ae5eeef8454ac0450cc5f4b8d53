@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b45223d_bccb7533",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T08:53:38Z",
+      "side": 1,
+      "message": "No, just in general - code factory does the dispatch between multiple builtin variants.",
+      "parentUuid": "ffc10922_2d15d7c5",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ef9e0de_49e4984a",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 3
@@ -118,6 +136,24 @@
       "side": 1,
       "message": "All of the other functions defined here use static, why wouldn\u0027t we use static here?\nWe use them in src/builtins/builtins-internal-gen.cc via ExternalReference::",
       "parentUuid": "3ef9e0de_49e4984a",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09a9d30_8165c023",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T08:53:38Z",
+      "side": 1,
+      "message": "We still have a few `static` remnants left over but since years the usual style in V8 is to prefer anon namespaces over `static` (https://chromium.googlesource.com/chromium/src/+/HEAD/styleguide/c++/c++.md#unnamed-namespaces).",
+      "parentUuid": "454aaec9_e25309a3",
       "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
