@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7280c2_5c60dc05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-14T06:22:54Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "47be0b7c79b159841e8aa82287384510e53d4757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2b29a2_36dcce32",
+        "filename": "include/v8.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8392,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-14T06:22:54Z",
+      "side": 1,
+      "message": "Why do we replace the 3 booleans with just 1? Are the tree use cases mutually exclusive?",
+      "range": {
+        "startLine": 8392,
+        "startChar": 9,
+        "endLine": 8392,
+        "endChar": 31
+      },
+      "revId": "47be0b7c79b159841e8aa82287384510e53d4757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
