@@ -16,6 +16,29 @@
       "message": "Fix some nits...",
       "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ec87f97_b2236e28",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T14:46:04Z",
+      "side": 1,
+      "message": "This should probably mention a feature bug that improves trimming of objects.",
+      "range": {
+        "startLine": 382,
+        "startChar": 10,
+        "endLine": 382,
+        "endChar": 21
+      },
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -290,6 +290,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78ea932_63a88268",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T14:46:04Z",
+      "side": 1,
+      "message": "Where? It mentions layout change which already has a call that is specific to the marker. \n\nIf we don\u0027t handle the sweeper separately right now this will crash in L390 where fillers are created.\n\nMaybe it\u0027s actually worth putting it there :)",
+      "parentUuid": "69f3f278_82616932",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6b0659_204315b8",
