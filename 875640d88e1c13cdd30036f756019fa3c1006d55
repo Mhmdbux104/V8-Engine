@@ -16,6 +16,97 @@
       "message": "Georg PTAL.\nFYI I had a copy of the compilation dependency on PS9 and I tried the CQ there which was green. I rebased on top of Michael\u0027s CL (since we have the same compilation dependency) but now I have a merge conflict with tip of tree (even though the branch is up to date with its parent). From the looks of it, it\u0027s a trivial (manual) rebase but I can\u0027t do it until Michael lands his CL.",
       "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d46a50_9f5f0fe4",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T09:40:26Z",
+      "side": 1,
+      "message": "nit: at even",
+      "range": {
+        "startLine": 610,
+        "startChar": 53,
+        "endLine": 610,
+        "endChar": 60
+      },
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f6464bc_68195354",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T09:40:26Z",
+      "side": 1,
+      "message": "|| broker()-\u003eis_concurrent_inlining",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9505f97a_1732b52e",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T09:40:26Z",
+      "side": 1,
+      "message": "nit: please update the comment (`own data property`)",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53b8b66_e105dc64",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T09:40:26Z",
+      "side": 1,
+      "message": "Why take the dep here?",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a3ef12_07721aa6",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T09:40:26Z",
+      "side": 1,
+      "message": "Is this the right comparison? Essentially we should check that \n\n DerivedHashTable::EntryToIndex(entry) +\n   Derived::kEntryValueIndex\n   \nis in-bounds the underlying fixed array.",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
