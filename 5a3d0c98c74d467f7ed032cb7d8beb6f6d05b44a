@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df36d201_9ae238b8",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:54:59Z",
+      "side": 1,
+      "message": "Indeed the q is whether to implicitly use this assumption more spots; personally I\u0027d prefer keeping it explicit if easily possible to leave more options for later. Or we could define a HeapObjectRef::kMapIsCached constant and STATIC_ASSERT on it in related spots.",
+      "parentUuid": "d7bcc3a8_66b16239",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "247c0732_2720bfe0",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 15
@@ -175,6 +193,23 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "I\u0027d prefer if the dependency is agnostic to that. Could you follow what we did for DependOnOwnConstantElement, which we call only when concurrent inlining is on?\n\nAlso, I think we should move the dependency-taking into GetOwnFastDataProperty, again analogous to GetOwnConstantElement. That way it\u0027s impossible to forget recording the dependency. Sorry if we discussed this before and I forgot. But seeing the code in the reducers, I think that change will be an improvement.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a106d4_d62c4849",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:54:59Z",
+      "side": 1,
+      "message": "Elsewhere we check is_concurrent_inlining; that\u0027s similar, but doesn\u0027t change throughout the lifetime of a compile job. Maybe makes sense to use it here too?",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
