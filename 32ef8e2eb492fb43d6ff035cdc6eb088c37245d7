@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "32ef8e2eb492fb43d6ff035cdc6eb088c37245d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3497ad81_3d9b9508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-14T12:27:46Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "32ef8e2eb492fb43d6ff035cdc6eb088c37245d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8e4bd5_66ccb0b4",
+        "filename": "test/cctest/wasm/test-run-wasm-exceptions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 676,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-14T12:27:46Z",
+      "side": 1,
+      "message": "This was changed to \"byte\" in https://crrev.com/c/2950262, in order to prepare enabling a clang warning IIUC. Can we keep this a byte?",
+      "revId": "32ef8e2eb492fb43d6ff035cdc6eb088c37245d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
