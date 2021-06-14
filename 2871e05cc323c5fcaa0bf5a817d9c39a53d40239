@@ -34,6 +34,24 @@
       "parentUuid": "33edc966_6771fc99",
       "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9176ed8_a1e78440",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-14T08:25:04Z",
+      "side": 1,
+      "message": "Actually, my version numbers may be off. This is what I mean: https://devblogs.microsoft.com/cppblog/two-phase-name-lookup-support-comes-to-msvc/",
+      "parentUuid": "aa32ada6_0f6fcddd",
+      "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
