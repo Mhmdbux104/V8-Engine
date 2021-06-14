@@ -16,6 +16,91 @@
       "message": "Jakob PTAL\nAndreas PTAL at src/wasm",
       "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc3e0b8_170bf686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:19:11Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c2517c9_23d11c0c",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:19:11Z",
+      "side": 1,
+      "message": "Not necessary here but for future changes: this kinda code is usually implemented in code-factory. There are a few exception, but imo those should all move into code-factory at some point (or vice versa).",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ef9e0de_49e4984a",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:19:11Z",
+      "side": 1,
+      "message": "nit: please use namespace {} instead of `static` for these functions.",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5367e0d1_da389557",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:19:11Z",
+      "side": 1,
+      "message": "nit here and below: `Immediate value(i.InputInt8(index));`",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2a353f_5e09941a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:19:11Z",
+      "side": 1,
+      "message": "here and below: `value`.",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
