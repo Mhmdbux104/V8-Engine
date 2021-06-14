@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd00902_6128663c",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T13:36:39Z",
+      "side": 1,
+      "message": "Right! Thanks. Done.",
+      "parentUuid": "2d606c0a_39cbde82",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc6068a6_0fb64b6f",
@@ -102,6 +120,30 @@
       "writtenOn": "2021-06-14T10:18:50Z",
       "side": 1,
       "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 296,
+        "startChar": 2,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e712fb2_77aa0d12",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T13:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc6068a6_0fb64b6f",
       "range": {
         "startLine": 296,
         "startChar": 2,
@@ -188,6 +230,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb676ad_089775a8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T13:36:39Z",
+      "side": 1,
+      "message": "Thanks Dominik. I\u0027ve added a TODO in the code. We can perhaps land this, since it is currently under a flag?",
+      "parentUuid": "c8c1d246_ffdae1ca",
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69f3f278_82616932",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T13:36:39Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "0912831b_d155aa0b",
+      "range": {
+        "startLine": 327,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 29
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6b0659_204315b8",
@@ -201,6 +285,30 @@
       "writtenOn": "2021-06-14T10:18:50Z",
       "side": 1,
       "message": "DCHECK_EQ",
+      "range": {
+        "startLine": 351,
+        "startChar": 6,
+        "endLine": 351,
+        "endChar": 12
+      },
+      "revId": "0133ff75ad8c0a5a6147fe21e8ed39b2818fcb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e796ee_a761fe61",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-14T13:36:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6b0659_204315b8",
       "range": {
         "startLine": 351,
         "startChar": 6,
