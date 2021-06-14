@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1372e479_ec829387",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:56:19Z",
+      "side": 1,
+      "message": "Will wait until bots are green to review, but in the meantime could you please list the changes here? For posterity but also for easier reviewing.",
+      "revId": "9b693acbb26380fe126e702cc11493d38b87e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
