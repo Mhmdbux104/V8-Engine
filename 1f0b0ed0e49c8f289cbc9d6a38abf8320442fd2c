@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "570788f5_77c04b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148154
+      },
+      "writtenOn": "2021-06-14T14:04:20Z",
+      "side": 1,
+      "message": "I am sorry to see this reverted. Michael, any plan to reland this?",
+      "revId": "1f0b0ed0e49c8f289cbc9d6a38abf8320442fd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
