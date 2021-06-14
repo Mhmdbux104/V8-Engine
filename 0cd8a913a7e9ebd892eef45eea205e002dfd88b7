@@ -34,6 +34,24 @@
       "parentUuid": "fe702711_be8f55c1",
       "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8efbb6_97c561ee",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-14T11:20:34Z",
+      "side": 1,
+      "message": "Hi Maciej, I feel that a reproducer would really help a lot here to debug and properly fix this issue. Best path forward is to open an issue with the reproducer against V8. Then this bug will be assigned to the right folks, thanks a lot!",
+      "parentUuid": "8913be14_e2a1cd5a",
+      "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
