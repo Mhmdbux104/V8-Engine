@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02fdc4a3_7c7890e8",
+        "filename": "src/builtins/profile-data-reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-14T10:42:57Z",
+      "side": 1,
+      "message": "I think the better way would then to reuse v8_enable_builtins_profiling we already have to create a define that then guards this area here.",
+      "parentUuid": "c032fbc2_1774fcd6",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82468251_59f9e0f2",
         "filename": "src/codegen/handler-table.cc",
         "patchSetId": 2
