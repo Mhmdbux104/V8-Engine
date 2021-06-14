@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1f48d9_081a96f4",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T10:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d46a50_9f5f0fe4",
+      "range": {
+        "startLine": 610,
+        "startChar": 53,
+        "endLine": 610,
+        "endChar": 60
+      },
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f6464bc_68195354",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-14T09:40:26Z",
       "side": 1,
       "message": "|| broker()-\u003eis_concurrent_inlining",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fb3514_8f8aa4c5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4034,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T10:26:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f6464bc_68195354",
       "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c1184be4_08ffbf8f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T10:26:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment.",
+      "parentUuid": "9505f97a_1732b52e",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b53b8b66_e105dc64",
         "filename": "src/compiler/serializer-for-background-compilation.cc",
         "patchSetId": 11
@@ -94,6 +154,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce777d4a_be965458",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3102,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T10:26:49Z",
+      "side": 1,
+      "message": "Ah you mean since we are serializing we shouldn\u0027t need to?",
+      "parentUuid": "b53b8b66_e105dc64",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "44a3ef12_07721aa6",
         "filename": "src/objects/dictionary-inl.h",
         "patchSetId": 11
@@ -105,6 +183,24 @@
       "writtenOn": "2021-06-14T09:40:26Z",
       "side": 1,
       "message": "Is this the right comparison? Essentially we should check that \n\n DerivedHashTable::EntryToIndex(entry) +\n   Derived::kEntryValueIndex\n   \nis in-bounds the underlying fixed array.",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4e3abb_307016d7",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T10:26:49Z",
+      "side": 1,
+      "message": "I think that\u0027s implied by the way we construct the object. I can make it explicit and query what you commented.",
+      "parentUuid": "44a3ef12_07721aa6",
       "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
