@@ -689,11 +689,12 @@ void Deserializer::RelocInfoVisitor::VisitOffHeapTarget(Code host,
   byte data = source().Get();
   CHECK_EQ(data, kOffHeapTarget);
 
-  Builtin builtin = Builtins::FromInt(source().GetInt());
+  int builtin_index = source().GetInt();
+  DCHECK(Builtins::IsBuiltinId(builtin_index));
 
   CHECK_NOT_NULL(isolate()->embedded_blob_code());
   EmbeddedData d = EmbeddedData::FromBlob(isolate());
-  Address address = d.InstructionStartOfBuiltin(builtin);
+  Address address = d.InstructionStartOfBuiltin(builtin_index);
   CHECK_NE(kNullAddress, address);
 
   // TODO(ishell): implement RelocInfo::set_target_off_heap_target()

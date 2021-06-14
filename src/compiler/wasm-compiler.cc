@@ -219,9 +219,9 @@ class WasmGraphAssembler : public GraphAssembler {
 #endif
   }
 
-  Node* GetBuiltinPointerTarget(Builtin builtin) {
+  Node* GetBuiltinPointerTarget(Builtin builtin_id) {
     static_assert(std::is_same<Smi, BuiltinPtr>(), "BuiltinPtr must be Smi");
-    return NumberConstant(static_cast<int>(builtin));
+    return NumberConstant(builtin_id);
   }
 
   // Sets {true_node} and {false_node} to their corresponding Branch outputs.
@@ -6073,11 +6073,11 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
   }
 
   Node* GetTargetForBuiltinCall(wasm::WasmCode::RuntimeStubId wasm_stub,
-                                Builtin builtin) {
+                                Builtin builtin_id) {
     return (stub_mode_ == StubCallMode::kCallWasmRuntimeStub)
                ? mcgraph()->RelocatableIntPtrConstant(wasm_stub,
                                                       RelocInfo::WASM_STUB_CALL)
-               : gasm_->GetBuiltinPointerTarget(builtin);
+               : gasm_->GetBuiltinPointerTarget(builtin_id);
   }
 
   Node* UndefinedValue() { return LOAD_ROOT(UndefinedValue, undefined_value); }

@@ -109,69 +109,74 @@ Callable CodeFactory::StoreOwnICInOptimizedCode(Isolate* isolate) {
 
 Callable CodeFactory::KeyedStoreIC_SloppyArguments(Isolate* isolate,
                                                    KeyedAccessStoreMode mode) {
-  Builtin builtin;
+  Builtin builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin = Builtin::kKeyedStoreIC_SloppyArguments_Standard;
+      builtin_index = Builtin::kKeyedStoreIC_SloppyArguments_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
-      builtin =
+      builtin_index =
           Builtin::kKeyedStoreIC_SloppyArguments_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
-      builtin = Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionIgnoreOOB;
+      builtin_index =
+          Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
-      builtin = Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionHandleCOW;
+      builtin_index =
+          Builtin::kKeyedStoreIC_SloppyArguments_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
   }
-  return isolate->builtins()->CallableFor(isolate, builtin);
+  return isolate->builtins()->CallableFor(isolate, builtin_index);
 }
 
 Callable CodeFactory::ElementsTransitionAndStore(Isolate* isolate,
                                                  KeyedAccessStoreMode mode) {
-  Builtin builtin;
+  Builtin builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin = Builtin::kElementsTransitionAndStore_Standard;
+      builtin_index = Builtin::kElementsTransitionAndStore_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
-      builtin = Builtin::kElementsTransitionAndStore_GrowNoTransitionHandleCOW;
+      builtin_index =
+          Builtin::kElementsTransitionAndStore_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
-      builtin = Builtin::kElementsTransitionAndStore_NoTransitionIgnoreOOB;
+      builtin_index =
+          Builtin::kElementsTransitionAndStore_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
-      builtin = Builtin::kElementsTransitionAndStore_NoTransitionHandleCOW;
+      builtin_index =
+          Builtin::kElementsTransitionAndStore_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
   }
-  return isolate->builtins()->CallableFor(isolate, builtin);
+  return isolate->builtins()->CallableFor(isolate, builtin_index);
 }
 
 Callable CodeFactory::StoreFastElementIC(Isolate* isolate,
                                          KeyedAccessStoreMode mode) {
-  Builtin builtin;
+  Builtin builtin_index;
   switch (mode) {
     case STANDARD_STORE:
-      builtin = Builtin::kStoreFastElementIC_Standard;
+      builtin_index = Builtin::kStoreFastElementIC_Standard;
       break;
     case STORE_AND_GROW_HANDLE_COW:
-      builtin = Builtin::kStoreFastElementIC_GrowNoTransitionHandleCOW;
+      builtin_index = Builtin::kStoreFastElementIC_GrowNoTransitionHandleCOW;
       break;
     case STORE_IGNORE_OUT_OF_BOUNDS:
-      builtin = Builtin::kStoreFastElementIC_NoTransitionIgnoreOOB;
+      builtin_index = Builtin::kStoreFastElementIC_NoTransitionIgnoreOOB;
       break;
     case STORE_HANDLE_COW:
-      builtin = Builtin::kStoreFastElementIC_NoTransitionHandleCOW;
+      builtin_index = Builtin::kStoreFastElementIC_NoTransitionHandleCOW;
       break;
     default:
       UNREACHABLE();
   }
-  return isolate->builtins()->CallableFor(isolate, builtin);
+  return isolate->builtins()->CallableFor(isolate, builtin_index);
 }
 
 // static

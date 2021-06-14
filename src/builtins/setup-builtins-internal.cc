@@ -31,7 +31,8 @@ BUILTIN_LIST_C(FORWARD_DECLARE)
 
 namespace {
 
-AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
+AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate,
+                                         int32_t builtin_index) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
   CHECK(!options.isolate_independent_code);
   CHECK(!options.use_pc_relative_calls_and_jumps);
@@ -57,7 +58,7 @@ AssemblerOptions BuiltinAssemblerOptions(Isolate* isolate, Builtin builtin) {
 using MacroAssemblerGenerator = void (*)(MacroAssembler*);
 using CodeAssemblerGenerator = void (*)(compiler::CodeAssemblerState*);
 
-Handle<Code> BuildPlaceholder(Isolate* isolate, Builtin builtin) {
+Handle<Code> BuildPlaceholder(Isolate* isolate, int32_t builtin_index) {
   HandleScope scope(isolate);
   constexpr int kBufferSize = 1 * KB;
   byte buffer[kBufferSize];
@@ -75,12 +76,12 @@ Handle<Code> BuildPlaceholder(Isolate* isolate, Builtin builtin) {
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
                           .set_self_reference(masm.CodeObject())
-                          .set_builtin(builtin)
+                          .set_builtin_index(builtin_index)
                           .Build();
   return scope.CloseAndEscape(code);
 }
 
-Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
+Code BuildWithMacroAssembler(Isolate* isolate, int32_t builtin_index,
                              MacroAssemblerGenerator generator,
                              const char* s_name) {
   HandleScope scope(isolate);
@@ -90,10 +91,10 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
   constexpr int kBufferSize = 32 * KB;
   byte buffer[kBufferSize];
 
-  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin),
+  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin_index),
                       CodeObjectRequired::kYes,
                       ExternalAssemblerBuffer(buffer, kBufferSize));
-  masm.set_builtin(builtin);
+  masm.set_builtin_index(builtin_index);
   DCHECK(!masm.has_frame());
   masm.CodeEntry();
   generator(&masm);
@@ -104,7 +105,7 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
   DCHECK_EQ(Builtins::KindOf(Builtin::kJSEntry), Builtins::ASM);
   DCHECK_EQ(Builtins::KindOf(Builtin::kJSConstructEntry), Builtins::ASM);
   DCHECK_EQ(Builtins::KindOf(Builtin::kJSRunMicrotasksEntry), Builtins::ASM);
-  if (Builtins::IsJSEntryVariant(builtin)) {
+  if (Builtins::IsJSEntryVariant(builtin_index)) {
     handler_table_offset = HandlerTable::EmitReturnTableStart(&masm);
     HandlerTable::EmitReturnEntry(
         &masm, 0, isolate->builtins()->js_entry_handler_offset());
@@ -116,39 +117,39 @@ Code BuildWithMacroAssembler(Isolate* isolate, Builtin builtin,
 
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
                           .set_self_reference(masm.CodeObject())
-                          .set_builtin(builtin)
+                          .set_builtin_index(builtin_index)
                           .Build();
 #if defined(V8_OS_WIN64)
-  isolate->SetBuiltinUnwindData(builtin, masm.GetUnwindInfo());
+  isolate->SetBuiltinUnwindData(builtin_index, masm.GetUnwindInfo());
 #endif  // V8_OS_WIN64
   return *code;
 }
 
-Code BuildAdaptor(Isolate* isolate, Builtin builtin, Address builtin_address,
-                  const char* name) {
+Code BuildAdaptor(Isolate* isolate, int32_t builtin_index,
+                  Address builtin_address, const char* name) {
   HandleScope scope(isolate);
   // Canonicalize handles, so that we can share constant pool entries pointing
   // to code targets without dereferencing their handles.
   CanonicalHandleScope canonical(isolate);
   constexpr int kBufferSize = 32 * KB;
   byte buffer[kBufferSize];
-  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin),
+  MacroAssembler masm(isolate, BuiltinAssemblerOptions(isolate, builtin_index),
                       CodeObjectRequired::kYes,
                       ExternalAssemblerBuffer(buffer, kBufferSize));
-  masm.set_builtin(builtin);
+  masm.set_builtin_index(builtin_index);
   DCHECK(!masm.has_frame());
   Builtins::Generate_Adaptor(&masm, builtin_address);
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
   Handle<Code> code = Factory::CodeBuilder(isolate, desc, CodeKind::BUILTIN)
                           .set_self_reference(masm.CodeObject())
-                          .set_builtin(builtin)
+                          .set_builtin_index(builtin_index)
                           .Build();
   return *code;
 }
 
 // Builder for builtins implemented in TurboFan with JS linkage.
-Code BuildWithCodeStubAssemblerJS(Isolate* isolate, Builtin builtin,
+Code BuildWithCodeStubAssemblerJS(Isolate* isolate, int32_t builtin_index,
                                   CodeAssemblerGenerator generator, int argc,
                                   const char* name) {
   HandleScope scope(isolate);
@@ -161,16 +162,16 @@ Code BuildWithCodeStubAssemblerJS(Isolate* isolate, Builtin builtin,
       (argc == kDontAdaptArgumentsSentinel) ? 0 : argc + 1;
   compiler::CodeAssemblerState state(
       isolate, &zone, argc_with_recv, CodeKind::BUILTIN, name,
-      PoisoningMitigationLevel::kDontPoison, builtin);
+      PoisoningMitigationLevel::kDontPoison, builtin_index);
   generator(&state);
   Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin),
+      &state, BuiltinAssemblerOptions(isolate, builtin_index),
       ProfileDataFromFile::TryRead(name));
   return *code;
 }
 
 // Builder for builtins implemented in TurboFan with CallStub linkage.
-Code BuildWithCodeStubAssemblerCS(Isolate* isolate, Builtin builtin,
+Code BuildWithCodeStubAssemblerCS(Isolate* isolate, int32_t builtin_index,
                                   CodeAssemblerGenerator generator,
                                   CallDescriptors::Key interface_descriptor,
                                   const char* name) {
@@ -186,10 +187,10 @@ Code BuildWithCodeStubAssemblerCS(Isolate* isolate, Builtin builtin,
   DCHECK_LE(0, descriptor.GetRegisterParameterCount());
   compiler::CodeAssemblerState state(
       isolate, &zone, descriptor, CodeKind::BUILTIN, name,
-      PoisoningMitigationLevel::kDontPoison, builtin);
+      PoisoningMitigationLevel::kDontPoison, builtin_index);
   generator(&state);
   Handle<Code> code = compiler::CodeAssembler::GenerateCode(
-      &state, BuiltinAssemblerOptions(isolate, builtin),
+      &state, BuiltinAssemblerOptions(isolate, builtin_index),
       ProfileDataFromFile::TryRead(name));
   return *code;
 }
@@ -197,10 +198,10 @@ Code BuildWithCodeStubAssemblerCS(Isolate* isolate, Builtin builtin,
 }  // anonymous namespace
 
 // static
-void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, Builtin builtin,
+void SetupIsolateDelegate::AddBuiltin(Builtins* builtins, int index,
                                       Code code) {
-  DCHECK_EQ(builtin, code.builtin_id());
-  builtins->set_code(builtin, code);
+  DCHECK_EQ(index, code.builtin_index());
+  builtins->set_builtin(index, code);
 }
 
 // static
@@ -210,10 +211,9 @@ void SetupIsolateDelegate::PopulateWithPlaceholders(Isolate* isolate) {
   // support circular references between builtins.
   Builtins* builtins = isolate->builtins();
   HandleScope scope(isolate);
-  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
-       ++builtin) {
-    Handle<Code> placeholder = BuildPlaceholder(isolate, builtin);
-    AddBuiltin(builtins, builtin, *placeholder);
+  for (int i = 0; i < Builtins::kBuiltinCount; i++) {
+    Handle<Code> placeholder = BuildPlaceholder(isolate, i);
+    AddBuiltin(builtins, i, *placeholder);
   }
 }
 
@@ -228,18 +228,17 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
       RelocInfo::ModeMask(RelocInfo::FULL_EMBEDDED_OBJECT) |
       RelocInfo::ModeMask(RelocInfo::COMPRESSED_EMBEDDED_OBJECT) |
       RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
-  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
-       ++builtin) {
-    Code code = builtins->code(builtin);
+  for (int i = 0; i < Builtins::kBuiltinCount; i++) {
+    Code code = builtins->builtin(i);
     bool flush_icache = false;
     for (RelocIterator it(code, kRelocMask); !it.done(); it.next()) {
       RelocInfo* rinfo = it.rinfo();
       if (RelocInfo::IsCodeTargetMode(rinfo->rmode())) {
         Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
         DCHECK_IMPLIES(RelocInfo::IsRelativeCodeTarget(rinfo->rmode()),
-                       Builtins::IsIsolateIndependent(target.builtin_id()));
+                       Builtins::IsIsolateIndependent(target.builtin_index()));
         if (!target.is_builtin()) continue;
-        Code new_target = builtins->code(target.builtin_id());
+        Code new_target = builtins->builtin(target.builtin_index());
         rinfo->set_target_address(new_target.raw_instruction_start(),
                                   UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
       } else {
@@ -248,7 +247,7 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
         if (!object.IsCode()) continue;
         Code target = Code::cast(object);
         if (!target.is_builtin()) continue;
-        Code new_target = builtins->code(target.builtin_id());
+        Code new_target = builtins->builtin(target.builtin_index());
         rinfo->set_target_object(isolate->heap(), new_target,
                                  UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
       }
@@ -263,13 +262,13 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
 
 namespace {
 
-Code GenerateBytecodeHandler(Isolate* isolate, Builtin builtin,
+Code GenerateBytecodeHandler(Isolate* isolate, int builtin_index,
                              interpreter::OperandScale operand_scale,
                              interpreter::Bytecode bytecode) {
   DCHECK(interpreter::Bytecodes::BytecodeHasHandler(bytecode, operand_scale));
   Handle<Code> code = interpreter::GenerateBytecodeHandler(
-      isolate, Builtins::name(builtin), bytecode, operand_scale, builtin,
-      BuiltinAssemblerOptions(isolate, builtin));
+      isolate, Builtins::name(builtin_index), bytecode, operand_scale,
+      builtin_index, BuiltinAssemblerOptions(isolate, builtin_index));
   return *code;
 }
 
@@ -287,53 +286,40 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 
   int index = 0;
   Code code;
-#define BUILD_CPP(Name)                                      \
-  code = BuildAdaptor(isolate, Builtin::k##Name,             \
-                      FUNCTION_ADDR(Builtin_##Name), #Name); \
-  AddBuiltin(builtins, Builtin::k##Name, code);              \
-  index++;
-
-#define BUILD_TFJ(Name, Argc, ...)                                         \
-  code = BuildWithCodeStubAssemblerJS(                                     \
-      isolate, Builtin::k##Name, &Builtins::Generate_##Name, Argc, #Name); \
-  AddBuiltin(builtins, Builtin::k##Name, code);                            \
-  index++;
-
+#define BUILD_CPP(Name)                                                      \
+  code = BuildAdaptor(isolate, index, FUNCTION_ADDR(Builtin_##Name), #Name); \
+  AddBuiltin(builtins, index++, code);
+#define BUILD_TFJ(Name, Argc, ...)                              \
+  code = BuildWithCodeStubAssemblerJS(                          \
+      isolate, index, &Builtins::Generate_##Name, Argc, #Name); \
+  AddBuiltin(builtins, index++, code);
 #define BUILD_TFC(Name, InterfaceDescriptor)                      \
   /* Return size is from the provided CallInterfaceDescriptor. */ \
   code = BuildWithCodeStubAssemblerCS(                            \
-      isolate, Builtin::k##Name, &Builtins::Generate_##Name,      \
+      isolate, index, &Builtins::Generate_##Name,                 \
       CallDescriptors::InterfaceDescriptor, #Name);               \
-  AddBuiltin(builtins, Builtin::k##Name, code);                   \
-  index++;
-
-#define BUILD_TFS(Name, ...)                                            \
-  /* Return size for generic TF builtins (stub linkage) is always 1. */ \
-  code = BuildWithCodeStubAssemblerCS(isolate, Builtin::k##Name,        \
-                                      &Builtins::Generate_##Name,       \
-                                      CallDescriptors::Name, #Name);    \
-  AddBuiltin(builtins, Builtin::k##Name, code);                         \
-  index++;
-
-#define BUILD_TFH(Name, InterfaceDescriptor)                 \
-  /* Return size for IC builtins/handlers is always 1. */    \
-  code = BuildWithCodeStubAssemblerCS(                       \
-      isolate, Builtin::k##Name, &Builtins::Generate_##Name, \
-      CallDescriptors::InterfaceDescriptor, #Name);          \
-  AddBuiltin(builtins, Builtin::k##Name, code);              \
-  index++;
+  AddBuiltin(builtins, index++, code);
+#define BUILD_TFS(Name, ...)                                                   \
+  /* Return size for generic TF builtins (stub linkage) is always 1. */        \
+  code =                                                                       \
+      BuildWithCodeStubAssemblerCS(isolate, index, &Builtins::Generate_##Name, \
+                                   CallDescriptors::Name, #Name);              \
+  AddBuiltin(builtins, index++, code);
+#define BUILD_TFH(Name, InterfaceDescriptor)              \
+  /* Return size for IC builtins/handlers is always 1. */ \
+  code = BuildWithCodeStubAssemblerCS(                    \
+      isolate, index, &Builtins::Generate_##Name,         \
+      CallDescriptors::InterfaceDescriptor, #Name);       \
+  AddBuiltin(builtins, index++, code);
 
 #define BUILD_BCH(Name, OperandScale, Bytecode)                           \
-  code = GenerateBytecodeHandler(isolate, Builtin::k##Name, OperandScale, \
-                                 Bytecode);                               \
-  AddBuiltin(builtins, Builtin::k##Name, code);                           \
-  index++;
+  code = GenerateBytecodeHandler(isolate, index, OperandScale, Bytecode); \
+  AddBuiltin(builtins, index++, code);
 
-#define BUILD_ASM(Name, InterfaceDescriptor)                        \
-  code = BuildWithMacroAssembler(isolate, Builtin::k##Name,         \
-                                 Builtins::Generate_##Name, #Name); \
-  AddBuiltin(builtins, Builtin::k##Name, code);                     \
-  index++;
+#define BUILD_ASM(Name, InterfaceDescriptor)                                \
+  code = BuildWithMacroAssembler(isolate, index, Builtins::Generate_##Name, \
+                                 #Name);                                    \
+  AddBuiltin(builtins, index++, code);
 
   BUILTIN_LIST(BUILD_CPP, BUILD_TFJ, BUILD_TFC, BUILD_TFS, BUILD_TFH, BUILD_BCH,
                BUILD_ASM);
@@ -350,13 +336,13 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   ReplacePlaceholders(isolate);
 
 #define SET_PROMISE_REJECTION_PREDICTION(Name) \
-  builtins->code(Builtin::k##Name).set_is_promise_rejection(true);
+  builtins->builtin(Builtin::k##Name).set_is_promise_rejection(true);
 
   BUILTIN_PROMISE_REJECTION_PREDICTION_LIST(SET_PROMISE_REJECTION_PREDICTION)
 #undef SET_PROMISE_REJECTION_PREDICTION
 
 #define SET_EXCEPTION_CAUGHT_PREDICTION(Name) \
-  builtins->code(Builtin::k##Name).set_is_exception_caught(true);
+  builtins->builtin(Builtin::k##Name).set_is_exception_caught(true);
 
   BUILTIN_EXCEPTION_CAUGHT_PREDICTION_LIST(SET_EXCEPTION_CAUGHT_PREDICTION)
 #undef SET_EXCEPTION_CAUGHT_PREDICTION

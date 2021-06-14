@@ -84,8 +84,7 @@ void Interpreter::InitDispatchCounters() {
 
 namespace {
 
-Builtin BuiltinIndexFromBytecode(Bytecode bytecode,
-                                 OperandScale operand_scale) {
+int BuiltinIndexFromBytecode(Bytecode bytecode, OperandScale operand_scale) {
   int index = static_cast<int>(bytecode);
   if (operand_scale == OperandScale::kSingle) {
     if (Bytecodes::IsShortStar(bytecode)) {
@@ -107,16 +106,16 @@ Builtin BuiltinIndexFromBytecode(Bytecode bytecode,
       }
     }
   }
-  return Builtins::FromInt(static_cast<int>(Builtin::kFirstBytecodeHandler) +
-                           index);
+  return Builtin::kFirstBytecodeHandler + index;
 }
 
 }  // namespace
 
 Code Interpreter::GetBytecodeHandler(Bytecode bytecode,
                                      OperandScale operand_scale) {
-  Builtin builtin = BuiltinIndexFromBytecode(bytecode, operand_scale);
-  return isolate_->builtins()->code(builtin);
+  int builtin_index = BuiltinIndexFromBytecode(bytecode, operand_scale);
+  Builtins* builtins = isolate_->builtins();
+  return builtins->builtin(builtin_index);
 }
 
 void Interpreter::SetBytecodeHandler(Bytecode bytecode,
@@ -348,11 +347,11 @@ void Interpreter::Initialize() {
 
   // Initialize the dispatch table.
   ForEachBytecode([=](Bytecode bytecode, OperandScale operand_scale) {
-    Builtin builtin = BuiltinIndexFromBytecode(bytecode, operand_scale);
-    Code handler = builtins->code(builtin);
+    int builtin_id = BuiltinIndexFromBytecode(bytecode, operand_scale);
+    Code handler = builtins->builtin(builtin_id);
     if (Bytecodes::BytecodeHasHandler(bytecode, operand_scale)) {
 #ifdef DEBUG
-      std::string builtin_name(Builtins::name(builtin));
+      std::string builtin_name(Builtins::name(builtin_id));
       std::string expected_name =
           (Bytecodes::IsShortStar(bytecode)
                ? "ShortStar"
@@ -373,7 +372,7 @@ bool Interpreter::IsDispatchTableInitialized() const {
 
 const char* Interpreter::LookupNameOfBytecodeHandler(const Code code) {
   if (code.kind() == CodeKind::BYTECODE_HANDLER) {
-    return Builtins::name(code.builtin_id());
+    return Builtins::name(code.builtin_index());
   }
   return nullptr;
 }

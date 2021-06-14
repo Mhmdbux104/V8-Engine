@@ -44,10 +44,10 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
 
 #if defined(V8_OS_WIN64)
   void SetBuiltinUnwindData(
-      Builtin builtin,
+      int builtin_index,
       const win64_unwindinfo::BuiltinUnwindInfo& unwinding_info) override {
-    DCHECK_LT(static_cast<int>(builtin), Builtins::kBuiltinCount);
-    unwind_infos_[static_cast<int>(builtin)] = unwinding_info;
+    DCHECK_LT(builtin_index, Builtins::kBuiltinCount);
+    unwind_infos_[builtin_index] = unwinding_info;
   }
 #endif  // V8_OS_WIN64
 
@@ -151,7 +151,7 @@ class EmbeddedFileWriter : public EmbeddedFileWriterInterface {
   }
 
   void WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
-                    const i::EmbeddedData* blob, const Builtin builtin) const;
+                    const i::EmbeddedData* blob, const int builtin_id) const;
 
   void WriteBuiltinLabels(PlatformEmbeddedFileWriterBase* w,
                           std::string name) const;

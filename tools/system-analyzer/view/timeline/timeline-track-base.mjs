@@ -322,6 +322,7 @@ export class TimelineTrackBase extends V8CustomElement {
     const chunk = this._getChunkForEvent(event)
     if (!chunk) return;
     event.stopImmediatePropagation();
+    console.log(time, chunk.start, chunk.end);
     this.dispatchEvent(new SelectTimeEvent(chunk.start, chunk.end));
     return false;
   }
@@ -345,7 +346,7 @@ export class TimelineTrackBase extends V8CustomElement {
   }
 
   _getEntryForEvent(event) {
-    const chunk = this._getChunkForEvent(event);
+    const chunk = this._getChunkForEvent(event)
     if (chunk?.isEmpty() ?? true) return false;
     const relativeIndex = Math.round(
         (kTimelineHeight - event.layerY) / chunk.height * (chunk.size() - 1));

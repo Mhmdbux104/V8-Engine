@@ -959,16 +959,18 @@ DebugInfo::SideEffectState DebugEvaluate::FunctionGetSideEffectState(
                                    : DebugInfo::kHasNoSideEffect;
   } else if (info->IsApiFunction()) {
     if (info->GetCode().is_builtin()) {
-      return info->GetCode().builtin_id() == Builtin::kHandleApiCall
+      return info->GetCode().builtin_index() == Builtin::kHandleApiCall
                  ? DebugInfo::kHasNoSideEffect
                  : DebugInfo::kHasSideEffects;
     }
   } else {
     // Check built-ins against allowlist.
-    Builtin builtin =
+    int builtin_index =
         info->HasBuiltinId() ? info->builtin_id() : Builtin::kNoBuiltinId;
-    if (!Builtins::IsBuiltinId(builtin)) return DebugInfo::kHasSideEffects;
-    DebugInfo::SideEffectState state = BuiltinGetSideEffectState(builtin);
+    if (!Builtins::IsBuiltinId(builtin_index))
+      return DebugInfo::kHasSideEffects;
+    DebugInfo::SideEffectState state =
+        BuiltinGetSideEffectState(static_cast<Builtin>(builtin_index));
     return state;
   }
 
@@ -1102,10 +1104,11 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
   // TODO(yangguo): also check runtime calls.
   bool failed = false;
   bool sanity_check = false;
-  for (Builtin caller = Builtins::kFirst; caller <= Builtins::kLast; ++caller) {
+  for (int i = 0; i < Builtins::kBuiltinCount; i++) {
+    Builtin caller = static_cast<Builtin>(i);
     DebugInfo::SideEffectState state = BuiltinGetSideEffectState(caller);
     if (state != DebugInfo::kHasNoSideEffect) continue;
-    Code code = isolate->builtins()->code(caller);
+    Code code = isolate->builtins()->builtin(caller);
     int mode = RelocInfo::ModeMask(RelocInfo::CODE_TARGET) |
                RelocInfo::ModeMask(RelocInfo::RELATIVE_CODE_TARGET);
 
@@ -1115,7 +1118,7 @@ void DebugEvaluate::VerifyTransitiveBuiltins(Isolate* isolate) {
       Code callee_code = isolate->heap()->GcSafeFindCodeForInnerPointer(
           rinfo->target_address());
       if (!callee_code.is_builtin()) continue;
-      Builtin callee = static_cast<Builtin>(callee_code.builtin_id());
+      Builtin callee = static_cast<Builtin>(callee_code.builtin_index());
       if (BuiltinGetSideEffectState(callee) == DebugInfo::kHasNoSideEffect) {
         continue;
       }

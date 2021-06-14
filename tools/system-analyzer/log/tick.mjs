@@ -19,7 +19,8 @@ export class TickLogEntry extends LogEntry {
     const topOfStack = processedStack[0];
     if (typeof topOfStack === 'number') {
       // TODO(cbruni): Handle VmStack and native ticks better.
-      return 'Other';
+      // return Profile.vmStateString(vmState);
+      return 'Other'
     }
     if (vmState != Profile.VMState.JS) {
       topOfStack.vmState = vmState;
