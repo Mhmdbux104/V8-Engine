@@ -70,6 +70,24 @@
       "parentUuid": "ea8efbb6_97c561ee",
       "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "657f8f67_ffe11b23",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3977,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-14T12:00:59Z",
+      "side": 1,
+      "message": "Hard to say, it could indeed be the case that the assertion is simply too strict here.",
+      "parentUuid": "01b670f2_193e15c6",
+      "revId": "0cd8a913a7e9ebd892eef45eea205e002dfd88b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
