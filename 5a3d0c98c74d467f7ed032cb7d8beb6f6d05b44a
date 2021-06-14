@@ -108,6 +108,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "43744010_cffb1233",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Perhaps, removed it as unnecessary.",
+      "parentUuid": "247c0732_2720bfe0",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "56caa859_84851419",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 15
@@ -140,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898411e3_d0d352e7",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "739afd5f_88fd1c9b",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9e41470_bac36303",
@@ -153,6 +189,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "Please protect this with DisallowGarbageCollection.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f956a160_a1f616f4",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9e41470_bac36303",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c73501_88854772",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f7d412_4358fb32",
+      "range": {
+        "startLine": 274,
+        "startChar": 16,
+        "endLine": 274,
+        "endChar": 21
+      },
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "622d66e5_4a770c69",
@@ -197,6 +275,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a92a00_9f0cbb4f",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622d66e5_4a770c69",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb16e691_4d5eafb6",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622d66e5_4a770c69",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77a106d4_d62c4849",
@@ -210,6 +324,24 @@
       "writtenOn": "2021-06-14T06:54:59Z",
       "side": 1,
       "message": "Elsewhere we check is_concurrent_inlining; that\u0027s similar, but doesn\u0027t change throughout the lifetime of a compile job. Maybe makes sense to use it here too?",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2c50ed_2b8511ca",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a106d4_d62c4849",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -244,6 +376,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dda2c8c_79e77d8a",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Nope, removed.",
+      "parentUuid": "cdf48bea_8a21115a",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -348,6 +498,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "Can it happen that the {representation} variable is not Double but the actual representation when we read the value is Double? In that case we would forget to allocate a new HeapNumber.\n\nI suppose that\u0027s okay because whenever we use GetOwnFastDataProperty we also take a representation dependency? Perhaps that should be mentioned in a comment on GetOwnFastDataProperty (unfortunately we have no way of checking it).",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "152f3721_d29284b1",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Yes, I believe the mismatch would be detected by the representation dependency. I\u0027ll add a comment in heap-refs.h at the declaration of GetOwnFastDataProperty().",
+      "parentUuid": "8f8941e5_0f743a56",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -459,6 +627,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "Instead of TryMakeRef + CHECK please use MakeRef. But I\u0027m also wondering if  local allocations always pass the predicate.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17172cd2_72e5625d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-14T11:56:44Z",
+      "side": 1,
+      "message": "Yes, they do, per conversation with Dominick.",
+      "parentUuid": "cdf3aab4_162b18e5",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
