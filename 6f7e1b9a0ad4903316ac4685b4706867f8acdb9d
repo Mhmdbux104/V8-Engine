@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9034441b_6a00dda2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:05:55Z",
+      "side": 1,
+      "message": "Please extend this explanation with *why* that\u0027s not necessary.",
+      "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "82639af7_19f27500",
@@ -18,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ef84e2_81894f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:05:55Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ceeefbde_80531163",
@@ -31,6 +65,41 @@
       "writtenOn": "2021-06-11T11:23:51Z",
       "side": 1,
       "message": "Note that before my change we don\u0027t reset constness when we see uninitialized in the Double case. This looks like a bug to me.",
+      "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "402300d8_f9ed7dac",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:05:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ceeefbde_80531163",
+      "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d67caa_33607164",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1743,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-14T06:05:55Z",
+      "side": 1,
+      "message": "Please leave a comment here why it\u0027s okay to store a non-smi value in a smi-representation field. My understanding is \u0027because the value is immediately overwritten and never used\u0027.",
       "revId": "6f7e1b9a0ad4903316ac4685b4706867f8acdb9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
