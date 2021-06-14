@@ -308,5 +308,20 @@ int Assembler::WriteCodeComments() {
   return size;
 }
 
+void Assembler::CodeComment::RecordComment(bool open, std::string comment) {
+#ifdef V8_CODE_COMMENTS
+  if (open) {
+    comment = "[ " + comment;
+    comment.insert(0, assembler_->comment_depth_ * 2, ' ');
+    assembler_->comment_depth_++;
+  } else {
+    assembler_->comment_depth_--;
+    comment.insert(0, assembler_->comment_depth_ * 2, ' ');
+    DCHECK_LE(0, assembler_->comment_depth_);
+  }
+  assembler_->RecordComment(comment);
+#endif
+}
+
 }  // namespace internal
 }  // namespace v8
