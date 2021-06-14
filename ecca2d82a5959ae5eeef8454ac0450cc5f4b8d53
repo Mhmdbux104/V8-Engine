@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ed26ba_521414fa",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T08:57:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ffc10922_2d15d7c5",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ef9e0de_49e4984a",
@@ -158,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00ab0ae_ee290bf3",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1170,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T08:57:27Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "b09a9d30_8165c023",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5367e0d1_da389557",
@@ -175,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7903c7_65cdb655",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2139,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T08:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5367e0d1_da389557",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2a353f_5e09941a",
@@ -188,6 +242,24 @@
       "writtenOn": "2021-06-14T06:19:11Z",
       "side": 1,
       "message": "here and below: `value`.",
+      "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8031bc6c_b04eb4a3",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2145,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T08:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2a353f_5e09941a",
       "revId": "ecca2d82a5959ae5eeef8454ac0450cc5f4b8d53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
