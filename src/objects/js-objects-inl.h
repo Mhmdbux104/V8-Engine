@@ -145,6 +145,8 @@ bool JSObject::PrototypeHasNoElements(Isolate* isolate, JSObject object) {
 }
 
 ACCESSORS(JSReceiver, raw_properties_or_hash, Object, kPropertiesOrHashOffset)
+RELEASE_ACQUIRE_ACCESSORS(JSReceiver, raw_properties_or_hash, Object,
+                          kPropertiesOrHashOffset)
 
 void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
   JSObject::ValidateElements(*object);
@@ -342,10 +344,10 @@ Object JSObject::RawFastPropertyAt(PtrComprCageBase cage_base,
   }
 }
 
-Object JSObject::RawFastPropertyAt(FieldIndex index, RelaxedLoadTag tag) const {
+Object JSObject::RawFastPropertyAt(FieldIndex index, AcquireLoadTag tag) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   CHECK(index.is_inobject());
-  return TaggedField<Object>::Relaxed_Load(cage_base, *this, index.offset());
+  return TaggedField<Object>::Acquire_Load(cage_base, *this, index.offset());
 }
 
 void JSObject::RawFastInobjectPropertyAtPut(FieldIndex index, Object value,
@@ -671,6 +673,16 @@ DEF_GETTER(JSReceiver, property_dictionary_swiss, SwissNameDictionary) {
 // TODO(gsathya): Pass isolate directly to this function and access
 // the heap from this.
 DEF_GETTER(JSReceiver, property_array, PropertyArray) {
+  DCHECK(HasFastProperties(cage_base));
+  Object prop = raw_properties_or_hash(cage_base);
+  if (prop.IsSmi() || prop == GetReadOnlyRoots(cage_base).empty_fixed_array()) {
+    return GetReadOnlyRoots(cage_base).empty_property_array();
+  }
+  return PropertyArray::cast(prop);
+}
+
+PropertyArray JSReceiver::property_array(AcquireLoadTag tag) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   DCHECK(HasFastProperties(cage_base));
   Object prop = raw_properties_or_hash(cage_base);
   if (prop.IsSmi() || prop == GetReadOnlyRoots(cage_base).empty_fixed_array()) {

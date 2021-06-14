@@ -340,8 +340,13 @@ class JSObjectRef : public JSReceiverRef {
 
   // Return the value of the property identified by the field {index}
   // if {index} is known to be an own data property of the object.
+  // Note that because of concurrency, {field_representation} may be out
+  // of date. The returned value must be protected by a compilation dependency
+  // on that representation (via
+  // CompilationDependencies::FieldRepresentationDependencyOffTheRecord()).
   base::Optional<ObjectRef> GetOwnFastDataProperty(
       Representation field_representation, FieldIndex index,
+      CompilationDependencies* dependencies = nullptr,
       SerializationPolicy policy =
           SerializationPolicy::kAssumeSerialized) const;
 

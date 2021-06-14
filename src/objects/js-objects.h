@@ -44,6 +44,8 @@ class JSReceiver : public HeapObject {
   // map.
   DECL_GETTER(property_array, PropertyArray)
 
+  inline PropertyArray property_array(AcquireLoadTag tag) const;
+
   // Gets slow properties for non-global objects (if
   // v8_enable_swiss_name_dictionary is not set).
   DECL_GETTER(property_dictionary, NameDictionary)
@@ -75,6 +77,7 @@ class JSReceiver : public HeapObject {
   // This is used only in the deoptimizer and heap. Please use the
   // above typed getters and setters to access the properties.
   DECL_ACCESSORS(raw_properties_or_hash, Object)
+  DECL_RELEASE_ACQUIRE_ACCESSORS(raw_properties_or_hash, Object)
 
   inline void initialize_properties(Isolate* isolate);
 
@@ -651,9 +654,10 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   inline Object RawFastPropertyAt(FieldIndex index) const;
   inline Object RawFastPropertyAt(PtrComprCageBase cage_base,
                                   FieldIndex index) const;
-  // A specialized version of the above for use by TurboFan. Only supports
+
+  // Specialized version of the above for use by TurboFan. Only supports
   // in-object properties.
-  inline Object RawFastPropertyAt(FieldIndex index, RelaxedLoadTag) const;
+  inline Object RawFastPropertyAt(FieldIndex index, AcquireLoadTag) const;
 
   inline void FastPropertyAtPut(FieldIndex index, Object value,
                                 WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
