@@ -76,7 +76,7 @@ Handle<TranslationArray> TranslationArrayBuilder::ToTranslationArray(
     Factory* factory) {
   if (V8_UNLIKELY(FLAG_turbo_compress_translation_arrays)) {
     const int input_size = SizeInBytes();
-    uLongf compressed_data_size = compressBound(input_size);
+    uLongf compressed_data_size = input_size; //compressBound(input_size);
 
     ZoneVector<byte> compressed_data(compressed_data_size, zone());
 

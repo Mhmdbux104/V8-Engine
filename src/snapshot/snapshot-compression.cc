@@ -30,7 +30,7 @@ SnapshotData SnapshotCompression::Compress(
   uint32_t payload_length =
       static_cast<uint32_t>(uncompressed_data->RawData().size());
 
-  uLongf compressed_data_size = compressBound(input_size);
+  uLongf compressed_data_size = input_size;// compressBound(input_size);
 
   // Allocating >= the final amount we will need.
   snapshot_data.AllocateData(
