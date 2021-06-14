@@ -99,6 +99,15 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   static constexpr int kStackPageSize = 4 * KB;
 #endif
 
+  V8_INLINE std::string CommentForOffHeapTrampoline(const char* prefix,
+                                                    int builtin_index) {
+    if (!FLAG_code_comments) return "";
+    std::ostringstream str;
+    str << "Inlined  Trampoline for " << prefix << " to "
+        << Builtins::name(builtin_index);
+    return str.str();
+  }
+
   V8_INLINE void RecordCommentForOffHeapTrampoline(int builtin_index) {
     if (!FLAG_code_comments) return;
     std::ostringstream str;
@@ -127,6 +136,8 @@ class V8_EXPORT_PRIVATE TurboAssemblerBase : public Assembler {
   int maybe_builtin_index_ = Builtin::kNoBuiltinId;
 
   bool has_frame_ = false;
+
+  int comment_depth_ = 0;
 
   DISALLOW_IMPLICIT_CONSTRUCTORS(TurboAssemblerBase);
 };
