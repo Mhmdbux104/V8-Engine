@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e1d9108_6f5fc71c",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-14T19:41:28Z",
+      "side": 1,
+      "message": "Makes sense. I think renaming |storage_| to |code_entries_| makes the most sense to reduce ambiguity -- done!",
+      "parentUuid": "5f416102_896977c9",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 8
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1c42f31_4b7e6742",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-14T07:59:29Z",
       "side": 1,
       "message": "IMO you can drop these comments, these functions are short enough 😊",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 14
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b94d8ce_e5d0c07f",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-14T19:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1c42f31_4b7e6742",
       "range": {
         "startLine": 226,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "029d2043_326bce19",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-14T19:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32dcc48_090f9354",
+      "range": {
+        "startLine": 393,
+        "startChar": 20,
+        "endLine": 393,
+        "endChar": 27
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0d951fe_b9e004e2",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-06-14T07:59:29Z",
       "side": 1,
       "message": "I think you can drop this comment as well. I really like the class-level comments though! (as for the rest, I\u0027m more worried about stale and thus misguiding comments than slight underdocumentation)",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 521,
+        "endChar": 77
+      },
+      "revId": "07d9372d721971a440218c0f358e389e1fe871b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8074a30b_83cd1a98",
+        "filename": "src/profiler/profile-generator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-14T19:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d951fe_b9e004e2",
       "range": {
         "startLine": 521,
         "startChar": 0,
