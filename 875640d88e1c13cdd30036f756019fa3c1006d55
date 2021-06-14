@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "708f1784_40d6e0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-14T09:28:54Z",
+      "side": 1,
+      "message": "Georg PTAL.\nFYI I had a copy of the compilation dependency on PS9 and I tried the CQ there which was green. I rebased on top of Michael\u0027s CL (since we have the same compilation dependency) but now I have a merge conflict with tip of tree (even though the branch is up to date with its parent). From the looks of it, it\u0027s a trivial (manual) rebase but I can\u0027t do it until Michael lands his CL.",
+      "revId": "875640d88e1c13cdd30036f756019fa3c1006d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
