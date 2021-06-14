@@ -70,6 +70,24 @@
       "parentUuid": "e9176ed8_a1e78440",
       "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "983ebd73_fe76c580",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-06-14T18:37:30Z",
+      "side": 1,
+      "message": "I tried with `/permissive-` and `/std:c++latest`. In both cases, it errors on another file :(\n\nhttps://github.com/v8/v8/blob/b5b9c2ca8bb8b38cad33a0290fa12f6e4802ce6e/src/handles/handles.h#L140\n\nD:\\Git\\nodejs\\node\\deps\\v8\\src\\handles\\handles.h(140,37): error C2027: utilisation du type non défini \u0027v8::internal::Object\u0027 [D:\\Git\\nodejs\\node\\tools\\v8_gypfiles\\v8_init.vcxproj]\nD:\\Git\\nodejs\\node\\deps\\v8\\src\\handles\\handles.h(27): message : voir la déclaration de \u0027v8::internal::Object\u0027 [D:\\Git\\nodejs\\node\\tools\\v8_gypfiles\\v8_init.vcxproj]\nD:\\Git\\nodejs\\node\\deps\\v8\\src\\handles\\handles.h(140,36): message : \u0027Object\u0027 : la déclaration de fonction doit être disponible, car aucun des arguments ne dépend d\u0027un paramètre de modèle [D:\\Git\\nodejs\\node\\tools\\v8_gypfiles\\v8_init.vcxproj]\nD:\\Git\\nodejs\\node\\deps\\v8\\src\\handles\\handles.h(181): message : voir la référence à l\u0027instanciation classe modèle \u0027v8::internal::Handle\u003cT\u003e\u0027 en cours de compilation [D:\\Git\\nodejs\\node\\tools\\v8_gypfiles\\v8_init.vcxproj]",
+      "parentUuid": "e9c1a854_1250f87d",
+      "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
