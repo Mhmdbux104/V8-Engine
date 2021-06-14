@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95361d40_00a2e5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-14T06:35:56Z",
+      "side": 1,
+      "message": "Good restructuring, thanks! Looks like the build errors are from some missing include? PTAL and once fixed, I\u0027ll LGTM it.",
+      "revId": "d88ba80073c2b13462fbfd2b4c7f872272edb41c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
