@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4a3a80d57613e24a2f0a4366fcca4e77b15a6ff5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42be31ce_1b152bd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-14T14:10:12Z",
+      "side": 1,
+      "message": "LGTM, one step closer to get rid of BUILTIN_CODE",
+      "revId": "4a3a80d57613e24a2f0a4366fcca4e77b15a6ff5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
