@@ -68,6 +68,41 @@
       "message": "Sigurd, PTAL and let me know if you have any concern about the change.",
       "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ee0f6e_bf79c839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T10:28:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "fcbf7bd0_8e7a7a21",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f71795_c145ec54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T10:28:10Z",
+      "side": 1,
+      "message": "LGTM given the explanation, thanks!",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
