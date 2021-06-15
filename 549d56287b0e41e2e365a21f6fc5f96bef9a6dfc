@@ -16,6 +16,24 @@
       "message": "We currently cannot roll this as there\u0027s a C++ warning that we treat as error\n\nhttps://chromium.googlesource.com/external/github.com/google/benchmark/+/e991355c02b93fe17713efe04cbc2e278e00fdbd/src/benchmark_runner.h#67",
       "revId": "549d56287b0e41e2e365a21f6fc5f96bef9a6dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338bd7eb_b40b4d00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-15T11:54:55Z",
+      "side": 1,
+      "message": "Created a PR here https://github.com/google/benchmark/pull/1178\n\nAfter this one we can easily adjust BUILD.gn and roll forward",
+      "parentUuid": "5ae9f19a_823441b5",
+      "revId": "549d56287b0e41e2e365a21f6fc5f96bef9a6dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
