@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1e2ca6_d5d466d1",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38e3d212_2b1db2fc",
+      "range": {
+        "startLine": 312,
+        "startChar": 54,
+        "endLine": 312,
+        "endChar": 65
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3706beb8_7e1f96c8",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c789cb6_06893b6d",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "good point, let\u0027s do that",
+      "parentUuid": "3706beb8_7e1f96c8",
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbb529e0_757b9381",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-15T08:54:11Z",
       "side": 1,
       "message": "closing ] ?",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 8
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c81073a4_db340e79",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "changed to explicit OpenComment and CloseComment methods.",
+      "parentUuid": "cbb529e0_757b9381",
       "range": {
         "startLine": 317,
         "startChar": 4,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13f3e37_034db8d8",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "175751c8_e800121e",
+      "range": {
+        "startLine": 300,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 42
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0dfa2610_48a69f82",
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad5d504_25c63c9c",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dfa2610_48a69f82",
+      "range": {
+        "startLine": 312,
+        "startChar": 47,
+        "endLine": 312,
+        "endChar": 58
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeca316e_82c4f3a5",
@@ -157,6 +271,30 @@
       "writtenOn": "2021-06-15T08:54:11Z",
       "side": 1,
       "message": "maybe add ##__LINE__ to avoid name conflicts",
+      "range": {
+        "startLine": 456,
+        "startChar": 29,
+        "endLine": 456,
+        "endChar": 45
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bd197f_8d312d34",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-15T12:29:46Z",
+      "side": 1,
+      "message": "sticking with __func__ for now (might try __FUNCTION__ later)",
+      "parentUuid": "aeca316e_82c4f3a5",
       "range": {
         "startLine": 456,
         "startChar": 29,
