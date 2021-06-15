@@ -424,7 +424,8 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   Register weight = BaselineLeaveFrameDescriptor::WeightRegister();
   Register params_size = BaselineLeaveFrameDescriptor::ParamsSizeRegister();
 
-  __ RecordComment("[ Update Interrupt Budget");
+  {
+  ASM_CODE_COMMENT_STRING(masm, "Update Interrupt Budget");
 
   Label skip_interrupt_label;
   __ AddToInterruptBudgetAndJumpIfNotExceeded(weight, &skip_interrupt_label);
@@ -439,9 +440,8 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
     __ Pop(kInterpreterAccumulatorRegister, params_size);
     __ masm()->SmiUntag(params_size);
   }
-  __ RecordComment("]");
-
   __ Bind(&skip_interrupt_label);
+  }
 
   BaselineAssembler::ScratchRegisterScope scope(&basm);
   Register scratch = scope.AcquireScratch();
