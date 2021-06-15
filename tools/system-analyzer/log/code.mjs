@@ -32,7 +32,7 @@ export class DeoptLogEntry extends LogEntry {
     return this._entry;
   }
 
-  get codeLogEntry() {
+  get code() {
     return this._entry?.logEntry;
   }
 
@@ -43,7 +43,7 @@ export class DeoptLogEntry extends LogEntry {
   static get propertyNames() {
     return [
       'type', 'reason', 'functionName', 'sourcePosition',
-      'functionSourcePosition', 'script'
+      'functionSourcePosition', 'script', 'code'
     ];
   }
 }
