@@ -39,6 +39,23 @@
       },
       "revId": "fde1d79078783834d8bb242156556b115fc72234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af8a44f2_562a8f09",
+        "filename": "bazel/load_deps.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-15T17:51:41Z",
+      "side": 1,
+      "message": "This is a lot of unnecessary machinery for something that could be written as:\n```\nhttp_archive(\n    name \u003d \"com_google_googletest\",\n    sha256 \u003d \"b4870bf121ff7795ba20d20bcdd8627b8e088f2d1dab299a031c1034eddc93d5\",\n    strip_prefix \u003d \"googletest-release-1.11.0\",\n    url \u003d \"https://github.com/google/googletest/archive/release-1.11.0.tar.gz\",\n)\n```\n(using version from DEPS)",
+      "revId": "fde1d79078783834d8bb242156556b115fc72234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
