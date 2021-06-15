@@ -4,4 +4,5 @@
 
 workspace(name = "v8")
 
-# TODO(victorgomes): load dependencies using repo_rule?
+load("@v8//:bazel/load_deps.bzl", "load_deps")
+load_deps()
