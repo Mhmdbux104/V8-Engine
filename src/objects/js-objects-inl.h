@@ -145,6 +145,8 @@ bool JSObject::PrototypeHasNoElements(Isolate* isolate, JSObject object) {
 }
 
 ACCESSORS(JSReceiver, raw_properties_or_hash, Object, kPropertiesOrHashOffset)
+RELEASE_ACQUIRE_ACCESSORS(JSReceiver, raw_properties_or_hash, Object,
+                          kPropertiesOrHashOffset)
 
 void JSObject::EnsureCanContainHeapObjectElements(Handle<JSObject> object) {
   JSObject::ValidateElements(*object);
@@ -342,10 +344,29 @@ Object JSObject::RawFastPropertyAt(PtrComprCageBase cage_base,
   }
 }
 
-Object JSObject::RawFastPropertyAt(FieldIndex index, RelaxedLoadTag tag) const {
+Object JSObject::RawFastPropertyAt(FieldIndex index, AcquireLoadTag tag) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   CHECK(index.is_inobject());
-  return TaggedField<Object>::Relaxed_Load(cage_base, *this, index.offset());
+  return TaggedField<Object>::Acquire_Load(cage_base, *this, index.offset());
+}
+
+base::Optional<Object> JSObject::RawInobjectPropertyAt(Map original_map,
+                                                       FieldIndex index) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  CHECK(index.is_inobject());
+  // This method implements a snapshot protocol to ensure that despite possible
+  // object shap changes, the property can be recognized as being inside the
+  // object or (possibly) outside, in which case the read should be discarded.
+  base::Optional<Object> result;
+  {
+    // Read the value without knowing if we can interpret it as an object yet.
+    Object dangerous_object =
+        TaggedField<Object>::Acquire_Load(cage_base, *this, index.offset());
+    if (original_map == map(kAcquireLoad)) {
+      result = dangerous_object;
+    }
+  }
+  return result;
 }
 
 void JSObject::RawFastInobjectPropertyAtPut(FieldIndex index, Object value,
@@ -674,6 +695,21 @@ DEF_GETTER(JSReceiver, property_array, PropertyArray) {
   DCHECK(HasFastProperties(cage_base));
   Object prop = raw_properties_or_hash(cage_base);
   if (prop.IsSmi() || prop == GetReadOnlyRoots(cage_base).empty_fixed_array()) {
+    return GetReadOnlyRoots(cage_base).empty_property_array();
+  }
+  return PropertyArray::cast(prop);
+}
+
+PropertyArray JSReceiver::property_array(AcquireLoadTag tag) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  // This atomic version of {property_array} cannot verify that the object
+  // is in fast mode because that requires the look at another field, the map.
+  // Therefore, it bundles the case that a dictionary was discovered in the
+  // {raw_properties_or_hash} field in with other cases, returning the
+  // canonical empty property array.
+  Object prop = raw_properties_or_hash(cage_base, tag);
+  if (prop.IsSmi() || prop == GetReadOnlyRoots(cage_base).empty_fixed_array() ||
+      !prop.IsPropertyArray()) {
     return GetReadOnlyRoots(cage_base).empty_property_array();
   }
   return PropertyArray::cast(prop);
