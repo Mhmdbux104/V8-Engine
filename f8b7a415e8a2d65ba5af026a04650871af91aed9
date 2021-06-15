@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9047883_5e9229f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T15:41:43Z",
+      "side": 1,
+      "message": "Pretty large; a few 100kb? I don\u0027t know of the top of my head. Basically all the natives are deserialized into it.\n\nIf you use essentially Object.create(null) I would just use the context from the object you\u0027re associating data with. There\u0027s no need to switch context to create the object. You could wrap it in a scope that disallows JS execution to be a bit more certain.\n\nI see the same pattern is used for RegExp. That doesn\u0027t look particularly efficient. How common is this?",
+      "parentUuid": "00a5bc21_6490f699",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74d8bd0e_61d388b2",
@@ -66,6 +84,23 @@
       "writtenOn": "2021-06-15T07:23:13Z",
       "side": 1,
       "message": "Friendly ping",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc29a34_17aa05c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T15:41:43Z",
+      "side": 1,
+      "message": "I\u0027ll let you resolve the comments the way you want given surrounding code. Avoiding unnecessary contexts would be more efficient for sure.",
       "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -101,6 +136,24 @@
       "side": 1,
       "message": "I know, and we discussed this. I would like to try out private keys next, but before that, I want to resolve the crashes (let\u0027s get it right and then make it fast). Does that sound good to you?",
       "parentUuid": "55e4431e_3e08ffad",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f27af33a_1b447fd5",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T15:41:43Z",
+      "side": 1,
+      "message": "As long as you\u0027re going to do the next step it\u0027s fine by me.",
+      "parentUuid": "7588664f_0487427e",
       "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
