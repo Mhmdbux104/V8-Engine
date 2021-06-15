@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f098816_65bd7148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-15T16:15:55Z",
+      "side": 1,
+      "message": "Hi,\n\nHere are my modifications, I changed the flags to ints.\n\nThank you!",
+      "revId": "7b04959e1c8e69a014dde1675d316783f5a9f11e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
