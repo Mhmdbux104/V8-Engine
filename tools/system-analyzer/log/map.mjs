@@ -56,6 +56,10 @@ class MapLogEntry extends LogEntry {
     return this.entry?.functionName;
   }
 
+  get code() {
+    return this.entry?.logEntry;
+  }
+
   toString() {
     return `Map(${this.id})`;
   }
@@ -189,8 +193,8 @@ class MapLogEntry extends LogEntry {
 
   static get propertyNames() {
     return [
-      'type', 'reason', 'property', 'functionName', 'sourcePosition', 'script',
-      'id', 'parent', 'description'
+      'type', 'reason', 'property', 'parent', 'functionName', 'sourcePosition',
+      'script', 'code', 'id', 'description'
     ];
   }
 }
