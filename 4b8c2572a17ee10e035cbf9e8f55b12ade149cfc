@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "4b8c2572a17ee10e035cbf9e8f55b12ade149cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d881a409_75f677bc",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T07:51:48Z",
+      "side": 1,
+      "message": "Double-checking: so only full stop-the-world GC can change the result of CanDiscardCompiled?",
+      "revId": "4b8c2572a17ee10e035cbf9e8f55b12ade149cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
