@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6c990d_b59f561c",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "Based on our conversation about possible loss of coherency between the map and the representation/index, I decided to make the parameter explicit.",
+      "parentUuid": "df36d201_9ae238b8",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "247c0732_2720bfe0",
@@ -359,6 +377,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "How about \"DependOnOwnConstantDataProperty\", analogous to the existing DependOnOwnConstantElement.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1785d209_74aeb201",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e9bb34c_e056a9b3",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -680,6 +716,24 @@
       "writtenOn": "2021-06-10T10:27:10Z",
       "side": 1,
       "message": "I\u0027d say let\u0027s remove the relaxed version in favor of the acquire version.",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c9dda40_6ddef25e",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "Done, although in the end I didn\u0027t end up calling that method (but updated the callsite to use acquire semantics).",
+      "parentUuid": "e3c8c9ef_f2b91964",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

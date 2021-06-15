@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13354925_490cc720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "Hi Georg, hi Jakob,\nI\u0027ve addressed all except for the templatization of WrapForRead. Thanks for the look!\n--Michael",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

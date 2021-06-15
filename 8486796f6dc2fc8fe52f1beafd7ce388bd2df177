@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51e7410_1a782b98",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "(This section of code was abandoned, resolving comment)",
+      "parentUuid": "f25dd9ec_561e46a9",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 38
+      },
+      "revId": "8486796f6dc2fc8fe52f1beafd7ce388bd2df177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59c30c9d_b49835b5",
@@ -89,6 +113,24 @@
       "writtenOn": "2021-06-11T07:04:27Z",
       "side": 1,
       "message": "Why do we need this check against the empty array?",
+      "revId": "8486796f6dc2fc8fe52f1beafd7ce388bd2df177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2062d957_c8282184",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:27:35Z",
+      "side": 1,
+      "message": "(This section of code was abandoned, resolving comment)",
+      "parentUuid": "59c30c9d_b49835b5",
       "revId": "8486796f6dc2fc8fe52f1beafd7ce388bd2df177",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
