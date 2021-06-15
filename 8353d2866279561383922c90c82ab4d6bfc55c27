@@ -71,6 +71,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19f0818d_bf4ad595",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:10:40Z",
+      "side": 1,
+      "message": "Instead of the comment, please do property.value() to get the CHECK that we have a value. Alternatively do: ObjectRef property \u003d TryGetblablabla().value()",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d382b70_75f180cf",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 13
@@ -82,6 +99,23 @@
       "writtenOn": "2021-06-15T06:41:46Z",
       "side": 1,
       "message": "nit: the other similar methods here don\u0027t use the \u0027Try\u0027 prefix. For consistency we could keep that convention here too. Same for the Data method.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062f21a7_f2afa50b",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:10:40Z",
+      "side": 1,
+      "message": "By this point we have already emitted a lot of nodes. In general we try hard to abort only when the graph hasn\u0027t yet been modified. But there\u0027s at least one place at the moment (fast object/array literal allocation) where we can abort late. This might be a bug, I haven\u0027t had time to look into it yet. Can you check what happens in your case with the emitted nodes? Will they get purged or can the effectful operations end up in the schedule?",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
