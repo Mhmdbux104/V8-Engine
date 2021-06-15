@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceaf296a_95689157",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Removed some of them.",
+      "parentUuid": "ca01381c_f198ab3d",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c80d7a5_8265a44d",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-15T06:41:46Z",
       "side": 1,
       "message": "From the callsite below it\u0027s possibly simpler to keep this as Handle\u003cJSObject\u003e (and use object() at the callsite).",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729cffb5_08e1b292",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c80d7a5_8265a44d",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfba7d2_466de829",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Ack, changed it to TryMakeRef.",
+      "parentUuid": "5afaa9f7_18c20eaa",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f0818d_bf4ad595",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-06-15T08:10:40Z",
       "side": 1,
       "message": "Instead of the comment, please do property.value() to get the CHECK that we have a value. Alternatively do: ObjectRef property \u003d TryGetblablabla().value()",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51098c34_0679426c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "That is done in line 686 with `property-\u003edata()` (which is the same as property.value().data()). I can remove the comment and refactor it a bit like\n  ObjectRef property \u003d TryGetblablabla().value()",
+      "parentUuid": "19f0818d_bf4ad595",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5549d6b_20f058fe",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "5d382b70_75f180cf",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062f21a7_f2afa50b",
@@ -116,6 +206,24 @@
       "writtenOn": "2021-06-15T08:10:40Z",
       "side": 1,
       "message": "By this point we have already emitted a lot of nodes. In general we try hard to abort only when the graph hasn\u0027t yet been modified. But there\u0027s at least one place at the moment (fast object/array literal allocation) where we can abort late. This might be a bug, I haven\u0027t had time to look into it yet. Can you check what happens in your case with the emitted nodes? Will they get purged or can the effectful operations end up in the schedule?",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d08bb0c4_40fdaf56",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a way to repro. From the looks of it, we are creating new nodes but not plugging them into the graph. Those nodes would be marked as dead and collected in the next GraphTrimmer phase.",
+      "parentUuid": "062f21a7_f2afa50b",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +268,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40328cb5_d64b6493",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "It\u0027s the FixedArrayBase\u0027s length(), which is defined in Torque. See comment below for concurrency.",
+      "parentUuid": "6a807b89_dba1ba24",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0c54af_c3e2360d",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "This is one of the cases where it is actually needed and not syntactic sugar.",
+      "parentUuid": "1ae6bf81_3ee553aa",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffd5cc0f_9f42d1e0",
@@ -173,6 +323,24 @@
       "writtenOn": "2021-06-15T06:41:46Z",
       "side": 1,
       "message": "I suspect we\u0027ll need an atomic version of ValueAt, similar to what I do with KeyAt at https://chromium-review.googlesource.com/c/v8/v8/+/2959616/6/src/objects/hash-table.h#160.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e47803_c335b0c0",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "They are already relaxed, both the FixedArray::get (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array-inl.h;l\u003d75;drc\u003dc26965bded036db10eb2e54aaaf640497f3bd7f3) and the swiss one (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/swiss-name-dictionary-inl.h;l\u003d229;drc\u003d38b4657edd4e8d0d2accdb8964c35f5ee843a75c)",
+      "parentUuid": "ffd5cc0f_9f42d1e0",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +362,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a99ef51_06cf112e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Yes, they are atomic reads. Added IsPendingAllocation on the dictionaries.",
+      "parentUuid": "8be2bf81_2527eb6a",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bec3c5_499132f7",
@@ -207,6 +393,24 @@
       "writtenOn": "2021-06-15T06:41:46Z",
       "side": 1,
       "message": "Same point here regarding NumberOfElements vs. length. Also atomicity of `length`/value accesses.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c396713_052d1ab5",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "I think we can change it to Capacity, and read that in a non-atomic way as it shouldn\u0027t change concurrently (as long as the dictionary has been initialized)",
+      "parentUuid": "10bec3c5_499132f7",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d34c2b1_59893e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Broke off the relationship with Michael\u0027s CL since I wanted a different compilation dependency (i.e. not use FastPropertyAt for validation).",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292dc6f7_ae3e1e43",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-15T13:57:23Z",
+      "side": 1,
+      "message": "Kept the `try` here since I want to differentiate from the main thread one (that makes handles) vs the concurrent one that returns the object to make a ref. Willing to bikeshed the name.",
+      "range": {
+        "startLine": 4189,
+        "startChar": 33,
+        "endLine": 4189,
+        "endChar": 35
+      },
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
