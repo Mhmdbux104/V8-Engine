@@ -342,10 +342,40 @@ Object JSObject::RawFastPropertyAt(PtrComprCageBase cage_base,
   }
 }
 
-Object JSObject::RawFastPropertyAt(FieldIndex index, RelaxedLoadTag tag) const {
+base::Optional<Object> JSObject::RawInobjectPropertyAt(Map original_map,
+                                                       FieldIndex index) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   CHECK(index.is_inobject());
-  return TaggedField<Object>::Relaxed_Load(cage_base, *this, index.offset());
+
+  // This method implements a "snapshot" protocol to protect against reading out
+  // of bounds of an object. It's used to access a fast in-object property from
+  // a background thread with no locking. That caller does have the guarantee
+  // that a garbage collection cannot happen during its query. However, it must
+  // contend with the main thread altering the object in heavy ways through
+  // object migration. Specifically, the object can get smaller. Initially, this
+  // may seem benign, because object migration fills the freed-up space with
+  // FillerMap words which, even though they offer wrong values, are at
+  // least tagged values.
+
+  // However, there is an additional danger. Sweeper threads may discover the
+  // filler words and offer that space to the main thread for allocation. Should
+  // a HeapNumber be allocated into that space while we're reading a property at
+  // that location (from our out-of-date information), we risk interpreting a
+  // double value as a pointer. This must be prevented.
+  //
+  // We do this by:
+  //
+  // a) Reading the map first
+  // b) Reading the property with acquire semantics (but do not inspect it!)
+  // c) Re-read the map with acquire semantics.
+  //
+  // Only if the maps match can the property be inspected. It may have a "wrong"
+  // value, but it will be within the bounds of the objects instance size as
+  // given by the map and it will be a valid Smi or object pointer.
+  Object dangerous_object =
+      TaggedField<Object>::Acquire_Load(cage_base, *this, index.offset());
+  if (original_map != map(kAcquireLoad)) return {};
+  return dangerous_object;
 }
 
 void JSObject::RawFastInobjectPropertyAtPut(FieldIndex index, Object value,
