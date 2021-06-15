@@ -407,7 +407,7 @@ void StringStream::PrintSecurityTokenIfChanged(JSFunction fun) {
 
 void StringStream::PrintFunction(JSFunction fun, Object receiver, Code* code) {
   PrintPrototype(fun, receiver);
-  *code = fun.code();
+  *code = fun.GetCode();
 }
 
 void StringStream::PrintPrototype(JSFunction fun, Object receiver) {

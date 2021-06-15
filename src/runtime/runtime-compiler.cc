@@ -45,7 +45,7 @@ Object CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   // As a post-condition of CompileOptimized, the function *must* be compiled,
   // i.e. the installed Code object must not be the CompileLazy builtin.
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->GetCode();
 }
 
 }  // namespace
@@ -75,7 +75,7 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
     return ReadOnlyRoots(isolate).exception();
   }
   DCHECK(function->is_compiled());
-  return function->code();
+  return function->GetCode();
 }
 
 RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
@@ -90,7 +90,7 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
   DCHECK(!function->has_feedback_vector());
   JSFunction::EnsureFeedbackVector(function, &is_compiled_scope);
   Code baseline_code = sfi->baseline_data().baseline_code();
-  function->set_code(baseline_code);
+  function->SetCode(baseline_code);
   return baseline_code;
 }
 
@@ -125,7 +125,7 @@ RUNTIME_FUNCTION(Runtime_FunctionFirstExecution) {
   function->feedback_vector().ClearOptimizationMarker();
   // Return the code to continue execution, we don't care at this point whether
   // this is for lazy compilation or has been eagerly complied.
-  return function->code();
+  return function->GetCode();
 }
 
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
@@ -138,7 +138,7 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   function->feedback_vector().EvictOptimizedCodeMarkedForDeoptimization(
       function->raw_feedback_cell(), function->shared(),
       "Runtime_HealOptimizedCodeSlot");
-  return function->code();
+  return function->GetCode();
 }
 
 RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
@@ -171,9 +171,8 @@ RUNTIME_FUNCTION(Runtime_InstantiateAsmJs) {
   }
   shared->set_is_asm_wasm_broken(true);
 #endif
-  DCHECK(function->code() ==
-         isolate->builtins()->code(Builtin::kInstantiateAsmJs));
-  function->set_code(isolate->builtins()->code(Builtin::kCompileLazy));
+  DCHECK_EQ(function->GetCode(), *BUILTIN_CODE(isolate, InstantiateAsmJs));
+  function->SetCode(*BUILTIN_CODE(isolate, CompileLazy));
   DCHECK(!isolate->has_pending_exception());
   return Smi::zero();
 }
@@ -384,7 +383,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
   }
 
   if (!function->HasAttachedOptimizedCode()) {
-    function->set_code(function->shared().GetCode(), kReleaseStore);
+    function->SetCode(function->shared().GetCode());
   }
   return Object();
 }

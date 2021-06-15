@@ -1242,6 +1242,7 @@ class RecordMigratedSlotVisitor : public ObjectVisitor {
 
   // Entries that are skipped for recording.
   inline void VisitExternalReference(Code host, RelocInfo* rinfo) final {}
+  inline void VisitCodeEntryPoint(CodeDataContainer host, Address* p) final {}
   inline void VisitExternalReference(Foreign host, Address* p) final {}
   inline void VisitRuntimeEntry(Code host, RelocInfo* rinfo) final {}
   inline void VisitInternalReference(Code host, RelocInfo* rinfo) final {}
@@ -1340,10 +1341,16 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     } else if (dest == CODE_SPACE) {
       DCHECK_CODEOBJECT_SIZE(size, base->heap_->code_space());
       base->heap_->CopyBlock(dst_addr, src_addr, size);
-      Code::cast(dst).Relocate(dst_addr - src_addr);
+      Code code = Code::cast(dst);
+      code.Relocate(dst_addr - src_addr);
       if (mode != MigrationMode::kFast)
         base->ExecuteMigrationObservers(dest, src, dst, size);
       dst.IterateBodyFast(dst.map(), size, base->record_visitor_);
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        CodeDataContainer code_data_container = code.GCSafeCodeDataContainer();
+        Isolate* isolate_for_sandbox = base->heap_->isolate();
+        code_data_container.UpdateCodeEntryPoint(isolate_for_sandbox, code);
+      }
     } else {
       DCHECK_OBJECT_SIZE(size);
       DCHECK(dest == NEW_SPACE);
@@ -2810,6 +2817,14 @@ class PointersUpdatingVisitor : public ObjectVisitor, public RootVisitor {
                          OffHeapObjectSlot end) override {
     for (OffHeapObjectSlot p = start; p < end; ++p) {
       UpdateRootSlotInternal(cage_base_, p);
+    }
+  }
+
+  void VisitCodeEntryPoint(CodeDataContainer host, Address* p) override {
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      Isolate* isolate_for_sandbox = GetIsolateForHeapSandbox(host);
+      base::OS::DebugBreak();
+      host.UpdateCodeEntryPoint(isolate_for_sandbox);
     }
   }
 

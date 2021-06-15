@@ -85,31 +85,31 @@ static void ClearWeakList(Heap* heap, Object list) {
 }
 
 template <>
-struct WeakListVisitor<Code> {
-  static void SetWeakNext(Code code, Object next) {
-    code.code_data_container(kAcquireLoad)
+struct WeakListVisitor<CodeT> {
+  static void SetWeakNext(CodeT code, Object next) {
+    FromCodeT(code)
+        .code_data_container(kAcquireLoad)
         .set_next_code_link(next, UPDATE_WEAK_WRITE_BARRIER);
   }
 
-  static Object WeakNext(Code code) {
-    return code.code_data_container(kAcquireLoad).next_code_link();
+  static Object WeakNext(CodeT code) {
+    return FromCodeT(code).code_data_container(kAcquireLoad).next_code_link();
   }
 
-  static HeapObject WeakNextHolder(Code code) {
-    return code.code_data_container(kAcquireLoad);
+  static HeapObject WeakNextHolder(CodeT code) {
+    return FromCodeT(code).code_data_container(kAcquireLoad);
   }
 
   static int WeakNextOffset() { return CodeDataContainer::kNextCodeLinkOffset; }
 
-  static void VisitLiveObject(Heap*, Code, WeakObjectRetainer*) {}
+  static void VisitLiveObject(Heap*, CodeT, WeakObjectRetainer*) {}
 
-  static void VisitPhantomObject(Heap* heap, Code code) {
+  static void VisitPhantomObject(Heap* heap, CodeT code) {
     // Even though the code is dying, its code_data_container can still be
     // alive. Clear the next_code_link slot to avoid a dangling pointer.
     SetWeakNext(code, ReadOnlyRoots(heap).undefined_value());
   }
 };
-
 
 template <>
 struct WeakListVisitor<Context> {
@@ -139,8 +139,9 @@ struct WeakListVisitor<Context> {
       }
       // Code objects are always allocated in Code space, we do not have to
       // visit them during scavenges.
-      DoWeakList<Code>(heap, context, retainer, Context::OPTIMIZED_CODE_LIST);
-      DoWeakList<Code>(heap, context, retainer, Context::DEOPTIMIZED_CODE_LIST);
+      DoWeakList<CodeT>(heap, context, retainer, Context::OPTIMIZED_CODE_LIST);
+      DoWeakList<CodeT>(heap, context, retainer,
+                        Context::DEOPTIMIZED_CODE_LIST);
     }
   }
 
@@ -162,8 +163,8 @@ struct WeakListVisitor<Context> {
   }
 
   static void VisitPhantomObject(Heap* heap, Context context) {
-    ClearWeakList<Code>(heap, context.get(Context::OPTIMIZED_CODE_LIST));
-    ClearWeakList<Code>(heap, context.get(Context::DEOPTIMIZED_CODE_LIST));
+    ClearWeakList<CodeT>(heap, context.get(Context::OPTIMIZED_CODE_LIST));
+    ClearWeakList<CodeT>(heap, context.get(Context::DEOPTIMIZED_CODE_LIST));
   }
 };
 

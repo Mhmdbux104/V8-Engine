@@ -2226,6 +2226,15 @@ class CodeData : public HeapObjectData {
   unsigned const inlined_bytecode_size_;
 };
 
+class CodeDataContainerData : public HeapObjectData {
+ public:
+  CodeDataContainerData(JSHeapBroker* broker, ObjectData** storage,
+                        Handle<CodeDataContainer> object)
+      : HeapObjectData(broker, storage, object) {
+    DCHECK(!broker->is_concurrent_inlining());
+  }
+};
+
 #define DEFINE_IS(Name, ...)                                            \
   bool ObjectData::Is##Name() const {                                   \
     if (should_access_heap()) {                                         \
@@ -4363,7 +4372,7 @@ bool JSFunctionRef::serialized_code_and_feedback() const {
 
 CodeRef JSFunctionRef::code() const {
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    return MakeRefAssumeMemoryFence(broker(), object()->code(kAcquireLoad));
+    return MakeRefAssumeMemoryFence(broker(), object()->GetCode());
   }
 
   return CodeRef(broker(), ObjectRef::data()->AsJSFunction()->code());
