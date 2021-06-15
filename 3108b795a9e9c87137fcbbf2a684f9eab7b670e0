@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7d155bd3_9262e2dd",
+        "filename": ".bazelrc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-15T11:47:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b5cdf3a_a3a7a872",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 25
+      },
+      "revId": "3108b795a9e9c87137fcbbf2a684f9eab7b670e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6ca89d74_0f5d1f46",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1

@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "837a3e7a_f7194baf",
+        "filename": ".bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-15T11:47:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c927b374_feed3a0d",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85fdbfdd_9e3eff82",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
