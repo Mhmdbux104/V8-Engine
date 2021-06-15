@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "fde1d79078783834d8bb242156556b115fc72234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9194e2e3_ceffd6bb",
+        "filename": "bazel/load_deps.bzl",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-15T14:39:30Z",
+      "side": 1,
+      "message": "+machenbach\n\nAre these something we need to keep in sync with DEPS?\n\nWe need automation/some process to manage this.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 84
+      },
+      "revId": "fde1d79078783834d8bb242156556b115fc72234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
