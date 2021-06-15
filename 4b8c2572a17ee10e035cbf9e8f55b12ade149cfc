@@ -33,6 +33,24 @@
       "message": "Double-checking: so only full stop-the-world GC can change the result of CanDiscardCompiled?",
       "revId": "4b8c2572a17ee10e035cbf9e8f55b12ade149cfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901ca09a_3aaf5c6a",
+        "filename": "src/snapshot/snapshot.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-15T08:31:42Z",
+      "side": 1,
+      "message": "I think so, I should have mentioned it in the commit message as well (I will add that). I think bytecode flushing causes the result of CanDiscardCompiled() to change. And bytecode flushing only happens for full GCs. But it doesn\u0027t have to be a stop-the-world GC and a full GC can happen at any allocation. I think this is quite unlikely to happen in practice though and it only came up because of running this test with --stress-concurrent-allocation.",
+      "parentUuid": "d881a409_75f677bc",
+      "revId": "4b8c2572a17ee10e035cbf9e8f55b12ade149cfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
