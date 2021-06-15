@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2e465e41_11849534",
+        "filename": ".bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-15T11:45:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "c927b374_feed3a0d",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "85fdbfdd_9e3eff82",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "Yes, I think only the extra flags in .bazelrc are needed for sanitizers. Basically, you need to replicate whatever GN is doing when \"is_{asan,lsan,msan,tsan,ubsan}\" flags are set, which I believe is only the extra defines, and then see if the builds with \"bazel build --config\u003d{asan,lsan,msan,tsan,ubsan} :d8\" still succeed.\n\nSee: https://github.com/envoyproxy/envoy/blob/cfc26054d31e2721d4d1c86411578a823b088b22/.bazelrc#L39-L71 - it probably includes too much, but it\u0027s a good source for what might be missing.",
       "parentUuid": "d6e128d4_f7c36ca6",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492f9530_40a48e6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-15T11:45:28Z",
+      "side": 1,
+      "message": "Thanks, I will have a look then.",
+      "parentUuid": "2853a842_2ea3fe33",
       "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +168,30 @@
       "side": 1,
       "message": "Sounds good, thanks! I\u0027d appreciate if you could CC me on the follow-up CLs.",
       "parentUuid": "ef86514e_f2034d8e",
+      "range": {
+        "startLine": 2320,
+        "startChar": 0,
+        "endLine": 2320,
+        "endChar": 8
+      },
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1560af_a042a85b",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-15T11:45:28Z",
+      "side": 1,
+      "message": "Sure.",
+      "parentUuid": "b081bd86_225b8a55",
       "range": {
         "startLine": 2320,
         "startChar": 0,
