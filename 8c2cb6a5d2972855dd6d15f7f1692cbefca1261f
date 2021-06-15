@@ -103,6 +103,23 @@
       "message": "LGTM given the explanation, thanks!",
       "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143ca9b5_64a4ed73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-15T10:31:11Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
