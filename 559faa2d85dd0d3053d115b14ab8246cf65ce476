@@ -16,6 +16,69 @@
       "message": "Jakob PTAL\nAndreas PTAL src/wasm",
       "revId": "559faa2d85dd0d3053d115b14ab8246cf65ce476",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f089c06c_e0d13fc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:19:16Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "559faa2d85dd0d3053d115b14ab8246cf65ce476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc231d8_cac8d0ee",
+        "filename": "src/codegen/x64/macro-assembler-x64.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:19:16Z",
+      "side": 1,
+      "message": "nit: here and above a default value really doesn\u0027t seem necessary; please remove it and explicitly pass `mode` at all callsites.",
+      "range": {
+        "startLine": 516,
+        "startChar": 23,
+        "endLine": 516,
+        "endChar": 59
+      },
+      "revId": "559faa2d85dd0d3053d115b14ab8246cf65ce476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de358745_483619cd",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:19:16Z",
+      "side": 1,
+      "message": "Nice!",
+      "range": {
+        "startLine": 470,
+        "startChar": 68,
+        "endLine": 470,
+        "endChar": 78
+      },
+      "revId": "559faa2d85dd0d3053d115b14ab8246cf65ce476",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
