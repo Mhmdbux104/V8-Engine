@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcb6c71_1ce14c3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-15T22:47:33Z",
+      "side": 1,
+      "message": "Hey Camillo, PTAL! This reland resolves an issue identified by UBSan (https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20UBSan/16888/overview) where the root CodeEntry was set before the ProfilerTree\u0027s CodeEntryStorage, causing a method call on an uninitialized CodeEntryStorage.\n\nThanks a bunch!",
+      "revId": "54a3b93e2834b7727b523610de97c6ce1b233032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
