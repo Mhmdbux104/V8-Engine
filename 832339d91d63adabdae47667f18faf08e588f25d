@@ -16,6 +16,97 @@
       "message": "Hi Georg, hi Jakob,\nI\u0027ve addressed all except for the templatization of WrapForRead. Thanks for the look!\n--Michael",
       "revId": "832339d91d63adabdae47667f18faf08e588f25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ced229b_ba4e8f4e",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:43:58Z",
+      "side": 1,
+      "message": "Nit: holder",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1033ed34_acb6f62d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:43:58Z",
+      "side": 1,
+      "message": "It\u0027s too easy to forget passing dependencies if it has a default value, let\u0027s remove that. Jakob, didn\u0027t we decide to do the same for GetOwnConstantelement?",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446b4961_858ef11e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:43:58Z",
+      "side": 1,
+      "message": "It\u0027s a bit scary that we already package it as an Object though.",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9aee84f_5d991028",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:43:58Z",
+      "side": 1,
+      "message": "This will do non-atomic reads.",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2ddf86_fe049d08",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T08:43:58Z",
+      "side": 1,
+      "message": "You should pass {tag} here to call the atomic getter.",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
