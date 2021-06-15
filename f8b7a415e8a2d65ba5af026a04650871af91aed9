@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a5bc21_6490f699",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T14:37:48Z",
+      "side": 1,
+      "message": "How large is the overhead? At least it is a simple way to make sure the context we use to create the object is the same we use to print the object (I don\u0027t know if this could cause a problem).",
+      "parentUuid": "7f4d034f_0ca98ac1",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74d8bd0e_61d388b2",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-06-15T14:19:08Z",
       "side": 1,
       "message": "I\u0027m still not particularly happy about using a WeakMap here. This isn\u0027t efficient; and as embedder/v8 we need to know what we\u0027re doing to make sure the combined result is efficient. We could either store it under a private key, or even have native support in V8.\n\nHow common is it that we\u0027ll want metadata to be stored on exceptions this way? Do we need such a generic mechanism? It\u0027s not efficient in terms of memory / perf; and especially the fact that this means that the exception will survive until major GC (plus anything reachable from the stack) isn\u0027t great.",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7588664f_0487427e",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T14:37:48Z",
+      "side": 1,
+      "message": "I know, and we discussed this. I would like to try out private keys next, but before that, I want to resolve the crashes (let\u0027s get it right and then make it fast). Does that sound good to you?",
+      "parentUuid": "55e4431e_3e08ffad",
       "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
