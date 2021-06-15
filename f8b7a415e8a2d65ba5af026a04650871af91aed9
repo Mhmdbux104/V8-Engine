@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4d034f_0ca98ac1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T14:19:08Z",
+      "side": 1,
+      "message": "Why do you use a vanilla context for this now? This doesn\u0027t seem particularly efficient and unnecessary if you create Object::New(...v8::Null...).",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "74d8bd0e_61d388b2",
@@ -31,6 +48,23 @@
       "writtenOn": "2021-06-15T07:23:13Z",
       "side": 1,
       "message": "Friendly ping",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e4431e_3e08ffad",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T14:19:08Z",
+      "side": 1,
+      "message": "I\u0027m still not particularly happy about using a WeakMap here. This isn\u0027t efficient; and as embedder/v8 we need to know what we\u0027re doing to make sure the combined result is efficient. We could either store it under a private key, or even have native support in V8.\n\nHow common is it that we\u0027ll want metadata to be stored on exceptions this way? Do we need such a generic mechanism? It\u0027s not efficient in terms of memory / perf; and especially the fact that this means that the exception will survive until major GC (plus anything reachable from the stack) isn\u0027t great.",
       "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
