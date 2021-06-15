@@ -106,6 +106,24 @@
       "parentUuid": "983ebd73_fe76c580",
       "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ee8bdc7_adea6da3",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-06-15T14:31:28Z",
+      "side": 1,
+      "message": "Thanks for your answers. Indeed, moving the definition to interface-descriptors-inl.h works. I opened https://chromium-review.googlesource.com/c/v8/v8/+/2964095 with this change.",
+      "parentUuid": "2c4b10dd_09a4b84b",
+      "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
