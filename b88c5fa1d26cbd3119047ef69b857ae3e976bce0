@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e818924b_719d93d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T07:41:20Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s a good start.\n\nWhile your change collects feedback for exponentiation, it doesn\u0027t actually use that feedback yet. That is, the TF generated code is still unaffected (and calls into the builtin). To change that you need to modify the code in JSTypeHintLowering, possibly introducing a new speculative operator. Take a look at:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-type-hint-lowering.cc;l\u003d409;drc\u003de1142208ee20f9c35b3da51008d0991b0e10fa14",
+      "revId": "b88c5fa1d26cbd3119047ef69b857ae3e976bce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
