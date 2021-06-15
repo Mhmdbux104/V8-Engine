@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413b017d_86f8c839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "Thanks, a few more comments (I didn\u0027t look at js-native-context-spec and property-access-builder).",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca01381c_f198ab3d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "q: are all these new includes needed?",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c80d7a5_8265a44d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "From the callsite below it\u0027s possibly simpler to keep this as Handle\u003cJSObject\u003e (and use object() at the callsite).",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5afaa9f7_18c20eaa",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "Was MakeRef chosen over TryMakeRef intentionally? Now that this is also called concurrently, TryMakeRef might be necessary.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d382b70_75f180cf",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "nit: the other similar methods here don\u0027t use the \u0027Try\u0027 prefix. For consistency we could keep that convention here too. Same for the Data method.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a807b89_dba1ba24",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "Which `length` method is being called here (it\u0027s tricky to know with all the templating). Is it `length` or actually `capacity`? Do we somehow ensure the concurrent value read is safe?",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ae6bf81_3ee553aa",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "nit: `this-\u003e` ;)",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd5cc0f_9f42d1e0",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "I suspect we\u0027ll need an atomic version of ValueAt, similar to what I do with KeyAt at https://chromium-review.googlesource.com/c/v8/v8/+/2959616/6/src/objects/hash-table.h#160.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be2bf81_2527eb6a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "Are these atomic reads underneath? I think we\u0027ll have to use the IsPendingAllocation predicate here to make sure the object is initialized.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bec3c5_499132f7",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T06:41:46Z",
+      "side": 1,
+      "message": "Same point here regarding NumberOfElements vs. length. Also atomicity of `length`/value accesses.",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
