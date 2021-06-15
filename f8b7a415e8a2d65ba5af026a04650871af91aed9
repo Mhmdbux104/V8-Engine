@@ -16,6 +16,23 @@
       "message": "Toon, could you please take a look. I\u0027m hoping this will fix the crash in https://crbug.com/1218340.",
       "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72c4bba6_ef87b8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T07:23:13Z",
+      "side": 1,
+      "message": "Friendly ping",
+      "revId": "f8b7a415e8a2d65ba5af026a04650871af91aed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
