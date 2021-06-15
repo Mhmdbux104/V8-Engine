@@ -138,15 +138,30 @@ int CallDescriptor::GetOffsetToReturns() const {
   return offset;
 }
 
-int CallDescriptor::GetTaggedParameterSlots() const {
-  int result = 0;
+uint32_t CallDescriptor::GetTaggedParameterSlots() const {
+  // The packing strategy for the result only works if both the max number of
+  // parameters and their max combined stack slot usage fits into their
+  // respective half of the result value.
+  STATIC_ASSERT(wasm::kV8MaxWasmFunctionParams <
+                std::numeric_limits<uint16_t>::max());
+  static constexpr int kMaxSlotsPerParam = 4;  // S128 on 32-bit platforms.
+  STATIC_ASSERT(wasm::kV8MaxWasmFunctionParams * kMaxSlotsPerParam <
+                std::numeric_limits<uint16_t>::max());
+  int count = 0;
+  int first_offset = kMaxInt;
   for (size_t i = 0; i < InputCount(); ++i) {
     LinkageLocation operand = GetInputLocation(i);
     if (!operand.IsRegister() && operand.GetType().IsTagged()) {
-      ++result;
+      ++count;
+      // Caller frame slots have negative indices and start at -1. Flip it
+      // back to a positive offset (to be added to the frame's SP to find the
+      // slot).
+      int slot_offset = -operand.GetLocation() - 1;
+      first_offset = std::min(first_offset, slot_offset);
     }
   }
-  return result;
+  DCHECK_IMPLIES(count > 0, first_offset != kMaxInt);
+  return (first_offset << 16) | (count & 0xFFFF);
 }
 
 bool CallDescriptor::CanTailCall(const CallDescriptor* callee) const {
@@ -262,18 +277,6 @@ bool Linkage::NeedsFrameStateInput(Runtime::FunctionId function) {
   // For safety, default to needing a FrameState unless allowlisted.
   return true;
 }
-
-
-bool CallDescriptor::UsesOnlyRegisters() const {
-  for (size_t i = 0; i < InputCount(); ++i) {
-    if (!GetInputLocation(i).IsRegister()) return false;
-  }
-  for (size_t i = 0; i < ReturnCount(); ++i) {
-    if (!GetReturnLocation(i).IsRegister()) return false;
-  }
-  return true;
-}
-
 
 CallDescriptor* Linkage::GetRuntimeCallDescriptor(
     Zone* zone, Runtime::FunctionId function_id, int js_parameter_count,
