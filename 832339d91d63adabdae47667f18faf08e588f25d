@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6854fa6d_f8e5366a",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ced229b_ba4e8f4e",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 104,
+        "endChar": 59
+      },
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1033ed34_acb6f62d",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-06-15T08:43:58Z",
       "side": 1,
       "message": "It\u0027s too easy to forget passing dependencies if it has a default value, let\u0027s remove that. Jakob, didn\u0027t we decide to do the same for GetOwnConstantelement?",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7dcf5b1_54bd304b",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "Removed. I went over and did the same to GetOwnConstantElement.",
+      "parentUuid": "1033ed34_acb6f62d",
       "revId": "832339d91d63adabdae47667f18faf08e588f25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f943f75_6bdd276e",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "I had a conversation with mlippautz@ about this. He agreed that I could create some machinery to treat the type as opaque to avoid this momentary mistyping. However they don\u0027t do that in the GC code where a similar problem is faced. I made a judgment call to simply tighten the scope of the variable and indicate the problem with a comment. Let me know if I should go further at this time.",
+      "parentUuid": "446b4961_858ef11e",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9aee84f_5d991028",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224b7bf8_6e5d3048",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 705,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "Here I decided to bundle the case that a dictionary was discovered in with the other bailouts because I can\u0027t guarantee that we don\u0027t see a dictionary in the field in a thread safe way (it requires a look at the map field).",
+      "parentUuid": "e9aee84f_5d991028",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff2ddf86_fe049d08",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-06-15T08:43:58Z",
       "side": 1,
       "message": "You should pass {tag} here to call the atomic getter.",
+      "revId": "832339d91d63adabdae47667f18faf08e588f25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4d63fc_ea08fabf",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "Oh thanks!",
+      "parentUuid": "ff2ddf86_fe049d08",
       "revId": "832339d91d63adabdae47667f18faf08e588f25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -771,6 +771,24 @@
       "parentUuid": "df54edad_58502420",
       "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc5024d_439a693e",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T10:47:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9fd357_0f0d316c",
+      "revId": "5a3d0c98c74d467f7ed032cb7d8beb6f6d05b44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
