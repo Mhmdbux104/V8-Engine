@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "ee45b9ccf4cd14eb7537ca90346f2036e968c25b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb889ad_5a1b276d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-15T14:06:58Z",
+      "side": 1,
+      "message": "Please review and fix the failing tests.",
+      "revId": "ee45b9ccf4cd14eb7537ca90346f2036e968c25b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
