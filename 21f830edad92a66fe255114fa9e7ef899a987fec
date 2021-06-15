@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0f5e200_6a45c17b",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T16:13:01Z",
+      "side": 1,
+      "message": "Right now the RelocInfo is gathered at the end of the assembler buffer, growing \"right to left\"; and is copied out at the end. This probably doesn\u0027t make much sense of the buffer is on the heap as that would just waste space. Right now you also don\u0027t really allocate space for it since the estimate multiplier doesn\u0027t account for RelocInfo; so it\u0027s increasingly likely that you\u0027ll run out of space with the current prototype. I suggest allocating a separate zone vector for the RelocInfo (for now at least; until we might not need reloc info perhaps).",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "833f064f_82024dfd",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T16:13:01Z",
+      "side": 1,
+      "message": "on_heap",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7710436_cf7ddc83",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T16:13:01Z",
+      "side": 1,
+      "message": "Handle\u003cBytecodeArray\u003e bytecode(shared-\u003eGetBytecodeArray(isolate), isolate); is a bit nicer to read.",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d924714_48451b96",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-15T16:13:01Z",
+      "side": 1,
+      "message": "Kinda odd to have this in a function called CopyRelocInfo :)",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
