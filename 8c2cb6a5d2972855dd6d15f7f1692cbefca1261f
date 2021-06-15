@@ -33,6 +33,41 @@
       "message": "I\u0027m seeing a lot of AddToInactive calls, and I don\u0027t see how the invariant that you rely on is guaranteed. Could you help me understand why it initially holds, and why it is preserved?",
       "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbf7bd0_8e7a7a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-15T09:59:25Z",
+      "side": 1,
+      "message": "Not sure which invariant you mean. Here are my assumptions:\n1) The inactive live ranges are ordered by their next start.\n2) We only need to find and process conflicts inside the current list of contiguous deferred blocks.\n\n1 holds because we store the ranges in an ordered set and update next start when we need to. 2 holds because if a conflict happens later, we will process it eventually in the corresponding non-deferred to deferred transition. Note that we already ignore these conflicts inside split_conflicting.\n\nSo with these two assumptions it seems fine to break out of the loop as soon as an inactive live range\u0027s next start is after the last instruction of the current deferred code.",
+      "parentUuid": "a03994f5_f6b18479",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1e4eec_0b1d1fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-15T09:59:25Z",
+      "side": 1,
+      "message": "Sigurd, PTAL and let me know if you have any concern about the change.",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
