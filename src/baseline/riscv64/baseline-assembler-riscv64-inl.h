@@ -617,7 +617,7 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   // If actual is bigger than formal, then we should use it to free up the stack
   // arguments.
   Label corrected_args_count;
-  __ masm()->Branch(&corrected_args_count, ge, params_size,
+  __ masm()->BranchShort(&corrected_args_count, ge, params_size,
                     Operand(actual_params_size));
   __ masm()->Move(params_size, actual_params_size);
   __ Bind(&corrected_args_count);
