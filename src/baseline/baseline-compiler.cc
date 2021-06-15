@@ -239,25 +239,30 @@ const int kAverageBytecodeToInstructionRatio = 5;
 #else
 const int kAverageBytecodeToInstructionRatio = 7;
 #endif
-std::unique_ptr<AssemblerBuffer> AllocateBuffer(
-    Handle<BytecodeArray> bytecodes) {
+std::unique_ptr<AssemblerBuffer> AllocateBuffer(Isolate* isolate,
+                                                Handle<BytecodeArray> bytecodes,
+                                                bool onHeap) {
   int estimated_size;
   {
     DisallowHeapAllocation no_gc;
     estimated_size = BaselineCompiler::EstimateInstructionSize(*bytecodes);
   }
-  return NewAssemblerBuffer(RoundUp(estimated_size, 4 * KB));
+  // TODO(victorgomes): When compiling on heap, we allocate whatever is left
+  // over on the page with a minimum of the estimated_size.
+  return onHeap ? NewOnHeapAssemblerBuffer(isolate, estimated_size)
+                : NewAssemblerBuffer(RoundUp(estimated_size, 4 * KB));
 }
 }  // namespace
 
 BaselineCompiler::BaselineCompiler(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_function_info,
-    Handle<BytecodeArray> bytecode)
+    Handle<BytecodeArray> bytecode, bool onHeap)
     : isolate_(isolate),
       stats_(isolate->counters()->runtime_call_stats()),
       shared_function_info_(shared_function_info),
       bytecode_(bytecode),
-      masm_(isolate, CodeObjectRequired::kNo, AllocateBuffer(bytecode)),
+      masm_(isolate, CodeObjectRequired::kNo,
+            AllocateBuffer(isolate, bytecode, onHeap)),
       basm_(&masm_),
       iterator_(bytecode_),
       zone_(isolate->allocator(), ZONE_NAME),
@@ -304,9 +309,18 @@ MaybeHandle<Code> BaselineCompiler::Build(Isolate* isolate) {
   // Allocate the bytecode offset table.
   Handle<ByteArray> bytecode_offset_table =
       bytecode_offset_table_builder_.ToBytecodeOffsetTable(isolate);
-  return Factory::CodeBuilder(isolate, desc, CodeKind::BASELINE)
-      .set_bytecode_offset_table(bytecode_offset_table)
-      .TryBuild();
+  if (masm_.IsOnHeap()) {
+    // We compiled on heap, we need to finalise the code object fields.
+    DCHECK(FLAG_sparkplug_on_heap);
+    return Factory::CodeBuilder(isolate, desc, CodeKind::BASELINE)
+        .set_bytecode_offset_table(bytecode_offset_table)
+        .FinishBaselineCode(masm_.code().ToHandleChecked(),
+                            masm_.buffer_size());
+  } else {
+    return Factory::CodeBuilder(isolate, desc, CodeKind::BASELINE)
+        .set_bytecode_offset_table(bytecode_offset_table)
+        .TryBuild();
+  }
 }
 
 int BaselineCompiler::EstimateInstructionSize(BytecodeArray bytecode) {

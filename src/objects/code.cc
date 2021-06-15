@@ -131,6 +131,38 @@ void Code::CopyFromNoFlush(Heap* heap, const CodeDesc& desc) {
   }
 }
 
+void Code::CopyRelocInfo(Heap* heap, const CodeDesc& desc) {
+  // Copy reloc info.
+  CopyRelocInfoToByteArray(unchecked_relocation_info(), desc);
+
+  // Unbox handles and relocate.
+  Assembler* origin = desc.origin;
+  const int mode_mask = RelocInfo::PostCodegenRelocationMask();
+  for (RelocIterator it(*this, mode_mask); !it.done(); it.next()) {
+    RelocInfo::Mode mode = it.rinfo()->rmode();
+    if (RelocInfo::IsEmbeddedObjectMode(mode)) {
+      Handle<HeapObject> p = it.rinfo()->target_object_handle(origin);
+      it.rinfo()->set_target_object(heap, *p, UPDATE_WRITE_BARRIER,
+                                    SKIP_ICACHE_FLUSH);
+    } else if (RelocInfo::IsCodeTargetMode(mode)) {
+      // Rewrite code handles to direct pointers to the first instruction in the
+      // code object.
+      Handle<Object> p = it.rinfo()->target_object_handle(origin);
+      Code code = Code::cast(*p);
+      it.rinfo()->set_target_address(code.raw_instruction_start(),
+                                     UPDATE_WRITE_BARRIER, SKIP_ICACHE_FLUSH);
+    } else if (RelocInfo::IsRuntimeEntry(mode)) {
+      Address p = it.rinfo()->target_runtime_entry(origin);
+      it.rinfo()->set_target_runtime_entry(p, UPDATE_WRITE_BARRIER,
+                                           SKIP_ICACHE_FLUSH);
+    } else {
+      intptr_t delta =
+          raw_instruction_start() - reinterpret_cast<Address>(desc.buffer);
+      it.rinfo()->apply(delta);
+    }
+  }
+}
+
 SafepointEntry Code::GetSafepointEntry(Isolate* isolate, Address pc) {
   SafepointTable table(isolate, pc, *this);
   return table.FindEntry(pc);
