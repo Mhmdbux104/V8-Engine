@@ -8,6 +8,7 @@
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/objects-inl.h"
@@ -226,6 +227,47 @@ class ConstantInDictionaryPrototypeChainDependency final
   NameRef property_name_;
   ObjectRef constant_;
   PropertyKind kind_;
+};
+
+class DictionaryValueSameDependency final : public CompilationDependency {
+ public:
+  DictionaryValueSameDependency(JSHeapBroker* broker, const JSObjectRef& o,
+                                InternalIndex index,
+                                const ObjectRef& current_value)
+      : broker_(broker),
+        object_(o),
+        original_map_(o.map()),
+        index_(index),
+        saved_value_(current_value) {}
+
+  bool IsValid() const override {
+    // Ensure it's still valid to read at this location.
+    // read property at offset_ in object_
+    if (object_.object()->map() != *original_map_.object()) {
+      TRACE_BROKER_MISSING(broker_,
+                           "Map change detected in " << object_.object());
+      return false;
+    }
+    Handle<Object> value = JSObject::DictionaryPropertyAt(
+        broker_->isolate(), object_.object(), index_);
+    if (*value != *saved_value_.object()) {
+      TRACE_BROKER_MISSING(broker_, "Constant property value changed in "
+                                        << object_.object()
+                                        << " at InternalIndex "
+                                        << index_.as_int());
+      return false;
+    }
+    return true;
+  }
+
+  void Install(Handle<Code> code) const override {}
+
+ private:
+  JSHeapBroker* const broker_;
+  JSObjectRef object_;
+  MapRef original_map_;
+  InternalIndex index_;
+  ObjectRef saved_value_;
 };
 
 class TransitionDependency final : public CompilationDependency {
@@ -665,6 +707,16 @@ void CompilationDependencies::DependOnOwnConstantElement(
   DCHECK(holder.should_access_heap() || broker_->is_concurrent_inlining());
   RecordDependency(
       zone_->New<OwnConstantElementDependency>(holder, index, element));
+}
+
+void CompilationDependencies::DependOnDictionaryValueSame(
+    const JSObjectRef& o, InternalIndex index, const ObjectRef& current_value) {
+  // We only need to record a dependency if we are running on the background
+  // thread.
+  if (!broker_->IsMainThread()) {
+    RecordDependency(zone_->New<DictionaryValueSameDependency>(
+        broker_, o, index, current_value));
+  }
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {

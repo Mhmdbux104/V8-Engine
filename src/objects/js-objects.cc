@@ -5,7 +5,7 @@
 #include "src/objects/js-objects.h"
 
 #include "src/api/api-arguments-inl.h"
-#include "src/base/logging.h"
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/date/date.h"
 #include "src/execution/arguments.h"
@@ -4172,10 +4172,10 @@ Handle<Object> JSObject::FastPropertyAt(Handle<JSObject> object,
 }
 
 // static
-Handle<Object> JSObject::DictionaryPropertyAt(Handle<JSObject> object,
+Handle<Object> JSObject::DictionaryPropertyAt(Isolate* isolate,
+                                              Handle<JSObject> object,
                                               InternalIndex dict_index) {
-  Isolate* isolate = object->GetIsolate();
-
+  DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
   if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
     SwissNameDictionary dict = object->property_dictionary_swiss();
     return handle(dict.ValueAt(dict_index), isolate);
@@ -4183,6 +4183,30 @@ Handle<Object> JSObject::DictionaryPropertyAt(Handle<JSObject> object,
     NameDictionary dict = object->property_dictionary();
     return handle(dict.ValueAt(dict_index), isolate);
   }
+}
+
+// static
+base::Optional<Object> JSObject::TryDictionaryPropertyAt(
+    Isolate* isolate, Handle<JSObject> object, InternalIndex dict_index) {
+  base::Optional<Object> maybe_obj;
+  if (V8_ENABLE_SWISS_NAME_DICTIONARY_BOOL) {
+    SwissNameDictionary dict = object->property_dictionary_swiss();
+    const bool object_may_be_uninitialized =
+        ThreadId::Current() != isolate->thread_id() &&
+        isolate->heap()->IsPendingAllocation(dict);
+    if (object_may_be_uninitialized) return {};
+    maybe_obj = dict.TryValueAt(dict_index);
+  } else {
+    NameDictionary dict = object->property_dictionary();
+    const bool object_may_be_uninitialized =
+        ThreadId::Current() != isolate->thread_id() &&
+        isolate->heap()->IsPendingAllocation(dict);
+    if (object_may_be_uninitialized) return {};
+    maybe_obj = dict.TryValueAt(dict_index);
+  }
+
+  if (!maybe_obj) return {};
+  return maybe_obj.value();
 }
 
 // TODO(cbruni/jkummerow): Consider moving this into elements.cc.
