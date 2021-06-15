@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc604248_787d3749",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2280,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-15T08:47:56Z",
+      "side": 1,
+      "message": "My assumption was that it shouldn\u0027t be. I might be wrong but I would expect SweepingDone() that should always return true for large pages. That said: Even if that holds, I think I should add an explicit DCHECK here with a comment to document that. (There is a DCHECK in Page::cast as well, but it\u0027s probably worth it to have a !IsLargeObject check here as well)",
+      "parentUuid": "6ad10050_a5ea3d16",
+      "range": {
+        "startLine": 2280,
+        "startChar": 2,
+        "endLine": 2280,
+        "endChar": 6
+      },
+      "revId": "5e9932ab5a9fb802ea7fd0febcb9183e089a00ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b7e868bc_3eabf5ec",
         "filename": "src/heap/mark-compact.h",
         "patchSetId": 5
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-15T08:26:16Z",
       "side": 1,
       "message": "Related to above: Should we keep this as MemoryChunk?",
+      "range": {
+        "startLine": 516,
+        "startChar": 25,
+        "endLine": 516,
+        "endChar": 29
+      },
+      "revId": "5e9932ab5a9fb802ea7fd0febcb9183e089a00ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed9fdf7_b341c110",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-15T08:47:56Z",
+      "side": 1,
+      "message": "Not sure. My thinking was that the sweeper only deals with pages, so it should probably get a page as argument. Since this method only forwards to the sweeper, I used page here as well. That\u0027s why I thought filtering and going from BasicMemoryChunk --\u003e MemoryChunk --\u003e Page should probably be handled by the exposed API method. Wdyt?",
+      "parentUuid": "b7e868bc_3eabf5ec",
       "range": {
         "startLine": 516,
         "startChar": 25,
