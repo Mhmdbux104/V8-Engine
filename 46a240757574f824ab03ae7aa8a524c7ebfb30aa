@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fceb9ca_1363d444",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "I thought one of the headers above had torque dependency and inserting the includes here fixes missing symbols in this file. We will try to find the bad header and fix it there.\nRemoving the upstream for now.",
+      "parentUuid": "a7bed410_8a3bafb5",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ccdd44e_15f3cd27",
@@ -212,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1065f9_160b908e",
+        "filename": "src/codegen/handler-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82468251_59f9e0f2",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc8b9be6_74fcc8c2",
@@ -282,6 +318,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "314f3c79_a2a667c6",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "The \"return 0\" here is to make our UWP MSVC platform happy. If it\u0027s not against rules, I hope we could keep the returns.",
+      "parentUuid": "a5d57648_8a8cf987",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6629bbe_677d49a6",
@@ -295,6 +355,24 @@
       "writtenOn": "2021-06-11T08:54:58Z",
       "side": 1,
       "message": "This comment seems wrong. Did clang-format add this?",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c35ce63_ced1e3b4",
+        "filename": "src/runtime/runtime-atomics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6629bbe_677d49a6",
       "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -316,6 +394,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "401981a2_d25f536b",
+        "filename": "src/trap-handler/handler-outside.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "That would be awesome, thanks!\nIt was because g_thread_in_wasm_code is thread_local and we implement our own thread_local. Let me remove it for now, we should upstream those changes together. Hopefully by our next rebase we can use the wasm switch.",
+      "parentUuid": "0384e2ce_15a1218f",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e6273a0_1eaf7a21",
@@ -333,6 +429,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd10718c_11178987",
+        "filename": "src/utils/memcopy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e6273a0_1eaf7a21",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb7eb00_5809e5b7",
@@ -346,6 +460,24 @@
       "writtenOn": "2021-06-11T08:54:58Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bccaaa0f_28428815",
+        "filename": "src/utils/memcopy.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb7eb00_5809e5b7",
       "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -410,6 +542,24 @@
       "writtenOn": "2021-06-11T08:54:58Z",
       "side": 1,
       "message": "I think it would make more sense to just provide a (mostly) empty StdoutStream implementation for Starboard, i.e. change the \"#else\" above to:\n#elif defined(V8_OS_STARBOARD)\nclass StdoutStream : public std::ostream {...}\n#else\n\nMaybe then also change to OFStream is not needed?",
+      "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607b1044_afb92f71",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-15T00:02:52Z",
+      "side": 1,
+      "message": "Cool, we will try and upstream if that works. Thanks for the suggestion!",
+      "parentUuid": "98066dd1_9ac5c1aa",
       "revId": "46a240757574f824ab03ae7aa8a524c7ebfb30aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
