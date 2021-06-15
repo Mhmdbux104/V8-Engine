@@ -88,6 +88,24 @@
       "parentUuid": "e9c1a854_1250f87d",
       "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c4b10dd_09a4b84b",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-15T09:07:29Z",
+      "side": 1,
+      "message": "Hm, I\u0027m not sure how to help with this, our MSVC support is best-effort and I\u0027m limited in the number of ways I can debug this. Have you tried moving the definition of GetRegisterParameter to the end of interface-descriptors-inl.h as I mentioned above? It could be an acceptable workaround.",
+      "parentUuid": "983ebd73_fe76c580",
+      "revId": "2871e05cc323c5fcaa0bf5a817d9c39a53d40239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
