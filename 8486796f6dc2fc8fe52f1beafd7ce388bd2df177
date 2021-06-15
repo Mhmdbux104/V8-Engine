@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62528255_54b2dda4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T08:29:37Z",
+      "side": 1,
+      "message": "Per discussion, we found a middle way between extremes. Since the snapshot algorithm only concerns in-object properties, a new method on JSObject encapsulates that and disentangles it from the gc heap predicate calls we make here and there (via TryMakeRef).",
+      "parentUuid": "c15a8781_68b03423",
+      "revId": "8486796f6dc2fc8fe52f1beafd7ce388bd2df177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f25dd9ec_561e46a9",
