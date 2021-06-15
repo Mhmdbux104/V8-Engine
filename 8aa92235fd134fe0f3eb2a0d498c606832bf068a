@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76c0895f_ab28c169",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T20:01:14Z",
+      "side": 1,
+      "message": "A question for you guys, Georg and Jakob.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "174d5984_c31befc8",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-15T20:01:14Z",
+      "side": 1,
+      "message": "regarding this TODO, it seems that the LocalIsolateScope in which we create handles has a lifetime that doesn\u0027t include the broker retirement phase, and therefore I get a crash enumerating Refs in the broker at that point. I think we likely need to extend that scope to include code finalization. This is a bit complicated because it\u0027s no longer a \"scope\" at that point, since its lifetime now extends into a period of time on the main thread. Do you have thoughts?",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
