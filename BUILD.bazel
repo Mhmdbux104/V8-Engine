@@ -2295,9 +2295,11 @@ v8_mksnapshot(
 # =================================================
 
 cc_library(
-  name = "gtest_prod",
-  hdrs = [ "testing/gtest/include/gtest/gtest_prod.h" ],
-  deps = [ "//third_party/googletest/src:gtest_prod" ],
+    name = "gtest_prod",
+    hdrs = [ "@com_google_googletest//:googletest/include/gtest/gtest_prod.h" ],
+    include_prefix = "testing/gtest/include/",
+    strip_include_prefix = "googletest/include/",
+    deps = [ "@com_google_googletest//:gtest_prod" ],
 )
 
 v8_library(
