@@ -16,6 +16,194 @@
       "message": "removed unnecessary JSObject::property_array(kAcquireTag) accessor.",
       "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2c19749_eed59bab",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "For this very special use of acq-load, please comment why we need it and what orderings this protects.",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cfd815_3e305b6b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Is the cast needed or could we create a ref from the Object? If possible IMO that\u0027d be a bit nicer since it removes the mental load of \u0027now why is this guaranteed to be a heap object?\u0027.",
+      "range": {
+        "startLine": 572,
+        "startChar": 30,
+        "endLine": 572,
+        "endChar": 47
+      },
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e0290f9_4bed78eb",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Note to self: would be nice to add an explicit RelaxedLoadTag to this fn to make underlying semantics clear.",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7451b1ba_d276b22e",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 4006,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "nit: just `map()`",
+      "range": {
+        "startLine": 4006,
+        "startChar": 17,
+        "endLine": 4006,
+        "endChar": 23
+      },
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7f617b_d951d1b2",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "typo: shape\n\nOverall the considerations behind the snapshot algo use are complex enough that a long thorough comment here would be good. What kind of shape changes to we protect against? Why does the algo give this guarantee? What guarantees do we provide (the result is a tagged ptr) and not provide (anything regarding the value).",
+      "range": {
+        "startLine": 358,
+        "startChar": 12,
+        "endLine": 358,
+        "endChar": 16
+      },
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f0e72f_38fc120a",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Are we sure that it\u0027s okay to store a possibly-untagged value in Object?",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e888c180_b8f226fb",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Suggest a slight simplification:\n\n - Remove the `result` variable and the block.\n \n if (original_map !\u003d map(kAcquireLoad)) return {};\n return dangerous_object;",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfab2abb_9522d5e0",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Let\u0027s please combine these methods. It\u0027s currently a bit confusing since the names differ, yet both read only inobject properties, and one contains the snapshot protocol. It seems easiest to remove the non-snapshot method and perhaps mention the snapshotting algorithm (and why it\u0027s needed) in a comment here.",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d70367_a86a46d4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "q: Why does the LocalIsolate actually need an old allocation, unlike Isolate?",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7eb4dfc_c0a6a7fa",
+        "filename": "src/objects/objects.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T11:26:48Z",
+      "side": 1,
+      "message": "Please use IsolateT as the parameter name, see https://chromium-review.googlesource.com/c/v8/v8/+/2846880.",
+      "revId": "4e337798138d00ce5e1660637a60b51953a37b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
