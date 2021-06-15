@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc86379_08e8be95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-15T08:31:48Z",
+      "side": 1,
+      "message": "Sorry to be picky here but can we isolate the changes and make smaller CLs? This would allow the right people to only look at very specific changes which leads to faster turn-around times for CLs.",
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac90b4d4_5c34ec56",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-15T08:31:48Z",
+      "side": 1,
+      "message": "Could this be a separate CL?",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e3055d4_a0bb1f9e",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-15T08:31:48Z",
+      "side": 1,
+      "message": "Can we isolate just the Strdup changes in a separate CL?",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70103a68_146236a0",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-15T08:31:48Z",
+      "side": 1,
+      "message": "I assume this could be separate small CL and just sent to snapshot/ OWNERS?",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
