@@ -228,6 +228,60 @@ class ConstantInDictionaryPrototypeChainDependency final
   PropertyKind kind_;
 };
 
+class OwnConstantDataPropertyDependency final : public CompilationDependency {
+ public:
+  OwnConstantDataPropertyDependency(JSHeapBroker* broker, const JSObjectRef& o,
+                                    const MapRef& map,
+                                    Representation representation,
+                                    FieldIndex index,
+                                    const ObjectRef& current_value)
+      : broker_(broker),
+        object_(o),
+        original_map_(map),
+        representation_(representation),
+        index_(index),
+        value_(current_value) {}
+
+  bool IsValid() const override {
+    if (object_.object()->map() != *original_map_.object()) {
+      TRACE_BROKER_MISSING(broker_,
+                           "Map change detected in " << object_.object());
+      return false;
+    }
+    DisallowGarbageCollection no_heap_allocation;
+    Object property_value = object_.object()->RawFastPropertyAt(index_);
+    Object saved_value = *value_.object();
+    if (representation_.IsDouble()) {
+      // Compare doubles by value.
+      if (!property_value.IsHeapNumber() || !value_.object()->IsHeapNumber() ||
+          HeapNumber::cast(property_value).value_as_bits() !=
+              HeapNumber::cast(saved_value).value_as_bits()) {
+        TRACE_BROKER_MISSING(broker_,
+                             "Constant Double property value changed in "
+                                 << object_.object() << " at FieldIndex "
+                                 << index_.property_index());
+        return false;
+      }
+    } else if (property_value != saved_value) {
+      TRACE_BROKER_MISSING(broker_, "Constant property value changed in "
+                                        << object_.object() << " at FieldIndex "
+                                        << index_.property_index());
+      return false;
+    }
+    return true;
+  }
+
+  void Install(const MaybeObjectHandle& code) const override {}
+
+ private:
+  JSHeapBroker* const broker_;
+  JSObjectRef const object_;
+  MapRef const original_map_;
+  Representation const representation_;
+  FieldIndex const index_;
+  ObjectRef const value_;
+};
+
 class TransitionDependency final : public CompilationDependency {
  public:
   explicit TransitionDependency(const MapRef& map) : map_(map) {
@@ -665,6 +719,13 @@ void CompilationDependencies::DependOnOwnConstantElement(
   DCHECK(holder.should_access_heap() || broker_->is_concurrent_inlining());
   RecordDependency(
       zone_->New<OwnConstantElementDependency>(holder, index, element));
+}
+
+void CompilationDependencies::DependOnOwnConstantDataProperty(
+    const JSObjectRef& o, const MapRef& map, Representation representation,
+    FieldIndex index, const ObjectRef& current_value) {
+  RecordDependency(zone_->New<OwnConstantDataPropertyDependency>(
+      broker_, o, map, representation, index, current_value));
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
