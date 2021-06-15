@@ -157,6 +157,30 @@
       },
       "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ccf00a4_eb44761e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-15T08:59:20Z",
+      "side": 1,
+      "message": "let\u0027s make it an int, that\u0027s more consistent with other flags that expect positive values (a negative value here won\u0027t do any harm anyway)\n\nRe massive jump tables, if we don\u0027t generate those massive jump tables then we\u0027ll generate massive bytecode; both are bad. We already can generate arbitrarily large jump tables with repeated `yield`, so I don\u0027t see this as an issue.",
+      "parentUuid": "5b081b24_e351512e",
+      "range": {
+        "startLine": 1828,
+        "startChar": 18,
+        "endLine": 1828,
+        "endChar": 34
+      },
+      "revId": "3d3c86c1983292856258bed3d447c14f3b690932",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
