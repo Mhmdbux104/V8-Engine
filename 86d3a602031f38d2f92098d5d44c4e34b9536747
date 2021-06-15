@@ -20,6 +20,74 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b17d60d_387c4766",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T12:52:36Z",
+      "side": 1,
+      "message": "This could be a root in RO space (i.e. 1 single object per process).",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4c41324_356edda0",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T12:52:36Z",
+      "side": 1,
+      "message": "I think this is only relevant for builtin Code objects.",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3052414c_98f4a401",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T12:52:36Z",
+      "side": 1,
+      "message": "CodeBuilder was introduced to bottleneck code creation, please try to preserve a bottleneck for all this setup code instead of duplicating it.",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc55931c_e0a85edb",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-15T12:52:36Z",
+      "side": 1,
+      "message": "I wonder if this (\u003d mutable Code fields after initialization) impacts direct concurrent reads from TF.. I think we currently assume it\u0027s immutable thus a relaxed read (after passing IsPendingAllocation) is okay.",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ec87f97_b2236e28",
         "filename": "src/heap/factory.cc",
         "patchSetId": 7
