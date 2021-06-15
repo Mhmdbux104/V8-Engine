@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c927b374_feed3a0d",
+        "filename": ".bazelrc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-15T08:50:51Z",
+      "side": 1,
+      "message": "I think this should be `--action_env\u003dCC\u003dclang`, and extended to include more flags:\n```\nbuild --action_env\u003dBAZEL_COMPILER\u003dclang\nbuild --action_env\u003dCC\u003dclang\nbuild --action_env\u003dCXX\u003dclang++\nbuild --action_env\u003dPATH\nbuild --linkopt\u003d-fuse-ld\u003dlld\n```",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "85fdbfdd_9e3eff82",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "Thanks Piotr! It will be awesome if we had Envoy using this bazel port! Regarding your points:\n1. I wasn\u0027t planning to support Windows (at least initially), but I could give it a go if it is not too much work.\n2. I will support aarch64. However ppc64le and s390x are not officially supported by us. Hopefully ppc and s390 maintainers can help us out.\n3. What is it needed to support sanitizers? Only extra flags in .bazelrc?",
       "parentUuid": "85fdbfdd_9e3eff82",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2853a842_2ea3fe33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-15T08:50:51Z",
+      "side": 1,
+      "message": "Yes, I think only the extra flags in .bazelrc are needed for sanitizers. Basically, you need to replicate whatever GN is doing when \"is_{asan,lsan,msan,tsan,ubsan}\" flags are set, which I believe is only the extra defines, and then see if the builds with \"bazel build --config\u003d{asan,lsan,msan,tsan,ubsan} :d8\" still succeed.\n\nSee: https://github.com/envoyproxy/envoy/blob/cfc26054d31e2721d4d1c86411578a823b088b22/.bazelrc#L39-L71 - it probably includes too much, but it\u0027s a good source for what might be missing.",
+      "parentUuid": "d6e128d4_f7c36ca6",
       "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b081bd86_225b8a55",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 2320,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-15T08:50:51Z",
+      "side": 1,
+      "message": "Sounds good, thanks! I\u0027d appreciate if you could CC me on the follow-up CLs.",
+      "parentUuid": "ef86514e_f2034d8e",
+      "range": {
+        "startLine": 2320,
+        "startChar": 0,
+        "endLine": 2320,
+        "endChar": 8
+      },
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "803323dc_f4692b7e",
@@ -114,6 +173,24 @@
       "side": 1,
       "message": "I already have a follow up cl ready for that: https://chromium-review.googlesource.com/c/v8/v8/+/2960803/4",
       "parentUuid": "803323dc_f4692b7e",
+      "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a13cc1c_5c0f2c35",
+        "filename": "BUILD.bazel",
+        "patchSetId": 3
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1135301
+      },
+      "writtenOn": "2021-06-15T08:50:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "bc7cdf72_f0c88102",
       "revId": "4a08a2d30dcf9eae8333c2e9b4de469537ba0134",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
