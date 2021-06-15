@@ -16,6 +16,23 @@
       "message": "Sigurd, PTAL and let me know if you have any concerns about the change.",
       "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03994f5_f6b18479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-15T08:45:18Z",
+      "side": 1,
+      "message": "I\u0027m seeing a lot of AddToInactive calls, and I don\u0027t see how the invariant that you rely on is guaranteed. Could you help me understand why it initially holds, and why it is preserved?",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
