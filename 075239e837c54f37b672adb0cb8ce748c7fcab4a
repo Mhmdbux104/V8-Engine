@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8d8e33_f3d021d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-15T15:24:18Z",
+      "side": 1,
+      "message": "As discussed. PTAL.\n\nDrive-by cleanup: dropped an unused function.",
+      "revId": "075239e837c54f37b672adb0cb8ce748c7fcab4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
