@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "018115a1_5185a538",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T14:01:22Z",
+      "side": 1,
+      "message": "It\u0027s not the same, value() CHECKs while operator* and operator-\u003e only DCHECK.",
+      "parentUuid": "51098c34_0679426c",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d382b70_75f180cf",
         "filename": "src/compiler/heap-refs.h",
         "patchSetId": 13
@@ -224,6 +242,24 @@
       "side": 1,
       "message": "I couldn\u0027t find a way to repro. From the looks of it, we are creating new nodes but not plugging them into the graph. Those nodes would be marked as dead and collected in the next GraphTrimmer phase.",
       "parentUuid": "062f21a7_f2afa50b",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c6612c_2fade631",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-15T14:01:22Z",
+      "side": 1,
+      "message": "They are entered into the effect and control chain depending on their operators.",
+      "parentUuid": "d08bb0c4_40fdaf56",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
