@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b5eecb_8f9256ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-15T08:41:06Z",
+      "side": 1,
+      "message": "Sigurd, PTAL and let me know if you have any concerns about the change.",
+      "revId": "8c2cb6a5d2972855dd6d15f7f1692cbefca1261f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
