@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb529e0_757b9381",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-15T08:54:11Z",
+      "side": 1,
+      "message": "closing ] ?",
+      "range": {
+        "startLine": 317,
+        "startChar": 4,
+        "endLine": 317,
+        "endChar": 8
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeca316e_82c4f3a5",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-15T08:54:11Z",
+      "side": 1,
+      "message": "maybe add ##__LINE__ to avoid name conflicts",
+      "range": {
+        "startLine": 456,
+        "startChar": 29,
+        "endLine": 456,
+        "endChar": 45
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
