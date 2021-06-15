@@ -18,6 +18,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "767d76c9_d0d2ad9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-15T09:52:59Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e3d212_2b1db2fc",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-15T09:52:59Z",
+      "side": 1,
+      "message": "Ditto?",
+      "range": {
+        "startLine": 312,
+        "startChar": 54,
+        "endLine": 312,
+        "endChar": 65
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3706beb8_7e1f96c8",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-15T09:52:59Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s better to use std::stingstream here instead?",
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbb529e0_757b9381",
@@ -36,6 +93,52 @@
         "startChar": 4,
         "endLine": 317,
         "endChar": 8
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "175751c8_e800121e",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-15T09:52:59Z",
+      "side": 1,
+      "message": "Maybe const std::string\u0026 to avoid unnecessary copying?",
+      "range": {
+        "startLine": 300,
+        "startChar": 31,
+        "endLine": 300,
+        "endChar": 42
+      },
+      "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dfa2610_48a69f82",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-15T09:52:59Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 312,
+        "startChar": 47,
+        "endLine": 312,
+        "endChar": 58
       },
       "revId": "ceba14770eb5e0de3784e0c907e0f06549fb1bc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
