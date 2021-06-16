@@ -7146,6 +7146,10 @@ UNINITIALIZED_HEAP_TEST(CodeLargeObjectSpace64k) {
   // Simulate having a system with 64k OS pages.
   i::FLAG_v8_os_page_size = 64;
 
+  // We need to invoke this such that Heap::MaxRegularHeapObjectSize() picks up
+  // the new page size.
+  Heap::InitializeOncePerProcess();
+
   // Initialize the isolate manually to make sure --v8-os-page-size is taken
   // into account.
   v8::Isolate::CreateParams create_params;
