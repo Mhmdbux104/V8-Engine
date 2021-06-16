@@ -2285,9 +2285,8 @@ void BytecodeGraphBuilder::VisitCreateClosure() {
           : AllocationType::kYoung;
 
   const Operator* op = javascript()->CreateClosure(
-      shared_info.object(),
-      jsgraph()->isolate()->builtins()->code_handle(Builtin::kCompileLazy),
-      allocation);
+      shared_info.object(), BUILTIN_CODE(jsgraph()->isolate(), CompileLazy),
+      jsgraph()->isolate(), allocation);
   Node* closure = NewNode(
       op, BuildLoadFeedbackCell(bytecode_iterator().GetIndexOperand(1)));
   environment()->BindAccumulator(closure);

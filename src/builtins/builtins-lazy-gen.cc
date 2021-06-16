@@ -7,6 +7,8 @@
 #include "src/builtins/builtins-utils-gen.h"
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
+#include "src/objects/code-inl.h"
+#include "src/objects/code.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/shared-function-info.h"
 
@@ -19,6 +21,7 @@ void LazyBuiltinsAssembler::GenerateTailCallToJSCode(
   auto context = Parameter<Context>(Descriptor::kContext);
   auto new_target = Parameter<Object>(Descriptor::kNewTarget);
 
+  Comment("LazyBuiltinsAssembler::GenerateTailCallToJSCode");
   TailCallJSCode(code, context, function, new_target, argc);
 }
 
@@ -75,15 +78,16 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     Label heal_optimized_code_slot(this);
     TNode<MaybeObject> maybe_optimized_code_entry = LoadMaybeWeakObjectField(
         feedback_vector, FeedbackVector::kMaybeOptimizedCodeOffset);
-    // Optimized code slot is a weak reference.
-    TNode<Code> optimized_code = CAST(GetHeapObjectAssumeWeak(
+
+    // Optimized code slot is a weak reference to CodeT object.
+    TNode<CodeT> code_t = CAST(GetHeapObjectAssumeWeak(
         maybe_optimized_code_entry, &heal_optimized_code_slot));
+    TNode<Code> optimized_code = FromCodeT(code_t);
 
     // Check if the optimized code is marked for deopt. If it is, call the
     // runtime to clear it.
     TNode<CodeDataContainer> code_data_container =
-        CAST(LoadObjectField(optimized_code, Code::kCodeDataContainerOffset));
-
+        CodeDataContainerFromCodeT(code_t);
     TNode<Int32T> code_kind_specific_flags = LoadObjectField<Int32T>(
         code_data_container, CodeDataContainer::kKindSpecificFlagsOffset);
     GotoIf(IsSetWord32<Code::MarkedForDeoptimizationField>(
@@ -92,19 +96,24 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
     // Optimized code is good, get it into the closure and link the closure into
     // the optimized functions list, then tail call the optimized code.
-    StoreObjectField(function, JSFunction::kCodeOffset, optimized_code);
+    StoreObjectField(function, JSFunction::kCodeOffset,
+                     ToCodeT(optimized_code, code_data_container));
+    Comment("MaybeTailCallOptimizedCodeSlot:: GenerateTailCallToJSCode");
+    // TODO(ishell): call CodeT directly.
     GenerateTailCallToJSCode(optimized_code, function);
 
     // Optimized code slot contains deoptimized code or code is cleared and
     // optimized code marker isn't updated. Evict the code, update the marker
     // and re-enter the closure's code.
     BIND(&heal_optimized_code_slot);
+    Comment("MaybeTailCallOptimizedCodeSlot:: BIND(&heal_optimized_code_slot)");
     GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
   }
 
   // Fall-through if the optimized code cell is clear and there is no
   // optimization marker.
   BIND(&fallthrough);
+  Comment("MaybeTailCallOptimizedCodeSlot:: BIND(&fallthrough)");
 }
 
 void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
@@ -143,7 +152,7 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   BIND(&maybe_use_sfi_code);
   CSA_ASSERT(this, TaggedNotEqual(sfi_code, HeapConstant(BUILTIN_CODE(
                                                 isolate(), CompileLazy))));
-  StoreObjectField(function, JSFunction::kCodeOffset, sfi_code);
+  StoreObjectField(function, JSFunction::kCodeOffset, ToCodeT(sfi_code));
 
   Label tailcall_code(this);
   Label baseline(this);
@@ -184,9 +193,12 @@ TF_BUILTIN(CompileLazy, LazyBuiltinsAssembler) {
 TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
 
+  Handle<Code> compile_lazy = BUILTIN_CODE(isolate(), CompileLazy);
+  TNode<Code> code = HeapConstant(compile_lazy);
   // Set the code slot inside the JSFunction to CompileLazy.
-  TNode<Code> code = HeapConstant(BUILTIN_CODE(isolate(), CompileLazy));
-  StoreObjectField(function, JSFunction::kCodeOffset, code);
+  // TODO(ishell): support embedding of CodeDataContainer constants.
+  StoreObjectField(function, JSFunction::kCodeOffset, ToCodeT(code));
+  // TODO(ishell): call CodeT directly.
   GenerateTailCallToJSCode(code, function);
 }
 

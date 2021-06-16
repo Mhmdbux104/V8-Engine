@@ -32,6 +32,22 @@ BOOL_GETTER(StackFrameInfo, flags, IsStrict, IsStrictBit::kShift)
 BOOL_GETTER(StackFrameInfo, flags, IsConstructor, IsConstructorBit::kShift)
 BOOL_GETTER(StackFrameInfo, flags, IsAsync, IsAsyncBit::kShift)
 
+DEF_GETTER(StackFrameInfo, code_object, HeapObject) {
+  HeapObject value = TorqueGeneratedClass::code_object(cage_base);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL && value.IsCodeT()) {
+    return FromCodeT(CodeT::cast(value));
+  }
+  return value;
+}
+
+void StackFrameInfo::set_code_object(HeapObject code, WriteBarrierMode mode) {
+  if (V8_EXTERNAL_CODE_SPACE_BOOL && code.IsCode()) {
+    TorqueGeneratedClass::set_code_object(ToCodeT(Code::cast(code)), mode);
+  } else {
+    TorqueGeneratedClass::set_code_object(code, mode);
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
 
