@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e01857a_0aa4e93c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T07:02:28Z",
+      "side": 1,
+      "message": "Sry the rebase was unintended - I was trying to upload my own CL as a dep which for some reason refuses.",
+      "revId": "87288753da4d0486a3979921fe55c8bd948e70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
