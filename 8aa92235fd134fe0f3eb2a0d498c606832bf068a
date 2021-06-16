@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8c093b5_b8895d6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:52:31Z",
+      "side": 1,
+      "message": "Only nits, lgtm from my side.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d47cc4_a0dc3d9c",
@@ -284,6 +301,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1de2e76d_fb98d1b0",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:52:31Z",
+      "side": 1,
+      "message": "nit: just `return MakeRef(...)`",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c0f96d3_99cbe3a2",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 24
@@ -300,6 +334,29 @@
         "startChar": 39,
         "endLine": 3077,
         "endChar": 56
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f6bac09_94dd0473",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:52:31Z",
+      "side": 1,
+      "message": "nit: `*map().object() !\u003d map`",
+      "range": {
+        "startLine": 3086,
+        "startChar": 8,
+        "endLine": 3086,
+        "endChar": 31
       },
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -335,6 +392,46 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "A non-writable and non-configurable property is guaranteed to be constant forever. The dependency here is needed to deal with having read the previous value due to concurrency. How about: ... will be taken to protect against inconsistency due to weak memory concurrency.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f463cd_2bc484a2",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:52:31Z",
+      "side": 1,
+      "message": "Thanks this is the kind of documentation that will be very useful in the future.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4898770f_a5f528df",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:52:31Z",
+      "side": 1,
+      "message": "Suggestion: `maybe_tagged_object` or so would clarify why it\u0027s dangerous.",
+      "range": {
+        "startLine": 375,
+        "startChar": 9,
+        "endLine": 375,
+        "endChar": 25
+      },
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
