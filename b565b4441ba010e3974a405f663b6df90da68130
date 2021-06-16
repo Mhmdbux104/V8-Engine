@@ -33,6 +33,23 @@
       "message": "Very cool, src/heap LGTM",
       "revId": "b565b4441ba010e3974a405f663b6df90da68130",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78c2cd25_99761e59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-16T13:19:41Z",
+      "side": 1,
+      "message": "rubber stamp for web-snapshot",
+      "revId": "b565b4441ba010e3974a405f663b6df90da68130",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
