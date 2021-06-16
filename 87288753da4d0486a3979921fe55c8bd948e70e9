@@ -16,6 +16,23 @@
       "message": "Sry the rebase was unintended - I was trying to upload my own CL as a dep which for some reason refuses.",
       "revId": "87288753da4d0486a3979921fe55c8bd948e70e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec3b193_a9e0119c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "DBC from Santiago: Use the predicate directly (ObjectMayBeUninitialized()).",
+      "revId": "87288753da4d0486a3979921fe55c8bd948e70e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

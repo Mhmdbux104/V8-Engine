@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d6ccbd_95d5e09d",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68d47cc4_a0dc3d9c",
+      "range": {
+        "startLine": 238,
+        "startChar": 53,
+        "endLine": 238,
+        "endChar": 66
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "498d536f_be9e3cce",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "Given that representation and value can change too, please use the \"original_\" prefix for all of them or for none.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd213cc_48bad781",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "498d536f_be9e3cce",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "959717f9_08b7460a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Thanks, these are clarifying names.",
+      "parentUuid": "39efa469_3e78801a",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "812d6eff_044941a2",
@@ -105,6 +165,30 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "Actually you\u0027re comparing by bit pattern.",
+      "range": {
+        "startLine": 256,
+        "startChar": 28,
+        "endLine": 256,
+        "endChar": 33
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b39288a_b9d4a6ce",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "812d6eff_044941a2",
       "range": {
         "startLine": 256,
         "startChar": 28,
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1c5ec56_24267515",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Oh, thank you.",
+      "parentUuid": "92003f9d_27513ef0",
+      "range": {
+        "startLine": 257,
+        "startChar": 45,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb5f4ccf_e3514a7f",
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67a7015a_51c4978a",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb5f4ccf_e3514a7f",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0009703e_132981e7",
@@ -168,6 +294,30 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "holder, like elsewhere",
+      "range": {
+        "startLine": 535,
+        "startChar": 38,
+        "endLine": 535,
+        "endChar": 46
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c415968_c02bc037",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0009703e_132981e7",
       "range": {
         "startLine": 535,
         "startChar": 38,
@@ -201,6 +351,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a4683a_27a4a498",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "I eliminated this comment, thinking that the trickiest aspect moved into JSObject::RawInobjectPropertyAt(map, index), where a very full comment exists.",
+      "parentUuid": "903ddd39_8fedbd5d",
+      "range": {
+        "startLine": 548,
+        "startChar": 25,
+        "endLine": 548,
+        "endChar": 31
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ca090d9_0758381a",
@@ -214,6 +388,24 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "Isn\u0027t this a data race?",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7914b0ad_a10c87d9",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Okay, I believe I need to use relaxed semantics here. Co-ordinating with Santiago who is working in a similar area...",
+      "parentUuid": "4ca090d9_0758381a",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -241,6 +433,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e721508_0a583a74",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "I reworked this comment.",
+      "parentUuid": "4fd7526c_3c847f26",
+      "range": {
+        "startLine": 592,
+        "startChar": 43,
+        "endLine": 592,
+        "endChar": 62
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c031f931_34cb1cb9",
@@ -254,6 +470,30 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "Nit: value-\u003eobject()",
+      "range": {
+        "startLine": 608,
+        "startChar": 42,
+        "endLine": 608,
+        "endChar": 64
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72375bf7_764d67e9",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c031f931_34cb1cb9",
       "range": {
         "startLine": 608,
         "startChar": 42,
@@ -299,6 +539,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2901b9e0_5a36a170",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Okay, removed. But there are two handles being created, first the one for the newly allocated HeapNumber in WrapForRead, and then the persistent handle. I guess that is just an unavoidable aspect of the system? That is, when we use LocalFactory methods to allocate on the background thread, we\u0027re going to get a handle around the object, but it\u0027s scoping is not long enough for *Ref lifetimes. So we need to create a persistent handle.",
+      "parentUuid": "4fbb9a0b_ffe43a04",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de2e76d_fb98d1b0",
@@ -316,6 +574,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c281d7d0_e8d35b98",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1de2e76d_fb98d1b0",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c0f96d3_99cbe3a2",
@@ -329,6 +605,30 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "Maybe let\u0027s rename this to RawInobjectPropertyAt.",
+      "range": {
+        "startLine": 3077,
+        "startChar": 39,
+        "endLine": 3077,
+        "endChar": 56
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e506a42_a7a5b27d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c0f96d3_99cbe3a2",
       "range": {
         "startLine": 3077,
         "startChar": 39,
@@ -362,6 +662,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a0d4106_bb07d6c2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3086,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "To do this I needed to change the map variable name to current_map, but this is better I think.",
+      "parentUuid": "6f6bac09_94dd0473",
+      "range": {
+        "startLine": 3086,
+        "startChar": 8,
+        "endLine": 3086,
+        "endChar": 31
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54ba467b_11750b34",
@@ -375,6 +699,24 @@
       "writtenOn": "2021-06-16T05:00:45Z",
       "side": 1,
       "message": "I want to make this a bit more foolproof (also for the element case), but for this CL it\u0027s okay.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59da6a6_00226456",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Yes...truly, we shouldn\u0027t tolerate a non-null dependencies ptr if we are on the background thread, but I agree, let\u0027s come back to it.",
+      "parentUuid": "54ba467b_11750b34",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -398,6 +740,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6bc0185f_d725e52d",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "More precise is indeed better, I\u0027m often forgetting the non-writable, non-configurable case.",
+      "parentUuid": "95656c41_9e35bc89",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e4f463cd_2bc484a2",
         "filename": "src/objects/js-objects-inl.h",
         "patchSetId": 24
@@ -409,6 +769,24 @@
       "writtenOn": "2021-06-16T05:52:31Z",
       "side": 1,
       "message": "Thanks this is the kind of documentation that will be very useful in the future.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602d88e7_a1e15edb",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "It\u0027s my masterpiece! 🎉",
+      "parentUuid": "e4f463cd_2bc484a2",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -436,6 +814,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a86fb2_3d724c45",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4898770f_a5f528df",
+      "range": {
+        "startLine": 375,
+        "startChar": 9,
+        "endLine": 375,
+        "endChar": 25
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "429f010f_8e36c14a",
@@ -449,6 +851,24 @@
       "writtenOn": "2021-06-16T05:56:14Z",
       "side": 1,
       "message": "Suggestion, perhaps for a followup: instead of passing both IsolateT and allocation_type as template params, we could define DefaultAllocationType\u003cIsolateT\u003e and use that inside \n\n template \u003ctypename IsolateT\u003e\n Handle\u003cObject\u003e Object::WrapForRead(...)\n \n(This\u0027d be easy to implement now locally in objects.h and later move to a more accessible spot.)",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9af0610_f5b01b99",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Perfect -- I\u0027ll make a follow up CL on this one.",
+      "parentUuid": "429f010f_8e36c14a",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86568921_10f74e58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T11:20:52Z",
+      "side": 1,
+      "message": "Thanks Georg and Jakob.\n\nPer conversation with Santiago, it makes sense to specify relaxed semantics for load/store of the raw_properties_or_hash field. To that end, I updated load/store sites that were involved in post-creation modification and inspection of those fields.",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
