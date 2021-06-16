@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afb2c2b_391dbd0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-16T02:09:35Z",
+      "side": 1,
+      "message": "SG.",
+      "parentUuid": "2fc86379_08e8be95",
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac90b4d4_5c34ec56",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-06-15T08:31:48Z",
       "side": 1,
       "message": "Could this be a separate CL?",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 25
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e971f1f8_f6b058d5",
+        "filename": "src/base/cpu.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-16T02:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac90b4d4_5c34ec56",
       "range": {
         "startLine": 124,
         "startChar": 7,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b834175b_4e2fefa1",
+        "filename": "src/base/platform/wrappers.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-16T02:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3055d4_a0bb1f9e",
+      "range": {
+        "startLine": 37,
+        "startChar": 13,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70103a68_146236a0",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-15T08:31:48Z",
       "side": 1,
       "message": "I assume this could be separate small CL and just sent to snapshot/ OWNERS?",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "b8ca166b0c6d2d6db2aec082ee4660cc48c57924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2838ee1_9f3e2971",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-16T02:09:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70103a68_146236a0",
       "range": {
         "startLine": 29,
         "startChar": 11,
