@@ -20,6 +20,235 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68d47cc4_a0dc3d9c",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Let\u0027s just call it \"value\", see also next comment.",
+      "range": {
+        "startLine": 238,
+        "startChar": 53,
+        "endLine": 238,
+        "endChar": 66
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "498d536f_be9e3cce",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Given that representation and value can change too, please use the \"original_\" prefix for all of them or for none.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39efa469_3e78801a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "How about \"previous_value\" or \"used_value\", and \"current_value\"?",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "812d6eff_044941a2",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Actually you\u0027re comparing by bit pattern.",
+      "range": {
+        "startLine": 256,
+        "startChar": 28,
+        "endLine": 256,
+        "endChar": 33
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92003f9d_27513ef0",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "You defined a variable for this (saved_value).",
+      "range": {
+        "startLine": 257,
+        "startChar": 45,
+        "endLine": 257,
+        "endChar": 62
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb5f4ccf_e3514a7f",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Please describe the dependency (e.g. \"record the assumption that ...\")",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0009703e_132981e7",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "holder, like elsewhere",
+      "range": {
+        "startLine": 535,
+        "startChar": 38,
+        "endLine": 535,
+        "endChar": 46
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "903ddd39_8fedbd5d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "field_index?",
+      "range": {
+        "startLine": 548,
+        "startChar": 25,
+        "endLine": 548,
+        "endChar": 31
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ca090d9_0758381a",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Isn\u0027t this a data race?",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd7526c_3c847f26",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": ".. if it passes ...",
+      "range": {
+        "startLine": 592,
+        "startChar": 43,
+        "endLine": 592,
+        "endChar": 62
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c031f931_34cb1cb9",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Nit: value-\u003eobject()",
+      "range": {
+        "startLine": 608,
+        "startChar": 42,
+        "endLine": 608,
+        "endChar": 64
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "174d5984_c31befc8",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 24
@@ -49,6 +278,63 @@
       "side": 1,
       "message": "That\u0027s exactly what persistent handles are for. By passing a raw object to MakeRef you ask it to create the persistent handle for you. You could also create the persistent handle yourself here right after the call to WrapForRead and then pass that to MakeRef. That\u0027s equivalent, just more verbose.\n\nI think you can just remove the TODO.",
       "parentUuid": "174d5984_c31befc8",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0f96d3_99cbe3a2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "Maybe let\u0027s rename this to RawInobjectPropertyAt.",
+      "range": {
+        "startLine": 3077,
+        "startChar": 39,
+        "endLine": 3077,
+        "endChar": 56
+      },
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54ba467b_11750b34",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 4023,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "I want to make this a bit more foolproof (also for the element case), but for this CL it\u0027s okay.",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95656c41_9e35bc89",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T05:00:45Z",
+      "side": 1,
+      "message": "A non-writable and non-configurable property is guaranteed to be constant forever. The dependency here is needed to deal with having read the previous value due to concurrency. How about: ... will be taken to protect against inconsistency due to weak memory concurrency.",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
