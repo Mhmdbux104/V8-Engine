@@ -902,7 +902,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     // As an optimization, if the kind-specific flags match that of a canonical
     // container, it will be used instead.
     CodeBuilder& set_read_only_data_container(int32_t flags) {
-      read_only_data_container_ = true;
+      // In V8_EXTERNAL_CODE_SPACE mode we never share the CodeDataContainers.
+      read_only_data_container_ = !V8_EXTERNAL_CODE_SPACE_BOOL;
       kind_specific_flags_ = flags;
       return *this;
     }
