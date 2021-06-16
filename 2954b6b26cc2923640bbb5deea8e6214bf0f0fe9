@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d94b77f_752c7462",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T12:19:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9223bef_50f9cf33",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20e16a1_751412ef",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-16T11:53:46Z",
       "side": 1,
       "message": "Is this for Santiago\u0027s CL?",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9317d081_0cbbf494",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T12:19:14Z",
+      "side": 1,
+      "message": "This was an error, I returned it to non-atomic load.",
+      "parentUuid": "f20e16a1_751412ef",
       "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f249635_e0dd70e7",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T12:19:14Z",
+      "side": 1,
+      "message": "This was an error, I returned it to non-atomic load.",
+      "parentUuid": "de77c7c9_5e4be1e6",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f4fadb_a1e79d89",
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f21155a7_6c596bd3",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T12:19:14Z",
+      "side": 1,
+      "message": "Indeed, we are not. I made an error and ended up specifying relaxed loads for loads on the main thread, when I should have left them non-atomic.",
+      "parentUuid": "55f4fadb_a1e79d89",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b822a367_98a33f8e",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-06-16T11:38:29Z",
       "side": 1,
       "message": "If these are called from the main thread they should continue to use the non-atomic getters.",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4e6e8b_ccf3b238",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-16T12:19:14Z",
+      "side": 1,
+      "message": "Ah, thanks, I had a bit of the wrong idea. I updated all locations in factory.cc to use relaxed stores as well.",
+      "parentUuid": "b822a367_98a33f8e",
       "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
