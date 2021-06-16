@@ -16,6 +16,40 @@
       "message": "Thanks Georg and Jakob.\n\nPer conversation with Santiago, it makes sense to specify relaxed semantics for load/store of the raw_properties_or_hash field. To that end, I updated load/store sites that were involved in post-creation modification and inspection of those fields.",
       "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9223bef_50f9cf33",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T11:38:29Z",
+      "side": 1,
+      "message": "Please keep the old overload for HeapObject too (skipping the IsHeapObject was intentional since often we know we are holding a HeapObject).",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b822a367_98a33f8e",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 27
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T11:38:29Z",
+      "side": 1,
+      "message": "If these are called from the main thread they should continue to use the non-atomic getters.",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

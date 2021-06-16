@@ -871,6 +871,24 @@
       "parentUuid": "429f010f_8e36c14a",
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665dfd1b_8d3e4205",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T11:38:29Z",
+      "side": 1,
+      "message": "Offline Leszek suggested: \"We could also override NewHeapNumber in factory and localfactory, calling the factory base function with a different default allocation type arg\"",
+      "parentUuid": "c9af0610_f5b01b99",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
