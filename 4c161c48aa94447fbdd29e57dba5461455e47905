@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19e48e0b_024e7350",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T08:10:40Z",
+      "side": 1,
+      "message": "Please see my comments in this file and the header on Michael\u0027s CL.",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71775d4c_3a9386cb",
         "filename": "src/compiler/js-heap-broker.h",
         "patchSetId": 14
@@ -31,6 +48,29 @@
       "writtenOn": "2021-06-16T06:20:36Z",
       "side": 1,
       "message": "Nit: please just move both up (doesn\u0027t make sense for one to be private and the other public).",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a52e7b_5e72a0b3",
+        "filename": "src/compiler/js-native-context-specialization.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T08:10:40Z",
+      "side": 1,
+      "message": "property access",
+      "range": {
+        "startLine": 155,
+        "startChar": 9,
+        "endLine": 155,
+        "endChar": 19
+      },
       "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +94,23 @@
         "endLine": 4189,
         "endChar": 35
       },
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a5e338_0e62a706",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T08:10:40Z",
+      "side": 1,
+      "message": "This is a data race, isn\u0027t it?",
       "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
