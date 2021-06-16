@@ -397,7 +397,7 @@ if (v8_enable_short_builtin_calls == "") {
       v8_current_cpu == "x64" || (!is_android && v8_current_cpu == "arm64")
 }
 if (v8_enable_external_code_space == "") {
-  v8_enable_external_code_space = false
+  v8_enable_external_code_space = v8_current_cpu == "x64"
 }
 if (v8_enable_single_generation == "") {
   v8_enable_single_generation = v8_disable_write_barriers
@@ -906,7 +906,11 @@ config("features") {
     defines += [ "V8_ENABLE_WEBASSEMBLY" ]
   }
   if (v8_dict_property_const_tracking) {
-    defines += [ "V8_DICT_PROPERTY_CONST_TRACKING" ]
+    # Temporarily reuse the "dict_property_const_tracking" bots for testing
+    # "v8_enable_external_code_space" mode.
+    # TODO(v8:11880): Switch back when all the changes are landed.
+    defines += [ "V8_EXTERNAL_CODE_SPACE" ]
+    # defines += [ "V8_DICT_PROPERTY_CONST_TRACKING" ]
   }
   if (v8_allow_javascript_in_promise_hooks) {
     defines += [ "V8_ALLOW_JAVASCRIPT_IN_PROMISE_HOOKS" ]
