@@ -88,6 +88,23 @@
       "parentUuid": "e2eed882_9d166b7e",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67793c12_442e5126",
+        "filename": "src/execution/arm64/frame-constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-16T18:33:25Z",
+      "side": 1,
+      "message": "Hi Zhi, is there a need to also guard this constant using `V8_ENABLE_WEBASSEMBLY` and fall back to `kDoubleSize` if Wasm is not enabled?\n\nJust wanted to double check as https://crrev.com/c/2912778 only pushes the full Simd registers if Wasm is enabled and I wasn\u0027t sure if it would affect this constant too.",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
