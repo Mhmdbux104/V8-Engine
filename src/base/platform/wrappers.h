@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_BASE_PLATFORM_WRAPPERS_H_
-#define V8_BASE_PLATFORM_WRAPPERS_H_
+#ifndef SRC_BASE_PLATFORM_WRAPPERS_H_
+#define SRC_BASE_PLATFORM_WRAPPERS_H_
 
 #include <stddef.h>
 #include <stdio.h>
@@ -14,6 +14,7 @@
 
 #if defined(V8_OS_STARBOARD)
 #include "starboard/memory.h"
+#include "starboard/string.h"
 #endif
 
 namespace v8 {
@@ -33,6 +34,8 @@ inline void Free(void* memory) { return free(memory); }
 
 inline void* Calloc(size_t count, size_t size) { return calloc(count, size); }
 
+inline char* Strdup(const char* source) { return strdup(source); }
+
 inline FILE* Fopen(const char* filename, const char* mode) {
   return fopen(filename, mode);
 }
@@ -41,7 +44,7 @@ inline int Fclose(FILE* stream) { return fclose(stream); }
 
 #else  // V8_OS_STARBOARD
 
-inline void* Malloc(size_t size) { return SbMemoryAlloc(size); }
+inline void* Malloc(size_t size) { return SbMemoryAllocate(size); }
 
 inline void* Realloc(void* memory, size_t size) {
   return SbMemoryReallocate(memory, size);
@@ -53,6 +56,8 @@ inline void* Calloc(size_t count, size_t size) {
   return SbMemoryCalloc(count, size);
 }
 
+inline char* Strdup(const char* source) { return SbStringDuplicate(source); }
+
 inline FILE* Fopen(const char* filename, const char* mode) { return NULL; }
 
 inline int Fclose(FILE* stream) { return -1; }
@@ -62,4 +67,5 @@ inline int Fclose(FILE* stream) { return -1; }
 }  // namespace base
 }  // namespace v8
 
-#endif  // V8_BASE_PLATFORM_WRAPPERS_H_
+#endif  // SRC_BASE_PLATFORM_WRAPPERS_H_
+
