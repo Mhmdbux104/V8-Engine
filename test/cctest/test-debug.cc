@@ -818,7 +818,7 @@ TEST(BreakPointInlinedBuiltin) {
   CompileRun(
       "%PrepareFunctionForOptimization(test);"
       "test(0.5); test(0.6);"
-      "%OptimizeFunctionOnNextCall(test); test(0.7);");
+      "%OptimizeFunctionOnNextCall(test); test(0.7); %DebugPrint(test);");
   CHECK_EQ(0, break_point_hit_count);
 
   // Run with breakpoint.

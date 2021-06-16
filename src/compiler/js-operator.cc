@@ -1287,11 +1287,17 @@ const Operator* JSOperatorBuilder::CreateBoundFunction(size_t arity,
 }
 
 const Operator* JSOperatorBuilder::CreateClosure(
-    Handle<SharedFunctionInfo> shared_info, Handle<Code> code,
+    Handle<SharedFunctionInfo> shared_info, Handle<Code> code, Isolate* isolate,
     AllocationType allocation) {
   static constexpr int kFeedbackCell = 1;
   static constexpr int kArity = kFeedbackCell;
-  CreateClosureParameters parameters(shared_info, code, allocation);
+  Handle<CodeT> the_code;
+#if V8_EXTERNAL_CODE_SPACE
+  the_code = handle(code->code_data_container(kAcquireLoad), isolate);
+#else
+  the_code = code;
+#endif
+  CreateClosureParameters parameters(shared_info, the_code, allocation);
   return zone()->New<Operator1<CreateClosureParameters>>(   // --
       IrOpcode::kJSCreateClosure, Operator::kEliminatable,  // opcode
       "JSCreateClosure",                                    // name

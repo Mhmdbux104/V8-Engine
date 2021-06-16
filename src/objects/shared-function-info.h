@@ -13,6 +13,7 @@
 #include "src/objects/compressed-slots.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/function-syntax-kind.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/objects.h"
 #include "src/objects/script.h"
 #include "src/objects/slots.h"
@@ -153,6 +154,9 @@ class InterpreterData : public Struct {
   DECL_PRINTER(InterpreterData)
   DECL_VERIFIER(InterpreterData)
 
+ private:
+  DECL_ACCESSORS(raw_interpreter_trampoline, HeapObject)
+
   OBJECT_CONSTRUCTORS(InterpreterData, Struct);
 };
 
@@ -160,6 +164,8 @@ class BaselineData : public TorqueGeneratedBaselineData<BaselineData, Struct> {
  public:
   inline BytecodeArray GetActiveBytecodeArray() const;
   inline void SetActiveBytecodeArray(BytecodeArray bytecode);
+
+  DECL_ACCESSORS(baseline_code, Code)
 
   TQ_OBJECT_CONSTRUCTORS(BaselineData)
 };
