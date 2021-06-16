@@ -16,6 +16,24 @@
       "message": "Will wait until bots are green to review, but in the meantime could you please list the changes here? For posterity but also for easier reviewing.",
       "revId": "9b693acbb26380fe126e702cc11493d38b87e077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beafbc65_074c3eae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 23
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-16T02:01:41Z",
+      "side": 1,
+      "message": "I\u0027ll break changes into smaller CLs for easier review.",
+      "parentUuid": "1372e479_ec829387",
+      "revId": "9b693acbb26380fe126e702cc11493d38b87e077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
