@@ -625,6 +625,11 @@ class Code::OptimizedCodeIterator {
   DISALLOW_GARBAGE_COLLECTION(no_gc)
 };
 
+// Helper function for converting Code objects to CodeDataContainer and back
+// when V8_EXTERNAL_CODE_SPACE is enabled.
+inline CodeT ToCodeT(Code code);
+inline Code FromCodeT(CodeT code);
+
 class AbstractCode : public HeapObject {
  public:
   NEVER_READ_ONLY_SPACE

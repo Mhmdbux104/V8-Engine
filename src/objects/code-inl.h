@@ -9,6 +9,7 @@
 #include "src/baseline/bytecode-offset-iterator.h"
 #include "src/codegen/code-desc.h"
 #include "src/common/assert-scope.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/heap/heap-inl.h"
 #include "src/interpreter/bytecode-register.h"
@@ -213,6 +214,24 @@ CodeDataContainer Code::GCSafeCodeDataContainer(AcquireLoadTag) const {
   CodeDataContainer code_data_container =
       ForwardingAddress(CodeDataContainer::unchecked_cast(object));
   return code_data_container;
+}
+
+// Helper function for converting Code objects to CodeDataContainer and back
+// when V8_EXTERNAL_CODE_SPACE is enabled.
+inline CodeT ToCodeT(Code code) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code_data_container(kAcquireLoad);
+#else
+  return code;
+#endif
+}
+
+inline Code FromCodeT(CodeT code) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code();
+#else
+  return code;
+#endif
 }
 
 void Code::WipeOutHeader() {

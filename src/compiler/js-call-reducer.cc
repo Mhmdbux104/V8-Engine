@@ -843,7 +843,8 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
     Callable const callable =
         Builtins::CallableFor(isolate(), shared.builtin_id());
     return AddNode<JSFunction>(graph()->NewNode(
-        javascript()->CreateClosure(shared.object(), callable.code()),
+        javascript()->CreateClosure(shared.object(), callable.code(),
+                                    isolate()),
         HeapConstant(feedback_cell), context, effect(), control()));
   }
 
@@ -6743,7 +6744,7 @@ Node* JSCallReducer::CreateClosureFromBuiltinSharedFunctionInfo(
   Callable const callable =
       Builtins::CallableFor(isolate(), shared.builtin_id());
   return graph()->NewNode(
-      javascript()->CreateClosure(shared.object(), callable.code()),
+      javascript()->CreateClosure(shared.object(), callable.code(), isolate()),
       jsgraph()->HeapConstant(feedback_cell), context, effect, control);
 }
 
