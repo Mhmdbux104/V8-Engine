@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc652f5_2ee9b3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:45:01Z",
+      "side": 1,
+      "message": "ptal. this can land once Micheal\u0027s and Santiago\u0027s CLs are in.",
+      "revId": "ce2a46e3d7449eb986147e3af4910f0177bd7e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
