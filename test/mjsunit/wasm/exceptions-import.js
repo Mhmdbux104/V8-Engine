@@ -93,3 +93,29 @@ function NewExportedException() {
   let imports = WebAssembly.Module.imports(module);
   assertArrayEquals([{ module: "m", name: "ex", kind: "exception" }], imports);
 })();
+
+(function TestImportJS() {
+  print(arguments.callee.name);
+
+  assertThrows(() => new WebAssembly.Exception(), TypeError,
+      /Argument 0 must be an exception type/);
+  assertThrows(() => new WebAssembly.Exception({}), TypeError,
+      /Argument 0 must be an exception type with 'parameters'/);
+  assertThrows(() => new WebAssembly.Exception({parameters: ['foo']}), TypeError,
+      /Argument 0 parameter type at index #0 must be a value type/);
+  assertThrows(() => new WebAssembly.Exception({parameters: {}}), TypeError,
+      /Argument 0 contains parameters without 'length'/);
+
+  let js_except_i32 = new WebAssembly.Exception({parameters: ['i32']});
+  let js_except_v = new WebAssembly.Exception({parameters: []});
+  let builder = new WasmModuleBuilder();
+  builder.addImportedException("m", "ex", kSig_v_i);
+
+  assertDoesNotThrow(() => builder.instantiate({ m: { ex: js_except_i32 }}));
+  assertThrows(
+      () => builder.instantiate({ m: { ex: js_except_v }}), WebAssembly.LinkError,
+      /imported exception does not match the expected type/);
+  assertThrows(
+      () => builder.instantiate({ m: { ex: js_except_v }}), WebAssembly.LinkError,
+      /imported exception does not match the expected type/);
+})();
