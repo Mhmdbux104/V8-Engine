@@ -123,6 +123,24 @@
       "parentUuid": "67793c12_442e5126",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2b00caa_1fae6007",
+        "filename": "src/execution/arm64/frame-constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-16T18:55:16Z",
+      "side": 1,
+      "message": "That makes sense, so kFixedFrameSizeFromFp is only used when Wasm is enabled, thanks for confirming.",
+      "parentUuid": "0d924a81_12805dfa",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
