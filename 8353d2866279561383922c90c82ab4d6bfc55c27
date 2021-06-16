@@ -384,6 +384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d47dafe_78130cf8",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "The torque-defined length is nonatomic though. Don\u0027t we need to use length(kAcquireLoad)? If not (and we rely on immutability), please add a comment bout that.",
+      "parentUuid": "40328cb5_d64b6493",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd5cc0f_9f42d1e0",
         "filename": "src/objects/dictionary-inl.h",
         "patchSetId": 13
@@ -413,6 +437,24 @@
       "side": 1,
       "message": "They are already relaxed, both the FixedArray::get (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array-inl.h;l\u003d75;drc\u003dc26965bded036db10eb2e54aaaf640497f3bd7f3) and the swiss one (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/swiss-name-dictionary-inl.h;l\u003d229;drc\u003d38b4657edd4e8d0d2accdb8964c35f5ee843a75c)",
       "parentUuid": "ffd5cc0f_9f42d1e0",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7a3320_9140e17a",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "Ack; these methods that are atomic underneath but don\u0027t advertise it through tags are always a stumbling block.. Maybe we can update them in the future.",
+      "parentUuid": "27e47803_c335b0c0",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -454,6 +496,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e51d26f_7c8c0538",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "They are? Maybe I\u0027m confused but I don\u0027t see it here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects-inl.h;l\u003d652;drc\u003d8d990c92df3d03ff3d313428f25dd11b7e509bcf",
+      "parentUuid": "5a99ef51_06cf112e",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10bec3c5_499132f7",
         "filename": "src/objects/swiss-name-dictionary-inl.h",
         "patchSetId": 13
@@ -483,6 +543,24 @@
       "side": 1,
       "message": "I think we can change it to Capacity, and read that in a non-atomic way as it shouldn\u0027t change concurrently (as long as the dictionary has been initialized)",
       "parentUuid": "10bec3c5_499132f7",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa31a62f_40981586",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "Please leave a short comment about the immutable-after-init assumption.",
+      "parentUuid": "7c396713_052d1ab5",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

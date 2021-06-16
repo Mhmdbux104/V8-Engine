@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71775d4c_3a9386cb",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "Nit: please just move both up (doesn\u0027t make sense for one to be private and the other public).",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "292dc6f7_ae3e1e43",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 14
@@ -37,6 +54,23 @@
         "endLine": 4189,
         "endChar": 35
       },
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b2bdaf_3482ec6b",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T06:20:36Z",
+      "side": 1,
+      "message": "imho it\u0027s better to pass in a lambda which does the JSHeapBroker::MayBeUninitialized call; even though it\u0027s a bit ugly, that way we don\u0027t simply rephrase that method in other terms here. I followed that path here: https://chromium-review.googlesource.com/c/v8/v8/+/2959616/\n\n(Georg please speak up if you have a different opinion.)",
       "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
