@@ -16,6 +16,23 @@
       "message": "See discussion in https://chromium-review.googlesource.com/c/v8/v8/+/2831872/4/src/codegen/interface-descriptors.h#667",
       "revId": "f140b880116a0dcd4948718ea3ccd39170d0a702",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da609126_9e148acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-16T09:08:49Z",
+      "side": 1,
+      "message": "lgtm. Thanks!",
+      "revId": "f140b880116a0dcd4948718ea3ccd39170d0a702",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
