@@ -77,11 +77,13 @@ Operand StackArgumentsAccessor::GetArgumentOperand(int index) const {
 // MacroAssembler implementation.
 
 void TurboAssembler::InitializeRootRegister() {
+  ASM_CODE_COMMENT(this);
   ExternalReference isolate_root = ExternalReference::isolate_root(isolate());
   Move(kRootRegister, Immediate(isolate_root));
 }
 
 void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
+  ASM_CODE_COMMENT(this);
   if (root_array_available()) {
     mov(destination,
         Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
@@ -108,6 +110,7 @@ void TurboAssembler::LoadRoot(Register destination, RootIndex index) {
 
 void TurboAssembler::CompareRoot(Register with, Register scratch,
                                  RootIndex index) {
+  ASM_CODE_COMMENT(this);
   if (root_array_available()) {
     CompareRoot(with, index);
   } else {
@@ -119,6 +122,7 @@ void TurboAssembler::CompareRoot(Register with, Register scratch,
 }
 
 void TurboAssembler::CompareRoot(Register with, RootIndex index) {
+  ASM_CODE_COMMENT(this);
   if (root_array_available()) {
     cmp(with, Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
     return;
@@ -134,6 +138,7 @@ void TurboAssembler::CompareRoot(Register with, RootIndex index) {
 }
 
 void MacroAssembler::PushRoot(RootIndex index) {
+  ASM_CODE_COMMENT(this);
   if (root_array_available()) {
     DCHECK(RootsTable::IsImmortalImmovable(index));
     push(Operand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
@@ -165,6 +170,7 @@ void MacroAssembler::JumpIfIsInRange(Register value, unsigned lower_limit,
 
 void TurboAssembler::PushArray(Register array, Register size, Register scratch,
                                PushArrayOrder order) {
+  ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(array, size, scratch));
   Register counter = scratch;
   Label loop, entry;
@@ -244,6 +250,7 @@ Operand TurboAssembler::HeapObjectAsOperand(Handle<HeapObject> object) {
 
 void TurboAssembler::LoadFromConstantsTable(Register destination,
                                             int constant_index) {
+  ASM_CODE_COMMENT(this);
   DCHECK(RootsTable::IsImmortalImmovable(RootIndex::kBuiltinsConstantsTable));
   LoadRoot(destination, RootIndex::kBuiltinsConstantsTable);
   mov(destination,
@@ -252,6 +259,7 @@ void TurboAssembler::LoadFromConstantsTable(Register destination,
 
 void TurboAssembler::LoadRootRegisterOffset(Register destination,
                                             intptr_t offset) {
+  ASM_CODE_COMMENT(this);
   DCHECK(is_int32(offset));
   DCHECK(root_array_available());
   if (offset == 0) {
@@ -262,6 +270,7 @@ void TurboAssembler::LoadRootRegisterOffset(Register destination,
 }
 
 void TurboAssembler::LoadRootRelative(Register destination, int32_t offset) {
+  ASM_CODE_COMMENT(this);
   DCHECK(root_array_available());
   mov(destination, Operand(kRootRegister, offset));
 }
@@ -302,6 +311,7 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
 
 int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                     Register exclusion2, Register exclusion3) {
+  ASM_CODE_COMMENT(this);
   // We don't allow a GC during a store buffer overflow so there is no need to
   // store the registers in any particular way, but we do have to store and
   // restore them.
@@ -334,6 +344,7 @@ int TurboAssembler::PushCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
 
 int TurboAssembler::PopCallerSaved(SaveFPRegsMode fp_mode, Register exclusion1,
                                    Register exclusion2, Register exclusion3) {
+  ASM_CODE_COMMENT(this);
   int bytes = 0;
   if (fp_mode == SaveFPRegsMode::kSave) {
     // Restore all XMM registers except XMM0.
@@ -366,6 +377,7 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
                                       SaveFPRegsMode save_fp,
                                       RememberedSetAction remembered_set_action,
                                       SmiCheck smi_check) {
+  ASM_CODE_COMMENT(this);
   // First, check if a write barrier is even needed. The tests below
   // catch stores of Smis.
   Label done;
@@ -403,6 +415,7 @@ void MacroAssembler::RecordWriteField(Register object, int offset,
 
 void TurboAssembler::MaybeSaveRegisters(RegList registers) {
   if (registers == 0) return;
+  ASM_CODE_COMMENT(this);
   for (int i = 0; i < Register::kNumRegisters; ++i) {
     if ((registers >> i) & 1u) {
       push(Register::from_code(i));
@@ -412,6 +425,7 @@ void TurboAssembler::MaybeSaveRegisters(RegList registers) {
 
 void TurboAssembler::MaybeRestoreRegisters(RegList registers) {
   if (registers == 0) return;
+  ASM_CODE_COMMENT(this);
   for (int i = Register::kNumRegisters - 1; i >= 0; --i) {
     if ((registers >> i) & 1u) {
       pop(Register::from_code(i));
@@ -422,6 +436,7 @@ void TurboAssembler::MaybeRestoreRegisters(RegList registers) {
 void TurboAssembler::CallEphemeronKeyBarrier(Register object,
                                              Register slot_address,
                                              SaveFPRegsMode fp_mode) {
+  ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(object, slot_address));
   RegList registers =
       WriteBarrierDescriptor::ComputeSavedRegisters(object, slot_address);
@@ -447,6 +462,7 @@ void TurboAssembler::CallRecordWriteStubSaveRegisters(
     Register object, Register slot_address,
     RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
     StubCallMode mode) {
+  ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(object, slot_address));
   RegList registers =
       WriteBarrierDescriptor::ComputeSavedRegisters(object, slot_address);
@@ -471,6 +487,7 @@ void TurboAssembler::CallRecordWriteStub(
     Register object, Register slot_address,
     RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
     StubCallMode mode) {
+  ASM_CODE_COMMENT(this);
   // Use CallRecordWriteStubSaveRegisters if the object and slot registers
   // need to be caller saved.
   DCHECK_EQ(WriteBarrierDescriptor::ObjectRegister(), object);
@@ -500,6 +517,7 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
                                  Register value, SaveFPRegsMode fp_mode,
                                  RememberedSetAction remembered_set_action,
                                  SmiCheck smi_check) {
+  ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(object, value, slot_address));
   AssertNotSmi(object);
 
@@ -510,6 +528,7 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
   }
 
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT_STRING(this, "Verify slot_address");
     Label ok;
     cmp(value, Operand(slot_address, 0));
     j(equal, &ok, Label::kNear);
@@ -543,6 +562,7 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
   // Clobber clobbered registers when running with the debug-code flag
   // turned on to provoke errors.
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT_STRING(this, "Clobber slot_address and value");
     mov(slot_address, Immediate(bit_cast<int32_t>(kZapValue)));
     mov(value, Immediate(bit_cast<int32_t>(kZapValue)));
   }
@@ -624,6 +644,7 @@ void TurboAssembler::Pmulhrsw(XMMRegister dst, XMMRegister src1,
 
 void TurboAssembler::I16x8Q15MulRSatS(XMMRegister dst, XMMRegister src1,
                                       XMMRegister src2, XMMRegister scratch) {
+  ASM_CODE_COMMENT(this);
   // k = i16x8.splat(0x8000)
   Pcmpeqd(scratch, scratch);
   Psllw(scratch, scratch, byte{15});
@@ -636,6 +657,7 @@ void TurboAssembler::I16x8Q15MulRSatS(XMMRegister dst, XMMRegister src1,
 void TurboAssembler::I8x16Popcnt(XMMRegister dst, XMMRegister src,
                                  XMMRegister tmp1, XMMRegister tmp2,
                                  Register scratch) {
+  ASM_CODE_COMMENT(this);
   DCHECK_NE(dst, tmp1);
   DCHECK_NE(src, tmp1);
   DCHECK_NE(dst, tmp2);
@@ -724,6 +746,7 @@ void TurboAssembler::F64x2ConvertLowI32x4U(XMMRegister dst, XMMRegister src,
 void TurboAssembler::I32x4TruncSatF64x2SZero(XMMRegister dst, XMMRegister src,
                                              XMMRegister scratch,
                                              Register tmp) {
+  ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope avx_scope(this, AVX);
     XMMRegister original_dst = dst;
@@ -764,6 +787,7 @@ void TurboAssembler::I32x4TruncSatF64x2SZero(XMMRegister dst, XMMRegister src,
 void TurboAssembler::I32x4TruncSatF64x2UZero(XMMRegister dst, XMMRegister src,
                                              XMMRegister scratch,
                                              Register tmp) {
+  ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope avx_scope(this, AVX);
     vxorpd(scratch, scratch, scratch);
@@ -852,6 +876,7 @@ void TurboAssembler::I32x4ExtAddPairwiseI16x8S(XMMRegister dst, XMMRegister src,
 
 void TurboAssembler::I32x4ExtAddPairwiseI16x8U(XMMRegister dst, XMMRegister src,
                                                XMMRegister tmp) {
+  ASM_CODE_COMMENT(this);
   if (CpuFeatures::IsSupported(AVX)) {
     CpuFeatureScope avx_scope(this, AVX);
     // src = |a|b|c|d|e|f|g|h| (low)
@@ -929,6 +954,7 @@ void TurboAssembler::ShlPair(Register high, Register low, uint8_t shift) {
 }
 
 void TurboAssembler::ShlPair_cl(Register high, Register low) {
+  ASM_CODE_COMMENT(this);
   shld_cl(high, low);
   shl_cl(low);
   Label done;
@@ -952,6 +978,7 @@ void TurboAssembler::ShrPair(Register high, Register low, uint8_t shift) {
 }
 
 void TurboAssembler::ShrPair_cl(Register high, Register low) {
+  ASM_CODE_COMMENT(this);
   shrd_cl(low, high);
   shr_cl(high);
   Label done;
@@ -963,6 +990,7 @@ void TurboAssembler::ShrPair_cl(Register high, Register low) {
 }
 
 void TurboAssembler::SarPair(Register high, Register low, uint8_t shift) {
+  ASM_CODE_COMMENT(this);
   DCHECK_GE(63, shift);
   if (shift >= 32) {
     mov(low, high);
@@ -975,6 +1003,7 @@ void TurboAssembler::SarPair(Register high, Register low, uint8_t shift) {
 }
 
 void TurboAssembler::SarPair_cl(Register high, Register low) {
+  ASM_CODE_COMMENT(this);
   shrd_cl(low, high);
   sar_cl(high);
   Label done;
@@ -991,6 +1020,7 @@ void TurboAssembler::LoadMap(Register destination, Register object) {
 
 void MacroAssembler::CmpObjectType(Register heap_object, InstanceType type,
                                    Register map) {
+  ASM_CODE_COMMENT(this);
   LoadMap(map, heap_object);
   CmpInstanceType(map, type);
 }
@@ -1002,6 +1032,7 @@ void MacroAssembler::CmpInstanceType(Register map, InstanceType type) {
 void MacroAssembler::CmpInstanceTypeRange(Register map, Register scratch,
                                           InstanceType lower_limit,
                                           InstanceType higher_limit) {
+  ASM_CODE_COMMENT(this);
   DCHECK_LT(lower_limit, higher_limit);
   movzx_w(scratch, FieldOperand(map, Map::kInstanceTypeOffset));
   lea(scratch, Operand(scratch, 0u - lower_limit));
@@ -1010,6 +1041,7 @@ void MacroAssembler::CmpInstanceTypeRange(Register map, Register scratch,
 
 void MacroAssembler::AssertSmi(Register object) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     test(object, Immediate(kSmiTagMask));
     Check(equal, AbortReason::kOperandIsNotASmi);
   }
@@ -1017,6 +1049,7 @@ void MacroAssembler::AssertSmi(Register object) {
 
 void MacroAssembler::AssertConstructor(Register object) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     test(object, Immediate(kSmiTagMask));
     Check(not_equal, AbortReason::kOperandIsASmiAndNotAConstructor);
     Push(object);
@@ -1030,6 +1063,7 @@ void MacroAssembler::AssertConstructor(Register object) {
 
 void MacroAssembler::AssertFunction(Register object, Register scratch) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     test(object, Immediate(kSmiTagMask));
     Check(not_equal, AbortReason::kOperandIsASmiAndNotAFunction);
     Push(object);
@@ -1043,6 +1077,7 @@ void MacroAssembler::AssertFunction(Register object, Register scratch) {
 
 void MacroAssembler::AssertBoundFunction(Register object) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     test(object, Immediate(kSmiTagMask));
     Check(not_equal, AbortReason::kOperandIsASmiAndNotABoundFunction);
     Push(object);
@@ -1054,6 +1089,7 @@ void MacroAssembler::AssertBoundFunction(Register object) {
 
 void MacroAssembler::AssertGeneratorObject(Register object) {
   if (!FLAG_debug_code) return;
+  ASM_CODE_COMMENT(this);
 
   test(object, Immediate(kSmiTagMask));
   Check(not_equal, AbortReason::kOperandIsASmiAndNotAGeneratorObject);
@@ -1086,6 +1122,7 @@ void MacroAssembler::AssertGeneratorObject(Register object) {
 void MacroAssembler::AssertUndefinedOrAllocationSite(Register object,
                                                      Register scratch) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     Label done_checking;
     AssertNotSmi(object);
     CompareRoot(object, scratch, RootIndex::kUndefinedValue);
@@ -1099,18 +1136,21 @@ void MacroAssembler::AssertUndefinedOrAllocationSite(Register object,
 
 void MacroAssembler::AssertNotSmi(Register object) {
   if (FLAG_debug_code) {
+    ASM_CODE_COMMENT(this);
     test(object, Immediate(kSmiTagMask));
     Check(not_equal, AbortReason::kOperandIsASmi);
   }
 }
 
 void TurboAssembler::StubPrologue(StackFrame::Type type) {
+  ASM_CODE_COMMENT(this);
   push(ebp);  // Caller's frame pointer.
   mov(ebp, esp);
   push(Immediate(StackFrame::TypeToMarker(type)));
 }
 
 void TurboAssembler::Prologue() {
+  ASM_CODE_COMMENT(this);
   push(ebp);  // Caller's frame pointer.
   mov(ebp, esp);
   push(kContextRegister);                 // Callee's context.
@@ -1119,6 +1159,7 @@ void TurboAssembler::Prologue() {
 }
 
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
+  ASM_CODE_COMMENT(this);
   push(ebp);
   mov(ebp, esp);
   if (!StackFrame::IsJavaScript(type)) {
@@ -1127,6 +1168,7 @@ void TurboAssembler::EnterFrame(StackFrame::Type type) {
 }
 
 void TurboAssembler::LeaveFrame(StackFrame::Type type) {
+  ASM_CODE_COMMENT(this);
   if (FLAG_debug_code && !StackFrame::IsJavaScript(type)) {
     cmp(Operand(ebp, CommonFrameConstants::kContextOrFrameTypeOffset),
         Immediate(StackFrame::TypeToMarker(type)));
@@ -1137,6 +1179,7 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
 
 #ifdef V8_OS_WIN
 void TurboAssembler::AllocateStackSpace(Register bytes_scratch) {
+  ASM_CODE_COMMENT(this);
   // In windows, we cannot increment the stack size by more than one page
   // (minimum page size is 4KB) without accessing at least one byte on the
   // page. Check this:
@@ -1158,6 +1201,7 @@ void TurboAssembler::AllocateStackSpace(Register bytes_scratch) {
 }
 
 void TurboAssembler::AllocateStackSpace(int bytes) {
+  ASM_CODE_COMMENT(this);
   DCHECK_GE(bytes, 0);
   while (bytes > kStackPageSize) {
     sub(esp, Immediate(kStackPageSize));
@@ -1171,6 +1215,7 @@ void TurboAssembler::AllocateStackSpace(int bytes) {
 
 void MacroAssembler::EnterExitFramePrologue(StackFrame::Type frame_type,
                                             Register scratch) {
+  ASM_CODE_COMMENT(this);
   DCHECK(frame_type == StackFrame::EXIT ||
          frame_type == StackFrame::BUILTIN_EXIT);
 
@@ -1204,6 +1249,7 @@ void MacroAssembler::EnterExitFramePrologue(StackFrame::Type frame_type,
 }
 
 void MacroAssembler::EnterExitFrameEpilogue(int argc, bool save_doubles) {
+  ASM_CODE_COMMENT(this);
   // Optionally save all XMM registers.
   if (save_doubles) {
     int space =
@@ -1231,6 +1277,7 @@ void MacroAssembler::EnterExitFrameEpilogue(int argc, bool save_doubles) {
 
 void MacroAssembler::EnterExitFrame(int argc, bool save_doubles,
                                     StackFrame::Type frame_type) {
+  ASM_CODE_COMMENT(this);
   EnterExitFramePrologue(frame_type, edi);
 
   // Set up argc and argv in callee-saved registers.
@@ -1248,6 +1295,7 @@ void MacroAssembler::EnterApiExitFrame(int argc, Register scratch) {
 }
 
 void MacroAssembler::LeaveExitFrame(bool save_doubles, bool pop_arguments) {
+  ASM_CODE_COMMENT(this);
   // Optionally restore all XMM registers.
   if (save_doubles) {
     const int offset = -ExitFrameConstants::kFixedFrameSizeFromFp;
@@ -1276,6 +1324,7 @@ void MacroAssembler::LeaveExitFrame(bool save_doubles, bool pop_arguments) {
 }
 
 void MacroAssembler::LeaveExitFrameEpilogue() {
+  ASM_CODE_COMMENT(this);
   // Clear the top frame.
   ExternalReference c_entry_fp_address =
       ExternalReference::Create(IsolateAddressId::kCEntryFPAddress, isolate());
@@ -1294,6 +1343,7 @@ void MacroAssembler::LeaveExitFrameEpilogue() {
 }
 
 void MacroAssembler::LeaveApiExitFrame() {
+  ASM_CODE_COMMENT(this);
   mov(esp, ebp);
   pop(ebp);
 
@@ -1301,6 +1351,7 @@ void MacroAssembler::LeaveApiExitFrame() {
 }
 
 void MacroAssembler::PushStackHandler(Register scratch) {
+  ASM_CODE_COMMENT(this);
   // Adjust this code if not the case.
   STATIC_ASSERT(StackHandlerConstants::kSize == 2 * kSystemPointerSize);
   STATIC_ASSERT(StackHandlerConstants::kNextOffset == 0);
@@ -1317,6 +1368,7 @@ void MacroAssembler::PushStackHandler(Register scratch) {
 }
 
 void MacroAssembler::PopStackHandler(Register scratch) {
+  ASM_CODE_COMMENT(this);
   STATIC_ASSERT(StackHandlerConstants::kNextOffset == 0);
   ExternalReference handler_address =
       ExternalReference::Create(IsolateAddressId::kHandlerAddress, isolate());
@@ -1326,6 +1378,7 @@ void MacroAssembler::PopStackHandler(Register scratch) {
 
 void MacroAssembler::CallRuntime(const Runtime::Function* f, int num_arguments,
                                  SaveFPRegsMode save_doubles) {
+  ASM_CODE_COMMENT(this);
   // If the expected number of arguments of the runtime function is
   // constant, we check that the actual number of arguments match the
   // expectation.
@@ -1352,7 +1405,7 @@ void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
   //  For runtime functions with variable arguments:
   //  -- eax                    : number of  arguments
   // -----------------------------------
-
+  ASM_CODE_COMMENT(this);
   const Runtime::Function* function = Runtime::FunctionForId(fid);
   DCHECK_EQ(1, function->result_size);
   if (function->nargs >= 0) {
@@ -1367,6 +1420,7 @@ void MacroAssembler::TailCallRuntime(Runtime::FunctionId fid) {
 
 void MacroAssembler::JumpToExternalReference(const ExternalReference& ext,
                                              bool builtin_exit_frame) {
+  ASM_CODE_COMMENT(this);
   // Set the entry point and jump to the C entry runtime stub.
   Move(kRuntimeCallFunctionRegister, Immediate(ext));
   Handle<Code> code = CodeFactory::CEntry(isolate(), 1, SaveFPRegsMode::kIgnore,
@@ -1381,6 +1435,7 @@ void MacroAssembler::JumpToInstructionStream(Address entry) {
 void TurboAssembler::PrepareForTailCall(
     Register callee_args_count, Register caller_args_count, Register scratch0,
     Register scratch1, int number_of_temp_values_after_return_address) {
+  ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(callee_args_count, caller_args_count, scratch0, scratch1));
 
   // Calculate the destination address where we will put the return address
@@ -1432,6 +1487,7 @@ void TurboAssembler::PrepareForTailCall(
 }
 
 void MacroAssembler::CompareStackLimit(Register with, StackLimitKind kind) {
+  ASM_CODE_COMMENT(this);
   DCHECK(root_array_available());
   Isolate* isolate = this->isolate();
   // Address through the root register. No load is needed.
@@ -1449,6 +1505,7 @@ void MacroAssembler::CompareStackLimit(Register with, StackLimitKind kind) {
 void MacroAssembler::StackOverflowCheck(Register num_args, Register scratch,
                                         Label* stack_overflow,
                                         bool include_receiver) {
+  ASM_CODE_COMMENT(this);
   DCHECK_NE(num_args, scratch);
   // Check the stack for overflow. We are not trying to catch
   // interruptions (e.g. debug break and preemption) here, so the "real stack
@@ -1475,55 +1532,56 @@ void MacroAssembler::StackOverflowCheck(Register num_args, Register scratch,
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeType type) {
-  if (expected_parameter_count != actual_parameter_count) {
-    DCHECK_EQ(actual_parameter_count, eax);
-    DCHECK_EQ(expected_parameter_count, ecx);
-    Label regular_invoke;
+  if (expected_parameter_count == actual_parameter_count) return;
+  ASM_CODE_COMMENT(this);
+  DCHECK_EQ(actual_parameter_count, eax);
+  DCHECK_EQ(expected_parameter_count, ecx);
+  Label regular_invoke;
 
-    // If the expected parameter count is equal to the adaptor sentinel, no need
-    // to push undefined value as arguments.
-    cmp(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
-    j(equal, &regular_invoke, Label::kFar);
+  // If the expected parameter count is equal to the adaptor sentinel, no need
+  // to push undefined value as arguments.
+  cmp(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
+  j(equal, &regular_invoke, Label::kFar);
 
-    // If overapplication or if the actual argument count is equal to the
-    // formal parameter count, no need to push extra undefined values.
-    sub(expected_parameter_count, actual_parameter_count);
-    j(less_equal, &regular_invoke, Label::kFar);
+  // If overapplication or if the actual argument count is equal to the
+  // formal parameter count, no need to push extra undefined values.
+  sub(expected_parameter_count, actual_parameter_count);
+  j(less_equal, &regular_invoke, Label::kFar);
 
-    // We need to preserve edx, edi, esi and ebx.
-    movd(xmm0, edx);
-    movd(xmm1, edi);
-    movd(xmm2, esi);
-    movd(xmm3, ebx);
+  // We need to preserve edx, edi, esi and ebx.
+  movd(xmm0, edx);
+  movd(xmm1, edi);
+  movd(xmm2, esi);
+  movd(xmm3, ebx);
 
-    Label stack_overflow;
-    StackOverflowCheck(expected_parameter_count, edx, &stack_overflow);
+  Label stack_overflow;
+  StackOverflowCheck(expected_parameter_count, edx, &stack_overflow);
 
-    Register scratch = esi;
+  Register scratch = esi;
 
-    // Underapplication. Move the arguments already in the stack, including the
-    // receiver and the return address.
-    {
-      Label copy, check;
-      Register src = edx, dest = esp, num = edi, current = ebx;
-      mov(src, esp);
-      lea(scratch,
-          Operand(expected_parameter_count, times_system_pointer_size, 0));
-      AllocateStackSpace(scratch);
-      // Extra words are the receiver and the return address (if a jump).
-      int extra_words = type == InvokeType::kCall ? 1 : 2;
-      lea(num, Operand(eax, extra_words));  // Number of words to copy.
-      Move(current, 0);
-      // Fall-through to the loop body because there are non-zero words to copy.
-      bind(&copy);
-      mov(scratch, Operand(src, current, times_system_pointer_size, 0));
-      mov(Operand(dest, current, times_system_pointer_size, 0), scratch);
-      inc(current);
-      bind(&check);
-      cmp(current, num);
-      j(less, &copy);
-      lea(edx, Operand(esp, num, times_system_pointer_size, 0));
-    }
+  // Underapplication. Move the arguments already in the stack, including the
+  // receiver and the return address.
+  {
+    Label copy, check;
+    Register src = edx, dest = esp, num = edi, current = ebx;
+    mov(src, esp);
+    lea(scratch,
+        Operand(expected_parameter_count, times_system_pointer_size, 0));
+    AllocateStackSpace(scratch);
+    // Extra words are the receiver and the return address (if a jump).
+    int extra_words = type == InvokeType::kCall ? 1 : 2;
+    lea(num, Operand(eax, extra_words));  // Number of words to copy.
+    Move(current, 0);
+    // Fall-through to the loop body because there are non-zero words to copy.
+    bind(&copy);
+    mov(scratch, Operand(src, current, times_system_pointer_size, 0));
+    mov(Operand(dest, current, times_system_pointer_size, 0), scratch);
+    inc(current);
+    bind(&check);
+    cmp(current, num);
+    j(less, &copy);
+    lea(edx, Operand(esp, num, times_system_pointer_size, 0));
+  }
 
     // Fill remaining expected arguments with undefined values.
     movd(ebx, xmm3);  // Restore root.
@@ -1553,12 +1611,12 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     }
 
     bind(&regular_invoke);
-  }
 }
 
 void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,
                                              Register expected_parameter_count,
                                              Register actual_parameter_count) {
+  ASM_CODE_COMMENT(this);
   FrameScope frame(this, has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
   SmiTag(expected_parameter_count);
   Push(expected_parameter_count);
@@ -1591,6 +1649,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
                                         Register expected_parameter_count,
                                         Register actual_parameter_count,
                                         InvokeType type) {
+  ASM_CODE_COMMENT(this);
   // You can't call a function without a valid frame.
   DCHECK_IMPLIES(type == InvokeType::kCall, has_frame());
   DCHECK_EQ(function, edi);
@@ -1644,6 +1703,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
 void MacroAssembler::InvokeFunction(Register fun, Register new_target,
                                     Register actual_parameter_count,
                                     InvokeType type) {
+  ASM_CODE_COMMENT(this);
   // You can't call a function without a valid frame.
   DCHECK(type == InvokeType::kJump || has_frame());
 
@@ -1661,6 +1721,7 @@ void MacroAssembler::LoadGlobalProxy(Register dst) {
 }
 
 void MacroAssembler::LoadNativeContextSlot(Register destination, int index) {
+  ASM_CODE_COMMENT(this);
   // Load the native context from the current context.
   LoadMap(destination, esi);
   mov(destination,
@@ -1985,6 +2046,7 @@ void TurboAssembler::Popcnt(Register dst, Operand src) {
 }
 
 void MacroAssembler::LoadWeakValue(Register in_out, Label* target_if_cleared) {
+  ASM_CODE_COMMENT(this);
   cmp(in_out, Immediate(kClearedWeakHeapObjectLower32));
   j(equal, target_if_cleared);
 
@@ -1995,6 +2057,7 @@ void MacroAssembler::EmitIncrementCounter(StatsCounter* counter, int value,
                                           Register scratch) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
+    ASM_CODE_COMMENT(this);
     Operand operand =
         ExternalReferenceAsOperand(ExternalReference::Create(counter), scratch);
     if (value == 1) {
@@ -2009,6 +2072,7 @@ void MacroAssembler::EmitDecrementCounter(StatsCounter* counter, int value,
                                           Register scratch) {
   DCHECK_GT(value, 0);
   if (FLAG_native_code_counters && counter->Enabled()) {
+    ASM_CODE_COMMENT(this);
     Operand operand =
         ExternalReferenceAsOperand(ExternalReference::Create(counter), scratch);
     if (value == 1) {
@@ -2036,6 +2100,7 @@ void TurboAssembler::Check(Condition cc, AbortReason reason) {
 }
 
 void TurboAssembler::CheckStackAlignment() {
+  ASM_CODE_COMMENT(this);
   int frame_alignment = base::OS::ActivationFrameAlignment();
   int frame_alignment_mask = frame_alignment - 1;
   if (frame_alignment > kSystemPointerSize) {
@@ -2087,6 +2152,7 @@ void TurboAssembler::Abort(AbortReason reason) {
 }
 
 void TurboAssembler::PrepareCallCFunction(int num_arguments, Register scratch) {
+  ASM_CODE_COMMENT(this);
   int frame_alignment = base::OS::ActivationFrameAlignment();
   if (frame_alignment != 0) {
     // Make stack end at alignment and make room for num_arguments words
@@ -2109,6 +2175,7 @@ void TurboAssembler::CallCFunction(ExternalReference function,
 }
 
 void TurboAssembler::CallCFunction(Register function, int num_arguments) {
+  ASM_CODE_COMMENT(this);
   DCHECK_LE(num_arguments, kMaxCParameters);
   DCHECK(has_frame());
   // Check stack alignment.
@@ -2167,6 +2234,7 @@ void TurboAssembler::PushPC() {
 }
 
 void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
+  ASM_CODE_COMMENT(this);
   DCHECK_IMPLIES(options().isolate_independent_code,
                  Builtins::IsIsolateIndependentBuiltin(*code_object));
   if (options().inline_offheap_trampolines) {
@@ -2182,6 +2250,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
 }
 
 void TurboAssembler::LoadEntryFromBuiltinIndex(Register builtin_index) {
+  ASM_CODE_COMMENT(this);
   STATIC_ASSERT(kSystemPointerSize == 4);
   STATIC_ASSERT(kSmiShiftSize == 0);
   STATIC_ASSERT(kSmiTagSize == 1);
@@ -2197,11 +2266,13 @@ void TurboAssembler::LoadEntryFromBuiltinIndex(Register builtin_index) {
 }
 
 void TurboAssembler::CallBuiltinByIndex(Register builtin_index) {
+  ASM_CODE_COMMENT(this);
   LoadEntryFromBuiltinIndex(builtin_index);
   call(builtin_index);
 }
 
 void TurboAssembler::CallBuiltin(Builtin builtin) {
+  ASM_CODE_COMMENT(this);
   DCHECK(Builtins::IsBuiltinId(builtin));
   RecordCommentForOffHeapTrampoline(builtin);
   CHECK_NE(builtin, Builtin::kNoBuiltinId);
@@ -2211,12 +2282,14 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
 }
 
 Operand TurboAssembler::EntryFromBuiltinAsOperand(Builtin builtin) {
+  ASM_CODE_COMMENT(this);
   return Operand(kRootRegister,
                  IsolateData::builtin_entry_slot_offset(builtin));
 }
 
 void TurboAssembler::LoadCodeObjectEntry(Register destination,
                                          Register code_object) {
+  ASM_CODE_COMMENT(this);
   // Code objects are called differently depending on whether we are generating
   // builtin code (which will later be embedded into the binary) or compiling
   // user JS code at runtime.
@@ -2259,11 +2332,13 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
 }
 
 void TurboAssembler::CallCodeObject(Register code_object) {
+  ASM_CODE_COMMENT(this);
   LoadCodeObjectEntry(code_object, code_object);
   call(code_object);
 }
 
 void TurboAssembler::JumpCodeObject(Register code_object, JumpMode jump_mode) {
+  ASM_CODE_COMMENT(this);
   LoadCodeObjectEntry(code_object, code_object);
   switch (jump_mode) {
     case JumpMode::kJump:
@@ -2302,6 +2377,7 @@ void TurboAssembler::Jump(Handle<Code> code_object, RelocInfo::Mode rmode) {
 }
 
 void TurboAssembler::RetpolineCall(Register reg) {
+  ASM_CODE_COMMENT(this);
   Label setup_return, setup_target, inner_indirect_branch, capture_spec;
 
   jmp(&setup_return);  // Jump past the entire retpoline below.
@@ -2322,6 +2398,7 @@ void TurboAssembler::RetpolineCall(Register reg) {
 }
 
 void TurboAssembler::RetpolineCall(Address destination, RelocInfo::Mode rmode) {
+  ASM_CODE_COMMENT(this);
   Label setup_return, setup_target, inner_indirect_branch, capture_spec;
 
   jmp(&setup_return);  // Jump past the entire retpoline below.
@@ -2342,6 +2419,7 @@ void TurboAssembler::RetpolineCall(Address destination, RelocInfo::Mode rmode) {
 }
 
 void TurboAssembler::RetpolineJump(Register reg) {
+  ASM_CODE_COMMENT(this);
   Label setup_target, capture_spec;
 
   call(&setup_target);
@@ -2358,6 +2436,7 @@ void TurboAssembler::RetpolineJump(Register reg) {
 void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,
                                    Condition cc, Label* condition_met,
                                    Label::Distance condition_met_distance) {
+  ASM_CODE_COMMENT(this);
   DCHECK(cc == zero || cc == not_zero);
   if (scratch == object) {
     and_(scratch, Immediate(~kPageAlignmentMask));
@@ -2374,6 +2453,7 @@ void TurboAssembler::CheckPageFlag(Register object, Register scratch, int mask,
 }
 
 void TurboAssembler::ComputeCodeStartAddress(Register dst) {
+  ASM_CODE_COMMENT(this);
   // In order to get the address of the current instruction, we first need
   // to use a call and then use a pop, thus pushing the return address to
   // the stack and then popping it into the register.
@@ -2390,6 +2470,7 @@ void TurboAssembler::ComputeCodeStartAddress(Register dst) {
 void TurboAssembler::CallForDeoptimization(Builtin target, int, Label* exit,
                                            DeoptimizeKind kind, Label* ret,
                                            Label*) {
+  ASM_CODE_COMMENT(this);
   CallBuiltin(target);
   DCHECK_EQ(SizeOfCodeGeneratedSince(exit),
             (kind == DeoptimizeKind::kLazy)
