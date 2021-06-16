@@ -39,6 +39,30 @@
       },
       "revId": "bcafbe31266e95d7ac432ee1e3dc801e208352eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf60d62_a905a9a3",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-16T15:26:34Z",
+      "side": 1,
+      "message": "I think this is okay.\n\n1) This is not an ASAN branch but for MSAN which has different poisoning (uninitialized value).\n2) We unpoison in header-\u003eFinalize() on L348. (Technically the dtor could poison the area again but that does not make sense.)",
+      "parentUuid": "5e71431b_482aea18",
+      "range": {
+        "startLine": 355,
+        "startChar": 6,
+        "endLine": 355,
+        "endChar": 15
+      },
+      "revId": "bcafbe31266e95d7ac432ee1e3dc801e208352eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
