@@ -69,6 +69,24 @@
       "parentUuid": "76e5ecb6_7ba03821",
       "revId": "5daa1fec46ef4b6af60bd815ae1a4ea53422b57b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91037c22_0b3d72c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-16T13:31:26Z",
+      "side": 1,
+      "message": "I guess we could add a DCHECK to the sweeper. We could assert we run on the main thread when sweeping a code space.",
+      "parentUuid": "cb964526_32272e8d",
+      "revId": "5daa1fec46ef4b6af60bd815ae1a4ea53422b57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
