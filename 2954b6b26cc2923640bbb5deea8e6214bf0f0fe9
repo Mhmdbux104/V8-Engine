@@ -37,6 +37,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f20e16a1_751412ef",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T11:53:46Z",
+      "side": 1,
+      "message": "Is this for Santiago\u0027s CL?",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de77c7c9_5e4be1e6",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T11:53:46Z",
+      "side": 1,
+      "message": "Is this for Santiago\u0027s CL?",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f4fadb_a1e79d89",
+        "filename": "src/objects/js-objects-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-16T11:53:46Z",
+      "side": 1,
+      "message": "I thought we are not actually using the property_array() getter from the background.",
+      "revId": "2954b6b26cc2923640bbb5deea8e6214bf0f0fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b822a367_98a33f8e",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 27
