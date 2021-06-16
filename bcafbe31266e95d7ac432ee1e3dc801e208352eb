@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c6cf9f3_afd64c03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-06-16T15:23:41Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "bcafbe31266e95d7ac432ee1e3dc801e208352eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e71431b_482aea18",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-06-16T15:23:41Z",
+      "side": 1,
+      "message": "Prefinalizers will run for unmarked objects. If a prefinalizer poisons the object for some reason, I think zapping here might fail. wdyt?",
+      "range": {
+        "startLine": 355,
+        "startChar": 6,
+        "endLine": 355,
+        "endChar": 15
+      },
+      "revId": "bcafbe31266e95d7ac432ee1e3dc801e208352eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
