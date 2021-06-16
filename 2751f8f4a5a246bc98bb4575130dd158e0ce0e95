@@ -56,6 +56,30 @@
       },
       "revId": "2751f8f4a5a246bc98bb4575130dd158e0ce0e95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f526f33c_9fa030d7",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-16T10:40:46Z",
+      "side": 1,
+      "message": "\u0027cause I want goma 😄 (fixing it).",
+      "parentUuid": "be6d34c2_b176abf6",
+      "range": {
+        "startLine": 351,
+        "startChar": 20,
+        "endLine": 351,
+        "endChar": 44
+      },
+      "revId": "2751f8f4a5a246bc98bb4575130dd158e0ce0e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
