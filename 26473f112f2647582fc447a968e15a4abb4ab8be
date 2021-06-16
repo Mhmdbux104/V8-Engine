@@ -16,6 +16,109 @@
       "message": "PTAL. Note that there is a temporary inconsistency with the recent JS API proposal (https://github.com/WebAssembly/exception-handling/pull/154) where WebAssembly.Exception is the runtime object, and WebAssembly.Tag is what we call WebAssembly.Exception here.\nThere are other renamings to do so I will do that later all at once, to stay consistent inside V8.",
       "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91842022_c34d4063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Ack, sounds good.",
+      "parentUuid": "8b8ed024_73ad5904",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a6117d_0530c35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Looking good overall, left some comments.",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54b22a7_1cb42a69",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1439,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Is it OK to just return here? Shouldn\u0027t this condition be merged with the next one, and produce the same TypeError?",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24588d8d_157cf708",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Since we only have parameters, and no returns, I think it would be easier to just construct the signature \"representation\" directly, by having an array (or std::vector) or ValueTypes, and constructing the signature from that (\"i::wasm::FunctionSig sig{0, parameters_len, param_types_arr}\"). You also don\u0027t need the temporary Zone then.",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915b4740_188eb63b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1461,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Another return without setting a TypeError? Maybe also just merge with the next condition.",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1861dbd0_df157f60",
+        "filename": "test/mjsunit/wasm/exceptions-import.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T14:55:36Z",
+      "side": 1,
+      "message": "Isn\u0027t this an exact copy from above?",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
