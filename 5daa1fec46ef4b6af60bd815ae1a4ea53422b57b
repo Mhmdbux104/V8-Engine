@@ -123,6 +123,24 @@
       "parentUuid": "128e52cb_85323c44",
       "revId": "5daa1fec46ef4b6af60bd815ae1a4ea53422b57b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdfbbc5_8c34e416",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-16T14:09:47Z",
+      "side": 1,
+      "message": "We use this DCHECK in a few places to assert that we are on the main thread: DCHECK_EQ(ThreadId::Current(), isolate-\u003ethread_id()). But the sweeper doesn\u0027t know whether it is running during a GC or not.",
+      "parentUuid": "11b0dbec_f9016e84",
+      "revId": "5daa1fec46ef4b6af60bd815ae1a4ea53422b57b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
