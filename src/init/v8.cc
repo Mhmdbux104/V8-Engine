@@ -180,6 +180,7 @@ void V8::InitializeOncePerProcessImpl() {
 #endif
   IsolateAllocator::InitializeOncePerProcess();
   Isolate::InitializeOncePerProcess();
+  Heap::InitializeOncePerProcess();
 
 #if defined(USE_SIMULATOR)
   Simulator::InitializeOncePerProcess();

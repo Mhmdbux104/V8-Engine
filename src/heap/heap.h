@@ -1462,6 +1462,8 @@ class Heap {
   V8_EXPORT_PRIVATE static int MaxRegularHeapObjectSize(
       AllocationType allocation);
 
+  static void InitializeOncePerProcess();
+
   // ===========================================================================
   // Prologue/epilogue callback methods.========================================
   // ===========================================================================
@@ -2159,6 +2161,8 @@ class Heap {
   bool old_generation_size_configured_ = false;
   size_t maximum_committed_ = 0;
   size_t old_generation_capacity_after_bootstrap_ = 0;
+
+  static int max_regular_code_object_size_;
 
   // Backing store bytes (array buffers and external strings).
   // Use uint64_t counter since the counter could overflow the 32-bit range
