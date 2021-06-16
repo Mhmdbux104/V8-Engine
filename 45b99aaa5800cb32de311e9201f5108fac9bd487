@@ -105,6 +105,24 @@
       "message": "Hi Zhi, is there a need to also guard this constant using `V8_ENABLE_WEBASSEMBLY` and fall back to `kDoubleSize` if Wasm is not enabled?\n\nJust wanted to double check as https://crrev.com/c/2912778 only pushes the full Simd registers if Wasm is enabled and I wasn\u0027t sure if it would affect this constant too.",
       "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d924a81_12805dfa",
+        "filename": "src/execution/arm64/frame-constants-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-06-16T18:46:00Z",
+      "side": 1,
+      "message": "Good question, I believe we don\u0027t need to check V8_ENABLE_WEBASSEMBLY, because this is for the builtin call WasmCompileLazy (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/arm64/builtins-arm64.cc;l\u003d2993?q\u003df:builtins-arm64.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F) which doesn\u0027t go through PushCallerSaved (in macro-assembler).\n\nFurthermore, if V8_ENABLE_WEBASSEMBLY is false, we should never need to create a Wasm Frame, so whatever the constant value is here won\u0027t matter. And if V8_ENABLE_WEBASSEMBLY is true, then both places will agree on kSimd128Size.",
+      "parentUuid": "67793c12_442e5126",
+      "revId": "45b99aaa5800cb32de311e9201f5108fac9bd487",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
