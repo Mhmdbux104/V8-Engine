@@ -434,6 +434,23 @@
       },
       "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429f010f_8e36c14a",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-16T05:56:14Z",
+      "side": 1,
+      "message": "Suggestion, perhaps for a followup: instead of passing both IsolateT and allocation_type as template params, we could define DefaultAllocationType\u003cIsolateT\u003e and use that inside \n\n template \u003ctypename IsolateT\u003e\n Handle\u003cObject\u003e Object::WrapForRead(...)\n \n(This\u0027d be easy to implement now locally in objects.h and later move to a more accessible spot.)",
+      "revId": "8aa92235fd134fe0f3eb2a0d498c606832bf068a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
