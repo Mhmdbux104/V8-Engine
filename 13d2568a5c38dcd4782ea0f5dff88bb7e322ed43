@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b750ce_6876bce6",
+        "filename": "src/base/debug/stack_trace_starboard.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T11:25:52Z",
+      "side": 1,
+      "message": "This file is not mentioned in any BUILD.gn file. Does cobalt use a separate build system?",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34563b0a_19c48f83",
+        "filename": "src/utils/ostreams.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T11:25:52Z",
+      "side": 1,
+      "message": "Can you put the starboard definition first? That would remove the negation in the preprocessor directive.",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87331044_2cc88a63",
+        "filename": "src/utils/ostreams.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-16T11:25:52Z",
+      "side": 1,
+      "message": "Are there really no changed needed in ostreams.h, or did you forget to include them in this CL?\nOFStream still has an OFStreamBase field, shouldn\u0027t we initialize that field?",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
