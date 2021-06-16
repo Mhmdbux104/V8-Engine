@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e75f1f_2aa0342e",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Ack, renamed variables and added comment in the .h",
+      "parentUuid": "19e48e0b_024e7350",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71775d4c_3a9386cb",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd12ed9_ccf07402",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "71775d4c_3a9386cb",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0a52e7b_5e72a0b3",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-06-16T08:10:40Z",
       "side": 1,
       "message": "property access",
+      "range": {
+        "startLine": 155,
+        "startChar": 9,
+        "endLine": 155,
+        "endChar": 19
+      },
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "125d6a28_bca5dd73",
+        "filename": "src/compiler/js-native-context-specialization.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0a52e7b_5e72a0b3",
       "range": {
         "startLine": 155,
         "startChar": 9,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b91f719_b109ec60",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4189,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "The `try` can be removed since we are now using a lambda as parameter and they have different signatures.",
+      "parentUuid": "292dc6f7_ae3e1e43",
+      "range": {
+        "startLine": 4189,
+        "startChar": 33,
+        "endLine": 4189,
+        "endChar": 35
+      },
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a5e338_0e62a706",
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79411e18_33085883",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4193,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Updated to use the kRelaxedLoad version.",
+      "parentUuid": "e4a5e338_0e62a706",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81b2bdaf_3482ec6b",
@@ -128,6 +230,24 @@
       "writtenOn": "2021-06-16T06:20:36Z",
       "side": 1,
       "message": "imho it\u0027s better to pass in a lambda which does the JSHeapBroker::MayBeUninitialized call; even though it\u0027s a bit ugly, that way we don\u0027t simply rephrase that method in other terms here. I followed that path here: https://chromium-review.googlesource.com/c/v8/v8/+/2959616/\n\n(Georg please speak up if you have a different opinion.)",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375f4046_9e080175",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "A lambda sounds nice. Done",
+      "parentUuid": "81b2bdaf_3482ec6b",
       "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

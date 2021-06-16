@@ -302,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d501ef21_ff623904",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "I see two approaches we can take. We either 1) create the new nodes, do the load and then rollback if needed, or 2) we make the loads ahead of creating any nodes and iff they are valid we start creating the nodes.\n\n1) gets more complicated on the polymorphic case in which one of the access_infos in the loop might fail to load the value.\n2) looks easier to do, but would break the encapsulation that we have right now.",
+      "parentUuid": "095863b3_9d354b29",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a807b89_dba1ba24",
         "filename": "src/objects/dictionary-inl.h",
         "patchSetId": 13
@@ -396,6 +414,30 @@
       "side": 1,
       "message": "The torque-defined length is nonatomic though. Don\u0027t we need to use length(kAcquireLoad)? If not (and we rely on immutability), please add a comment bout that.",
       "parentUuid": "40328cb5_d64b6493",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 18
+      },
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c49385_d2967119",
+        "filename": "src/objects/dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Sorry I wasn\u0027t more clear to which comment I was referring to with `See comment below for concurrency`. I meant to say that the non-atomic access should be fine as the underlying FixedArrayBase\u0027s length shouldn\u0027t change as we would have an object which is not pending allocation.\n\nAdded a SLOW_DCHECK to make sure that the caller didn\u0027t mistakenly called this with an object which is pending allocation.",
+      "parentUuid": "7d47dafe_78130cf8",
       "range": {
         "startLine": 49,
         "startChar": 12,
@@ -512,6 +554,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e234f0b6_e72791f5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Oh I thought you meant the value read, not the dictionary read. Updated to use the relaxed version.",
+      "parentUuid": "7e51d26f_7c8c0538",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bec3c5_499132f7",
@@ -561,6 +621,24 @@
       "side": 1,
       "message": "Please leave a short comment about the immutable-after-init assumption.",
       "parentUuid": "7c396713_052d1ab5",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0477c98a_faa675f5",
+        "filename": "src/objects/swiss-name-dictionary-inl.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-16T15:16:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa31a62f_40981586",
       "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
