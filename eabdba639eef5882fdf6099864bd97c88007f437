@@ -33,6 +33,46 @@
       "message": "+Maya for src/compiler/OWNERS.",
       "revId": "eabdba639eef5882fdf6099864bd97c88007f437",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85062d7_2ed91b27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-16T13:13:27Z",
+      "side": 1,
+      "message": "LGTM for src/compiler, PTAL at the question.",
+      "revId": "eabdba639eef5882fdf6099864bd97c88007f437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dbf4024_158325f2",
+        "filename": "src/compiler/linkage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-16T13:13:27Z",
+      "side": 1,
+      "message": "If first_offset is still kMaxInt, won\u0027t this overflow the uint32_t?",
+      "range": {
+        "startLine": 156,
+        "startChar": 10,
+        "endLine": 156,
+        "endChar": 28
+      },
+      "revId": "eabdba639eef5882fdf6099864bd97c88007f437",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
