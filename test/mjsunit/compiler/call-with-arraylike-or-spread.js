@@ -296,6 +296,74 @@
   assertOptimized(foo);
 })();
 
+// Test spread call with iterator.
+(function () {
+  "use strict";
+  var origIterator =
+    Object.getOwnPropertyDescriptor(Array.prototype, Symbol.iterator);
+  Object.defineProperty(Array.prototype, Symbol.iterator, {
+    value: function* () {
+      yield 42;
+    },
+  });
+
+  var log_got_interpreted = true;
+  function log(a) {
+    assertEquals(1, arguments.length);
+    log_got_interpreted = %IsBeingInterpreted();
+    return a;
+  }
+  function foo() {
+    return log(...[1]);
+  }
+
+  %PrepareFunctionForOptimization(log);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(42, foo());
+  %OptimizeFunctionOnNextCall(log);
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(log_got_interpreted);
+  assertEquals(42, foo());
+  assertFalse(log_got_interpreted);
+  assertOptimized(foo);
+
+  Object.defineProperty(Array.prototype, Symbol.iterator, origIterator);
+})();
+
+// Test spread call with iterator and empty array.
+(function () {
+  "use strict";
+  var origIterator =
+    Object.getOwnPropertyDescriptor(Array.prototype, Symbol.iterator);
+  Object.defineProperty(Array.prototype, Symbol.iterator, {
+    value: function* () {
+      yield 42;
+    },
+  });
+
+  var log_got_interpreted = true;
+  function log(a) {
+    assertEquals(1, arguments.length);
+    log_got_interpreted = %IsBeingInterpreted();
+    return a;
+  }
+  function foo() {
+    return log(...[]);
+  }
+
+  %PrepareFunctionForOptimization(log);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(42, foo());
+  %OptimizeFunctionOnNextCall(log);
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(log_got_interpreted);
+  assertEquals(42, foo());
+  assertFalse(log_got_interpreted);
+  assertOptimized(foo);
+
+  Object.defineProperty(Array.prototype, Symbol.iterator, origIterator);
+})();
+
 // Test apply on JSCreateClosure.
 (function () {
   "use strict";
@@ -478,6 +546,7 @@
   %PrepareFunctionForOptimization(sum_js);
   %PrepareFunctionForOptimization(foo);
   assertEquals('ABundefined3', foo('A', 'B'));
+  %OptimizeFunctionOnNextCall(sum_js);
   %OptimizeFunctionOnNextCall(foo);
   assertTrue(sum_js_got_interpreted);
   assertEquals('ABundefined3', foo('A', 'B'));
@@ -501,6 +570,7 @@
   %PrepareFunctionForOptimization(sum_js);
   %PrepareFunctionForOptimization(foo);
   assertEquals('abc6', foo('a', 'b', 'c', 'd', 'e'));
+  %OptimizeFunctionOnNextCall(sum_js);
   %OptimizeFunctionOnNextCall(foo);
   assertTrue(sum_js_got_interpreted);
   assertEquals('abc6', foo('a', 'b', 'c', 'd', 'e'));
