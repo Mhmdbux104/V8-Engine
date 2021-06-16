@@ -67,6 +67,41 @@
       "message": "Can you say what changed? Or is it a clean reland?",
       "revId": "54a3b93e2834b7727b523610de97c6ce1b233032",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7692845_334ef30f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-16T16:00:36Z",
+      "side": 1,
+      "message": "Ah, so the order of members of ProfileTree is changed so that we initialize |root_| after |code_entries_|. That way, |root_| won\u0027t access an uninitialized CodeEntryStorage.",
+      "parentUuid": "d9242f45_be15eef0",
+      "revId": "54a3b93e2834b7727b523610de97c6ce1b233032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44691082_c6ef282f",
+        "filename": "src/profiler/profile-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-06-16T16:00:36Z",
+      "side": 1,
+      "message": "See the lines above.",
+      "revId": "54a3b93e2834b7727b523610de97c6ce1b233032",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
