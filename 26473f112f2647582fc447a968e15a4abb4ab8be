@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b8ed024_73ad5904",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-16T13:43:37Z",
+      "side": 1,
+      "message": "PTAL. Note that there is a temporary inconsistency with the recent JS API proposal (https://github.com/WebAssembly/exception-handling/pull/154) where WebAssembly.Exception is the runtime object, and WebAssembly.Tag is what we call WebAssembly.Exception here.\nThere are other renamings to do so I will do that later all at once, to stay consistent inside V8.",
+      "revId": "26473f112f2647582fc447a968e15a4abb4ab8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
