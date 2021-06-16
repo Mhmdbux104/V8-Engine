@@ -108,6 +108,11 @@ class V8_EXPORT_PRIVATE CompilationDependencies : public ZoneObject {
                                        FieldIndex index,
                                        const ObjectRef& value);
 
+  // Record the assumption that {holder} is still a slow mode object, and that
+  // in its {index} we have {value}.
+  void DependOnDictionaryValueSame(const JSObjectRef& holder,
+                                   InternalIndex index, const ObjectRef& value);
+
   // For each given map, depend on the stability of (the maps of) all prototypes
   // up to (and including) the {last_prototype}.
   template <class MapContainer>
