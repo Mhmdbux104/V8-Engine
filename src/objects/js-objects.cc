@@ -693,7 +693,7 @@ Object SetHashAndUpdateProperties(HeapObject properties, int hash) {
 
 int GetIdentityHashHelper(JSReceiver object) {
   DisallowGarbageCollection no_gc;
-  Object properties = object.raw_properties_or_hash();
+  Object properties = object.raw_properties_or_hash(kRelaxedLoad);
   if (properties.IsSmi()) {
     return Smi::ToInt(properties);
   }
@@ -731,9 +731,10 @@ void JSReceiver::SetIdentityHash(int hash) {
   DCHECK_NE(PropertyArray::kNoHashSentinel, hash);
   DCHECK(PropertyArray::HashField::is_valid(hash));
 
-  HeapObject existing_properties = HeapObject::cast(raw_properties_or_hash());
+  HeapObject existing_properties =
+      HeapObject::cast(raw_properties_or_hash(kRelaxedLoad));
   Object new_properties = SetHashAndUpdateProperties(existing_properties, hash);
-  set_raw_properties_or_hash(new_properties);
+  set_raw_properties_or_hash(new_properties, kRelaxedStore);
 }
 
 void JSReceiver::SetProperties(HeapObject properties) {
@@ -750,7 +751,7 @@ void JSReceiver::SetProperties(HeapObject properties) {
     new_properties = SetHashAndUpdateProperties(properties, hash);
   }
 
-  set_raw_properties_or_hash(new_properties);
+  set_raw_properties_or_hash(new_properties, kRelaxedStore);
 }
 
 Object JSReceiver::GetIdentityHash() {
