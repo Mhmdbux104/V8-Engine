@@ -11,6 +11,7 @@
 #include <memory>
 #include <type_traits>
 
+#include "src/base/vector.h"
 #include "src/common/checks.h"
 #include "src/common/globals.h"
 #include "src/utils/allocation.h"
@@ -19,21 +20,20 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
-class Vector {
+class Vector : public base::Vector<T> {
  public:
-  using value_type = T;
-  using iterator = T*;
-  using const_iterator = const T*;
+  constexpr Vector() = default;
 
-  constexpr Vector() : start_(nullptr), length_(0) {}
-
-  constexpr Vector(T* data, size_t length) : start_(data), length_(length) {
-    DCHECK(length == 0 || data != nullptr);
-  }
+  constexpr Vector(T* data, size_t length) : base::Vector<T>(data, length) {}
 
   static Vector<T> New(size_t length) {
     return Vector<T>(NewArray<T>(length), length);
   }
+
+  using base::Vector<T>::length_;
+  using base::Vector<T>::start_;
+  using base::Vector<T>::begin;
+  using base::Vector<T>::end;
 
   // Returns a vector using the same backing storage as this one,
   // spanning from and including 'from', to but not including 'to'.
@@ -43,53 +43,11 @@ class Vector {
     return Vector<T>(begin() + from, to - from);
   }
 
-  // Returns the length of the vector. Only use this if you really need an
-  // integer return value. Use {size()} otherwise.
-  int length() const {
-    DCHECK_GE(std::numeric_limits<int>::max(), length_);
-    return static_cast<int>(length_);
-  }
-
-  // Returns the length of the vector as a size_t.
-  constexpr size_t size() const { return length_; }
-
-  // Returns whether or not the vector is empty.
-  constexpr bool empty() const { return length_ == 0; }
-
-  // Access individual vector elements - checks bounds in debug mode.
-  T& operator[](size_t index) const {
-    DCHECK_LT(index, length_);
-    return start_[index];
-  }
-
-  const T& at(size_t index) const { return operator[](index); }
-
-  T& first() { return start_[0]; }
-
-  T& last() {
-    DCHECK_LT(0, length_);
-    return start_[length_ - 1];
-  }
-
-  // Returns a pointer to the start of the data in the vector.
-  constexpr T* begin() const { return start_; }
-
-  // For consistency with other containers, do also provide a {data} accessor.
-  constexpr T* data() const { return start_; }
-
-  // Returns a pointer past the end of the data in the vector.
-  constexpr T* end() const { return start_ + length_; }
-
   // Returns a clone of this vector with a new backing store.
   Vector<T> Clone() const {
     T* result = NewArray<T>(length_);
     for (size_t i = 0; i < length_; i++) result[i] = start_[i];
     return Vector<T>(result, length_);
-  }
-
-  void Truncate(size_t length) {
-    DCHECK(length <= length_);
-    length_ = length;
   }
 
   // Releases the array underlying this vector. Once disposed the
@@ -113,7 +71,9 @@ class Vector {
   }
 
   // Implicit conversion from Vector<T> to Vector<const T>.
-  operator Vector<const T>() const { return {start_, length_}; }
+  operator Vector<const T>() const {  // NOLINT(google-explicit-constructor
+    return {start_, length_};
+  }
 
   template <typename S>
   static Vector<T> cast(Vector<S> input) {
@@ -134,10 +94,6 @@ class Vector {
   bool operator!=(const Vector<const T> other) const {
     return !operator==(other);
   }
-
- private:
-  T* start_;
-  size_t length_;
 };
 
 template <typename T>
