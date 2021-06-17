@@ -572,7 +572,7 @@ base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
       }
       PropertyArray properties = PropertyArray::cast(raw_properties_or_hash);
       const int array_index = field_index.outobject_array_index();
-      if (array_index < properties.length()) {
+      if (array_index < properties.length(kAcquireLoad)) {
         constant = properties.get(array_index);
       } else {
         TRACE_BROKER_MISSING(
@@ -2295,6 +2295,15 @@ class CodeData : public HeapObjectData {
 
  private:
   unsigned const inlined_bytecode_size_;
+};
+
+class CodeDataContainerData : public HeapObjectData {
+ public:
+  CodeDataContainerData(JSHeapBroker* broker, ObjectData** storage,
+                        Handle<CodeDataContainer> object)
+      : HeapObjectData(broker, storage, object) {
+    DCHECK(!broker->is_concurrent_inlining());
+  }
 };
 
 #define DEFINE_IS(Name, ...)                                            \
