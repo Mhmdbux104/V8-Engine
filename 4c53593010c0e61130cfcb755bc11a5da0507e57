@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef90d4b8_aaf67492",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-06-17T16:14:16Z",
+      "side": 0,
+      "message": "Moved to {NativeModule::FreeCode}, the only caller of this function. See insertion below.",
+      "revId": "4c53593010c0e61130cfcb755bc11a5da0507e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859eec3d_5923a621",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1042,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-06-17T16:14:16Z",
+      "side": 0,
+      "message": "Pulled out of the if, since the call to {PatchJumpTablesLocked} below also needs an open CODE_SPACE_WRITE_SCOPE, and so we can remove it from there.",
+      "revId": "4c53593010c0e61130cfcb755bc11a5da0507e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f47869dd_b522990e",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-06-17T16:14:16Z",
+      "side": 0,
+      "message": "Moved to the two only callers of this function:\n- {NativeModule::AddCompiledCode} already had a {CODE_SPACE_WRITE_SCOPE} open, so nothing to do there.\n- {NativeModule::AddCode} see insertion above.",
+      "revId": "4c53593010c0e61130cfcb755bc11a5da0507e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53440d34_e2d0ed9c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1509339
+      },
+      "writtenOn": "2021-06-17T16:14:16Z",
+      "side": 0,
+      "message": "Pulled up into all of its callers:\n- {NativeModule::UseLazyStub}, allowed us to merge with another existing scope, see comment above.\n- {NativeModule::PublishCodeLocked}, where we in turn pulled it up the call hierarchy once more, into its callers: {NativeModule::AddCodeForTesting} and {NativeModule::CreateEmptyJumpTableInRegionLocked}, where there already were CODE_SPACE_WRITE_SCOPEs; and 2 variants of {NativeModule::PublishCode}, see insertion above.\n- {NativeModule::ReinstallDebugCode}, see insertion above.\n- {NativeModule::FindFunctionsToRecompile}, see insertion below.",
+      "revId": "4c53593010c0e61130cfcb755bc11a5da0507e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
