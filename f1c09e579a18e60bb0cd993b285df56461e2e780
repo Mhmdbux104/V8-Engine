@@ -16,6 +16,24 @@
       "message": "Same comment here as in the actual getter functions: we should be consistent about what we check the index_ against. AFAIK that\u0027s length/Capacity, respectively. Still not sure that NumberOfElements is correct (from the name it sounds unrelated to the backing store capacity).\n\nCould we call the TryGet method instead? That already contains the defensive checks.",
       "revId": "f1c09e579a18e60bb0cd993b285df56461e2e780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55a1284_b10b0122",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-17T09:19:54Z",
+      "side": 1,
+      "message": "I did it like this to verify that we are not reading garbage values. The background thread read uses capacity/length to make sure we don\u0027t have data races and we are reading within the object. The main thread one has a stricter check in which it also checks that it is an index within its number of elements.\n\nWe could use the TryGet instead, but we would miss the number of elements check. WDYT?",
+      "parentUuid": "fce925ff_90da1406",
+      "revId": "f1c09e579a18e60bb0cd993b285df56461e2e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
