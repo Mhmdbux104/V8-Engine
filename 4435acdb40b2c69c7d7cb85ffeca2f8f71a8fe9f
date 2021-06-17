@@ -16,6 +16,24 @@
       "message": "Hello! Just wondering: Any plans to add Uint32Constant data type as an alternative to Int32Constant?",
       "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "363f6a48_6effe80f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T15:34:07Z",
+      "side": 1,
+      "message": "Georg, can you answer this, or provide background why we only have Int32Constant?",
+      "parentUuid": "0f8ae8dd_2afe6f74",
+      "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
