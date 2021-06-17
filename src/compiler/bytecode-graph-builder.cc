@@ -2283,9 +2283,13 @@ void BytecodeGraphBuilder::VisitCreateClosure() {
           bytecode_iterator().GetFlagOperand(2))
           ? AllocationType::kOld
           : AllocationType::kYoung;
-  Handle<CodeT> compile_lazy =
-      ToCodeT(broker()->local_isolate_or_isolate(),
-              BUILTIN_CODE(jsgraph()->isolate(), CompileLazy));
+  Handle<CodeT> compile_lazy;
+#ifdef V8_EXTERNAL_CODE_SPACE
+  compile_lazy = broker()->CanonicalPersistentHandle(
+      ToCodeT(*BUILTIN_CODE(jsgraph()->isolate(), CompileLazy)));
+#else
+  compile_lazy = BUILTIN_CODE(jsgraph()->isolate(), CompileLazy);
+#endif
   const Operator* op = javascript()->CreateClosure(shared_info.object(),
                                                    compile_lazy, allocation);
   Node* closure = NewNode(
