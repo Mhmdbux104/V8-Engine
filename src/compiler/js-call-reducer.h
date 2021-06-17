@@ -266,6 +266,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   std::set<Node*> waitlist_;
 
   bool has_wasm_calls_ = false;
+  std::set<Node*> visited_;
 };
 
 }  // namespace compiler

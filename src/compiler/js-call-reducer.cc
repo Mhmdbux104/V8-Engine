@@ -2475,98 +2475,19 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
     Node* target = n.receiver();
     Node* this_argument = n.Argument(0);
     Node* arguments_list = n.Argument(1);
-    Node* context = n.context();
-    FrameState frame_state = n.frame_state();
-    Effect effect = n.effect();
-    Control control = n.control();
 
-    // If {arguments_list} cannot be null or undefined, we don't need
-    // to expand this {node} to control-flow.
-    if (!NodeProperties::CanBeNullOrUndefined(broker(), arguments_list,
-                                              effect)) {
-      // Massage the value inputs appropriately.
-      node->ReplaceInput(n.TargetIndex(), target);
-      node->ReplaceInput(n.ReceiverIndex(), this_argument);
-      node->ReplaceInput(n.ArgumentIndex(0), arguments_list);
-      while (arity-- > 1) node->RemoveInput(n.ArgumentIndex(1));
+    // Massage the value inputs appropriately.
+    node->ReplaceInput(n.TargetIndex(), target);
+    node->ReplaceInput(n.ReceiverIndex(), this_argument);
+    node->ReplaceInput(n.ArgumentIndex(0), arguments_list);
+    while (arity-- > 1) node->RemoveInput(n.ArgumentIndex(1));
 
-      // Morph the {node} to a {JSCallWithArrayLike}.
-      NodeProperties::ChangeOp(
-          node, javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
-                                                p.speculation_mode(),
-                                                new_feedback_relation));
-      return Changed(node).FollowedBy(ReduceJSCallWithArrayLike(node));
-    } else {
-      // Check whether {arguments_list} is null.
-      Node* check_null =
-          graph()->NewNode(simplified()->ReferenceEqual(), arguments_list,
-                           jsgraph()->NullConstant());
-      control = graph()->NewNode(common()->Branch(BranchHint::kFalse),
-                                 check_null, control);
-      Node* if_null = graph()->NewNode(common()->IfTrue(), control);
-      control = graph()->NewNode(common()->IfFalse(), control);
-
-      // Check whether {arguments_list} is undefined.
-      Node* check_undefined =
-          graph()->NewNode(simplified()->ReferenceEqual(), arguments_list,
-                           jsgraph()->UndefinedConstant());
-      control = graph()->NewNode(common()->Branch(BranchHint::kFalse),
-                                 check_undefined, control);
-      Node* if_undefined = graph()->NewNode(common()->IfTrue(), control);
-      control = graph()->NewNode(common()->IfFalse(), control);
-
-      // Lower to {JSCallWithArrayLike} if {arguments_list} is neither null
-      // nor undefined.
-      Node* effect0 = effect;
-      Node* control0 = control;
-      Node* value0 = effect0 = control0 = graph()->NewNode(
-          javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
-                                          p.speculation_mode(),
-                                          new_feedback_relation),
-          target, this_argument, arguments_list, n.feedback_vector(), context,
-          frame_state, effect0, control0);
-
-      // Lower to {JSCall} if {arguments_list} is either null or undefined.
-      Node* effect1 = effect;
-      Node* control1 =
-          graph()->NewNode(common()->Merge(2), if_null, if_undefined);
-      Node* value1 = effect1 = control1 =
-          graph()->NewNode(javascript()->Call(JSCallNode::ArityForArgc(0)),
-                           target, this_argument, n.feedback_vector(), context,
-                           frame_state, effect1, control1);
-
-      // Rewire potential exception edges.
-      Node* if_exception = nullptr;
-      if (NodeProperties::IsExceptionalCall(node, &if_exception)) {
-        // Create appropriate {IfException} and {IfSuccess} nodes.
-        Node* if_exception0 =
-            graph()->NewNode(common()->IfException(), control0, effect0);
-        control0 = graph()->NewNode(common()->IfSuccess(), control0);
-        Node* if_exception1 =
-            graph()->NewNode(common()->IfException(), control1, effect1);
-        control1 = graph()->NewNode(common()->IfSuccess(), control1);
-
-        // Join the exception edges.
-        Node* merge =
-            graph()->NewNode(common()->Merge(2), if_exception0, if_exception1);
-        Node* ephi = graph()->NewNode(common()->EffectPhi(2), if_exception0,
-                                      if_exception1, merge);
-        Node* phi =
-            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                             if_exception0, if_exception1, merge);
-        ReplaceWithValue(if_exception, phi, ephi, merge);
-      }
-
-      // Join control paths.
-      control = graph()->NewNode(common()->Merge(2), control0, control1);
-      effect =
-          graph()->NewNode(common()->EffectPhi(2), effect0, effect1, control);
-      Node* value =
-          graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
-                           value0, value1, control);
-      ReplaceWithValue(node, value, effect, control);
-      return Replace(value);
-    }
+    // Morph the {node} to a {JSCallWithArrayLike}.
+    NodeProperties::ChangeOp(
+        node, javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
+                                              p.speculation_mode(),
+                                              new_feedback_relation));
+    return Changed(node).FollowedBy(ReduceJSCallWithArrayLike(node));
   }
   // Change {node} to the new {JSCall} operator.
   NodeProperties::ChangeOp(
@@ -2971,6 +2892,9 @@ Reduction JSCallReducer::ReduceReflectApply(Node* node) {
       node, javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
                                             p.speculation_mode(),
                                             CallFeedbackRelation::kUnrelated));
+  if (arity < 3) {
+    visited_.insert(node);
+  }
   return Changed(node).FollowedBy(ReduceJSCallWithArrayLike(node));
 }
 
@@ -4137,6 +4061,113 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   Node* arguments_list =
       NodeProperties::GetValueInput(node, arraylike_or_spread_index);
 
+  if (node->opcode() == IrOpcode::kJSCallWithArrayLike &&
+      visited_.find(node) == visited_.end()) {
+    bool can_be_null_or_undefined =
+        NodeProperties::CanBeNullOrUndefined(broker(), arguments_list, effect);
+    bool can_optimize_empty_apply =
+        FLAG_turbo_optimize_apply &&
+        arguments_list->opcode() == IrOpcode::kJSCreateEmptyLiteralArray;
+    if (can_be_null_or_undefined || can_optimize_empty_apply) {
+      JSCallWithArrayLikeNode n(node);
+      Node* receiver = n.receiver();
+      Node* context = n.context();
+      FrameState frame_state = n.frame_state();
+      std::vector<Node*> controls_to_merge;
+
+      if (can_be_null_or_undefined) {
+        // Check whether {arguments_list} is null.
+        Node* check_null =
+            graph()->NewNode(simplified()->ReferenceEqual(), arguments_list,
+                             jsgraph()->NullConstant());
+        control = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+                                   check_null, control);
+        Node* if_null = graph()->NewNode(common()->IfTrue(), control);
+        control = graph()->NewNode(common()->IfFalse(), control);
+        controls_to_merge.push_back(if_null);
+
+        // Check whether {arguments_list} is undefined.
+        Node* check_undefined =
+            graph()->NewNode(simplified()->ReferenceEqual(), arguments_list,
+                             jsgraph()->UndefinedConstant());
+        control = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+                                   check_undefined, control);
+        Node* if_undefined = graph()->NewNode(common()->IfTrue(), control);
+        control = graph()->NewNode(common()->IfFalse(), control);
+        controls_to_merge.push_back(if_undefined);
+      }
+
+      if (can_optimize_empty_apply) {
+        // Check whether the length of {arguments_list} is zero.
+        Node* array_length = effect =
+            graph()->NewNode(simplified()->LoadField(
+                                 AccessBuilder::ForJSArrayLength(NO_ELEMENTS)),
+                             arguments_list, effect, control);
+        Node* check_length =
+            graph()->NewNode(simplified()->NumberEqual(), array_length,
+                             jsgraph()->ZeroConstant());
+        control = graph()->NewNode(common()->Branch(BranchHint::kFalse),
+                                   check_length, control);
+        Node* if_zero = graph()->NewNode(common()->IfTrue(), control);
+        control = graph()->NewNode(common()->IfFalse(), control);
+        controls_to_merge.push_back(if_zero);
+      }
+
+      // Lower to {JSCallWithArrayLike} if {arguments_list} is neither null
+      // nor undefined, and the length of {arguments_list} is not zero.
+      Node* effect0 = effect;
+      Node* control0 = control;
+      Node* value0 = effect0 = control0 = graph()->NewNode(
+          javascript()->CallWithArrayLike(frequency, feedback_source,
+                                          speculation_mode, feedback_relation),
+          target, receiver, arguments_list, n.feedback_vector(), context,
+          frame_state, effect0, control0);
+      visited_.insert(value0);
+
+      // Lower to {JSCall} if {arguments_list} is either null or undefined, or
+      // the length of {arguments_list} is zero.
+      Node* effect1 = effect;
+      int const count = static_cast<int>(controls_to_merge.size());
+      Node* control1 = graph()->NewNode(common()->Merge(count), count,
+                                        &controls_to_merge.front());
+      Node* value1 = effect1 = control1 = graph()->NewNode(
+          javascript()->Call(JSCallNode::ArityForArgc(0)), target, receiver,
+          n.feedback_vector(), context, frame_state, effect1, control1);
+
+      // Rewire potential exception edges.
+      Node* if_exception = nullptr;
+      if (NodeProperties::IsExceptionalCall(node, &if_exception)) {
+        // Create appropriate {IfException} and {IfSuccess} nodes.
+        Node* if_exception0 =
+            graph()->NewNode(common()->IfException(), control0, effect0);
+        control0 = graph()->NewNode(common()->IfSuccess(), control0);
+        Node* if_exception1 =
+            graph()->NewNode(common()->IfException(), control1, effect1);
+        control1 = graph()->NewNode(common()->IfSuccess(), control1);
+
+        // Join the exception edges.
+        Node* merge =
+            graph()->NewNode(common()->Merge(2), if_exception0, if_exception1);
+        Node* ephi = graph()->NewNode(common()->EffectPhi(2), if_exception0,
+                                      if_exception1, merge);
+        Node* phi =
+            graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                             if_exception0, if_exception1, merge);
+        ReplaceWithValue(if_exception, phi, ephi, merge);
+      }
+
+      // Join control paths.
+      control = graph()->NewNode(common()->Merge(2), control0, control1);
+      effect =
+          graph()->NewNode(common()->EffectPhi(2), effect0, effect1, control);
+      Node* value =
+          graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
+                           value0, value1, control);
+      ReplaceWithValue(node, value, effect, control);
+      return Replace(value);
+    }
+  }
+
   if (arguments_list->opcode() == IrOpcode::kJSCreateArguments) {
     return ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
         node, arguments_list, arraylike_or_spread_index, frequency,
@@ -4253,6 +4284,10 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     }
   } else {
     DCHECK_EQ(arguments_list->opcode(), IrOpcode::kJSCreateEmptyLiteralArray);
+
+    // Don't optimize JSCallWithArrayLike as it is handled in
+    // ReduceFunctionPrototypeApply.
+    if (node->opcode() == IrOpcode::kJSCallWithArrayLike) return NoChange();
 
     // Remove the {arguments_list} node; there are no arguments nodes to add.
     new_argument_count = argument_count - 1;
