@@ -63,6 +63,30 @@
       },
       "revId": "306064c5191da69e74a04616708f059412bbf0ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde37a20_ca8abed9",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-17T08:05:44Z",
+      "side": 1,
+      "message": "Intuitively I would have it\u0027s okay as we can even inline the getter. That would mean loading from a hopefully cached Heap instead of a global.\n\nIf you think it matters you can leave the global state. Ideally we would only have as few globals as possible.",
+      "parentUuid": "c6719462_865ab92d",
+      "range": {
+        "startLine": 1465,
+        "startChar": 32,
+        "endLine": 1465,
+        "endChar": 56
+      },
+      "revId": "306064c5191da69e74a04616708f059412bbf0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
