@@ -81,6 +81,7 @@ inline RecordWriteMode WriteBarrierKindToRecordWriteMode(
   /* Update IsCallWithDescriptorFlags if further Call opcodes are added */ \
                                                                            \
   V(ArchPrepareCallCFunction)                                              \
+  V(ArchPrepareCallWasmFunction)                                           \
   V(ArchSaveCallerRegisters)                                               \
   V(ArchRestoreCallerRegisters)                                            \
   V(ArchCallCFunction)                                                     \

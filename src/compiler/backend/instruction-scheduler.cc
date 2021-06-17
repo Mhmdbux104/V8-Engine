@@ -304,6 +304,7 @@ int InstructionScheduler::GetInstructionFlags(const Instruction* instr) const {
       return kHasSideEffect;
 
     case kArchPrepareCallCFunction:
+    case kArchPrepareCallWasmFunction:
     case kArchPrepareTailCall:
     case kArchTailCallCodeObject:
     case kArchTailCallAddress:

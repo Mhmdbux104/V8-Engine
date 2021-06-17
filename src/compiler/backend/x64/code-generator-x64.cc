@@ -1004,6 +1004,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
 #if V8_ENABLE_WEBASSEMBLY
     case kArchCallWasmFunction: {
+      // Check stack alignment.
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
@@ -1109,6 +1113,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       frame_access_state()->SetFrameAccessToFP();
       int const num_parameters = MiscField::decode(instr->opcode());
       __ PrepareCallCFunction(num_parameters);
+      break;
+    }
+    case kArchPrepareCallWasmFunction: {
+      __ andq(rsp, Immediate(-16));
       break;
     }
     case kArchSaveCallerRegisters: {
