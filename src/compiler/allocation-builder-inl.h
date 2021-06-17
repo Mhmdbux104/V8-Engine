@@ -7,12 +7,23 @@
 
 #include "src/compiler/access-builder.h"
 #include "src/compiler/allocation-builder.h"
+#include "src/heap/heap-inl.h"
 #include "src/objects/arguments-inl.h"
 #include "src/objects/map-inl.h"
 
 namespace v8 {
 namespace internal {
 namespace compiler {
+
+void AllocationBuilder::Allocate(int size, AllocationType allocation,
+                                 Type type) {
+  DCHECK_LE(size, isolate()->heap()->MaxRegularHeapObjectSize(allocation));
+  effect_ = graph()->NewNode(
+      common()->BeginRegion(RegionObservability::kNotObservable), effect_);
+  allocation_ = graph()->NewNode(simplified()->Allocate(type, allocation),
+                                 jsgraph()->Constant(size), effect_, control_);
+  effect_ = allocation_;
+}
 
 void AllocationBuilder::AllocateContext(int variadic_part_length, MapRef map) {
   DCHECK(base::IsInRange(map.instance_type(), FIRST_CONTEXT_TYPE,
@@ -35,7 +46,7 @@ bool AllocationBuilder::CanAllocateArray(int length, MapRef map,
   int const size = (map.instance_type() == FIXED_ARRAY_TYPE)
                        ? FixedArray::SizeFor(length)
                        : FixedDoubleArray::SizeFor(length);
-  return size <= Heap::MaxRegularHeapObjectSize(allocation);
+  return size <= isolate()->heap()->MaxRegularHeapObjectSize(allocation);
 }
 
 // Compound allocation of a FixedArray.
@@ -54,7 +65,7 @@ void AllocationBuilder::AllocateArray(int length, MapRef map,
 bool AllocationBuilder::CanAllocateSloppyArgumentElements(
     int length, MapRef map, AllocationType allocation) {
   int const size = SloppyArgumentsElements::SizeFor(length);
-  return size <= Heap::MaxRegularHeapObjectSize(allocation);
+  return size <= isolate()->heap()->MaxRegularHeapObjectSize(allocation);
 }
 
 void AllocationBuilder::AllocateSloppyArgumentElements(
