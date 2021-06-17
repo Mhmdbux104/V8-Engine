@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c0ad7d_7faffada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-17T05:25:55Z",
+      "side": 1,
+      "message": "last minor comments from my side",
+      "revId": "3526738aaaeeaa4bc0e3bcd319ba4ba0df364cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b58a26d_89f38c2d",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-17T05:25:55Z",
+      "side": 1,
+      "message": "leftover?",
+      "revId": "3526738aaaeeaa4bc0e3bcd319ba4ba0df364cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6bbb4ef_67741540",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-17T05:25:55Z",
+      "side": 1,
+      "message": "Could the dict have been replaced by a smaller dict in the meantime and the index is now OOB?",
+      "revId": "3526738aaaeeaa4bc0e3bcd319ba4ba0df364cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0634af7_4e815f4c",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-17T05:25:55Z",
+      "side": 1,
+      "message": "Suggest something like \u0027DependOnOwnDictionaryProperty\u0027 for consistency.",
+      "revId": "3526738aaaeeaa4bc0e3bcd319ba4ba0df364cf7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
