@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bb3f31_d36db603",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-17T10:44:55Z",
+      "side": 1,
+      "message": "That would be nice, but it calls NewArray: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/utils/allocation.h;l\u003d42;drc\u003dc9e5f3234f676e7d3f8f5c5b9a0a3ec8a781833b\n\nThis ultimately calls FatalProcessOutOfMemory. That function actually takes an Isolate* and when it receives nullptr as it does here, it uses TLS to find the current one.\n\nWe could perhaps plumb in a function pointer that the platform could set up to report these errors, but I\u0027d rather do that in a separate CL.",
+      "parentUuid": "ad2874de_c1d2b4cd",
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7763dc2_078a77e0",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "102f117d_4984e0d8",
+        "filename": "src/base/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-17T10:44:55Z",
+      "side": 1,
+      "message": "it was VS code that was reporting these to me. Unfortunately our PRESUBMIT doesn\u0027t recognise this if I fix this typo, so I\u0027ve changed to just a plain NOLINT.",
+      "parentUuid": "d7763dc2_078a77e0",
+      "range": {
+        "startLine": 80,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 75
+      },
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9213b896_82276587",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-06-17T10:25:25Z",
       "side": 1,
       "message": "also missing closing parens.",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 75
+      },
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eef6552_ab370156",
+        "filename": "src/utils/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-17T10:44:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9213b896_82276587",
       "range": {
         "startLine": 74,
         "startChar": 38,
