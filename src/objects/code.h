@@ -64,6 +64,9 @@ class CodeDataContainer : public HeapObject {
 
   inline void AllocateExternalPointerEntries(Isolate* isolate);
 
+  // Alias for code_entry_point to make it API compatible with Code.
+  inline Address InstructionStart() const;
+
   DECL_CAST(CodeDataContainer)
 
   // Dispatched behavior.
@@ -628,8 +631,6 @@ class Code::OptimizedCodeIterator {
 // Helper functions for converting Code objects to CodeDataContainer and back
 // when V8_EXTERNAL_CODE_SPACE is enabled.
 inline CodeT ToCodeT(Code code);
-inline Handle<CodeT> ToCodeT(Isolate* isolate, Handle<Code> code);
-inline Handle<CodeT> ToCodeT(LocalIsolate* isolate, Handle<Code> code);
 inline Code FromCodeT(CodeT code);
 inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code);
 

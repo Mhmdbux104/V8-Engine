@@ -225,22 +225,6 @@ inline CodeT ToCodeT(Code code) {
 #endif
 }
 
-inline Handle<CodeT> ToCodeT(Isolate* isolate, Handle<Code> code) {
-#if V8_EXTERNAL_CODE_SPACE
-  return handle(ToCodeT(*code), isolate);
-#else
-  return code;
-#endif
-}
-
-inline Handle<CodeT> ToCodeT(LocalIsolate* isolate, Handle<Code> code) {
-#if V8_EXTERNAL_CODE_SPACE
-  return handle(ToCodeT(*code), isolate);
-#else
-  return code;
-#endif
-}
-
 inline Code FromCodeT(CodeT code) {
 #if V8_EXTERNAL_CODE_SPACE
   return code.code();
@@ -826,6 +810,10 @@ void CodeDataContainer::UpdateCodeEntryPoint(Isolate* isolate_for_sandbox,
   CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
   DCHECK_EQ(raw_code(), code);
   set_code_entry_point(isolate_for_sandbox, code.InstructionStart());
+}
+
+Address CodeDataContainer::InstructionStart() const {
+  return code_entry_point();
 }
 
 void CodeDataContainer::clear_padding() {
