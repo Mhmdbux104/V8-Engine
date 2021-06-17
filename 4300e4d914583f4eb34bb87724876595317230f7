@@ -33,6 +33,23 @@
       "message": "PTAL",
       "revId": "4300e4d914583f4eb34bb87724876595317230f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82618b7d_c4106bf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T11:40:59Z",
+      "side": 1,
+      "message": "LGTM. Don\u0027t forget to also add this to the histograms.xml file in chromium.",
+      "revId": "4300e4d914583f4eb34bb87724876595317230f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
