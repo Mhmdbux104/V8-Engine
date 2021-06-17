@@ -30,6 +30,10 @@
 [ALWAYS, {
   ###################### MISSING ES6 FEATURES #######################
 
+  # JSON modules not currently supported.
+  # https://github.com/tc39/proposal-json-modules
+  'language/import/json-*': [SKIP],
+
   # https://code.google.com/p/v8/issues/detail?id=4248
   'language/expressions/compound-assignment/S11.13.2_A5.*': [FAIL],
   'language/expressions/compound-assignment/S11.13.2_A6.*': [FAIL],
