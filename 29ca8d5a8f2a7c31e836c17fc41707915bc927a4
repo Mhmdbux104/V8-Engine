@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6692c9fa_f618e19e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T08:47:17Z",
+      "side": 1,
+      "message": "vim! 😊\n1. a -\u003e starts from next character and change to insert mode\n2. adds \" files to \"\n\noops... I was already in insert mode! 😭",
+      "parentUuid": "0770649c_66954d68",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "29ca8d5a8f2a7c31e836c17fc41707915bc927a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c08f0752_eb563092",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
