@@ -16,6 +16,58 @@
       "message": "Not sure what\u0027s the correct procedure when we do not support yet a feature. Skipping json module tests in status file.",
       "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945e62a8_9aff520c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-17T15:28:53Z",
+      "side": 1,
+      "message": "Thanks for doing the roll! I\u0027ve filed https://bugs.chromium.org/p/v8/issues/detail?id\u003d11903 for the JSON modules support in d8. Could you mark those tests as FAIL and move it below (per the comment) with a link to the issue?",
+      "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295ed606_3289f09a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-17T15:28:53Z",
+      "side": 1,
+      "message": "What\u0027s usually done for new failures due to a test262 roll, both unimplemented new features and new bugs, is to file a new issue and mark the tests as FAIL. See below right above \"NEEDS INVESTIGATION\".",
+      "parentUuid": "ac31c34c_4bc40546",
+      "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f19d51f_dd294f42",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-17T15:28:53Z",
+      "side": 1,
+      "message": "JSON modules are supported (and shipped in 91) in blink. I\u0027ll reach out to daniec@microsoft.com, who owns this, about what\u0027s needed for shell testing support.",
+      "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
