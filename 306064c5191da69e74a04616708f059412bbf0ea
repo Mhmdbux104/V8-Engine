@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a01fad7f_bc96d4c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-17T07:51:48Z",
+      "side": 1,
+      "message": "lgtm w/ a suggestion",
+      "revId": "306064c5191da69e74a04616708f059412bbf0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11782e5_ecfeac08",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-17T07:51:48Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be also sufficient to cache it on the instance of Heap and avoid the global init? I don\u0027t think one int would hurt us.",
+      "range": {
+        "startLine": 1465,
+        "startChar": 32,
+        "endLine": 1465,
+        "endChar": 56
+      },
+      "revId": "306064c5191da69e74a04616708f059412bbf0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
