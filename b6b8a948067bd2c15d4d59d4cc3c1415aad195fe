@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7833dad5_57798c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-17T17:08:11Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "b6b8a948067bd2c15d4d59d4cc3c1415aad195fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c42b994_5c37919e",
+        "filename": "src/codegen/s390/macro-assembler-s390.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-17T17:08:11Z",
+      "side": 1,
+      "message": "Not necessary for this CL but this could have the same treatment as ppc and make it the first line of this method.\nLooks a bit harder on s390 but it is probably doable.",
+      "range": {
+        "startLine": 747,
+        "startChar": 0,
+        "endLine": 749,
+        "endChar": 6
+      },
+      "revId": "b6b8a948067bd2c15d4d59d4cc3c1415aad195fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
