@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d2de80_b8551051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-06-17T02:27:50Z",
+      "side": 1,
+      "message": "Hi Georg, this CL is approved for a merge to M92 at chromium:1208948.",
+      "revId": "3b20d43e43f9f9465344725c05f1db6d523fed0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
