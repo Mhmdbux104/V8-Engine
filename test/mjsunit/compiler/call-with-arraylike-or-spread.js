@@ -192,7 +192,7 @@
   assertTrue(got_interpreted);
   assertEquals(43, foo(1));
   assertTrue(got_interpreted);
-  assertUnoptimized(foo);
+  assertOptimized(foo);
 
   // Call again, verifies that it stays optimized, but the call is not inlined.
   %PrepareFunctionForOptimization(foo);
