@@ -16,6 +16,23 @@
       "message": "Thanks for adding me in. These look great. \nThanks for your comprehensive response on the Intent thread, as well",
       "revId": "4dad2dd1336f5002b87488a5a484498995c0a3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cc1714_93f01787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-17T17:24:52Z",
+      "side": 1,
+      "message": "I\u0027m not really qualified to review these tests, so giving a rubber-stamp lgtm based on Paul Irish\u0027s comment.",
+      "revId": "4dad2dd1336f5002b87488a5a484498995c0a3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
