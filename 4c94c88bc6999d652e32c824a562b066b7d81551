@@ -16,6 +16,57 @@
       "message": "PTAL :) later than usual",
       "revId": "4c94c88bc6999d652e32c824a562b066b7d81551",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e4f76d_377912db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-17T14:07:00Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "4c94c88bc6999d652e32c824a562b066b7d81551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ac01c2_958956c0",
+        "filename": "test/mjsunit/tools/timeline.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-17T14:07:00Z",
+      "side": 1,
+      "message": "nit: missing semicolon",
+      "revId": "4c94c88bc6999d652e32c824a562b066b7d81551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cc9161_436714e4",
+        "filename": "tools/system-analyzer/timeline.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-06-17T14:07:00Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "4c94c88bc6999d652e32c824a562b066b7d81551",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
