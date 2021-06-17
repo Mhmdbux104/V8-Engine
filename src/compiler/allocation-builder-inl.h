@@ -35,7 +35,7 @@ bool AllocationBuilder::CanAllocateArray(int length, MapRef map,
   int const size = (map.instance_type() == FIXED_ARRAY_TYPE)
                        ? FixedArray::SizeFor(length)
                        : FixedDoubleArray::SizeFor(length);
-  return size <= Heap::MaxRegularHeapObjectSize(allocation);
+  return size <= isolate()->heap()->MaxRegularHeapObjectSize(allocation);
 }
 
 // Compound allocation of a FixedArray.
@@ -54,7 +54,7 @@ void AllocationBuilder::AllocateArray(int length, MapRef map,
 bool AllocationBuilder::CanAllocateSloppyArgumentElements(
     int length, MapRef map, AllocationType allocation) {
   int const size = SloppyArgumentsElements::SizeFor(length);
-  return size <= Heap::MaxRegularHeapObjectSize(allocation);
+  return size <= isolate()->heap()->MaxRegularHeapObjectSize(allocation);
 }
 
 void AllocationBuilder::AllocateSloppyArgumentElements(
