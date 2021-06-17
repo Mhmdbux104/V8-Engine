@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0e3bf6_0e957b00",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "That makes sense. But I feel like we can do that in a follow up CL. That\u0027s not essential to the current one to work.\nI\u0027ve added a new TODO comment to track this.",
+      "parentUuid": "f0f5e200_6a45c17b",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "833f064f_82024dfd",
@@ -75,6 +93,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "207f279a_2efa9ddb",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7cd8da1_e276e0c0",
+      "range": {
+        "startLine": 57,
+        "startChar": 28,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6a6922_c3dff809",
+        "filename": "src/baseline/baseline-compiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "833f064f_82024dfd",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7710436_cf7ddc83",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affc8fd4_b6cfa8f8",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7710436_cf7ddc83",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d924714_48451b96",
@@ -105,6 +183,24 @@
       "writtenOn": "2021-06-15T16:13:01Z",
       "side": 1,
       "message": "Kinda odd to have this in a function called CopyRelocInfo :)",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de884f19_bdd2fd76",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Should I rename it to CopyRelocInfoAndRelocate?",
+      "parentUuid": "8d924714_48451b96",
       "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

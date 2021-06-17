@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d357759d_88e2a448",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Good idea. I\u0027ve added a TODO.",
+      "parentUuid": "0b17d60d_387c4766",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4c41324_356edda0",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-06-15T12:52:36Z",
       "side": 1,
       "message": "I think this is only relevant for builtin Code objects.",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0489cc21_f4397188",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Thanks! I wasn\u0027t sure...",
+      "parentUuid": "a4c41324_356edda0",
       "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdade7c5_7e3cf3be",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Okay. I\u0027ve factored out the code in a private function CodeBuilder::SetCodeFields.",
+      "parentUuid": "3052414c_98f4a401",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc55931c_e0a85edb",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-06-15T12:52:36Z",
       "side": 1,
       "message": "I wonder if this (\u003d mutable Code fields after initialization) impacts direct concurrent reads from TF.. I think we currently assume it\u0027s immutable thus a relaxed read (after passing IsPendingAllocation) is okay.",
+      "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3b56f4_8626637d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T12:50:21Z",
+      "side": 1,
+      "message": "Sure, I\u0027ve added a comment to keep a track record of this.",
+      "parentUuid": "dc55931c_e0a85edb",
       "revId": "86d3a602031f38d2f92098d5d44c4e34b9536747",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
