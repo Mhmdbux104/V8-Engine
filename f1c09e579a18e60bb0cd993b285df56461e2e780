@@ -34,6 +34,24 @@
       "parentUuid": "fce925ff_90da1406",
       "revId": "f1c09e579a18e60bb0cd993b285df56461e2e780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0cfa10b_c5704860",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-17T10:02:23Z",
+      "side": 1,
+      "message": "After offline talk I updated to use JSObject::DictionaryPropertyAt",
+      "parentUuid": "f55a1284_b10b0122",
+      "revId": "f1c09e579a18e60bb0cd993b285df56461e2e780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
