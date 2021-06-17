@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac31c34c_4bc40546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-17T08:09:54Z",
+      "side": 1,
+      "message": "Not sure what\u0027s the correct procedure when we do not support yet a feature. Skipping json module tests in status file.",
+      "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
