@@ -151,6 +151,7 @@ void ContextSerializer::SerializeObjectImpl(Handle<HeapObject> obj) {
   // should go through the root array or through the startup object cache.
   // If this is not the case you may have to add something to the root array.
   DCHECK(!startup_serializer_->ReferenceMapContains(obj));
+
   // All the internalized strings that the context snapshot needs should be
   // either in the root table or in the startup object cache.
   DCHECK(!obj->IsInternalizedString());
@@ -198,6 +199,7 @@ bool ContextSerializer::ShouldBeInTheStartupObjectCache(HeapObject o) {
   // would cause dupes.
   DCHECK(!o.IsScript());
   return o.IsName() || o.IsSharedFunctionInfo() || o.IsHeapNumber() ||
+         (V8_EXTERNAL_CODE_SPACE_BOOL && o.IsCodeDataContainer()) ||
          o.IsCode() || o.IsScopeInfo() || o.IsAccessorInfo() ||
          o.IsTemplateInfo() || o.IsClassPositions() ||
          o.map() == ReadOnlyRoots(isolate()).fixed_cow_array_map();
