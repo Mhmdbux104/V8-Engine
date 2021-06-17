@@ -33,6 +33,24 @@
       "message": "The mjsunit/compiler/concurrent-proto-change test failure is due to an outdated PropertyAccessInfo:\n\n- the PAI says !HasDictionaryHolder\n- but heap state changed concurrently and now a dictionary prototype exists.\n\nFixing that is outside the scope of this CL; I\u0027d suggest adding a workaround in this change and landing a real fix ASAP. A simple workaround could be to move the DCHECK into the IsValid function, i.e. we record a dependency that we already know will fail validation. ",
       "revId": "d57816a526456af9448183c36dc8458a122b4136",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc267bd2_b82b2a30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-17T06:47:42Z",
+      "side": 1,
+      "message": "The tentative workaround is in PS3..4.",
+      "parentUuid": "96030fa5_4282e7db",
+      "revId": "d57816a526456af9448183c36dc8458a122b4136",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
