@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619f0b15_c394a448",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-17T14:52:01Z",
+      "side": 1,
+      "message": "Hi,\n\nHere is my edit to make the feedback slot use inline.\n\nThank you!",
+      "revId": "18db3801176612438af0bc2b421ccd73c5db1559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
