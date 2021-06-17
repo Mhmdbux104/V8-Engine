@@ -485,9 +485,14 @@ void RelocInfo::Print(Isolate* isolate, std::ostream& os) {
 void RelocInfo::Verify(Isolate* isolate) {
   switch (rmode_) {
     case COMPRESSED_EMBEDDED_OBJECT:
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        Object::VerifyPointer(isolate, target_object());
+        break;
+      }
+      V8_FALLTHROUGH;
     case FULL_EMBEDDED_OBJECT:
     case DATA_EMBEDDED_OBJECT:
-      Object::VerifyPointer(isolate, target_object());
+      Object::VerifyAnyTagged(isolate, target_object());
       break;
     case CODE_TARGET:
     case RELATIVE_CODE_TARGET: {
