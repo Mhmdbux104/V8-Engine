@@ -16,6 +16,23 @@
       "message": "+Simon for inspector\n+Clemens for everything else\n\nThe ultimate aim (of which this is the first step) is to remove the inspector dependencies on the main v8 library, but leave it using base.",
       "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b56b3a_6930c16d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-06-17T09:03:59Z",
+      "side": 1,
+      "message": "src/inspector lgtm",
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
