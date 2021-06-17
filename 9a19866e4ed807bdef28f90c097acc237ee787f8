@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d0ec9d_5e119c40",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-17T12:40:16Z",
+      "side": 1,
+      "message": "Is this one missing the `Label::Distance::kNear` parameter?",
+      "revId": "9a19866e4ed807bdef28f90c097acc237ee787f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085edbfa_0b7c1dca",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3574,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-06-17T12:40:16Z",
+      "side": 1,
+      "message": "Should these two have the `Label::Distance::kNear` parameter?",
+      "revId": "9a19866e4ed807bdef28f90c097acc237ee787f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
