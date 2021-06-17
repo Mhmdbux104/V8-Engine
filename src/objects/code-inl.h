@@ -225,15 +225,7 @@ inline CodeT ToCodeT(Code code) {
 #endif
 }
 
-inline Handle<CodeT> ToCodeT(Isolate* isolate, Handle<Code> code) {
-#if V8_EXTERNAL_CODE_SPACE
-  return handle(ToCodeT(*code), isolate);
-#else
-  return code;
-#endif
-}
-
-inline Handle<CodeT> ToCodeT(LocalIsolate* isolate, Handle<Code> code) {
+inline Handle<CodeT> ToCodeTT(Isolate* isolate, Handle<Code> code) {
 #if V8_EXTERNAL_CODE_SPACE
   return handle(ToCodeT(*code), isolate);
 #else
