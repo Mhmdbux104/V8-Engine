@@ -39,6 +39,30 @@
       },
       "revId": "306064c5191da69e74a04616708f059412bbf0ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6719462_865ab92d",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1465,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-17T08:03:50Z",
+      "side": 1,
+      "message": "Right, that\u0027s what I had in mind initially. But then I realized that Heap::MaxRegularHeapObjectSize() had more users than expected. For example in LocalHeap. There we would have to load the heap() first to be able to invoke the non-static Heap::MaxRegularHeapObjectSize(). That would be an additional load on the allocation path for LocalHeaps. Wdyt?",
+      "parentUuid": "a11782e5_ecfeac08",
+      "range": {
+        "startLine": 1465,
+        "startChar": 32,
+        "endLine": 1465,
+        "endChar": 56
+      },
+      "revId": "306064c5191da69e74a04616708f059412bbf0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
