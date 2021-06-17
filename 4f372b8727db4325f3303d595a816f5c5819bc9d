@@ -16,6 +16,23 @@
       "message": "Jakob, since you added CODE_SPACE_WRITE_SCOPE, could you please take a look? I commented on each removed instance of CODE_SPACE_WRITE_SCOPE where I moved it to (mostly up the call chain into the callers).\n\nSince I cannot test this locally, I also added all mac_arm64 trybots. But to be sure, could you also test this locally on your M1 machine?",
       "revId": "4f372b8727db4325f3303d595a816f5c5819bc9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3194f1_89571a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-17T18:20:59Z",
+      "side": 1,
+      "message": "LGTM. Tests pass locally.",
+      "revId": "4f372b8727db4325f3303d595a816f5c5819bc9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
