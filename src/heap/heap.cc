@@ -5064,11 +5064,20 @@ bool Heap::AllocationLimitOvershotByLargeMargin() {
   return v8_overshoot >= v8_margin || global_overshoot >= global_margin;
 }
 
+int Heap::max_regular_code_object_size_ = 0;
+
+// static
+void Heap::InitializeOncePerProcess() {
+  max_regular_code_object_size_ = MemoryChunkLayout::MaxRegularCodeObjectSize();
+}
+
 // static
 int Heap::MaxRegularHeapObjectSize(AllocationType allocation) {
   if (!V8_ENABLE_THIRD_PARTY_HEAP_BOOL &&
       (allocation == AllocationType::kCode)) {
-    return MemoryChunkLayout::MaxRegularCodeObjectSize();
+    DCHECK_EQ(MemoryChunkLayout::MaxRegularCodeObjectSize(),
+              max_regular_code_object_size_);
+    return max_regular_code_object_size_;
   }
   return kMaxRegularHeapObjectSize;
 }
