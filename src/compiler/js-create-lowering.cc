@@ -406,7 +406,7 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
                  shared.GetBytecodeArray().register_count();
     MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
     AllocationBuilder ab(jsgraph(), effect, control);
-    if (!ab.CanAllocateArray(length, fixed_array_map)) {
+    if (!ab.CanAllocateArray(jsgraph(), length, fixed_array_map)) {
       return NoChange();
     }
     ab.AllocateArray(length, fixed_array_map);
@@ -777,7 +777,7 @@ Reduction JSCreateLowering::ReduceJSCreateAsyncFunctionObject(Node* node) {
   // Create the register file.
   MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
   AllocationBuilder ab(jsgraph(), effect, control);
-  CHECK(ab.CanAllocateArray(register_count, fixed_array_map));
+  CHECK(ab.CanAllocateArray(jsgraph(), register_count, fixed_array_map));
   ab.AllocateArray(register_count, fixed_array_map);
   for (int i = 0; i < register_count; ++i) {
     ab.Store(AccessBuilder::ForFixedArraySlot(i),
@@ -890,7 +890,7 @@ Reduction JSCreateLowering::ReduceJSCreateBoundFunction(Node* node) {
   if (arity > 0) {
     MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
     AllocationBuilder ab(jsgraph(), effect, control);
-    CHECK(ab.CanAllocateArray(arity, fixed_array_map));
+    CHECK(ab.CanAllocateArray(jsgraph(), arity, fixed_array_map));
     ab.AllocateArray(arity, fixed_array_map);
     for (int i = 0; i < arity; ++i) {
       ab.Store(AccessBuilder::ForFixedArraySlot(i),
@@ -1435,7 +1435,7 @@ Node* JSCreateLowering::TryAllocateArguments(Node* effect, Node* control,
   // Actually allocate the backing store.
   MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
   AllocationBuilder ab(jsgraph(), effect, control);
-  if (!ab.CanAllocateArray(argument_count, fixed_array_map)) {
+  if (!ab.CanAllocateArray(jsgraph(), argument_count, fixed_array_map)) {
     return nullptr;
   }
   ab.AllocateArray(argument_count, fixed_array_map);
@@ -1466,7 +1466,7 @@ Node* JSCreateLowering::TryAllocateRestArguments(Node* effect, Node* control,
   // Actually allocate the backing store.
   MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
   AllocationBuilder ab(jsgraph(), effect, control);
-  if (!ab.CanAllocateArray(num_elements, fixed_array_map)) {
+  if (!ab.CanAllocateArray(jsgraph(), num_elements, fixed_array_map)) {
     return nullptr;
   }
   ab.AllocateArray(num_elements, fixed_array_map);
@@ -1502,12 +1502,13 @@ Node* JSCreateLowering::TryAllocateAliasedArguments(
   MapRef sloppy_arguments_elements_map =
       MakeRef(broker(), factory()->sloppy_arguments_elements_map());
   if (!AllocationBuilder::CanAllocateSloppyArgumentElements(
-          mapped_count, sloppy_arguments_elements_map)) {
+          jsgraph(), mapped_count, sloppy_arguments_elements_map)) {
     return nullptr;
   }
 
   MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
-  if (!AllocationBuilder::CanAllocateArray(argument_count, fixed_array_map)) {
+  if (!AllocationBuilder::CanAllocateArray(jsgraph(), argument_count,
+                                           fixed_array_map)) {
     return nullptr;
   }
 
@@ -1567,7 +1568,7 @@ Node* JSCreateLowering::TryAllocateAliasedArguments(
   MapRef sloppy_arguments_elements_map =
       MakeRef(broker(), factory()->sloppy_arguments_elements_map());
   if (!AllocationBuilder::CanAllocateSloppyArgumentElements(
-          mapped_count, sloppy_arguments_elements_map)) {
+          jsgraph(), mapped_count, sloppy_arguments_elements_map)) {
     return nullptr;
   }
 
@@ -1841,7 +1842,8 @@ base::Optional<Node*> JSCreateLowering::TryAllocateFastLiteralElements(
 
   // Allocate the backing store array and store the elements.
   AllocationBuilder ab(jsgraph(), effect, control);
-  CHECK(ab.CanAllocateArray(elements_length, elements_map, allocation));
+  CHECK(ab.CanAllocateArray(jsgraph(), elements_length, elements_map,
+                            allocation));
   ab.AllocateArray(elements_length, elements_map, allocation);
   ElementAccess const access =
       (elements_map.instance_type() == FIXED_DOUBLE_ARRAY_TYPE)

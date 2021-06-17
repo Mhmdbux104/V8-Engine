@@ -236,7 +236,7 @@ Reduction JSNativeContextSpecialization::ReduceJSAsyncFunctionEnter(
                        shared.GetBytecodeArray().register_count();
   MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
   AllocationBuilder ab(jsgraph(), effect, control);
-  if (!ab.CanAllocateArray(register_count, fixed_array_map)) {
+  if (!ab.CanAllocateArray(jsgraph(), register_count, fixed_array_map)) {
     return NoChange();
   }
   Node* value = effect =

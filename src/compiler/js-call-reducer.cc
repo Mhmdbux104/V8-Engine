@@ -2684,7 +2684,7 @@ Reduction JSCallReducer::ReduceFunctionPrototypeBind(Node* node) {
   if (arity > 0) {
     MapRef fixed_array_map = MakeRef(broker(), factory()->fixed_array_map());
     AllocationBuilder ab(jsgraph(), effect, control);
-    if (!ab.CanAllocateArray(arity, fixed_array_map)) {
+    if (!ab.CanAllocateArray(jsgraph(), arity, fixed_array_map)) {
       return NoChange();
     }
   }
