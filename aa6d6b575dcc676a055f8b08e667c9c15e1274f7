@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "decaf71f_1256e2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T11:13:55Z",
+      "side": 1,
+      "message": "My proposal is to just replace \"NewArray\u003cT\u003e(length)\" by \"new T[length]\". We use lots of C++ standard data structures already which also do not call FatalProcessOutOfMemory in OOM situations. It\u0027s more likely that the operating system will just kill the process anyway, than getting \"nullptr\" from such an allocation.\n\nTo repeat what I proposed above:\n1. Land a CL to replace \"NewArray\u003cT\u003e(length)\" by \"new T[length]\", before the current CL.\n2. Change the current CL to just move the whole file.",
+      "parentUuid": "91bb3f31_d36db603",
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7763dc2_078a77e0",
         "filename": "src/base/vector.h",
         "patchSetId": 1
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "it was VS code that was reporting these to me. Unfortunately our PRESUBMIT doesn\u0027t recognise this if I fix this typo, so I\u0027ve changed to just a plain NOLINT.",
       "parentUuid": "d7763dc2_078a77e0",
+      "range": {
+        "startLine": 80,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 75
+      },
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe400d1_c9a2b4fe",
+        "filename": "src/base/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T11:13:55Z",
+      "side": 1,
+      "message": "Unqualified NOLINT is not nice for future readers. If our presubmit does not require this, can\u0027t we just drop it?\nIn fact there is a cleanup going on to remove unneeded NOLINT annotations (https://crbug.com/v8/11717), so this might just be removed again anyway ;)",
+      "parentUuid": "102f117d_4984e0d8",
       "range": {
         "startLine": 80,
         "startChar": 38,
