@@ -158,6 +158,16 @@ class ZoneForwardList;
   V(JSSetIterator)                             \
   V(JSSpecialObject)                           \
   V(JSStringIterator)                          \
+  V(JSTemporalPlainDate)                       \
+  V(JSTemporalPlainTime)                       \
+  V(JSTemporalPlainDateTime)                       \
+  V(JSTemporalZonedDateTime)                       \
+  V(JSTemporalDuration)                       \
+  V(JSTemporalInstance)                       \
+  V(JSTemporalPlainYearMonth)                       \
+  V(JSTemporalPlainMonthDay)                       \
+  V(JSTemporalTimeZone)                       \
+  V(JSTemporalCalendar)                       \
   V(JSTypedArray)                              \
   V(JSWeakCollection)                          \
   V(JSWeakRef)                                 \

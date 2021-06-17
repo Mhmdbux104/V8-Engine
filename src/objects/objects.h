@@ -66,6 +66,16 @@
 //         - JSRegExp
 //         - JSSetIterator
 //         - JSStringIterator
+//         - JSTemporalPlainDate
+//         - JSTemporalPlainDateTime
+//         - JSTemporalPlainTime
+//         - JSTemporalZonedDateTime
+//         - JSTemporalInstance
+//         - JSTemporalDuration
+//         - JSTemporalPlainYearMonth
+//         - JSTemporalPlainMonthDay
+//         - JSTemporalTimeZone
+//         - JSTemporalCalendar
 //         - JSWeakCollection
 //           - JSWeakMap
 //           - JSWeakSet
