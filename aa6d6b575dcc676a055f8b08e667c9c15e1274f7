@@ -33,6 +33,69 @@
       "message": "src/inspector lgtm",
       "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad2874de_c1d2b4cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T10:25:25Z",
+      "side": 1,
+      "message": "Moving this sounds good, but can\u0027t we just move the whole file? I don\u0027t think that we rely on the allocation magic anywhere, this can just be replaced by a standard \"new T[size]\". Maybe we can first to this change (remove dependency on allocation headers), in a separate CL, and then modify the current CL to just move the whole file?",
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7763dc2_078a77e0",
+        "filename": "src/base/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T10:25:25Z",
+      "side": 1,
+      "message": "missing closing parentheses.",
+      "range": {
+        "startLine": 80,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 75
+      },
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9213b896_82276587",
+        "filename": "src/utils/vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-17T10:25:25Z",
+      "side": 1,
+      "message": "also missing closing parens.",
+      "range": {
+        "startLine": 74,
+        "startChar": 38,
+        "endLine": 74,
+        "endChar": 75
+      },
+      "revId": "aa6d6b575dcc676a055f8b08e667c9c15e1274f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
