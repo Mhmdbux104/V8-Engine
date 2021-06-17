@@ -28,6 +28,12 @@
 [
 
 [ALWAYS, {
+  ###################### MISSING FEATURES #######################
+
+  # JSON modules not currently supported.
+  # https://github.com/tc39/proposal-json-modules
+  'language/import/json-*': [SKIP],
+
   ###################### MISSING ES6 FEATURES #######################
 
   # https://code.google.com/p/v8/issues/detail?id=4248
