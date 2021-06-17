@@ -57,6 +57,16 @@
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-duration-inl.h"
+#include "src/objects/js-temporal-instance-inl.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-month-day-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-plain-year-month-inl.h"
+#include "src/objects/js-temporal-time-zone-inl.h"
+#include "src/objects/js-temporal-zoned-date-time-inl.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/property-cell.h"
@@ -4551,6 +4561,229 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
 
     SimpleInstallFunction(isolate(), typed_array_prototype, "at",
                           Builtin::kTypedArrayPrototypeAt, 1, true);
+  }
+}
+
+void Genesis::InitializeGlobal_harmony_temporal() {
+  if (!FLAG_harmony_temporal) return;
+  // -- T e m p o r a l
+  // #sec-temporal-objects
+  Handle<JSObject> temporal =
+      factory()->NewJSObject(isolate_->object_function(), AllocationType::kOld);
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  JSObject::AddProperty(isolate_, global, "Temporal", temporal, DONT_ENUM);
+
+  // The initial value of the @@toStringTag property is the string value
+  // *"Temporal"*.
+  // https://github.com/tc39/proposal-temporal/issues/1539
+  InstallToStringTag(isolate_, temporal, "Temporal");
+
+  {  // -- n o w
+    // #sec-temporal-now-object
+    Handle<JSObject> now = factory()->NewJSObject(isolate_->object_function(),
+                                                  AllocationType::kOld);
+    JSObject::AddProperty(isolate_, temporal, "now", now, DONT_ENUM);
+
+    // #sec-temporal.now.timezone
+    SimpleInstallFunction(isolate(), now, "timeZone",
+                          Builtin::kTemporalNowTimeZone, 0, false);
+    // #sec-temporal.now.instance
+    SimpleInstallFunction(isolate(), now, "instance",
+                          Builtin::kTemporalNowInstance, 0, false);
+    // #sec-temporal.now.plaindatetime
+    SimpleInstallFunction(isolate(), now, "plainDateTime",
+                          Builtin::kTemporalNowPlainDateTime, 1, false);
+    // #sec-temporal.now.plaindatetimeiso
+    SimpleInstallFunction(isolate(), now, "plainDateTimeISO",
+                          Builtin::kTemporalNowPlainDateTimeISO, 0, false);
+    // #sec-temporal.now.zoneddatetime
+    SimpleInstallFunction(isolate(), now, "zonedDateTime",
+                          Builtin::kTemporalNowZonedDateTime, 1, false);
+    // #sec-temporal.now.zoneddatetimeiso
+    SimpleInstallFunction(isolate(), now, "zonedDateTimeISO",
+                          Builtin::kTemporalNowZonedDateTimeISO, 0, false);
+    // #sec-temporal.now.plaindate
+    SimpleInstallFunction(isolate(), now, "plainDate",
+                          Builtin::kTemporalNowPlainDate, 1, false);
+    // #sec-temporal.now.plaindateiso
+    SimpleInstallFunction(isolate(), now, "plainDateISO",
+                          Builtin::kTemporalNowPlainDateISO, 0, false);
+
+    // https://github.com/tc39/proposal-temporal/issues/1540
+    // #sec-temporal.now.plaintime
+    //  SimpleInstallFunction(isolate(), now, "plainTime",
+    //                        Builtin::kTemporalNowPlainTime, 1, false);
+
+    // #sec-temporal.now.plaintimeiso
+    SimpleInstallFunction(isolate(), now, "plainTimeISO",
+                          Builtin::kTemporalNowPlainTimeISO, 0, false);
+  }
+  {  // -- P l a i n D a t e
+    // #sec-temporal-plaindate-objects
+    // #sec-temporal.plaindate
+    Handle<JSFunction> plain_date_fun = InstallFunction(
+        isolate(), temporal, "PlainDate", JS_TEMPORAL_PLAIN_DATE_TYPE,
+        JSTemporalPlainDate::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalPlainDateConstructor);
+    plain_date_fun->shared().set_length(3);
+    plain_date_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, plain_date_fun,
+        Context::JS_TEMPORAL_PLAIN_DATE_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(plain_date_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.PlainDate");
+  }
+  {  // -- P l a i n T i m e
+    // #sec-temporal-plaintime-objects
+    // #sec-temporal.plaintime
+    Handle<JSFunction> plain_time_fun = InstallFunction(
+        isolate(), temporal, "PlainTime", JS_TEMPORAL_PLAIN_TIME_TYPE,
+        JSTemporalPlainTime::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalPlainTimeConstructor);
+    plain_time_fun->shared().set_length(0);
+    plain_time_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, plain_time_fun,
+        Context::JS_TEMPORAL_PLAIN_TIME_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(plain_time_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.PlainTime");
+  }
+  {  // -- P l a i n D a t e T i m e
+    // #sec-temporal-plaindatetime-objects
+    // #sec-temporal.plaindatetime
+    Handle<JSFunction> plain_date_time_fun = InstallFunction(
+        isolate(), temporal, "PlainDateTime", JS_TEMPORAL_PLAIN_DATE_TIME_TYPE,
+        JSTemporalPlainDateTime::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalPlainDateTimeConstructor);
+    plain_date_time_fun->shared().set_length(3);
+    plain_date_time_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, plain_date_time_fun,
+        Context::JS_TEMPORAL_PLAIN_DATE_TIME_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(plain_date_time_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.PlainDateTime");
+  }
+  {  // -- Z o n e d D a t e T i m e
+    // #sec-temporal-zoenddatetime-objects
+    // #sec-temporal.zoenddatetime
+    Handle<JSFunction> zoned_date_time_fun = InstallFunction(
+        isolate(), temporal, "ZoendDateTime", JS_TEMPORAL_ZONED_DATE_TIME_TYPE,
+        JSTemporalZonedDateTime::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalZonedDateTimeConstructor);
+    zoned_date_time_fun->shared().set_length(2);
+    zoned_date_time_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, zoned_date_time_fun,
+        Context::JS_TEMPORAL_ZONED_DATE_TIME_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(zoned_date_time_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.ZonedDateTime");
+  }
+  {  // -- D u r a t i o n
+    // #sec-temporal-duration-objects
+    // #sec-temporal.duration
+    Handle<JSFunction> duration_fun = InstallFunction(
+        isolate(), temporal, "Duration", JS_TEMPORAL_DURATION_TYPE,
+        JSTemporalDuration::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalDurationConstructor);
+    duration_fun->shared().set_length(0);
+    duration_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, duration_fun, Context::JS_TEMPORAL_DURATION_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(duration_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.Duration");
+  }
+  {  // -- I n s t a n c e
+    // #sec-temporal-instance-objects
+    // #sec-temporal.instance
+    Handle<JSFunction> instance_fun = InstallFunction(
+        isolate(), temporal, "Instance", JS_TEMPORAL_INSTANCE_TYPE,
+        JSTemporalInstance::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalInstanceConstructor);
+    instance_fun->shared().set_length(0);
+    instance_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, instance_fun, Context::JS_TEMPORAL_INSTANCE_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(instance_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.Instance");
+  }
+  {  // -- P l a i n Y e a r M o n t h
+    // #sec-temporal-plainyearmonth-objects
+    // #sec-temporal.plainyearmonth
+    Handle<JSFunction> plain_year_month_fun = InstallFunction(
+        isolate(), temporal, "PlainYearMonth",
+        JS_TEMPORAL_PLAIN_YEAR_MONTH_TYPE,
+        JSTemporalPlainYearMonth::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalPlainYearMonthConstructor);
+    plain_year_month_fun->shared().set_length(2);
+    plain_year_month_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, plain_year_month_fun,
+        Context::JS_TEMPORAL_PLAIN_YEAR_MONTH_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(plain_year_month_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.PlainYearMonth");
+  }
+  {  // -- P l a i n M o n t h D a y
+    // #sec-temporal-plainmonthday-objects
+    // #sec-temporal.plainmonthday
+    Handle<JSFunction> plain_month_day_fun = InstallFunction(
+        isolate(), temporal, "PlainMonthDay", JS_TEMPORAL_PLAIN_MONTH_DAY_TYPE,
+        JSTemporalPlainMonthDay::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalPlainMonthDayConstructor);
+    plain_month_day_fun->shared().set_length(2);
+    plain_month_day_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, plain_month_day_fun,
+        Context::JS_TEMPORAL_PLAIN_MONTH_DAY_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(plain_month_day_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.PlainMonthDay");
+  }
+  {  // -- T i m e Z o n e
+    // #sec-temporal-timezone-objects
+    // #sec-temporal.timezone
+    Handle<JSFunction> time_zone_fun = InstallFunction(
+        isolate(), temporal, "TimeZone", JS_TEMPORAL_TIME_ZONE_TYPE,
+        JSTemporalTimeZone::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalTimeZoneConstructor);
+    time_zone_fun->shared().set_length(1);
+    time_zone_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, time_zone_fun, Context::JS_TEMPORAL_TIME_ZONE_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(time_zone_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.Calendar");
+  }
+  {  // -- C a l e n d a r
+    // #sec-temporal-calendar-objects
+    // #sec-temporal.calendar
+    Handle<JSFunction> calendar_fun = InstallFunction(
+        isolate(), temporal, "Calendar", JS_TEMPORAL_CALENDAR_TYPE,
+        JSTemporalCalendar::kHeaderSize, 0, factory()->the_hole_value(),
+        Builtin::kTemporalCalendarConstructor);
+    calendar_fun->shared().set_length(1);
+    calendar_fun->shared().DontAdaptArguments();
+    InstallWithIntrinsicDefaultProto(
+        isolate_, calendar_fun, Context::JS_TEMPORAL_CALENDAR_FUNCTION_INDEX);
+    Handle<JSObject> prototype(
+        JSObject::cast(calendar_fun->instance_prototype()), isolate());
+
+    InstallToStringTag(isolate(), prototype, "Temporal.Calendar");
   }
 }
 
