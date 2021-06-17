@@ -1733,6 +1733,8 @@ inline bool IsGrowStoreMode(KeyedAccessStoreMode store_mode) {
 
 enum IcCheckType { ELEMENT, PROPERTY };
 
+enum class Builtin : int32_t;
+
 // Helper stubs can be called in different ways depending on where the target
 // code is located and how the call sequence is expected to look like:
 //  - CodeObject: Call on-heap {Code} object via {RelocInfo::CODE_TARGET}.

@@ -595,6 +595,7 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 #ifdef VERIFY_HEAP
   // Verify a pointer is a valid object pointer.
   static void VerifyPointer(Isolate* isolate, Object p);
+  static void VerifyAnyTagged(Isolate* isolate, Object p);
 #endif
 
   inline void VerifyApiCallResultType();
