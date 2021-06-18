@@ -71,6 +71,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b63118b5_649f1c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-18T11:45:03Z",
+      "side": 1,
+      "message": "LGTM for src/compiler.",
+      "revId": "50df4f4606e3a4bf4a12dcfbba31308cf6a7a813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f24bda2b_809637ea",
         "filename": "src/diagnostics/disassembler.cc",
         "patchSetId": 1
