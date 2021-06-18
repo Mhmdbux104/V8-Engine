@@ -16,6 +16,23 @@
       "message": "Hi Georg, this CL is approved for a merge to M92 at chromium:1208948.",
       "revId": "3b20d43e43f9f9465344725c05f1db6d523fed0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ded196e_563b328a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T07:37:53Z",
+      "side": 1,
+      "message": "Please adjust the CL description and meta data as described in https://v8.dev/docs/merge-patch:\n\nModify the commit message:\n\nPrefix the title with \"Merged: \".\n\nRemove lines from the footer that correspond to the original CL (\"Change-Id\", \"Reviewed-on\", \"Reviewed-by\", \"Commit-Queue\", \"Cr-Commit-Position\"). Definitely keep the \"(cherry picked from commit XXX)\" line, as this is needed by some tools to relate merges to original CLs.\n\nAdd the following flags to the footer:\n\nNo-Try: true\nNo-Presubmit: true\nNo-Tree-Checks: true\n",
+      "revId": "3b20d43e43f9f9465344725c05f1db6d523fed0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
