@@ -10,6 +10,7 @@
 #include <cmath>
 
 #include "src/base/platform/wrappers.h"
+#include "src/base/strings.h"
 #include "src/common/assert-scope.h"
 #include "src/handles/handles.h"
 #include "src/heap/factory.h"
@@ -990,7 +991,7 @@ const char* DoubleToCString(double v, base::Vector<char> buffer) {
         // (see ES section 7.1.12.1 #sec-tostring-applied-to-the-number-type)
         return IntToCString(FastD2I(v), buffer);
       }
-      SimpleStringBuilder builder(buffer.begin(), buffer.length());
+      base::SimpleStringBuilder builder(buffer.begin(), buffer.length());
       int decimal_point;
       int sign;
       const int kV8DtoaBufferCapacity = kBase10MaximalLength + 1;
@@ -1105,7 +1106,7 @@ char* DoubleToFixedCString(double value, int f) {
 
   unsigned rep_length =
       zero_prefix_length + decimal_rep_length + zero_postfix_length;
-  SimpleStringBuilder rep_builder(rep_length + 1);
+  base::SimpleStringBuilder rep_builder(rep_length + 1);
   rep_builder.AddPadding('0', zero_prefix_length);
   rep_builder.AddString(decimal_rep);
   rep_builder.AddPadding('0', zero_postfix_length);
@@ -1114,7 +1115,7 @@ char* DoubleToFixedCString(double value, int f) {
   // Create the result string by appending a minus and putting in a
   // decimal point if needed.
   unsigned result_size = decimal_point + f + 2;
-  SimpleStringBuilder builder(result_size + 1);
+  base::SimpleStringBuilder builder(result_size + 1);
   if (negative) builder.AddCharacter('-');
   builder.AddSubstring(rep, decimal_point);
   if (f > 0) {
@@ -1138,7 +1139,7 @@ static char* CreateExponentialRepresentation(char* decimal_rep, int exponent,
   // letter 'e', a minus or a plus depending on the exponent, and a
   // three digit exponent.
   unsigned result_size = significant_digits + 7;
-  SimpleStringBuilder builder(result_size + 1);
+  base::SimpleStringBuilder builder(result_size + 1);
 
   if (negative) builder.AddCharacter('-');
   builder.AddCharacter(decimal_rep[0]);
@@ -1238,7 +1239,7 @@ char* DoubleToPrecisionCString(double value, int p) {
     // front of the period.
     unsigned result_size =
         (decimal_point <= 0) ? -decimal_point + p + 3 : p + 2;
-    SimpleStringBuilder builder(result_size + 1);
+    base::SimpleStringBuilder builder(result_size + 1);
     if (negative) builder.AddCharacter('-');
     if (decimal_point <= 0) {
       builder.AddString("0.");
