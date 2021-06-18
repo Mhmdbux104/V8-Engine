@@ -388,6 +388,9 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToNumber(
       Isolate* isolate, Handle<Object> input);
 
+  V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object>
+  ToIntlMathematicalValue(Isolate* isolate, Handle<Object> input);
+
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToNumeric(
       Isolate* isolate, Handle<Object> input);
 
@@ -715,6 +718,8 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   ConvertToString(Isolate* isolate, Handle<Object> input);
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ConvertToNumberOrNumeric(
       Isolate* isolate, Handle<Object> input, Conversion mode);
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
+  ConvertToIntlMathematicalValue(Isolate* isolate, Handle<Object> input);
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
   ConvertToInteger(Isolate* isolate, Handle<Object> input);
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ConvertToInt32(

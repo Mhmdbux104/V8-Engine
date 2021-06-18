@@ -33,6 +33,19 @@ class UnicodeString;
 namespace v8 {
 namespace internal {
 
+struct NumberFormatSpan {
+  int32_t field_id;
+  int32_t begin_pos;
+  int32_t end_pos;
+
+  NumberFormatSpan() = default;
+  NumberFormatSpan(int32_t field_id, int32_t begin_pos, int32_t end_pos)
+      : field_id(field_id), begin_pos(begin_pos), end_pos(end_pos) {}
+};
+
+V8_EXPORT_PRIVATE std::vector<NumberFormatSpan> FlattenRegionsToParts(
+    std::vector<NumberFormatSpan>* regions);
+
 template <typename T>
 class Handle;
 class JSCollator;
@@ -42,6 +55,21 @@ class Intl {
   enum class BoundFunctionContextSlot {
     kBoundFunction = Context::MIN_CONTEXT_SLOTS,
     kLength
+  };
+
+  enum Source { kShared, kStartRange, kEndRange };
+
+  class SourceTracker {
+   public:
+    SourceTracker();
+    void Add(int32_t field, int32_t start, int32_t limit);
+    Source GetSource(int32_t start, int32_t limit) const;
+
+   private:
+    int32_t start_[2];
+    int32_t limit_[2];
+
+    bool FieldContains(int32_t field, int32_t start, int32_t limit) const;
   };
 
   // Build a set of ICU locales from a list of Locales. If there is a locale
@@ -109,6 +137,62 @@ class Intl {
       UNREACHABLE();
     }
     return Just(default_value);
+  }
+
+  // A helper template to get string from option into a enum.
+  // The enum in the enum_values is the corresponding value to the strings
+  // in the str_values. If the option does not contains name,
+  // default_value will be return.
+  template <typename T>
+  V8_WARN_UNUSED_RESULT static Maybe<T> GetStringOrBooleanOption(
+      Isolate* isolate, Handle<JSReceiver> options, const char* property,
+      const char* method, const std::vector<const char*>& str_values,
+      const std::vector<T>& enum_values, T true_value, T false_value,
+      T fallback_value) {
+    DCHECK_EQ(str_values.size(), enum_values.size());
+    Handle<String> property_str =
+        isolate->factory()->NewStringFromAsciiChecked(property);
+
+    // 1. Let value be ? Get(options, property).
+    Handle<Object> value;
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, value,
+        Object::GetPropertyOrElement(isolate, options, property_str),
+        Nothing<T>());
+    // 2. If value is undefined, then return fallback.
+    if (value->IsUndefined(isolate)) {
+      return Just(fallback_value);
+    }
+    // 3. If value is true, then return trueValue.
+    if (value->IsTrue(isolate)) {
+      return Just(true_value);
+    }
+    // 4. Let valueBoolean be ToBoolean(value).
+    bool valueBoolean = value->BooleanValue(isolate);
+    // 5. If valueBoolean is false, then return valueBoolean.
+    if (!valueBoolean) {
+      return Just(false_value);
+    }
+
+    Handle<String> value_str;
+    // 6. Let value be ? ToString(value).
+    ASSIGN_RETURN_ON_EXCEPTION_VALUE(
+        isolate, value_str, Object::ToString(isolate, value), Nothing<T>());
+    std::unique_ptr<char[]> value_cstr = value_str->ToCString();
+    // 7. If values does not contain an element equal to value, throw a
+    // RangeError exception.
+    // 8. Return value.
+    for (size_t i = 0; i < str_values.size(); i++) {
+      if (strcmp(str_values.at(i), value_cstr.get()) == 0) {
+        return Just(enum_values[i]);
+      }
+    }
+    THROW_NEW_ERROR_RETURN_VALUE(
+        isolate,
+        NewRangeError(MessageTemplate::kValueOutOfRange, value,
+                      isolate->factory()->NewStringFromAsciiChecked(method),
+                      property_str),
+        Nothing<T>());
   }
 
   // ECMA402 9.2.10. GetOption( options, property, type, values, fallback)
@@ -194,8 +278,9 @@ class Intl {
 
   // Helper function to convert number field id to type string.
   static Handle<String> NumberFieldToType(Isolate* isolate,
-                                          Handle<Object> numeric_obj,
-                                          int32_t field_id);
+                                          const NumberFormatSpan& part,
+                                          const icu::UnicodeString& text,
+                                          bool is_nan);
 
   // A helper function to implement formatToParts which add element to array as
   // $array[$index] = { type: $field_type_string, value: $value }
@@ -338,6 +423,8 @@ class Intl {
   // ecma402/#sec-coerceoptionstoobject
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> CoerceOptionsToObject(
       Isolate* isolate, Handle<Object> options, const char* service);
+
+  static Handle<String> SourceString(Isolate* isolate, Source source);
 };
 
 }  // namespace internal
