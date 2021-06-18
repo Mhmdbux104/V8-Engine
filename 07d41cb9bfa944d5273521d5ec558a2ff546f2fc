@@ -121,6 +121,30 @@
       },
       "revId": "07d41cb9bfa944d5273521d5ec558a2ff546f2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "985c61a5_27255000",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-18T13:14:51Z",
+      "side": 1,
+      "message": "I\u0027d use `auto` for cases when the type itself is a long combination of words, which is tedious to read. In this case it\u0027s true that the type is clear from the name of the getter. I don\u0027t insist on either way.",
+      "parentUuid": "636666b6_babf95e4",
+      "range": {
+        "startLine": 3145,
+        "startChar": 2,
+        "endLine": 3145,
+        "endChar": 6
+      },
+      "revId": "07d41cb9bfa944d5273521d5ec558a2ff546f2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
