@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "78dcbfb0_13f3c857",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-18T11:35:54Z",
+      "side": 1,
+      "message": "Thanks, landing now.\nThere will be one two follow-ups where we can remove more WasmEngine*.",
+      "revId": "50df4f4606e3a4bf4a12dcfbba31308cf6a7a813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f24bda2b_809637ea",
         "filename": "src/diagnostics/disassembler.cc",
         "patchSetId": 1
@@ -48,6 +65,30 @@
       "writtenOn": "2021-06-18T11:31:03Z",
       "side": 1,
       "message": "For the record, I prefer seeing types spelled out (e.g. whether it\u0027s a `Handle\u003cCode\u003e` or unhandlified `Code` or `WasmCode` often enough makes a difference), and I\u0027m not a fan of `if (foo \u003d bar)` assignments that look like typos for `\u003d\u003d`.\n\nThat said, I can see that we\u0027re using both patterns in a bunch of places, so changing it is out of scope for this CL (and, I suspect, contentious in general).",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 12
+      },
+      "revId": "50df4f4606e3a4bf4a12dcfbba31308cf6a7a813",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "899b522c_3fe52df4",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-18T11:35:54Z",
+      "side": 1,
+      "message": "I generally agree, if the type is unclear it should be spelled out. In this case the type corresponds exactly with the name of the variable, which is one of the cases where IMO it\u0027s clear enough what the type is.\n\nAbout declaring inside an if: I was surprised to see this recommended in the style guide, but since I found it, I use it :) \nSee https://google.github.io/styleguide/cppguide.html#Local_Variables:\nVariables needed for if, while and for statements should normally be declared within those statements, so that such variables are confined to those scopes.\nE.g.:\nwhile (const char* p \u003d strchr(str, \u0027/\u0027)) str \u003d p + 1;",
+      "parentUuid": "f24bda2b_809637ea",
       "range": {
         "startLine": 102,
         "startChar": 8,
