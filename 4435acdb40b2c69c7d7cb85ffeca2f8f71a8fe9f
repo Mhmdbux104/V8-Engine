@@ -52,6 +52,24 @@
       "parentUuid": "363f6a48_6effe80f",
       "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3b6fec_0ceb82c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260090
+      },
+      "writtenOn": "2021-06-18T14:40:14Z",
+      "side": 1,
+      "message": "Hello! This is not a bug in either - only a specific way GCC does things (according to GCC maintainers).\nOn ppc64, gcc sometimes (with optimization enabled) expects the register that carries 32 bit return value to be sign extended to 64 bit because it is easier to optimize (even if the value is unsigned).\nThe usage of uint32_t (instead of int32_t) in this case have caused such optimization to happen - despite carrying 32bit unsigned value, return register gets sign extended on ppc64.\nUsing int32_t return value removes this issue.",
+      "parentUuid": "f43e31d3_abcbcb2f",
+      "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
