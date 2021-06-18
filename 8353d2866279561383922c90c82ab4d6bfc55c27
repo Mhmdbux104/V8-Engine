@@ -318,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62e03241_f7647377",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T09:57:58Z",
+      "side": 1,
+      "message": "After offline talk there\u0027s no need to do anything but return NoChange(). This is because we are only adding nodes to the graph but we have yet to connect them to End. Therefore, they are considered dead and can be cleaned up by a following phase.",
+      "parentUuid": "d501ef21_ff623904",
+      "revId": "8353d2866279561383922c90c82ab4d6bfc55c27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a807b89_dba1ba24",
