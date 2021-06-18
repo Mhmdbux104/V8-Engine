@@ -4,10 +4,12 @@
 
 #include "src/diagnostics/system-jit-win.h"
 
+#include "src/api/api-inl.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/logging.h"
 #include "src/diagnostics/system-jit-metadata-win.h"
 #include "src/libplatform/tracing/recorder.h"
+#include "src/objects/shared-function-info.h"
 
 #if !defined(V8_ENABLE_SYSTEM_INSTRUMENTATION)
 #error "This file is only compiled if v8_enable_system_instrumentation"
@@ -29,6 +31,22 @@ using ScriptMapType = std::unordered_set<int>;
 static base::LazyInstance<ScriptMapType>::type script_map =
     LAZY_INSTANCE_INITIALIZER;
 
+SharedFunctionInfo GetSharedFunctionInfo(const JitCodeEvent* event) {
+  return event->script.IsEmpty() ? SharedFunctionInfo()
+                                 : *Utils::OpenHandle(*event->script);
+}
+
+Script GetScript(const JitCodeEvent* event) {
+  return Script::cast(GetSharedFunctionInfo(event).script());
+}
+
+int GetScriptLineNumber(const JitCodeEvent* event) {
+  auto sfi = GetSharedFunctionInfo(event);
+  return sfi.is_null()
+             ? 0
+             : GetScript(event).GetLineNumber(sfi.StartPosition()) + 1;
+}
+
 void Register() {
   DCHECK(!TraceLoggingProviderEnabled(g_v8Provider, 0, 0));
   TraceLoggingRegister(g_v8Provider);
@@ -42,7 +60,7 @@ void Unregister() {
 
 void EventHandler(const JitCodeEvent* event) {
   if (event->code_type != v8::JitCodeEvent::CodeType::JIT_CODE) return;
-  if (event->type != v8::JitCodeEvent::EventType::CODE_ADDED) return;
+  if (event->type != v8::JitCodeEvent::CODE_ADDED) return;
 
   int name_len = static_cast<int>(event->name.len);
   // Note: event->name.str is not null terminated.
@@ -103,7 +121,8 @@ void EventHandler(const JitCodeEvent* event) {
                (uint32_t)0,  // MethodId
                (uint16_t)0,  // MethodFlags
                (uint16_t)0,  // MethodAddressRangeId
-               (uint64_t)script_id, (uint32_t)0, (uint32_t)0,  // Line & Column
+               (uint64_t)script_id, (uint32_t)GetScriptLineNumber(event),
+               (uint32_t)0,  // Line & Column
                method_name);
 }
 
