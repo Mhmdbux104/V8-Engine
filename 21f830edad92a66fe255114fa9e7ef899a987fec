@@ -221,6 +221,24 @@
       "parentUuid": "de884f19_bdd2fd76",
       "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9696cc9_df6f440a",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-18T08:29:58Z",
+      "side": 1,
+      "message": "Good idea! Since there is already a Relocate, I renamed to RelocateFromDesc.\nI\u0027ve also made CopyFromNoFlush to use this function. 😊",
+      "parentUuid": "400445ad_b81f5c3a",
+      "revId": "21f830edad92a66fe255114fa9e7ef899a987fec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
