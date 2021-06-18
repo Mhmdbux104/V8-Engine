@@ -145,6 +145,30 @@
       },
       "revId": "07d41cb9bfa944d5273521d5ec558a2ff546f2fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607b1082_c3344644",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3145,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-18T14:00:02Z",
+      "side": 1,
+      "message": "I agree that there\u0027s lots of \"wasm\" and \"engine\" in this particular line.\n\nMy preference is quite general: spell out all types; only use `auto` in a few special cases (such as avoiding `std::unordered_map\u003cMyType, MyOtherVerboseType\u003e::const_iterator`). See also https://google.github.io/styleguide/cppguide.html#Type_deduction.\n\nTypes are a form of documentation. When trying to understand how a piece of code works, or when trying to verify that a piece of code is correct, it is helpful to have all types in plain sight.\n\nThanks for changing it here :-)",
+      "parentUuid": "985c61a5_27255000",
+      "range": {
+        "startLine": 3145,
+        "startChar": 2,
+        "endLine": 3145,
+        "endChar": 6
+      },
+      "revId": "07d41cb9bfa944d5273521d5ec558a2ff546f2fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
