@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/base/memory.h"
+#include "src/base/strings.h"
 #include "src/base/vector.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/code-comments.h"
@@ -187,7 +188,7 @@ const char* V8NameConverter::RootRelativeName(int offset) const {
   }
 }
 
-static void DumpBuffer(std::ostream* os, StringBuilder* out) {
+static void DumpBuffer(std::ostream* os, base::StringBuilder* out) {
   (*os) << out->Finalize() << std::endl;
   out->Reset();
 }
@@ -195,7 +196,7 @@ static void DumpBuffer(std::ostream* os, StringBuilder* out) {
 static const int kOutBufferSize = 2048 + String::kMaxShortPrintLength;
 static const int kRelocInfoPosition = 57;
 
-static void PrintRelocInfo(StringBuilder* out, Isolate* isolate,
+static void PrintRelocInfo(base::StringBuilder* out, Isolate* isolate,
                            const ExternalReferenceEncoder* ref_encoder,
                            std::ostream* os, CodeReference host,
                            RelocInfo* relocinfo, bool first_reloc_info = true) {
@@ -282,7 +283,7 @@ static int DecodeIt(Isolate* isolate, ExternalReferenceEncoder* ref_encoder,
   CHECK(!code.is_null());
   v8::base::EmbeddedVector<char, 128> decode_buffer;
   v8::base::EmbeddedVector<char, kOutBufferSize> out_buffer;
-  StringBuilder out(out_buffer.begin(), out_buffer.length());
+  base::StringBuilder out(out_buffer.begin(), out_buffer.length());
   byte* pc = begin;
   disasm::Disassembler d(converter,
                          disasm::Disassembler::kContinueOnUnimplementedOpcode);
