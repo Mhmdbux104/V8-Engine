@@ -85,6 +85,24 @@
       "message": "JSON modules are supported (and shipped in 91) in blink. I\u0027ll reach out to daniec@microsoft.com, who owns this, about what\u0027s needed for shell testing support.",
       "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d12068_b68290c8",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-18T07:56:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "0f19d51f_dd294f42",
+      "revId": "012ce7e1360d0da7dfbd67ae99412915adee1884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
