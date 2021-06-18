@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "00584c8bef12ff3eff2888380c9347ddf30809a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476b8576_6a2064fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T09:14:24Z",
+      "side": 1,
+      "message": "lgtm with a suggestion",
+      "revId": "00584c8bef12ff3eff2888380c9347ddf30809a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f4598c_474eed2f",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T09:14:24Z",
+      "side": 1,
+      "message": "Can we use this code for both cases (and thus avoid the #ifdef)?\nSame in the other files.",
+      "revId": "00584c8bef12ff3eff2888380c9347ddf30809a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
