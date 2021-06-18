@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d34a5f71_5c038728",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T13:31:38Z",
+      "side": 1,
+      "message": "An approximation is:\nSTATIC_ASSERT(ref_traits\u003cJSObject\u003e::ref_serialization_kind !\u003d\n              RefSerializationKind::kNeverSerialized);",
+      "parentUuid": "41709343_158b7439",
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b507910_cef5eab4",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 21
