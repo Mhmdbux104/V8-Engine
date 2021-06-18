@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cfdd30_214232d5",
+        "filename": "src/builtins/riscv64/builtins-riscv64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1349,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-06-18T05:43:21Z",
+      "side": 1,
+      "message": "The label loop_header had been bounded. So Branch can select near or long refer to distance.",
+      "parentUuid": "34d0ec9d_5e119c40",
+      "revId": "9a19866e4ed807bdef28f90c097acc237ee787f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085edbfa_0b7c1dca",
