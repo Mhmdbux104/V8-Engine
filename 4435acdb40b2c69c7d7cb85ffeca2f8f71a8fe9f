@@ -34,6 +34,24 @@
       "parentUuid": "0f8ae8dd_2afe6f74",
       "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43e31d3_abcbcb2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T14:18:06Z",
+      "side": 1,
+      "message": "I\u0027m not aware of such plans, and I don\u0027t have any historical background on this. I guess it just wasn\u0027t needed.\n\nI\u0027d like to understand the problem behind this CL. Is this a bug in some GCC versions? Or a bug in our code generator? Or something else? The code that we generate on x64 sign-extends the 32-bit integer. I just had a look at recent clang and gcc on x64, they zero-extend instead.",
+      "parentUuid": "363f6a48_6effe80f",
+      "revId": "4435acdb40b2c69c7d7cb85ffeca2f8f71a8fe9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
