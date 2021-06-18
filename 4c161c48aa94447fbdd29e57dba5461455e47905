@@ -250,6 +250,24 @@
       "parentUuid": "81b2bdaf_3482ec6b",
       "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1eebe5_c192d411",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4194,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-18T10:59:55Z",
+      "side": 1,
+      "message": "It feels clumsy to me. It\u0027s not like we ever want to pass anything else there. I would go with just calling IsPendingAllocation directly. You already do that in your DCHECKs anyways. I think the !broker-\u003eIsMainThread is not needed here.",
+      "parentUuid": "375f4046_9e080175",
+      "revId": "4c161c48aa94447fbdd29e57dba5461455e47905",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
