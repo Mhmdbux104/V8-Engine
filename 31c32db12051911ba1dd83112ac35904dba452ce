@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19270e0_5c0a6f0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-18T08:46:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "31c32db12051911ba1dd83112ac35904dba452ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7d9acb1_fc692325",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-06-18T07:06:55Z",
       "side": 1,
       "message": "Isn\u0027t that the same as HO::VerifyHeapPointer?",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 29
+      },
+      "revId": "31c32db12051911ba1dd83112ac35904dba452ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b4b6a9_72e6f2c0",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-18T08:46:05Z",
+      "side": 1,
+      "message": "Almost. In this CL HO::VerifyHeapPointer got an additional check\n  CHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL, !p.IsCode())\nwhich doesn\u0027t exist here - this Verify allows Code pointers too.",
+      "parentUuid": "c7d9acb1_fc692325",
       "range": {
         "startLine": 139,
         "startChar": 12,
