@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "955b54f8_8adbfce3",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7797d31_210c6f6d",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 35
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ce11b7_3c34e7cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "Nit: holder_",
+      "range": {
+        "startLine": 292,
+        "startChar": 8,
+        "endLine": 292,
+        "endChar": 15
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8681fa2_266f6974",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ce11b7_3c34e7cd",
       "range": {
         "startLine": 292,
         "startChar": 8,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41709343_158b7439",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "I think a static_assert would be better but I am not sure how to assert that.",
+      "parentUuid": "db3a5a17_12ae3226",
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b507910_cef5eab4",
         "filename": "src/compiler/compilation-dependencies.cc",
         "patchSetId": 21
@@ -77,6 +143,30 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "It might have a value that is not safe to read.",
+      "range": {
+        "startLine": 310,
+        "startChar": 39,
+        "endLine": 310,
+        "endChar": 78
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01b94ba_c7acd4f2",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b507910_cef5eab4",
       "range": {
         "startLine": 310,
         "startChar": 39,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b22e67_430a3821",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67fe6614_d680475b",
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d3f7e1d_b0ac858e",
@@ -117,6 +225,30 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "...OwnConstant...?",
+      "range": {
+        "startLine": 113,
+        "startChar": 15,
+        "endLine": 113,
+        "endChar": 18
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa49ec4b_9aa8ba68",
+        "filename": "src/compiler/compilation-dependencies.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d3f7e1d_b0ac858e",
       "range": {
         "startLine": 113,
         "startChar": 15,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8092efeb_730f53d9",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4038,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5c68b68_44bf0264",
+      "range": {
+        "startLine": 4038,
+        "startChar": 18,
+        "endLine": 4038,
+        "endChar": 40
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0b1ce29_98774372",
@@ -163,6 +319,30 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "Let\u0027s say \"they will be removed by graph trimming\".\n\n(They are not considered dead in the sense of dead code elimination or similar.)",
+      "range": {
+        "startLine": 1294,
+        "startChar": 43,
+        "endLine": 1295,
+        "endChar": 36
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c905fc09_bd2ba862",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1295,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b1ce29_98774372",
       "range": {
         "startLine": 1294,
         "startChar": 43,
@@ -196,6 +376,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6ed582_f30f231f",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1423,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "I wrote both at the same time and I think the multiline selection in VsCode got borked. Copied the comment above here since it is monomorphic vs polymorphic cases.",
+      "parentUuid": "a0980b9e_f27c7a01",
+      "range": {
+        "startLine": 1423,
+        "startChar": 33,
+        "endLine": 1423,
+        "endChar": 47
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb066ce2_16f59262",
@@ -209,6 +413,30 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "s/They return/Return/",
+      "range": {
+        "startLine": 154,
+        "startChar": 61,
+        "endLine": 154,
+        "endChar": 65
+      },
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ada2650_2aa73945",
+        "filename": "src/compiler/js-native-context-specialization.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb066ce2_16f59262",
       "range": {
         "startLine": 154,
         "startChar": 61,
@@ -236,6 +464,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea3212e_42a9691a",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9552a1_4a1e1a98",
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8eb4030_74f05e89",
@@ -249,6 +495,24 @@
       "writtenOn": "2021-06-18T10:52:01Z",
       "side": 1,
       "message": "Can you explain this change?",
+      "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40bcae89_48b842fc",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-18T13:10:58Z",
+      "side": 1,
+      "message": "This was a drive-by change which was already affecting tip of tree (if both V8_DICT_PROPERTY_CONST_TRACKING_BOOL and --concurrent-inlining were true, which is not something we test on the bots). If we have that configuration, we call FoldLoadDictPrototypeConstant from the background and we create a main thread handle. By creating a ref and using its object we can safely do it in the background.",
+      "parentUuid": "f8eb4030_74f05e89",
       "revId": "fe5b220c4d8fbc896fd037d65e656068fca5e697",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
