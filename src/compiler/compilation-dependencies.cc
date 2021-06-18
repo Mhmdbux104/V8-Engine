@@ -4,10 +4,12 @@
 
 #include "src/compiler/compilation-dependencies.h"
 
+#include "src/base/optional.h"
 #include "src/compiler/compilation-dependency.h"
 #include "src/execution/protectors.h"
 #include "src/handles/handles-inl.h"
 #include "src/objects/allocation-site-inl.h"
+#include "src/objects/internal-index.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/objects-inl.h"
@@ -280,6 +282,54 @@ class OwnConstantDataPropertyDependency final : public CompilationDependency {
   Representation const representation_;
   FieldIndex const index_;
   ObjectRef const value_;
+};
+
+class DictionaryValueSameDependency final : public CompilationDependency {
+ public:
+  DictionaryValueSameDependency(JSHeapBroker* broker, const JSObjectRef& holder,
+                                InternalIndex index, const ObjectRef& value)
+      : broker_(broker),
+        object_(holder),
+        map_(holder.map()),
+        index_(index),
+        value_(value) {}
+
+  bool IsValid() const override {
+    if (object_.object()->map() != *map_.object()) {
+      TRACE_BROKER_MISSING(broker_,
+                           "Map change detected in " << object_.object());
+      return false;
+    }
+
+    base::Optional<Object> maybe_value = JSObject::DictionaryPropertyAt(
+        object_.object(), index_,
+        [=](Object obj) { return broker_->ObjectMayBeUninitialized(obj); });
+
+    if (!maybe_value) {
+      TRACE_BROKER_MISSING(
+          broker_, object_.object() << "doesn't have a value at InternalIndex "
+                                    << index_.as_int());
+      return false;
+    }
+
+    if (*maybe_value != *value_.object()) {
+      TRACE_BROKER_MISSING(broker_, "Constant property value changed in "
+                                        << object_.object()
+                                        << " at InternalIndex "
+                                        << index_.as_int());
+      return false;
+    }
+    return true;
+  }
+
+  void Install(Handle<Code> code) const override {}
+
+ private:
+  JSHeapBroker* const broker_;
+  JSObjectRef object_;
+  MapRef map_;
+  InternalIndex index_;
+  ObjectRef value_;
 };
 
 class TransitionDependency final : public CompilationDependency {
@@ -726,6 +776,12 @@ void CompilationDependencies::DependOnOwnConstantDataProperty(
     FieldIndex index, const ObjectRef& value) {
   RecordDependency(zone_->New<OwnConstantDataPropertyDependency>(
       broker_, holder, map, representation, index, value));
+}
+
+void CompilationDependencies::DependOnOwnDictionaryProperty(
+    const JSObjectRef& holder, InternalIndex index, const ObjectRef& value) {
+  RecordDependency(
+      zone_->New<DictionaryValueSameDependency>(broker_, holder, index, value));
 }
 
 bool CompilationDependencies::Commit(Handle<Code> code) {
