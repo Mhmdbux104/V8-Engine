@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3488f8bc_811b9bde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-06-18T21:31:11Z",
+      "side": 1,
+      "message": "sorry, I somehow revert the wrong cl. reland this test only cl",
+      "revId": "f81ffe63014c59bed4a8cc2a2fa6ec38ba2efeb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
