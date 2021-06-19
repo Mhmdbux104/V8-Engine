@@ -1221,121 +1221,271 @@ Maybe<Intl::NumberFormatDigitOptions> Intl::SetNumberFormatDigitOptions(
       isolate, mxsd_obj, JSReceiver::GetProperty(isolate, options, mxsd_str),
       Nothing<NumberFormatDigitOptions>());
 
-  // 11. Set intlObj.[[MinimumIntegerDigits]] to mnid.
-  digit_options.minimum_integer_digits = mnid;
+  digit_options.rounding_priority = RoundingPriority::AUTO;
+  digit_options.minimum_significant_digits = 0;
+  digit_options.maximum_significant_digits = 0;
+  if (FLAG_harmony_intl_number_format_v3) {
+    // 10. Set intlObj.[[MinimumIntegerDigits]] to mnid.
+    digit_options.minimum_integer_digits = mnid;
 
-  // 12. Set intlObj.[[MinimumFractionDigits]] to mnfd.
-  digit_options.minimum_fraction_digits = mnfd;
+    // 11. Let roundingPriority be ? GetOption(options, "roundingPriority",
+    // "string", « "auto", "morePrecision", "lessPrecision" », "auto").
 
-  // 13. Set intlObj.[[MaximumFractionDigits]] to mxfd.
-  digit_options.maximum_fraction_digits = mxfd;
+    Maybe<RoundingPriority> maybe_rounding_priority =
+        Intl::GetStringOption<RoundingPriority>(
+            isolate, options, "roundingPriority", "SetNumberFormatDigitOptions",
+            {"auto", "morePrecision", "lessPrecision"},
+            {RoundingPriority::AUTO, RoundingPriority::MORE_PRECISION,
+             RoundingPriority::LESS_PRECISION},
+            RoundingPriority::AUTO);
+    MAYBE_RETURN(maybe_rounding_priority, Nothing<NumberFormatDigitOptions>());
+    digit_options.rounding_priority = maybe_rounding_priority.FromJust();
 
-  // 14. If mnsd is not undefined or mxsd is not undefined, then
-  if (!mnsd_obj->IsUndefined(isolate) || !mxsd_obj->IsUndefined(isolate)) {
-    // 14. a. Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
-    int mnsd;
-    if (!DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1, mnsd_str).To(&mnsd)) {
-      return Nothing<NumberFormatDigitOptions>();
+    // 12. If mnsd is not undefined or mxsd is not undefined, set hasSd to true;
+    // else, set hasSd to false.
+    bool has_sd =
+        !mnsd_obj->IsUndefined(isolate) || !mxsd_obj->IsUndefined(isolate);
+
+    // 13. If mnfd is not undefined or mxfd is not undefined, set hasFd to true;
+    // else, set hasFd to false.
+    bool has_fd =
+        !mnfd_obj->IsUndefined(isolate) || !mxfd_obj->IsUndefined(isolate);
+
+    // 14. If hasSd or roundingPriority is not "auto", set needSd to true; else,
+    // set needSd to false.
+    bool need_sd =
+        has_sd || (RoundingPriority::AUTO != digit_options.rounding_priority);
+
+    // 15. If ( not hasSd and notation is not "compact" ) or roundingPriority is
+    // not "auto", set needFd to true; else, set needFd to false.
+    bool need_fd = ((!has_sd) && (!notation_is_compact)) ||
+                   (RoundingPriority::AUTO != digit_options.rounding_priority);
+
+    // 16. If needSd, then
+    if (need_sd) {
+      // 16.a If hasSd, then
+      if (has_sd) {
+        // 16.a.i Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
+        int mnsd;
+        if (!DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1, mnsd_str)
+                 .To(&mnsd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        // 16.a.ii Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
+        int mxsd;
+        if (!DefaultNumberOption(isolate, mxsd_obj, mnsd, 21, 21, mxsd_str)
+                 .To(&mxsd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        // 16.a.iii Set intlObj.[[MinimumSignificantDigits]] to mnsd.
+        digit_options.minimum_significant_digits = mnsd;
+        // 16.a.iv Set intlObj.[[MaximumSignificantDigits]] to mxsd.
+        digit_options.maximum_significant_digits = mxsd;
+      } else {
+        // 16.b Else
+        // 16.b.i Set intlObj.[[MinimumSignificantDigits]] to 1.
+        digit_options.minimum_significant_digits = 1;
+        // 16.b.ii Set intlObj.[[MaximumSignificantDigits]] to 21.
+        digit_options.maximum_significant_digits = 21;
+      }
     }
 
-    // 14. b. Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
-    int mxsd;
-    if (!DefaultNumberOption(isolate, mxsd_obj, mnsd, 21, 21, mxsd_str)
-             .To(&mxsd)) {
-      return Nothing<NumberFormatDigitOptions>();
+    // 17. If needFd, then
+    if (need_fd) {
+      // 17.a If hasFd, then
+      if (has_fd) {
+        Handle<String> mnfd_str = factory->minimumFractionDigits_string();
+        Handle<String> mxfd_str = factory->maximumFractionDigits_string();
+        // 17.a.i Let mnfd be ? DefaultNumberOption(mnfd, 0, 20, undefined).
+        int mnfd;
+        if (!DefaultNumberOption(isolate, mnfd_obj, 0, 20, -1, mnfd_str)
+                 .To(&mnfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        // 17.a.ii Let mxfd be ? DefaultNumberOption(mxfd, 0, 20, undefined).
+        int mxfd;
+        if (!DefaultNumberOption(isolate, mxfd_obj, 0, 20, -1, mxfd_str)
+                 .To(&mxfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        // 17.a.iii If mnfd is undefined, set mnfd to min(mnfdDefault, mxfd).
+        if (mnfd_obj->IsUndefined(isolate)) {
+          mnfd = std::min(mnfd_default, mxfd);
+        } else if (mxfd_obj->IsUndefined(isolate)) {
+          // 17.a.iv Else if mxfd is undefined, set mxfd to max(mxfdDefault,
+          // mnfd).
+          mxfd = std::max(mxfd_default, mnfd);
+        } else if (mnfd > mxfd) {
+          // 17.a.v Else if mnfd is greater than mxfd, throw a RangeError
+          // exception.
+          THROW_NEW_ERROR_RETURN_VALUE(
+              isolate,
+              NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                            mxfd_str),
+              Nothing<NumberFormatDigitOptions>());
+        }
+        // 17.a.vi Set intlObj.[[MinimumFractionDigits]] to mnfd.
+        digit_options.minimum_fraction_digits = mnfd;
+        // 17.a.vii Set intlObj.[[MaximumFractionDigits]] to mxfd.
+        digit_options.maximum_fraction_digits = mxfd;
+      } else {  // 17.b Else
+        // 17.b.i Set intlObj.[[MinimumFractionDigits]] to mnfdDefault.
+        digit_options.minimum_fraction_digits = mnfd_default;
+        // 17.b.ii Set intlObj.[[MaximumFractionDigits]] to mxfdDefault.
+        digit_options.maximum_fraction_digits = mxfd_default;
+      }
     }
 
-    // 14. c. Set intlObj.[[MinimumSignificantDigits]] to mnsd.
-    digit_options.minimum_significant_digits = mnsd;
+    // 18. If needSd or needFd, then
+    if (need_sd || need_fd) {
+      // 18.a If roundingPriority is "morePrecision", then
+      if (RoundingPriority::MORE_PRECISION == digit_options.rounding_priority) {
+        // 18.a.i Set intlObj.[[RoundingType]] to morePrecision.
+      } else if (RoundingPriority::LESS_PRECISION ==
+                 digit_options.rounding_priority) {
+        // 18.b Else if roundingPriority is "lessPrecision", then
 
-    // 14. d. Set intlObj.[[MaximumSignificantDigits]] to mxsd.
-    digit_options.maximum_significant_digits = mxsd;
-  } else {
-    digit_options.minimum_significant_digits = 0;
-    digit_options.maximum_significant_digits = 0;
+        // 18.b.i Set intlObj.[[RoundingType]] to lessPrecision.
+      } else if (has_sd) {
+        // 18.c Else if hasSd, then
 
-    // 15. Else If mnfd is not undefined or mxfd is not undefined, then
-    if (!mnfd_obj->IsUndefined(isolate) || !mxfd_obj->IsUndefined(isolate)) {
-      Handle<String> mxfd_str = factory->maximumFractionDigits_string();
-      Handle<String> mnfd_str = factory->minimumFractionDigits_string();
-
-      int specified_mnfd;
-      int specified_mxfd;
-
-      // a. Let _specifiedMnfd_ be ? DefaultNumberOption(_mnfd_, 0, 20,
-      // *undefined*).
-      if (!DefaultNumberOption(isolate, mnfd_obj, 0, 20, -1, mnfd_str)
-               .To(&specified_mnfd)) {
-        return Nothing<NumberFormatDigitOptions>();
-      }
-      Handle<Object> specifiedMnfd_obj;
-      if (specified_mnfd < 0) {
-        specifiedMnfd_obj = factory->undefined_value();
+        // 18.c.i Set intlObj.[[RoundingType]] to significantDigits.
       } else {
-        specifiedMnfd_obj = handle(Smi::FromInt(specified_mnfd), isolate);
-      }
+        // 18.d Else
 
-      // b.  Let _specifiedMxfd_ be ? DefaultNumberOption(_mxfd_, 0, 20,
-      // *undefined*).
-      if (!DefaultNumberOption(isolate, mxfd_obj, 0, 20, -1, mxfd_str)
-               .To(&specified_mxfd)) {
-        return Nothing<NumberFormatDigitOptions>();
+        // 18.d.i Set intlObj.[[RoundingType]] to fractionDigits.
       }
-      Handle<Object> specifiedMxfd_obj;
-      if (specified_mxfd < 0) {
-        specifiedMxfd_obj = factory->undefined_value();
-      } else {
-        specifiedMxfd_obj = handle(Smi::FromInt(specified_mxfd), isolate);
-      }
+    } else {  // 19. Else
+      // 19.a Set intlObj.[[RoundingType]] to morePrecision.
 
-      // c. If _specifiedMxfd_ is not *undefined*, set _mnfdDefault_ to
-      // min(_mnfdDefault_, _specifiedMxfd_).
-      if (specified_mxfd >= 0) {
-        mnfd_default = std::min(mnfd_default, specified_mxfd);
-      }
+      // 19.b Set intlObj.[[MinimumFractionDigits]] to 0.
+      digit_options.minimum_fraction_digits = 0;
+      // 19.c Set intlObj.[[MaximumFractionDigits]] to 0.
+      digit_options.maximum_fraction_digits = 0;
+      // 19.d Set intlObj.[[MinimumSignificantDigits]] to 1.
+      digit_options.minimum_significant_digits = 1;
+      // 19.e Set intlObj.[[MaximumSignificantDigits]] to 2.
+      digit_options.maximum_significant_digits = 2;
+    }
+  } else {  // not in v2
+    // 11. Set intlObj.[[MinimumIntegerDigits]] to mnid.
+    digit_options.minimum_integer_digits = mnid;
 
-      // d. Set _mnfd_ to ! DefaultNumberOption(_specifiedMnfd_, 0, 20,
-      // _mnfdDefault_).
-      if (!DefaultNumberOption(isolate, specifiedMnfd_obj, 0, 20, mnfd_default,
-                               mnfd_str)
-               .To(&mnfd)) {
-        return Nothing<NumberFormatDigitOptions>();
-      }
+    // 12. Set intlObj.[[MinimumFractionDigits]] to mnfd.
+    digit_options.minimum_fraction_digits = mnfd;
 
-      // e. Set _mxfd_ to ! DefaultNumberOption(_specifiedMxfd_, 0, 20,
-      // max(_mxfdDefault_, _mnfd_)).
-      if (!DefaultNumberOption(isolate, specifiedMxfd_obj, 0, 20,
-                               std::max(mxfd_default, mnfd), mxfd_str)
-               .To(&mxfd)) {
+    // 13. Set intlObj.[[MaximumFractionDigits]] to mxfd.
+    digit_options.maximum_fraction_digits = mxfd;
+
+    // 14. If mnsd is not undefined or mxsd is not undefined, then
+    if (!mnsd_obj->IsUndefined(isolate) || !mxsd_obj->IsUndefined(isolate)) {
+      // 14. a. Let mnsd be ? DefaultNumberOption(mnsd, 1, 21, 1).
+      int mnsd;
+      if (!DefaultNumberOption(isolate, mnsd_obj, 1, 21, 1, mnsd_str)
+               .To(&mnsd)) {
         return Nothing<NumberFormatDigitOptions>();
       }
 
-      // f. If _mnfd_ is greater than _mxfd_, throw a *RangeError* exception.
-      if (mnfd > mxfd) {
-        THROW_NEW_ERROR_RETURN_VALUE(
-            isolate,
-            NewRangeError(MessageTemplate::kPropertyValueOutOfRange, mxfd_str),
-            Nothing<NumberFormatDigitOptions>());
+      // 14. b. Let mxsd be ? DefaultNumberOption(mxsd, mnsd, 21, 21).
+      int mxsd;
+      if (!DefaultNumberOption(isolate, mxsd_obj, mnsd, 21, 21, mxsd_str)
+               .To(&mxsd)) {
+        return Nothing<NumberFormatDigitOptions>();
       }
 
-      // g. Set intlObj.[[MinimumFractionDigits]] to mnfd.
-      digit_options.minimum_fraction_digits = mnfd;
+      // 14. c. Set intlObj.[[MinimumSignificantDigits]] to mnsd.
+      digit_options.minimum_significant_digits = mnsd;
 
-      // h. Set intlObj.[[MaximumFractionDigits]] to mxfd.
-      digit_options.maximum_fraction_digits = mxfd;
-      // Else If intlObj.[[Notation]] is "compact", then
-    } else if (notation_is_compact) {
-      // a. Set intlObj.[[RoundingType]] to "compact-rounding".
-      // Set minimum_significant_digits to -1 to represent roundingtype is
-      // "compact-rounding".
-      digit_options.minimum_significant_digits = -1;
-      // 17. Else,
+      // 14. d. Set intlObj.[[MaximumSignificantDigits]] to mxsd.
+      digit_options.maximum_significant_digits = mxsd;
     } else {
-      // 17. b. Set intlObj.[[MinimumFractionDigits]] to mnfdDefault.
-      digit_options.minimum_fraction_digits = mnfd_default;
+      digit_options.minimum_significant_digits = 0;
+      digit_options.maximum_significant_digits = 0;
 
-      // 17. c. Set intlObj.[[MaximumFractionDigits]] to mxfdDefault.
-      digit_options.maximum_fraction_digits = mxfd_default;
+      // 15. Else If mnfd is not undefined or mxfd is not undefined, then
+      if (!mnfd_obj->IsUndefined(isolate) || !mxfd_obj->IsUndefined(isolate)) {
+        Handle<String> mxfd_str = factory->maximumFractionDigits_string();
+        Handle<String> mnfd_str = factory->minimumFractionDigits_string();
+
+        int specified_mnfd;
+        int specified_mxfd;
+
+        // a. Let _specifiedMnfd_ be ? DefaultNumberOption(_mnfd_, 0, 20,
+        // *undefined*).
+        if (!DefaultNumberOption(isolate, mnfd_obj, 0, 20, -1, mnfd_str)
+                 .To(&specified_mnfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        Handle<Object> specifiedMnfd_obj;
+        if (specified_mnfd < 0) {
+          specifiedMnfd_obj = factory->undefined_value();
+        } else {
+          specifiedMnfd_obj = handle(Smi::FromInt(specified_mnfd), isolate);
+        }
+
+        // b.  Let _specifiedMxfd_ be ? DefaultNumberOption(_mxfd_, 0, 20,
+        // *undefined*).
+        if (!DefaultNumberOption(isolate, mxfd_obj, 0, 20, -1, mxfd_str)
+                 .To(&specified_mxfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+        Handle<Object> specifiedMxfd_obj;
+        if (specified_mxfd < 0) {
+          specifiedMxfd_obj = factory->undefined_value();
+        } else {
+          specifiedMxfd_obj = handle(Smi::FromInt(specified_mxfd), isolate);
+        }
+
+        // c. If _specifiedMxfd_ is not *undefined*, set _mnfdDefault_ to
+        // min(_mnfdDefault_, _specifiedMxfd_).
+        if (specified_mxfd >= 0) {
+          mnfd_default = std::min(mnfd_default, specified_mxfd);
+        }
+
+        // d. Set _mnfd_ to ! DefaultNumberOption(_specifiedMnfd_, 0, 20,
+        // _mnfdDefault_).
+        if (!DefaultNumberOption(isolate, specifiedMnfd_obj, 0, 20,
+                                 mnfd_default, mnfd_str)
+                 .To(&mnfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+
+        // e. Set _mxfd_ to ! DefaultNumberOption(_specifiedMxfd_, 0, 20,
+        // max(_mxfdDefault_, _mnfd_)).
+        if (!DefaultNumberOption(isolate, specifiedMxfd_obj, 0, 20,
+                                 std::max(mxfd_default, mnfd), mxfd_str)
+                 .To(&mxfd)) {
+          return Nothing<NumberFormatDigitOptions>();
+        }
+
+        // f. If _mnfd_ is greater than _mxfd_, throw a *RangeError* exception.
+        if (mnfd > mxfd) {
+          THROW_NEW_ERROR_RETURN_VALUE(
+              isolate,
+              NewRangeError(MessageTemplate::kPropertyValueOutOfRange,
+                            mxfd_str),
+              Nothing<NumberFormatDigitOptions>());
+        }
+
+        // g. Set intlObj.[[MinimumFractionDigits]] to mnfd.
+        digit_options.minimum_fraction_digits = mnfd;
+
+        // h. Set intlObj.[[MaximumFractionDigits]] to mxfd.
+        digit_options.maximum_fraction_digits = mxfd;
+        // Else If intlObj.[[Notation]] is "compact", then
+      } else if (notation_is_compact) {
+        // a. Set intlObj.[[RoundingType]] to "compact-rounding".
+        // Set minimum_significant_digits to -1 to represent roundingtype is
+        // "compact-rounding".
+        digit_options.minimum_significant_digits = -1;
+        // 17. Else,
+      } else {
+        // 17. b. Set intlObj.[[MinimumFractionDigits]] to mnfdDefault.
+        digit_options.minimum_fraction_digits = mnfd_default;
+
+        // 17. c. Set intlObj.[[MaximumFractionDigits]] to mxfdDefault.
+        digit_options.maximum_fraction_digits = mxfd_default;
+      }
     }
   }
   return Just(digit_options);
@@ -2132,22 +2282,22 @@ const std::set<std::string>& Intl::GetAvailableLocalesForDateFormat() {
   return available_locales.Pointer()->Get();
 }
 
+constexpr uint16_t kInfinityChar = 0x221e;
+
 Handle<String> Intl::NumberFieldToType(Isolate* isolate,
-                                       Handle<Object> numeric_obj,
-                                       int32_t field_id) {
-  DCHECK(numeric_obj->IsNumeric());
-  switch (static_cast<UNumberFormatFields>(field_id)) {
+                                       const NumberFormatSpan& part,
+                                       const icu::UnicodeString& text,
+                                       bool is_nan) {
+  switch (static_cast<UNumberFormatFields>(part.field_id)) {
     case UNUM_INTEGER_FIELD:
-      if (numeric_obj->IsBigInt()) {
-        // Neither NaN nor Infinite could be stored into BigInt
-        // so just return integer.
-        return isolate->factory()->integer_string();
-      } else {
-        double number = numeric_obj->Number();
-        if (std::isfinite(number)) return isolate->factory()->integer_string();
-        if (std::isnan(number)) return isolate->factory()->nan_string();
+      if (is_nan) return isolate->factory()->nan_string();
+      if (text.charAt(part.begin_pos) == kInfinityChar ||
+          // en-US-POSIX output "INF" for Infinity
+          (part.end_pos - part.begin_pos == 3 &&
+           text.tempSubString(part.begin_pos, 3) == "INF")) {
         return isolate->factory()->infinity_string();
       }
+      return isolate->factory()->integer_string();
     case UNUM_FRACTION_FIELD:
       return isolate->factory()->fraction_string();
     case UNUM_DECIMAL_SEPARATOR_FIELD:
@@ -2159,15 +2309,9 @@ Handle<String> Intl::NumberFieldToType(Isolate* isolate,
     case UNUM_PERCENT_FIELD:
       return isolate->factory()->percentSign_string();
     case UNUM_SIGN_FIELD:
-      if (numeric_obj->IsBigInt()) {
-        Handle<BigInt> big_int = Handle<BigInt>::cast(numeric_obj);
-        return big_int->IsNegative() ? isolate->factory()->minusSign_string()
-                                     : isolate->factory()->plusSign_string();
-      } else {
-        double number = numeric_obj->Number();
-        return std::signbit(number) ? isolate->factory()->minusSign_string()
-                                    : isolate->factory()->plusSign_string();
-      }
+      return (text.charAt(part.begin_pos) == '+')
+                 ? isolate->factory()->plusSign_string()
+                 : isolate->factory()->minusSign_string();
     case UNUM_EXPONENT_SYMBOL_FIELD:
       return isolate->factory()->exponentSeparator_string();
 
@@ -2238,6 +2382,46 @@ MaybeHandle<JSReceiver> Intl::CoerceOptionsToObject(Isolate* isolate,
                              Object::ToObject(isolate, options, service),
                              JSReceiver);
   return Handle<JSReceiver>::cast(options);
+}
+
+Intl::SourceTracker::SourceTracker() {
+  start_[0] = start_[1] = limit_[0] = limit_[1] = 0;
+}
+
+void Intl::SourceTracker::Add(int32_t field, int32_t start, int32_t limit) {
+  DCHECK_LT(field, 2);
+  start_[field] = start;
+  limit_[field] = limit;
+}
+
+Intl::Source Intl::SourceTracker::GetSource(int32_t start,
+                                            int32_t limit) const {
+  Source source = Source::kShared;
+  if (FieldContains(0, start, limit)) {
+    source = Source::kStartRange;
+  } else if (FieldContains(1, start, limit)) {
+    source = Source::kEndRange;
+  }
+  return source;
+}
+
+bool Intl::SourceTracker::FieldContains(int32_t field, int32_t start,
+                                        int32_t limit) const {
+  DCHECK_LT(field, 2);
+  return (start_[field] <= start) && (start <= limit_[field]) &&
+         (start_[field] <= limit) && (limit <= limit_[field]);
+}
+
+Handle<String> Intl::SourceString(Isolate* isolate, Source source) {
+  switch (source) {
+    case Source::kShared:
+      return ReadOnlyRoots(isolate).shared_string_handle();
+    case Source::kStartRange:
+      return ReadOnlyRoots(isolate).startRange_string_handle();
+    case Source::kEndRange:
+      return ReadOnlyRoots(isolate).endRange_string_handle();
+      UNREACHABLE();
+  }
 }
 
 }  // namespace internal
