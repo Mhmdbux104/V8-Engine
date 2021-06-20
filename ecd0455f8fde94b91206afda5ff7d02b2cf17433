@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3f5ded_32258a4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-20T14:08:05Z",
+      "side": 1,
+      "message": "LGTM with one comment",
+      "revId": "ecd0455f8fde94b91206afda5ff7d02b2cf17433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3cc8d2_0931f20b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10002,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-06-20T14:08:05Z",
+      "side": 1,
+      "message": "Should we makes sure that our kGlobalHandleZapValue will never be a valid pointer? It seems this holds on 64-bit but might not hold on 32-bit?",
+      "revId": "ecd0455f8fde94b91206afda5ff7d02b2cf17433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
