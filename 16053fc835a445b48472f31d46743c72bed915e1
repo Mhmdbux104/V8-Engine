@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1331ebff_9fb54a2e",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4701,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T12:12:26Z",
+      "side": 1,
+      "message": "Can you please add these to BUILD.bazel in v8_libbase_files as well. Thanks!",
+      "range": {
+        "startLine": 4700,
+        "startChar": 0,
+        "endLine": 4701,
+        "endChar": 25
+      },
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7869fa8_cbc4613e",
         "filename": "src/base/strings.cc",
         "patchSetId": 7
