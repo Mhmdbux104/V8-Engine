@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac2b70c_0b756c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "General lgtm, a couple of naming bikesheds.",
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea903aba_4043c617",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "doesn\u0027t have to be this CL, but I wonder if the on-heap-ness and code handle should rather be moved into the CodeDesc, so that TryBuild() can decide what to do instead of a separate FinishBaselineCode function.",
+      "range": {
+        "startLine": 330,
+        "startChar": 9,
+        "endLine": 330,
+        "endChar": 27
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15794b70_96211d86",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "as below, there\u0027s nothing strictly making this Baseline code.",
+      "range": {
+        "startLine": 262,
+        "startChar": 27,
+        "endLine": 262,
+        "endChar": 47
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e36cd13_f40bd017",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t necessarily have to be baseline code (in the future), it could just be FinishOnHeapAssembledCode (or similar).",
+      "range": {
+        "startLine": 306,
+        "startChar": 35,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e5584a_b49c7bb8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "nit: unfinished comment?",
+      "range": {
+        "startLine": 326,
+        "startChar": 46,
+        "endLine": 326,
+        "endChar": 48
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2355f0f_b835d5c8",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-21T10:31:48Z",
+      "side": 1,
+      "message": "shouldn\u0027t happen on baseline compile",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 5
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
