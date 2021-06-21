@@ -16,6 +16,69 @@
       "message": "Thanks Leszek!",
       "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba4d260_80d75011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-21T13:45:22Z",
+      "side": 1,
+      "message": "lgtm to unblock prototyping. This really needs the GC support to run somewhere in production.",
+      "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d2c12d_8ddb68f7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-21T13:45:22Z",
+      "side": 1,
+      "message": "nit: could that move into the DisallowGC scope as well? Otherwise, the EnsureSweepingComplete() call does not protect anything being trimmed here.",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 21
+      },
+      "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618964c7_f6905dd5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-21T13:45:22Z",
+      "side": 1,
+      "message": "We currently cannot trim (create fillers) in LO space so you need to bail of for the CODE_LO_SPACE.",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 22
+      },
+      "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
