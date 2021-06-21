@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf880e2_87cb2f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-21T16:22:05Z",
+      "side": 1,
+      "message": "PTAL (still cleanup Friday fallout).\n\nJakob for src/handles, src/init and src/root.\nMichael for src/heap.\nLeszek for src/interpreter and src/snapshot.\nCamillo for src/libsampler and src/profiler.",
+      "revId": "fedd1e7e121f7ec0b476f05eb293e6f08c0fa162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
