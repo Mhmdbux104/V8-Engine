@@ -332,9 +332,10 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     }
     if (m_contextId) exceptionDetails->setExecutionContextId(m_contextId);
     if (exception) exceptionDetails->setException(std::move(exception));
-    std::unique_ptr<protocol::DictionaryValue> data =
-        getAssociatedExceptionData(inspector, session);
-    if (data) exceptionDetails->setExceptionMetaData(std::move(data));
+    if (m_exceptionMetaData) {
+      exceptionDetails->setExceptionMetaData(
+          protocol::DictionaryValue::cast(m_exceptionMetaData->clone()));
+    }
     frontend->exceptionThrown(m_timestamp, std::move(exceptionDetails));
     return;
   }
@@ -382,32 +383,6 @@ void V8ConsoleMessage::reportToFrontend(protocol::Runtime::Frontend* frontend,
     return;
   }
   UNREACHABLE();
-}
-
-std::unique_ptr<protocol::DictionaryValue>
-V8ConsoleMessage::getAssociatedExceptionData(
-    V8InspectorImpl* inspector, V8InspectorSessionImpl* session) const {
-  if (!m_arguments.size() || !m_contextId) return nullptr;
-  DCHECK_EQ(1u, m_arguments.size());
-
-  v8::Isolate* isolate = inspector->isolate();
-  v8::HandleScope handles(isolate);
-  v8::Local<v8::Context> context;
-  if (!inspector->exceptionMetaDataContext().ToLocal(&context)) return nullptr;
-  v8::MaybeLocal<v8::Value> maybe_exception = m_arguments[0]->Get(isolate);
-  v8::Local<v8::Value> exception;
-  if (!maybe_exception.ToLocal(&exception)) return nullptr;
-
-  v8::MaybeLocal<v8::Object> maybe_data =
-      inspector->getAssociatedExceptionData(exception);
-  v8::Local<v8::Object> data;
-  if (!maybe_data.ToLocal(&data)) return nullptr;
-  v8::MicrotasksScope microtasksScope(isolate,
-                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
-  v8::Context::Scope contextScope(context);
-  std::unique_ptr<protocol::DictionaryValue> jsonObject;
-  objectToProtocolValue(context, data, 2, &jsonObject);
-  return jsonObject;
 }
 
 std::unique_ptr<protocol::Runtime::RemoteObject>
@@ -494,13 +469,15 @@ std::unique_ptr<V8ConsoleMessage> V8ConsoleMessage::createForException(
     unsigned lineNumber, unsigned columnNumber,
     std::unique_ptr<V8StackTraceImpl> stackTrace, int scriptId,
     v8::Isolate* isolate, const String16& message, int contextId,
-    v8::Local<v8::Value> exception, unsigned exceptionId) {
+    v8::Local<v8::Value> exception, unsigned exceptionId,
+    std::unique_ptr<protocol::DictionaryValue> metaData) {
   std::unique_ptr<V8ConsoleMessage> consoleMessage(
       new V8ConsoleMessage(V8MessageOrigin::kException, timestamp, message));
   consoleMessage->setLocation(url, lineNumber, columnNumber,
                               std::move(stackTrace), scriptId);
   consoleMessage->m_exceptionId = exceptionId;
   consoleMessage->m_detailedMessage = detailedMessage;
+  consoleMessage->m_exceptionMetaData = std::move(metaData);
   if (contextId && !exception.IsEmpty()) {
     consoleMessage->m_contextId = contextId;
     consoleMessage->m_arguments.push_back(
