@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db41f03b_1e07e3a1",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-21T07:19:34Z",
+      "side": 1,
+      "message": "UnboundScript::GetLineNumber returns -1 as invalid sentinel, maybe that makes sense for the ETW interface as well?",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 16
+      },
+      "revId": "547a77896487a6c779adc2b8638dc2171ebf809f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8772be0_84119bcc",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-21T07:19:34Z",
+      "side": 1,
+      "message": "I just realized that our API is a bit clumsy when it comes to source locations (we do have v8::Location by now, will fix this soon).\n\nCan you add a TODO(v8/11911) here?\n\nUntil then, could you reuse the fact that you\u0027ve already checked in EventHandler whether !script.isEmpty().\nAnd I think the code would be cleaner in just a single method for now.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 1
+      },
+      "revId": "547a77896487a6c779adc2b8638dc2171ebf809f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27afd671_325be729",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-21T07:19:34Z",
+      "side": 1,
+      "message": "nit: could you convert this to Local\u003cUnboundScript\u003e",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 6
+      },
+      "revId": "547a77896487a6c779adc2b8638dc2171ebf809f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28107b45_040f2eff",
+        "filename": "src/diagnostics/system-jit-win.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-21T07:19:34Z",
+      "side": 1,
+      "message": "nit:bit\u0027s not clear what the type is from the method name (Local\u003cValue\u003e)",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "547a77896487a6c779adc2b8638dc2171ebf809f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
