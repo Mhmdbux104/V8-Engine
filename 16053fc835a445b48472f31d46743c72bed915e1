@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c959ab3_04b70353",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 4701,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-21T12:37:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1331ebff_9fb54a2e",
+      "range": {
+        "startLine": 4700,
+        "startChar": 0,
+        "endLine": 4701,
+        "endChar": 25
+      },
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7869fa8_cbc4613e",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-21T11:27:10Z",
       "side": 1,
       "message": "Wow, this is a really dangerous interface. The {buffer_} is either newly allocated, or owned by the caller, depending on which constructor you call. Can we remove this constructor, and make the Vector always owned by the caller instead? Or alternatively, separate this out into a subclass which holds an OwnedVector and inherits from SimpleStringBuilder?",
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c509933a_d38a7e66",
+        "filename": "src/base/strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-21T12:37:39Z",
+      "side": 1,
+      "message": "Sure. Can I do that in a follow-up CL since this code already exists?",
+      "parentUuid": "e7869fa8_cbc4613e",
       "revId": "16053fc835a445b48472f31d46743c72bed915e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
