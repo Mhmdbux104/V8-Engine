@@ -39,6 +39,30 @@
       },
       "revId": "d80eeea3340992fddabc2ff3efe4d67dd7266654",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8843b902_f2a35a83",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-21T14:55:07Z",
+      "side": 1,
+      "message": "In x64 we still execute a Mov instruction, while in ia32 there are no instructions emited, thus we don\u0027t really need the comment I think,",
+      "parentUuid": "68169c33_fa4b49b3",
+      "range": {
+        "startLine": 1534,
+        "startChar": 0,
+        "endLine": 1535,
+        "endChar": 25
+      },
+      "revId": "d80eeea3340992fddabc2ff3efe4d67dd7266654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
