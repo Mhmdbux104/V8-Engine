@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084e3b1f_5e2e4ce1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-06-21T08:31:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d80eeea3340992fddabc2ff3efe4d67dd7266654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68169c33_fa4b49b3",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-06-21T08:31:15Z",
+      "side": 1,
+      "message": "In the x64 assembler you had the ASM_CODE_COMMENT before the exit check, why the other way round here?",
+      "range": {
+        "startLine": 1534,
+        "startChar": 0,
+        "endLine": 1535,
+        "endChar": 25
+      },
+      "revId": "d80eeea3340992fddabc2ff3efe4d67dd7266654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
