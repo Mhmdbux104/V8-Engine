@@ -78,6 +78,9 @@
 ['gc_fuzzer', {
   # Slow tests.
   'regress/regress-2318': [SKIP],
+
+  # skipped until we make progress on NumFuzz.
+  'mjsunit/baseline/test-osr': [SKIP],
 }],  # 'gc_fuzzer'
 
 ##############################################################################
