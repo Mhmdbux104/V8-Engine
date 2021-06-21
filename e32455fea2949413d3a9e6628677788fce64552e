@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a30b67_aacee343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-21T07:47:24Z",
+      "side": 1,
+      "message": "Hi Michael, here is the fix for an issue you opened Friday, thanks for the look!\n--Michael\n",
+      "revId": "e32455fea2949413d3a9e6628677788fce64552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
