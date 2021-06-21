@@ -81,6 +81,24 @@
       "parentUuid": "e7869fa8_cbc4613e",
       "revId": "16053fc835a445b48472f31d46743c72bed915e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdb7637_bf16320e",
+        "filename": "src/base/strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-21T14:05:35Z",
+      "side": 1,
+      "message": "We move it to a slightly more exposed location now, so I would have preferred to first fix it, then move it. If this is more hassle though, I am also OK with doing it the other way around.",
+      "parentUuid": "c509933a_d38a7e66",
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
