@@ -46,6 +46,7 @@
 #include "src/inspector/v8-profiler-agent-impl.h"
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
+#include "src/inspector/value-mirror.h"
 
 namespace v8_inspector {
 
@@ -274,7 +275,8 @@ unsigned V8InspectorImpl::exceptionThrown(
           m_client->currentTimeMS(), toString16(detailedMessage),
           toString16(url), lineNumber, columnNumber, std::move(stackTraceImpl),
           scriptId, m_isolate, toString16(message),
-          InspectedContext::contextId(context), exception, exceptionId);
+          InspectedContext::contextId(context), exception, exceptionId,
+          takeAssociatedExceptionDataAsProtocol(exception));
   ensureConsoleMessageStorage(groupId)->addMessage(std::move(consoleMessage));
   return exceptionId;
 }
@@ -514,6 +516,9 @@ bool V8InspectorImpl::associateExceptionData(v8::Local<v8::Context>,
     m_exceptionMetaData.Reset(m_isolate, v8::debug::WeakMap::New(m_isolate));
 
   v8::Local<v8::debug::WeakMap> map = m_exceptionMetaData.Get(m_isolate);
+  if (!exception->IsObject()) {
+    return false;
+  }
   v8::MaybeLocal<v8::Value> entry = map->Get(context, exception);
   v8::Local<v8::Object> object;
   if (entry.IsEmpty() || !entry.ToLocalChecked()->IsObject()) {
@@ -532,18 +537,40 @@ bool V8InspectorImpl::associateExceptionData(v8::Local<v8::Context>,
   return result.FromMaybe(false);
 }
 
-v8::MaybeLocal<v8::Object> V8InspectorImpl::getAssociatedExceptionData(
+v8::MaybeLocal<v8::Object> V8InspectorImpl::takeAssociatedExceptionData(
     v8::Local<v8::Value> exception) {
   v8::EscapableHandleScope scope(m_isolate);
   v8::Local<v8::Context> context;
-  if (m_exceptionMetaData.IsEmpty() ||
+  if (!exception->IsObject() || m_exceptionMetaData.IsEmpty() ||
       !exceptionMetaDataContext().ToLocal(&context)) {
     return v8::MaybeLocal<v8::Object>();
   }
   v8::Local<v8::debug::WeakMap> map = m_exceptionMetaData.Get(m_isolate);
   auto entry = map->Get(context, exception);
+  map->Delete(context, exception).ToChecked();  // No need to check the bool.
   v8::Local<v8::Value> object;
   if (!entry.ToLocal(&object)) return v8::MaybeLocal<v8::Object>();
   return scope.Escape(object.As<v8::Object>());
 }
+
+std::unique_ptr<protocol::DictionaryValue>
+V8InspectorImpl::takeAssociatedExceptionDataAsProtocol(
+    v8::Local<v8::Value> exception) {
+  v8::HandleScope handles(isolate());
+  v8::Local<v8::Context> context;
+  if (!exceptionMetaDataContext().ToLocal(&context)) return nullptr;
+
+  v8::MaybeLocal<v8::Object> maybe_data =
+      takeAssociatedExceptionData(exception);
+  v8::Local<v8::Object> data;
+  if (!maybe_data.ToLocal(&data)) return nullptr;
+
+  v8::MicrotasksScope microtasksScope(isolate(),
+                                      v8::MicrotasksScope::kDoNotRunMicrotasks);
+  v8::Context::Scope contextScope(context);
+  std::unique_ptr<protocol::DictionaryValue> jsonObject;
+  objectToProtocolValue(context, data, 3, &jsonObject);
+  return jsonObject;
+}
+
 }  // namespace v8_inspector

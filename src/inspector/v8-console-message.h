@@ -58,7 +58,8 @@ class V8ConsoleMessage {
       unsigned lineNumber, unsigned columnNumber,
       std::unique_ptr<V8StackTraceImpl>, int scriptId, v8::Isolate*,
       const String16& message, int contextId, v8::Local<v8::Value> exception,
-      unsigned exceptionId);
+      unsigned exceptionId,
+      std::unique_ptr<protocol::DictionaryValue> metaData);
 
   static std::unique_ptr<V8ConsoleMessage> createForRevokedException(
       double timestamp, const String16& message, unsigned revokedExceptionId);
@@ -85,7 +86,7 @@ class V8ConsoleMessage {
   void setLocation(const String16& url, unsigned lineNumber,
                    unsigned columnNumber, std::unique_ptr<V8StackTraceImpl>,
                    int scriptId);
-  std::unique_ptr<protocol::DictionaryValue> getAssociatedExceptionData(
+  std::unique_ptr<protocol::DictionaryValue> takeAssociatedExceptionData(
       V8InspectorImpl* inspector, V8InspectorSessionImpl* session) const;
 
   V8MessageOrigin m_origin;
@@ -104,6 +105,7 @@ class V8ConsoleMessage {
   Arguments m_arguments;
   String16 m_detailedMessage;
   String16 m_consoleContext;
+  std::unique_ptr<protocol::DictionaryValue> m_exceptionMetaData;
 };
 
 class V8ConsoleMessageStorage {
