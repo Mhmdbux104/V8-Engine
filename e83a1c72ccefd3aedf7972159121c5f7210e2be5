@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda485f0_2279d0b7",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T14:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38d2c12d_8ddb68f7",
+      "range": {
+        "startLine": 339,
+        "startChar": 6,
+        "endLine": 339,
+        "endChar": 21
+      },
+      "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "618964c7_f6905dd5",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-21T13:45:22Z",
       "side": 1,
       "message": "We currently cannot trim (create fillers) in LO space so you need to bail of for the CODE_LO_SPACE.",
+      "range": {
+        "startLine": 344,
+        "startChar": 21,
+        "endLine": 344,
+        "endChar": 22
+      },
+      "revId": "e83a1c72ccefd3aedf7972159121c5f7210e2be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5974cf48_bcd3ad28",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T14:48:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "618964c7_f6905dd5",
       "range": {
         "startLine": 344,
         "startChar": 21,
