@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a18ba0_41e405ca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-21T20:23:05Z",
+      "side": 1,
+      "message": "nit: Ideally start commit message with capital letter and add hashtag on main branch, here\n[test]",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "d94fa255463f18caf483c8bd04c0ca1cdd31d203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5682b528_80e84d5e",
@@ -14,6 +37,69 @@
       "writtenOn": "2021-06-21T16:02:45Z",
       "side": 1,
       "message": "please check https://crbug.com/v8/11656#c5 before adding LGTM",
+      "revId": "d94fa255463f18caf483c8bd04c0ca1cdd31d203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c568eb_bbfdc920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-21T20:23:05Z",
+      "side": 1,
+      "message": "Some comments, please always run trybots before code review. The presubmit bot might already give you quite some feedback, e.g. on tests that don\u0027t exist.\n\nStatus changes that skip test can always have\nNo-Try: true\nin the CL desc footer. Since a skipped test doesn\u0027t add failures on bots. Presubmit is still valuable as it checks status file integrity.",
+      "revId": "d94fa255463f18caf483c8bd04c0ca1cdd31d203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da4fa2f1_772f01ad",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1000,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-21T20:23:05Z",
+      "side": 1,
+      "message": "nit: Start comments with capital letter.It might be useful to add bug number. Format for this is:\n# BUG(v8:11656).",
+      "range": {
+        "startLine": 1000,
+        "startChar": 4,
+        "endLine": 1000,
+        "endChar": 46
+      },
+      "revId": "d94fa255463f18caf483c8bd04c0ca1cdd31d203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12404a0_fed323e2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-21T20:23:05Z",
+      "side": 1,
+      "message": "About how this file works: You don\u0027t need the test suite\u0027s name in the status file as it\u0027s already in the context of mjsunit.\nbaseline/test-osr is enough. Otherwise it won\u0027t work.\n\nPlease remove the edits in the other two files. This test is in the mjsunit test suite.",
+      "range": {
+        "startLine": 1001,
+        "startChar": 2,
+        "endLine": 1001,
+        "endChar": 29
+      },
       "revId": "d94fa255463f18caf483c8bd04c0ca1cdd31d203",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
