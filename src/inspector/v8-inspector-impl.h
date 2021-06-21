@@ -136,8 +136,10 @@ class V8InspectorImpl : public V8Inspector {
       int contextGroupId,
       const std::function<void(V8InspectorSessionImpl*)>& callback);
   int64_t generateUniqueId();
-  v8::MaybeLocal<v8::Object> getAssociatedExceptionData(
+  v8::MaybeLocal<v8::Object> takeAssociatedExceptionData(
       v8::Local<v8::Value> exception);
+  std::unique_ptr<protocol::DictionaryValue>
+  takeAssociatedExceptionDataAsProtocol(v8::Local<v8::Value> exception);
 
   class EvaluateScope {
    public:
