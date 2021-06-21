@@ -16,6 +16,23 @@
       "message": "Hi Michael, here is the fix for an issue you opened Friday, thanks for the look!\n--Michael\n",
       "revId": "e32455fea2949413d3a9e6628677788fce64552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c352e94_716b6750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-21T11:37:42Z",
+      "side": 1,
+      "message": "Thanks! Though, I\u0027m not entirely sure if this fully fixes the problem. Did you run the verify-predictable mode locally to check that? I just wonder if the flag inconsistency might now just make the test fail fast on that instead. But it\u0027s worth a try.",
+      "revId": "e32455fea2949413d3a9e6628677788fce64552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
