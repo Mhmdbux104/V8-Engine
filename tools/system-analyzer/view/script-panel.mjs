@@ -1,19 +1,25 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import {groupBy} from '../helper.mjs';
+import {WebInspector} from '../../sourcemap.mjs'
+import {defer, groupBy} from '../helper.mjs';
 import {App} from '../index.mjs'
 
 import {SelectRelatedEvent, ToolTipEvent} from './events.mjs';
 import {CollapsableElement, CSSColor, delay, DOM, formatBytes, gradientStopsFromGroups} from './helper.mjs';
 
+// A source mapping proxy for source maps that don't have CORS headers.
+// TODO(leszeks): Make this configurable.
+const sourceMapFetchPrefix = 'http://localhost:8080/';
+
 DOM.defineCustomElement('view/script-panel',
                         (templateText) =>
                             class SourcePanel extends CollapsableElement {
   _selectedSourcePositions = [];
-  _sourcePositionsToMarkNodes = [];
+  _sourcePositionsToMarkNodesPromise = Promise.resolve([]);
   _scripts = [];
   _script;
+  _scriptStartLine;
 
   constructor() {
     super(templateText);
@@ -34,6 +40,74 @@ DOM.defineCustomElement('view/script-panel',
   set script(script) {
     if (this._script === script) return;
     this._script = script;
+    this._scriptStartLine = 1;
+    // Try to infer the start line of the script from its code entries.
+    for (const entry of script.entries) {
+      if (entry.type.startsWith('Script')) {
+        if (entry.sourcePosition) {
+          this._scriptStartLine = entry.sourcePosition.line;
+        }
+        break;
+      }
+    }
+
+    const sourceMapURLMatch =
+        script.source.match(/\/\/# sourceMappingURL=(.*)\n/);
+    if (sourceMapURLMatch) {
+      this._sourceMapURL = sourceMapURLMatch[1];
+      (async () => {
+        try {
+          let sourceMapPayload;
+          try {
+            sourceMapPayload = await fetch(this._sourceMapURL);
+          } catch (e) {
+            if (e instanceof TypeError) {
+              if (script != this._script) return;
+              // Try again with fetch prefix.
+              // TODO(leszeks): Remove the retry once the prefix is
+              // configurable.
+              sourceMapPayload =
+                  await fetch(sourceMapFetchPrefix + this._sourceMapURL);
+            } else {
+              throw e;
+            }
+          }
+          if (script != this._script) return;
+          sourceMapPayload = sourceMapPayload.text();
+          if (script != this._script) return;
+
+          if (sourceMapPayload.slice(0, 3) === ')]}') {
+            sourceMapPayload =
+                sourceMapPayload.substring(sourceMapPayload.indexOf('\n'));
+          }
+          sourceMapPayload = JSON.parse(sourceMapPayload);
+          const sourceMap =
+              new WebInspector.SourceMap(this._sourceMapURL, sourceMapPayload);
+
+          for (const sourcePosition of script.sourcePositions) {
+            const line = sourcePosition.line - this._scriptStartLine;
+            const column = sourcePosition.column - 1;
+            const mapping = sourceMap.findEntry(line, column);
+            if (mapping) {
+              sourcePosition.originalPosition = {
+                source: new URL(mapping[2], this._sourceMapURL).href,
+                line: mapping[3] + 1,
+                column: mapping[4] + 1
+              };
+            } else {
+              sourcePosition.originalPosition = {source: null};
+            }
+          }
+        } catch (e) {
+          console.error(e);
+          this._sourceMapURL = null;
+        }
+      })();
+    } else {
+      this._sourceMapURL = undefined;
+    }
+
+    this._sourcePositionsToMarkNodesPromise = defer();
     this.requestUpdate();
   }
 
@@ -82,15 +156,19 @@ DOM.defineCustomElement('view/script-panel',
 
   async _renderSourcePanel() {
     let scriptNode;
-    if (this._script) {
+    const script = this._script;
+    if (script) {
       await delay(1);
+      if (script != this._script) return;
       const builder = new LineBuilder(this, this._script);
-      scriptNode = builder.createScriptNode();
-      this._sourcePositionsToMarkNodes = builder.sourcePositionToMarkers;
+      scriptNode = await builder.createScriptNode(this._scriptStartLine);
+      if (script != this._script) return;
+      this._sourcePositionsToMarkNodesPromise.resolve(
+          builder.sourcePositionToMarkers);
     } else {
       scriptNode = DOM.div();
       this._selectedMarkNodes = undefined;
-      this._sourcePositionsToMarkNodes = new Map();
+      this._sourcePositionsToMarkNodesPromise.resolve(new Map());
     }
     const oldScriptNode = this.script.childNodes[1];
     this.script.replaceChild(scriptNode, oldScriptNode);
@@ -98,22 +176,24 @@ DOM.defineCustomElement('view/script-panel',
 
   async _focusSelectedMarkers() {
     await delay(100);
+    const sourcePositionsToMarkNodes =
+        await this._sourcePositionsToMarkNodesPromise;
     // Remove all marked nodes.
-    for (let markNode of this._sourcePositionsToMarkNodes.values()) {
+    for (let markNode of sourcePositionsToMarkNodes.values()) {
       markNode.className = '';
     }
     for (let sourcePosition of this._selectedSourcePositions) {
       if (sourcePosition.script !== this._script) continue;
-      this._sourcePositionsToMarkNodes.get(sourcePosition).className = 'marked';
+      sourcePositionsToMarkNodes.get(sourcePosition).className = 'marked';
     }
-    this._scrollToFirstSourcePosition()
+    this._scrollToFirstSourcePosition(sourcePositionsToMarkNodes)
   }
 
-  _scrollToFirstSourcePosition() {
+  _scrollToFirstSourcePosition(sourcePositionsToMarkNodes) {
     const sourcePosition = this._selectedSourcePositions.find(
         each => each.script === this._script);
     if (!sourcePosition) return;
-    const markNode = this._sourcePositionsToMarkNodes.get(sourcePosition);
+    const markNode = sourcePositionsToMarkNodes.get(sourcePosition);
     markNode.scrollIntoView(
         {behavior: 'auto', block: 'center', inline: 'center'});
   }
@@ -135,7 +215,8 @@ DOM.defineCustomElement('view/script-panel',
   }
 
   handleSourcePositionMouseOver(e) {
-    const entries = e.target.sourcePosition.entries;
+    const sourcePosition = e.target.sourcePosition;
+    const entries = sourcePosition.entries;
     let text = groupBy(entries, each => each.constructor, true)
                    .map(group => {
                      let text = `${group.key.name}: ${group.count}\n`
@@ -147,7 +228,31 @@ DOM.defineCustomElement('view/script-panel',
                      return text;
                    })
                    .join('\n');
-    this.dispatchEvent(new ToolTipEvent(text, e.target));
+
+    let toolTipChildren =
+        [DOM.element('pre', {className: 'textContent', textContent: text})];
+    if (this._sourceMapURL) {
+      let originalPosition;
+      if (originalPosition = sourcePosition.originalPosition) {
+        if (originalPosition.source === null) {
+          toolTipChildren.push(
+              DOM.element('i', {textContent: 'no source mapping'}));
+        } else {
+          toolTipChildren.push(DOM.element('a', {
+            href: `${originalPosition.source}`,
+            target: '_blank',
+            textContent: `${originalPosition.source}:${originalPosition.line}:${
+                originalPosition.column}`
+          }))
+        }
+      } else {
+        toolTipChildren.push(
+            DOM.element('i', {textContent: 'source map still loading...'}));
+      }
+    }
+
+    const toolTipContent = DOM.div({children: toolTipChildren});
+    this.dispatchEvent(new ToolTipEvent(toolTipContent, e.target));
   }
 });
 
@@ -214,49 +319,45 @@ class LineBuilder {
   _script;
   _clickHandler;
   _mouseoverHandler;
-  _sourcePositions;
   _sourcePositionToMarkers = new Map();
 
-  constructor(panel, script) {
+  constructor(
+      panel,
+      script,
+  ) {
     this._script = script;
     this._clickHandler = panel.handleSourcePositionClick.bind(panel);
     this._mouseoverHandler = panel.handleSourcePositionMouseOver.bind(panel);
-    // TODO: sort on script finalization.
-    script.sourcePositions.sort((a, b) => {
-      if (a.line === b.line) return a.column - b.column;
-      return a.line - b.line;
-    });
-    this._sourcePositions = new SourcePositionIterator(script.sourcePositions);
   }
 
   get sourcePositionToMarkers() {
     return this._sourcePositionToMarkers;
   }
 
-  createScriptNode() {
+  async createScriptNode(startLine) {
     const scriptNode = DOM.div('scriptNode');
-    let startLine = 1;
-    // Try to infer the start line of the script from its code entries.
-    for (const entry of this._script.entries) {
-      if (entry.type.startsWith('Script')) {
-        if (entry.sourcePosition) {
-          startLine = entry.sourcePosition.line;
-        }
-        break;
-      }
-    }
+
+    // TODO: sort on script finalization.
+    this._script.sourcePositions.sort((a, b) => {
+      if (a.line === b.line) return a.column - b.column;
+      return a.line - b.line;
+    });
+
+    const sourcePositionsIterator =
+        new SourcePositionIterator(this._script.sourcePositions);
     scriptNode.style.counterReset = `sourceLineCounter ${startLine - 1}`;
     for (let [lineIndex, line] of lineIterator(
              this._script.source, startLine)) {
-      scriptNode.appendChild(this._createLineNode(lineIndex, line));
+      scriptNode.appendChild(
+          this._createLineNode(sourcePositionsIterator, lineIndex, line));
     }
     return scriptNode;
   }
 
-  _createLineNode(lineIndex, line) {
+  _createLineNode(sourcePositionsIterator, lineIndex, line) {
     const lineNode = DOM.span();
     let columnIndex = 0;
-    for (const sourcePosition of this._sourcePositions.forLine(lineIndex)) {
+    for (const sourcePosition of sourcePositionsIterator.forLine(lineIndex)) {
       const nextColumnIndex = sourcePosition.column - 1;
       lineNode.appendChild(document.createTextNode(
           line.substring(columnIndex, nextColumnIndex)));
@@ -280,10 +381,14 @@ class LineBuilder {
     marker.onmouseover = this._mouseoverHandler;
 
     const entries = sourcePosition.entries;
-    const stops = gradientStopsFromGroups(
-        entries.length, '%', groupBy(entries, entry => entry.constructor),
-        type => LineBuilder.colorMap.get(type));
-    marker.style.backgroundImage = `linear-gradient(0deg,${stops.join(',')})`
+    const groups = groupBy(entries, entry => entry.constructor);
+    if (groups.length > 1) {
+      const stops = gradientStopsFromGroups(
+          entries.length, '%', groups, type => LineBuilder.colorMap.get(type));
+      marker.style.backgroundImage = `linear-gradient(0deg,${stops.join(',')})`
+    } else {
+      marker.style.backgroundColor = LineBuilder.colorMap.get(groups[0].key)
+    }
 
     return marker;
   }
