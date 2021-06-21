@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbf0968_4931fd0c",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T13:19:29Z",
+      "side": 1,
+      "message": "It sounds like a good idea. I will add a comment here, I can quickly do that in a follow-up cl.",
+      "parentUuid": "ea903aba_4043c617",
+      "range": {
+        "startLine": 330,
+        "startChar": 9,
+        "endLine": 330,
+        "endChar": 27
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15794b70_96211d86",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-21T10:31:48Z",
       "side": 1,
       "message": "as below, there\u0027s nothing strictly making this Baseline code.",
+      "range": {
+        "startLine": 262,
+        "startChar": 27,
+        "endLine": 262,
+        "endChar": 47
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae738e6d_49537973",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T13:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15794b70_96211d86",
       "range": {
         "startLine": 262,
         "startChar": 27,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371bbaad_7b6ca9b9",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T13:19:29Z",
+      "side": 1,
+      "message": "In principle, you\u0027re right. But here I think we can continue with FinishBaselineCode, since I removed most non-baseline code build features. If we decide to compile TF on heap as well, we can re-factor this code.",
+      "parentUuid": "4e36cd13_f40bd017",
+      "range": {
+        "startLine": 306,
+        "startChar": 35,
+        "endLine": 306,
+        "endChar": 53
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e5584a_b49c7bb8",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbeaa86d_e9c4c1f5",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T13:19:29Z",
+      "side": 1,
+      "message": "Not really.... I probably pressed Ctrl-S without Ctrl.",
+      "parentUuid": "99e5584a_b49c7bb8",
+      "range": {
+        "startLine": 326,
+        "startChar": 46,
+        "endLine": 326,
+        "endChar": 48
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2355f0f_b835d5c8",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-06-21T10:31:48Z",
       "side": 1,
       "message": "shouldn\u0027t happen on baseline compile",
+      "range": {
+        "startLine": 328,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 5
+      },
+      "revId": "f560a3ac5fd59cb03071786e2675419ff0fd3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48290c14_3aa93766",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-21T13:19:29Z",
+      "side": 1,
+      "message": "Great! Thanks!",
+      "parentUuid": "e2355f0f_b835d5c8",
       "range": {
         "startLine": 328,
         "startChar": 0,
