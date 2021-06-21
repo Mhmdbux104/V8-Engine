@@ -117,6 +117,24 @@
       "parentUuid": "ebdb7637_bf16320e",
       "revId": "16053fc835a445b48472f31d46743c72bed915e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95338129_962afc98",
+        "filename": "src/base/strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-21T14:11:10Z",
+      "side": 1,
+      "message": "Even better! It looks like SimpleStringBuilder is optimized for performance, so better watch out to not introduce regressions (not sure if there are performance-critical uses).",
+      "parentUuid": "cac9cabb_09b22263",
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
