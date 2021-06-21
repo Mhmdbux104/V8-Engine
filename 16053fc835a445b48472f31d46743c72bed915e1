@@ -135,6 +135,24 @@
       "parentUuid": "cac9cabb_09b22263",
       "revId": "16053fc835a445b48472f31d46743c72bed915e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "289f976a_d57b4fba",
+        "filename": "src/base/strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-21T15:32:28Z",
+      "side": 1,
+      "message": "That\u0027s true. So far mostly looked at disassembler.cc and gdb-jit.cc (which I assume are not perf-critical).\n\nStuff like this worries me:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/diagnostics/gdb-jit.cc;l\u003d2028;drc\u003d0395c42b1efc1ff84caebb10a573a30958988184\n\nIt\u0027s basically copying name.len characters into the buffer and null-terminating. Interestingly the comment for event-\u003ename.str says it\u0027s not null-terminated and yet AddSubstring calls strlen...",
+      "parentUuid": "95338129_962afc98",
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
