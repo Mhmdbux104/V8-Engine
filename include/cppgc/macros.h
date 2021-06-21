@@ -11,14 +11,21 @@
 
 namespace cppgc {
 
+#if defined(__clang__)
+#define ANNOTATE_STACK_ALLOCATED \
+  __attribute__((annotate("cppgc_stack_allocated")))
+#else
+#define ANNOTATE_STACK_ALLOCATED
+#endif
+
 // Use if the object is only stack allocated.
-#define CPPGC_STACK_ALLOCATED()                        \
- public:                                               \
-  using IsStackAllocatedTypeMarker CPPGC_UNUSED = int; \
-                                                       \
- private:                                              \
-  void* operator new(size_t) = delete;                 \
-  void* operator new(size_t, void*) = delete;          \
+#define CPPGC_STACK_ALLOCATED()                                 \
+ public:                                                        \
+  using IsStackAllocatedTypeMarker CPPGC_UNUSED = int;          \
+                                                                \
+ private:                                                       \
+  ANNOTATE_STACK_ALLOCATED void* operator new(size_t) = delete; \
+  void* operator new(size_t, void*) = delete;                   \
   static_assert(true, "Force semicolon.")
 
 }  // namespace cppgc
