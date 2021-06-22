@@ -64,8 +64,8 @@ class CppEntriesProvider {
     return funcInfo.start >= start && funcInfo.end <= end;
   }
 
-  parseVmSymbols(libName, libStart, libEnd, libASLRSlide, processorFunc) {
-    this.loadSymbols(libName);
+  async parseVmSymbols(libName, libStart, libEnd, libASLRSlide, processorFunc) {
+    await this.loadSymbols(libName);
 
     let lastUnknownSize;
     let lastAdded;
@@ -121,11 +121,19 @@ class CppEntriesProvider {
     addEntry({ name: '', start: libEnd });
   }
 
-  loadSymbols(libName) {}
+  async loadSymbols(libName) {}
+
+  async loadSymbolsRemote(platform, libName) {
+    const url = new URL("http://localhost:8000/v8/loadVMSymbols");
+    url.searchParams.set('libName', libName);
+    url.searchParams.set('platform', platform);
+    const response = await fetch(url);
+    const json = await response.json();
+    this.symbols = json.symbols;
+  }
 
   parseNextLine() { return false }
 }
-
 
 export class LinuxCppEntriesProvider extends CppEntriesProvider {
   constructor(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
@@ -143,7 +151,7 @@ export class LinuxCppEntriesProvider extends CppEntriesProvider {
   }
 
 
-  loadSymbols(libName) {
+  async loadSymbols(libName) {
     this.parsePos = 0;
     if (this.apkEmbeddedLibrary && libName.endsWith('.apk')) {
       libName = this.apkEmbeddedLibrary;
@@ -196,6 +204,12 @@ export class LinuxCppEntriesProvider extends CppEntriesProvider {
   }
 }
 
+export class RemoteLinuxCppEntriesProvider extends LinuxCppEntriesProvider {
+  async loadSymbols(libName) {
+    return this.loadSymbolsRemote('linux', libName);
+  }
+}
+
 export class MacOSCppEntriesProvider extends LinuxCppEntriesProvider {
   constructor(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary) {
     super(nmExec, objdumpExec, targetRootFS, apkEmbeddedLibrary);
@@ -203,7 +217,7 @@ export class MacOSCppEntriesProvider extends LinuxCppEntriesProvider {
     this.FUNC_RE = /^([0-9a-fA-F]{8,16})() (.*)$/;
   }
 
-  loadSymbols(libName) {
+  async loadSymbols(libName) {
     this.parsePos = 0;
     libName = this.targetRootFS + libName;
 
@@ -215,6 +229,12 @@ export class MacOSCppEntriesProvider extends LinuxCppEntriesProvider {
       // If the library cannot be found on this system let's not panic.
       this.symbols = '';
     }
+  }
+}
+
+export class RemoteMacOSCppEntriesProvider extends LinuxCppEntriesProvider {
+  async loadSymbols(libName) {
+    return this.loadSymbolsRemote('macos', libName);
   }
 }
 

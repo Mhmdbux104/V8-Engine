@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {RemoteMacOSCppEntriesProvider} from '../../tickprocessor.mjs'
 import {LogReader, parseString, parseVarArgs} from '../logreader.mjs';
 import {Profile} from '../profile.mjs';
 
@@ -45,7 +46,8 @@ export class Processor extends LogReader {
       },
       'shared-library': {
         parsers: [parseString, parseInt, parseInt, parseInt],
-        processor: this.processSharedLibrary
+        processor: this.processSharedLibrary,
+        async: true,
       },
       'code-creation': {
         parsers: [
@@ -141,6 +143,7 @@ export class Processor extends LogReader {
         processor: this.processApiEvent
       },
     };
+    this._cppEntriesProvider = new RemoteMacOSCppEntriesProvider();
   }
 
   printError(str) {
@@ -148,7 +151,7 @@ export class Processor extends LogReader {
     throw str
   }
 
-  processChunk(chunk) {
+  async processChunk(chunk) {
     let end = chunk.length;
     let current = 0;
     let next = 0;
@@ -166,21 +169,21 @@ export class Processor extends LogReader {
           this._chunkRemainder = '';
         }
         current = next + 1;
-        this.processLogLine(line);
+        await this.processLogLine(line);
       }
     } catch (e) {
       console.error(`Error occurred during parsing, trying to continue: ${e}`);
     }
   }
 
-  processLogFile(fileName) {
+  async processLogFile(fileName) {
     this.collectEntries = true;
     this.lastLogFileName_ = fileName;
     let i = 1;
     let line;
     try {
       while (line = readline()) {
-        this.processLogLine(line);
+        await this.processLogLine(line);
         i++;
       }
     } catch (e) {
@@ -219,12 +222,16 @@ export class Processor extends LogReader {
     }
   }
 
-  processSharedLibrary(name, start, end, aslr_slide) {
-    const entry = this._profile.addLibrary(name, start, end);
+  processSharedLibrary(name, startAddr, endAddr, aslrSlide) {
+    const entry = this._profile.addLibrary(name, startAddr, endAddr);
     entry.logEntry = new SharedLibLogEntry(entry);
     // Many events rely on having a script around, creating fake entries for
     // shared libraries.
     this._profile.addScriptSource(-1, name, '');
+    // await this._cppEntriesProvider.parseVmSymbols(
+    //   name, startAddr, endAddr, aslrSlide, (fName, fStart, fEnd) => {
+    //     this._profile.addStaticCode(fName, fStart, fEnd);
+    //   });
   }
 
   processCodeCreation(type, kind, timestamp, start, size, name, maybe_func) {
@@ -321,6 +328,7 @@ export class Processor extends LogReader {
     this._profile.addSourcePositions(
         start, scriptId, startPos, endPos, sourcePositions, inliningPositions,
         inlinedFunctions);
+    if (this._lastCodeLogEntry === undefined) return;
     let profileEntry = this._profile.findEntry(start);
     if (profileEntry !== this._lastCodeLogEntry._entry) return;
     this.addSourcePosition(profileEntry, this._lastCodeLogEntry);

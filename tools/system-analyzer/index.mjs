@@ -340,15 +340,15 @@ class App {
   }
 
   handleFileUploadChunk(e) {
-    this._processor.processChunk(e.detail);
+    this._startupPromise = Promise.all(
+        [this._startupPromise, this._processor.processChunk(e.detail)]);
   }
 
   async handleFileUploadEnd(e) {
     try {
+      await this._startupPromise;
       const processor = this._processor;
       processor.finalize();
-
-      await this._startupPromise;
 
       this._state.profile = processor.profile;
       const mapTimeline = processor.mapTimeline;
