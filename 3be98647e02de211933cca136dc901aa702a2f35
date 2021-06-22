@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb690243_85079ca1",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "More like our own React.createElement 😋",
+      "parentUuid": "bd5af9a3_1969e176",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5308a69b_56e21869",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-22T06:54:26Z",
       "side": 1,
       "message": "let\u0027s do this in the processor.mjs, I think this property should hold in general for all scripts.\n\nScript.prototype.startLine or so?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60471ce7_0cbe3037",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Done, in fact moved to calculate on source position add.",
+      "parentUuid": "5308a69b_56e21869",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc840f4b_8bef9243",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6de2ff9d_eb87d9b4",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "493c76a7_d3879f0a",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-22T06:54:26Z",
       "side": 1,
       "message": "startsWith",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d52e22_8c10ee66",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "493c76a7_d3879f0a",
       "range": {
         "startLine": 79,
         "startChar": 31,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "080f0438_600bd74e",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Done, moved to Script#ensureSourceMapCalculated",
+      "parentUuid": "067a4e4e_f860b7e2",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 64
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c3a1e2f_6202cbd8",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8414786b_726e37d4",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3a1e2f_6202cbd8",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 45
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e710cb08_2341ad4f",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-06-22T06:54:26Z",
       "side": 1,
       "message": "formatting madness? 😄",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 5
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f32280_405b494b",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:34:48Z",
+      "side": 1,
+      "message": "Stray comma :)",
+      "parentUuid": "e710cb08_2341ad4f",
       "range": {
         "startLine": 324,
         "startChar": 0,
