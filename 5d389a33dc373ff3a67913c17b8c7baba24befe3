@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ca7ba8d4_dc57834f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T11:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf0e2d21_2b78efd6",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b2395e11_5f064172",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e5d70b_9df0b195",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T11:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc095240_4306c5ba",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43eb7b77_6984aea0",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-22T10:38:03Z",
       "side": 1,
       "message": "This does not look right (the condition will always be false). I think we need to compare against the position of the stream, for which we should use {tellp()} instead of {str().size()} to avoid the creation of a temporary std::string. Also, we should reduce padding to 0 if it would go negative otherwise:\npadding -\u003d std::min(padding, static_cast\u003cint\u003e(out.tellp()));",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71678183_55833bea",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T11:29:19Z",
+      "side": 1,
+      "message": "Padding here was supposed to be out.str().size(), but i guess tellp is more efficient.\n\nThe if (when coded as intended) was there to act as std::min, but I made a right hash of it.",
+      "parentUuid": "43eb7b77_6984aea0",
       "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c4d8aa4_d6eed932",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T11:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35c7bf32_8b5b901b",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90ce9d08_7ca97784",
@@ -99,6 +171,24 @@
       "writtenOn": "2021-06-22T10:38:03Z",
       "side": 1,
       "message": "Is this even used anywhere?",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "583b8dae_aec1962d",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T11:29:19Z",
+      "side": 1,
+      "message": "ah no. It was till I simplified it further.",
+      "parentUuid": "90ce9d08_7ca97784",
       "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
