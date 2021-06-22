@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27704cc8_934b7212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-22T18:24:26Z",
+      "side": 1,
+      "message": "PTAL. The shard numbers are determined manually by checking current runtimes on the bots.",
+      "revId": "bf74547b0ecb95e522164bc1b3c43dfcfda4ae8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
