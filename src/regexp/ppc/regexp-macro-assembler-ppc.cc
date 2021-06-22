@@ -206,8 +206,8 @@ void RegExpMacroAssemblerPPC::CheckCharacter(uint32_t c, Label* on_equal) {
   BranchOrBacktrack(eq, on_equal);
 }
 
-
-void RegExpMacroAssemblerPPC::CheckCharacterGT(uc16 limit, Label* on_greater) {
+void RegExpMacroAssemblerPPC::CheckCharacterGT(base::uc16 limit,
+                                               Label* on_greater) {
   __ Cmpli(current_character(), Operand(limit), r0);
   BranchOrBacktrack(gt, on_greater);
 }
@@ -229,12 +229,11 @@ void RegExpMacroAssemblerPPC::CheckNotAtStart(int cp_offset,
   BranchOrBacktrack(ne, on_not_at_start);
 }
 
-
-void RegExpMacroAssemblerPPC::CheckCharacterLT(uc16 limit, Label* on_less) {
+void RegExpMacroAssemblerPPC::CheckCharacterLT(base::uc16 limit,
+                                               Label* on_less) {
   __ Cmpli(current_character(), Operand(limit), r0);
   BranchOrBacktrack(lt, on_less);
 }
-
 
 void RegExpMacroAssemblerPPC::CheckGreedyLoop(Label* on_equal) {
   Label backtrack_non_equal;
@@ -334,7 +333,7 @@ void RegExpMacroAssemblerPPC::CheckNotBackReferenceIgnoreCase(
       __ sub(current_input_offset(), current_input_offset(), r4);
     }
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     int argument_count = 4;
     __ PrepareCallCFunction(argument_count, r5);
 
@@ -430,7 +429,7 @@ void RegExpMacroAssemblerPPC::CheckNotBackReference(int start_reg,
     __ lbz(r25, MemOperand(r5));
     __ addi(r5, r5, Operand(char_size()));
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     __ lhz(r6, MemOperand(r3));
     __ addi(r3, r3, Operand(char_size()));
     __ lhz(r25, MemOperand(r5));
@@ -488,9 +487,8 @@ void RegExpMacroAssemblerPPC::CheckNotCharacterAfterAnd(unsigned c,
   BranchOrBacktrack(ne, on_not_equal, cr0);
 }
 
-
 void RegExpMacroAssemblerPPC::CheckNotCharacterAfterMinusAnd(
-    uc16 c, uc16 minus, uc16 mask, Label* on_not_equal) {
+    base::uc16 c, base::uc16 minus, base::uc16 mask, Label* on_not_equal) {
   DCHECK_GT(String::kMaxUtf16CodeUnit, minus);
   __ subi(r3, current_character(), Operand(minus));
   __ mov(r0, Operand(mask));
@@ -499,8 +497,8 @@ void RegExpMacroAssemblerPPC::CheckNotCharacterAfterMinusAnd(
   BranchOrBacktrack(ne, on_not_equal);
 }
 
-
-void RegExpMacroAssemblerPPC::CheckCharacterInRange(uc16 from, uc16 to,
+void RegExpMacroAssemblerPPC::CheckCharacterInRange(base::uc16 from,
+                                                    base::uc16 to,
                                                     Label* on_in_range) {
   __ mov(r0, Operand(from));
   __ sub(r3, current_character(), r0);
@@ -508,15 +506,14 @@ void RegExpMacroAssemblerPPC::CheckCharacterInRange(uc16 from, uc16 to,
   BranchOrBacktrack(le, on_in_range);  // Unsigned lower-or-same condition.
 }
 
-
-void RegExpMacroAssemblerPPC::CheckCharacterNotInRange(uc16 from, uc16 to,
+void RegExpMacroAssemblerPPC::CheckCharacterNotInRange(base::uc16 from,
+                                                       base::uc16 to,
                                                        Label* on_not_in_range) {
   __ mov(r0, Operand(from));
   __ sub(r3, current_character(), r0);
   __ Cmpli(r3, Operand(to - from), r0);
   BranchOrBacktrack(gt, on_not_in_range);  // Unsigned higher condition.
 }
-
 
 void RegExpMacroAssemblerPPC::CheckBitInTable(Handle<ByteArray> table,
                                               Label* on_bit_set) {
@@ -533,8 +530,7 @@ void RegExpMacroAssemblerPPC::CheckBitInTable(Handle<ByteArray> table,
   BranchOrBacktrack(ne, on_bit_set);
 }
 
-
-bool RegExpMacroAssemblerPPC::CheckSpecialCharacterClass(uc16 type,
+bool RegExpMacroAssemblerPPC::CheckSpecialCharacterClass(base::uc16 type,
                                                          Label* on_no_match) {
   // Range checks (c in min..max) are generally implemented by an unsigned
   // (c - min) <= (max - min) check
@@ -579,7 +575,7 @@ bool RegExpMacroAssemblerPPC::CheckSpecialCharacterClass(uc16 type,
       __ subi(r3, r3, Operand(0x0B));
       __ cmpli(r3, Operand(0x0C - 0x0B));
       BranchOrBacktrack(le, on_no_match);
-      if (mode_ == UC16) {
+      if (mode_ == base::uc16) {
         // Compare original value to 0x2028 and 0x2029, using the already
         // computed (current_char ^ 0x01 - 0x0B). I.e., check for
         // 0x201D (0x2028 - 0x0B) or 0x201E.
@@ -645,12 +641,11 @@ bool RegExpMacroAssemblerPPC::CheckSpecialCharacterClass(uc16 type,
     case '*':
       // Match any character.
       return true;
-    // No custom implementation (yet): s(UC16), S(UC16).
+    // No custom implementation (yet): s(base::uc16), S(base::uc16).
     default:
       return false;
   }
 }
-
 
 void RegExpMacroAssemblerPPC::Fail() {
   __ li(r3, Operand(FAILURE));
@@ -751,7 +746,7 @@ Handle<HeapObject> RegExpMacroAssemblerPPC::GetCode(Handle<String> source) {
     // (effectively string position -1).
     __ LoadU64(r4, MemOperand(frame_pointer(), kStartIndex));
     __ subi(r3, current_input_offset(), Operand(char_size()));
-    if (mode_ == UC16) {
+    if (mode_ == base::uc16) {
       __ ShiftLeftImm(r0, r4, Operand(1));
       __ sub(r3, r3, r0);
     } else {
@@ -814,7 +809,7 @@ Handle<HeapObject> RegExpMacroAssemblerPPC::GetCode(Handle<String> source) {
         __ LoadU64(r5, MemOperand(frame_pointer(), kStartIndex));
         __ sub(r4, end_of_input_address(), r4);
         // r4 is length of input in bytes.
-        if (mode_ == UC16) {
+        if (mode_ == base::uc16) {
           __ ShiftRightImm(r4, r4, Operand(1));
         }
         // r4 is length of input in characters.
@@ -832,7 +827,7 @@ Handle<HeapObject> RegExpMacroAssemblerPPC::GetCode(Handle<String> source) {
             // Keep capture start in r25 for the zero-length check later.
             __ mr(r25, r5);
           }
-          if (mode_ == UC16) {
+          if (mode_ == base::uc16) {
             __ ShiftRightArithImm(r5, r5, 1);
             __ add(r5, r4, r5);
             __ ShiftRightArithImm(r6, r6, 1);
@@ -884,7 +879,7 @@ Handle<HeapObject> RegExpMacroAssemblerPPC::GetCode(Handle<String> source) {
           Label advance;
           __ bind(&advance);
           __ addi(current_input_offset(), current_input_offset(),
-                  Operand((mode_ == UC16) ? 2 : 1));
+                  Operand((mode_ == base::uc16) ? 2 : 1));
           if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
         }
 
@@ -1333,7 +1328,7 @@ void RegExpMacroAssemblerPPC::LoadCurrentCharacterUnchecked(int cp_offset,
       __ lbz(current_character(), MemOperand(current_character()));
     }
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     if (characters == 2) {
       __ lwz(current_character(), MemOperand(current_character()));
     } else {
@@ -1352,7 +1347,7 @@ void RegExpMacroAssemblerPPC::LoadCurrentCharacterUnchecked(int cp_offset,
       __ lbz(current_character(), MemOperand(current_character()));
     }
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     if (characters == 2) {
       __ lwz(current_character(), MemOperand(current_character()));
       __ rlwinm(current_character(), current_character(), 16, 0, 31);

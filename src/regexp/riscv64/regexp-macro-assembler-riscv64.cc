@@ -185,7 +185,7 @@ void RegExpMacroAssemblerRISCV::CheckCharacter(uint32_t c, Label* on_equal) {
   BranchOrBacktrack(on_equal, eq, current_character(), Operand(c));
 }
 
-void RegExpMacroAssemblerRISCV::CheckCharacterGT(uc16 limit,
+void RegExpMacroAssemblerRISCV::CheckCharacterGT(base::uc16 limit,
                                                  Label* on_greater) {
   BranchOrBacktrack(on_greater, gt, current_character(), Operand(limit));
 }
@@ -206,7 +206,8 @@ void RegExpMacroAssemblerRISCV::CheckNotAtStart(int cp_offset,
   BranchOrBacktrack(on_not_at_start, ne, a0, Operand(a1));
 }
 
-void RegExpMacroAssemblerRISCV::CheckCharacterLT(uc16 limit, Label* on_less) {
+void RegExpMacroAssemblerRISCV::CheckCharacterLT(base::uc16 limit,
+                                                 Label* on_less) {
   BranchOrBacktrack(on_less, lt, current_character(), Operand(limit));
 }
 
@@ -299,7 +300,7 @@ void RegExpMacroAssemblerRISCV::CheckNotBackReferenceIgnoreCase(
       __ Sub64(current_input_offset(), current_input_offset(), Operand(a2));
     }
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     // Put regexp engine registers on stack.
     RegList regexp_registers_to_retain = current_input_offset().bit() |
                                          current_character().bit() |
@@ -402,7 +403,7 @@ void RegExpMacroAssemblerRISCV::CheckNotBackReference(int start_reg,
     __ Lbu(a4, MemOperand(a2, 0));
     __ addi(a2, a2, char_size());
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     __ Lhu(a3, MemOperand(a0, 0));
     __ addi(a0, a0, char_size());
     __ Lhu(a4, MemOperand(a2, 0));
@@ -444,14 +445,15 @@ void RegExpMacroAssemblerRISCV::CheckNotCharacterAfterAnd(uint32_t c,
 }
 
 void RegExpMacroAssemblerRISCV::CheckNotCharacterAfterMinusAnd(
-    uc16 c, uc16 minus, uc16 mask, Label* on_not_equal) {
+    base::uc16 c, base::uc16 minus, base::uc16 mask, Label* on_not_equal) {
   DCHECK_GT(String::kMaxUtf16CodeUnit, minus);
   __ Sub64(a0, current_character(), Operand(minus));
   __ And(a0, a0, Operand(mask));
   BranchOrBacktrack(on_not_equal, ne, a0, Operand(c));
 }
 
-void RegExpMacroAssemblerRISCV::CheckCharacterInRange(uc16 from, uc16 to,
+void RegExpMacroAssemblerRISCV::CheckCharacterInRange(base::uc16 from,
+                                                      base::uc16 to,
                                                       Label* on_in_range) {
   __ Sub64(a0, current_character(), Operand(from));
   // Unsigned lower-or-same condition.
@@ -459,7 +461,7 @@ void RegExpMacroAssemblerRISCV::CheckCharacterInRange(uc16 from, uc16 to,
 }
 
 void RegExpMacroAssemblerRISCV::CheckCharacterNotInRange(
-    uc16 from, uc16 to, Label* on_not_in_range) {
+    base::uc16 from, base::uc16 to, Label* on_not_in_range) {
   __ Sub64(a0, current_character(), Operand(from));
   // Unsigned higher condition.
   BranchOrBacktrack(on_not_in_range, Ugreater, a0, Operand(to - from));
@@ -479,7 +481,7 @@ void RegExpMacroAssemblerRISCV::CheckBitInTable(Handle<ByteArray> table,
   BranchOrBacktrack(on_bit_set, ne, a0, Operand(zero_reg));
 }
 
-bool RegExpMacroAssemblerRISCV::CheckSpecialCharacterClass(uc16 type,
+bool RegExpMacroAssemblerRISCV::CheckSpecialCharacterClass(base::uc16 type,
                                                            Label* on_no_match) {
   // Range checks (c in min..max) are generally implemented by an unsigned
   // (c - min) <= (max - min) check.
@@ -518,7 +520,7 @@ bool RegExpMacroAssemblerRISCV::CheckSpecialCharacterClass(uc16 type,
       // See if current character is '\n'^1 or '\r'^1, i.e., 0x0B or 0x0C.
       __ Sub64(a0, a0, Operand(0x0B));
       BranchOrBacktrack(on_no_match, Uless_equal, a0, Operand(0x0C - 0x0B));
-      if (mode_ == UC16) {
+      if (mode_ == base::uc16) {
         // Compare original value to 0x2028 and 0x2029, using the already
         // computed (current_char ^ 0x01 - 0x0B). I.e., check for
         // 0x201D (0x2028 - 0x0B) or 0x201E.
@@ -580,7 +582,7 @@ bool RegExpMacroAssemblerRISCV::CheckSpecialCharacterClass(uc16 type,
     case '*':
       // Match any character.
       return true;
-    // No custom implementation (yet): s(UC16), S(UC16).
+    // No custom implementation (yet): s(base::uc16), S(base::uc16).
     default:
       return false;
   }
@@ -693,7 +695,7 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
     // (effectively string position -1).
     __ Ld(a1, MemOperand(frame_pointer(), kStartIndex));
     __ Sub64(a0, current_input_offset(), Operand(char_size()));
-    __ slli(t1, a1, (mode_ == UC16) ? 1 : 0);
+    __ slli(t1, a1, (mode_ == base::uc16) ? 1 : 0);
     __ Sub64(a0, a0, t1);
     // Store this value in a local variable, for use when clearing
     // position registers.
@@ -750,7 +752,7 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
         __ Ld(a2, MemOperand(frame_pointer(), kStartIndex));
         __ Sub64(a1, end_of_input_address(), a1);
         // a1 is length of input in bytes.
-        if (mode_ == UC16) {
+        if (mode_ == base::uc16) {
           __ srli(a1, a1, 1);
         }
         // a1 is length of input in characters.
@@ -768,7 +770,7 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
             // Keep capture start in a4 for the zero-length check later.
             __ mv(s3, a2);
           }
-          if (mode_ == UC16) {
+          if (mode_ == base::uc16) {
             __ srai(a2, a2, 1);
             __ Add64(a2, a2, a1);
             __ srai(a3, a3, 1);
@@ -820,7 +822,7 @@ Handle<HeapObject> RegExpMacroAssemblerRISCV::GetCode(Handle<String> source) {
           Label advance;
           __ bind(&advance);
           __ Add64(current_input_offset(), current_input_offset(),
-                   Operand((mode_ == UC16) ? 2 : 1));
+                   Operand((mode_ == base::uc16) ? 2 : 1));
           if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
         }
 
@@ -1256,7 +1258,7 @@ void RegExpMacroAssemblerRISCV::LoadCurrentCharacterUnchecked(int cp_offset,
   if (mode_ == LATIN1) {
     __ Lbu(current_character(), MemOperand(t1, 0));
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     __ Lhu(current_character(), MemOperand(t1, 0));
   }
 }

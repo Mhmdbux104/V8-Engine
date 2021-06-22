@@ -198,7 +198,8 @@ void RegExpMacroAssemblerS390::CheckCharacter(uint32_t c, Label* on_equal) {
   BranchOrBacktrack(eq, on_equal);
 }
 
-void RegExpMacroAssemblerS390::CheckCharacterGT(uc16 limit, Label* on_greater) {
+void RegExpMacroAssemblerS390::CheckCharacterGT(base::uc16 limit,
+                                                Label* on_greater) {
   __ CmpU64(current_character(), Operand(limit));
   BranchOrBacktrack(gt, on_greater);
 }
@@ -220,7 +221,8 @@ void RegExpMacroAssemblerS390::CheckNotAtStart(int cp_offset,
   BranchOrBacktrack(ne, on_not_at_start);
 }
 
-void RegExpMacroAssemblerS390::CheckCharacterLT(uc16 limit, Label* on_less) {
+void RegExpMacroAssemblerS390::CheckCharacterLT(base::uc16 limit,
+                                                Label* on_less) {
   __ CmpU64(current_character(), Operand(limit));
   BranchOrBacktrack(lt, on_less);
 }
@@ -322,7 +324,7 @@ void RegExpMacroAssemblerS390::CheckNotBackReferenceIgnoreCase(
     }
     __ AddS64(current_input_offset(), r1);
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     int argument_count = 4;
     __ PrepareCallCFunction(argument_count, r4);
 
@@ -416,7 +418,7 @@ void RegExpMacroAssemblerS390::CheckNotBackReference(int start_reg,
     __ LoadU8(r5, MemOperand(r2, r1));
     __ LoadU8(r6, MemOperand(r4, r1));
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     __ LoadU16(r5, MemOperand(r2, r1));
     __ LoadU16(r6, MemOperand(r4, r1));
   }
@@ -466,7 +468,7 @@ void RegExpMacroAssemblerS390::CheckNotCharacterAfterAnd(unsigned c,
 }
 
 void RegExpMacroAssemblerS390::CheckNotCharacterAfterMinusAnd(
-    uc16 c, uc16 minus, uc16 mask, Label* on_not_equal) {
+    base::uc16 c, base::uc16 minus, base::uc16 mask, Label* on_not_equal) {
   DCHECK_GT(String::kMaxUtf16CodeUnit, minus);
   __ lay(r2, MemOperand(current_character(), -minus));
   __ And(r2, Operand(mask));
@@ -476,7 +478,8 @@ void RegExpMacroAssemblerS390::CheckNotCharacterAfterMinusAnd(
   BranchOrBacktrack(ne, on_not_equal);
 }
 
-void RegExpMacroAssemblerS390::CheckCharacterInRange(uc16 from, uc16 to,
+void RegExpMacroAssemblerS390::CheckCharacterInRange(base::uc16 from,
+                                                     base::uc16 to,
                                                      Label* on_in_range) {
   __ lay(r2, MemOperand(current_character(), -from));
   __ CmpU64(r2, Operand(to - from));
@@ -484,7 +487,7 @@ void RegExpMacroAssemblerS390::CheckCharacterInRange(uc16 from, uc16 to,
 }
 
 void RegExpMacroAssemblerS390::CheckCharacterNotInRange(
-    uc16 from, uc16 to, Label* on_not_in_range) {
+    base::uc16 from, base::uc16 to, Label* on_not_in_range) {
   __ lay(r2, MemOperand(current_character(), -from));
   __ CmpU64(r2, Operand(to - from));
   BranchOrBacktrack(gt, on_not_in_range);  // Unsigned higher condition.
@@ -504,7 +507,7 @@ void RegExpMacroAssemblerS390::CheckBitInTable(Handle<ByteArray> table,
   BranchOrBacktrack(ne, on_bit_set);
 }
 
-bool RegExpMacroAssemblerS390::CheckSpecialCharacterClass(uc16 type,
+bool RegExpMacroAssemblerS390::CheckSpecialCharacterClass(base::uc16 type,
                                                           Label* on_no_match) {
   // Range checks (c in min..max) are generally implemented by an unsigned
   // (c - min) <= (max - min) check
@@ -549,7 +552,7 @@ bool RegExpMacroAssemblerS390::CheckSpecialCharacterClass(uc16 type,
       __ SubS64(r2, Operand(0x0B));
       __ CmpU64(r2, Operand(0x0C - 0x0B));
       BranchOrBacktrack(le, on_no_match);
-      if (mode_ == UC16) {
+      if (mode_ == base::uc16) {
         // Compare original value to 0x2028 and 0x2029, using the already
         // computed (current_char ^ 0x01 - 0x0B). I.e., check for
         // 0x201D (0x2028 - 0x0B) or 0x201E.
@@ -615,7 +618,7 @@ bool RegExpMacroAssemblerS390::CheckSpecialCharacterClass(uc16 type,
     case '*':
       // Match any character.
       return true;
-    // No custom implementation (yet): s(UC16), S(UC16).
+    // No custom implementation (yet): s(base::uc16), S(base::uc16).
     default:
       return false;
   }
@@ -727,7 +730,7 @@ Handle<HeapObject> RegExpMacroAssemblerS390::GetCode(Handle<String> source) {
   // (effectively string position -1).
   __ mov(r1, r4);
   __ SubS64(r1, current_input_offset(), Operand(char_size()));
-  if (mode_ == UC16) {
+  if (mode_ == base::uc16) {
     __ ShiftLeftU64(r0, r3, Operand(1));
     __ SubS64(r1, r1, r0);
   } else {
@@ -790,7 +793,7 @@ Handle<HeapObject> RegExpMacroAssemblerS390::GetCode(Handle<String> source) {
       __ LoadU64(r4, MemOperand(frame_pointer(), kStartIndex));
       __ SubS64(r0, end_of_input_address(), r0);
       // r0 is length of input in bytes.
-      if (mode_ == UC16) {
+      if (mode_ == base::uc16) {
         __ ShiftRightU64(r0, r0, Operand(1));
       }
       // r0 is length of input in characters.
@@ -806,7 +809,7 @@ Handle<HeapObject> RegExpMacroAssemblerS390::GetCode(Handle<String> source) {
         if ((false) && i < num_saved_registers_ - 4) {
           // TODO(john.yan): Can be optimized by SIMD instructions
           __ LoadMultipleP(r3, r6, register_location(i + 3));
-          if (mode_ == UC16) {
+          if (mode_ == base::uc16) {
             __ ShiftRightS64(r3, r3, Operand(1));
             __ ShiftRightS64(r4, r4, Operand(1));
             __ ShiftRightS64(r5, r5, Operand(1));
@@ -827,7 +830,7 @@ Handle<HeapObject> RegExpMacroAssemblerS390::GetCode(Handle<String> source) {
           i += 4;
         } else {
           __ LoadMultipleP(r3, r4, register_location(i + 1));
-          if (mode_ == UC16) {
+          if (mode_ == base::uc16) {
             __ ShiftRightS64(r3, r3, Operand(1));
             __ ShiftRightS64(r4, r4, Operand(1));
           }
@@ -881,7 +884,8 @@ Handle<HeapObject> RegExpMacroAssemblerS390::GetCode(Handle<String> source) {
         // Advance current position after a zero-length match.
         Label advance;
         __ bind(&advance);
-        __ AddS64(current_input_offset(), Operand((mode_ == UC16) ? 2 : 1));
+        __ AddS64(current_input_offset(),
+                  Operand((mode_ == base::uc16) ? 2 : 1));
         if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
       }
 
@@ -1287,7 +1291,7 @@ void RegExpMacroAssemblerS390::LoadCurrentCharacterUnchecked(int cp_offset,
                            cp_offset * char_size()));
     }
   } else {
-    DCHECK(mode_ == UC16);
+    DCHECK(mode_ == base::uc16);
     if (characters == 2) {
       __ LoadU32(current_character(),
                 MemOperand(current_input_offset(), end_of_input_address(),
