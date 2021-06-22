@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad95f556_918afc92",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4283,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-22T13:25:17Z",
+      "side": 1,
+      "message": "There is another path that creates JSCallWithArrayLike, namely ReduceReflectApply. This change will disable the existing speculation for ReflectApply without adding the diamond. I\u0027m wondering if we can move the relevant code from ReduceFunctionPrototypeApply into this function here (ReduceCallOrConstructWithArrayLikeOrSpread).",
+      "revId": "f934c81181af76e42b28c4af4503051ccae53a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8963bd6e_29fffa6c",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-22T13:25:17Z",
+      "side": 1,
+      "message": "The following lines don\u0027t make sense anymore now that there is no deopt.",
+      "revId": "f934c81181af76e42b28c4af4503051ccae53a8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
