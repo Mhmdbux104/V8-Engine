@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8791f0d2_a3824e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-22T07:17:37Z",
+      "side": 1,
+      "message": "PTAL\n\n@Victor, I added you to the notifier of this bot. Is there anyone else that should be added or a group email?",
+      "revId": "b8a956aae9cb0e5b7a167a5c76e8a541bc91dc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
