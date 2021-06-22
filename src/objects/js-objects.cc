@@ -2331,7 +2331,9 @@ int JSObject::GetHeaderSize(InstanceType type,
       return WasmExceptionObject::kHeaderSize;
 #endif  // V8_ENABLE_WEBASSEMBLY
     default:
-      UNREACHABLE();
+      std::stringstream ss;
+      ss << type;
+      FATAL("unexpected instance type: %s\n", ss.str().c_str());
   }
 }
 
