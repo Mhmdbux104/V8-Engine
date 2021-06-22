@@ -73,6 +73,30 @@
       },
       "revId": "a274aa3cf834eaca5cf800355ac7e72b4835551d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c15ce1_839ff071",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-22T12:07:02Z",
+      "side": 1,
+      "message": "Maybe this should be renamed to PropertyKey and we should pass it into places that \"check whether it\u0027s a propertykey\" (IsName / IsNumber)",
+      "parentUuid": "1622b7f0_8564dd40",
+      "range": {
+        "startLine": 180,
+        "startChar": 49,
+        "endLine": 180,
+        "endChar": 78
+      },
+      "revId": "a274aa3cf834eaca5cf800355ac7e72b4835551d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
