@@ -180,7 +180,9 @@ export class CodeMap {
       // Static code entries can contain "holes" of unnamed code.
       // In this case, the whole library is assigned to this address.
       let result = this.findInTree_(this.statics_, addr);
-      if (!result) {
+      if (result) {
+        console.log(result);
+      } else {
         result = this.findInTree_(this.libraries_, addr);
         if (!result) return null;
       }
