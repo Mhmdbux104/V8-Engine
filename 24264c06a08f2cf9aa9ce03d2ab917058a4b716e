@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee6b57b5_2a44d67a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-22T09:05:14Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "24264c06a08f2cf9aa9ce03d2ab917058a4b716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9a2eeab_a0e0c51a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-22T09:05:14Z",
+      "side": 1,
+      "message": "Nice catch!",
+      "revId": "24264c06a08f2cf9aa9ce03d2ab917058a4b716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc58014d_0a8c2ce8",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2977,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-22T09:05:14Z",
+      "side": 1,
+      "message": "Do we have a place where we use the result? If we are not even DCHECKing maybe we just return void?",
+      "range": {
+        "startLine": 2977,
+        "startChar": 0,
+        "endLine": 2977,
+        "endChar": 4
+      },
+      "revId": "24264c06a08f2cf9aa9ce03d2ab917058a4b716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
