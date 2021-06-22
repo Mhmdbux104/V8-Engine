@@ -16,6 +16,24 @@
       "message": "Thanks and sorry about the break.",
       "revId": "dd92be05fbf8da37817c3b364cc313b12bcfa6be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90e0dc6_983f230b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-22T17:55:48Z",
+      "side": 1,
+      "message": "No issues at all.",
+      "parentUuid": "3bc4f14d_0c182648",
+      "revId": "dd92be05fbf8da37817c3b364cc313b12bcfa6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
