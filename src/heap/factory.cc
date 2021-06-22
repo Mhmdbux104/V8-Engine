@@ -113,6 +113,12 @@ void Factory::CodeBuilder::SetCodeFields(
 
 MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     bool retry_allocation_or_fail) {
+  if (code_desc_.origin && code_desc_.origin->IsOnHeap()) {
+    DCHECK(FLAG_sparkplug_on_heap);
+    DCHECK_EQ(kind_, CodeKind::BASELINE);
+    return FinishBaselineCode();
+  }
+
   const auto factory = isolate_->factory();
   // Allocate objects needed for code initialization.
   Handle<ByteArray> reloc_info =
@@ -302,9 +308,11 @@ Handle<Code> Factory::CodeBuilder::Build() {
   return BuildInternal(true).ToHandleChecked();
 }
 
-Handle<Code> Factory::CodeBuilder::FinishBaselineCode(Handle<Code> code,
-                                                      int buffer_size) {
+Handle<Code> Factory::CodeBuilder::FinishBaselineCode() {
+  Handle<Code> code = code_desc_.origin->code().ToHandleChecked();
+  int buffer_size = code_desc_.origin->buffer_size();
   DCHECK_EQ(code->kind(), CodeKind::BASELINE);
+
   const auto factory = isolate_->factory();
   Heap* heap = isolate_->heap();
 
