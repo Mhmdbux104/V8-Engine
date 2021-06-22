@@ -29,7 +29,7 @@ namespace internal {
 // If it is an irregexp regexp:
 // - a reference to code for Latin1 inputs (bytecode or compiled), or a smi
 // used for tracking the last usage (used for regexp code flushing).
-// - a reference to code for UC16 inputs (bytecode or compiled), or a smi
+// - a reference to code for base::uc16 inputs (bytecode or compiled), or a smi
 // used for tracking the last usage (used for regexp code flushing).
 // - max number of registers used by irregexp implementations.
 // - number of capture registers (output values) of the regexp.
@@ -175,7 +175,7 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // compilation fails, this fields hold an exception object that should be
   // thrown if the regexp is used again.
   static const int kIrregexpLatin1CodeIndex = kDataIndex;
-  // Irregexp compiled code or trampoline to interpreter for UC16.  If
+  // Irregexp compiled code or trampoline to interpreter for base::uc16.  If
   // compilation fails, this fields hold an exception object that should be
   // thrown if the regexp is used again.
   static const int kIrregexpUC16CodeIndex = kDataIndex + 1;
@@ -184,12 +184,12 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   // tier-up has happened (i.e. when kIrregexpLatin1CodeIndex contains native
   // irregexp code).
   static const int kIrregexpLatin1BytecodeIndex = kDataIndex + 2;
-  // Bytecode to interpret the regexp for UC16. Contains kUninitializedValue if
-  // we haven't compiled the regxp yet, regexp are always compiled or if tier-up
-  // has happened (i.e. when kIrregexpUC16CodeIndex contains native irregexp
-  // code).
+  // Bytecode to interpret the regexp for base::uc16. Contains
+  // kUninitializedValue if we haven't compiled the regxp yet, regexp are always
+  // compiled or if tier-up has happened (i.e. when kIrregexpUC16CodeIndex
+  // contains native irregexp code).
   static const int kIrregexpUC16BytecodeIndex = kDataIndex + 3;
-  // Maximal number of registers used by either Latin1 or UC16.
+  // Maximal number of registers used by either Latin1 or base::uc16.
   // Only used to check that there is enough stack space
   static const int kIrregexpMaxRegisterCountIndex = kDataIndex + 4;
   // Number of captures in the compiled regexp.
