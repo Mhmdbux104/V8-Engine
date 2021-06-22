@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0e2d21_2b78efd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "nit: missing punctation.",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2395e11_5f064172",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "Very nice!\n\nSome minor comments, LGTM otherwise.",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc095240_4306c5ba",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "Is this still used?",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43eb7b77_6984aea0",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "This does not look right (the condition will always be false). I think we need to compare against the position of the stream, for which we should use {tellp()} instead of {str().size()} to avoid the creation of a temporary std::string. Also, we should reduce padding to 0 if it would go negative otherwise:\npadding -\u003d std::min(padding, static_cast\u003cint\u003e(out.tellp()));",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c7bf32_8b5b901b",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "This looks dead.",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ce9d08_7ca97784",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-22T10:38:03Z",
+      "side": 1,
+      "message": "Is this even used anywhere?",
+      "revId": "5d389a33dc373ff3a67913c17b8c7baba24befe3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
