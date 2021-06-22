@@ -56,6 +56,30 @@
       },
       "revId": "24264c06a08f2cf9aa9ce03d2ab917058a4b716e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6e45be_c28e3724",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2977,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-22T09:14:49Z",
+      "side": 1,
+      "message": "Right, I thought I would need it but didn\u0027t.",
+      "parentUuid": "dc58014d_0a8c2ce8",
+      "range": {
+        "startLine": 2977,
+        "startChar": 0,
+        "endLine": 2977,
+        "endChar": 4
+      },
+      "revId": "24264c06a08f2cf9aa9ce03d2ab917058a4b716e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
