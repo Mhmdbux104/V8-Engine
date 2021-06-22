@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48e141a3_75bbcde9",
+        "filename": "src/diagnostics/disassembler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T13:59:03Z",
+      "side": 1,
+      "message": "Yes. It uses SNPrintF. The base:: isn\u0027t needed because of argument-dependent lookup. I haven\u0027t applied that very consistently. Mostly I added the base:: when they were needed to fix compilation (e.g. for implicit conversion to base::Vector), but I could add them globally if you prefer.",
+      "parentUuid": "c3069cf2_65751058",
+      "revId": "c6df145a3c73ee355132bf9cba98b3ff84654396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58b01df9_7707c9c6",
         "filename": "src/diagnostics/gdb-jit.cc",
         "patchSetId": 10
