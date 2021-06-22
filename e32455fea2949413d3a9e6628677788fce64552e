@@ -33,6 +33,41 @@
       "message": "Thanks! Though, I\u0027m not entirely sure if this fully fixes the problem. Did you run the verify-predictable mode locally to check that? I just wonder if the flag inconsistency might now just make the test fail fast on that instead. But it\u0027s worth a try.",
       "revId": "e32455fea2949413d3a9e6628677788fce64552e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6654412c_e3179fcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-22T11:50:54Z",
+      "side": 1,
+      "message": "thx, I\u0027ll go ahead and land (I believe it\u0027ll work :)) ",
+      "revId": "e32455fea2949413d3a9e6628677788fce64552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4403624_121442fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-22T11:50:54Z",
+      "side": 1,
+      "message": "I did do that, hopefully I did it correctly. I took the run-tests.py command line, removed a few things, and verified that now the offending test does not run in that config.",
+      "parentUuid": "2c352e94_716b6750",
+      "revId": "e32455fea2949413d3a9e6628677788fce64552e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
