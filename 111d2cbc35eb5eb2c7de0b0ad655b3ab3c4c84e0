@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f603ea80_32bed1d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-22T09:48:16Z",
+      "side": 1,
+      "message": "Thanks, the change looks good now in all regards.\n\nNote that this time, numfuzz found a real bug and it got fixed. So principally this CL is obsolete.\n\nHowever, the fix was reverted and the bots are red again, so I\u0027ll land this now and maybe pthier@ can revert it as part of the fix-reland.",
+      "revId": "111d2cbc35eb5eb2c7de0b0ad655b3ab3c4c84e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
