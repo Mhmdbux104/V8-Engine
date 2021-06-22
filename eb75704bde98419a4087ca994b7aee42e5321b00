@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "eb75704bde98419a4087ca994b7aee42e5321b00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b344ae_f655dcce",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-22T13:21:10Z",
+      "side": 1,
+      "message": "could we move the parts here that are different to something like BuildNewCode / BuildBaselineCode, dispatch them here, and share things like the RelocInfo setup, CodeDataContainer initialisation, etc?",
+      "range": {
+        "startLine": 114,
+        "startChar": 40,
+        "endLine": 114,
+        "endChar": 53
+      },
+      "revId": "eb75704bde98419a4087ca994b7aee42e5321b00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
