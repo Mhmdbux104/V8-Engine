@@ -366,6 +366,15 @@
       {'name': 'v8testing', 'shards': 3},
     ],
   },
+  'v8_linux64_external_code_space_rel_ng_triggered': {
+    'swarming_dimensions' : {
+      'cpu': 'x86-64-avx2',
+      'os': 'Ubuntu-18.04',
+    },
+    'tests': [
+      {'name': 'v8testing', 'shards': 3},
+    ],
+  },
   'v8_linux64_fuzzilli_ng_triggered': {
     'swarming_dimensions' : {
       'os': 'Ubuntu-18.04',
@@ -1343,6 +1352,15 @@
         'test_args': ['--gc-stress', '--no-harness'],
         'shards': 3,
       },
+    ],
+  },
+  'V8 Linux64 - external code space - release': {
+    'swarming_dimensions' : {
+      'cpu': 'x86-64-avx2',
+      'os': 'Ubuntu-18.04',
+    },
+    'tests': [
+      {'name': 'v8testing', 'shards': 3},
     ],
   },
   'V8 Linux64 TSAN': {
