@@ -16,6 +16,167 @@
       "message": "PTAL",
       "revId": "3be98647e02de211933cca136dc901aa702a2f35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5af9a3_1969e176",
+        "filename": "tools/system-analyzer/view/helper.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "Our own DocumentFragment 😄",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 13
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5308a69b_56e21869",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "let\u0027s do this in the processor.mjs, I think this property should hold in general for all scripts.\n\nScript.prototype.startLine or so?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de2ff9d_eb87d9b4",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "missing await",
+      "range": {
+        "startLine": 76,
+        "startChar": 29,
+        "endLine": 76,
+        "endChar": 45
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "493c76a7_d3879f0a",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "startsWith",
+      "range": {
+        "startLine": 79,
+        "startChar": 31,
+        "endLine": 79,
+        "endChar": 47
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067a4e4e_f860b7e2",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "I think we\u0027re better off just doing this work once per script.\nCurrently we potentially redo the work multiple times.\n\n await script.initializeSourcePositions(sourceMapFetchPrefix)",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 64
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3a1e2f_6202cbd8",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "let\u0027s pre-init the fields on the SourcePosition class",
+      "range": {
+        "startLine": 98,
+        "startChar": 29,
+        "endLine": 98,
+        "endChar": 45
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e710cb08_2341ad4f",
+        "filename": "tools/system-analyzer/view/script-panel.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-22T06:54:26Z",
+      "side": 1,
+      "message": "formatting madness? 😄",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 5
+      },
+      "revId": "3be98647e02de211933cca136dc901aa702a2f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
