@@ -33,6 +33,40 @@
       "message": "Thanks Daan! I am sorry for the delay. I somehow missed this earlier. I am not too familiar with the change or the arm code. I am adding Martyn from Arm who might be a better reviewer for this. I am happy to stamp this once you have lgtms from them.\n\nMartyn, Could you please review this change or add someone from Arm who might be able to review this. Thanks!",
       "revId": "e26904c3bf8a03238f98df4c4af05429d346c1b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db12ed2_e65aec46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-06-22T10:13:55Z",
+      "side": 1,
+      "message": "Just a comment regarding testing the simulator additions, the rest LGTM!",
+      "revId": "e26904c3bf8a03238f98df4c4af05429d346c1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b9c1229_5948c755",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4519,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-06-22T10:13:55Z",
+      "side": 1,
+      "message": "Do you know if any test cases cover this path? I guess you have some test cases that utilize the new use of VPADAL through wasm-simd for 8-\u003e16 and 16-\u003e32, but could you add anything to cover the 32-\u003e64 bit VPADAL?",
+      "revId": "e26904c3bf8a03238f98df4c4af05429d346c1b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
