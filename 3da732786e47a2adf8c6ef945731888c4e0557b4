@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace2f7e4_40e27ceb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-22T16:28:03Z",
+      "side": 1,
+      "message": "Thanks! lgtm with a suggestion.",
+      "revId": "3da732786e47a2adf8c6ef945731888c4e0557b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "459f645f_e742619d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-22T16:28:03Z",
+      "side": 1,
+      "message": "How about just adding --turbo-dynamic-map-checks as a flag for this test?",
+      "revId": "3da732786e47a2adf8c6ef945731888c4e0557b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
