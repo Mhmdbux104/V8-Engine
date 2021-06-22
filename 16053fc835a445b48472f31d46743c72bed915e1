@@ -153,6 +153,24 @@
       "parentUuid": "95338129_962afc98",
       "revId": "16053fc835a445b48472f31d46743c72bed915e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4b7f97_f9088229",
+        "filename": "src/base/strings.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-22T13:32:32Z",
+      "side": 1,
+      "message": "This just moves the simple string methods now, since the StringBuilders are now gone from utils.h anyway.",
+      "parentUuid": "289f976a_d57b4fba",
+      "revId": "16053fc835a445b48472f31d46743c72bed915e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
