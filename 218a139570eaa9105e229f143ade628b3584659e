@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45d65e07_90a18226",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T17:51:24Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I confused myself a bit. \n\nI was worried about the following cases:\n1) using StoreOwnIC for initializing computed properties in object literals - but it\u0027s still ok as long as we are storing into existing property. I suggested a DCHECK in ic.cc that should document this assumption.\n2) if we had a case when we add a field that\u0027s (a) already exist in the prototype chain and (b) we had a StoreIC handler in the stub cache for a receiver map without the field. But it doesn\u0027t seem to be a problem too because arbitrary StoreIC can\u0027t see half-initialized instance of the class.",
+      "parentUuid": "ed9b4316_0bd45052",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d544c295_be76f7df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 16
