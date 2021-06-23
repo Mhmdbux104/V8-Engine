@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaddec60_639571d2",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-06-23T10:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cb10e5_c894d7cc",
+      "range": {
+        "startLine": 266,
+        "startChar": 19,
+        "endLine": 266,
+        "endChar": 40
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae291dab_7b5762b9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5efc74b5_d2522745",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-06-23T10:06:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae291dab_7b5762b9",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 267,
+        "endChar": 48
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed20f16_f18fee9f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-10T13:39:22Z",
       "side": 1,
       "message": "can\u0027t we have JS_API_OBJECT_TYPE as default here and just DCHECK?",
+      "range": {
+        "startLine": 534,
+        "startChar": 26,
+        "endLine": 534,
+        "endChar": 44
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1bf79eb_63784cbf",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-06-23T10:06:54Z",
+      "side": 1,
+      "message": "Not sure I follow fully, do you mean to keep JS_SPECIAL_API_OBJECT_TYPE as the default?",
+      "parentUuid": "eed20f16_f18fee9f",
       "range": {
         "startLine": 534,
         "startChar": 26,
