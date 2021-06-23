@@ -603,3 +603,71 @@ const ctors = [
     assertEquals('012', keys);
   }
 }());
+
+(function IterateElements() {
+  const byte_length = 10 * 64;
+  const rab = new ResizableArrayBuffer(byte_length, 2 * byte_length);
+
+  function TestIteration(ta, expected) {
+    let values = [];
+    for (const value of ta) {
+      values.push(value);
+    }
+    assertEquals(expected, values);
+  }
+
+  for (let ctor of ctors) {
+    if (ctor == BigInt64Array || ctor == BigUint64Array) {
+      // This test doesn't work for BigInts.
+      continue;
+    }
+    print(ctor); // FIXME
+    print(byte_length);
+
+    // Write some data into the array.
+    let ta_write = new ctor(rab);
+    for (let i = 0; i < byte_length / ta_write.BYTES_PER_ELEMENT; ++i) {
+      ta_write[i] = i;
+    }
+
+    // Create various different styles of TypedArrays with the RAB as the
+    // backing store and iterate them.
+    const ta = new ctor(rab, 0, 3);
+    TestIteration(ta, [0, 1, 2]);
+
+    const empty_ta = new ctor(rab, 0, 0);
+    TestIteration(empty_ta, []);
+
+    const ta_with_offset = new ctor(rab, 2 * ctor.BYTES_PER_ELEMENT, 3);
+    TestIteration(ta_with_offset, [2, 3, 4]);
+
+    const empty_ta_with_offset = new ctor(rab, 2 * ctor.BYTES_PER_ELEMENT, 0);
+    TestIteration(empty_ta_with_offset, []);
+
+    const length_tracking_ta = new ctor(rab);
+    {
+      let expected = [];
+      for (let i = 0; i < byte_length / length_tracking_ta.BYTES_PER_ELEMENT; ++i) {
+        expected.push(i);
+      }
+      TestIteration(length_tracking_ta, expected);
+    }
+/*
+    const offset = 8;
+    const length_tracking_ta_with_offset = new ctor(rab, offset);
+    assertEquals(rab, length_tracking_ta_with_offset.buffer);
+    assertEquals((40 - offset) / ctor.BYTES_PER_ELEMENT,
+                 length_tracking_ta_with_offset.length);
+    assertEquals(40 - offset, length_tracking_ta_with_offset.byteLength);
+
+    const empty_length_tracking_ta_with_offset = new ctor(rab, 40);
+    assertEquals(rab, empty_length_tracking_ta_with_offset.buffer);
+    assertEquals(0, empty_length_tracking_ta_with_offset.length);
+    assertEquals(0, empty_length_tracking_ta_with_offset.byteLength);
+    */
+  }
+}());
+
+// FIXME: test: resize mid-iteration
+// FIXME: test: length-tracking TA resized bigger (at the last possible moment)
+// FIXME: test: TA resized smaller at the last possible moment

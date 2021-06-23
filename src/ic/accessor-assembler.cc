@@ -2385,7 +2385,7 @@ void AccessorAssembler::EmitElementLoad(
         GotoIf(IsDetachedBuffer(buffer), miss);
 
         // Bounds check.
-        TNode<UintPtrT> length = LoadJSTypedArrayLength(CAST(object));
+        TNode<UintPtrT> length = LoadJSTypedArrayRawLength(CAST(object));
         GotoIfNot(UintPtrLessThan(intptr_index, length), out_of_bounds);
         if (access_mode == LoadAccessMode::kHas) {
           exit_point->Return(TrueConstant());
