@@ -63,6 +63,30 @@
       },
       "revId": "53a1aabc037eecb2fba7228b612af9227c852c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18cfeb5e_fcd49fcf",
+        "filename": "BUILD.bazel",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-23T08:59:58Z",
+      "side": 1,
+      "message": "Thanks! 😊",
+      "parentUuid": "b33d089c_64cd8222",
+      "range": {
+        "startLine": 217,
+        "startChar": 0,
+        "endLine": 233,
+        "endChar": 31
+      },
+      "revId": "53a1aabc037eecb2fba7228b612af9227c852c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
