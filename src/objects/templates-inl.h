@@ -88,7 +88,10 @@ RARE_ACCESSORS(c_function_overloads, CFunctionOverloads, FixedArray,
 int FunctionTemplateInfo::InstanceType() const { return instance_type(); }
 
 void FunctionTemplateInfo::SetInstanceType(int instance_type) {
-  set_instance_type(instance_type);
+  DCHECK_GT(instance_type, 0);
+  DCHECK_LT(Internals::kFirstJSApiObjectType + instance_type,
+            Internals::kLastJSApiObjectType);
+  set_instance_type(Internals::kFirstJSApiObjectType + instance_type);
 }
 
 bool TemplateInfo::should_cache() const {

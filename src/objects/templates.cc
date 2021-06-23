@@ -61,6 +61,14 @@ bool FunctionTemplateInfo::IsTemplateFor(Map map) const {
 
   // There is a constraint on the object; check.
   if (!map.IsJSObjectMap()) return false;
+
+  DCHECK_IMPLIES(allowed_receiver_range_start() == 0,
+                 allowed_receiver_range_end() == 0);
+  if (base::IsInRange(map.instance_type(), allowed_receiver_range_start(),
+                      allowed_receiver_range_end())) {
+    return true;
+  }
+
   // Fetch the constructor function of the object.
   Object cons_obj = map.GetConstructor();
   Object type;
