@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27c9fb59_c2537b53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1187164
+      },
+      "writtenOn": "2021-06-23T18:13:53Z",
+      "side": 1,
+      "message": "we can certainly have a DCHECK.\n\nThe other case where things might go wrong in some situations is the MigrateDeprecated branch at the head of KeyedStoreIC::Store(), which could accidentally invoke accessors on the prototype, I think.\n\nI guess that should be fixed before landing.",
+      "parentUuid": "45d65e07_90a18226",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d544c295_be76f7df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 16
