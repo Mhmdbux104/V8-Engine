@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a32163_dbe25f6a",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-23T10:14:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db9008a5_bea36145",
+      "range": {
+        "startLine": 213,
+        "startChar": 8,
+        "endLine": 213,
+        "endChar": 49
+      },
+      "revId": "6ccaeeea9d6cd306a05793c62c99c0987ddc0cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e2febd_22223739",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-22T14:28:02Z",
       "side": 1,
       "message": "do we need to do this for Baseline code too? In fact, could we do everything after CopyFromNoFlush above shared (either in BuildInternal or in another Finalize method)?",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 5
+      },
+      "revId": "6ccaeeea9d6cd306a05793c62c99c0987ddc0cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be596be7_5e532e8b",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-23T10:14:24Z",
+      "side": 1,
+      "message": "Okay. I\u0027ve refactored a bit the code to maximise code usage and extracted the help functions AllocateCode and FinalizeOnHeapCode. Also put back SetCodeFields to BuildInternal. Wdyt?",
+      "parentUuid": "33e2febd_22223739",
       "range": {
         "startLine": 242,
         "startChar": 0,
