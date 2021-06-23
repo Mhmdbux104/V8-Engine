@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb379575_ed02d054",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-23T12:06:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09542974_604350c2",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83a3d18_f6a7e737",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "505c6f69_66087391",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-23T12:06:31Z",
+      "side": 1,
+      "message": "Previously my overzealous VS code S+R didn\u0027t have case-sensitivity on, so I changed UC16 here to base::uc16 and then fixed it up and clang format doesn\u0027t reformat comments.",
+      "parentUuid": "b83a3d18_f6a7e737",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c89e17cd_13bc31f4",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-06-23T11:21:57Z",
       "side": 1,
       "message": "This doesn\u0027t look right ;)",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09823ab3_1752084e",
+        "filename": "test/cctest/compiler/test-gap-resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-23T12:06:31Z",
+      "side": 1,
+      "message": "So close I thought I\u0027d got all of these. Thanks!",
+      "parentUuid": "c89e17cd_13bc31f4",
       "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
