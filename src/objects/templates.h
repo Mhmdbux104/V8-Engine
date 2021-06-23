@@ -123,8 +123,8 @@ class FunctionTemplateInfo
   // safely read concurrently.
   DECL_BOOLEAN_ACCESSORS(published)
 
-  DECL_INT_ACCESSORS(allowed_receiver_range_start)
-  DECL_INT_ACCESSORS(allowed_receiver_range_end)
+  DECL_INT16_ACCESSORS(allowed_receiver_range_start)
+  DECL_INT16_ACCESSORS(allowed_receiver_range_end)
   // End flag bits ---------------------
 
   // Dispatched behavior.
