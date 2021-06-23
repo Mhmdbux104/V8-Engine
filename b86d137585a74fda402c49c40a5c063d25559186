@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c56c004_df1578da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T18:03:49Z",
+      "side": 1,
+      "message": "BTW, Caitlin, how about landing the benchmark before the main CL? thus we\u0027ll be able to see how the score improved by your CL.",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58760031_88cef027",
@@ -59,6 +76,29 @@
         "startChar": 12,
         "endLine": 102,
         "endChar": 28
+      },
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ba39d10_342f9a34",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T18:03:49Z",
+      "side": 1,
+      "message": "Please don\u0027t add this kind into the predicate (it\u0027s confusing to see it here) but add \"|| IsDefineOwnICKind(..)\" on the callers\u0027 side where necessary.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 50
       },
       "revId": "b86d137585a74fda402c49c40a5c063d25559186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
