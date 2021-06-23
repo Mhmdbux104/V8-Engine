@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e41399c_a5c9fb14",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T18:41:50Z",
+      "side": 1,
+      "message": "IsStoreOwnIC() ? LookupIterator::OWN : LookupIterator::DEFAULT\nand\nDCHECK_IMPLIES(IsStoreOwnIC(), it.IsFound() \u0026\u0026 it.HolderIsReceiver());",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58760031_88cef027",
         "filename": "src/ic/ic.cc",
         "patchSetId": 17

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61791850_180bd110",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T18:41:50Z",
+      "side": 1,
+      "message": "Good point! And in similar place of StoreIC::Store() we could also add the guarding DCHECK.",
+      "parentUuid": "27c9fb59_c2537b53",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d544c295_be76f7df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 16
