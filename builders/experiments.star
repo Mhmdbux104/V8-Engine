@@ -229,6 +229,7 @@ experiment_builder(
     bucket = "ci",
     dimensions = {"host_class": "multibot"},
     properties = {"builder_group": "client.v8"},
+    close_tree = True,
     to_notify = [
         "v8-waterfall-sheriff@grotations.appspotmail.com",
         "mtv-sf-v8-sheriff@grotations.appspotmail.com",
