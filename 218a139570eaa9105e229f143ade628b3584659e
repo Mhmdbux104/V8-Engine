@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a84fb79_add9fa8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-23T16:14:22Z",
+      "side": 1,
+      "message": "I\u0027ve addresesd the nits --- I don\u0027t have a fix for the cache problem yet, as I\u0027m having trouble reproducing it.\n\nIt looks simple enough to turn off the megamorphic cache for StoreOwnIC / DefineOwnIC, but I haven\u0027t so far been able to make it behave badly. The handful of times where I thought I had, it turned out were errors in my tests.",
+      "parentUuid": "1670d730_34f23aa9",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d14134ed_ed0391fa",
@@ -83,6 +101,24 @@
       "writtenOn": "2021-06-10T12:20:15Z",
       "side": 1,
       "message": "Please wrap the long line.",
+      "revId": "218a139570eaa9105e229f143ade628b3584659e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "821c195b_20a25ec7",
+        "filename": "test/js-perf-test/ClassFields/define-public-field.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-23T16:14:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14134ed_ed0391fa",
       "revId": "218a139570eaa9105e229f143ade628b3584659e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
