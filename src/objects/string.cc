@@ -4,6 +4,8 @@
 
 #include "src/objects/string.h"
 
+#include "src/base/char-predicates.h"
+#include "src/base/unicode-inl.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-utils.h"
@@ -17,12 +19,10 @@
 #include "src/objects/oddball.h"
 #include "src/objects/string-comparator.h"
 #include "src/objects/string-inl.h"
-#include "src/strings/char-predicates.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/strings/string-search.h"
 #include "src/strings/string-stream.h"
-#include "src/strings/unicode-inl.h"
 #include "src/utils/ostreams.h"
 
 namespace v8 {
@@ -722,10 +722,10 @@ static void CalculateLineEndsImpl(std::vector<int>* line_ends,
   for (int i = 0; i < src_len - 1; i++) {
     SourceChar current = src[i];
     SourceChar next = src[i + 1];
-    if (IsLineTerminatorSequence(current, next)) line_ends->push_back(i);
+    if (base::IsLineTerminatorSequence(current, next)) line_ends->push_back(i);
   }
 
-  if (src_len > 0 && IsLineTerminatorSequence(src[src_len - 1], 0)) {
+  if (src_len > 0 && base::IsLineTerminatorSequence(src[src_len - 1], 0)) {
     line_ends->push_back(src_len - 1);
   }
   if (include_ending_line) {

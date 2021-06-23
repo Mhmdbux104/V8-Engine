@@ -5,12 +5,11 @@
 #ifndef V8_UTILS_UTILS_INL_H_
 #define V8_UTILS_UTILS_INL_H_
 
-#include "src/utils/utils.h"
-
 #include "include/v8-platform.h"
+#include "src/base/char-predicates-inl.h"
 #include "src/base/platform/time.h"
 #include "src/init/v8.h"
-#include "src/strings/char-predicates-inl.h"
+#include "src/utils/utils.h"
 
 namespace v8 {
 namespace internal {
@@ -34,7 +33,7 @@ class V8_NODISCARD TimedScope {
 
 template <typename Char>
 bool TryAddArrayIndexChar(uint32_t* index, Char c) {
-  if (!IsDecimalDigit(c)) return false;
+  if (!base::IsDecimalDigit(c)) return false;
   int d = c - '0';
   // The maximum index is 4294967294; for the computation below to not
   // exceed that, the previous index value must be <= 429496729 if d <= 4,
@@ -47,7 +46,7 @@ bool TryAddArrayIndexChar(uint32_t* index, Char c) {
 
 template <typename Char>
 bool TryAddIntegerIndexChar(uint64_t* index, Char c) {
-  if (!IsDecimalDigit(c)) return false;
+  if (!base::IsDecimalDigit(c)) return false;
   int d = c - '0';
   *index = (*index) * 10 + d;
   return (*index <= kMaxSafeIntegerUint64);
@@ -65,7 +64,7 @@ bool StringToIndex(Stream* stream, index_t* index) {
   }
 
   // Convert string to uint32 array index; character by character.
-  if (!IsDecimalDigit(ch)) return false;
+  if (!base::IsDecimalDigit(ch)) return false;
   int d = ch - '0';
   index_t result = d;
   while (stream->HasMore()) {

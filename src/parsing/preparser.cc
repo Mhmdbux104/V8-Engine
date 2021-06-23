@@ -7,13 +7,13 @@
 #include <cmath>
 
 #include "src/base/logging.h"
+#include "src/base/unicode.h"
 #include "src/common/globals.h"
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/parsing/parser-base.h"
 #include "src/parsing/preparse-data.h"
-#include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone-list-inl.h"

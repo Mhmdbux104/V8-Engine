@@ -93,7 +93,8 @@ inline constexpr uint16_t ToLatin1Lower(uint16_t ch) {
 inline constexpr uint16_t ToLatin1Upper(uint16_t ch) {
   DCHECK(ch != 0xDF && ch != 0xB5 && ch != 0xFF);
   return ch &
-         ~((IsAsciiLower(ch) || (((ch & 0xE0) == 0xE0) && ch != 0xF7)) << 5);
+         ~((base::IsAsciiLower(ch) || (((ch & 0xE0) == 0xE0) && ch != 0xF7))
+           << 5);
 }
 
 template <typename Char>
@@ -105,7 +106,7 @@ bool ToUpperFastASCII(const base::Vector<const Char>& src,
   for (auto it = src.begin(); it != src.end(); ++it) {
     uint16_t ch = static_cast<uint16_t>(*it);
     ored |= ch;
-    result->SeqOneByteStringSet(index++, ToAsciiUpper(ch));
+    result->SeqOneByteStringSet(index++, base::ToAsciiUpper(ch));
   }
   return !(ored & ~0x7F);
 }
@@ -156,7 +157,7 @@ void ToUpperWithSharpS(const base::Vector<const Char>& src,
 inline int FindFirstUpperOrNonAscii(String s, int length) {
   for (int index = 0; index < length; ++index) {
     uint16_t ch = s.Get(index);
-    if (V8_UNLIKELY(IsAsciiUpper(ch) || ch & ~0x7F)) {
+    if (V8_UNLIKELY(base::IsAsciiUpper(ch) || ch & ~0x7F)) {
       return index;
     }
   }
@@ -725,8 +726,8 @@ namespace {
 
 bool IsTwoLetterLanguage(const std::string& locale) {
   // Two letters, both in range 'a'-'z'...
-  return locale.length() == 2 && IsAsciiLower(locale[0]) &&
-         IsAsciiLower(locale[1]);
+  return locale.length() == 2 && base::IsAsciiLower(locale[0]) &&
+         base::IsAsciiLower(locale[1]);
 }
 
 bool IsDeprecatedOrLegacyLanguage(const std::string& locale) {
@@ -770,7 +771,8 @@ Maybe<std::string> CanonicalizeLanguageTag(Isolate* isolate,
 
   // Because per BCP 47 2.1.1 language tags are case-insensitive, lowercase
   // the input before any more check.
-  std::transform(locale.begin(), locale.end(), locale.begin(), ToAsciiLower);
+  std::transform(locale.begin(), locale.end(), locale.begin(),
+                 base::ToAsciiLower);
 
   // // ECMA 402 6.2.3
   // TODO(jshin): uloc_{for,to}TanguageTag can fail even for a structually valid

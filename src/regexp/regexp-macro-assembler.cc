@@ -4,13 +4,13 @@
 
 #include "src/regexp/regexp-macro-assembler.h"
 
+#include "src/base/unicode-inl.h"
 #include "src/codegen/assembler.h"
 #include "src/execution/isolate-inl.h"
 #include "src/execution/pointer-authentication.h"
 #include "src/execution/simulator.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/regexp/special-case.h"
-#include "src/strings/unicode-inl.h"
 
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uchar.h"
