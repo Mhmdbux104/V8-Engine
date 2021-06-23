@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2d9a85_9eea3923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-23T11:21:57Z",
+      "side": 1,
+      "message": "LGTM with some minor comments.",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09542974_604350c2",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-23T11:21:57Z",
+      "side": 1,
+      "message": "Please double-check: Is this really referring to \"base::Double\"?",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b83a3d18_f6a7e737",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-23T11:21:57Z",
+      "side": 1,
+      "message": "Why did linebreaks change here?",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89e17cd_13bc31f4",
+        "filename": "test/cctest/compiler/test-gap-resolver.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-23T11:21:57Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right ;)",
+      "revId": "997822bb1f027d547cb8f36a2c597eb7e15171fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
