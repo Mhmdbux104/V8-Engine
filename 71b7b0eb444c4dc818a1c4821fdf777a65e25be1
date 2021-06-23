@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57bc5dc_8bf50d69",
+        "filename": "tools/system-analyzer/lws-middleware.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T13:47:21Z",
+      "side": 1,
+      "message": "let me try again if this worked, I had a buffer overflow for stdout and it somehow didn\u0027t take the maxBuffer setting.\n\nSeems to work now...",
+      "parentUuid": "8a84e369_6d901c28",
+      "range": {
+        "startLine": 11,
+        "startChar": 20,
+        "endLine": 11,
+        "endChar": 25
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b95378_c0862608",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cc29eb2_9ac716eb",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T13:47:21Z",
+      "side": 1,
+      "message": "removed.",
+      "parentUuid": "b4b95378_c0862608",
+      "range": {
+        "startLine": 51,
+        "startChar": 8,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bbf444a_a8f15aab",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-06-23T11:37:32Z",
       "side": 1,
       "message": "we could make this push to a chunk queue, and have a chunk queue consumer loop?",
+      "range": {
+        "startLine": 157,
+        "startChar": 4,
+        "endLine": 157,
+        "endChar": 49
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc27bdcd_adae99f3",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T13:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bbf444a_a8f15aab",
       "range": {
         "startLine": 157,
         "startChar": 4,
