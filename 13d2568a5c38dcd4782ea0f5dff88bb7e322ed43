@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16454751_7d6fa1fa",
+        "filename": "src/base/debug/stack_trace_starboard.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-23T04:52:07Z",
+      "side": 1,
+      "message": "Yes Cobalt uses gyp. We are in the process of moving to GN at the moment. But upstreaming our GN file would probably be quite long in the future.",
+      "parentUuid": "26b750ce_6876bce6",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34563b0a_19c48f83",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fd30d22_88d66a07",
+        "filename": "src/utils/ostreams.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-23T04:52:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34563b0a_19c48f83",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87331044_2cc88a63",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-16T11:25:52Z",
       "side": 1,
       "message": "Are there really no changed needed in ostreams.h, or did you forget to include them in this CL?\nOFStream still has an OFStreamBase field, shouldn\u0027t we initialize that field?",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde2eb1b_ddfd5be7",
+        "filename": "src/utils/ostreams.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-23T04:52:07Z",
+      "side": 1,
+      "message": "Yes I didn\u0027t upstream the changes in the header. Adding them back. PTAL",
+      "parentUuid": "87331044_2cc88a63",
       "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
