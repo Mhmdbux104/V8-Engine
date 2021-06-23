@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3b2da4_d5c11156",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-23T08:28:59Z",
+      "side": 1,
+      "message": "I\u0027m hopeful that after this one, there\u0027s only one big one left. Moving the non-HeapObject parts of conversions.* itself into base.\n\nArguably this CL does two things and could be split: 1) moving uc16/uc32 and 2) moving numbers/*, but moving (1) without (2) wouldn\u0027t actually move any code so I combined them, but I can stage them if you prefer.",
+      "revId": "53a1aabc037eecb2fba7228b612af9227c852c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
