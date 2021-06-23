@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "355713bf_0a55fdf1",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-23T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23352e58_5ef2be8d",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 66
+      },
+      "revId": "c44fbc82a371cd785b4629b7e21e3b4d30b0dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68355e76_cb1076fa",
@@ -61,6 +85,30 @@
       "writtenOn": "2021-06-23T06:21:10Z",
       "side": 1,
       "message": "dbg\nThe request talks about a debug bot. Also the other bot.",
+      "range": {
+        "startLine": 104,
+        "startChar": 43,
+        "endLine": 104,
+        "endChar": 46
+      },
+      "revId": "c44fbc82a371cd785b4629b7e21e3b4d30b0dc61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2db65f_0db67d85",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-23T09:39:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68355e76_cb1076fa",
       "range": {
         "startLine": 104,
         "startChar": 43,
