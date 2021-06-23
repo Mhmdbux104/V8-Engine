@@ -67,6 +67,9 @@ int DbgStreamBuf::sync() {
 
 DbgStdoutStream::DbgStdoutStream() : std::ostream(&streambuf_) {}
 
+#if defined(V8_OS_STARBOARD)
+OFStream::OFStream(FILE* f) : std::ostream(nullptr) {}
+#else
 OFStreamBase::OFStreamBase(FILE* f) : f_(f) {}
 
 int OFStreamBase::sync() {
@@ -87,6 +90,7 @@ OFStream::OFStream(FILE* f) : std::ostream(nullptr), buf_(f) {
   DCHECK_NOT_NULL(f);
   rdbuf(&buf_);
 }
+#endif
 
 #if defined(ANDROID) && !defined(V8_ANDROID_LOG_STDOUT)
 AndroidLogStream::~AndroidLogStream() {
