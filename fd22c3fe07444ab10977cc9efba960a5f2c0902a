@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1deb5ec6_d5ff27b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-23T10:50:06Z",
+      "side": 1,
+      "message": "Santiago, PTAL at compiler/\nMythri, PTAL at the general inlining heuristics and the rest of the CL.\n\nThanks!",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
