@@ -204,6 +204,30 @@
       },
       "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "275fdc96_49b68354",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-23T14:13:13Z",
+      "side": 1,
+      "message": "yeah true, we might miss e.g. entries for map objects etc. If we wanted to avoid missing any objects, we\u0027d have to pipe these addStaticCode promises through into the profile itself, and hook in at the codeMap access level. I think this could work (e.g. this._profile.addStaticCodePromise or similar) but it can easily be a followup optimisation. Plus it\u0027d \u0027pollute\u0027 Profile even more with async methods.",
+      "parentUuid": "917164a7_d455fbf8",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
