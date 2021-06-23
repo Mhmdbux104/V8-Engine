@@ -1893,25 +1893,15 @@ class FixedDoubleArrayData : public FixedArrayBaseData {
 
 class BytecodeArrayData : public FixedArrayBaseData {
  public:
-  int register_count() const { return register_count_; }
-  int parameter_count() const { return parameter_count_; }
-  interpreter::Register incoming_new_target_or_generator_register() const {
-    return incoming_new_target_or_generator_register_;
-  }
-
   BytecodeArrayData(JSHeapBroker* broker, ObjectData** storage,
                     Handle<BytecodeArray> object)
       : FixedArrayBaseData(broker, storage, object,
-                           ObjectDataKind::kNeverSerializedHeapObject),
-        register_count_(object->register_count()),
-        parameter_count_(object->parameter_count()),
-        incoming_new_target_or_generator_register_(
-            object->incoming_new_target_or_generator_register()) {}
-
- private:
-  int const register_count_;
-  int const parameter_count_;
-  interpreter::Register const incoming_new_target_or_generator_register_;
+                           ObjectDataKind::kNeverSerializedHeapObject) {
+    // BytecodeArrayData is NeverEverSerialize.
+    // TODO(solanes, v8:7790): Remove this class once all kNeverSerialized types
+    // are NeverEverSerialize.
+    UNREACHABLE();
+  }
 };
 
 class JSArrayData : public JSObjectData {
@@ -2825,6 +2815,7 @@ bool NeverEverSerialize() {
   }
 
 NEVER_EVER_SERIALIZE(ArrayBoilerplateDescription)
+NEVER_EVER_SERIALIZE(BytecodeArray)
 NEVER_EVER_SERIALIZE(ObjectBoilerplateDescription)
 NEVER_EVER_SERIALIZE(RegExpBoilerplateDescription)
 NEVER_EVER_SERIALIZE(TemplateObjectDescription)
@@ -3367,10 +3358,16 @@ BIMODAL_ACCESSOR_C(AllocationSite, AllocationType, GetAllocationType)
 
 BIMODAL_ACCESSOR_C(BigInt, uint64_t, AsUint64)
 
-BIMODAL_ACCESSOR_C(BytecodeArray, int, register_count)
-BIMODAL_ACCESSOR_C(BytecodeArray, int, parameter_count)
-BIMODAL_ACCESSOR_C(BytecodeArray, interpreter::Register,
-                   incoming_new_target_or_generator_register)
+int BytecodeArrayRef::register_count() const {
+  return object()->register_count();
+}
+int BytecodeArrayRef::parameter_count() const {
+  return object()->parameter_count();
+}
+interpreter ::Register
+BytecodeArrayRef::incoming_new_target_or_generator_register() const {
+  return object()->incoming_new_target_or_generator_register();
+}
 
 BIMODAL_ACCESSOR_C(FeedbackVector, double, invocation_count)
 
