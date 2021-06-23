@@ -16,6 +16,40 @@
       "message": "Santiago, PTAL at compiler/\nMythri, PTAL at the general inlining heuristics and the rest of the CL.\n\nThanks!",
       "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eec27be2_fbdbf6bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-23T11:23:44Z",
+      "side": 1,
+      "message": "Thanks Ross! lgtm apart from one question in js-inlining-heuristic.h",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e4b0455_ec0a4de8",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-23T11:23:44Z",
+      "side": 1,
+      "message": "Is it safe to access FLAG_* here? I guess we could run this on background thread with concurrent inlining?",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
