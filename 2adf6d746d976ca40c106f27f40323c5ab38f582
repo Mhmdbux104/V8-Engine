@@ -33,6 +33,24 @@
       "message": "Thanks for implementing \u0026 simplifying this! LGTM\n\nThough - the node bot is unhappy and that looks like a legit failure. Could you do the v8 - node coordination dance (disable the test in node, land the v8 change, after it rolls to node, then re-enable the updated test)? Or maybe the test could be updated to allow both the old and the new behaviors? cc:ing victorgomes@ who can hopefully help with node-related practicalities",
       "revId": "2adf6d746d976ca40c106f27f40323c5ab38f582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d24167a8_3c73fe7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-23T06:48:27Z",
+      "side": 1,
+      "message": "Victor, where does this node bot pull its node version again? It was some v8 node fork... maybe this all is documented somewhere?",
+      "parentUuid": "e29d9be6_546a623c",
+      "revId": "2adf6d746d976ca40c106f27f40323c5ab38f582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
