@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bea07b5_8e474315",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-23T09:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58064d09_fb547b0f",
+      "range": {
+        "startLine": 459,
+        "startChar": 7,
+        "endLine": 459,
+        "endChar": 18
+      },
+      "revId": "9b167f6bbc5965522fc4fc43221e998be625b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7c15d5f_2c161c58",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-23T06:40:27Z",
       "side": 1,
       "message": "nit: in terms of alpha sorting, probably before this one?",
+      "range": {
+        "startLine": 1264,
+        "startChar": 2,
+        "endLine": 1264,
+        "endChar": 20
+      },
+      "revId": "9b167f6bbc5965522fc4fc43221e998be625b08f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "331392f8_186aad73",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 1264,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-23T09:46:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c15d5f_2c161c58",
       "range": {
         "startLine": 1264,
         "startChar": 2,
