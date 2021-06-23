@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fb1490_767c4763",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1511987
+      },
+      "writtenOn": "2021-06-23T00:18:07Z",
+      "side": 1,
+      "message": "Hi,\n\nHere is my updated patch (still has the inline slots requested earlier), and does the rebase (since there were merge conflicts).\n\nThank you!",
+      "revId": "7c6bcb34f2c998a78431c17140360581ffe19260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
