@@ -406,7 +406,7 @@ TEST(Aliasing) {
   auto d16 = AllocatedOperand(LocationOperand::REGISTER,
                               MachineRepresentation::kFloat64, 16);
 
-  // Double slots must be odd to match frame allocation.
+  // base::Double slots must be odd to match frame allocation.
   auto dSlot = AllocatedOperand(LocationOperand::STACK_SLOT,
                                 MachineRepresentation::kFloat64, 3);
 

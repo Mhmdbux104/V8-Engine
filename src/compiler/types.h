@@ -30,7 +30,7 @@ namespace compiler {
 //   None <= T
 //   T <= Any
 //
-//   Number = Signed32 \/ Unsigned32 \/ Double
+//   Number = Signed32 \/ Unsigned32 \/ base::Double
 //   Smi <= Signed32
 //   Name = String \/ Symbol
 //   UniqueName = InternalizedString \/ Symbol
