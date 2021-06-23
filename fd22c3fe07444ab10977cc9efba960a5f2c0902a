@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f826dd2_ea723027",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-23T13:56:06Z",
+      "side": 1,
+      "message": "LGTM with comments, thanks!",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e4b0455_ec0a4de8",
@@ -48,6 +65,47 @@
       "writtenOn": "2021-06-23T11:23:44Z",
       "side": 1,
       "message": "Is it safe to access FLAG_* here? I guess we could run this on background thread with concurrent inlining?",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f888548_b637dbe2",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-23T13:56:06Z",
+      "side": 1,
+      "message": "Do these flags change at runtime?",
+      "parentUuid": "1e4b0455_ec0a4de8",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c55de601_ebcd80e2",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-23T13:56:06Z",
+      "side": 1,
+      "message": "Only for turboprop?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 36
+      },
       "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
