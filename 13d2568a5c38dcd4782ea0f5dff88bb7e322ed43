@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6114dd5b_0232cc03",
+        "filename": "src/base/debug/stack_trace_starboard.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-23T07:04:27Z",
+      "side": 1,
+      "message": "I am inclined to at least put it somewhere in our BUILD.gn, so that we don\u0027t think it\u0027s a left over and remove it accidentaly.\n\nAlternatively, maybe this is something for keeping downstream for now?",
+      "parentUuid": "16454751_7d6fa1fa",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34563b0a_19c48f83",
         "filename": "src/utils/ostreams.cc",
         "patchSetId": 9

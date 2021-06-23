@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57582902_bad4657d",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-23T07:04:27Z",
+      "side": 1,
+      "message": "nit: kStackSize?",
+      "range": {
+        "startLine": 482,
+        "startChar": 18,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "f201cd4e2012b06d970809e30dd22d6c63c8c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13cb2e16_ef83a78c",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-23T07:04:27Z",
+      "side": 1,
+      "message": "I am inclined to suggest keeping ostreams.{h,cc} downstream for now as we seem to lack an abstraction here.\n\nAlternatively: Could we have a type switch that defines us\n  using StreamBuf \u003d std::std::streambuf;\nfor regular builds and\n  class StreamBuf {\n    // ...\n  }\nfor SB builds that allows for keeping the implementation as is?",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "f201cd4e2012b06d970809e30dd22d6c63c8c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
