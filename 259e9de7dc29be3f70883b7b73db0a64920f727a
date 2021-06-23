@@ -94,6 +94,30 @@
       },
       "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3552092f_d6f11c1f",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-23T15:58:26Z",
+      "side": 1,
+      "message": "_consumeAll has an await though, and that await could itself do multiple awaits, and those calls could interleave if two _consumeAll loops are running (which could happen if two consumeAll calls were both waiting on the same _pendingWork)",
+      "parentUuid": "fcbe72d5_3d9e6641",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
