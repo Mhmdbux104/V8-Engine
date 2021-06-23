@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bfe915a2_7ee4b6be",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-23T19:41:12Z",
+      "side": 1,
+      "message": "I\u0027m sorry, I meant to use IsAnyStoreOwnIC() for selecting OWN and IsStoreOwnIC() in DCHECK as in the comment below.\nSee comments in feedback-vector.h.",
+      "parentUuid": "932bfec7_f24e89dc",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58760031_88cef027",
         "filename": "src/ic/ic.cc",
         "patchSetId": 17
