@@ -69,6 +69,24 @@
       "parentUuid": "d24167a8_3c73fe7e",
       "revId": "2adf6d746d976ca40c106f27f40323c5ab38f582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a06206_bf494b29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-23T07:57:54Z",
+      "side": 1,
+      "message": "Thanks Timothy! I\u0027ve merged the PR.\nPlease also update DEPS in node-ci repo.",
+      "parentUuid": "15ae39a4_51dd5e32",
+      "revId": "2adf6d746d976ca40c106f27f40323c5ab38f582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
