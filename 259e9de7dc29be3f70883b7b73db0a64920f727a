@@ -46,6 +46,30 @@
       },
       "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a631d14_6cfacce1",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-06-23T15:25:53Z",
+      "side": 1,
+      "message": "not just that, you could have accidentally start multiple _consumeAll loops that would then potentially interleave execution",
+      "parentUuid": "b486daaf_642688cd",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
