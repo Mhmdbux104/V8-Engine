@@ -70,6 +70,30 @@
       },
       "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbe72d5_3d9e6641",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T15:40:49Z",
+      "side": 1,
+      "message": "That shouldn\u0027t matter, technically, since the order would have been guaranteed (and it\u0027s single-threaded). (Ugly a bit, yes)",
+      "parentUuid": "2a631d14_6cfacce1",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
