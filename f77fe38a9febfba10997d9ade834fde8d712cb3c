@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644c8a9a_2913f06a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-23T16:15:11Z",
+      "side": 1,
+      "message": "PTAL. Manos as general reviewer, Maya for src/compiler/node-properties.cc.\n\nThis slightly reduces generated code size, and more importantly makes the register allocator\u0027s life easier, which matters for large functions.\n\nThibaud: FYI.",
+      "revId": "f77fe38a9febfba10997d9ade834fde8d712cb3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
