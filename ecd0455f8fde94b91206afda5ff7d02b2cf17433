@@ -33,6 +33,24 @@
       "message": "Should we makes sure that our kGlobalHandleZapValue will never be a valid pointer? It seems this holds on 64-bit but might not hold on 32-bit?",
       "revId": "ecd0455f8fde94b91206afda5ff7d02b2cf17433",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97145208_e91716b5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10002,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-23T11:11:34Z",
+      "side": 1,
+      "message": "Good point, I put it behind 64-bit architectures as I think this would still generally be useful to check for.",
+      "parentUuid": "7f3cc8d2_0931f20b",
+      "revId": "ecd0455f8fde94b91206afda5ff7d02b2cf17433",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
