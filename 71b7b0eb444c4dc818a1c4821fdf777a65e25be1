@@ -180,6 +180,30 @@
       },
       "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917164a7_d455fbf8",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T14:07:34Z",
+      "side": 1,
+      "message": "I presume we could queue this until we get the first tick event (though I wonder whether there are other cases where we would then miss out getting the right CodeEntry objects)",
+      "parentUuid": "62aa6049_1618fd34",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
