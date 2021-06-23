@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "932bfec7_f24e89dc",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-23T19:24:45Z",
+      "side": 1,
+      "message": "Done --- I\u0027m not entirely sure this is perfectly correct, as IsStoreOwnIC returns true for Define as well, for convenience in a few places. (but I can fix that if it\u0027s going to be a problem).\n\nIn the KeyedStoreIC case, I have some logic sending it to different slow paths depending on what is happening. it\u0027s a bit unfortunate that this seems to be needed",
+      "parentUuid": "1e41399c_a5c9fb14",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58760031_88cef027",
