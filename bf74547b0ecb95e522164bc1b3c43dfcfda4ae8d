@@ -16,6 +16,23 @@
       "message": "PTAL. The shard numbers are determined manually by checking current runtimes on the bots.",
       "revId": "bf74547b0ecb95e522164bc1b3c43dfcfda4ae8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28439d0d_c7a6a1ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-06-23T07:49:48Z",
+      "side": 1,
+      "message": "LGTM\n\nthanks!",
+      "revId": "bf74547b0ecb95e522164bc1b3c43dfcfda4ae8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
