@@ -228,6 +228,30 @@
       },
       "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ab54bf_ef1b4997",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T15:23:54Z",
+      "side": 1,
+      "message": "right, maybe I can just add a shared-library-end entry in the log, then we have a checkpoint to wait until everything is resolved.",
+      "parentUuid": "275fdc96_49b68354",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "71b7b0eb444c4dc818a1c4821fdf777a65e25be1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

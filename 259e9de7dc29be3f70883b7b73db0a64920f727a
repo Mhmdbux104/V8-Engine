@@ -22,6 +22,30 @@
       },
       "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b486daaf_642688cd",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-23T15:23:54Z",
+      "side": 1,
+      "message": "ahh leftover code... I haven\u0027t profiled, I guess it\u0027s going to be faster with the explicit check.",
+      "parentUuid": "ac34c6a4_8b7d68c7",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "259e9de7dc29be3f70883b7b73db0a64920f727a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
