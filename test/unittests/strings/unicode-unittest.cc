@@ -6,9 +6,9 @@
 #include <string>
 #include <vector>
 
+#include "src/base/unicode-inl.h"
 #include "src/base/vector.h"
 #include "src/strings/unicode-decoder.h"
-#include "src/strings/unicode-inl.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {

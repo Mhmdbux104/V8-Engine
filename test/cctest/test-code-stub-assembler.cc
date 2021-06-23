@@ -5,6 +5,7 @@
 #include <cmath>
 
 #include "src/api/api-inl.h"
+#include "src/base/char-predicates.h"
 #include "src/base/strings.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/builtins/builtins-promise-gen.h"
@@ -28,7 +29,6 @@
 #include "src/objects/smi.h"
 #include "src/objects/struct-inl.h"
 #include "src/objects/transitions-inl.h"
-#include "src/strings/char-predicates.h"
 #include "test/cctest/cctest-utils.h"
 #include "test/cctest/compiler/code-assembler-tester.h"
 #include "test/cctest/compiler/function-tester.h"
@@ -3316,7 +3316,7 @@ TEST(IsWhiteSpaceOrLineTerminator) {
 
   for (base::uc16 c = 0; c < 0xFFFF; c++) {
     Handle<Object> expected_value =
-        IsWhiteSpaceOrLineTerminator(c) ? true_value : false_value;
+        base::IsWhiteSpaceOrLineTerminator(c) ? true_value : false_value;
     ft.CheckCall(expected_value, handle(Smi::FromInt(c), isolate));
   }
 }

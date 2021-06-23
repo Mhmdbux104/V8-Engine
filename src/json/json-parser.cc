@@ -4,6 +4,8 @@
 
 #include "src/json/json-parser.h"
 
+#include "src/base/char-predicates-inl.h"
+#include "src/base/macros.h"
 #include "src/base/strings.h"
 #include "src/common/message-template.h"
 #include "src/debug/debug.h"
@@ -14,7 +16,6 @@
 #include "src/objects/map-updater.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
 
 namespace v8 {
@@ -26,7 +27,7 @@ constexpr JsonToken GetOneCharJsonToken(uint8_t c) {
   // clang-format off
   return
      c == '"' ? JsonToken::STRING :
-     IsDecimalDigit(c) ?  JsonToken::NUMBER :
+     base::IsDecimalDigit(c) ?  JsonToken::NUMBER :
      c == '-' ? JsonToken::NUMBER :
      c == '[' ? JsonToken::LBRACK :
      c == '{' ? JsonToken::LBRACE :
@@ -101,7 +102,7 @@ constexpr uint8_t GetJsonScanFlags(uint8_t c) {
          NumberPartField::encode(c == '.' ||
                                  c == 'e' ||
                                  c == 'E' ||
-                                 IsDecimalDigit(c) ||
+                                 base::IsDecimalDigit(c) ||
                                  c == '-' ||
                                  c == '+');
   // clang-format on
@@ -350,7 +351,7 @@ JsonString JsonParser<Char>::ScanJsonPropertyKey(JsonContinuation* cont) {
     const Char* start = cursor_;
     base::uc32 first = CurrentCharacter();
     if (first == '\\' && NextCharacter() == 'u') first = ScanUnicodeCharacter();
-    if (IsDecimalDigit(first)) {
+    if (base::IsDecimalDigit(first)) {
       if (first == '0') {
         if (NextCharacter() == '"') {
           advance();
@@ -879,8 +880,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
 
 template <typename Char>
 void JsonParser<Char>::AdvanceToNonDecimal() {
-  cursor_ =
-      std::find_if(cursor_, end_, [](Char c) { return !IsDecimalDigit(c); });
+  cursor_ = std::find_if(cursor_, end_,
+                         [](Char c) { return !base::IsDecimalDigit(c); });
 }
 
 template <typename Char>
@@ -905,7 +906,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       if (base::IsInRange(c, 0,
                           static_cast<int32_t>(unibrow::Latin1::kMaxChar)) &&
           IsNumberPart(character_json_scan_flags[c])) {
-        if (V8_UNLIKELY(IsDecimalDigit(c))) {
+        if (V8_UNLIKELY(base::IsDecimalDigit(c))) {
           AllowGarbageCollection allow_before_exception;
           ReportUnexpectedToken(JsonToken::NUMBER);
           return handle(Smi::FromInt(0), isolate_);
@@ -932,7 +933,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
         // Smi.
         int32_t i = 0;
         for (; smi_start != cursor_; smi_start++) {
-          DCHECK(IsDecimalDigit(*smi_start));
+          DCHECK(base::IsDecimalDigit(*smi_start));
           i = (i * 10) + ((*smi_start) - '0');
         }
         // TODO(verwaest): Cache?
@@ -942,7 +943,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
 
     if (CurrentCharacter() == '.') {
       base::uc32 c = NextCharacter();
-      if (!IsDecimalDigit(c)) {
+      if (!base::IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
         ReportUnexpectedCharacter(c);
         return handle(Smi::FromInt(0), isolate_);
@@ -950,10 +951,10 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
       AdvanceToNonDecimal();
     }
 
-    if (AsciiAlphaToLower(CurrentCharacter()) == 'e') {
+    if (base::AsciiAlphaToLower(CurrentCharacter()) == 'e') {
       base::uc32 c = NextCharacter();
       if (c == '-' || c == '+') c = NextCharacter();
-      if (!IsDecimalDigit(c)) {
+      if (!base::IsDecimalDigit(c)) {
         AllowGarbageCollection allow_before_exception;
         ReportUnexpectedCharacter(c);
         return handle(Smi::FromInt(0), isolate_);

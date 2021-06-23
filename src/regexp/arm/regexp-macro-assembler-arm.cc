@@ -6,6 +6,7 @@
 
 #include "src/regexp/arm/regexp-macro-assembler-arm.h"
 
+#include "src/base/unicode.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/heap/factory.h"
@@ -14,7 +15,6 @@
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/snapshot/embedded/embedded-data.h"
-#include "src/strings/unicode.h"
 
 namespace v8 {
 namespace internal {

@@ -32,7 +32,9 @@
 #include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/ast/ast.h"
+#include "src/base/char-predicates-inl.h"
 #include "src/base/strings.h"
+#include "src/base/unicode-inl.h"
 #include "src/codegen/assembler-arch.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/init/v8.h"
@@ -45,9 +47,7 @@
 #include "src/regexp/regexp-macro-assembler-arch.h"
 #include "src/regexp/regexp-parser.h"
 #include "src/regexp/regexp.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-stream.h"
-#include "src/strings/unicode-inl.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-list-inl.h"
 #include "test/cctest/cctest.h"
@@ -494,14 +494,14 @@ static bool NotDigit(base::uc32 c) { return !IsDigit(c); }
 static bool IsWhiteSpaceOrLineTerminator(base::uc32 c) {
   // According to ECMA 5.1, 15.10.2.12 the CharacterClassEscape \s includes
   // WhiteSpace (7.2) and LineTerminator (7.3) values.
-  return v8::internal::IsWhiteSpaceOrLineTerminator(c);
+  return base::IsWhiteSpaceOrLineTerminator(c);
 }
 
 static bool NotWhiteSpaceNorLineTermiantor(base::uc32 c) {
   return !IsWhiteSpaceOrLineTerminator(c);
 }
 
-static bool NotWord(base::uc32 c) { return !IsRegExpWord(c); }
+static bool NotWord(base::uc32 c) { return !base::IsRegExpWord(c); }
 
 static bool NotLineTerminator(base::uc32 c) {
   return !unibrow::IsLineTerminator(c);
@@ -528,7 +528,7 @@ TEST(CharacterClassEscapes) {
   TestCharacterClassEscapes('D', NotDigit);
   TestCharacterClassEscapes('s', IsWhiteSpaceOrLineTerminator);
   TestCharacterClassEscapes('S', NotWhiteSpaceNorLineTermiantor);
-  TestCharacterClassEscapes('w', IsRegExpWord);
+  TestCharacterClassEscapes('w', base::IsRegExpWord);
   TestCharacterClassEscapes('W', NotWord);
 }
 

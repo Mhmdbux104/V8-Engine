@@ -3087,8 +3087,6 @@ v8_header_set("v8_internal_headers") {
     "src/snapshot/snapshot.h",
     "src/snapshot/startup-deserializer.h",
     "src/snapshot/startup-serializer.h",
-    "src/strings/char-predicates-inl.h",
-    "src/strings/char-predicates.h",
     "src/strings/string-builder-inl.h",
     "src/strings/string-case.h",
     "src/strings/string-hasher-inl.h",
@@ -3096,14 +3094,11 @@ v8_header_set("v8_internal_headers") {
     "src/strings/string-search.h",
     "src/strings/string-stream.h",
     "src/strings/unicode-decoder.h",
-    "src/strings/unicode-inl.h",
-    "src/strings/unicode.h",
     "src/strings/uri.h",
     "src/tasks/cancelable-task.h",
     "src/tasks/operations-barrier.h",
     "src/tasks/task-utils.h",
     "src/third_party/siphash/halfsiphash.h",
-    "src/third_party/utf8-decoder/utf8-decoder.h",
     "src/torque/runtime-macro-shims.h",
     "src/tracing/trace-event.h",
     "src/tracing/traced-value.h",
@@ -4054,12 +4049,10 @@ v8_source_set("v8_base_without_compiler") {
     "src/snapshot/snapshot.cc",
     "src/snapshot/startup-deserializer.cc",
     "src/snapshot/startup-serializer.cc",
-    "src/strings/char-predicates.cc",
     "src/strings/string-builder.cc",
     "src/strings/string-case.cc",
     "src/strings/string-stream.cc",
     "src/strings/unicode-decoder.cc",
-    "src/strings/unicode.cc",
     "src/strings/uri.cc",
     "src/tasks/cancelable-task.cc",
     "src/tasks/operations-barrier.cc",
@@ -4420,6 +4413,7 @@ v8_source_set("v8_base_without_compiler") {
     }
   } else {
     sources -= [
+      "src/base/char-predicates.cc",
       "src/builtins/builtins-intl.cc",
       "src/objects/intl-objects.cc",
       "src/objects/js-break-iterator.cc",
@@ -4435,7 +4429,6 @@ v8_source_set("v8_base_without_compiler") {
       "src/objects/js-segmenter.cc",
       "src/objects/js-segments.cc",
       "src/runtime/runtime-intl.cc",
-      "src/strings/char-predicates.cc",
     ]
   }
 
@@ -4626,6 +4619,9 @@ v8_component("v8_libbase") {
     "src/base/bounded-page-allocator.h",
     "src/base/bounds.h",
     "src/base/build_config.h",
+    "src/base/char-predicates-inl.h",
+    "src/base/char-predicates.cc",
+    "src/base/char-predicates.h",
     "src/base/compiler-specific.h",
     "src/base/cpu.cc",
     "src/base/cpu.h",
@@ -4705,19 +4701,26 @@ v8_component("v8_libbase") {
     "src/base/template-utils.h",
     "src/base/timezone-cache.h",
     "src/base/type-traits.h",
+    "src/base/unicode-inl.h",
+    "src/base/unicode.cc",
+    "src/base/unicode.h",
     "src/base/utils/random-number-generator.cc",
     "src/base/utils/random-number-generator.h",
     "src/base/vector.h",
     "src/base/vlq-base64.cc",
     "src/base/vlq-base64.h",
     "src/base/vlq.h",
+    "src/third_party/utf8-decoder/utf8-decoder.h",
   ]
 
   configs = [ ":internal_config_base" ]
 
   public_configs = [ ":libbase_config" ]
 
-  deps = [ ":v8_config_headers" ]
+  deps = [
+    ":v8_config_headers",
+    ":v8_maybe_icu",
+  ]
 
   data = []
 
