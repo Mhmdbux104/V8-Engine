@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdd54ab_876fdaad",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3479,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-23T14:53:51Z",
+      "side": 0,
+      "message": "Drive-by here and below: Remove space in \" ::\".",
+      "revId": "70dd5f89e367c6c8e27ea528935cbeed950bd7d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
