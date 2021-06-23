@@ -39,6 +39,30 @@
       },
       "revId": "ee30b29bfeab1958fea892cdcab5e6d2f7b3bb69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e083266_cc41088f",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-23T14:51:03Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem necessary to me right now, but also doesn\u0027t seem like it hurts... Might be helpful for debugging?",
+      "parentUuid": "532973f2_cb519a28",
+      "range": {
+        "startLine": 568,
+        "startChar": 1,
+        "endLine": 570,
+        "endChar": 43
+      },
+      "revId": "ee30b29bfeab1958fea892cdcab5e6d2f7b3bb69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
