@@ -2331,6 +2331,10 @@ int JSObject::GetHeaderSize(InstanceType type,
       return WasmExceptionObject::kHeaderSize;
 #endif  // V8_ENABLE_WEBASSEMBLY
     default: {
+      // Special type check for API Objects because they are in a large variable
+      // instance type range.
+      if (InstanceTypeChecker::IsJSApiObject(type))
+        return JSObject::kHeaderSize;
       std::stringstream ss;
       ss << type;
       FATAL("unexpected instance type: %s\n", ss.str().c_str());
