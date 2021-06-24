@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a161887e_0938eef2",
+        "filename": "src/compiler/js-inlining-heuristic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-24T08:28:44Z",
+      "side": 1,
+      "message": "These shouldn\u0027t change at runtime so I think they should be safe to read on a background thread (and in any case they were being accessed already at the same point in compilation in js-inlining-heusristic.cc when the pipeline was running(.",
+      "parentUuid": "4f888548_b637dbe2",
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c55de601_ebcd80e2",
@@ -100,6 +118,30 @@
       "writtenOn": "2021-06-23T13:56:06Z",
       "side": 1,
       "message": "Only for turboprop?",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "fd22c3fe07444ab10977cc9efba960a5f2c0902a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f527d83c_c3e53517",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-06-24T08:28:44Z",
+      "side": 1,
+      "message": "The test is only useful for turboprop with dynamic maps, so I\u0027ll just skip unconditionally for now (should be a temporary issue).",
+      "parentUuid": "c55de601_ebcd80e2",
       "range": {
         "startLine": 181,
         "startChar": 0,
