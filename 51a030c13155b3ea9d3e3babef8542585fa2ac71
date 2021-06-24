@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a10d4a4_6badd1c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-06-24T08:52:31Z",
+      "side": 1,
+      "message": "Thanks Georg for reviewing this CL！This change is revised based on the comments in patchset 2. PTAL, thanks!",
+      "revId": "51a030c13155b3ea9d3e3babef8542585fa2ac71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
