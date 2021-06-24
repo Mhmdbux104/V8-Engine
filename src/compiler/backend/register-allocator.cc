@@ -4628,6 +4628,12 @@ void ReferenceMapPopulator::PopulateReferenceMaps() {
   const ReferenceMapDeque* reference_maps = data()->code()->reference_maps();
   ReferenceMapDeque::const_iterator first_it = reference_maps->begin();
   const size_t live_ranges_size = data()->live_ranges().size();
+  std::sort(data()->live_ranges().begin(), data()->live_ranges().end(),
+            [](TopLevelLiveRange* a, TopLevelLiveRange* b) {
+              if (!a || a->IsEmpty()) return false;
+              if (!b || b->IsEmpty()) return true;
+              return a->Start() < b->Start();
+            });
   for (TopLevelLiveRange* range : data()->live_ranges()) {
     CHECK_EQ(live_ranges_size,
              data()->live_ranges().size());  // TODO(neis): crbug.com/831822
