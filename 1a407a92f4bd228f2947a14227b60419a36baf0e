@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "1a407a92f4bd228f2947a14227b60419a36baf0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44b743f_66d5cb6c",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 2267,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-24T15:37:46Z",
+      "side": 1,
+      "message": "just noticed this: missing \":\"?",
+      "range": {
+        "startLine": 2267,
+        "startChar": 8,
+        "endLine": 2267,
+        "endChar": 18
+      },
+      "revId": "1a407a92f4bd228f2947a14227b60419a36baf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
