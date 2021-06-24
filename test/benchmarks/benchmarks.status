@@ -111,4 +111,9 @@
   '*': [SKIP],  # only relevant for mjsunit tests.
 }],
 
+['tsan', {
+  # Slow tests.
+  'kraken/audio-beat-detection': [SLOW],
+}],  # 'tsan'
+
 ]
