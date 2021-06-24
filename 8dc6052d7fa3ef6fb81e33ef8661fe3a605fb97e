@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e0fe7c_12ecbdfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-06-24T18:16:28Z",
+      "side": 1,
+      "message": "Hi Michael,\n\nCould you please take a look at this CL, thank you.",
+      "revId": "8dc6052d7fa3ef6fb81e33ef8661fe3a605fb97e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
