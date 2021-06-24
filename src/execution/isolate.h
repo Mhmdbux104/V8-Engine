@@ -18,6 +18,7 @@
 #include "include/v8.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
+#include "src/base/unicode.h"
 #include "src/builtins/builtins.h"
 #include "src/common/globals.h"
 #include "src/debug/interface-types.h"
@@ -37,7 +38,6 @@
 #include "src/objects/contexts.h"
 #include "src/objects/debug-objects.h"
 #include "src/runtime/runtime.h"
-#include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
 
 #ifdef V8_INTL_SUPPORT

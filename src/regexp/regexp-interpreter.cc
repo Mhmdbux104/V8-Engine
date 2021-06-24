@@ -9,6 +9,7 @@
 #include "src/ast/ast.h"
 #include "src/base/small-vector.h"
 #include "src/base/strings.h"
+#include "src/base/unicode.h"
 #include "src/logging/counters.h"
 #include "src/objects/js-regexp-inl.h"
 #include "src/objects/objects-inl.h"
@@ -16,7 +17,6 @@
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp-stack.h"  // For kMaximumStackSize.
 #include "src/regexp/regexp.h"
-#include "src/strings/unicode.h"
 #include "src/utils/utils.h"
 
 #ifdef V8_INTL_SUPPORT

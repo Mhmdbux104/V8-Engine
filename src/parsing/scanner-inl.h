@@ -5,10 +5,10 @@
 #ifndef V8_PARSING_SCANNER_INL_H_
 #define V8_PARSING_SCANNER_INL_H_
 
+#include "src/base/char-predicates-inl.h"
+#include "src/base/macros.h"
 #include "src/parsing/keywords-gen.h"
 #include "src/parsing/scanner.h"
-#include "src/strings/char-predicates-inl.h"
-#include "src/utils/utils.h"
 
 namespace v8 {
 namespace internal {
@@ -163,9 +163,9 @@ constexpr Token::Value GetOneCharToken(char c) {
       c == '\f' ? Token::WHITESPACE :
       c == '\r' ? Token::WHITESPACE :
       c == '\n' ? Token::WHITESPACE :
-      // IsDecimalDigit must be tested before IsAsciiIdentifier
-      IsDecimalDigit(c) ? Token::NUMBER :
-      IsAsciiIdentifier(c) ? Token::IDENTIFIER :
+      // base::IsDecimalDigit must be tested before base::IsAsciiIdentifier
+      base::IsDecimalDigit(c) ? Token::NUMBER :
+      base::IsAsciiIdentifier(c) ? Token::IDENTIFIER :
       Token::ILLEGAL;
   // clang-format on
 }
@@ -200,7 +200,7 @@ constexpr uint8_t GetScanFlags(char c) {
       // Keywords are all lowercase and only contain letters.
       // Note that non-identifier characters do not set this flag, so
       // that it plays well with kTerminatesLiteral.
-      (IsAsciiIdentifier(c) && !CanBeKeywordCharacter(c)
+      (base::IsAsciiIdentifier(c) && !CanBeKeywordCharacter(c)
            ? static_cast<uint8_t>(ScanFlags::kCannotBeKeyword)
            : 0) |
       (IsKeywordStart(c)
@@ -209,7 +209,7 @@ constexpr uint8_t GetScanFlags(char c) {
       // Anything that isn't an identifier character will terminate the
       // literal, or at least terminates the literal fast path processing
       // (like an escape).
-      (!IsAsciiIdentifier(c)
+      (!base::IsAsciiIdentifier(c)
            ? static_cast<uint8_t>(ScanFlags::kTerminatesLiteral)
            : 0) |
       // Possible string termination characters.
@@ -257,7 +257,7 @@ inline bool CharCanBeKeyword(base::uc32 c) {
 }
 
 V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
-  DCHECK(IsIdentifierStart(c0_));
+  DCHECK(base::IsIdentifierStart(c0_));
   bool escaped = false;
   bool can_be_keyword = true;
 
@@ -306,8 +306,8 @@ V8_INLINE Token::Value Scanner::ScanIdentifierOrKeywordInner() {
       // Special case for escapes at the start of an identifier.
       escaped = true;
       base::uc32 c = ScanIdentifierUnicodeEscape();
-      DCHECK(!IsIdentifierStart(Invalid()));
-      if (c == '\\' || !IsIdentifierStart(c)) {
+      DCHECK(!base::IsIdentifierStart(Invalid()));
+      if (c == '\\' || !base::IsIdentifierStart(c)) {
         return Token::ILLEGAL;
       }
       AddLiteralChar(c);
@@ -322,10 +322,10 @@ V8_INLINE Token::Value Scanner::SkipWhiteSpace() {
   int start_position = source_pos();
 
   // We won't skip behind the end of input.
-  DCHECK(!IsWhiteSpaceOrLineTerminator(kEndOfInput));
+  DCHECK(!base::IsWhiteSpaceOrLineTerminator(kEndOfInput));
 
   // Advance as long as character is a WhiteSpace or LineTerminator.
-  while (IsWhiteSpaceOrLineTerminator(c0_)) {
+  while (base::IsWhiteSpaceOrLineTerminator(c0_)) {
     if (!next().after_line_terminator && unibrow::IsLineTerminator(c0_)) {
       next().after_line_terminator = true;
     }
@@ -369,7 +369,7 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
           Advance();
           if (c0_ == '.') {
             Advance();
-            if (!IsDecimalDigit(c0_)) return Token::QUESTION_PERIOD;
+            if (!base::IsDecimalDigit(c0_)) return Token::QUESTION_PERIOD;
             PushBack('.');
           } else if (c0_ == '?') {
             return Select('=', Token::ASSIGN_NULLISH, Token::NULLISH);
@@ -492,7 +492,7 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
         case Token::PERIOD:
           // . Number
           Advance();
-          if (IsDecimalDigit(c0_)) return ScanNumber(true);
+          if (base::IsDecimalDigit(c0_)) return ScanNumber(true);
           if (c0_ == '.') {
             if (Peek() == '.') {
               Advance();
@@ -528,8 +528,8 @@ V8_INLINE Token::Value Scanner::ScanSingleToken() {
       }
     }
 
-    if (IsIdentifierStart(c0_) ||
-        (CombineSurrogatePair() && IsIdentifierStart(c0_))) {
+    if (base::IsIdentifierStart(c0_) ||
+        (CombineSurrogatePair() && base::IsIdentifierStart(c0_))) {
       return ScanIdentifierOrKeyword();
     }
     if (c0_ == kEndOfInput) {

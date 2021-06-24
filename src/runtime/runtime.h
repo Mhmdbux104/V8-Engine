@@ -10,10 +10,10 @@
 #include "include/v8.h"
 #include "src/base/bit-field.h"
 #include "src/base/platform/time.h"
+#include "src/base/unicode.h"
 #include "src/common/globals.h"
 #include "src/handles/handles.h"
 #include "src/objects/elements-kind.h"
-#include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
 #include "src/zone/zone.h"
 

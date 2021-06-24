@@ -10,10 +10,10 @@
 // Comment inserted to prevent header reordering.
 #include <type_traits>
 
+#include "src/base/char-predicates-inl.h"
 #include "src/objects/name-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/string.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/utils/utils-inl.h"
 
 namespace v8 {
@@ -56,7 +56,7 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw, int length,
   DCHECK_LE(0, length);
   DCHECK_IMPLIES(0 < length, chars != nullptr);
   if (length >= 1) {
-    if (IsDecimalDigit(chars[0]) && (length == 1 || chars[0] != '0')) {
+    if (base::IsDecimalDigit(chars[0]) && (length == 1 || chars[0] != '0')) {
       if (length <= String::kMaxArrayIndexSize) {
         // Possible array index; try to compute the array index hash.
         uint32_t index = chars[0] - '0';

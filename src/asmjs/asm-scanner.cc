@@ -6,10 +6,10 @@
 
 #include <cinttypes>
 
+#include "src/base/char-predicates-inl.h"
 #include "src/flags/flags.h"
 #include "src/numbers/conversions.h"
 #include "src/parsing/scanner.h"
-#include "src/strings/char-predicates-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -141,7 +141,7 @@ void AsmJsScanner::Next() {
         return;
 
       default:
-        if (IsIdentifierStart(ch)) {
+        if (base::IsIdentifierStart(ch)) {
           ConsumeIdentifier(ch);
         } else if (IsNumberStart(ch)) {
           ConsumeNumber(ch);
@@ -226,7 +226,7 @@ void AsmJsScanner::Seek(size_t pos) {
 void AsmJsScanner::ConsumeIdentifier(base::uc32 ch) {
   // Consume characters while still part of the identifier.
   identifier_string_.clear();
-  while (IsIdentifierPart(ch)) {
+  while (base::IsIdentifierPart(ch)) {
     identifier_string_ += ch;
     ch = stream_->Advance();
   }
@@ -424,16 +424,16 @@ void AsmJsScanner::ConsumeCompareOrShift(base::uc32 ch) {
 }
 
 bool AsmJsScanner::IsIdentifierStart(base::uc32 ch) {
-  return base::IsInRange(AsciiAlphaToLower(ch), 'a', 'z') || ch == '_' ||
+  return base::IsInRange(base::AsciiAlphaToLower(ch), 'a', 'z') || ch == '_' ||
          ch == '$';
 }
 
 bool AsmJsScanner::IsIdentifierPart(base::uc32 ch) {
-  return IsAsciiIdentifier(ch);
+  return base::IsAsciiIdentifier(ch);
 }
 
 bool AsmJsScanner::IsNumberStart(base::uc32 ch) {
-  return ch == '.' || IsDecimalDigit(ch);
+  return ch == '.' || base::IsDecimalDigit(ch);
 }
 
 }  // namespace internal
