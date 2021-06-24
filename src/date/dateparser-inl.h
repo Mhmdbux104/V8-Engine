@@ -5,9 +5,9 @@
 #ifndef V8_DATE_DATEPARSER_INL_H_
 #define V8_DATE_DATEPARSER_INL_H_
 
+#include "src/base/char-predicates-inl.h"
 #include "src/date/dateparser.h"
 #include "src/execution/isolate.h"
-#include "src/strings/char-predicates-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -212,7 +212,7 @@ DateParser::DateToken DateParser::DateStringTokenizer<CharType>::Scan() {
 
 template <typename Char>
 bool DateParser::InputReader<Char>::SkipWhiteSpace() {
-  if (IsWhiteSpaceOrLineTerminator(ch_)) {
+  if (base::IsWhiteSpaceOrLineTerminator(ch_)) {
     Next();
     return true;
   }

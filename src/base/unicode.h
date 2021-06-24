@@ -2,12 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_STRINGS_UNICODE_H_
-#define V8_STRINGS_UNICODE_H_
+#ifndef V8_BASE_UNICODE_H_
+#define V8_BASE_UNICODE_H_
 
 #include <sys/types.h>
+
 #include "src/base/bit-field.h"
-#include "src/common/globals.h"
 #include "src/third_party/utf8-decoder/utf8-decoder.h"
 /**
  * \file
@@ -256,4 +256,4 @@ struct V8_EXPORT_PRIVATE CanonicalizationRange {
 
 }  // namespace unibrow
 
-#endif  // V8_STRINGS_UNICODE_H_
+#endif  // V8_BASE_UNICODE_H_

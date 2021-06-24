@@ -227,13 +227,13 @@ Token::Value Scanner::SkipSourceURLComment() {
 void Scanner::TryToParseSourceURLComment() {
   // Magic comments are of the form: //[#@]\s<name>=\s*<value>\s*.* and this
   // function will just return if it cannot parse a magic comment.
-  DCHECK(!IsWhiteSpaceOrLineTerminator(kEndOfInput));
-  if (!IsWhiteSpace(c0_)) return;
+  DCHECK(!base::IsWhiteSpaceOrLineTerminator(kEndOfInput));
+  if (!base::IsWhiteSpace(c0_)) return;
   Advance();
   LiteralBuffer name;
   name.Start();
 
-  while (c0_ != kEndOfInput && !IsWhiteSpaceOrLineTerminator(c0_) &&
+  while (c0_ != kEndOfInput && !base::IsWhiteSpaceOrLineTerminator(c0_) &&
          c0_ != '=') {
     name.AddChar(c0_);
     Advance();
@@ -252,11 +252,11 @@ void Scanner::TryToParseSourceURLComment() {
     return;
   value->Start();
   Advance();
-  while (IsWhiteSpace(c0_)) {
+  while (base::IsWhiteSpace(c0_)) {
     Advance();
   }
   while (c0_ != kEndOfInput && !unibrow::IsLineTerminator(c0_)) {
-    if (IsWhiteSpace(c0_)) {
+    if (base::IsWhiteSpace(c0_)) {
       break;
     }
     value->AddChar(c0_);
@@ -264,7 +264,7 @@ void Scanner::TryToParseSourceURLComment() {
   }
   // Allow whitespace at the end.
   while (c0_ != kEndOfInput && !unibrow::IsLineTerminator(c0_)) {
-    if (!IsWhiteSpace(c0_)) {
+    if (!base::IsWhiteSpace(c0_)) {
       value->Start();
       break;
     }
@@ -378,7 +378,7 @@ bool Scanner::ScanEscape() {
   DCHECK(!unibrow::IsLineTerminator(kEndOfInput));
   if (!capture_raw && unibrow::IsLineTerminator(c)) {
     // Allow escaped CR+LF newlines in multiline string literals.
-    if (IsCarriageReturn(c) && IsLineFeed(c0_)) Advance();
+    if (base::IsCarriageReturn(c) && base::IsLineFeed(c0_)) Advance();
     return true;
   }
 
@@ -444,7 +444,7 @@ base::uc32 Scanner::ScanOctalEscape(base::uc32 c, int length) {
   // can be reported later (in strict mode).
   // We don't report the error immediately, because the octal escape can
   // occur before the "use strict" directive.
-  if (c != '0' || i > 0 || IsNonOctalDecimalDigit(c0_)) {
+  if (c != '0' || i > 0 || base::IsNonOctalDecimalDigit(c0_)) {
     octal_pos_ = Location(source_pos() - i - 1, source_pos() - 1);
     octal_message_ = capture_raw ? MessageTemplate::kTemplateOctalLiteral
                                  : MessageTemplate::kStrictOctalEscape;
@@ -496,8 +496,8 @@ Token::Value Scanner::ScanString() {
 Token::Value Scanner::ScanPrivateName() {
   next().literal_chars.Start();
   DCHECK_EQ(c0_, '#');
-  DCHECK(!IsIdentifierStart(kEndOfInput));
-  if (!IsIdentifierStart(Peek())) {
+  DCHECK(!base::IsIdentifierStart(kEndOfInput));
+  if (!base::IsIdentifierStart(Peek())) {
     ReportScannerError(source_pos(),
                        MessageTemplate::kInvalidOrUnexpectedToken);
     return Token::ILLEGAL;
@@ -644,9 +644,9 @@ bool Scanner::ScanDigitsWithNumericSeparators(bool (*predicate)(base::uc32 ch),
 
 bool Scanner::ScanDecimalDigits(bool allow_numeric_separator) {
   if (allow_numeric_separator) {
-    return ScanDigitsWithNumericSeparators(&IsDecimalDigit, false);
+    return ScanDigitsWithNumericSeparators(&base::IsDecimalDigit, false);
   }
-  while (IsDecimalDigit(c0_)) {
+  while (base::IsDecimalDigit(c0_)) {
     AddLiteralCharAdvance();
   }
   if (c0_ == '_') {
@@ -659,7 +659,7 @@ bool Scanner::ScanDecimalDigits(bool allow_numeric_separator) {
 
 bool Scanner::ScanDecimalAsSmiWithNumericSeparators(uint64_t* value) {
   bool separator_seen = false;
-  while (IsDecimalDigit(c0_) || c0_ == '_') {
+  while (base::IsDecimalDigit(c0_) || c0_ == '_') {
     if (c0_ == '_') {
       Advance();
       if (c0_ == '_') {
@@ -691,7 +691,7 @@ bool Scanner::ScanDecimalAsSmi(uint64_t* value, bool allow_numeric_separator) {
     return ScanDecimalAsSmiWithNumericSeparators(value);
   }
 
-  while (IsDecimalDigit(c0_)) {
+  while (base::IsDecimalDigit(c0_)) {
     *value = 10 * *value + (c0_ - '0');
     base::uc32 first_char = c0_;
     Advance();
@@ -701,11 +701,11 @@ bool Scanner::ScanDecimalAsSmi(uint64_t* value, bool allow_numeric_separator) {
 }
 
 bool Scanner::ScanBinaryDigits() {
-  return ScanDigitsWithNumericSeparators(&IsBinaryDigit, true);
+  return ScanDigitsWithNumericSeparators(&base::IsBinaryDigit, true);
 }
 
 bool Scanner::ScanOctalDigits() {
-  return ScanDigitsWithNumericSeparators(&IsOctalDigit, true);
+  return ScanDigitsWithNumericSeparators(&base::IsOctalDigit, true);
 }
 
 bool Scanner::ScanImplicitOctalDigits(int start_pos,
@@ -714,11 +714,11 @@ bool Scanner::ScanImplicitOctalDigits(int start_pos,
 
   while (true) {
     // (possible) octal number
-    if (IsNonOctalDecimalDigit(c0_)) {
+    if (base::IsNonOctalDecimalDigit(c0_)) {
       *kind = DECIMAL_WITH_LEADING_ZERO;
       return true;
     }
-    if (!IsOctalDigit(c0_)) {
+    if (!base::IsOctalDigit(c0_)) {
       // Octal literal finished.
       octal_pos_ = Location(start_pos, source_pos());
       octal_message_ = MessageTemplate::kStrictOctalLiteral;
@@ -729,18 +729,19 @@ bool Scanner::ScanImplicitOctalDigits(int start_pos,
 }
 
 bool Scanner::ScanHexDigits() {
-  return ScanDigitsWithNumericSeparators(&IsHexDigit, true);
+  return ScanDigitsWithNumericSeparators(&base::IsHexDigit, true);
 }
 
 bool Scanner::ScanSignedInteger() {
   if (c0_ == '+' || c0_ == '-') AddLiteralCharAdvance();
   // we must have at least one decimal digit after 'e'/'E'
-  if (!IsDecimalDigit(c0_)) return false;
+  if (!base::IsDecimalDigit(c0_)) return false;
   return ScanDecimalDigits(true);
 }
 
 Token::Value Scanner::ScanNumber(bool seen_period) {
-  DCHECK(IsDecimalDigit(c0_));  // the first digit of the number or the fraction
+  DCHECK(base::IsDecimalDigit(
+      c0_));  // the first digit of the number or the fraction
 
   NumberKind kind = DECIMAL;
 
@@ -762,19 +763,19 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
 
       // either 0, 0exxx, 0Exxx, 0.xxx, a hex number, a binary number or
       // an octal number.
-      if (AsciiAlphaToLower(c0_) == 'x') {
+      if (base::AsciiAlphaToLower(c0_) == 'x') {
         AddLiteralCharAdvance();
         kind = HEX;
         if (!ScanHexDigits()) return Token::ILLEGAL;
-      } else if (AsciiAlphaToLower(c0_) == 'o') {
+      } else if (base::AsciiAlphaToLower(c0_) == 'o') {
         AddLiteralCharAdvance();
         kind = OCTAL;
         if (!ScanOctalDigits()) return Token::ILLEGAL;
-      } else if (AsciiAlphaToLower(c0_) == 'b') {
+      } else if (base::AsciiAlphaToLower(c0_) == 'b') {
         AddLiteralCharAdvance();
         kind = BINARY;
         if (!ScanBinaryDigits()) return Token::ILLEGAL;
-      } else if (IsOctalDigit(c0_)) {
+      } else if (base::IsOctalDigit(c0_)) {
         kind = IMPLICIT_OCTAL;
         if (!ScanImplicitOctalDigits(start_pos, &kind)) {
           return Token::ILLEGAL;
@@ -782,7 +783,7 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
         if (kind == DECIMAL_WITH_LEADING_ZERO) {
           at_start = false;
         }
-      } else if (IsNonOctalDecimalDigit(c0_)) {
+      } else if (base::IsNonOctalDecimalDigit(c0_)) {
         kind = DECIMAL_WITH_LEADING_ZERO;
       } else if (c0_ == '_') {
         ReportScannerError(Location(source_pos(), source_pos() + 1),
@@ -803,7 +804,8 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
         }
 
         if (next().literal_chars.one_byte_literal().length() <= 10 &&
-            value <= Smi::kMaxValue && c0_ != '.' && !IsIdentifierStart(c0_)) {
+            value <= Smi::kMaxValue && c0_ != '.' &&
+            !base::IsIdentifierStart(c0_)) {
           next().smi_value_ = static_cast<uint32_t>(value);
 
           if (kind == DECIMAL_WITH_LEADING_ZERO) {
@@ -843,7 +845,7 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
 
     is_bigint = true;
     Advance();
-  } else if (AsciiAlphaToLower(c0_) == 'e') {
+  } else if (base::AsciiAlphaToLower(c0_) == 'e') {
     // scan exponent, if any
     DCHECK(kind != HEX);  // 'e'/'E' must be scanned as part of the hex number
 
@@ -859,7 +861,7 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
   // not be an identifier start or a decimal digit; see ECMA-262
   // section 7.8.3, page 17 (note that we read only one decimal digit
   // if the value is 0).
-  if (IsDecimalDigit(c0_) || IsIdentifierStart(c0_)) {
+  if (base::IsDecimalDigit(c0_) || base::IsIdentifierStart(c0_)) {
     return Token::ILLEGAL;
   }
 
@@ -907,15 +909,15 @@ Token::Value Scanner::ScanIdentifierOrKeywordInnerSlow(bool escaped,
       base::uc32 c = ScanIdentifierUnicodeEscape();
       // Only allow legal identifier part characters.
       // TODO(verwaest): Make this true.
-      // DCHECK(!IsIdentifierPart('\'));
-      DCHECK(!IsIdentifierPart(Invalid()));
-      if (c == '\\' || !IsIdentifierPart(c)) {
+      // DCHECK(!base::IsIdentifierPart('\'));
+      DCHECK(!base::IsIdentifierPart(Invalid()));
+      if (c == '\\' || !base::IsIdentifierPart(c)) {
         return Token::ILLEGAL;
       }
       can_be_keyword = can_be_keyword && CharCanBeKeyword(c);
       AddLiteralChar(c);
-    } else if (IsIdentifierPart(c0_) ||
-               (CombineSurrogatePair() && IsIdentifierPart(c0_))) {
+    } else if (base::IsIdentifierPart(c0_) ||
+               (CombineSurrogatePair() && base::IsIdentifierPart(c0_))) {
       can_be_keyword = can_be_keyword && CharCanBeKeyword(c0_);
       AddLiteralCharAdvance();
     } else {
@@ -998,7 +1000,7 @@ Maybe<int> Scanner::ScanRegExpFlags() {
 
   // Scan regular expression flags.
   JSRegExp::Flags flags;
-  while (IsIdentifierPart(c0_)) {
+  while (base::IsIdentifierPart(c0_)) {
     base::Optional<JSRegExp::Flags> maybe_flag = JSRegExp::FlagFromChar(c0_);
     if (!maybe_flag.has_value()) return Nothing<int>();
     JSRegExp::Flags flag = *maybe_flag;

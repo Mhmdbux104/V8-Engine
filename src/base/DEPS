@@ -4,4 +4,5 @@ include_rules = [
   "+include/v8-platform.h",
   "-src",
   "+src/base",
+  "+src/third_party/utf8-decoder/utf8-decoder.h",
 ]

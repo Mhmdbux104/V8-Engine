@@ -6,13 +6,13 @@
 
 #include <vector>
 
+#include "src/base/char-predicates-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
 #include "src/objects/objects-inl.h"
 #include "src/regexp/property-sequences.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/utils/ostreams.h"
 #include "src/utils/utils.h"
 #include "src/zone/zone-list-inl.h"
@@ -796,7 +796,7 @@ bool RegExpParser::ParseBackReferenceIndex(int* index_out) {
   Advance(2);
   while (true) {
     base::uc32 c = current();
-    if (IsDecimalDigit(c)) {
+    if (base::IsDecimalDigit(c)) {
       value = 10 * value + (c - '0');
       if (value > JSRegExp::kMaxCaptures) {
         Reset(start);
@@ -851,7 +851,7 @@ const ZoneVector<base::uc16>* RegExpParser::ParseCaptureGroupName() {
     }
 
     if (at_start) {
-      if (!IsIdentifierStart(c)) {
+      if (!base::IsIdentifierStart(c)) {
         ReportError(RegExpError::kInvalidCaptureGroupName);
         return nullptr;
       }
@@ -860,7 +860,7 @@ const ZoneVector<base::uc16>* RegExpParser::ParseCaptureGroupName() {
     } else {
       if (c == '>') {
         break;
-      } else if (IsIdentifierPart(c)) {
+      } else if (base::IsIdentifierPart(c)) {
         push_code_unit(name, c);
       } else {
         ReportError(RegExpError::kInvalidCaptureGroupName);
@@ -1072,17 +1072,17 @@ bool RegExpParser::ParseIntervalQuantifier(int* min_out, int* max_out) {
   int start = position();
   Advance();
   int min = 0;
-  if (!IsDecimalDigit(current())) {
+  if (!base::IsDecimalDigit(current())) {
     Reset(start);
     return false;
   }
-  while (IsDecimalDigit(current())) {
+  while (base::IsDecimalDigit(current())) {
     int next = current() - '0';
     if (min > (RegExpTree::kInfinity - next) / 10) {
       // Overflow. Skip past remaining decimal digits and return -1.
       do {
         Advance();
-      } while (IsDecimalDigit(current()));
+      } while (base::IsDecimalDigit(current()));
       min = RegExpTree::kInfinity;
       break;
     }
@@ -1099,12 +1099,12 @@ bool RegExpParser::ParseIntervalQuantifier(int* min_out, int* max_out) {
       max = RegExpTree::kInfinity;
       Advance();
     } else {
-      while (IsDecimalDigit(current())) {
+      while (base::IsDecimalDigit(current())) {
         int next = current() - '0';
         if (max > (RegExpTree::kInfinity - next) / 10) {
           do {
             Advance();
-          } while (IsDecimalDigit(current()));
+          } while (base::IsDecimalDigit(current()));
           max = RegExpTree::kInfinity;
           break;
         }

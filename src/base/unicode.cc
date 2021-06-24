@@ -4,10 +4,12 @@
 //
 // This file was generated at 2014-10-08 15:25:47.940335
 
-#include "src/strings/unicode.h"
+#include "src/base/unicode.h"
+
 #include <stdio.h>
 #include <stdlib.h>
-#include "src/strings/unicode-inl.h"
+
+#include "src/base/unicode-inl.h"
 
 #ifdef V8_INTL_SUPPORT
 #include "unicode/uchar.h"

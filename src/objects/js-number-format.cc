@@ -287,7 +287,7 @@ int CurrencyDigits(const icu::UnicodeString& currency) {
 }
 
 bool IsAToZ(char ch) {
-  return base::IsInRange(AsciiAlphaToLower(ch), 'a', 'z');
+  return base::IsInRange(base::AsciiAlphaToLower(ch), 'a', 'z');
 }
 
 // ecma402/#sec-iswellformedcurrencycode
