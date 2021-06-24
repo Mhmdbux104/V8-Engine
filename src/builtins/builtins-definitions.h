@@ -528,6 +528,332 @@ namespace internal {
   CPP(DatePrototypeToJson)                                                     \
   CPP(DateUTC)                                                                 \
                                                                                \
+  /* Temporal */                                                               \
+  /* Temporal #sec-temporal.now.timezone */                                    \
+  CPP(TemporalNowTimeZone)                                                     \
+  /* Temporal #sec-temporal.now.instant */                                     \
+  CPP(TemporalNowInstant)                                                      \
+  /* Temporal #sec-temporal.now.plaindatetime */                               \
+  CPP(TemporalNowPlainDateTime)                                                \
+  /* Temporal #sec-temporal.now.plaindatetimeiso */                            \
+  CPP(TemporalNowPlainDateTimeISO)                                             \
+  /* Temporal #sec-temporal.now.zoneddatetime */                               \
+  CPP(TemporalNowZonedDateTime)                                                \
+  /* Temporal #sec-temporal.now.zoneddatetimeiso */                            \
+  CPP(TemporalNowZonedDateTimeISO)                                             \
+  /* Temporal #sec-temporal.now.plaindate */                                   \
+  CPP(TemporalNowPlainDate)                                                    \
+  /* Temporal #sec-temporal.now.plaindateiso */                                \
+  CPP(TemporalNowPlainDateISO)                                                 \
+  /* There are no Temporal.now.plainTime */                                    \
+  /* See https://github.com/tc39/proposal-temporal/issues/1540 */              \
+  /* Temporal #sec-temporal.now.plaintimeiso */                                \
+  CPP(TemporalNowPlainTimeISO)                                                 \
+                                                                               \
+  /* Temporal.PlaneDate */                                                     \
+  /* Temporal #sec-temporal.plaindate */                                       \
+  CPP(TemporalPlainDateConstructor)                                            \
+  /* Temporal #sec-temporal.plaindate.from */                                  \
+  CPP(TemporalPlainDateFrom)                                                   \
+  /* Temporal #sec-temporal.plaindate.compare */                               \
+  CPP(TemporalPlainDateCompare)                                                \
+  /* Temporal #sec-temporal.plaindate.prototype.tostring */                    \
+  CPP(TemporalPlainDatePrototypeToString)                                      \
+  /* Temporal #sec-temporal.plaindate.prototype.tolocalestring */              \
+  CPP(TemporalPlainDatePrototypeToLocaleString)                                \
+  /* Temporal #sec-temporal.plaindate.prototype.tojson */                      \
+  CPP(TemporalPlainDatePrototypeToJSON)                                        \
+  /* Temporal #sec-temporal.plaindate.prototype.valueof */                     \
+  CPP(TemporalPlainDatePrototypeValueOf)                                       \
+                                                                               \
+  /* Temporal.PlaneTime */                                                     \
+  /* Temporal #sec-temporal.plaintime */                                       \
+  CPP(TemporalPlainTimeConstructor)                                            \
+  /* Temporal #sec-temporal.plaintime.from */                                  \
+  CPP(TemporalPlainTimeFrom)                                                   \
+  /* Temporal #sec-temporal.plaintime.compare */                               \
+  CPP(TemporalPlainTimeCompare)                                                \
+  /* Temporal #sec-get-temporal.plaintime.prototype.calendar */                \
+  CPP(TemporalPlainTimePrototypeCalendar)                                      \
+  /* Temporal #sec-get-temporal.plaintime.prototype.hour */                    \
+  CPP(TemporalPlainTimePrototypeHour)                                          \
+  /* Temporal #sec-get-temporal.plaintime.prototype.minute */                  \
+  CPP(TemporalPlainTimePrototypeMinute)                                        \
+  /* Temporal #sec-get-temporal.plaintime.prototype.second */                  \
+  CPP(TemporalPlainTimePrototypeSecond)                                        \
+  /* Temporal #sec-get-temporal.plaintime.prototype.millisecond */             \
+  CPP(TemporalPlainTimePrototypeMillisecond)                                   \
+  /* Temporal #sec-get-temporal.plaintime.prototype.microsecond */             \
+  CPP(TemporalPlainTimePrototypeMicrosecond)                                   \
+  /* Temporal #sec-get-temporal.plaintime.prototype.nanoseond */               \
+  CPP(TemporalPlainTimePrototypeNanosecond)                                    \
+  /* Temporal #sec-temporal.plaintime.prototype.add */                         \
+  CPP(TemporalPlainTimePrototypeAdd)                                           \
+  /* Temporal #sec-temporal.plaintime.prototype.subtract */                    \
+  CPP(TemporalPlainTimePrototypeSubtract)                                      \
+  /* Temporal #sec-temporal.plaintime.prototype.with */                        \
+  CPP(TemporalPlainTimePrototypeWith)                                          \
+  /* Temporal #sec-temporal.plaintime.prototype.until */                       \
+  CPP(TemporalPlainTimePrototypeUntil)                                         \
+  /* Temporal #sec-temporal.plaintime.prototype.since */                       \
+  CPP(TemporalPlainTimePrototypeSince)                                         \
+  /* Temporal #sec-temporal.plaintime.prototype.round */                       \
+  CPP(TemporalPlainTimePrototypeRound)                                         \
+  /* Temporal #sec-temporal.plaintime.prototype.equals */                      \
+  CPP(TemporalPlainTimePrototypeEquals)                                        \
+  /* Temporal #sec-temporal.plaintime.prototype.toplaindatetime */             \
+  CPP(TemporalPlainTimePrototypeToPlainDateTime)                               \
+  /* Temporal #sec-temporal.plaintime.prototype.tozoneddatetime */             \
+  CPP(TemporalPlainTimePrototypeToZonedDateTime)                               \
+  /* Temporal #sec-temporal.plaintime.prototype.getisofields */                \
+  CPP(TemporalPlainTimePrototypeGetISOFields)                                  \
+  /* Temporal #sec-temporal.plaintime.prototype.tostring */                    \
+  CPP(TemporalPlainTimePrototypeToString)                                      \
+  /* Temporal #sec-temporal.plaintime.prototype.tolocalestring */              \
+  CPP(TemporalPlainTimePrototypeToLocaleString)                                \
+  /* Temporal #sec-temporal.plaindtimeprototype.tojson */                      \
+  CPP(TemporalPlainTimePrototypeToJSON)                                        \
+  /* Temporal #sec-temporal.plaintime.prototype.valueof */                     \
+  CPP(TemporalPlainTimePrototypeValueOf)                                       \
+                                                                               \
+  /* Temporal.PlaneDateTime */                                                 \
+  /* Temporal #sec-temporal.plaindatetime */                                   \
+  CPP(TemporalPlainDateTimeConstructor)                                        \
+  /* Temporal #sec-temporal.plaindatetime.from */                              \
+  CPP(TemporalPlainDateTimeFrom)                                               \
+  /* Temporal #sec-temporal.plaindatetime.compare */                           \
+  CPP(TemporalPlainDateTimeCompare)                                            \
+  /* Temporal #sec-temporal.plaindatetime.prototype.tostring */                \
+  CPP(TemporalPlainDateTimePrototypeToString)                                  \
+  /* Temporal #sec-temporal.plaindatetime.prototype.tolocalestring */          \
+  CPP(TemporalPlainDateTimePrototypeToLocaleString)                            \
+  /* Temporal #sec-temporal.plainddatetimeprototype.tojson */                  \
+  CPP(TemporalPlainDateTimePrototypeToJSON)                                    \
+  /* Temporal #sec-temporal.plaindatetime.prototype.valueof */                 \
+  CPP(TemporalPlainDateTimePrototypeValueOf)                                   \
+                                                                               \
+  /* Temporal.ZonedDateTime */                                                 \
+  /* Temporal #sec-temporal.zoneddatetime */                                   \
+  CPP(TemporalZonedDateTimeConstructor)                                        \
+  /* Temporal #sec-temporal.zoneddatetime.from */                              \
+  CPP(TemporalZonedDateTimeFrom)                                               \
+  /* Temporal #sec-temporal.zoneddatetime.compare */                           \
+  CPP(TemporalZonedDateTimeCompare)                                            \
+  /* Temporal #sec-temporal.zoneddatetime.prototype.tostring */                \
+  CPP(TemporalZonedDateTimePrototypeToString)                                  \
+  /* Temporal #sec-temporal.zoneddatetime.prototype.tolocalestring */          \
+  CPP(TemporalZonedDateTimePrototypeToLocaleString)                            \
+  /* Temporal #sec-temporal.zonedddatetimeprototype.tojson */                  \
+  CPP(TemporalZonedDateTimePrototypeToJSON)                                    \
+  /* Temporal #sec-temporal.zoneddatetime.prototype.valueof */                 \
+  CPP(TemporalZonedDateTimePrototypeValueOf)                                   \
+                                                                               \
+  /* Temporal.Duration */                                                      \
+  /* Temporal #sec-temporal.duration */                                        \
+  CPP(TemporalDurationConstructor)                                             \
+  /* Temporal #sec-temporal.duration.from */                                   \
+  CPP(TemporalDurationFrom)                                                    \
+  /* Temporal #sec-temporal.duration.compare */                                \
+  CPP(TemporalDurationCompare)                                                 \
+  /* Temporal #sec-get-temporal.duration.prototype.years */                    \
+  CPP(TemporalDurationPrototypeYears)                                          \
+  /* Temporal #sec-get-temporal.duration.prototype.months */                   \
+  CPP(TemporalDurationPrototypeMonths)                                         \
+  /* Temporal #sec-get-temporal.duration.prototype.weeks */                    \
+  CPP(TemporalDurationPrototypeWeeks)                                          \
+  /* Temporal #sec-get-temporal.duration.prototype.days */                     \
+  CPP(TemporalDurationPrototypeDays)                                           \
+  /* Temporal #sec-get-temporal.duration.prototype.hours */                    \
+  CPP(TemporalDurationPrototypeHours)                                          \
+  /* Temporal #sec-get-temporal.duration.prototype.minutes */                  \
+  CPP(TemporalDurationPrototypeMinutes)                                        \
+  /* Temporal #sec-get-temporal.duration.prototype.seconds */                  \
+  CPP(TemporalDurationPrototypeSeconds)                                        \
+  /* Temporal #sec-get-temporal.duration.prototype.milliseconds */             \
+  CPP(TemporalDurationPrototypeMilliseconds)                                   \
+  /* Temporal #sec-get-temporal.duration.prototype.microseconds */             \
+  CPP(TemporalDurationPrototypeMicroseconds)                                   \
+  /* Temporal #sec-get-temporal.duration.prototype.nanoseconds */              \
+  CPP(TemporalDurationPrototypeNanoseconds)                                    \
+  /* Temporal #sec-get-temporal.duration.prototype.sign */                     \
+  CPP(TemporalDurationPrototypeSign)                                           \
+  /* Temporal #sec-get-temporal.duration.prototype.blank */                    \
+  CPP(TemporalDurationPrototypeBlank)                                          \
+  /* Temporal #sec-temporal.duration.prototype.with */                         \
+  CPP(TemporalDurationPrototypeWith)                                           \
+  /* Temporal #sec-temporal.duration.prototype.negated */                      \
+  CPP(TemporalDurationPrototypeNegated)                                        \
+  /* Temporal #sec-temporal.duration.prototype.abs */                          \
+  CPP(TemporalDurationPrototypeAbs)                                            \
+  /* Temporal #sec-temporal.duration.prototype.add */                          \
+  CPP(TemporalDurationPrototypeAdd)                                            \
+  /* Temporal #sec-temporal.duration.prototype.subtract */                     \
+  CPP(TemporalDurationPrototypeSubtract)                                       \
+  /* Temporal #sec-temporal.duration.prototype.round */                        \
+  CPP(TemporalDurationPrototypeRound)                                          \
+  /* Temporal #sec-temporal.duration.prototype.total */                        \
+  CPP(TemporalDurationPrototypeTotal)                                          \
+  /* Temporal #sec-temporal.duration.prototype.tostring */                     \
+  CPP(TemporalDurationPrototypeToString)                                       \
+  /* Temporal #sec-temporal.duration.prototype.tolocalestring */               \
+  CPP(TemporalDurationPrototypeToLocaleString)                                 \
+  /* Temporal #sec-temporal.duration.tojson */                                 \
+  CPP(TemporalDurationPrototypeToJSON)                                         \
+  /* Temporal #sec-temporal.duration.prototype.valueof */                      \
+  CPP(TemporalDurationPrototypeValueOf)                                        \
+                                                                               \
+  /* Temporal.Instant */                                                       \
+  /* Temporal #sec-temporal.instant */                                         \
+  CPP(TemporalInstantConstructor)                                              \
+  /* Temporal #sec-temporal.instant.from */                                    \
+  CPP(TemporalInstantFrom)                                                     \
+  /* Temporal #sec-temporal.instant.fromepochseconds */                        \
+  CPP(TemporalInstantFromEpochSeconds)                                         \
+  /* Temporal #sec-temporal.instant.fromepochmilliseconds */                   \
+  CPP(TemporalInstantFromEpochMilliseconds)                                    \
+  /* Temporal #sec-temporal.instant.fromepochmicroseconds */                   \
+  CPP(TemporalInstantFromEpochMicroseconds)                                    \
+  /* Temporal #sec-temporal.instant.fromepochnanoseconds */                    \
+  CPP(TemporalInstantFromEpochNanoseconds)                                     \
+  /* Temporal #sec-temporal.instant.compare */                                 \
+  CPP(TemporalInstantCompare)                                                  \
+  /* Temporal #sec-get-temporal.instant.prototype.epochseconds */              \
+  CPP(TemporalInstantPrototypeEpochSeconds)                                    \
+  /* Temporal #sec-get-temporal.instant.prototype.epochmilliseconds */         \
+  CPP(TemporalInstantPrototypeEpochMilliseconds)                               \
+  /* Temporal #sec-get-temporal.instant.prototype.epochmicroseconds */         \
+  CPP(TemporalInstantPrototypeEpochMicroseconds)                               \
+  /* Temporal #sec-get-temporal.instant.prototype.epochnanoseconds */          \
+  CPP(TemporalInstantPrototypeEpochNanoseconds)                                \
+  /* Temporal #sec-temporal.instant.prototype.add */                           \
+  CPP(TemporalInstantPrototypeAdd)                                             \
+  /* Temporal #sec-temporal.instant.prototype.subtract */                      \
+  CPP(TemporalInstantPrototypeSubtract)                                        \
+  /* Temporal #sec-temporal.instant.prototype.until */                         \
+  CPP(TemporalInstantPrototypeUntil)                                           \
+  /* Temporal #sec-temporal.instant.prototype.since */                         \
+  CPP(TemporalInstantPrototypeSince)                                           \
+  /* Temporal #sec-temporal.instant.prototype.round */                         \
+  CPP(TemporalInstantPrototypeRound)                                           \
+  /* Temporal #sec-temporal.instant.prototype.equals */                        \
+  CPP(TemporalInstantPrototypeEquals)                                          \
+  /* Temporal #sec-temporal.instant.prototype.tostring */                      \
+  CPP(TemporalInstantPrototypeToString)                                        \
+  /* Temporal #sec-temporal.instant.prototype.tolocalestring */                \
+  CPP(TemporalInstantPrototypeToLocaleString)                                  \
+  /* Temporal #sec-temporal.instant.tojson */                                  \
+  CPP(TemporalInstantPrototypeToJSON)                                          \
+  /* Temporal #sec-temporal.instant.prototype.valueof */                       \
+  CPP(TemporalInstantPrototypeValueOf)                                         \
+                                                                               \
+  /* Temporal.PlainYearMonth */                                                \
+  /* Temporal #sec-temporal.plainyearmonth */                                  \
+  CPP(TemporalPlainYearMonthConstructor)                                       \
+  /* Temporal #sec-temporal.plainyearmonth.from */                             \
+  CPP(TemporalPlainYearMonthFrom)                                              \
+  /* Temporal #sec-temporal.plainyearmonth.compare */                          \
+  CPP(TemporalPlainYearMonthCompare)                                           \
+  /* Temporal #sec-temporal.plainyearmonth.prototype.tostring */               \
+  CPP(TemporalPlainYearMonthPrototypeToString)                                 \
+  /* Temporal #sec-temporal.plainyearmonth.prototype.tolocalestring */         \
+  CPP(TemporalPlainYearMonthPrototypeToLocaleString)                           \
+  /* Temporal #sec-temporal.plainyearmonth.tojson */                           \
+  CPP(TemporalPlainYearMonthPrototypeToJSON)                                   \
+  /* Temporal #sec-temporal.plainyearmonth.prototype.valueof */                \
+  CPP(TemporalPlainYearMonthPrototypeValueOf)                                  \
+                                                                               \
+  /* Temporal.PlainMonthDay */                                                 \
+  /* Temporal #sec-temporal.plainmonthday */                                   \
+  CPP(TemporalPlainMonthDayConstructor)                                        \
+  /* Temporal #sec-temporal.plainmonthday.from */                              \
+  CPP(TemporalPlainMonthDayFrom)                                               \
+  /* There are no compare for PlainMonthDay */                                 \
+  /* See https://github.com/tc39/proposal-temporal/issues/1547 */              \
+  /* Temporal #sec-temporal.plainmonthday.prototype.tostring */                \
+  CPP(TemporalPlainMonthDayPrototypeToString)                                  \
+  /* Temporal #sec-temporal.plainmonthday.prototype.tolocalestring */          \
+  CPP(TemporalPlainMonthDayPrototypeToLocaleString)                            \
+  /* Temporal #sec-temporal.plainmonthday.tojson */                            \
+  CPP(TemporalPlainMonthDayPrototypeToJSON)                                    \
+  /* Temporal #sec-temporal.plainmonthday.prototype.valueof */                 \
+  CPP(TemporalPlainMonthDayPrototypeValueOf)                                   \
+                                                                               \
+  /* Temporal.TimeZone */                                                      \
+  /* Temporal #sec-temporal.timezone */                                        \
+  CPP(TemporalTimeZoneConstructor)                                             \
+  /* Temporal #sec-temporal.timezone.from */                                   \
+  CPP(TemporalTimeZoneFrom)                                                    \
+  /* Temporal #sec-get-temporal.timezone.prototype.id */                       \
+  CPP(TemporalTimeZonePrototypeId)                                             \
+  /* Temporal #sec-temporal.timezone.prototype.getoffsetnanosecondsfor */      \
+  CPP(TemporalTimeZonePrototypeGetOffsetNanosecondsFor)                        \
+  /* Temporal #sec-temporal.timezone.prototype.getoffsetstringfor */           \
+  CPP(TemporalTimeZonePrototypeGetOffsetStringFor)                             \
+  /* Temporal #sec-temporal.timezone.prototype.getplaindatetimefor */          \
+  CPP(TemporalTimeZonePrototypeGetPlainDateTimeFor)                            \
+  /* Temporal #sec-temporal.timezone.prototype.getinstantfor */                \
+  CPP(TemporalTimeZonePrototypeGetInstantFor)                                  \
+  /* Temporal #sec-temporal.timezone.prototype.getpossibleinstantsfor */       \
+  CPP(TemporalTimeZonePrototypeGetPossibleInstantsFor)                         \
+  /* Temporal #sec-temporal.timezone.prototype.getnexttransition */            \
+  CPP(TemporalTimeZonePrototypeGetNextTransition)                              \
+  /* Temporal #sec-temporal.timezone.prototype.getprevioustransition */        \
+  CPP(TemporalTimeZonePrototypeGetPreviousTransition)                          \
+  /* Temporal #sec-temporal.timezone.prototype.tostring */                     \
+  CPP(TemporalTimeZonePrototypeToString)                                       \
+  /* Temporal #sec-temporal.timezone.prototype.tojson */                       \
+  CPP(TemporalTimeZonePrototypeToJSON)                                         \
+                                                                               \
+  /* Temporal.Calendar */                                                      \
+  /* Temporal #sec-temporal.calendar */                                        \
+  CPP(TemporalCalendarConstructor)                                             \
+  /* Temporal #sec-temporal.calendar.from */                                   \
+  CPP(TemporalCalendarFrom)                                                    \
+  /* Temporal #sec-get-temporal.calendar.prototype.id */                       \
+  CPP(TemporalCalendarPrototypeId)                                             \
+  /* Temporal #sec-temporal.calendar.prototype.datefromfields */               \
+  CPP(TemporalCalendarPrototypeDateFromFields)                                 \
+  /* Temporal #sec-temporal.calendar.prototype.yearmonthfromfields */          \
+  CPP(TemporalCalendarPrototypeYearMonthFromFields)                            \
+  /* Temporal #sec-temporal.calendar.prototype.monthdayfromfields */           \
+  CPP(TemporalCalendarPrototypeMonthDayFromFields)                             \
+  /* Temporal #sec-temporal.calendar.prototype.dateadd */                      \
+  CPP(TemporalCalendarPrototypeDateAdd)                                        \
+  /* Temporal #sec-temporal.calendar.prototype.dateuntil */                    \
+  CPP(TemporalCalendarPrototypeDateUntil)                                      \
+  /* Temporal #sec-temporal.calendar.prototype.year */                         \
+  CPP(TemporalCalendarPrototypeYear)                                           \
+  /* Temporal #sec-temporal.calendar.prototype.month */                        \
+  CPP(TemporalCalendarPrototypeMonth)                                          \
+  /* Temporal #sec-temporal.calendar.prototype.monthcode */                    \
+  CPP(TemporalCalendarPrototypeMonthCode)                                      \
+  /* Temporal #sec-temporal.calendar.prototype.day */                          \
+  CPP(TemporalCalendarPrototypeDay)                                            \
+  /* Temporal #sec-temporal.calendar.prototype.dayofweek */                    \
+  CPP(TemporalCalendarPrototypeDayOfWeek)                                      \
+  /* Temporal #sec-temporal.calendar.prototype.dayofyear */                    \
+  CPP(TemporalCalendarPrototypeDayOfYear)                                      \
+  /* Temporal #sec-temporal.calendar.prototype.weekofyear */                   \
+  CPP(TemporalCalendarPrototypeWeekOfYear)                                     \
+  /* Temporal #sec-temporal.calendar.prototype.daysinweek */                   \
+  CPP(TemporalCalendarPrototypeDaysInWeek)                                     \
+  /* Temporal #sec-temporal.calendar.prototype.daysinmonth */                  \
+  CPP(TemporalCalendarPrototypeDaysInMonth)                                    \
+  /* Temporal #sec-temporal.calendar.prototype.daysinyear */                   \
+  CPP(TemporalCalendarPrototypeDaysInYear)                                     \
+  /* Temporal #sec-temporal.calendar.prototype.monthsinyear */                 \
+  CPP(TemporalCalendarPrototypeMonthsInYear)                                   \
+  /* Temporal #sec-temporal.calendar.prototype.isleapyear */                   \
+  CPP(TemporalCalendarPrototypeIsLeapYear)                                     \
+  /* Temporal #sec-temporal.calendar.prototype.fields */                       \
+  CPP(TemporalCalendarPrototypeFields)                                         \
+  /* Temporal #sec-temporal.calendar.prototype.mergefields */                  \
+  CPP(TemporalCalendarPrototypeMergeFields)                                    \
+  /* Temporal #sec-temporal.calendar.prototype.tostring */                     \
+  CPP(TemporalCalendarPrototypeToString)                                       \
+  /* Temporal #sec-temporal.calendar.prototype.tojson */                       \
+  CPP(TemporalCalendarPrototypeToJSON)                                         \
+                                                                               \
   /* Error */                                                                  \
   CPP(ErrorConstructor)                                                        \
   CPP(ErrorCaptureStackTrace)                                                  \
