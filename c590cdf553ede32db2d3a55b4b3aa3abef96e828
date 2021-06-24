@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b342b9_4ed442f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-24T07:42:43Z",
+      "side": 1,
+      "message": "LGTM for src/codegen and src/compiler, thanks!",
+      "revId": "c590cdf553ede32db2d3a55b4b3aa3abef96e828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed76ed25_7155b50f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5589,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-24T07:42:43Z",
+      "side": 1,
+      "message": "nit: how about replacing the nested ternary operator with an if-else chain (e.g. in a helper function)? I don\u0027t insist on this, but it would make the code slightly easier to read, IMO.",
+      "range": {
+        "startLine": 5589,
+        "startChar": 21,
+        "endLine": 5589,
+        "endChar": 22
+      },
+      "revId": "c590cdf553ede32db2d3a55b4b3aa3abef96e828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
