@@ -7,13 +7,13 @@
 #include "src/regexp/ppc/regexp-macro-assembler-ppc.h"
 
 #include "src/base/bits.h"
+#include "src/base/unicode.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/logging/log.h"
 #include "src/regexp/regexp-macro-assembler.h"
 #include "src/regexp/regexp-stack.h"
 #include "src/snapshot/embedded/embedded-data.h"
-#include "src/strings/unicode.h"
 
 namespace v8 {
 namespace internal {

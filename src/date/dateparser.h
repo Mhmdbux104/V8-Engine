@@ -5,8 +5,8 @@
 #ifndef V8_DATE_DATEPARSER_H_
 #define V8_DATE_DATEPARSER_H_
 
+#include "src/base/char-predicates.h"
 #include "src/base/vector.h"
-#include "src/strings/char-predicates.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -89,7 +89,7 @@ class DateParser : public AllStatic {
     int ReadWord(uint32_t* prefix, int prefix_size) {
       int len;
       for (len = 0; IsAsciiAlphaOrAbove(); Next(), len++) {
-        if (len < prefix_size) prefix[len] = AsciiAlphaToLower(ch_);
+        if (len < prefix_size) prefix[len] = base::AsciiAlphaToLower(ch_);
       }
       for (int i = len; i < prefix_size; i++) prefix[i] = 0;
       return len;
@@ -110,7 +110,7 @@ class DateParser : public AllStatic {
     // Character testing/classification. Non-ASCII digits are not supported.
     bool Is(uint32_t c) const { return ch_ == c; }
     bool IsEnd() const { return ch_ == 0; }
-    bool IsAsciiDigit() const { return IsDecimalDigit(ch_); }
+    bool IsAsciiDigit() const { return base::IsDecimalDigit(ch_); }
     bool IsAsciiAlphaOrAbove() const { return ch_ >= 'A'; }
     bool IsAsciiSign() const { return ch_ == '+' || ch_ == '-'; }
 
