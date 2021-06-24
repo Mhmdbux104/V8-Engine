@@ -19,11 +19,13 @@
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
 #include "src/api/api-natives.h"
+#include "src/base/char-predicates-inl.h"
 #include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/safe_conversions.h"
+#include "src/base/unicode-inl.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/baseline/baseline-batch-compiler.h"
 #include "src/builtins/accessors.h"
@@ -105,9 +107,7 @@
 #include "src/snapshot/embedded/embedded-data.h"
 #include "src/snapshot/snapshot.h"
 #include "src/snapshot/startup-serializer.h"  // For SerializedHandleChecker.
-#include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
-#include "src/strings/unicode-inl.h"
 #include "src/tracing/trace-event.h"
 #include "src/utils/detachable-vector.h"
 #include "src/utils/version.h"
@@ -2471,18 +2471,18 @@ bool IsIdentifier(i::Isolate* isolate, i::Handle<i::String> string) {
   string = i::String::Flatten(isolate, string);
   const int length = string->length();
   if (length == 0) return false;
-  if (!i::IsIdentifierStart(string->Get(0))) return false;
+  if (!base::IsIdentifierStart(string->Get(0))) return false;
   i::DisallowGarbageCollection no_gc;
   i::String::FlatContent flat = string->GetFlatContent(no_gc);
   if (flat.IsOneByte()) {
     auto vector = flat.ToOneByteVector();
     for (int i = 1; i < length; i++) {
-      if (!i::IsIdentifierPart(vector[i])) return false;
+      if (!base::IsIdentifierPart(vector[i])) return false;
     }
   } else {
     auto vector = flat.ToUC16Vector();
     for (int i = 1; i < length; i++) {
-      if (!i::IsIdentifierPart(vector[i])) return false;
+      if (!base::IsIdentifierPart(vector[i])) return false;
     }
   }
   return true;

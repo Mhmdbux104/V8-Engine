@@ -9,6 +9,7 @@
 
 #include <cmath>
 
+#include "src/base/char-predicates-inl.h"
 #include "src/base/numbers/dtoa.h"
 #include "src/base/numbers/strtod.h"
 #include "src/base/platform/wrappers.h"
@@ -18,7 +19,6 @@
 #include "src/objects/bigint.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/utils/allocation.h"
 
 #if defined(_STLP_VENDOR_CSTD)
@@ -170,7 +170,7 @@ bool SubStringEquals(Iterator* current, EndMark end, const char* substring) {
 template <class Iterator, class EndMark>
 inline bool AdvanceToNonspace(Iterator* current, EndMark end) {
   while (*current != end) {
-    if (!IsWhiteSpaceOrLineTerminator(**current)) return true;
+    if (!base::IsWhiteSpaceOrLineTerminator(**current)) return true;
     ++*current;
   }
   return false;
@@ -1505,10 +1505,10 @@ bool IsSpecialIndex(String string) {
   // If the first char is not a digit or a '-' or we can't match 'NaN' or
   // '(-)Infinity', bailout immediately.
   int offset = 0;
-  if (!IsDecimalDigit(buffer[0])) {
+  if (!base::IsDecimalDigit(buffer[0])) {
     if (buffer[0] == '-') {
       if (length == 1) return false;  // Just '-' is bad.
-      if (!IsDecimalDigit(buffer[1])) {
+      if (!base::IsDecimalDigit(buffer[1])) {
         if (buffer[1] == 'I' && length == 9) {
           // Allow matching of '-Infinity' below.
         } else {
@@ -1531,7 +1531,7 @@ bool IsSpecialIndex(String string) {
     const int initial_offset = offset;
     bool matches = true;
     for (; offset < length; offset++) {
-      matches &= IsDecimalDigit(buffer[offset]);
+      matches &= base::IsDecimalDigit(buffer[offset]);
     }
     if (matches) {
       // Match 0 and -0.

@@ -4,13 +4,13 @@
 
 #include "src/regexp/experimental/experimental-interpreter.h"
 
+#include "src/base/char-predicates-inl.h"
 #include "src/base/optional.h"
 #include "src/base/strings.h"
 #include "src/common/assert-scope.h"
 #include "src/objects/fixed-array-inl.h"
 #include "src/objects/string-inl.h"
 #include "src/regexp/experimental/experimental.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/zone/zone-allocator.h"
 #include "src/zone/zone-list-inl.h"
 
@@ -42,12 +42,12 @@ bool SatisfiesAssertion(RegExpAssertion::AssertionType type,
       if (context.length() == 0) {
         return false;
       } else if (position == 0) {
-        return IsRegExpWord(context[position]);
+        return base::IsRegExpWord(context[position]);
       } else if (position == context.length()) {
-        return IsRegExpWord(context[position - 1]);
+        return base::IsRegExpWord(context[position - 1]);
       } else {
-        return IsRegExpWord(context[position - 1]) !=
-               IsRegExpWord(context[position]);
+        return base::IsRegExpWord(context[position - 1]) !=
+               base::IsRegExpWord(context[position]);
       }
     case RegExpAssertion::NON_BOUNDARY:
       return !SatisfiesAssertion(RegExpAssertion::BOUNDARY, context, position);

@@ -27,6 +27,7 @@
 
 #include "src/ast/ast-value-factory.h"
 
+#include "src/base/char-predicates-inl.h"
 #include "src/base/hashmap-entry.h"
 #include "src/base/logging.h"
 #include "src/base/platform/wrappers.h"
@@ -36,7 +37,6 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/objects/string.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-hasher.h"
 #include "src/utils/utils-inl.h"
 

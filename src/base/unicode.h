@@ -2,12 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_STRINGS_UNICODE_H_
-#define V8_STRINGS_UNICODE_H_
+#ifndef V8_BASE_UNICODE_H_
+#define V8_BASE_UNICODE_H_
 
 #include <sys/types.h>
+
+#include "src/base/base-export.h"
 #include "src/base/bit-field.h"
-#include "src/common/globals.h"
 #include "src/third_party/utf8-decoder/utf8-decoder.h"
 /**
  * \file
@@ -151,7 +152,7 @@ class Latin1 {
   }
 };
 
-class V8_EXPORT_PRIVATE Utf8 {
+class V8_BASE_EXPORT Utf8 {
  public:
   using State = Utf8DfaDecoder::State;
 
@@ -201,19 +202,19 @@ class V8_EXPORT_PRIVATE Utf8 {
 };
 
 struct Uppercase {
-  static bool Is(uchar c);
+  V8_BASE_EXPORT static bool Is(uchar c);
 };
 struct Letter {
   static bool Is(uchar c);
 };
 #ifndef V8_INTL_SUPPORT
-struct V8_EXPORT_PRIVATE ID_Start {
+struct V8_BASE_EXPORT ID_Start {
   static bool Is(uchar c);
 };
-struct V8_EXPORT_PRIVATE ID_Continue {
+struct V8_BASE_EXPORT ID_Continue {
   static bool Is(uchar c);
 };
-struct V8_EXPORT_PRIVATE WhiteSpace {
+struct V8_BASE_EXPORT WhiteSpace {
   static bool Is(uchar c);
 };
 #endif  // !V8_INTL_SUPPORT
@@ -230,25 +231,25 @@ V8_INLINE bool IsStringLiteralLineTerminator(uchar c) {
 }
 
 #ifndef V8_INTL_SUPPORT
-struct V8_EXPORT_PRIVATE ToLowercase {
+struct V8_BASE_EXPORT ToLowercase {
   static const int kMaxWidth = 3;
   static const bool kIsToLower = true;
   static int Convert(uchar c, uchar n, uchar* result, bool* allow_caching_ptr);
 };
-struct V8_EXPORT_PRIVATE ToUppercase {
+struct V8_BASE_EXPORT ToUppercase {
   static const int kMaxWidth = 3;
   static const bool kIsToLower = false;
   static int Convert(uchar c, uchar n, uchar* result, bool* allow_caching_ptr);
 };
-struct V8_EXPORT_PRIVATE Ecma262Canonicalize {
+struct V8_BASE_EXPORT Ecma262Canonicalize {
   static const int kMaxWidth = 1;
   static int Convert(uchar c, uchar n, uchar* result, bool* allow_caching_ptr);
 };
-struct V8_EXPORT_PRIVATE Ecma262UnCanonicalize {
+struct V8_BASE_EXPORT Ecma262UnCanonicalize {
   static const int kMaxWidth = 4;
   static int Convert(uchar c, uchar n, uchar* result, bool* allow_caching_ptr);
 };
-struct V8_EXPORT_PRIVATE CanonicalizationRange {
+struct V8_BASE_EXPORT CanonicalizationRange {
   static const int kMaxWidth = 1;
   static int Convert(uchar c, uchar n, uchar* result, bool* allow_caching_ptr);
 };
@@ -256,4 +257,4 @@ struct V8_EXPORT_PRIVATE CanonicalizationRange {
 
 }  // namespace unibrow
 
-#endif  // V8_STRINGS_UNICODE_H_
+#endif  // V8_BASE_UNICODE_H_

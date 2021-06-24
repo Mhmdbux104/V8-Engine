@@ -6,10 +6,10 @@
 
 #include <vector>
 
+#include "src/base/char-predicates-inl.h"
+#include "src/base/unicode-inl.h"
 #include "src/execution/isolate-inl.h"
-#include "src/strings/char-predicates-inl.h"
 #include "src/strings/string-search.h"
-#include "src/strings/unicode-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -211,7 +211,7 @@ MaybeHandle<String> Uri::Decode(Isolate* isolate, Handle<String> uri,
 
 namespace {  // anonymous namespace for EncodeURI helper functions
 bool IsUnescapePredicateInUriComponent(base::uc16 c) {
-  if (IsAlphaNumeric(c)) {
+  if (base::IsAlphaNumeric(c)) {
     return true;
   }
 
@@ -399,7 +399,7 @@ MaybeHandle<String> UnescapeSlow(Isolate* isolate, Handle<String> string,
 }
 
 bool IsNotEscaped(uint16_t c) {
-  if (IsAlphaNumeric(c)) {
+  if (base::IsAlphaNumeric(c)) {
     return true;
   }
   //  @*_+-./

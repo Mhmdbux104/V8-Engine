@@ -4,18 +4,17 @@
 
 #include <stdlib.h>
 
-#include "test/cctest/test-api.h"
-
 #include "src/api/api-inl.h"
 #include "src/base/platform/platform.h"
+#include "src/base/unicode-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/execution/arguments.h"
 #include "src/execution/execution.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/objects.h"
 #include "src/runtime/runtime.h"
-#include "src/strings/unicode-inl.h"
 #include "src/utils/utils.h"
+#include "test/cctest/test-api.h"
 
 using ::v8::Context;
 using ::v8::Function;

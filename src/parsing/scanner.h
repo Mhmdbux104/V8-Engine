@@ -11,15 +11,15 @@
 #include <memory>
 
 #include "include/v8.h"
+#include "src/base/char-predicates.h"
 #include "src/base/logging.h"
 #include "src/base/strings.h"
+#include "src/base/unicode.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/parsing/literal-buffer.h"
 #include "src/parsing/parse-info.h"
 #include "src/parsing/token.h"
-#include "src/strings/char-predicates.h"
-#include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
 #include "src/utils/pointer-with-payload.h"
 
