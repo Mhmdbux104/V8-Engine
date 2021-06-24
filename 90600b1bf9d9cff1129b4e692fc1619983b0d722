@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a7f087_df26d18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-24T06:38:44Z",
+      "side": 1,
+      "message": "Does this have a try-bot pair already? I think we have a compile-only trybot so far, but we should also promote the trybot if we want to close the tree. It is fast enough, so I\u0027m not concerned about resources.",
+      "revId": "90600b1bf9d9cff1129b4e692fc1619983b0d722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "003dbfb7_209ee08c",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-06-23T23:27:41Z",
       "side": 1,
       "message": "is it okay to add this or should we move it to a different console?",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 22
+      },
+      "revId": "90600b1bf9d9cff1129b4e692fc1619983b0d722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9be3d3_dc2fada0",
+        "filename": "builders/experiments.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-24T06:38:44Z",
+      "side": 1,
+      "message": "It should move side-by-side with the builders on main console. And with current milestone as start branch.",
+      "parentUuid": "003dbfb7_209ee08c",
       "range": {
         "startLine": 232,
         "startChar": 4,
