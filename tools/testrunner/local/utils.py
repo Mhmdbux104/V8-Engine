@@ -97,6 +97,19 @@ def GuessOS():
     return None
 
 
+# Check if Vector Enhancement Facility 1 is available on the
+# host S390 machine. This facility is required for supporting Simd on V8.
+def IsS390SimdSupported():
+  import subprocess
+  full_list = subprocess.check_output("cat /proc/cpuinfo", shell=True).strip().decode("utf-8").split("\n")
+  facilities = "".join(list(filter(lambda x: x.startswith("facilities"), full_list)))
+  facilities_list =  facilities.split(" ")
+  # Having bit 135 set indicates VEF1 is available.
+  if "135" in facilities_list:
+    return True
+  return False
+
+
 # Returns power processor version, taking compatibility mode into account.
 # (Power9 running in Power8 compatibility mode returns 8)
 # Only useful if arch is ppc64
