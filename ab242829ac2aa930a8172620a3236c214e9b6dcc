@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5d7241_63f63bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-24T14:38:07Z",
+      "side": 1,
+      "message": "ptal\n\nsyg: esp the test + the CL from correctness point of view\nishell: all",
+      "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
