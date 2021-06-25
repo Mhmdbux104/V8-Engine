@@ -16,6 +16,40 @@
       "message": "Hi Jakob, PTAL at src/execution/isolate.h, thanks!",
       "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac8443e_d680e8b1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5055,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T11:26:59Z",
+      "side": 1,
+      "message": "If you introduce a function for that then a function for the counterpart happening before the call would make sense.",
+      "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94599e56_85166c1c",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T11:26:59Z",
+      "side": 1,
+      "message": "This second call here doesn\u0027t look right.",
+      "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
