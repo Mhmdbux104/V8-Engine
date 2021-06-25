@@ -1213,7 +1213,7 @@ bool CheckBreakPoint(Isolate* isolate, Handle<BreakPoint> break_point,
   const int inlined_jsframe_index = 0;
   const bool throw_on_side_effect = false;
   if (!DebugEvaluate::Local(isolate, frame_id, inlined_jsframe_index, condition,
-                            throw_on_side_effect)
+                            throw_on_side_effect, {})
            .ToHandle(&result)) {
     isolate->clear_pending_exception();
     return false;

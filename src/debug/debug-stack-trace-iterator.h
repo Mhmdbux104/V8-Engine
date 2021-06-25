@@ -31,8 +31,9 @@ class DebugStackTraceIterator final : public debug::StackTraceIterator {
   v8::Local<v8::Function> GetFunction() const override;
   std::unique_ptr<v8::debug::ScopeIterator> GetScopeIterator() const override;
 
-  v8::MaybeLocal<v8::Value> Evaluate(v8::Local<v8::String> source,
-                                     bool throw_on_side_effect) override;
+  v8::MaybeLocal<v8::Value> Evaluate(
+      v8::Local<v8::String> source, bool throw_on_side_effect,
+      const std::vector<v8::Local<v8::Value>>& context_extensions) override;
 
  private:
   Isolate* isolate_;
