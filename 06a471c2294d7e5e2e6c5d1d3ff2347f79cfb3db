@@ -16,6 +16,23 @@
       "message": "Georg / Nico, PTAL.\n\nMichael, more as FYI. The current implementation is correct. Cleaning it up to avoid any confusion and to make it explicit what BodyDescriptor we are using.",
       "revId": "06a471c2294d7e5e2e6c5d1d3ff2347f79cfb3db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d4b14f_c7d2a365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-25T12:20:40Z",
+      "side": 1,
+      "message": "Thanks! ",
+      "revId": "06a471c2294d7e5e2e6c5d1d3ff2347f79cfb3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
