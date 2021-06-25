@@ -16,6 +16,23 @@
       "message": "Georg PTAL\nThe first big one to never ever",
       "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b685d65c_10d791b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T12:40:38Z",
+      "side": 1,
+      "message": "Let\u0027s wait a while for the previous CLs of this kind to settle before landing the next.",
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
