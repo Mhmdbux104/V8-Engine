@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a64523_ceae6d97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T11:33:19Z",
+      "side": 1,
+      "message": "Thanks, Jakob!\n\n@Georg - PTAL at my answer and let\u0027s decide between the two approaches.",
+      "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fac8443e_d680e8b1",
@@ -65,6 +82,24 @@
       "writtenOn": "2021-06-25T11:26:59Z",
       "side": 1,
       "message": "This second call here doesn\u0027t look right.",
+      "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53e6b695_ad8cf81e",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5209,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T11:33:19Z",
+      "side": 1,
+      "message": "It\u0027s absolutely necessary, because we might have ended up in this branch without actually making the fast call - AdaptFastCallArgument might jump to if_error. The other option would be to set the target address and the assert right before the call.",
+      "parentUuid": "94599e56_85166c1c",
       "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
