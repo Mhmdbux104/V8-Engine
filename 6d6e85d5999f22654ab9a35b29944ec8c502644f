@@ -36,6 +36,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d77cd8b7_a6a13e33",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T13:51:48Z",
+      "side": 1,
+      "message": "+Michael for his opinion.",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fdeb12c_ed0c60ca",
+        "filename": "src/base/char-predicates.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T13:51:48Z",
+      "side": 1,
+      "message": "Several methods in this file look JS-specific, so is moving this to src/base really the right approach? My mental model was always that base contains data structures and utilities that could be reused by other projects, i.e. it should not be specific to V8 or JS.",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fa1afd0_b149da57",
@@ -55,6 +89,47 @@
         "endLine": 18,
         "endChar": 19
       },
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40d74fb_45a5a72a",
+        "filename": "src/base/unicode.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T13:51:48Z",
+      "side": 1,
+      "message": "I don\u0027t even know what \"unibrow\" is referring to. Dropping it sounds fine for me, but do you have context on this?",
+      "parentUuid": "6fa1afd0_b149da57",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318b2042_5624b735",
+        "filename": "src/base/unicode.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T13:51:48Z",
+      "side": 1,
+      "message": "This also looks JS-specific.",
       "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
