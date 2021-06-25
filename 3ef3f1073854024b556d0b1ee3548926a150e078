@@ -184,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e2fafc0_7ca3bb96",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T15:14:35Z",
+      "side": 1,
+      "message": "You have to look at the elements kind on the typed array\u0027s map. It will be something like UINT8_ELEMENTS.",
+      "parentUuid": "35b792fa_f02aac38",
+      "range": {
+        "startLine": 992,
+        "startChar": 10,
+        "endLine": 992,
+        "endChar": 75
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7467007c_79c82710",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
