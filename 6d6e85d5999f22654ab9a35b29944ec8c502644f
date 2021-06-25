@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b109a0b7_cd6a6eb4",
+        "filename": "src/base/unicode.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-25T13:56:45Z",
+      "side": 1,
+      "message": "I looked back through the history and unibrow was there at the very beginning.",
+      "parentUuid": "a40d74fb_45a5a72a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "318b2042_5624b735",
         "filename": "src/base/unicode.h",
         "patchSetId": 6
@@ -130,6 +154,24 @@
       "writtenOn": "2021-06-25T13:51:48Z",
       "side": 1,
       "message": "This also looks JS-specific.",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f1dd75_d047b9bf",
+        "filename": "src/base/unicode.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-25T13:56:45Z",
+      "side": 1,
+      "message": "I could split the files and put them back in v8::internal. I\u0027ll have to check which ones are used by conversions.* to see if that would be useful.",
+      "parentUuid": "318b2042_5624b735",
       "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
