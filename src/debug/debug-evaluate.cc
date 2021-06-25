@@ -1050,7 +1050,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kToName:
     case Builtin::kToObject:
     case Builtin::kToString:
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
     case Builtin::kTSANRelaxedStore8IgnoreFP:
     case Builtin::kTSANRelaxedStore8SaveFP:
     case Builtin::kTSANRelaxedStore16IgnoreFP:
@@ -1063,7 +1063,7 @@ static bool TransitivelyCalledBuiltinHasNoSideEffect(Builtin caller,
     case Builtin::kTSANRelaxedLoad32SaveFP:
     case Builtin::kTSANRelaxedLoad64IgnoreFP:
     case Builtin::kTSANRelaxedLoad64SaveFP:
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
     case Builtin::kWeakMapLookupHashIndex:
       return true;
     case Builtin::kJoinStackPop:

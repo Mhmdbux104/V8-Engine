@@ -1161,7 +1161,7 @@ static uint64_t atomic_pair_compare_exchange(intptr_t address,
 FUNCTION_REFERENCE(atomic_pair_compare_exchange_function,
                    atomic_pair_compare_exchange)
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 namespace {
 // Mimics the store in generated code by having a relaxed store to the same
 // address, with the same value. This is done in order for TSAN to see these
@@ -1222,7 +1222,7 @@ base::Atomic64 tsan_relaxed_load_64_bits(Address addr, int64_t value) {
 }
 
 }  // namespace
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 IF_TSAN(FUNCTION_REFERENCE, tsan_relaxed_store_function_8_bits,
         tsan_relaxed_store_8_bits)

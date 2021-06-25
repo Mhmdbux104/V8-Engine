@@ -641,6 +641,7 @@ external_v8_defines = [
   "V8_USE_PERFETTO",
   "V8_MAP_PACKING",
   "V8_IS_TSAN",
+  "V8_IS_MSAN",
 ]
 
 enabled_external_v8_defines = []
@@ -679,6 +680,9 @@ if (v8_enable_map_packing) {
 }
 if (is_tsan) {
   enabled_external_v8_defines += [ "V8_IS_TSAN" ]
+}
+if (is_msan) {
+  enabled_external_v8_defines += [ "V8_IS_MSAN" ]
 }
 
 disabled_external_v8_defines = external_v8_defines - enabled_external_v8_defines

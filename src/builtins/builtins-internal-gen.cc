@@ -413,7 +413,7 @@ TF_BUILTIN(EphemeronKeyBarrierIgnoreFP, WriteBarrierCodeStubAssembler) {
   GenerateEphemeronKeyBarrier(SaveFPRegsMode::kIgnore);
 }
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 class TSANRelaxedStoreCodeStubAssembler : public CodeStubAssembler {
  public:
   explicit TSANRelaxedStoreCodeStubAssembler(
@@ -525,7 +525,7 @@ TF_BUILTIN(TSANRelaxedLoad64IgnoreFP, TSANRelaxedLoadCodeStubAssembler) {
 TF_BUILTIN(TSANRelaxedLoad64SaveFP, TSANRelaxedLoadCodeStubAssembler) {
   GenerateTSANRelaxedLoad(SaveFPRegsMode::kSave, kInt64Size);
 }
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 class DeletePropertyBaseAssembler : public AccessorAssembler {
  public:

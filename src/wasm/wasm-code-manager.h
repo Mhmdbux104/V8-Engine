@@ -185,7 +185,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     }
   }
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
   static RuntimeStubId GetTSANRelaxedStoreStub(SaveFPRegsMode fp_mode,
                                                int size) {
     if (size == kInt8Size) {
@@ -221,7 +221,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
                  : RuntimeStubId::kTSANRelaxedLoad64SaveFP;
     }
   }
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
   base::Vector<byte> instructions() const {
     return base::VectorOf(instructions_,

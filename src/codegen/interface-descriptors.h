@@ -1033,7 +1033,7 @@ class WriteBarrierDescriptor final
 #endif
 };
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 class TSANRelaxedStoreDescriptor final
     : public StaticCallInterfaceDescriptor<TSANRelaxedStoreDescriptor> {
  public:
@@ -1059,7 +1059,7 @@ class TSANRelaxedLoadDescriptor final
   static constexpr bool kRestrictAllocatableRegisters = true;
 };
 
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 class TypeConversionDescriptor final
     : public StaticCallInterfaceDescriptor<TypeConversionDescriptor> {

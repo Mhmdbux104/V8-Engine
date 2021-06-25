@@ -376,7 +376,7 @@ Callable CodeFactory::ArraySingleArgumentConstructor(
 #undef CASE
 }
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 // static
 Builtin CodeFactory::GetTSANRelaxedStoreStub(SaveFPRegsMode fp_mode, int size) {
   if (size == kInt8Size) {
@@ -412,7 +412,7 @@ Builtin CodeFactory::GetTSANRelaxedLoadStub(SaveFPRegsMode fp_mode, int size) {
                : Builtin::kTSANRelaxedLoad64SaveFP;
   }
 }
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 }  // namespace internal
 }  // namespace v8

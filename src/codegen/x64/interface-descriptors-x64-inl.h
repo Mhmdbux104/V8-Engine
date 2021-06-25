@@ -41,7 +41,7 @@ constexpr auto WriteBarrierDescriptor::registers() {
 #endif  // V8_TARGET_OS_WIN
 }
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 // static
 constexpr auto TSANRelaxedStoreDescriptor::registers() {
   return RegisterArray(arg_reg_1, arg_reg_2, kReturnRegister0);
@@ -51,7 +51,7 @@ constexpr auto TSANRelaxedStoreDescriptor::registers() {
 constexpr auto TSANRelaxedLoadDescriptor::registers() {
   return RegisterArray(arg_reg_1, kReturnRegister0);
 }
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 // static
 constexpr auto DynamicCheckMapsDescriptor::registers() {

@@ -526,13 +526,13 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
       RememberedSetAction remembered_set_action, SaveFPRegsMode fp_mode,
       StubCallMode mode = StubCallMode::kCallBuiltinPointer);
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
   void CallTSANRelaxedStoreStub(Register address, Register value,
                                 SaveFPRegsMode fp_mode, int size,
                                 StubCallMode mode);
   void CallTSANRelaxedLoadStub(Register address, SaveFPRegsMode fp_mode,
                                int size, StubCallMode mode);
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
   void MoveNumber(Register dst, double value);
   void MoveNonSmi(Register dst, double value);

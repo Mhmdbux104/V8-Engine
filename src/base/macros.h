@@ -413,9 +413,17 @@ bool is_inbounds(float_t v) {
 #define IF_WASM(V, ...)
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+// Defines V8_SANITIZER_ENABLED as true iff TSAN or MSAN are enabled
+#if defined(V8_IS_TSAN) || defined(V8_IS_MSAN)
+#define V8_SANITIZER_ENABLED true
+#else
+#define V8_SANITIZER_ENABLED false
+#endif
+
+// TODO(solanes): Rename to IF_SANITIZER (bikeshed)
 // Defines IF_TSAN, to be used in macro lists for elements that should only be
 // there if TSAN is enabled.
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 // EXPAND is needed to work around MSVC's broken __VA_ARGS__ expansion.
 #define IF_TSAN(V, ...) EXPAND(V(__VA_ARGS__))
 #else

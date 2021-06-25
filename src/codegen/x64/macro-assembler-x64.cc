@@ -478,7 +478,7 @@ void TurboAssembler::CallRecordWriteStub(
   }
 }
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 void TurboAssembler::CallTSANRelaxedStoreStub(Register address, Register value,
                                               SaveFPRegsMode fp_mode, int size,
                                               StubCallMode mode) {
@@ -564,7 +564,7 @@ void TurboAssembler::CallTSANRelaxedLoadStub(Register address,
 
   MaybeRestoreRegisters(registers);
 }
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 void MacroAssembler::RecordWrite(Register object, Register slot_address,
                                  Register value, SaveFPRegsMode fp_mode,

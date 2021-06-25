@@ -581,11 +581,6 @@
 ['msan == True', {
   # Skip tests not suitable for MSAN.
   'big-array-literal': [SKIP],
-  # ICU upstream issues.
-  'date': [SKIP],
-  'deep-recursion': [SKIP],
-  'regress/regress-builtinbust-7': [SKIP],
-  'string-localecompare': [SKIP],
 
   # Too slow.
   'asm/embenchen/zlib': [SKIP],
@@ -594,10 +589,6 @@
   'wasm/embenchen/box2d': [SKIP],
   'wasm/embenchen/lua_binarytrees': [SKIP],
   'wasm/embenchen/zlib': [SKIP],
-
-  # https://bugs.chromium.org/p/v8/issues/detail?id=7102
-  # Flaky due to huge string allocation.
-  'regress/regress-748069': [SKIP],
 }],  # 'msan == True'
 
 ##############################################################################

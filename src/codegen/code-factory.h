@@ -89,10 +89,10 @@ class V8_EXPORT_PRIVATE CodeFactory final {
       Isolate* isolate, ElementsKind kind,
       AllocationSiteOverrideMode override_mode);
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
   static Builtin GetTSANRelaxedStoreStub(SaveFPRegsMode fp_mode, int size);
   static Builtin GetTSANRelaxedLoadStub(SaveFPRegsMode fp_mode, int size);
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 };
 
 }  // namespace internal

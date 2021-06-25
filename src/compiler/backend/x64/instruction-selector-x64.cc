@@ -451,7 +451,7 @@ void InstructionSelector::VisitLoadTransform(Node* node) {
 void InstructionSelector::VisitLoad(Node* node, Node* value,
                                     InstructionCode opcode) {
   X64OperandGenerator g(this);
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
   // On TSAN builds we require one scratch register. Because of this we also
   // have to modify the inputs to take into account possible aliasing and use
   // UseUniqueRegister which is not required for non-TSAN builds.
@@ -462,7 +462,7 @@ void InstructionSelector::VisitLoad(Node* node, Node* value,
   InstructionOperand* temps = nullptr;
   size_t temp_count = 0;
   auto reg_kind = OperandGenerator::RegisterUseKind::kUseRegister;
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
   InstructionOperand outputs[] = {g.DefineAsRegister(node)};
   InstructionOperand inputs[3];
   size_t input_count = 0;
@@ -523,7 +523,7 @@ void InstructionSelector::VisitStore(Node* node) {
         value->opcode() == IrOpcode::kTruncateInt64ToInt32) {
       value = value->InputAt(0);
     }
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
     // On TSAN builds we require two scratch registers. Because of this we also
     // have to modify the inputs to take into account possible aliasing and use
     // UseUniqueRegister which is not required for non-TSAN builds.
@@ -534,7 +534,7 @@ void InstructionSelector::VisitStore(Node* node) {
     InstructionOperand* temps = nullptr;
     size_t temp_count = 0;
     auto reg_kind = OperandGenerator::RegisterUseKind::kUseRegister;
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
     InstructionOperand inputs[4];
     size_t input_count = 0;
@@ -557,7 +557,7 @@ void InstructionSelector::VisitProtectedStore(Node* node) {
   Node* value = node->InputAt(2);
   StoreRepresentation store_rep = StoreRepresentationOf(node->op());
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
   // On TSAN builds we require two scratch registers. Because of this we also
   // have to modify the inputs to take into account possible aliasing and use
   // UseUniqueRegister which is not required for non-TSAN builds.
@@ -568,7 +568,7 @@ void InstructionSelector::VisitProtectedStore(Node* node) {
   InstructionOperand* temps = nullptr;
   size_t temp_count = 0;
   auto reg_kind = OperandGenerator::RegisterUseKind::kUseRegister;
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
   InstructionOperand inputs[4];
   size_t input_count = 0;
@@ -798,7 +798,7 @@ bool TryMergeTruncateInt64ToInt32IntoLoad(InstructionSelector* selector,
         return false;
     }
     X64OperandGenerator g(selector);
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
     // On TSAN builds we require one scratch register. Because of this we also
     // have to modify the inputs to take into account possible aliasing and use
     // UseUniqueRegister which is not required for non-TSAN builds.
@@ -809,7 +809,7 @@ bool TryMergeTruncateInt64ToInt32IntoLoad(InstructionSelector* selector,
     InstructionOperand* temps = nullptr;
     size_t temp_count = 0;
     auto reg_kind = OperandGenerator::RegisterUseKind::kUseRegister;
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
     InstructionOperand outputs[] = {g.DefineAsRegister(node)};
     size_t input_count = 0;
     InstructionOperand inputs[3];
@@ -1018,7 +1018,7 @@ bool TryMatchLoadWord64AndShiftRight(InstructionSelector* selector, Node* node,
                                                 AddressOption::kAllowAll);
     if (mleft.matches() && (mleft.displacement() == nullptr ||
                             g.CanBeImmediate(mleft.displacement()))) {
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
       // On TSAN builds we require one scratch register. Because of this we also
       // have to modify the inputs to take into account possible aliasing and
       // use UseUniqueRegister which is not required for non-TSAN builds.
@@ -1029,7 +1029,7 @@ bool TryMatchLoadWord64AndShiftRight(InstructionSelector* selector, Node* node,
       InstructionOperand* temps = nullptr;
       size_t temp_count = 0;
       auto reg_kind = OperandGenerator::RegisterUseKind::kUseRegister;
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
       size_t input_count = 0;
       InstructionOperand inputs[3];
       AddressingMode mode = g.GetEffectiveAddressMemoryOperand(

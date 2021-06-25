@@ -325,7 +325,7 @@ class OutOfLineRecordWrite final : public OutOfLineCode {
   Zone* zone_;
 };
 
-#ifdef V8_IS_TSAN
+#if V8_SANITIZER_ENABLED
 class OutOfLineTSANRelaxedStore final : public OutOfLineCode {
  public:
   OutOfLineTSANRelaxedStore(CodeGenerator* gen, Operand operand, Register value,
@@ -487,7 +487,7 @@ void EmitTSANLoadOOLIfNeeded(Zone* zone, CodeGenerator* codegen,
                              TurboAssembler* tasm, Operand operand,
                              X64OperandConverter& i, StubCallMode mode,
                              int size) {}
-#endif  // V8_IS_TSAN
+#endif  // V8_SANITIZER_ENABLED
 
 #if V8_ENABLE_WEBASSEMBLY
 class WasmOutOfLineTrap : public OutOfLineCode {
