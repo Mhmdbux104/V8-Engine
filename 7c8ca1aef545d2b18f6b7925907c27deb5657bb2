@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7456a398_935f7e7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T11:49:33Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a994253_5d01fa9e",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T11:49:33Z",
+      "side": 1,
+      "message": "I\u0027ll revert this before landing.",
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
