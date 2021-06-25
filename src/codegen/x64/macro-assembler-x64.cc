@@ -1866,6 +1866,7 @@ void TurboAssembler::JumpCodeObject(Register code_object, JumpMode jump_mode) {
 
 void TurboAssembler::LoadCodeDataContainerEntry(
     Register destination, Register code_data_container_object) {
+  ASM_CODE_COMMENT(this);
   CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
   LoadExternalPointerField(
       destination,
@@ -1876,6 +1877,7 @@ void TurboAssembler::LoadCodeDataContainerEntry(
 
 void TurboAssembler::LoadCodeDataContainerCodeNonBuiltin(
     Register destination, Register code_data_container_object) {
+  ASM_CODE_COMMENT(this);
   LoadTaggedPointerField(
       destination,
       FieldOperand(code_data_container_object, CodeDataContainer::kCodeOffset));
@@ -2713,6 +2715,18 @@ void TurboAssembler::AssertZeroExtended(Register int32_register) {
   Check(above, AbortReason::k32BitValueInRegisterIsNotZeroExtended);
 }
 
+void MacroAssembler::AssertCodeDataContainer(Register object) {
+  if (!FLAG_debug_code) return;
+  ASM_CODE_COMMENT(this);
+  testb(object, Immediate(kSmiTagMask));
+  Check(not_equal, AbortReason::kOperandIsNotACodeDataContainer);
+  Push(object);
+  LoadMap(object, object);
+  CmpInstanceType(object, CODE_DATA_CONTAINER_TYPE);
+  Pop(object);
+  Check(equal, AbortReason::kOperandIsNotACodeDataContainer);
+}
+
 void MacroAssembler::AssertConstructor(Register object) {
   if (!FLAG_debug_code) return;
   ASM_CODE_COMMENT(this);
@@ -2724,19 +2738,6 @@ void MacroAssembler::AssertConstructor(Register object) {
         Immediate(Map::Bits1::IsConstructorBit::kMask));
   Pop(object);
   Check(not_zero, AbortReason::kOperandIsNotAConstructor);
-}
-
-void MacroAssembler::AssertCodeDataContainer(Register object) {
-  if (FLAG_debug_code) {
-    RecordComment("AssertCodeDataContainer");
-    testb(object, Immediate(kSmiTagMask));
-    Check(not_equal, AbortReason::kOperandIsNotACodeDataContainer);
-    Push(object);
-    LoadMap(object, object);
-    CmpInstanceType(object, CODE_DATA_CONTAINER_TYPE);
-    Pop(object);
-    Check(equal, AbortReason::kOperandIsNotACodeDataContainer);
-  }
 }
 
 void MacroAssembler::AssertFunction(Register object) {
