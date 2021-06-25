@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02fbfaf_bf5ff624",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-25T09:50:07Z",
+      "side": 1,
+      "message": "nit: All of these names would probably change from TSAN to Sanitizer (or similar). Keeping the line change low for the first patchset.",
+      "range": {
+        "startLine": 417,
+        "startChar": 6,
+        "endLine": 417,
+        "endChar": 10
+      },
+      "revId": "a3255ec30b681faef358b97d2122077009110edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
