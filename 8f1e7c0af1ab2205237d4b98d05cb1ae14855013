@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d74eff7_02d25bd8",
+        "filename": "test/mjsunit/wasm/liftoff-debug.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T11:11:00Z",
+      "side": 1,
+      "message": "Ack. I put --no-wasm-tier-up to support platforms better that do not support Liftoff, but since the file is called liftoff-debug.js we should probably just skip it on those platforms.",
+      "parentUuid": "42cfecb5_9046ff27",
+      "range": {
+        "startLine": 5,
+        "startChar": 47,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "8f1e7c0af1ab2205237d4b98d05cb1ae14855013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe0170d9_25d97d1b",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-06-25T09:23:22Z",
       "side": 1,
       "message": "Nit: could you define a constant for this value, ideally one that is not \u00270\u0027, and then use the constant instead of a raw number?",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "8f1e7c0af1ab2205237d4b98d05cb1ae14855013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede6b539_a8382dfb",
+        "filename": "test/mjsunit/wasm/liftoff-debug.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-25T11:11:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe0170d9_25d97d1b",
       "range": {
         "startLine": 41,
         "startChar": 15,
