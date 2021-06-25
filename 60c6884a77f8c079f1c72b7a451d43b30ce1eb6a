@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "406bb186_96a58356",
+        "filename": "src/baseline/baseline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-06-25T14:46:06Z",
+      "side": 1,
+      "message": "Add:\n\n DisallowHeapAllocation no_gc;",
+      "revId": "60c6884a77f8c079f1c72b7a451d43b30ce1eb6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
