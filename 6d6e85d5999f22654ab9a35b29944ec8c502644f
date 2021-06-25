@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4242bd55_ecb59fe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-25T13:07:53Z",
+      "side": 1,
+      "message": "one issue here ",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fa1afd0_b149da57",
+        "filename": "src/base/unicode.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-25T13:07:53Z",
+      "side": 1,
+      "message": "This one is a bit weird since this was already in a separate namespace. I guess I could nest inside base, move it to base or leave it as it is. WDYT?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
