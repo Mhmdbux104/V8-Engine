@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "309331d3_23cdf225",
+        "filename": "tools/testrunner/local/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-25T06:43:42Z",
+      "side": 1,
+      "message": "nit: 80 char lines.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 92
+      },
+      "revId": "10cbc73176139046da92d3baa2ddeba65e5b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9f763f_36bbcc90",
+        "filename": "tools/testrunner/local/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-25T06:43:42Z",
+      "side": 1,
+      "message": "nit: For generator + list + filter + lambda I prefer:\n\"\".join(x for x in cpuinfo.splitlines() if x.startswith(\"facilities\"))",
+      "range": {
+        "startLine": 105,
+        "startChar": 23,
+        "endLine": 105,
+        "endChar": 93
+      },
+      "revId": "10cbc73176139046da92d3baa2ddeba65e5b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eac4766_5307619d",
+        "filename": "tools/testrunner/local/utils.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-25T06:43:42Z",
+      "side": 1,
+      "message": "nit:\nreturn \"135\" in facilities_list",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 14
+      },
+      "revId": "10cbc73176139046da92d3baa2ddeba65e5b1206",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
