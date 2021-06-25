@@ -33,6 +33,46 @@
       "message": "lgtm",
       "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e2adbe_58906921",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-25T19:47:23Z",
+      "side": 1,
+      "message": "Nice tests, thanks!\n\nlgtm modulo the Torque footgun.",
+      "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6a8bcd_9c735eb0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13782,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-06-25T19:47:23Z",
+      "side": 1,
+      "message": "I was wondering how this is passing the bots since you renamed the CSA method to LoadJSTypedArrayRawLength, and it turns out this is calling a Torque-generated method that\u0027s equivalent to LoadJSTypedArrayRawLength, which is a bad footgun.\n\nIt\u0027d be nice to tell Torque to not generate a CSA method for it. I couldn\u0027t find an annotation for such a thing, so might need to add it.\n\nFor now, should do a src/-wide grep to make sure there aren\u0027t other calls to LoadJSTypedArrayLength.",
+      "range": {
+        "startLine": 13782,
+        "startChar": 13,
+        "endLine": 13782,
+        "endChar": 35
+      },
+      "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
