@@ -57,7 +57,7 @@ namespace wasm {
 
 namespace {
 
-enum class CompileMode : uint8_t { kRegular, kTiering };
+enum class CompileMode : uint8_t { kNoTiering, kTiering };
 
 enum class CompileStrategy : uint8_t {
   // Compiles functions on first use. In this case, execution will block until
@@ -913,7 +913,7 @@ ExecutionTierPair GetRequestedExecutionTiers(
 
   result.baseline_tier = WasmCompilationUnit::GetBaselineExecutionTier(module);
   switch (compile_mode) {
-    case CompileMode::kRegular:
+    case CompileMode::kNoTiering:
       result.top_tier = result.baseline_tier;
       return result;
 
@@ -2808,7 +2808,7 @@ CompilationStateImpl::CompilationStateImpl(
       compile_mode_(FLAG_wasm_tier_up &&
                             native_module->module()->origin == kWasmOrigin
                         ? CompileMode::kTiering
-                        : CompileMode::kRegular),
+                        : CompileMode::kNoTiering),
       async_counters_(std::move(async_counters)),
       compilation_unit_queues_(native_module->num_functions()) {}
 
