@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12ddc6a4_1d13cde4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "This is a first iteration for this CL; there are several things to review but it\u0027s a good starting point to get initial feedback.",
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c018421e_a87ba4f8",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "Temporary code, to make AddAllTypedArrayFastCallback() compile in d8-test.cc.",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 51
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf985a7_390e66f2",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "Should we just consider kSequence and kTypedArray?",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 61
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc9d461f_5987619f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "The logic here is a little convoluted; I am still trying to understand where Label are needed and how they influence the effect chain and the control chain in the graph... Any input and pointer to docs would be precious. :)",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 31
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "653bc40b_4480056c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "This actually doesn\u0027t work; for typed arrays the InstanceType I get is JS_TYPED_ARRAY_TYPE, not a constructor type like UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE. (See test code in test/mjsunit/compiler/fast-api-sequences.js).\nHow do I get to the constructor map?",
+      "range": {
+        "startLine": 992,
+        "startChar": 10,
+        "endLine": 992,
+        "endChar": 75
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7467007c_79c82710",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3674,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-25T05:12:28Z",
+      "side": 1,
+      "message": "Not sure if we should consider Scalar types for overload resolution with the same number of arguments.",
+      "range": {
+        "startLine": 3674,
+        "startChar": 70,
+        "endLine": 3674,
+        "endChar": 77
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
