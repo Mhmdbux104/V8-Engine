@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea29f5e_fd6e6db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T07:18:23Z",
+      "side": 1,
+      "message": "Hi Georg, could you PTAL? This is supposed to enable us to remove the expensive no JS scopes that are created from Blink.",
+      "revId": "46017de143a1913ef5a86796ad51dde5b943c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
