@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8564b6bc_80a7d62a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T14:41:19Z",
+      "side": 1,
+      "message": "Hi Thibaud, Clusterfuzz found a minor issue with the Karatsuba implementation, which you\u0027ve reviewed before. It\u0027s an interesting case of an out-of-bounds access that\u0027s as harmless as they can possibly get: an OOB word would potentially get updated and then reverted to its previous value. This patch avoids the OOB access. PTAL.\n\nMaya: FYI.",
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e088b2f6_d3f03ec8",
+        "filename": "src/bigint/mul-karatsuba.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T14:41:19Z",
+      "side": 1,
+      "message": "Renamed for consistency with \"P2\".",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 13
+      },
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505e026d_65b835c8",
+        "filename": "src/bigint/vector-arithmetic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T14:41:19Z",
+      "side": 1,
+      "message": "This extra check (and the `return` line below) is the meat of the change.",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "733c4845_1aea3687",
+        "filename": "src/bigint/vector-arithmetic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T14:41:19Z",
+      "side": 1,
+      "message": "Renamed to make the name more descriptive.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
