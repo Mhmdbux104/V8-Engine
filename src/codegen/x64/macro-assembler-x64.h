@@ -871,12 +871,12 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   void AssertSmi(Register object);
   void AssertSmi(Operand object);
 
-  // Abort execution if argument is not a Constructor, enabled via --debug-code.
-  void AssertConstructor(Register object);
-
   // Abort execution if argument is not a CodeDataContainer, enabled via
   // --debug-code.
   void AssertCodeDataContainer(Register object);
+
+  // Abort execution if argument is not a Constructor, enabled via --debug-code.
+  void AssertConstructor(Register object);
 
   // Abort execution if argument is not a JSFunction, enabled via --debug-code.
   void AssertFunction(Register object);
