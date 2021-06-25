@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5ec8f3_c90f0424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-25T11:21:58Z",
+      "side": 1,
+      "message": "ptal! it broke the bazel bot! 😊",
+      "revId": "a8978e1ba06ee9bab1e3c65a8b52a122554c1620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
