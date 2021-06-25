@@ -16,6 +16,40 @@
       "message": "Thanks, Georg! PTAL or I can directly submit.",
       "revId": "59e4c791cad54b5f3eade2dc43a07b8994a0c824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fc5ff9_e042f347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T08:34:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "59e4c791cad54b5f3eade2dc43a07b8994a0c824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b27d81_05e60613",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T08:34:12Z",
+      "side": 1,
+      "message": "Can you move this and the Bind into the branch?",
+      "revId": "59e4c791cad54b5f3eade2dc43a07b8994a0c824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
