@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8d285a_8aeb4da1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T16:00:18Z",
+      "side": 1,
+      "message": "nit: CompileMode enums\n(for easier grepping through `git log`)",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "a90f53b9ebf7e22281660b355af0467364f7d7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b83adbd8_4dc1babf",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-06-25T12:45:35Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "a90f53b9ebf7e22281660b355af0467364f7d7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d185b1a_2f84f27b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-06-25T16:00:18Z",
+      "side": 1,
+      "message": "Nice, thanks! LGTM with a nit.",
       "revId": "a90f53b9ebf7e22281660b355af0467364f7d7f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
