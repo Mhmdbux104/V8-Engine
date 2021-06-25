@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "62d83221_0c3b8961",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "I think for now that would be enough, yes.",
+      "parentUuid": "2cf985a7_390e66f2",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 61
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc9d461f_5987619f",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -77,6 +101,30 @@
       "writtenOn": "2021-06-25T05:12:28Z",
       "side": 1,
       "message": "The logic here is a little convoluted; I am still trying to understand where Label are needed and how they influence the effect chain and the control chain in the graph... Any input and pointer to docs would be precious. :)",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 31
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdcf7ace_94ba87c7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "Labels are similar to C++ goto labels - you could mark beginning of a code section with them and jump to them (also conditionally). Not really detailed doc can be found here - https://docs.google.com/document/d/16WdvJCb7M2nyywDd2Kt7Z8ZB9b9uGtwCywOY1Ga6y0w/edit?ts\u003d5bebf98b#heading\u003dh.4iohjdg7471e (I\u0027ll send you and Seth write permissions, so please feel free to comment on which sections need expansion).",
+      "parentUuid": "cc9d461f_5987619f",
       "range": {
         "startLine": 978,
         "startChar": 0,
@@ -112,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35b792fa_f02aac38",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "You need to load the map first, and then the instance type from it, e.g. what ECL does for JSArrays - https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/effect-control-linearizer.cc;l\u003d5026?q\u003deffect-control-\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\n[EDIT] Just saw you\u0027re already doing this. So maybe TypedArrays have a special way to read the constructor type, I\u0027ll point Georg to your question.",
+      "parentUuid": "653bc40b_4480056c",
+      "range": {
+        "startLine": 992,
+        "startChar": 10,
+        "endLine": 992,
+        "endChar": 75
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7467007c_79c82710",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 1
@@ -123,6 +195,30 @@
       "writtenOn": "2021-06-25T05:12:28Z",
       "side": 1,
       "message": "Not sure if we should consider Scalar types for overload resolution with the same number of arguments.",
+      "range": {
+        "startLine": 3674,
+        "startChar": 70,
+        "endLine": 3674,
+        "endChar": 77
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b61e5e2_b710ef89",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3674,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "Let\u0027s differentiate only between JSArrays and TypedArrays for now.",
+      "parentUuid": "7467007c_79c82710",
       "range": {
         "startLine": 3674,
         "startChar": 70,

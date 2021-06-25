@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9c2821_694f9a2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "Thanks a lot, Paolo! Took only a quick look for now, I\u0027ll dive deeper later today. Also, will ping Georg about your question about the instance type.",
+      "revId": "ee50713d72be7ff7184df246ec35d573f00f6ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33043434_a05e8a9a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "This should be kIsSequence, I believe.",
+      "range": {
+        "startLine": 895,
+        "startChar": 48,
+        "endLine": 895,
+        "endChar": 55
+      },
+      "revId": "ee50713d72be7ff7184df246ec35d573f00f6ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb4eb5a_af56491d",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-25T12:18:13Z",
+      "side": 1,
+      "message": "In the final version we\u0027ll have a struct {size_t length, uint32_t* data} for this param, but for the sake of overloading, this works too. Maybe just leave a TODO for me, thanks!",
+      "range": {
+        "startLine": 187,
+        "startChar": 43,
+        "endLine": 187,
+        "endChar": 61
+      },
+      "revId": "ee50713d72be7ff7184df246ec35d573f00f6ecf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
