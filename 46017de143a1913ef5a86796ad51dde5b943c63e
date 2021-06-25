@@ -16,6 +16,69 @@
       "message": "Hi Georg, could you PTAL? This is supposed to enable us to remove the expensive no JS scopes that are created from Blink.",
       "revId": "46017de143a1913ef5a86796ad51dde5b943c63e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf81df2_92adf8ab",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5103,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T07:46:22Z",
+      "side": 1,
+      "message": "static_assert(sizeof(bool) \u003d\u003d 1)",
+      "range": {
+        "startLine": 5103,
+        "startChar": 54,
+        "endLine": 5103,
+        "endChar": 60
+      },
+      "revId": "46017de143a1913ef5a86796ad51dde5b943c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e650bf6f_e9bd47d7",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5134,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T07:46:22Z",
+      "side": 1,
+      "message": "Here you are assuming that the previous value was 1. This probably makes sense but I\u0027d add debug code asserting that.",
+      "revId": "46017de143a1913ef5a86796ad51dde5b943c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12454492_cb98f4c8",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1519,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T07:46:22Z",
+      "side": 1,
+      "message": "Address",
+      "range": {
+        "startLine": 1519,
+        "startChar": 2,
+        "endLine": 1519,
+        "endChar": 8
+      },
+      "revId": "46017de143a1913ef5a86796ad51dde5b943c63e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
