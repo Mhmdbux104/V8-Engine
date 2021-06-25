@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a2f31f_d9460793",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4651,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-25T09:42:21Z",
+      "side": 0,
+      "message": "This assumption seemed particularly incorrect in the function that prompted this change. I am not sure why it would be true in general since we build live ranges by iterating instructions backwards. In fact, I just measured that we reset the iterator for more than 50% of the ranges on typical benchmarks.",
+      "revId": "8224f4f5d506d24cfd35536782c6bde8a94d536f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
