@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c445f1_7ef746f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-06-25T10:49:45Z",
+      "side": 1,
+      "message": "Georg / Nico, PTAL.\n\nMichael, more as FYI. The current implementation is correct. Cleaning it up to avoid any confusion and to make it explicit what BodyDescriptor we are using.",
+      "revId": "06a471c2294d7e5e2e6c5d1d3ff2347f79cfb3db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
