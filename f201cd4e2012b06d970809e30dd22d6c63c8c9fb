@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71cda756_6f517e4a",
+        "filename": "src/base/platform/platform-starboard.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-25T07:48:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57582902_bad4657d",
+      "range": {
+        "startLine": 482,
+        "startChar": 18,
+        "endLine": 482,
+        "endChar": 19
+      },
+      "revId": "f201cd4e2012b06d970809e30dd22d6c63c8c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13cb2e16_ef83a78c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-23T07:04:27Z",
       "side": 1,
       "message": "I am inclined to suggest keeping ostreams.{h,cc} downstream for now as we seem to lack an abstraction here.\n\nAlternatively: Could we have a type switch that defines us\n  using StreamBuf \u003d std::std::streambuf;\nfor regular builds and\n  class StreamBuf {\n    // ...\n  }\nfor SB builds that allows for keeping the implementation as is?",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "f201cd4e2012b06d970809e30dd22d6c63c8c9fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7df581_34690fda",
+        "filename": "src/utils/ostreams.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-25T07:48:25Z",
+      "side": 1,
+      "message": "Agree to keep the ostream changes downstream. Cobalt codebase has lots of defines for ostreams. Since we can\u0027t upstream them all, it\u0027s not too much more helpful to upstream a little.",
+      "parentUuid": "13cb2e16_ef83a78c",
       "range": {
         "startLine": 22,
         "startChar": 13,

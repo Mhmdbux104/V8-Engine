@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2907ec99_8f1b6703",
+        "filename": "src/base/debug/stack_trace_starboard.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1319338
+      },
+      "writtenOn": "2021-06-25T07:48:25Z",
+      "side": 1,
+      "message": "Since we can\u0027t verify gn build of Cobalt V8 at this point, it makes little sense to include the path in some gn files. CCing our gyp-\u003egn owner.\n\nKeeping it downstream for now.",
+      "parentUuid": "6114dd5b_0232cc03",
+      "revId": "13d2568a5c38dcd4782ea0f5dff88bb7e322ed43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34563b0a_19c48f83",
