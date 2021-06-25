@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a297f05_3ff73763",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T17:00:34Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "8a994253_5d01fa9e",
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a77dc43_af911700",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-06-25T12:10:47Z",
       "side": 1,
       "message": "I don\u0027t understand this comment, you don\u0027t seem to be converting optimized_code_entry to CodeDataContainer?",
+      "range": {
+        "startLine": 1053,
+        "startChar": 0,
+        "endLine": 1054,
+        "endChar": 19
+      },
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "757a1764_1bcd1b57",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1054,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T17:00:34Z",
+      "side": 1,
+      "message": "This is a leftover. Removed.",
+      "parentUuid": "8a77dc43_af911700",
       "range": {
         "startLine": 1053,
         "startChar": 0,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d19aac0_164cb063",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1864,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T17:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3c5d81d_476239ed",
+      "range": {
+        "startLine": 1864,
+        "startChar": 6,
+        "endLine": 1864,
+        "endChar": 33
+      },
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff43183_22a2b5a6",
@@ -111,6 +177,30 @@
       "writtenOn": "2021-06-25T12:10:47Z",
       "side": 1,
       "message": "Similarly, maybe we could have AssertCodeT which checks for CODE or CODE_DATA_CONTAINER depending on the bool.",
+      "range": {
+        "startLine": 2718,
+        "startChar": 21,
+        "endLine": 2718,
+        "endChar": 44
+      },
+      "revId": "7c8ca1aef545d2b18f6b7925907c27deb5657bb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91324f01_cbd3a122",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2718,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-25T17:00:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff43183_22a2b5a6",
       "range": {
         "startLine": 2718,
         "startChar": 21,
