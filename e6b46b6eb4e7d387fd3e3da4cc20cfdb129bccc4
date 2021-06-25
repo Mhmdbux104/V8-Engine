@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b36a47_eb0f2523",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T14:48:53Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me why the stability dependency and the dictionary_map flag are the only things affected by out-of-date access infos.",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b124b7f_5435597d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T14:48:53Z",
+      "side": 1,
+      "message": "I think we should use kAssumeMemoryFence here (see also https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8844194758884957328/+/u/Check_-_stress_concurrent_inlining/concurrent-proto-change).",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380f21b6_bbba8ea3",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4328,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T14:48:53Z",
+      "side": 1,
+      "message": "Why is this change part of the CL?",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
