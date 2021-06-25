@@ -884,6 +884,26 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   JSHeapBroker* const broker_;
 };
 
+namespace {
+
+enum class FastCallArgumentCategory : uint8_t {
+  kInvalid,
+  kBoolean,     // CTypeInfo::type_ == kBool
+  kNumeric,     // CTypeInfo::type_ == kInt32|kUint64|kFloat32|kFloat64
+  kBigInt,      // CTypeInfo::type_ == kInt64|kUint32
+  kObject,      // CTypeinfo::type_ == kV8Value|kApiObject ???
+  kSequence,    // CTypeInfo::sequence_type_ == kScalar
+  kTypedArray,  // CTypeInfo::sequence_type_ == kIsTypedArray
+};
+
+struct FastCallOverloadsResolutionResult {
+  int distinguishable_arg_index;
+  std::vector<FastCallArgumentCategory> categories;
+  CTypeInfo::Type typed_array_type;
+};
+
+}  // namespace
+
 class FastApiCallReducerAssembler : public JSCallReducerAssembler {
  public:
   FastApiCallReducerAssembler(
@@ -906,12 +926,95 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     InitializeEffectControl(effect, NodeProperties::GetControlInput(node));
   }
 
-  TNode<Object> ReduceFastApiCall() {
-    JSCallNode n(node_ptr());
+  InstanceType GetTypedArrayInstanceType(CTypeInfo::Type type) {
+    switch (type) {
+      case CTypeInfo::Type::kInt32:
+        return INT32_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kUint32:
+        return UINT32_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kInt64:
+        return BIGINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kUint64:
+        return BIGUINT64_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kFloat32:
+        return FLOAT32_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kFloat64:
+        return FLOAT64_TYPED_ARRAY_CONSTRUCTOR_TYPE;
+      case CTypeInfo::Type::kVoid:
+      case CTypeInfo::Type::kBool:
+      case CTypeInfo::Type::kV8Value:
+      case CTypeInfo::Type::kApiObject:
+        UNREACHABLE();
+        break;
+    }
+  }
 
-    // Multiple function overloads not supported yet, always call the first
-    // overload with the same arity.
-    const size_t c_overloads_index = 0;
+  Node* GenerateOverloadResolutionGraph(
+      const FastCallOverloadsResolutionResult& overloads_resolution,
+      TNode<Object> arg, Node* call_node) {
+    auto if_heap_object_label = MakeLabel();
+    auto if_slow_call_label = MakeLabel();
+    auto result_label = MakeLabel(MachineRepresentation::kTagged);
+
+    // Check whether the argument is a HeapObject.
+    Node* check_is_smi = graph()->NewNode(simplified()->ObjectIsSmi(), arg);
+    GotoIf(check_is_smi, &if_slow_call_label);
+
+    // Check that the argument is not undefined.
+    Node* check_undefined = graph()->NewNode(
+        simplified()->ReferenceEqual(), arg, jsgraph()->UndefinedConstant());
+    GotoIf(check_undefined, &if_slow_call_label);
+    Goto(&if_heap_object_label);
+
+    Bind(&if_heap_object_label);
+    {
+      TNode<HeapObject> heap_obj = TNode<HeapObject>::UncheckedCast(arg);
+
+      for (size_t i = 0; i < overloads_resolution.categories.size(); i++) {
+        auto next = MakeLabel();
+
+        if (overloads_resolution.categories[i] ==
+            FastCallArgumentCategory::kSequence) {
+          auto l = MakeLabel();
+
+          GotoIf(HasInstanceType(heap_obj, JS_ARRAY_TYPE), &l);
+          Goto(&next);
+
+          Bind(&l);
+          Node* fast_call = ReduceFastApiCall(i);
+          Goto(&result_label, fast_call);
+        } else if (overloads_resolution.categories[i] ==
+                   FastCallArgumentCategory::kTypedArray) {
+          auto l = MakeLabel();
+
+          InstanceType typed_array_instance_type =
+              GetTypedArrayInstanceType(overloads_resolution.typed_array_type);
+          GotoIf(HasInstanceType(heap_obj, typed_array_instance_type), &l);
+          Goto(&next);
+
+          Bind(&l);
+          Node* fast_call = ReduceFastApiCall(i);
+          Goto(&result_label, fast_call);
+        }
+
+        Bind(&next);
+      }
+      Goto(&if_slow_call_label);
+    }
+
+    Bind(&if_slow_call_label);
+    {
+      NodeProperties::ReplaceControlInput(call_node, control());
+      UpdateEffectControlWith(call_node);
+      Goto(&result_label, call_node);
+    }
+
+    Bind(&result_label);
+    return result_label.PhiAt(0);
+  }
+
+  TNode<Object> ReduceFastApiCall(size_t c_overloads_index) {
+    JSCallNode n(node_ptr());
 
     // C arguments include the receiver at index 0. Thus C index 1 corresponds
     // to the JS argument 0, etc.
@@ -922,11 +1025,8 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
     int cursor = 0;
     base::SmallVector<Node*, kInlineSize> inputs(c_argument_count + arity_ +
                                                  kExtraInputsCount);
-    // Multiple function overloads not supported yet, always call the first
-    // overload.
     inputs[cursor++] = ExternalConstant(ExternalReference::Create(
         c_candidate_functions_[c_overloads_index].first));
-
     inputs[cursor++] = n.receiver();
 
     // TODO(turbofan): Consider refactoring CFunctionInfo to distinguish
@@ -1002,6 +1102,22 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
                              c_candidate_functions_[c_overloads_index].second,
                              feedback(), descriptor),
                          static_cast<int>(inputs_size), inputs));
+  }
+
+  TNode<Boolean> HasInstanceType(TNode<HeapObject> heap_object,
+                                 InstanceType type) {
+    // Load the {value} map and instance type.
+    Node* map =
+        graph()->NewNode(simplified()->LoadField(AccessBuilder::ForMap()),
+                         heap_object, effect(), control());
+    InitializeEffectControl(map, control());
+    Node* instance_type = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForMapInstanceType()), map,
+        effect(), control());
+    InitializeEffectControl(instance_type, control());
+    Node* check = graph()->NewNode(simplified()->ReferenceEqual(),
+                                   instance_type, jsgraph()->Constant(type));
+    return TNode<Boolean>::UncheckedCast(check);
   }
 
   const ZoneVector<std::pair<Address, const CFunctionInfo*>>
@@ -3547,6 +3663,86 @@ bool Has64BitIntegerParamsInSignature(const CFunctionInfo* c_signature) {
 }  // namespace
 #endif
 
+namespace {
+FastCallArgumentCategory GetFastCallArgumentCategory(
+    const CTypeInfo* type_info) {
+  if (type_info->GetSequenceType() == CTypeInfo::SequenceType::kIsSequence) {
+    return FastCallArgumentCategory::kSequence;
+  } else if (type_info->GetSequenceType() ==
+             CTypeInfo::SequenceType::kIsTypedArray) {
+    return FastCallArgumentCategory::kTypedArray;
+  } else if (type_info->GetSequenceType() == CTypeInfo::SequenceType::kScalar) {
+    switch (type_info->GetType()) {
+      case CTypeInfo::Type::kBool:
+        return FastCallArgumentCategory::kBoolean;
+      case CTypeInfo::Type::kInt32:
+      case CTypeInfo::Type::kUint32:
+      case CTypeInfo::Type::kFloat32:
+      case CTypeInfo::Type::kFloat64:
+        return FastCallArgumentCategory::kNumeric;
+      case CTypeInfo::Type::kInt64:
+      case CTypeInfo::Type::kUint64:
+        return FastCallArgumentCategory::kBigInt;
+      case CTypeInfo::Type::kV8Value:
+      case CTypeInfo::Type::kApiObject:
+        return FastCallArgumentCategory::kObject;
+      case CTypeInfo::Type::kVoid:
+      default:
+        return FastCallArgumentCategory::kInvalid;
+    }
+  } else {
+    return FastCallArgumentCategory::kInvalid;
+  }
+}
+
+FastCallOverloadsResolutionResult ResolveFastCallOverloads(
+    Zone* zone,
+    const ZoneVector<std::pair<Address, const CFunctionInfo*>>& candidates,
+    unsigned int arg_count) {
+  for (unsigned int arg_index = 0; arg_index < arg_count; arg_index++) {
+    std::map<FastCallArgumentCategory, std::vector<int>> map;
+    for (size_t i = 0; i < candidates.size(); i++) {
+      const CTypeInfo& type_info =
+          candidates[i].second->ArgumentInfo(arg_index + 1);
+      FastCallArgumentCategory category =
+          GetFastCallArgumentCategory(&type_info);
+      map[category].push_back(static_cast<int>(i));
+    }
+
+    // Overload resolution only supported with sequences and typed arrays.
+    // The presence of a sequence or typed array argument identifies the
+    // distinguishable_arg_index, the case of matching sequence arguments or
+    // matching typed array arguments is not supported.
+    if (map.find(FastCallArgumentCategory::kSequence) != map.end() ||
+        map.find(FastCallArgumentCategory::kTypedArray) != map.end()) {
+      // At the distinguishable argument index all types must be
+      // distinguishable.
+      std::vector<FastCallArgumentCategory> categories;
+      categories.resize(candidates.size());
+      CTypeInfo::Type typed_array_type = CTypeInfo::Type::kVoid;
+      for (auto it = map.begin(); it != map.end(); ++it) {
+        if (it->second.size() != 1) return {-1, {}, CTypeInfo::Type::kVoid};
+        int candidate_index = it->second[0];
+        categories[candidate_index] = it->first;
+        if (it->first == FastCallArgumentCategory::kTypedArray) {
+          typed_array_type = candidates[candidate_index]
+                                 .second->ArgumentInfo(arg_index + 1)
+                                 .GetType();
+        }
+      }
+      return {arg_index, categories, typed_array_type};
+    } else {
+      // Before the distinguishable argument index the types must match.
+      if (map.size() > 1) {
+        return {-1, {}, CTypeInfo::Type::kVoid};
+      }
+    }
+  }
+  return {-1, {}, CTypeInfo::Type::kVoid};
+}
+
+}  // namespace
+
 // Given a FunctionTemplateInfo, checks whether the fast API call can be
 // optimized, applying the initial step of the overload resolution algorithm:
 // Given an overload set function_template_info.c_signatures, and a list of
@@ -3621,10 +3817,8 @@ Reduction JSCallReducer::ReduceCallApiFunction(
                        ? global_proxy
                        : n.receiver();
   Node* holder;
-  Node* context = n.context();
   Effect effect = n.effect();
   Control control = n.control();
-  FrameState frame_state = n.frame_state();
 
   if (!shared.function_template_info().has_value()) {
     TRACE_BROKER_MISSING(
@@ -3780,15 +3974,48 @@ Reduction JSCallReducer::ReduceCallApiFunction(
 
   ZoneVector<std::pair<Address, const CFunctionInfo*>> c_candidate_functions =
       CanOptimizeFastCall(graph()->zone(), function_template_info, argc);
-  if (!c_candidate_functions.empty()) {
+
+  if (c_candidate_functions.size() == 0) {
+    TransformApiCallToSlowCall(node, function_template_info, receiver, holder,
+                               shared, effect);
+    return Changed(node);
+  } else if (c_candidate_functions.size() == 1) {
     FastApiCallReducerAssembler a(this, node, function_template_info,
                                   c_candidate_functions, receiver, holder,
                                   shared, target, argc, effect);
-    Node* fast_call_subgraph = a.ReduceFastApiCall();
+    Node* fast_call_subgraph = a.ReduceFastApiCall(0);
     ReplaceWithSubgraph(&a, fast_call_subgraph);
-
     return Replace(fast_call_subgraph);
+  } else {
+    // Manage function overloads with same arity.
+    FastApiCallReducerAssembler a(this, node, function_template_info,
+                                  c_candidate_functions, receiver, holder,
+                                  shared, target, argc, effect);
+
+    FastCallOverloadsResolutionResult result =
+        ResolveFastCallOverloads(graph()->zone(), c_candidate_functions, argc);
+    TNode<Object> arg = n.Argument(result.distinguishable_arg_index);
+
+    // Clone {node} because it will be replaced with the subgraph.
+    Node* slow_node = graph()->CloneNode(node);
+    TransformApiCallToSlowCall(slow_node, function_template_info, receiver,
+                               holder, shared, effect);
+    Node* subgraph = a.GenerateOverloadResolutionGraph(result, arg, slow_node);
+    DCHECK_NOT_NULL(subgraph);
+    return ReplaceWithSubgraph(&a, subgraph);
   }
+}
+
+void JSCallReducer::TransformApiCallToSlowCall(
+    Node* node, const FunctionTemplateInfoRef& function_template_info,
+    Node* receiver, Node* holder, const SharedFunctionInfoRef shared,
+    Node* effect) {
+  JSCallNode n(node);
+  CallParameters const& p = n.Parameters();
+  int const argc = p.arity_without_implicit_args();
+  Node* target = n.target();
+  Node* context = n.context();
+  FrameState frame_state = n.frame_state();
 
   CallHandlerInfoRef call_handler_info = *function_template_info.call_code();
   Callable call_api_callback = CodeFactory::CallApiCallback(isolate());
@@ -3816,7 +4043,6 @@ Reduction JSCallReducer::ReduceCallApiFunction(
   node->ReplaceInput(6 + argc + 1, continuation_frame_state);
   node->ReplaceInput(6 + argc + 2, effect);
   NodeProperties::ChangeOp(node, common()->Call(call_descriptor));
-  return Changed(node);
 }
 
 namespace {

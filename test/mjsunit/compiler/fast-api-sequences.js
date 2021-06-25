@@ -95,3 +95,40 @@ assertThrows(() => add_all_sequence_mismatch(Symbol()));
 assertOptimized(add_all_sequence_mismatch);
 assertEquals(0, fast_c_api.fast_call_count());
 assertEquals(1, fast_c_api.slow_call_count());
+
+
+// ----------- Test function overloads with same arity. -----------
+
+// Test function overload between JSArray and TypedArray.
+function overloaded_test(should_fallback = false) {
+  let js_array = [1.1, 2.2, 3.3];
+  return fast_c_api.add_all_overload(false /* should_fallback */, js_array);
+}
+
+%PrepareFunctionForOptimization(overloaded_test);
+let result = overloaded_test();
+assertEquals(6.6, result);
+
+fast_c_api.reset_counts();
+%OptimizeFunctionOnNextCall(overloaded_test);
+result = overloaded_test();
+assertEquals(6.6, result);
+assertOptimized(overloaded_test);
+assertEquals(1, fast_c_api.fast_call_count());
+
+
+// Test function overloads with undefined.
+function overloaded_test_typed_array(should_fallback = false) {
+  return fast_c_api.add_all_overload(false /* should_fallback */, undefined);
+}
+
+%PrepareFunctionForOptimization(overloaded_test_typed_array);
+result = overloaded_test_typed_array();
+assertEquals(0, result);
+
+fast_c_api.reset_counts();
+%OptimizeFunctionOnNextCall(overloaded_test_typed_array);
+result = overloaded_test_typed_array();
+assertEquals(0, result);
+assertOptimized(overloaded_test_typed_array);
+assertEquals(0, fast_c_api.fast_call_count());

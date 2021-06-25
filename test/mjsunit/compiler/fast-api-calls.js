@@ -179,7 +179,7 @@ assertOptimized(add_32bit_int_mismatch);
 assertEquals(1, fast_c_api.fast_call_count());
 assertEquals(0, fast_c_api.slow_call_count());
 
-// Test function overloads
+// Test function overloads with different arity.
 const add_all_32bit_int_arg1 = -42;
 const add_all_32bit_int_arg2 = 45;
 const add_all_32bit_int_arg3 = -12345678;
