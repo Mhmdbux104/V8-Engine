@@ -120,6 +120,24 @@
       "parentUuid": "53e6b695_ad8cf81e",
       "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d6175f_e3e248b6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5209,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-25T11:37:58Z",
+      "side": 1,
+      "message": "On second thought, the scope would be overkill. I\u0027d say either keep it all here (but textually close together), or define a Call helper that wraps __ Call with the pre and post steps.",
+      "parentUuid": "c4ac2ae5_217a7a65",
+      "revId": "ce44afff02e1b9c20efadb0dff419f9f13451f44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
