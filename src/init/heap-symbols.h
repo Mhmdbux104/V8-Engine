@@ -120,7 +120,6 @@
   V(_, upper_string, "upper")                                       \
   V(_, usage_string, "usage")                                       \
   V(_, useGrouping_string, "useGrouping")                           \
-  V(_, UTC_string, "UTC")                                           \
   V(_, unit_string, "unit")                                         \
   V(_, unitDisplay_string, "unitDisplay")                           \
   V(_, weekday_string, "weekday")                                   \
@@ -239,6 +238,7 @@
   V(_, Int32Array_string, "Int32Array")                               \
   V(_, Int8Array_string, "Int8Array")                                 \
   V(_, isExtensible_string, "isExtensible")                           \
+  V(_, iso8601_string, "iso8601")                                     \
   V(_, jsMemoryEstimate_string, "jsMemoryEstimate")                   \
   V(_, jsMemoryRange_string, "jsMemoryRange")                         \
   V(_, keys_string, "keys")                                           \
@@ -345,6 +345,7 @@
   V(_, undefined_to_string, "[object Undefined]")                     \
   V(_, unicode_string, "unicode")                                     \
   V(_, URIError_string, "URIError")                                   \
+  V(_, UTC_string, "UTC")                                             \
   V(_, value_string, "value")                                         \
   V(_, valueOf_string, "valueOf")                                     \
   V(_, WeakMap_string, "WeakMap")                                     \

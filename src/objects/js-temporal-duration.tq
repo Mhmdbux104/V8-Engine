@@ -1,0 +1,19 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-duration.h'
+
+@generateCppClass
+extern class JSTemporalDuration extends JSObject {
+  years: int32;
+  months: int32;
+  weeks: int32;
+  days: int32;
+  hours: int32;
+  minutes: int32;
+  seconds: int32;
+  milliseconds: int32;
+  microseconds: int32;
+  nanoseconds: int32;
+}
