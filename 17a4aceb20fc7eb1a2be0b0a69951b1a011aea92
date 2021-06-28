@@ -39,6 +39,30 @@
       },
       "revId": "17a4aceb20fc7eb1a2be0b0a69951b1a011aea92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b156cc_53205ece",
+        "filename": "src/inspector/v8-inspector-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-28T13:45:12Z",
+      "side": 1,
+      "message": "Yes, see https://crrev.com/c/2992711 for a test.",
+      "parentUuid": "aed5e304_7e3b79e0",
+      "range": {
+        "startLine": 553,
+        "startChar": 33,
+        "endLine": 553,
+        "endChar": 52
+      },
+      "revId": "17a4aceb20fc7eb1a2be0b0a69951b1a011aea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
