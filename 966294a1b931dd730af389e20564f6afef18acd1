@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a040a7c_6eb0610c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472b55a5_c38efaac",
+      "range": {
+        "startLine": 902,
+        "startChar": 6,
+        "endLine": 902,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "043fe851_5f6a063f",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "This can be a MakeDeferredLabel, I believe (marking it as less probable to jump to). Same goes for the label in GenerateOverloadResolutionGraph.",
+      "range": {
+        "startLine": 965,
+        "startChar": 30,
+        "endLine": 965,
+        "endChar": 39
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d9d027_2a2395c0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043fe851_5f6a063f",
       "range": {
         "startLine": 965,
         "startChar": 30,
@@ -113,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c0b87d1_fa580143",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Ok! But what if we call:\n    foo(42, [1, 2, 3], undefined)?\n\nIn this case we could pass .0 for the float argument. I guess this should also not be allowed; the WebIDL might have been:\n    foo(int, JSArray, optional float \u003d 3.14)\n    foo(int, TypedArray, optional float \u003d 3.14)\n    \nthat would be transformed into these 4 overloads:\n    foo(int, JSArray)\n    foo(int, JSArray, float)\n    foo(int, TypedArray)\n    foo(int, TypedArray, float)\n\nSo passing \u0027undefined\u0027 would be ambiguous.",
+      "parentUuid": "77540b19_01c0c7a3",
+      "range": {
+        "startLine": 1008,
+        "startChar": 7,
+        "endLine": 1008,
+        "endChar": 47
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbc6311c_e398e666",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -124,6 +196,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "nit: Please add a comment that this handles the TypedArray/JSArray case.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 10,
+        "endLine": 1017,
+        "endChar": 30
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35061318_6da9b43a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc6311c_e398e666",
       "range": {
         "startLine": 1017,
         "startChar": 10,
@@ -157,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c5aad9_9210cd7a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Yes, good point; at this moment it should be always two.",
+      "parentUuid": "ddefaa26_ef4767ae",
+      "range": {
+        "startLine": 1021,
+        "startChar": 29,
+        "endLine": 1021,
+        "endChar": 67
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb3738f2_570771cc",
@@ -170,6 +290,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "nit: Let\u0027s use a more descriptive name.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164f8a1d_9e1917d0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3738f2_570771cc",
       "range": {
         "startLine": 1026,
         "startChar": 15,
@@ -203,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab2d37a0_e37fed70",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803b932b_081d6b00",
+      "range": {
+        "startLine": 1048,
+        "startChar": 15,
+        "endLine": 1048,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef237cb1_cf9fda64",
@@ -216,6 +384,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "I think here we need NumberEqual, which is what we use in e.g. JSTypedLowering - https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-typed-lowering.cc;l\u003d1235?q\u003dsrc%2Fcompiler%2Fjs-typed-lowering.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F",
+      "range": {
+        "startLine": 1175,
+        "startChar": 49,
+        "endLine": 1175,
+        "endChar": 63
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30243adc_4309191a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef237cb1_cf9fda64",
       "range": {
         "startLine": 1175,
         "startChar": 49,
@@ -273,6 +465,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fec2f3_b540209e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866dce06_20f9848a",
+      "range": {
+        "startLine": 3741,
+        "startChar": 38,
+        "endLine": 3741,
+        "endChar": 54
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94435626_5b16d039",
@@ -286,6 +502,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "nit: could you define a constant for this, e.g. kReceiver?",
+      "range": {
+        "startLine": 3744,
+        "startChar": 57,
+        "endLine": 3744,
+        "endChar": 58
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f5aad16_e6e01467",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3744,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94435626_5b16d039",
       "range": {
         "startLine": 3744,
         "startChar": 57,
@@ -319,6 +559,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3715ab87_ea59d2a5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done. Sorry, it was a confused comment.",
+      "parentUuid": "7d6a2d8d_7034dff0",
+      "range": {
+        "startLine": 3752,
+        "startChar": 46,
+        "endLine": 3752,
+        "endChar": 73
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5f72706_640fe54b",
@@ -332,6 +596,30 @@
       "writtenOn": "2021-06-28T16:27:56Z",
       "side": 1,
       "message": "nit: Could you also add a comment which invalid case this if handles?",
+      "range": {
+        "startLine": 3766,
+        "startChar": 12,
+        "endLine": 3766,
+        "endChar": 34
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b9f58c_ddd4b20c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T23:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5f72706_640fe54b",
       "range": {
         "startLine": 3766,
         "startChar": 12,
