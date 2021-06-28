@@ -39,6 +39,30 @@
       },
       "revId": "31e30281e7d845824297a43b49c82c4ee3bad927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e2bda5_dc69592a",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2021-06-28T10:34:23Z",
+      "side": 1,
+      "message": "`input` is a float, so this conversion was happening implicitly; this merely makes it explicit.  Neither float nor double can precisely represent this particular value; for both, the closest representable value is 1 higher, since that\u0027s a power of two and can fit in a smaller mantissa + exponent.\n\nIf I read the code correctly here, this off-by-one difference will have no effect, since we already know the value is out of range and we\u0027re simply trying to check whether it\u0027s too high or too low (?).  I suppose this code could simply be \"if (input \u003e 0)\" ?",
+      "parentUuid": "3a6aac7b_cfa4f2fb",
+      "range": {
+        "startLine": 241,
+        "startChar": 15,
+        "endLine": 241,
+        "endChar": 33
+      },
+      "revId": "31e30281e7d845824297a43b49c82c4ee3bad927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
