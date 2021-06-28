@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "affa1a5f_9222e3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-28T09:56:25Z",
+      "side": 1,
+      "message": "thanks for review!",
+      "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6a8bcd_9c735eb0",
@@ -82,6 +99,30 @@
       "writtenOn": "2021-06-25T19:47:23Z",
       "side": 1,
       "message": "I was wondering how this is passing the bots since you renamed the CSA method to LoadJSTypedArrayRawLength, and it turns out this is calling a Torque-generated method that\u0027s equivalent to LoadJSTypedArrayRawLength, which is a bad footgun.\n\nIt\u0027d be nice to tell Torque to not generate a CSA method for it. I couldn\u0027t find an annotation for such a thing, so might need to add it.\n\nFor now, should do a src/-wide grep to make sure there aren\u0027t other calls to LoadJSTypedArrayLength.",
+      "range": {
+        "startLine": 13782,
+        "startChar": 13,
+        "endLine": 13782,
+        "endChar": 35
+      },
+      "revId": "ab242829ac2aa930a8172620a3236c214e9b6dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5ff19c_16f9a4a5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13782,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-28T09:56:25Z",
+      "side": 1,
+      "message": "Oops, good catch! So the orig CSA code was unnecessary o.O\n\nWith this new information in mind, I removed LoadJSTypedArrayRawLength altogether, it\u0027s not worth the complexity just to be able to add the word \"raw\" in it.",
+      "parentUuid": "ee6a8bcd_9c735eb0",
       "range": {
         "startLine": 13782,
         "startChar": 13,
