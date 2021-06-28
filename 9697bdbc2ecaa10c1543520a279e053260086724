@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a8a0563_9009a9f5",
+        "filename": "src/base/pass-key.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-28T16:47:31Z",
+      "side": 1,
+      "message": "It is not an exact copy. The constructor is different. They use `PassKey() {}` instead of `explicit PassKey() \u003d default;`. I think they might have a bug or an oudated comment too.\n\nIn any case, it wouldn\u0027t let me upload the patchset if I didn\u0027t have the V8 copyright.",
+      "parentUuid": "76635b03_e37979e3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0299688a_008bbe29",
         "filename": "src/objects/string.h",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-28T16:15:03Z",
       "side": 1,
       "message": "I could be wrong, but it looks like you added new mutators but haven\u0027t removed the original ones. I guess they\u0027re on String, in which case case this would hide them if done via SlicedString, but not if done via String.\n\n(Possibly this is because it\u0027s just a proof-of-concept and you\u0027re trying to avoid changing too much code, but actually I think it\u0027s important to show all the cases of a change like to make sure it actually works everywhere).",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 72
+      },
+      "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b7ca6be_53b79bbd",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-28T16:47:31Z",
+      "side": 1,
+      "message": "Yeah this is something I am still not 100% on what\u0027s the right approach. We could potentially have a subclass which has a particular member which should only be called at initialization time, but the base class might allow that member to be written at any time. Then, the base class should still have the non-PassKey method but besides doing a runtime check not sure how we would forbid the subclass from ever calling the base class method.\nIf we encounter such a case, an alternative could be to refactor the classes but that could entail a lot of work.\n\nFYI parent and offset are members of SlicedString, length is part of String, and raw_hash_field is part of Name.",
+      "parentUuid": "0299688a_008bbe29",
       "range": {
         "startLine": 806,
         "startChar": 0,
