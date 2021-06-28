@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "59cd1b9b_80d023f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T15:48:43Z",
+      "side": 1,
+      "message": "Fly-by comment, looks good overall. Thanks for sharing!",
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e088b2f6_d3f03ec8",
         "filename": "src/bigint/mul-karatsuba.cc",
         "patchSetId": 1
@@ -77,6 +94,29 @@
       "writtenOn": "2021-06-25T14:41:19Z",
       "side": 1,
       "message": "Renamed to make the name more descriptive.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "98e3d62bf2039c016bd4cd3f1ef01d330dfde6fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451b276d_743efa76",
+        "filename": "src/bigint/vector-arithmetic.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T15:48:43Z",
+      "side": 1,
+      "message": "nit: should we mark this and the subtraction below as V8_WARN_UNUSED_RESULT, then have a dummy variable where we\u0027re sure they can\u0027t overflow?",
       "range": {
         "startLine": 17,
         "startChar": 8,
