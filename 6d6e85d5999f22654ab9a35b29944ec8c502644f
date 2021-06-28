@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb560d86_b277f0dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-28T16:53:03Z",
+      "side": 1,
+      "message": "I want to move the ones used by parts of conversions.* (e.g. all the ones without HeapObjects or Isolates).\n\nSo basically that\u0027s IsWhiteSpaceOrLineTerminator, which depends on kOneByteCharFlags which depends on BuildOneByteCharFlags, which depends on nearly everything else in char-predicates-inl.h. Additionally since kOneByteCharFlags is used by IsIdentifyStart/IsIdentifierPart, it doesn\u0027t makes sense to separate them.\n\nAll these functions are defined in terms of JS spec concepts but would likely be common to many environments.",
+      "parentUuid": "2ffb12c8_d71ae40c",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fdeb12c_ed0c60ca",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "+1\n\nI think if it requires JS-specific knowledge I don\u0027t think we should move it into base/.",
       "parentUuid": "7fdeb12c_ed0c60ca",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2943515b_a0954b35",
+        "filename": "src/base/char-predicates.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-28T16:53:03Z",
+      "side": 1,
+      "message": "So the issue here is the nature of our dependencies.\n\nThis needs to be importable by some subset of conversions which then needs to be importable by src/inspector:inspector and :v8_base_without_compiler. Unfortunately :inspector despite being heavily entwined with v8 is exposed as a v8_source_set.\n\ninspector/string-16.cc calls into numbers/conversions.cc\n\nBUT inspector doesn\u0027t depend on v8_base_without_compiler because to do so would create a cycle since v8_base_without_compiler depends on inspector. So this only works because every time we depend on inspector, something else is depending on v8_base_without_compiler and so its symbols are available.\n\nIf I create a new v8_source_set containing the necessary parts of conversions and char-predicates and then have inspector and v8_base_without_compiler depend on it then everything will be alright until you try and build node, which depends directly on the inspector v8_source_set which will then cause all these functions to be imported into two DLLs causing ODR violations.\n\nSo I guess if v8_libbase is not the right place for these kinds of things, then I could create a new component that is exposed as a DLL (and has its own import macros) that has all the parts common to v8_base_without_compiler.\n\nI suspect my main reservation about creating such a thing is naming it. How about v8_mezzanine? :)",
+      "parentUuid": "183585e1_87be6162",
       "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
