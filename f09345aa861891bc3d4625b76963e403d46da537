@@ -16,6 +16,29 @@
       "message": "Hi Sigurd, PTAL.",
       "revId": "f09345aa861891bc3d4625b76963e403d46da537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99e6139_7dcedbd7",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-06-28T07:56:02Z",
+      "side": 1,
+      "message": "Don\u0027t we access live_ranges() by virtual register as index? See GetOrCreateLiveRangeFor and it\u0027s use-sites.",
+      "range": {
+        "startLine": 4631,
+        "startChar": 20,
+        "endLine": 4631,
+        "endChar": 33
+      },
+      "revId": "f09345aa861891bc3d4625b76963e403d46da537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
