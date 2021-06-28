@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d59e1a_372eb5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-28T18:48:45Z",
+      "side": 1,
+      "message": "Two fly-by questions to Liviu below. Not blocking this CL.",
+      "revId": "ea73ef8296e687ae6ca3aac0029b7a88f2289d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ed2767b_32fe9583",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 1195,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-28T18:48:45Z",
+      "side": 1,
+      "message": "@Liviu, it\u0027s a bit odd that we get prio 30 when moving it from experimental to main. Either on experimental it should also have an explicit prio 30 or a lower prio.",
+      "range": {
+        "startLine": 1195,
+        "startChar": 6,
+        "endLine": 1195,
+        "endChar": 18
+      },
+      "revId": "ea73ef8296e687ae6ca3aac0029b7a88f2289d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f800c54a_042b21e4",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 7
+      },
+      "lineNbr": 4213,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-28T18:48:45Z",
+      "side": 1,
+      "message": "@Liviu, can we hardcode this to true somewhere?",
+      "range": {
+        "startLine": 4210,
+        "startChar": 6,
+        "endLine": 4213,
+        "endChar": 7
+      },
+      "revId": "ea73ef8296e687ae6ca3aac0029b7a88f2289d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
