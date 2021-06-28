@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7a67e33c_7d3492ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-28T08:15:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0dcf28cd0b6351373a97ade86b5b56c9d01db8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "213d036a_818abe69",
         "filename": "bazel/defs.bzl",
         "patchSetId": 3
@@ -14,6 +31,30 @@
       "writtenOn": "2021-06-28T08:11:53Z",
       "side": 1,
       "message": "pfff, I hate single-dash long arguments 😄, only noticing this now.",
+      "range": {
+        "startLine": 158,
+        "startChar": 17,
+        "endLine": 158,
+        "endChar": 25
+      },
+      "revId": "0dcf28cd0b6351373a97ade86b5b56c9d01db8b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238dcd79_8a8d835b",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-28T08:15:09Z",
+      "side": 1,
+      "message": "That\u0027s (unfortunately) what torque uses! 😊",
+      "parentUuid": "213d036a_818abe69",
       "range": {
         "startLine": 158,
         "startChar": 17,
