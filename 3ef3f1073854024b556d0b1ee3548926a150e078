@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6313d54d_16c31b64",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62d83221_0c3b8961",
+      "range": {
+        "startLine": 895,
+        "startChar": 0,
+        "endLine": 896,
+        "endChar": 61
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc9d461f_5987619f",
@@ -125,6 +149,30 @@
       "side": 1,
       "message": "Labels are similar to C++ goto labels - you could mark beginning of a code section with them and jump to them (also conditionally). Not really detailed doc can be found here - https://docs.google.com/document/d/16WdvJCb7M2nyywDd2Kt7Z8ZB9b9uGtwCywOY1Ga6y0w/edit?ts\u003d5bebf98b#heading\u003dh.4iohjdg7471e (I\u0027ll send you and Seth write permissions, so please feel free to comment on which sections need expansion).",
       "parentUuid": "cc9d461f_5987619f",
+      "range": {
+        "startLine": 978,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 31
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afd16b3_c3e03cae",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "cdcf7ace_94ba87c7",
       "range": {
         "startLine": 978,
         "startChar": 0,
@@ -206,6 +254,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b92768_b510b422",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2fafc0_7ca3bb96",
+      "range": {
+        "startLine": 992,
+        "startChar": 10,
+        "endLine": 992,
+        "endChar": 75
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1311a70d_c9168dc3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2fafc0_7ca3bb96",
+      "range": {
+        "startLine": 992,
+        "startChar": 10,
+        "endLine": 992,
+        "endChar": 75
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7467007c_79c82710",
@@ -243,6 +339,30 @@
       "side": 1,
       "message": "Let\u0027s differentiate only between JSArrays and TypedArrays for now.",
       "parentUuid": "7467007c_79c82710",
+      "range": {
+        "startLine": 3674,
+        "startChar": 70,
+        "endLine": 3674,
+        "endChar": 77
+      },
+      "revId": "3ef3f1073854024b556d0b1ee3548926a150e078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ef1021_a2936422",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3674,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b61e5e2_b710ef89",
       "range": {
         "startLine": 3674,
         "startChar": 70,

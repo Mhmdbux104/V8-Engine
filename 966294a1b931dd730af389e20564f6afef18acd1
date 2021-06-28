@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "188693ca_eb6c7b3b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "Can arguments after the {distinguishable_arg_index} be undefined without going to the slow path?",
+      "range": {
+        "startLine": 1008,
+        "startChar": 7,
+        "endLine": 1008,
+        "endChar": 47
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c08601e_a9e32b0b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-28T02:33:37Z",
+      "side": 1,
+      "message": "ZoneVector\u003cint\u003e does not compile as value_type of a map.",
+      "range": {
+        "startLine": 3741,
+        "startChar": 38,
+        "endLine": 3741,
+        "endChar": 54
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
