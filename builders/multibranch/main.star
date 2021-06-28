@@ -54,6 +54,14 @@ exceptions(
         in_console = "main/Linux64",
     ),
     v8_builder(
+        name = "V8 Fuchsia",
+        bucket = "ci",
+        dimensions = {"host_class": "multibot"},
+        properties = {"target_platform": "fuchsia", "builder_group": "client.v8"},
+        use_goma = GOMA.DEFAULT,
+        notifies = ["beta/stable notifier"],
+    ),
+    v8_builder(
         name = "V8 Fuchsia - builder",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
