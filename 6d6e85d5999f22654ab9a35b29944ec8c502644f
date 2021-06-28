@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ffb12c8_d71ae40c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-28T08:39:44Z",
+      "side": 1,
+      "message": "Are the conversions that you want to move to base/ JS-specific?",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fdeb12c_ed0c60ca",
@@ -66,6 +83,24 @@
       "writtenOn": "2021-06-25T13:51:48Z",
       "side": 1,
       "message": "Several methods in this file look JS-specific, so is moving this to src/base really the right approach? My mental model was always that base contains data structures and utilities that could be reused by other projects, i.e. it should not be specific to V8 or JS.",
+      "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183585e1_87be6162",
+        "filename": "src/base/char-predicates.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-06-28T08:39:44Z",
+      "side": 1,
+      "message": "+1\n\nI think if it requires JS-specific knowledge I don\u0027t think we should move it into base/.",
+      "parentUuid": "7fdeb12c_ed0c60ca",
       "revId": "6d6e85d5999f22654ab9a35b29944ec8c502644f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
