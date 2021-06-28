@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9e59c6f_ce38eecb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-28T07:42:17Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "c8739c85560dfac43b7545218368ff750aebd261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae7b327_09242568",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-28T07:42:17Z",
+      "side": 1,
+      "message": "FYI, None values are filtered out on construction.",
+      "range": {
+        "startLine": 290,
+        "startChar": 74,
+        "endLine": 290,
+        "endChar": 78
+      },
+      "revId": "c8739c85560dfac43b7545218368ff750aebd261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
