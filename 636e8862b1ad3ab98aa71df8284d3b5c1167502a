@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "636e8862b1ad3ab98aa71df8284d3b5c1167502a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f148fe9_2cca9984",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4373,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-28T07:21:41Z",
+      "side": 1,
+      "message": "Nit: I wonder if it is even worth checking for \"--wasm-trap-handler\", as it is the default behavior anyways. I guess it does not hurt either, so I don\u0027t mind too much.",
+      "revId": "636e8862b1ad3ab98aa71df8284d3b5c1167502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a583263_3b3f63be",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4373,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-28T07:21:41Z",
+      "side": 1,
+      "message": "Nit: I wonder if it is even worth checking for \"--wasm-trap-handler\", as it is the default behavior anyways. I guess it does not hurt either, so I don\u0027t mind too much.",
+      "revId": "636e8862b1ad3ab98aa71df8284d3b5c1167502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
