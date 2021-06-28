@@ -9,6 +9,7 @@
 
 #include "src/base/bits.h"
 #include "src/base/export-template.h"
+#include "src/base/pass-key.h"
 #include "src/base/strings.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/name.h"
@@ -22,6 +23,7 @@
 namespace v8 {
 namespace internal {
 
+class Factory;
 class SharedStringAccessGuardIfNeeded;
 
 enum InstanceType : uint16_t;
@@ -795,11 +797,16 @@ class ThinString : public TorqueGeneratedThinString<ThinString, String> {
 //  - truncating sliced string to enable otherwise unneeded parent to be GC'ed.
 class SlicedString : public TorqueGeneratedSlicedString<SlicedString, String> {
  public:
-  inline void set_parent(String parent,
+  inline void set_parent(base::PassKey<Factory> passkey, String parent,
                          WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   // Dispatched behavior.
   V8_EXPORT_PRIVATE uint16_t
   Get(int index, const SharedStringAccessGuardIfNeeded& access_guard) const;
+
+  inline void set_offset(base::PassKey<Factory> passkey, int offset);
+  inline void set_raw_hash_field(base::PassKey<Factory> passkey,
+                                 uint32_t value);
+  inline void set_length(base::PassKey<Factory> passkey, int32_t value);
 
   // Minimum length for a sliced string.
   static const int kMinLength = 13;
