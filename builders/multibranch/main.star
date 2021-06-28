@@ -261,6 +261,13 @@ in_category(
 in_category(
     "Fuchsia",
     main_multibranch_builder(
+        name = "V8 Fuchsia",
+        dimensions = {"host_class": "multibot"},
+        properties = {"target_platform": "fuchsia", "builder_group": "client.v8"},
+        use_goma = GOMA.DEFAULT,
+        notifies = ["beta/stable notifier"],
+    ),
+    main_multibranch_builder(
         name = "V8 Fuchsia - debug builder",
         dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
         properties = {"target_platform": "fuchsia", "builder_group": "client.v8"},
