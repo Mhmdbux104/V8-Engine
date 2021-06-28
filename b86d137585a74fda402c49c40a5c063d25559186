@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "309406dd_b89df49e",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-28T15:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe915a2_7ee4b6be",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58760031_88cef027",
@@ -94,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df16f3ba_4a085022",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-28T15:08:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58760031_88cef027",
+      "range": {
+        "startLine": 1720,
+        "startChar": 6,
+        "endLine": 1720,
+        "endChar": 18
+      },
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c58916_74ff2135",
@@ -107,6 +149,24 @@
       "writtenOn": "2021-06-23T17:51:24Z",
       "side": 1,
       "message": "Let\u0027s add some guard against megamorphic stub cache issues:\n\n  // StoreIC and StoreOwnIC share the same megamorphic stub cache which \n  // might cause issues in general (the handler with wrong semantics could\n  // theoretically be pulled out the cache), but it\u0027s ok as long as we use\n  // StoreOwnIC only for writing to properties that already exist on\n  // the receiver (the StoreIC is equivalent to StoreOwnIC in this case).\n  DCHECK_IMPLIES(IsStoreOwnIC(), it.IsFound());",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06d0ecc_1d33c5af",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-28T15:08:45Z",
+      "side": 1,
+      "message": "Done (I\u0027ve moved this to just before the call to UpdateCaches, though, to give it a chance to bail out in the case where the private name semantics aren\u0027t handled)",
+      "parentUuid": "09c58916_74ff2135",
       "revId": "b86d137585a74fda402c49c40a5c063d25559186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
