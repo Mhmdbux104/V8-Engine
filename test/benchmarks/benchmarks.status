@@ -80,6 +80,7 @@
 
 ['variant in [jitless, stress] and tsan', {
   # Very slow tests.
+  'kraken/audio-fft': [PASS, SLOW],
   'kraken/imaging-gaussian-blur': [SKIP],
   'octane/mandreel': [SKIP],
 }],  # 'variant in [jitless, stress] and tsan'
