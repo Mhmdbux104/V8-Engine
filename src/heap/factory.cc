@@ -11,6 +11,7 @@
 
 #include "src/ast/ast-source-ranges.h"
 #include "src/base/bits.h"
+#include "src/base/pass-key.h"
 #include "src/builtins/accessors.h"
 #include "src/builtins/constants-table-builder.h"
 #include "src/codegen/compilation-cache.h"
@@ -1044,10 +1045,11 @@ Handle<String> Factory::NewProperSubString(Handle<String> str, int begin,
                         : sliced_string_map();
   SlicedString slice = SlicedString::cast(New(map, AllocationType::kYoung));
   DisallowGarbageCollection no_gc;
-  slice.set_raw_hash_field(String::kEmptyHashField);
-  slice.set_length(length);
-  slice.set_parent(*str);
-  slice.set_offset(offset);
+  base::PassKey<Factory> pass_key;
+  slice.set_raw_hash_field(pass_key, String::kEmptyHashField);
+  slice.set_length(pass_key, length);
+  slice.set_parent(pass_key, *str);
+  slice.set_offset(pass_key, offset);
   return handle(slice, isolate());
 }
 
