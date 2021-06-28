@@ -849,9 +849,23 @@ inline int SeqTwoByteString::AllocatedSize() {
   return SizeFor(length(kAcquireLoad));
 }
 
-void SlicedString::set_parent(String parent, WriteBarrierMode mode) {
+void SlicedString::set_parent(base::PassKey<Factory> passkey, String parent,
+                              WriteBarrierMode mode) {
   DCHECK(parent.IsSeqString() || parent.IsExternalString());
   TorqueGeneratedSlicedString<SlicedString, Super>::set_parent(parent, mode);
+}
+
+void SlicedString::set_offset(base::PassKey<Factory> passkey, int offset) {
+  TorqueGeneratedSlicedString<SlicedString, Super>::set_offset(offset);
+}
+
+void SlicedString::set_raw_hash_field(base::PassKey<Factory> passkey,
+                                      uint32_t value) {
+  TorqueGeneratedSlicedString<SlicedString, Super>::set_raw_hash_field(value);
+}
+
+void SlicedString::set_length(base::PassKey<Factory> passkey, int32_t length) {
+  TorqueGeneratedSlicedString<SlicedString, Super>::set_length(length);
 }
 
 Object ConsString::unchecked_first() {
