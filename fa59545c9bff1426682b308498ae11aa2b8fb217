@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2658ce35_c68596b5",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-28T14:30:50Z",
+      "side": 1,
+      "message": "is this a correct starting version?",
+      "range": {
+        "startLine": 269,
+        "startChar": 32,
+        "endLine": 269,
+        "endChar": 35
+      },
+      "revId": "fa59545c9bff1426682b308498ae11aa2b8fb217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
