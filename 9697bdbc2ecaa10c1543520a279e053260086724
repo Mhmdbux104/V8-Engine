@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76635b03_e37979e3",
+        "filename": "src/base/pass-key.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-28T16:15:03Z",
+      "side": 1,
+      "message": "Not sure you should be changing the copyright since this is a copy of the chromium version. E.g. look at base/optional.h",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0299688a_008bbe29",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-06-28T16:15:03Z",
+      "side": 1,
+      "message": "I could be wrong, but it looks like you added new mutators but haven\u0027t removed the original ones. I guess they\u0027re on String, in which case case this would hide them if done via SlicedString, but not if done via String.\n\n(Possibly this is because it\u0027s just a proof-of-concept and you\u0027re trying to avoid changing too much code, but actually I think it\u0027s important to show all the cases of a change like to make sure it actually works everywhere).",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 72
+      },
+      "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
