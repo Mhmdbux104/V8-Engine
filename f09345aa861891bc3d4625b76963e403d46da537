@@ -104,6 +104,30 @@
       },
       "revId": "f09345aa861891bc3d4625b76963e403d46da537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd0248a_b6f6486f",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-28T14:42:46Z",
+      "side": 1,
+      "message": "Done, and added a DCHECK in GetOrCreateLiveRangeFor and another place where we rely on this invariant.",
+      "parentUuid": "0e17843d_69fcd48b",
+      "range": {
+        "startLine": 4631,
+        "startChar": 20,
+        "endLine": 4631,
+        "endChar": 33
+      },
+      "revId": "f09345aa861891bc3d4625b76963e403d46da537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
