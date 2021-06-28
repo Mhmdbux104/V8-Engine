@@ -39,6 +39,30 @@
       },
       "revId": "f09345aa861891bc3d4625b76963e403d46da537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f23889_fb85a694",
+        "filename": "src/compiler/backend/register-allocator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4631,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-06-28T13:52:35Z",
+      "side": 1,
+      "message": "PopulateReferenceMaps is the last phase, so as long as we don\u0027t use that invariant here we should be fine. I can add some DCHECK_EQ(vreg, index) to enforce that where we rely on it.",
+      "parentUuid": "c99e6139_7dcedbd7",
+      "range": {
+        "startLine": 4631,
+        "startChar": 20,
+        "endLine": 4631,
+        "endChar": 33
+      },
+      "revId": "f09345aa861891bc3d4625b76963e403d46da537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
