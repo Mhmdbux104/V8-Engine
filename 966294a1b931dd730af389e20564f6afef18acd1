@@ -1,6 +1,69 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24678a6c_76a8c808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "Overall LGTM, minor comments and nits mostly. I\u0027ll take yet another look tomorrow and give a +1 (and forward to Georg, who\u0027s OOO today an tomorrow).",
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "472b55a5_c38efaac",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: please pass by reference.",
+      "range": {
+        "startLine": 902,
+        "startChar": 6,
+        "endLine": 902,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043fe851_5f6a063f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "This can be a MakeDeferredLabel, I believe (marking it as less probable to jump to). Same goes for the label in GenerateOverloadResolutionGraph.",
+      "range": {
+        "startLine": 965,
+        "startChar": 30,
+        "endLine": 965,
+        "endChar": 39
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "188693ca_eb6c7b3b",
@@ -26,6 +89,145 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "77540b19_01c0c7a3",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "I think this is similar to the \"undefined in the middle of the args list\" situation for overloads with different number of arguments. If we have e.g. the following 2 overloads:\n\n    foo(int, JSArray, float)\n    foo(int, TypedArray, float)\n    \nand from JS you call\n\n    foo(42, undefined, 3.14)\n    \nthen this could match both overloads, I believe. And we don\u0027t want to duplicate the resolution logic from Blink, so I\u0027d suggest going to the slow path indeed.",
+      "parentUuid": "188693ca_eb6c7b3b",
+      "range": {
+        "startLine": 1008,
+        "startChar": 7,
+        "endLine": 1008,
+        "endChar": 47
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc6311c_e398e666",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: Please add a comment that this handles the TypedArray/JSArray case.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 10,
+        "endLine": 1017,
+        "endChar": 30
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddefaa26_ef4767ae",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "I wonder if we should bake in such an assumption as a (D)CHECK, but this size should always be 2 here, right? Just to make sure we don\u0027t accidentally slip multiple overloads without implementing support for them.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 29,
+        "endLine": 1021,
+        "endChar": 67
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3738f2_570771cc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use a more descriptive name.",
+      "range": {
+        "startLine": 1026,
+        "startChar": 15,
+        "endLine": 1026,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803b932b_081d6b00",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: Let\u0027s use some more descriptive name, e.g. `elements_kind_matches`.",
+      "range": {
+        "startLine": 1048,
+        "startChar": 15,
+        "endLine": 1048,
+        "endChar": 16
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef237cb1_cf9fda64",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "I think here we need NumberEqual, which is what we use in e.g. JSTypedLowering - https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-typed-lowering.cc;l\u003d1235?q\u003dsrc%2Fcompiler%2Fjs-typed-lowering.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F",
+      "range": {
+        "startLine": 1175,
+        "startChar": 49,
+        "endLine": 1175,
+        "endChar": 63
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c08601e_a9e32b0b",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -42,6 +244,122 @@
         "startChar": 38,
         "endLine": 3741,
         "endChar": 54
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866dce06_20f9848a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "We seem to have a class ZoneMultimap, will this one do the job?\n\nAlso, as a readability nit - could we have a typedef for the value_type? Is it something like \"matching candidates\" or \"overload candidates\" for instance?",
+      "parentUuid": "8c08601e_a9e32b0b",
+      "range": {
+        "startLine": 3741,
+        "startChar": 38,
+        "endLine": 3741,
+        "endChar": 54
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94435626_5b16d039",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3744,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: could you define a constant for this, e.g. kReceiver?",
+      "range": {
+        "startLine": 3744,
+        "startChar": 57,
+        "endLine": 3744,
+        "endChar": 58
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d6a2d8d_7034dff0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3752,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "Not sure which case that is - do you mean distinguishing between 2 sequence arguments at the same position?",
+      "range": {
+        "startLine": 3752,
+        "startChar": 46,
+        "endLine": 3752,
+        "endChar": 73
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5f72706_640fe54b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "nit: Could you also add a comment which invalid case this if handles?",
+      "range": {
+        "startLine": 3766,
+        "startChar": 12,
+        "endLine": 3766,
+        "endChar": 34
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e998650c_6b1cbbbd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4072,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-28T16:27:56Z",
+      "side": 1,
+      "message": "Nice refactoring, thanks!",
+      "range": {
+        "startLine": 4072,
+        "startChar": 20,
+        "endLine": 4072,
+        "endChar": 46
       },
       "revId": "966294a1b931dd730af389e20564f6afef18acd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
