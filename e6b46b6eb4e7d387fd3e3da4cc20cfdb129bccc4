@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f1f977_b49313c2",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-28T11:21:29Z",
+      "side": 1,
+      "message": "It\u0027s not; I also saw a (rare) CHECK failure \n\n CHECK(!is_deprecated());\n \nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/heap-refs.cc;l\u003d3180;drc\u003dc14f6f4b9c44fe479a8d004576b42723b2a5feb6.\n\nIt\u0027s very possible that other spots are affected too. I changed a few deps to move field owner validation from the constructor to IsValid.",
+      "parentUuid": "31b36a47_eb0f2523",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b124b7f_5435597d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2723c9_dba511dd",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1378,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-28T11:21:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b124b7f_5435597d",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "380f21b6_bbba8ea3",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-06-25T14:48:53Z",
       "side": 1,
       "message": "Why is this change part of the CL?",
+      "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e1e3ce_a67acf60",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4328,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-28T11:21:29Z",
+      "side": 1,
+      "message": "For the `map_.is_dictionary_map()` call during dep validation. We can avoid it in this case by looking at map_.object() instead.",
+      "parentUuid": "380f21b6_bbba8ea3",
       "revId": "e6b46b6eb4e7d387fd3e3da4cc20cfdb129bccc4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
