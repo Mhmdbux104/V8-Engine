@@ -33,6 +33,24 @@
       "message": "Nice fix! We should have used NativeModule::enabled_features from the start anyway.",
       "revId": "eb8752694d8f4ebe7d268c9a251e1d08183100b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1671fed_1bf09806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-06-29T09:35:20Z",
+      "side": 1,
+      "message": "I agree. The problem was that I didn\u0027t know it existed. Most likely we should even replace AsyncCompileJob::enabled_features with NativeModule::enabled_features as well.",
+      "parentUuid": "20105242_e5a55283",
+      "revId": "eb8752694d8f4ebe7d268c9a251e1d08183100b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
