@@ -50,6 +50,24 @@
       "message": "Nit: I wonder if it is even worth checking for \"--wasm-trap-handler\", as it is the default behavior anyways. I guess it does not hurt either, so I don\u0027t mind too much.",
       "revId": "636e8862b1ad3ab98aa71df8284d3b5c1167502a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86762e58_98bfd7e0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4373,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-29T15:31:00Z",
+      "side": 1,
+      "message": "Yea, I think it makes sense to keep this for consistency. Long-term we could look into refactoring this enormous if-cascade, since each flag knows it\u0027s \"name\" anyway. Maybe next cleanup Friday ;)",
+      "parentUuid": "5a583263_3b3f63be",
+      "revId": "636e8862b1ad3ab98aa71df8284d3b5c1167502a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
