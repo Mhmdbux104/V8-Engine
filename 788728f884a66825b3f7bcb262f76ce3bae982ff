@@ -46,6 +46,30 @@
       },
       "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6353dbf0_0601b6b7",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-29T14:26:56Z",
+      "side": 1,
+      "message": "Wait, I think this was not needed. You need to check that for each builder that triggers, there is a builder that can get triggered. Right now there should be:\nmain builder -\u003e main tester\nbeta builder\nstable builder\nextended builder",
+      "parentUuid": "ccaeec74_80222a00",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
