@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93d63e65_8840ec1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T14:35:41Z",
+      "side": 1,
+      "message": "I\u0027m afraid the compilation dependency changes are not enough. Basically, if the prototype chain has changed by the time we walk it in DependOnStablePrototypeChains, we may end up generating incorrect code, or code that becomes incorrect later.\n\nI see two options:\n1) Wait for Michael\u0027s CL.\n2) Move the call to DependOnStablePrototypeChains into the serializer phase (e.g. into ComputePropertyAccessInfo), preferably only for concurrent inlining.",
+      "revId": "0203e96cae74485f7c758c80c858cd7075e19910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
