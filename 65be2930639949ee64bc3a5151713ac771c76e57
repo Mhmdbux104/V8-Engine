@@ -16,6 +16,24 @@
       "message": "Please check on what\u0027s generated and check if that makes sense. I currently see a builder vanishing in milo, but none appearing. Same for scheduler.",
       "revId": "65be2930639949ee64bc3a5151713ac771c76e57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0488c18_96395ace",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-29T23:15:06Z",
+      "side": 1,
+      "message": "@Liviu can you help with this. From what I see the builder \"V8 Fuchsia\" is still in the scheduler but has disappeared from `generated/luci-milo.cfg`. Is it because it is triggered by `V8 Fuchsia - builder`?",
+      "parentUuid": "b7652d59_4d98587f",
+      "revId": "65be2930639949ee64bc3a5151713ac771c76e57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
