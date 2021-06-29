@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bb3efca_c5400071",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-06-29T11:17:02Z",
+      "side": 1,
+      "message": "Maybe we did this because they would have triggered experimental builders otherwise?\n\nMaybe we don\u0027t need this now, but I assume the \"triggers\" property isn\u0027t smart enough to work with the first-branch feature. Ideally we have this property only if the triggered builder exists in that branch.",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
