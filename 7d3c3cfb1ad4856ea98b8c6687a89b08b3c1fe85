@@ -34,6 +34,24 @@
       "parentUuid": "4aa173a8_e62b8385",
       "revId": "7d3c3cfb1ad4856ea98b8c6687a89b08b3c1fe85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295edf41_37778bf7",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2021-06-29T15:32:42Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "e8c8b548_06102784",
+      "revId": "7d3c3cfb1ad4856ea98b8c6687a89b08b3c1fe85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
