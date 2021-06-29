@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53b82ba6_73308131",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T07:03:56Z",
+      "side": 1,
+      "message": "Good example. Indeed `undefined` is not good at any argument position, as it might have had a default value. Let\u0027s just fall to the slow path in these cases, as you currently do.",
+      "parentUuid": "5c0b87d1_fa580143",
+      "range": {
+        "startLine": 1008,
+        "startChar": 7,
+        "endLine": 1008,
+        "endChar": 47
+      },
+      "revId": "966294a1b931dd730af389e20564f6afef18acd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fbc6311c_e398e666",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3

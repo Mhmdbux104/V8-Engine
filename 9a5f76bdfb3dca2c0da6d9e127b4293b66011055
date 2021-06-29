@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f24b93d_c73aa570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T07:03:56Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot! Let\u0027s see what Georg says when he\u0027s back.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
