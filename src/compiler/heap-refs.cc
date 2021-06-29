@@ -2574,14 +2574,12 @@ ContextRef ContextRef::previous(size_t* depth,
                                 SerializationPolicy policy) const {
   DCHECK_NOT_NULL(depth);
 
-  if (data_->should_access_heap()) {
     Context current = *object();
     while (*depth != 0 && current.unchecked_previous().IsContext()) {
       current = Context::cast(current.unchecked_previous());
       (*depth)--;
     }
     return MakeRef(broker(), current);
-  }
 
   if (*depth == 0) return *this;
 
