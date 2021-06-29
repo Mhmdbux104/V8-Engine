@@ -1821,6 +1821,59 @@ void InstanceBuilder::InitializeIndirectFunctionTables(
   }
 }
 
+void SetNullTableEntry(Isolate* isolate, Handle<WasmInstanceObject> instance,
+                       Handle<WasmTableObject> table_object,
+                       uint32_t table_index, uint32_t entry_index) {
+  const WasmModule* module = instance->module();
+  if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module)) {
+    IndirectFunctionTableEntry(instance, table_index, entry_index).clear();
+  }
+  WasmTableObject::Set(isolate, table_object, entry_index,
+                       isolate->factory()->null_value());
+}
+
+void SetTableEntry(Isolate* isolate, Handle<WasmInstanceObject> instance,
+                   Handle<WasmTableObject> table_object, uint32_t table_index,
+                   uint32_t entry_index, uint32_t func_index) {
+  const WasmModule* module = instance->module();
+  const WasmFunction* function = &module->functions[func_index];
+
+  // Update the local dispatch table first if necessary.
+  if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module)) {
+    uint32_t sig_id = module->canonicalized_type_ids[function->sig_index];
+    IndirectFunctionTableEntry(instance, table_index, entry_index)
+        .Set(sig_id, instance, func_index);
+  }
+
+  // For ExternRef tables, we have to generate the WasmExternalFunction
+  // eagerly. Later we cannot know if an entry is a placeholder or not.
+  if (table_object->type().is_reference_to(HeapType::kExtern)) {
+    Handle<WasmExternalFunction> wasm_external_function =
+        WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate, instance,
+                                                            func_index);
+    WasmTableObject::Set(isolate, table_object, entry_index,
+                         wasm_external_function);
+  } else {
+    // Update the table object's other dispatch tables.
+    MaybeHandle<WasmExternalFunction> wasm_external_function =
+        WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
+                                                    func_index);
+    if (wasm_external_function.is_null()) {
+      // No JSFunction entry yet exists for this function. Create a
+      // {Tuple2} holding the information to lazily allocate one.
+      WasmTableObject::SetFunctionTablePlaceholder(
+          isolate, table_object, entry_index, instance, func_index);
+    } else {
+      table_object->entries().set(entry_index,
+                                  *wasm_external_function.ToHandleChecked());
+    }
+    // UpdateDispatchTables() updates all other dispatch tables, since
+    // we have not yet added the dispatch table we are currently building.
+    WasmTableObject::UpdateDispatchTables(isolate, table_object, entry_index,
+                                          function->sig, instance, func_index);
+  }
+}
+
 bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
                          Handle<WasmTableObject> table_object,
                          uint32_t table_index, uint32_t segment_index,
@@ -1839,68 +1892,33 @@ bool LoadElemSegmentImpl(Isolate* isolate, Handle<WasmInstanceObject> instance,
     return false;
   }
 
-  const WasmModule* module = instance->module();
   for (size_t i = 0; i < count; ++i) {
-    const WasmInitExpr* init = &elem_segment.entries[src + i];
+    WasmElemSegment::Entry init = elem_segment.entries[src + i];
     int entry_index = static_cast<int>(dst + i);
-
-    if (init->kind() == WasmInitExpr::kRefNullConst) {
-      if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module)) {
-        IndirectFunctionTableEntry(instance, table_index, entry_index).clear();
+    switch (init.kind) {
+      case WasmElemSegment::Entry::kRefNullEntry:
+        SetNullTableEntry(isolate, instance, table_object, table_index,
+                          entry_index);
+        continue;
+      case WasmElemSegment::Entry::kRefFuncEntry:
+        SetTableEntry(isolate, instance, table_object, table_index, entry_index,
+                      init.index);
+        continue;
+      case WasmElemSegment::Entry::kGlobalGetEntry: {
+        const WasmModule* module = instance->module();
+        Handle<Object> value = WasmInstanceObject::GetGlobalValue(
+                                   instance, module->globals[init.index])
+                                   .to_ref();
+        if (value.is_null()) {
+          SetNullTableEntry(isolate, instance, table_object, table_index,
+                            entry_index);
+        } else {
+          auto func_value = Handle<WasmExportedFunction>::cast(value);
+          SetTableEntry(isolate, instance, table_object, table_index,
+                        entry_index, func_value->function_index());
+        }
+        continue;
       }
-      WasmTableObject::Set(isolate, table_object, entry_index,
-                           isolate->factory()->null_value());
-      continue;
-    }
-
-    if (init->kind() == WasmInitExpr::kGlobalGet) {
-      WasmTableObject::Set(
-          isolate, table_object, entry_index,
-          WasmInstanceObject::GetGlobalValue(
-              instance, module->globals[init->immediate().index])
-              .to_ref());
-      continue;
-    }
-
-    DCHECK_EQ(init->kind(), WasmInitExpr::kRefFuncConst);
-
-    const uint32_t func_index = init->immediate().index;
-    const WasmFunction* function = &module->functions[func_index];
-
-    // Update the local dispatch table first if necessary.
-    if (IsSubtypeOf(table_object->type(), kWasmFuncRef, module)) {
-      uint32_t sig_id = module->canonicalized_type_ids[function->sig_index];
-      IndirectFunctionTableEntry(instance, table_index, entry_index)
-          .Set(sig_id, instance, func_index);
-    }
-
-    // For ExternRef tables, we have to generate the WasmExternalFunction
-    // eagerly. Later we cannot know if an entry is a placeholder or not.
-    if (table_object->type().is_reference_to(HeapType::kExtern)) {
-      Handle<WasmExternalFunction> wasm_external_function =
-          WasmInstanceObject::GetOrCreateWasmExternalFunction(isolate, instance,
-                                                              func_index);
-      WasmTableObject::Set(isolate, table_object, entry_index,
-                           wasm_external_function);
-    } else {
-      // Update the table object's other dispatch tables.
-      MaybeHandle<WasmExternalFunction> wasm_external_function =
-          WasmInstanceObject::GetWasmExternalFunction(isolate, instance,
-                                                      func_index);
-      if (wasm_external_function.is_null()) {
-        // No JSFunction entry yet exists for this function. Create a {Tuple2}
-        // holding the information to lazily allocate one.
-        WasmTableObject::SetFunctionTablePlaceholder(
-            isolate, table_object, entry_index, instance, func_index);
-      } else {
-        table_object->entries().set(entry_index,
-                                    *wasm_external_function.ToHandleChecked());
-      }
-      // UpdateDispatchTables() updates all other dispatch tables, since
-      // we have not yet added the dispatch table we are currently building.
-      WasmTableObject::UpdateDispatchTables(isolate, table_object, entry_index,
-                                            function->sig, instance,
-                                            func_index);
     }
   }
   return true;
