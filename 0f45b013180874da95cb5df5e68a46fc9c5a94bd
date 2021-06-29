@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8294f04c_1073630c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2529,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-29T13:50:26Z",
+      "side": 1,
+      "message": "In js-context-specialization we do something similar https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-context-specialization.cc;l\u003d260;drc\u003d0cddd59b6d379970ea27d9fbe03bde7550394e59\nOnce we stop serializing could that one fail to create a MakeRef? If so, we could add a\n  if (!import_meta.has_value()) {\n    TRACE_BROKER_MISSING(...);\n    return NoChange();\n  }",
+      "parentUuid": "d8648b8b_63f5477a",
+      "range": {
+        "startLine": 2529,
+        "startChar": 0,
+        "endLine": 2529,
+        "endChar": 14
+      },
+      "revId": "0f45b013180874da95cb5df5e68a46fc9c5a94bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24b772e4_24c511da",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 1
