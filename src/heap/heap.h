@@ -2103,6 +2103,12 @@ class Heap {
   V8_WARN_UNUSED_RESULT AllocationResult Allocate(Handle<Map> map,
                                                   AllocationType allocation);
 
+  // Tries to allocate the remaining LAB space. Allocates at least `min_size`.
+  // Returns the object and the size of the memory allocated.
+  V8_WARN_UNUSED_RESULT inline std::pair<HeapObject, int> AllocateAtLeast(
+      int min_size, AllocationType allocation, AllocationOrigin origin,
+      AllocationAlignment alignment = kWordAligned);
+
   // Allocates a partial map for bootstrapping.
   V8_WARN_UNUSED_RESULT AllocationResult
   AllocatePartialMap(InstanceType instance_type, int instance_size);

@@ -334,6 +334,37 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
   UNREACHABLE();
 }
 
+V8_WARN_UNUSED_RESULT std::pair<HeapObject, int> Heap::AllocateAtLeast(
+    int min_size, AllocationType allocation, AllocationOrigin origin,
+    AllocationAlignment alignment) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK(AllowHeapAllocation::IsAllowed());
+  DCHECK_EQ(gc_state(), NOT_IN_GC);
+  Heap* heap = isolate()->heap();
+  if (allocation == AllocationType::kYoung &&
+      alignment == AllocationAlignment::kWordAligned &&
+      min_size <= MaxRegularHeapObjectSize(allocation) &&
+      !FLAG_single_generation) {
+    Address* top = heap->NewSpaceAllocationTopAddress();
+    Address* limit = heap->NewSpaceAllocationLimitAddress();
+    int remaining_size = static_cast<int>(*limit - *top);
+    if (remaining_size >= min_size &&
+        V8_LIKELY(!FLAG_single_generation && FLAG_inline_new &&
+                  FLAG_gc_interval == 0)) {
+      DCHECK(IsAligned(remaining_size, kTaggedSize));
+      HeapObject obj = HeapObject::FromAddress(*top);
+      *top += remaining_size;
+      heap->CreateFillerObjectAt(obj.address(), remaining_size,
+                                 ClearRecordedSlots::kNo);
+      MSAN_ALLOCATED_UNINITIALIZED_MEMORY(obj.address(), remaining_size);
+      return std::make_pair(obj, static_cast<int>(remaining_size));
+    }
+  }
+  HeapObject object = AllocateRawWithLightRetrySlowPath(min_size, allocation,
+                                                        origin, alignment);
+  return std::make_pair(object, min_size);
+}
+
 Address Heap::DeserializerAllocate(AllocationType type, int size_in_bytes) {
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) {
     AllocationResult allocation = tp_heap_->Allocate(
