@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa3f40fe_899af4e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247883
+      },
+      "writtenOn": "2021-06-29T09:26:37Z",
+      "side": 1,
+      "message": "Hi Patrick. I know running gtests on official builds is not something most people are doing, but this used to work fine for a long time and it\u0027d be sad to break it. Would the following fix for logging-unittest be acceptable?",
+      "revId": "8a83e4ad57824e46b3032c8aaa474b56052a1c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
