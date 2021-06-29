@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1712949b_8c94bcdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T06:58:07Z",
+      "side": 1,
+      "message": "LGTM, thanks, Paolo!\n\nHope you don\u0027t mind, I\u0027ll go ahead and submit, to let Clusterfuzz verify the issue today.",
+      "revId": "14449d2eb8b3ae1c0f5457d7012253e754ade07b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
