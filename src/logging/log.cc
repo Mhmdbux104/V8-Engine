@@ -1636,6 +1636,18 @@ void Logger::FunctionEvent(const char* reason, int script_id, double time_delta,
   msg.WriteToLogFile();
 }
 
+void Logger::FunctionExecutionEvent(const char* event) {
+  int line;
+  int column;
+  // GetAbstractPC must come before MSG_BUILDER(), as it can GC, which might
+  // attempt to get the log lock again and result in a deadlock.
+  Address pc = isolate_->GetAbstractPC(&line, &column);
+  MSG_BUILDER();
+
+  msg << event << kNext << reinterpret_cast<void*>(pc) << kNext << Time();
+  msg.WriteToLogFile();
+}
+
 void Logger::CompilationCacheEvent(const char* action, const char* cache_type,
                                    SharedFunctionInfo sfi) {
   if (!FLAG_log_function_events) return;

@@ -1126,6 +1126,11 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Register closure = rdi;
   Register feedback_vector = rbx;
 
+  #ifdef V8_LOG_FUNCTION_EXECUTION
+  __ CallRuntime(Runtime::kLogFunctionExecutionStart);
+  #endif  // V8_LOG_FUNCTION_EXECUTION
+  // FIXME: do I need FrameState? Is the stack handling wrong, do I need to pop here?
+
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
   __ LoadTaggedPointerField(
@@ -1640,6 +1645,7 @@ void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
 
 // static
 void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
+  // FIXME: does this need to be changed?
   Register feedback_vector = r8;
   Register optimization_state = rcx;
   Register return_address = r15;
