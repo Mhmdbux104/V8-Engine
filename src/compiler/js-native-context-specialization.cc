@@ -438,8 +438,9 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     // takes over, but that requires the constructor to be callable.
     if (!receiver_map.is_callable()) return NoChange();
 
-    dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype);
+    // TODO(mvstanton): don't introspect.
+    dependencies()->DependOnStablePrototypeChains(access_info,
+                                                  kStartAtPrototype);
 
     // Monomorphic property access.
     access_builder.BuildCheckMaps(constructor, &effect, control,
@@ -468,9 +469,9 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
       return NoChange();
 
     if (found_on_proto) {
+      // TODO(mvstanton): here.
       dependencies()->DependOnStablePrototypeChains(
-          access_info.lookup_start_object_maps(), kStartAtPrototype,
-          MakeRef(broker(), holder));
+          access_info, kStartAtPrototype, MakeRef(broker(), holder));
     }
 
     // Check that {constructor} is actually {receiver}.
@@ -752,8 +753,8 @@ Reduction JSNativeContextSpecialization::ReduceJSResolvePromise(Node* node) {
     return inference.NoChange();
   }
 
-  dependencies()->DependOnStablePrototypeChains(
-      access_info.lookup_start_object_maps(), kStartAtPrototype);
+  // TODO(mvstanton): fix here.
+  dependencies()->DependOnStablePrototypeChains(access_info, kStartAtPrototype);
 
   // Simply fulfill the {promise} with the {resolution}.
   Node* value = effect =
@@ -1771,6 +1772,9 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         // store is either holey, or we have a potentially growing store,
         // then we need to check that all prototypes have stable maps with
         // fast elements (and we need to guard against changes to that below).
+
+        // TODO(mvstanton): HasOnlyStablePrototypesWithFastElements is
+        // not awesome.
         if ((IsHoleyOrDictionaryElementsKind(receiver_map.elements_kind()) ||
              IsGrowStoreMode(feedback.keyed_mode().store_mode())) &&
             !receiver_map.HasOnlyStablePrototypesWithFastElements(
@@ -2366,9 +2370,9 @@ JSNativeContextSpecialization::BuildPropertyLoad(
   Handle<JSObject> holder;
   if (access_info.holder().ToHandle(&holder) &&
       !access_info.HasDictionaryHolder()) {
+    // TODO(mvstanton): fix this location.
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   // Generate the actual property access.
@@ -2420,9 +2424,9 @@ JSNativeContextSpecialization::BuildPropertyTest(
   // Determine actual holder and perform prototype chain checks.
   Handle<JSObject> holder;
   if (access_info.holder().ToHandle(&holder)) {
+    // TODO(mvstanton): fix this location.
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   Node* value = access_info.IsNotFound() ? jsgraph()->FalseConstant()
@@ -2464,9 +2468,9 @@ JSNativeContextSpecialization::BuildPropertyStore(
   PropertyAccessBuilder access_builder(jsgraph(), broker(), dependencies());
   if (access_info.holder().ToHandle(&holder)) {
     DCHECK_NE(AccessMode::kStoreInLiteral, access_mode);
+    // TODO(mvstanton): fix this location.
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   DCHECK(!access_info.IsNotFound());

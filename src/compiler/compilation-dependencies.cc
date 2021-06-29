@@ -93,10 +93,11 @@ class PrototypePropertyDependency final : public CompilationDependency {
 class StableMapDependency final : public CompilationDependency {
  public:
   explicit StableMapDependency(const MapRef& map) : map_(map) {
-    DCHECK(map_.is_stable());
   }
 
-  bool IsValid() const override { return map_.object()->is_stable(); }
+  bool IsValid() const override {
+    return !map_.is_dictionary_map() && map_.object()->is_stable();
+  }
 
   void Install(Handle<Code> code) const override {
     SLOW_DCHECK(IsValid());
@@ -658,12 +659,9 @@ ObjectRef CompilationDependencies::DependOnPrototypeProperty(
 }
 
 void CompilationDependencies::DependOnStableMap(const MapRef& map) {
-  DCHECK(!map.is_dictionary_map());
   DCHECK(!map.IsNeverSerializedHeapObject());
   if (map.CanTransition()) {
     RecordDependency(zone_->New<StableMapDependency>(map));
-  } else {
-    DCHECK(map.is_stable());
   }
 }
 
@@ -854,11 +852,48 @@ void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
     if (last_prototype.has_value() && proto.equals(*last_prototype)) break;
   }
 }
+void DependOnStablePrototypeChain(CompilationDependencies* deps,
+                                  ZoneVector<MapRef> maps,
+                                  base::Optional<JSObjectRef> last_prototype) {
+  CHECK_GT(maps.size(), 0);
+  for (size_t i = 0; i < maps.size(); ++i) {
+    MapRef map = maps[i];
+    HeapObjectRef proto = map.prototype().value();
+    if (!proto.IsJSObject()) {
+      // We must be at the last map.
+      CHECK(i == (maps.size() - 1));
+    } else {
+      deps->DependOnStableMap(map);
+      if (last_prototype.has_value() && proto.equals(*last_prototype)) break;
+    }
+  }
+}
 }  // namespace
 
-template <class MapContainer>
 void CompilationDependencies::DependOnStablePrototypeChains(
-    MapContainer const& receiver_maps, WhereToStart start,
+    const PropertyAccessInfo& access_info, WhereToStart start,
+    base::Optional<JSObjectRef> last_prototype) {
+  // TODO(mvstanton): we should rather have MapRefs in the
+  // PropertyAccessInfo so the list doesn't have to be rebuilt.
+  for (auto map : access_info.lookup_start_object_maps()) {
+    ZoneVector<MapRef> maps(zone_);
+    MapHistory history = access_info.prototype_walk(map);
+    MapRef receiver_map = MakeRef(broker_, map);
+    size_t start_index = 0;
+    CHECK_EQ(history[0].location(), map.location());
+    if (start == kStartAtReceiver) DependOnStableMap(receiver_map);
+    if (receiver_map.IsPrimitiveMap()) {
+      start_index = 1;
+    }
+    for (size_t i = start_index; i < history.size(); i++) {
+      maps.push_back(MakeRef(broker_, history[i]));
+    }
+    DependOnStablePrototypeChain(this, maps, last_prototype);
+  }
+}
+
+void CompilationDependencies::DependOnStablePrototypeChains(
+    ZoneHandleSet<Map> const& receiver_maps, WhereToStart start,
     base::Optional<JSObjectRef> last_prototype) {
   for (auto map : receiver_maps) {
     MapRef receiver_map = MakeRef(broker_, map);
@@ -873,12 +908,6 @@ void CompilationDependencies::DependOnStablePrototypeChains(
     DependOnStablePrototypeChain(this, receiver_map, last_prototype);
   }
 }
-template void CompilationDependencies::DependOnStablePrototypeChains(
-    ZoneVector<Handle<Map>> const& receiver_maps, WhereToStart start,
-    base::Optional<JSObjectRef> last_prototype);
-template void CompilationDependencies::DependOnStablePrototypeChains(
-    ZoneHandleSet<Map> const& receiver_maps, WhereToStart start,
-    base::Optional<JSObjectRef> last_prototype);
 
 void CompilationDependencies::DependOnElementsKinds(
     const AllocationSiteRef& site) {

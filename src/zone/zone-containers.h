@@ -166,6 +166,14 @@ class ZoneUnorderedMap
                            ZoneAllocator<std::pair<const K, V>>>(
             bucket_count, Hash(), KeyEqual(),
             ZoneAllocator<std::pair<const K, V>>(zone)) {}
+  // Constructs a new vector and fills it with the contents of the given
+  // initializer list.
+  ZoneUnorderedMap(std::initializer_list<std::pair<const K, V>> list,
+                   Zone* zone)
+      : std::unordered_map<K, V, Hash, KeyEqual,
+                           ZoneAllocator<std::pair<const K, V>>>(
+            list, 100, Hash(), KeyEqual(),
+            ZoneAllocator<std::pair<const K, V>>(zone)) {}
 };
 
 // A wrapper subclass for std::unordered_set to make it easy to construct one
