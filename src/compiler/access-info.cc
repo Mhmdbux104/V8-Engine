@@ -26,6 +26,15 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+bool HandleEqualFunction::operator()(const Handle<Map>& lhs,
+                                     const Handle<Map>& rhs) const {
+  return rhs.location() == lhs.location();
+}
+
+size_t MapHandleHash::operator()(const Handle<Map>& handle) const {
+  return handle.address();
+}
+
 namespace {
 
 bool CanInlinePropertyAccess(Handle<Map> map, AccessMode access_mode) {
@@ -98,13 +107,15 @@ PropertyAccessInfo PropertyAccessInfo::Invalid(Zone* zone) {
 // static
 PropertyAccessInfo PropertyAccessInfo::NotFound(Zone* zone,
                                                 Handle<Map> receiver_map,
+                                                const MapHistory& history,
                                                 MaybeHandle<JSObject> holder) {
-  return PropertyAccessInfo(zone, kNotFound, holder, {{receiver_map}, zone});
+  return PropertyAccessInfo(zone, kNotFound, holder, {{receiver_map}, zone},
+                            ZoneHandleMap({{receiver_map, history}}, zone));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::DataField(
-    Zone* zone, Handle<Map> receiver_map,
+    Zone* zone, Handle<Map> receiver_map, const MapHistory& history,
     ZoneVector<CompilationDependency const*>&& dependencies,
     FieldIndex field_index, Representation field_representation,
     Type field_type, Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
@@ -112,15 +123,16 @@ PropertyAccessInfo PropertyAccessInfo::DataField(
   DCHECK_IMPLIES(
       field_representation.IsDouble(),
       HasFieldRepresentationDependenciesOnMap(dependencies, field_owner_map));
-  return PropertyAccessInfo(kDataField, holder, transition_map, field_index,
-                            field_representation, field_type, field_owner_map,
-                            field_map, {{receiver_map}, zone},
-                            std::move(dependencies));
+  return PropertyAccessInfo(
+      kDataField, holder, transition_map, field_index, field_representation,
+      field_type, field_owner_map, field_map,
+      ZoneVector<Handle<Map>>({receiver_map}, zone),
+      ZoneHandleMap({{receiver_map, history}}, zone), std::move(dependencies));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::FastDataConstant(
-    Zone* zone, Handle<Map> receiver_map,
+    Zone* zone, Handle<Map> receiver_map, const MapHistory& history,
     ZoneVector<CompilationDependency const*>&& dependencies,
     FieldIndex field_index, Representation field_representation,
     Type field_type, Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
@@ -128,46 +140,54 @@ PropertyAccessInfo PropertyAccessInfo::FastDataConstant(
   return PropertyAccessInfo(kFastDataConstant, holder, transition_map,
                             field_index, field_representation, field_type,
                             field_owner_map, field_map, {{receiver_map}, zone},
+                            ZoneHandleMap({{receiver_map, history}}, zone),
                             std::move(dependencies));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::FastAccessorConstant(
-    Zone* zone, Handle<Map> receiver_map, Handle<Object> constant,
-    MaybeHandle<JSObject> holder) {
+    Zone* zone, Handle<Map> receiver_map, const MapHistory& history,
+    Handle<Object> constant, MaybeHandle<JSObject> holder) {
   return PropertyAccessInfo(zone, kFastAccessorConstant, holder, constant,
-                            MaybeHandle<Name>(), {{receiver_map}, zone});
+                            MaybeHandle<Name>(), {{receiver_map}, zone},
+                            ZoneHandleMap({{receiver_map, history}}, zone));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::ModuleExport(Zone* zone,
                                                     Handle<Map> receiver_map,
+                                                    const MapHistory& history,
                                                     Handle<Cell> cell) {
   return PropertyAccessInfo(zone, kModuleExport, MaybeHandle<JSObject>(), cell,
-                            MaybeHandle<Name>{}, {{receiver_map}, zone});
+                            MaybeHandle<Name>{}, {{receiver_map}, zone},
+                            ZoneHandleMap({{receiver_map, history}}, zone));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::StringLength(Zone* zone,
                                                     Handle<Map> receiver_map) {
   return PropertyAccessInfo(zone, kStringLength, MaybeHandle<JSObject>(),
-                            {{receiver_map}, zone});
+                            {{receiver_map}, zone}, ZoneHandleMap(zone));
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::DictionaryProtoDataConstant(
-    Zone* zone, Handle<Map> receiver_map, Handle<JSObject> holder,
-    InternalIndex dictionary_index, Handle<Name> name) {
-  return PropertyAccessInfo(zone, kDictionaryProtoDataConstant, holder,
-                            {{receiver_map}, zone}, dictionary_index, name);
+    Zone* zone, Handle<Map> receiver_map, const MapHistory& history,
+    Handle<JSObject> holder, InternalIndex dictionary_index,
+    Handle<Name> name) {
+  return PropertyAccessInfo(
+      zone, kDictionaryProtoDataConstant, holder, {{receiver_map}, zone},
+      ZoneHandleMap({{receiver_map, history}}, zone), dictionary_index, name);
 }
 
 // static
 PropertyAccessInfo PropertyAccessInfo::DictionaryProtoAccessorConstant(
-    Zone* zone, Handle<Map> receiver_map, MaybeHandle<JSObject> holder,
-    Handle<Object> constant, Handle<Name> property_name) {
+    Zone* zone, Handle<Map> receiver_map, const MapHistory& history,
+    MaybeHandle<JSObject> holder, Handle<Object> constant,
+    Handle<Name> property_name) {
   return PropertyAccessInfo(zone, kDictionaryProtoAccessorConstant, holder,
-                            constant, property_name, {{receiver_map}, zone});
+                            constant, property_name, {{receiver_map}, zone},
+                            ZoneHandleMap({{receiver_map, history}}, zone));
 }
 
 // static
@@ -187,6 +207,7 @@ MinimorphicLoadPropertyAccessInfo MinimorphicLoadPropertyAccessInfo::Invalid() {
 PropertyAccessInfo::PropertyAccessInfo(Zone* zone)
     : kind_(kInvalid),
       lookup_start_object_maps_(zone),
+      prototype_walks_(zone),
       unrecorded_dependencies_(zone),
       field_representation_(Representation::None()),
       field_type_(Type::None()),
@@ -194,9 +215,11 @@ PropertyAccessInfo::PropertyAccessInfo(Zone* zone)
 
 PropertyAccessInfo::PropertyAccessInfo(
     Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
-    ZoneVector<Handle<Map>>&& lookup_start_object_maps)
+    ZoneVector<Handle<Map>>&& lookup_start_object_maps,
+    ZoneHandleMap&& prototype_walks)
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
+      prototype_walks_(prototype_walks),
       holder_(holder),
       unrecorded_dependencies_(zone),
       field_representation_(Representation::None()),
@@ -206,9 +229,11 @@ PropertyAccessInfo::PropertyAccessInfo(
 PropertyAccessInfo::PropertyAccessInfo(
     Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
     Handle<Object> constant, MaybeHandle<Name> property_name,
-    ZoneVector<Handle<Map>>&& lookup_start_object_maps)
+    ZoneVector<Handle<Map>>&& lookup_start_object_maps,
+    ZoneHandleMap&& prototype_walks)
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
+      prototype_walks_(prototype_walks),
       constant_(constant),
       holder_(holder),
       unrecorded_dependencies_(zone),
@@ -224,9 +249,11 @@ PropertyAccessInfo::PropertyAccessInfo(
     FieldIndex field_index, Representation field_representation,
     Type field_type, Handle<Map> field_owner_map, MaybeHandle<Map> field_map,
     ZoneVector<Handle<Map>>&& lookup_start_object_maps,
+    ZoneHandleMap&& prototype_walks,
     ZoneVector<CompilationDependency const*>&& unrecorded_dependencies)
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
+      prototype_walks_(prototype_walks),
       holder_(holder),
       unrecorded_dependencies_(std::move(unrecorded_dependencies)),
       transition_map_(transition_map),
@@ -243,9 +270,11 @@ PropertyAccessInfo::PropertyAccessInfo(
 PropertyAccessInfo::PropertyAccessInfo(
     Zone* zone, Kind kind, MaybeHandle<JSObject> holder,
     ZoneVector<Handle<Map>>&& lookup_start_object_maps,
-    InternalIndex dictionary_index, Handle<Name> name)
+    ZoneHandleMap&& prototype_walks, InternalIndex dictionary_index,
+    Handle<Name> name)
     : kind_(kind),
       lookup_start_object_maps_(lookup_start_object_maps),
+      prototype_walks_(prototype_walks),
       holder_(holder),
       unrecorded_dependencies_(zone),
       field_representation_(Representation::None()),
@@ -261,6 +290,30 @@ MinimorphicLoadPropertyAccessInfo::MinimorphicLoadPropertyAccessInfo(
       offset_(offset),
       field_representation_(field_representation),
       field_type_(field_type) {}
+
+bool PropertyAccessInfo::TryMergePrototypeWalks(
+    PropertyAccessInfo const* that) {
+  for (const auto& s : that->prototype_walks_) {
+    auto search = this->prototype_walks_.find(s.first);
+    if (search == this->prototype_walks_.end()) {
+      // insert
+      this->prototype_walks_.insert({s.first, s.second});
+    } else {
+      // Make sure the walk is the same.
+      const MapHistory& history_this = search->second;
+      const MapHistory& history_that = s.second;
+      if (history_this.size() != history_that.size()) {
+        return false;
+      }
+      for (size_t i = 0; i < history_this.size(); ++i) {
+        if (history_this[i].location() != history_that[i].location()) {
+          return false;
+        }
+      }
+    }
+  }
+  return true;
+}
 
 bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
                                AccessMode access_mode, Zone* zone) {
@@ -317,6 +370,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
             this->lookup_start_object_maps_.end(),
             that->lookup_start_object_maps_.begin(),
             that->lookup_start_object_maps_.end());
+        if (!TryMergePrototypeWalks(that)) return false;
         this->unrecorded_dependencies_.insert(
             this->unrecorded_dependencies_.end(),
             that->unrecorded_dependencies_.begin(),
@@ -336,6 +390,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
             this->lookup_start_object_maps_.end(),
             that->lookup_start_object_maps_.begin(),
             that->lookup_start_object_maps_.end());
+        if (!TryMergePrototypeWalks(that)) return false;
         return true;
       }
       return false;
@@ -348,6 +403,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
             this->lookup_start_object_maps_.end(),
             that->lookup_start_object_maps_.begin(),
             that->lookup_start_object_maps_.end());
+        if (!TryMergePrototypeWalks(that)) return false;
         return true;
       }
       return false;
@@ -361,6 +417,7 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
           this->lookup_start_object_maps_.end(),
           that->lookup_start_object_maps_.begin(),
           that->lookup_start_object_maps_.end());
+      if (!TryMergePrototypeWalks(that)) return false;
       return true;
     }
     case kModuleExport:
@@ -426,8 +483,9 @@ bool AccessInfoFactory::ComputeElementAccessInfos(
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
-    Handle<Map> receiver_map, Handle<Map> map, MaybeHandle<JSObject> holder,
-    InternalIndex descriptor, AccessMode access_mode) const {
+    Handle<Map> receiver_map, Handle<Map> map, const MapHistory& history,
+    MaybeHandle<JSObject> holder, InternalIndex descriptor,
+    AccessMode access_mode) const {
   DCHECK(descriptor.is_found());
   Handle<DescriptorArray> descriptors = broker()->CanonicalPersistentHandle(
       map->instance_descriptors(kAcquireLoad));
@@ -511,14 +569,14 @@ PropertyAccessInfo AccessInfoFactory::ComputeDataFieldAccessInfo(
   switch (constness) {
     case PropertyConstness::kMutable:
       return PropertyAccessInfo::DataField(
-          zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, field_owner_map, field_map,
-          holder);
+          zone(), receiver_map, history, std::move(unrecorded_dependencies),
+          field_index, details_representation, field_type, field_owner_map,
+          field_map, holder);
     case PropertyConstness::kConst:
       return PropertyAccessInfo::FastDataConstant(
-          zone(), receiver_map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, field_owner_map, field_map,
-          holder);
+          zone(), receiver_map, history, std::move(unrecorded_dependencies),
+          field_index, details_representation, field_type, field_owner_map,
+          field_map, holder);
   }
   UNREACHABLE();
 }
@@ -529,8 +587,9 @@ using AccessorsObjectGetter = std::function<Handle<Object>()>;
 PropertyAccessInfo AccessorAccessInfoHelper(
     Isolate* isolate, Zone* zone, JSHeapBroker* broker,
     const AccessInfoFactory* ai_factory, Handle<Map> receiver_map,
-    Handle<Name> name, Handle<Map> map, MaybeHandle<JSObject> holder,
-    AccessMode access_mode, AccessorsObjectGetter get_accessors) {
+    Handle<Name> name, Handle<Map> map, const MapHistory& history,
+    MaybeHandle<JSObject> holder, AccessMode access_mode,
+    AccessorsObjectGetter get_accessors) {
   if (map->instance_type() == JS_MODULE_NAMESPACE_TYPE) {
     DCHECK(map->is_prototype_map());
     Handle<PrototypeInfo> proto_info = broker->CanonicalPersistentHandle(
@@ -545,14 +604,14 @@ PropertyAccessInfo AccessorAccessInfoHelper(
       // This module has not been fully initialized yet.
       return PropertyAccessInfo::Invalid(zone);
     }
-    return PropertyAccessInfo::ModuleExport(zone, receiver_map, cell);
+    return PropertyAccessInfo::ModuleExport(zone, receiver_map, history, cell);
   }
   if (access_mode == AccessMode::kHas) {
     // kHas is not supported for dictionary mode objects.
     DCHECK(!map->is_dictionary_map());
 
     // HasProperty checks don't call getter/setters, existence is sufficient.
-    return PropertyAccessInfo::FastAccessorConstant(zone, receiver_map,
+    return PropertyAccessInfo::FastAccessorConstant(zone, receiver_map, history,
                                                     Handle<Object>(), holder);
   }
   Handle<Object> maybe_accessors = get_accessors();
@@ -599,9 +658,9 @@ PropertyAccessInfo AccessorAccessInfoHelper(
   }
   if (map->is_dictionary_map()) {
     return PropertyAccessInfo::DictionaryProtoAccessorConstant(
-        zone, receiver_map, holder, accessor, name);
+        zone, receiver_map, history, holder, accessor, name);
   } else {
-    return PropertyAccessInfo::FastAccessorConstant(zone, receiver_map,
+    return PropertyAccessInfo::FastAccessorConstant(zone, receiver_map, history,
                                                     accessor, holder);
   }
 }
@@ -610,8 +669,8 @@ PropertyAccessInfo AccessorAccessInfoHelper(
 
 PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
     Handle<Map> receiver_map, Handle<Name> name, Handle<Map> holder_map,
-    MaybeHandle<JSObject> holder, InternalIndex descriptor,
-    AccessMode access_mode) const {
+    const MapHistory& history, MaybeHandle<JSObject> holder,
+    InternalIndex descriptor, AccessMode access_mode) const {
   DCHECK(descriptor.is_found());
   Handle<DescriptorArray> descriptors = broker()->CanonicalPersistentHandle(
       holder_map->instance_descriptors(kRelaxedLoad));
@@ -622,14 +681,14 @@ PropertyAccessInfo AccessInfoFactory::ComputeAccessorDescriptorAccessInfo(
         descriptors->GetStrongValue(descriptor));
   };
   return AccessorAccessInfoHelper(isolate(), zone(), broker(), this,
-                                  receiver_map, name, holder_map, holder,
-                                  access_mode, get_accessors);
+                                  receiver_map, name, holder_map, history,
+                                  holder, access_mode, get_accessors);
 }
 
 PropertyAccessInfo AccessInfoFactory::ComputeDictionaryProtoAccessInfo(
-    Handle<Map> receiver_map, Handle<Name> name, Handle<JSObject> holder,
-    InternalIndex dictionary_index, AccessMode access_mode,
-    PropertyDetails details) const {
+    Handle<Map> receiver_map, const MapHistory& history, Handle<Name> name,
+    Handle<JSObject> holder, InternalIndex dictionary_index,
+    AccessMode access_mode, PropertyDetails details) const {
   CHECK(V8_DICT_PROPERTY_CONST_TRACKING_BOOL);
   DCHECK(holder->map().is_prototype_map());
   DCHECK_EQ(access_mode, AccessMode::kLoad);
@@ -641,7 +700,7 @@ PropertyAccessInfo AccessInfoFactory::ComputeDictionaryProtoAccessInfo(
 
   if (details.kind() == PropertyKind::kData) {
     return PropertyAccessInfo::DictionaryProtoDataConstant(
-        zone(), receiver_map, holder, dictionary_index, name);
+        zone(), receiver_map, history, holder, dictionary_index, name);
   }
 
   auto get_accessors = [&]() {
@@ -649,8 +708,8 @@ PropertyAccessInfo AccessInfoFactory::ComputeDictionaryProtoAccessInfo(
   };
   Handle<Map> holder_map = broker()->CanonicalPersistentHandle(holder->map());
   return AccessorAccessInfoHelper(isolate(), zone(), broker(), this,
-                                  receiver_map, name, holder_map, holder,
-                                  access_mode, get_accessors);
+                                  receiver_map, name, holder_map, history,
+                                  holder, access_mode, get_accessors);
 }
 
 MinimorphicLoadPropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
@@ -738,6 +797,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
 
   // Remember the receiver map. We use {map} as loop variable.
   Handle<Map> receiver_map = map;
+  MapHistory history(zone());
+  history.push_back(map);
   MaybeHandle<JSObject> holder;
   while (true) {
     PropertyDetails details = PropertyDetails::Empty();
@@ -776,7 +837,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         }
 
         // TryLoadPropertyDetails only succeeds if we know the holder.
-        return ComputeDictionaryProtoAccessInfo(receiver_map, name,
+        return ComputeDictionaryProtoAccessInfo(receiver_map, history, name,
                                                 holder.ToHandleChecked(), index,
                                                 access_mode, details);
       }
@@ -799,8 +860,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       }
       if (details.location() == kField) {
         if (details.kind() == kData) {
-          return ComputeDataFieldAccessInfo(receiver_map, map, holder, index,
-                                            access_mode);
+          return ComputeDataFieldAccessInfo(receiver_map, map, history, holder,
+                                            index, access_mode);
         } else {
           DCHECK_EQ(kAccessor, details.kind());
           // TODO(turbofan): Add support for general accessors?
@@ -809,8 +870,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       } else {
         DCHECK_EQ(kDescriptor, details.location());
         DCHECK_EQ(kAccessor, details.kind());
-        return ComputeAccessorDescriptorAccessInfo(receiver_map, name, map,
-                                                   holder, index, access_mode);
+        return ComputeAccessorDescriptorAccessInfo(
+            receiver_map, name, map, history, holder, index, access_mode);
       }
 
       UNREACHABLE();
@@ -873,6 +934,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       if (maybe_constructor.has_value()) {
         map = broker()->CanonicalPersistentHandle(
             maybe_constructor->initial_map());
+        history.push_back(map);
         map_prototype_map = broker()->CanonicalPersistentHandle(
             map->prototype().map(kAcquireLoad));
         DCHECK(map_prototype_map->IsJSObjectMap());
@@ -895,7 +957,8 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         // The property was not found (access returns undefined or throws
         // depending on the language mode of the load operation.
         // Implemented according to ES6 section 9.1.8 [[Get]] (P, Receiver)
-        return PropertyAccessInfo::NotFound(zone(), receiver_map, holder);
+        return PropertyAccessInfo::NotFound(zone(), receiver_map, history,
+                                            holder);
       } else {
         return Invalid();
       }
@@ -904,6 +967,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
     holder =
         broker()->CanonicalPersistentHandle(JSObject::cast(map->prototype()));
     map = map_prototype_map;
+    history.push_back(map);
     CHECK(!map->is_deprecated());
 
     if (!CanInlinePropertyAccess(map, access_mode)) {
@@ -1069,7 +1133,8 @@ PropertyAccessInfo AccessInfoFactory::LookupSpecialFieldAccessor(
       }
     }
     // Special fields are always mutable.
-    return PropertyAccessInfo::DataField(zone(), map, {{}, zone()}, field_index,
+    return PropertyAccessInfo::DataField(zone(), map, {{}, zone()},
+                                         {{}, zone()}, field_index,
                                          field_representation, field_type, map);
   }
   return Invalid();
@@ -1163,14 +1228,14 @@ PropertyAccessInfo AccessInfoFactory::LookupTransition(
   switch (dependencies()->DependOnFieldConstness(*transition_map_ref, number)) {
     case PropertyConstness::kMutable:
       return PropertyAccessInfo::DataField(
-          zone(), map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, transition_map, field_map, holder,
-          transition_map);
+          zone(), map, {{map}, zone()}, std::move(unrecorded_dependencies),
+          field_index, details_representation, field_type, transition_map,
+          field_map, holder, transition_map);
     case PropertyConstness::kConst:
       return PropertyAccessInfo::FastDataConstant(
-          zone(), map, std::move(unrecorded_dependencies), field_index,
-          details_representation, field_type, transition_map, field_map, holder,
-          transition_map);
+          zone(), map, {{map}, zone()}, std::move(unrecorded_dependencies),
+          field_index, details_representation, field_type, transition_map,
+          field_map, holder, transition_map);
   }
   UNREACHABLE();
 }
