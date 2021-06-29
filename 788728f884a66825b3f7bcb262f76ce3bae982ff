@@ -22,6 +22,30 @@
       },
       "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccaeec74_80222a00",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-29T14:21:09Z",
+      "side": 1,
+      "message": "Done, removed triggers property.",
+      "parentUuid": "5bb3efca_c5400071",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
