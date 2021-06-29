@@ -16,6 +16,23 @@
       "message": "rubberstamp lgtm",
       "revId": "73783be4c6cb89d1d9e4646629a60dcb513a3609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13aaee59_7a96f11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-06-29T07:28:50Z",
+      "side": 1,
+      "message": "Hmm, why doesn\u0027t auto submit get triggered? Submitting manually...",
+      "revId": "73783be4c6cb89d1d9e4646629a60dcb513a3609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
