@@ -544,19 +544,16 @@ class NativeContextRef : public ContextRef {
  public:
   DEFINE_REF_CONSTRUCTOR(NativeContext, ContextRef)
 
-  bool is_unserialized_heap_object() const;
-
   Handle<NativeContext> object() const;
 
   void Serialize();
-  void SerializeOnBackground();
 
 #define DECL_ACCESSOR(type, name) type##Ref name() const;
   BROKER_NATIVE_CONTEXT_FIELDS(DECL_ACCESSOR)
 #undef DECL_ACCESSOR
 
   ScopeInfoRef scope_info() const;
-  MapRef GetFunctionMapFromIndex(int index) const;
+  base::Optional<MapRef> GetFunctionMapFromIndex(int index) const;
   MapRef GetInitialJSArrayMap(ElementsKind kind) const;
   base::Optional<JSFunctionRef> GetConstructorFunction(const MapRef& map) const;
 };

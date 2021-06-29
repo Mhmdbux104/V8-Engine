@@ -935,8 +935,11 @@ Reduction JSCreateLowering::ReduceJSCreateClosure(Node* node) {
     return NoChange();
   }
 
-  MapRef function_map =
+  base::Optional<MapRef> maybe_function_map =
       native_context().GetFunctionMapFromIndex(shared.function_map_index());
+  if (!maybe_function_map.has_value()) return NoChange();
+
+  MapRef function_map = *maybe_function_map;
   DCHECK(!function_map.IsInobjectSlackTrackingInProgress());
   DCHECK(!function_map.is_dictionary_map());
 
