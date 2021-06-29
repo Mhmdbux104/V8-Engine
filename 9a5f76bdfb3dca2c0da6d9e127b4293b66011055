@@ -54,6 +54,137 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17cc8a00_2b9f958e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "I need more time for this. Just added some minor comments for now.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58429dab_908825ba",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "For readability of call sites, please make this a static method FastCallOverloadsResolutionResult::Invalid(zone).",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea91ae0_2f60803a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "Why not directly use SequenceType here?",
+      "range": {
+        "startLine": 911,
+        "startChar": 13,
+        "endLine": 911,
+        "endChar": 37
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928ab166_eac3080d",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "element_type?",
+      "range": {
+        "startLine": 912,
+        "startChar": 18,
+        "endLine": 912,
+        "endChar": 34
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0255b4e_65b2da4f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "You should be able to use ReferenceEqual(...) from FastApiCallReducerAssembler.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111148b6_4ad82823",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "Please move this to JSCallReducerAssembler.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2852121e_ffca989e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "I\u0027d either remove the DCHECK or, preferably, simplify the algorithm and data structures. E.g. a multimap isn\u0027t currently needed, and the code in 3771 is unreachable.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76a4f093_c77dade0",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
@@ -71,6 +202,40 @@
         "endLine": 3793,
         "endChar": 23
       },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcef6260_5bcb4de3",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "Please enable or remove.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03bd5ea0_574fed7a",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T16:08:07Z",
+      "side": 1,
+      "message": "Please wrap long lines.",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
