@@ -526,6 +526,8 @@ class Heap {
   inline Address* NewSpaceAllocationLimitAddress();
   inline Address* OldSpaceAllocationTopAddress();
   inline Address* OldSpaceAllocationLimitAddress();
+  inline Address* CodeSpaceAllocationTopAddress();
+  inline Address* CodeSpaceAllocationLimitAddress();
 
   size_t NewSpaceSize();
   size_t NewSpaceCapacity();
@@ -2102,6 +2104,11 @@ class Heap {
   // Allocates a heap object based on the map.
   V8_WARN_UNUSED_RESULT AllocationResult Allocate(Handle<Map> map,
                                                   AllocationType allocation);
+
+  // Tries to allocate the remaining LAB space. Allocates at least `min_size`.
+  // Returns the object and the size of the memory allocated.
+  V8_WARN_UNUSED_RESULT inline std::pair<HeapObject, int>
+  AllocateInCodeSpaceAtLeast(int min_size);
 
   // Allocates a partial map for bootstrapping.
   V8_WARN_UNUSED_RESULT AllocationResult
