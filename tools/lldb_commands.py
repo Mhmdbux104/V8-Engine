@@ -45,26 +45,26 @@ def ptr_arg_cmd(debugger, name, param, cmd):
 #####################
 def job(debugger, param, *args):
   """Print a v8 heap object"""
-  ptr_arg_cmd(debugger, 'job', param, "_v8_internal_Print_Object({})")
+  ptr_arg_cmd(debugger, 'job', param, "(void) _v8_internal_Print_Object({})")
 
 def jlh(debugger, param, *args):
   """Print v8::Local handle value"""
   ptr_arg_cmd(debugger, 'jlh', param,
-              "_v8_internal_Print_Object(*(v8::internal::Object**)({}.val_))")
+              "(void) _v8_internal_Print_Object(*(v8::internal::Object**)({}.val_))")
 
 def jco(debugger, param, *args):
   """Print the code object at the given pc (default: current pc)"""
   if not param:
     param = str(current_frame(debugger).FindRegister("pc").value)
-  ptr_arg_cmd(debugger, 'jco', param, "_v8_internal_Print_Code({})")
+  ptr_arg_cmd(debugger, 'jco', param, "(void) _v8_internal_Print_Code({})")
 
 def jtt(debugger, param, *args):
   """Print the transition tree of a v8 Map"""
-  ptr_arg_cmd(debugger, 'jtt', param, "_v8_internal_Print_TransitionTree({})")
+  ptr_arg_cmd(debugger, 'jtt', param, "(void) _v8_internal_Print_TransitionTree({})")
 
 def jst(debugger, *args):
   """Print the current JavaScript stack trace"""
-  no_arg_cmd(debugger, "_v8_internal_Print_StackTrace()")
+  no_arg_cmd(debugger, "(void) _v8_internal_Print_StackTrace()")
 
 def jss(debugger, *args):
   """Skip the jitted stack on x64 to where we entered JS last"""
