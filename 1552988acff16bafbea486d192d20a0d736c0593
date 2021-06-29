@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267d93ca_85f16671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2021-06-29T18:54:15Z",
+      "side": 1,
+      "message": "Hi Junliang,\n\nThere was an infrastructure outage earlier today https://crbug.com/1224965 and this CL appears to be impacted. CQ can not move forward because it loses track of one tryjob even though it is launched and run successfully. I saw you CQ+2ed this CL. Can you upload a new PS with a whitespace change to the changed file and re-CQ this CL? Alternatively, you can also submit this change directly through Gerrit (if ACL allows) because all tryjobs appears to be green. Sorry for the inconvenience.",
+      "revId": "1552988acff16bafbea486d192d20a0d736c0593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
