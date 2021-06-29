@@ -16,6 +16,23 @@
       "message": "I came across this when working on snapshot in Node.js, PTAL, thanks!",
       "revId": "54e68a2e62803c7927808044549952188dbf8d4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd1a118_937c7623",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-29T07:31:44Z",
+      "side": 1,
+      "message": "Wdyt about adding this inside EncodeExternalReference?",
+      "revId": "54e68a2e62803c7927808044549952188dbf8d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
