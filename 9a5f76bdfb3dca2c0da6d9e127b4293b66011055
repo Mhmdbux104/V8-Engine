@@ -86,6 +86,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec5c3d6_2b6fbc1f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58429dab_908825ba",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea91ae0_2f60803a",
@@ -132,6 +150,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfa06cb_0a579d61",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "928ab166_eac3080d",
+      "range": {
+        "startLine": 912,
+        "startChar": 18,
+        "endLine": 912,
+        "endChar": 34
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0255b4e_65b2da4f",
@@ -145,6 +187,24 @@
       "writtenOn": "2021-06-29T16:08:07Z",
       "side": 1,
       "message": "You should be able to use ReferenceEqual(...) from FastApiCallReducerAssembler.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7030e8c3_54230d3b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 971,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0255b4e_65b2da4f",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +226,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2c7392_15c295e8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1167,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "111148b6_4ad82823",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2852121e_ffca989e",
@@ -179,6 +257,24 @@
       "writtenOn": "2021-06-29T16:08:07Z",
       "side": 1,
       "message": "I\u0027d either remove the DCHECK or, preferably, simplify the algorithm and data structures. E.g. a multimap isn\u0027t currently needed, and the code in 3771 is unreachable.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb6e259_4c70aae6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "This code is indeed needlessly complicated, because originally I thought we might support more overload cases besides JSArray vs TypedArray.\n\nThis is the reason also for having the FastCallArgumentCategory enum rather than just using a SequenceType: the idea was to apply the overload resolution rules defined in the WebIDL standard (https://heycam.github.io/webidl/#idl-overloading) where types are distinguishable based on their category (boolean, numeric, bigint, object, interface-like, sequence, ...).\n\nIf we will soon consider overload resolution between more than two functions or where the differentiating arguments could be types different from JSArrays and TypedArray then it might make sense to make the code here ready for future extensions. Otherwise it can definitely be simplified.\n\n@Maya, @Austin, @George, what do you think?",
+      "parentUuid": "2852121e_ffca989e",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a83805d_596ce3f0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a4f093_c77dade0",
+      "range": {
+        "startLine": 3793,
+        "startChar": 14,
+        "endLine": 3793,
+        "endChar": 23
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcef6260_5bcb4de3",
@@ -223,6 +343,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea9d044_27482b58",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcef6260_5bcb4de3",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03bd5ea0_574fed7a",
@@ -236,6 +374,24 @@
       "writtenOn": "2021-06-29T16:08:07Z",
       "side": 1,
       "message": "Please wrap long lines.",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d03c38_dba79927",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-29T23:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bd5ea0_574fed7a",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
