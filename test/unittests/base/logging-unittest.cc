@@ -9,6 +9,16 @@
 #include "src/objects/smi.h"
 #include "testing/gtest-support.h"
 
+#if defined(OFFICIAL_BUILD)
+// A few test in this suite use ASSERT_DEATH_IF_SUPPORTED which checks the
+// output error message on test process death. Unfortunately in official
+// builds FATAL macro as defined in src/base/logging.h behaves differently
+// depending on the build type. Use the same FATAL macro in official builds
+// to allow all gtests from this suite to pass on such builds.
+#undef FATAL
+#define FATAL(...) V8_Fatal(__VA_ARGS__)
+#endif
+
 namespace v8 {
 namespace base {
 namespace logging_unittest {
