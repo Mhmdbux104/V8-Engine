@@ -153,13 +153,15 @@ class OnHeapAssemblerBuffer : public AssemblerBuffer {
 
   std::unique_ptr<AssemblerBuffer> Grow(int new_size) override {
     DCHECK_LT(size(), new_size);
-    MaybeHandle<Code> code =
+    MaybeHandle<Code> code;
+    int buffer_size;
+    std::tie(code, buffer_size) =
         isolate_->factory()->NewEmptyCode(code_->kind(), new_size);
     if (code.is_null()) {
       FATAL("Cannot grow on heap assembler buffer");
     }
     return std::make_unique<OnHeapAssemblerBuffer>(
-        isolate_, code.ToHandleChecked(), new_size);
+        isolate_, code.ToHandleChecked(), buffer_size);
   }
 
   bool IsOnHeap() const override { return true; }
@@ -210,11 +212,13 @@ std::unique_ptr<AssemblerBuffer> NewAssemblerBuffer(int size) {
 
 std::unique_ptr<AssemblerBuffer> NewOnHeapAssemblerBuffer(Isolate* isolate,
                                                           int size) {
-  MaybeHandle<Code> code =
+  MaybeHandle<Code> code;
+  int buffer_size;
+  std::tie(code, buffer_size) =
       isolate->factory()->NewEmptyCode(CodeKind::BASELINE, size);
   if (code.is_null()) return {};
-  return std::make_unique<OnHeapAssemblerBuffer>(isolate,
-                                                 code.ToHandleChecked(), size);
+  return std::make_unique<OnHeapAssemblerBuffer>(
+      isolate, code.ToHandleChecked(), buffer_size);
 }
 
 // -----------------------------------------------------------------------------

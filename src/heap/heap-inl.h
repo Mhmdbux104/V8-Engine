@@ -170,6 +170,14 @@ Address* Heap::OldSpaceAllocationLimitAddress() {
   return old_space_->allocation_limit_address();
 }
 
+Address* Heap::CodeSpaceAllocationTopAddress() {
+  return code_space_->allocation_top_address();
+}
+
+Address* Heap::CodeSpaceAllocationLimitAddress() {
+  return code_space_->allocation_limit_address();
+}
+
 inline const base::AddressRegion& Heap::code_region() {
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   return tp_heap_->GetCodeRange();
@@ -332,6 +340,22 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
                                                 alignment);
   }
   UNREACHABLE();
+}
+
+V8_WARN_UNUSED_RESULT std::pair<HeapObject, int>
+Heap::AllocateInCodeSpaceAtLeast(int min_size) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK(AllowHeapAllocation::IsAllowed());
+  DCHECK_EQ(gc_state(), NOT_IN_GC);
+  Heap* heap = isolate()->heap();
+  Address* top = heap->CodeSpaceAllocationTopAddress();
+  Address* limit = heap->CodeSpaceAllocationLimitAddress();
+  int remaining_size = static_cast<int>(*limit - *top);
+  int allocated_size = std::max(remaining_size, min_size);
+  auto object = AllocateRawWithLightRetrySlowPath(
+      allocated_size, AllocationType::kCode, AllocationOrigin::kRuntime,
+      kWordAligned);
+  return std::make_pair(object, allocated_size);
 }
 
 Address Heap::DeserializerAllocate(AllocationType type, int size_in_bytes) {

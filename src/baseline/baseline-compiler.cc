@@ -253,8 +253,6 @@ std::unique_ptr<AssemblerBuffer> AllocateBuffer(
     DisallowHeapAllocation no_gc;
     estimated_size = BaselineCompiler::EstimateInstructionSize(*bytecodes);
   }
-  // TODO(victorgomes): When compiling on heap, we allocate whatever is left
-  // over on the page with a minimum of the estimated_size.
   switch (code_location) {
     case BaselineCompiler::kOffHeap:
       return NewAssemblerBuffer(RoundUp(estimated_size, 4 * KB));
