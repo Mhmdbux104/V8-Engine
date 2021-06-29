@@ -109,7 +109,7 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   void SetFunctionName(Object name);
   void SetInferredFunctionName(String name);
 
-  // Does this scope belong to a function?
+  // Does this scope belong to a function or a class?
   bool HasPositionInfo() const;
 
   // Return if contexts are allocated for this scope.

@@ -192,6 +192,10 @@ ClassScope::ClassScope(Isolate* isolate, Zone* zone,
     : Scope(zone, CLASS_SCOPE, ast_value_factory, scope_info),
       rare_data_and_is_parsing_heritage_(nullptr) {
   set_language_mode(LanguageMode::kStrict);
+  if (scope_info->HasPositionInfo()) {
+    set_start_position(scope_info->StartPosition());
+    set_end_position(scope_info->EndPosition());
+  }
   if (scope_info->HasClassBrand()) {
     Variable* brand =
         LookupInScopeInfo(ast_value_factory->dot_brand_string(), this);
@@ -641,8 +645,10 @@ bool DeclarationScope::Analyze(ParseInfo* info) {
   // 1) top-level code,
   // 2) a function/eval/module on the top-level
   // 3) a function/eval in a scope that was already resolved.
+  // 4) a constructor in a class scope that's not yet resolved.
   DCHECK(scope->is_script_scope() || scope->outer_scope()->is_script_scope() ||
-         scope->outer_scope()->already_resolved_);
+         scope->outer_scope()->already_resolved_ ||
+         scope->outer_scope()->IsReparsedClassScope());
 
   // The outer scope is never lazy.
   scope->set_should_eager_compile();
@@ -665,7 +671,10 @@ bool DeclarationScope::Analyze(ParseInfo* info) {
   scope->CheckScopePositions();
   scope->CheckZones();
 #endif
-
+  if (scope->outer_scope() != nullptr &&
+      scope->outer_scope()->IsReparsedClassScope()) {
+    scope->outer_scope()->AsClassScope()->DoneReparseForInitialization(info);
+  }
   return true;
 }
 
@@ -878,7 +887,18 @@ void Scope::ReplaceOuterScope(Scope* outer) {
   outer_scope_ = outer;
 }
 
+Variable* Scope::LookupLocal(const AstRawString* name) {
+  DCHECK(scope_info_.is_null() ||
+         (is_class_scope() && AsClassScope()->IsReparsedClassScope()));
+  return variables_.Lookup(name);
+}
+
 Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
+  return LookupInScopeInfo(name, name->string(), cache);
+}
+
+Variable* Scope::LookupInScopeInfo(const AstRawString* name,
+                                   Handle<String> name_string, Scope* cache) {
   DCHECK(!scope_info_.is_null());
   DCHECK(this->IsOuterScopeOf(cache));
   DCHECK(!cache->deserialized_scope_uses_external_cache());
@@ -890,7 +910,7 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
   DCHECK_NULL(cache->variables_.Lookup(name));
   DisallowGarbageCollection no_gc;
 
-  String name_handle = *name->string();
+  String name_handle = *name_string;
   ScopeInfo scope_info = *scope_info_;
   // The Scope is backed up by ScopeInfo. This means it cannot operate in a
   // heap-independent mode, and all strings must be internalized immediately. So
@@ -1702,6 +1722,8 @@ namespace {
 const char* Header(ScopeType scope_type, FunctionKind function_kind,
                    bool is_declaration_scope) {
   switch (scope_type) {
+    case EMPTY_SCOPE:
+      return "empty";
     case EVAL_SCOPE: return "eval";
     case FUNCTION_SCOPE:
       if (IsGeneratorFunction(function_kind)) return "function*";
@@ -1868,6 +1890,8 @@ void Scope::Print(int n) {
     if (scope->needs_private_name_context_chain_recalc()) {
       Indent(n1, "// needs #-name context chain recalc\n");
     }
+    Indent(n1, "// ");
+    PrintF("%s\n", FunctionKind2String(scope->function_kind()));
   }
   if (num_stack_slots_ > 0) {
     Indent(n1, "// ");
@@ -1922,6 +1946,12 @@ void Scope::Print(int n) {
                  : ", index not saved");
       PrintVar(n1, class_scope->class_variable());
     }
+    if (class_scope->initializer_scope() != nullptr) {
+      Indent(n1, "// initializer scope set to ");
+      PrintF("%p\n", reinterpret_cast<void*>(class_scope->initializer_scope()));
+    } else {
+      Indent(n1, "// no unknown initializer scope");
+    }
   }
 
   // Print inner scopes (disable by providing negative n).
@@ -1959,6 +1989,18 @@ void Scope::CheckZones() {
   });
 }
 #endif  // DEBUG
+
+bool Scope::IsReparsedClassScope() const {
+  return is_class_scope() &&
+         AsClassScope()->is_being_reparsed_for_initialization();
+}
+
+DeclarationScope* Scope::GetClassInitializerScope() const {
+  if (!is_class_scope()) {
+    return nullptr;
+  }
+  return AsClassScope()->initializer_scope();
+}
 
 Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
   // Declare a new non-local.
@@ -2510,7 +2552,8 @@ void Scope::AllocateVariablesRecursively() {
         (scope->is_function_scope() &&
          scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) ||
         (scope->is_block_scope() && scope->is_declaration_scope() &&
-         scope->AsDeclarationScope()->sloppy_eval_can_extend_vars());
+         scope->AsDeclarationScope()->sloppy_eval_can_extend_vars()) ||
+        (scope->GetClassInitializerScope() != nullptr);
 
     // If we didn't allocate any locals in the local context, then we only
     // need the minimal number of slots if we must have a context.
@@ -2657,6 +2700,47 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
   }
 }
 
+void ClassScope::PrepareForReparseForInitialization() {
+  // The scope must be deserialized during reparsing.
+  DCHECK(!scope_info_.is_null());
+#ifdef DEBUG
+  // Flip the already_resolved bit so that we can restore variables.
+  // We will flip it back once reparsing is done.
+  already_resolved_ = false;
+
+  // At this point, the class scope should contain no more than 2
+  // variables:
+  // 1) A local variable .brand, always context-allocated, if the class
+  //    has private methods/accessors.
+  // 2) A local variable for the class name variable if the class needs
+  //    to save it for inner access or static brand check.
+  DCHECK_LE(num_var(), 2);
+  RareData* rare_data = GetRareData();
+  if (rare_data != nullptr) {
+    DCHECK_EQ(rare_data->private_name_map.occupancy(), 0);
+  }
+#endif
+  is_being_reparsed_for_initialization_ = true;
+}
+
+void ClassScope::DoneReparseForInitialization(ParseInfo* info) {
+  // The scope must be deserialized during reparsing.
+  DCHECK(!scope_info_.is_null());
+#ifdef DEBUG
+  already_resolved_ = true;
+  // Some variables might be declared but not serialized, but
+  // at least we should not miss any variables.
+  int serialized_count = scope_info_->ContextLocalCount();
+  int declared_count = variables_.occupancy();
+  RareData* rare_data = GetRareData();
+  if (rare_data != nullptr) {
+    declared_count += rare_data->private_name_map.occupancy();
+  }
+  DCHECK_GE(declared_count, serialized_count);
+#endif
+  is_being_reparsed_for_initialization_ = false;
+}
+
 Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
                                          VariableMode mode,
                                          IsStaticFlag is_static_flag,
@@ -2741,15 +2825,15 @@ void ClassScope::MigrateUnresolvedPrivateNameTail(
   rare_data->unresolved_private_names.Append(std::move(migrated_names));
 }
 
-Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
+Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name,
+                                                   Handle<String> name_string) {
   DCHECK(!scope_info_.is_null());
   DCHECK_NULL(LookupLocalPrivateName(name));
   DisallowGarbageCollection no_gc;
 
-  String name_handle = *name->string();
   VariableLookupResult lookup_result;
   int index =
-      ScopeInfo::ContextSlotIndex(*scope_info_, name_handle, &lookup_result);
+      ScopeInfo::ContextSlotIndex(*scope_info_, *name_string, &lookup_result);
   if (index < 0) {
     return nullptr;
   }
@@ -2768,6 +2852,46 @@ Variable* ClassScope::LookupPrivateNameInScopeInfo(const AstRawString* name) {
   return var;
 }
 
+Variable* ClassScope::DeserializeVariable(Isolate* isolate,
+                                          const AstRawString* name) {
+  Variable* var = nullptr;
+  DCHECK(!scope_info_.is_null());
+  Handle<String> name_string = name->GetInternalized(isolate);
+  if (name->IsPrivateName()) {
+    var = LookupLocalPrivateName(name);
+    // It could be non-null when recompiling for the debugger.
+    if (var == nullptr) {
+      var = LookupPrivateNameInScopeInfo(name, name_string);
+    }
+  } else {
+    var = LookupLocal(name);
+    // It could be non-null when recompiling for the debugger.
+    if (var == nullptr) {
+      var = LookupInScopeInfo(name, name_string, this);
+    }
+  }
+  return var;
+}
+
+void ClassScope::RestoreHomeVariables(Isolate* isolate,
+                                      AstValueFactory* ast_value_factory) {
+  Variable* home_object_variable =
+      DeserializeVariable(isolate, ast_value_factory->dot_home_object_string());
+  if (home_object_variable == nullptr) {
+    home_object_variable = DeclareHomeObjectVariable(ast_value_factory);
+  }
+  home_object_variable->set_is_used();
+  home_object_variable->ForceContextAllocation();
+  Variable* static_home_object_variable = DeserializeVariable(
+      isolate, ast_value_factory->dot_static_home_object_string());
+  if (static_home_object_variable == nullptr) {
+    static_home_object_variable =
+        DeclareStaticHomeObjectVariable(ast_value_factory);
+  }
+  static_home_object_variable->set_is_used();
+  static_home_object_variable->ForceContextAllocation();
+}
+
 Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
   DCHECK(!proxy->is_resolved());
 
@@ -2778,7 +2902,8 @@ Variable* ClassScope::LookupPrivateName(VariableProxy* proxy) {
     // try the deseralized scope info.
     Variable* var = scope->LookupLocalPrivateName(proxy->raw_name());
     if (var == nullptr && !scope->scope_info_.is_null()) {
-      var = scope->LookupPrivateNameInScopeInfo(proxy->raw_name());
+      var = scope->LookupPrivateNameInScopeInfo(proxy->raw_name(),
+                                                proxy->raw_name()->string());
     }
     if (var != nullptr) {
       return var;
