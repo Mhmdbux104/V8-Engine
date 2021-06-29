@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand the last patch set. Why is one of the two things done earlier than the other? And why do we want to set the target even when argument conversion failure will end up skipping the fast call?",
       "revId": "c8e544fda8ded33c7deca614a3f7e612039331be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a48c20ee_804bf798",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5057,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T12:28:06Z",
+      "side": 1,
+      "message": "The target_address is written before the argument conversions, because otherwise the effect chain doesn\u0027t properly get wired (if the argument conversions happen before the store). I don\u0027t remember the details anymore, but the test-cpu-profiler/FastApiCPUProfiler cctest was failing if this store is done after the conversions. I remember debugging the case and looking at the graph, but I don\u0027t have the details anymore.\n\nOTOH we can\u0027t do the javascript_execution_assert store here, because some argument conversions might fail and then we\u0027ll need to reset it to \"true\" before the slow call.\n\nI\u0027m happy to discuss this further, if necessary.",
+      "parentUuid": "be80e3db_ca0d8a76",
+      "revId": "c8e544fda8ded33c7deca614a3f7e612039331be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
