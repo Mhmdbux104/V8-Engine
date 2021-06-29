@@ -16,6 +16,24 @@
       "message": "BTW, PDFium has a MSVC bot that does not like this. https://pdfium-review.googlesource.com/82470\n\nsetup-builtins-internal.cc(63): error C2131: expression did not evaluate to a constant",
       "revId": "7d3c3cfb1ad4856ea98b8c6687a89b08b3c1fe85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c8b548_06102784",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-06-29T12:54:15Z",
+      "side": 1,
+      "message": "thanks, fix on the way, https://crrev.com/c/2992721",
+      "parentUuid": "4aa173a8_e62b8385",
+      "revId": "7d3c3cfb1ad4856ea98b8c6687a89b08b3c1fe85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
