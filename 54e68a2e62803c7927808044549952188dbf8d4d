@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb1c5ec_f1a0dd6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-06-29T06:44:59Z",
+      "side": 1,
+      "message": "I came across this when working on snapshot in Node.js, PTAL, thanks!",
+      "revId": "54e68a2e62803c7927808044549952188dbf8d4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
