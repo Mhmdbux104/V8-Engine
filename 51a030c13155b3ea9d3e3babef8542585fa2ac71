@@ -33,6 +33,24 @@
       "message": "I\u0027m afraid this looks quite unintuitive. Could you upload the version where \nyou moved the code into ReduceCallOrConstructWithArrayLikeOrSpread but had trouble with recursion? One way to solve the recursion issue is by keeping a set of rewritten call nodes on JSCallReducer and only rewrite new nodes.",
       "revId": "51a030c13155b3ea9d3e3babef8542585fa2ac71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61d66799_6f510e8a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2901,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-06-29T08:27:36Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I move the code back to the ReduceCallOrConstructWithArrayLikeOrSpread in Patchset 3. PTAL, thanks!",
+      "parentUuid": "ad9a5f96_bbb710fc",
+      "revId": "51a030c13155b3ea9d3e3babef8542585fa2ac71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
