@@ -33,6 +33,46 @@
       "message": "Hi Camillo, could you PTAL at include/* and src/d8/*? Thanks!",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfec2aa3_9eb18872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T15:06:36Z",
+      "side": 1,
+      "message": "Could you try running CQ+1 to see how the tests behave on different platforms? Thanks!",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76a4f093_c77dade0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3793,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-29T15:06:36Z",
+      "side": 1,
+      "message": "The compiler complains about missing static_cast\u003cint\u003e for this argument.",
+      "range": {
+        "startLine": 3793,
+        "startChar": 14,
+        "endLine": 3793,
+        "endChar": 23
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
