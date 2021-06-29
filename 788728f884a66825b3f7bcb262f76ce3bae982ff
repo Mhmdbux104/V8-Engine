@@ -70,6 +70,30 @@
       },
       "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab41ec2_4064b842",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-06-29T22:55:39Z",
+      "side": 1,
+      "message": "Done, I have returned the trigger for the main branch builder and added a builder for the extended branch (all builders do not trigger except the one on the main branch).",
+      "parentUuid": "6353dbf0_0601b6b7",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "788728f884a66825b3f7bcb262f76ce3bae982ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
