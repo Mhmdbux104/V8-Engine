@@ -81,11 +81,10 @@ MaybeHandle<Object> DebugEvaluate::Global(Isolate* isolate,
   return result;
 }
 
-MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
-                                         StackFrameId frame_id,
-                                         int inlined_jsframe_index,
-                                         Handle<String> source,
-                                         bool throw_on_side_effect) {
+MaybeHandle<Object> DebugEvaluate::Local(
+    Isolate* isolate, StackFrameId frame_id, int inlined_jsframe_index,
+    Handle<String> source, bool throw_on_side_effect,
+    const std::vector<Handle<JSReceiver>>& context_extensions) {
   // Handle the processing of break.
   DisableBreak disable_break_scope(isolate->debug());
 
@@ -96,12 +95,17 @@ MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
     WasmFrame* frame = WasmFrame::cast(it.frame());
     Handle<SharedFunctionInfo> outer_info(
         isolate->native_context()->empty_function().shared(), isolate);
-    Handle<JSObject> context_extension = GetWasmDebugProxy(frame);
+    Handle<JSObject> proxy_extension = GetWasmDebugProxy(frame);
     Handle<ScopeInfo> scope_info =
         ScopeInfo::CreateForWithScope(isolate, Handle<ScopeInfo>::null());
     Handle<Context> context = isolate->factory()->NewWithContext(
-        isolate->native_context(), scope_info, context_extension);
-    return Evaluate(isolate, outer_info, context, context_extension, source,
+        isolate->native_context(), scope_info, proxy_extension);
+    for (const auto& extension : context_extensions) {
+      context =
+          isolate->factory()->NewWithContext(context, scope_info, extension);
+      scope_info = ScopeInfo::CreateForWithScope(isolate, scope_info);
+    }
+    return Evaluate(isolate, outer_info, context, proxy_extension, source,
                     throw_on_side_effect);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -118,6 +122,14 @@ MaybeHandle<Object> DebugEvaluate::Local(Isolate* isolate,
   if (isolate->has_pending_exception()) return {};
 
   Handle<Context> context = context_builder.evaluation_context();
+  Handle<ScopeInfo> scope_info(context->scope_info(), isolate);
+
+  for (const auto& extension : context_extensions) {
+    scope_info = ScopeInfo::CreateForWithScope(isolate, scope_info);
+    context =
+        isolate->factory()->NewWithContext(context, scope_info, extension);
+  }
+
   Handle<JSObject> receiver(context->global_proxy(), isolate);
   MaybeHandle<Object> maybe_result =
       Evaluate(isolate, context_builder.outer_info(), context, receiver, source,

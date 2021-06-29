@@ -607,7 +607,7 @@ bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
     const bool throw_on_side_effect = false;
     maybe_result =
         DebugEvaluate::Local(isolate_, break_frame_id(), inlined_jsframe_index,
-                             condition, throw_on_side_effect);
+                             condition, throw_on_side_effect, {});
   }
 
   if (!maybe_result.ToHandle(&result)) {

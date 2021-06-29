@@ -116,6 +116,8 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       Maybe<bool> silent, Maybe<bool> returnByValue,
       Maybe<bool> generatePreview, Maybe<bool> throwOnSideEffect,
       Maybe<double> timeout,
+      Maybe<protocol::Array<protocol::Runtime::RemoteObjectId>>
+          contextExtensions,
       std::unique_ptr<protocol::Runtime::RemoteObject>* result,
       Maybe<protocol::Runtime::ExceptionDetails>*) override;
   Response setVariableValue(

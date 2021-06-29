@@ -170,14 +170,20 @@ DebugStackTraceIterator::GetScopeIterator() const {
 }
 
 v8::MaybeLocal<v8::Value> DebugStackTraceIterator::Evaluate(
-    v8::Local<v8::String> source, bool throw_on_side_effect) {
+    v8::Local<v8::String> source, bool throw_on_side_effect,
+    const std::vector<v8::Local<v8::Value>>& context_extensions) {
   DCHECK(!Done());
   Handle<Object> value;
 
+  std::vector<Handle<JSReceiver>> i_context_extensions;
+  for (const auto& extension : context_extensions) {
+    i_context_extensions.push_back(
+        Handle<JSReceiver>::cast(Utils::OpenHandle(*extension)));
+  }
   i::SafeForInterruptsScope safe_for_interrupt_scope(isolate_);
   if (!DebugEvaluate::Local(isolate_, iterator_.frame()->id(),
                             inlined_frame_index_, Utils::OpenHandle(*source),
-                            throw_on_side_effect)
+                            throw_on_side_effect, i_context_extensions)
            .ToHandle(&value)) {
     isolate_->OptionalRescheduleException(false);
     return v8::MaybeLocal<v8::Value>();

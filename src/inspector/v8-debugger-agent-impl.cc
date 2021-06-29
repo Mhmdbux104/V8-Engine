@@ -1221,6 +1221,7 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
     Maybe<String16> objectGroup, Maybe<bool> includeCommandLineAPI,
     Maybe<bool> silent, Maybe<bool> returnByValue, Maybe<bool> generatePreview,
     Maybe<bool> throwOnSideEffect, Maybe<double> timeout,
+    Maybe<protocol::Array<protocol::Runtime::RemoteObjectId>> contextExtensions,
     std::unique_ptr<RemoteObject>* result,
     Maybe<protocol::Runtime::ExceptionDetails>* exceptionDetails) {
   if (!isPaused()) return Response::ServerError(kDebuggerNotPaused);
@@ -1243,8 +1244,30 @@ Response V8DebuggerAgentImpl::evaluateOnCallFrame(
       response = evaluateScope.setTimeout(timeout.fromJust() / 1000.0);
       if (!response.IsSuccess()) return response;
     }
+
+    std::vector<v8::Local<v8::Value>> resolvedContextExtensions;
+    if (contextExtensions.isJust()) {
+      for (const auto& extension : *contextExtensions.fromJust()) {
+        std::unique_ptr<RemoteObjectId> remoteObjectId;
+        response = RemoteObjectId::parse(extension, &remoteObjectId);
+        if (!response.IsSuccess()) return response;
+        if (remoteObjectId->contextId() !=
+                scope.injectedScript()->context()->contextId() ||
+            remoteObjectId->isolateId() !=
+                scope.injectedScript()->context()->inspector()->isolateId()) {
+          return Response::ServerError(
+              "Extension should belong to the same JavaScript world as target "
+              "object");
+        }
+        v8::Local<v8::Value> value;
+        response = scope.injectedScript()->findObject(*remoteObjectId, &value);
+        resolvedContextExtensions.push_back(value);
+        if (!response.IsSuccess()) return response;
+      }
+    }
     maybeResultValue = it->Evaluate(toV8String(m_isolate, expression),
-                                    throwOnSideEffect.fromMaybe(false));
+                                    throwOnSideEffect.fromMaybe(false),
+                                    resolvedContextExtensions);
   }
   // Re-initialize after running client's code, as it could have destroyed
   // context or session.
