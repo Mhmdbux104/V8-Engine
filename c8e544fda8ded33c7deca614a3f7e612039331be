@@ -34,6 +34,24 @@
       "parentUuid": "be80e3db_ca0d8a76",
       "revId": "c8e544fda8ded33c7deca614a3f7e612039331be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0921c1f_5e3d8eba",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5057,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-29T12:59:24Z",
+      "side": 1,
+      "message": "Writing the target address even when we don\u0027t do a fast call feels wrong. If this isn\u0027t a bug, then only by coincidence. I think the patchset where you had WrapFastCall was the right approach. Please find out what went wrong there.",
+      "parentUuid": "a48c20ee_804bf798",
+      "revId": "c8e544fda8ded33c7deca614a3f7e612039331be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
