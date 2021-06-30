@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a63f64_f0bb88f1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 72
+      },
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3bd7837b_4567957a",
@@ -14,6 +37,114 @@
       "writtenOn": "2021-06-30T14:55:07Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c7c189_e1fcf6dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "Nice, this goes in the right direction. Left some high-level comments.",
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2974490a_e3295a55",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "Can this method even be used to create debugging units? Those should always be Liftoff, but that\u0027s independent of the information encoded in the compilation progress.",
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d6de33_29c43d47",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 982,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "I think this does not exist. Maybe just say \"debugging units\"?",
+      "range": {
+        "startLine": 982,
+        "startChar": 58,
+        "endLine": 982,
+        "endChar": 68
+      },
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab9892f_d973a7cd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "This should also check that {required_top_tier !\u003d required_baseline_tier}, otherwise we add the same unit twice.",
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f445777a_0b7c7eae",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1615,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "It looks like this call can easily be forgotten. Can we merge it into InitializeCompilation, or are there situations where we only want one of the two?",
+      "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70cc2ad6_fedeb2c0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2938,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T17:22:35Z",
+      "side": 1,
+      "message": "It feels like this method should be inlined here, since this is the only caller, and it\u0027s accessing \"private information\" of the compilation state (the compilation progress).",
       "revId": "3a9087104ef4189e69a6b97edfadd61b279f92b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
