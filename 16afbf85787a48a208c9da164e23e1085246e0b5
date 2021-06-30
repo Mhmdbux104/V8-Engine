@@ -16,6 +16,23 @@
       "message": "Hi guys,\nThis is still WIP, but it would be great if you\u0027d take a look at the overall idea.\nthx,\n--Michael\n",
       "revId": "16afbf85787a48a208c9da164e23e1085246e0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24e88b6_1b8ca98c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-06-30T08:13:16Z",
+      "side": 1,
+      "message": "Hi folks,\nLooks like this change isn\u0027t needed. Since a) the prototype of a map doesn\u0027t change and b) the map is always cached for any HeapObjectRef, we actually will get the same prototype chain every time now matter how often we walk it on the background thread.\n\nThe key is that all of this walking be done via *Refs instead of plain handles. Thx much,",
+      "revId": "16afbf85787a48a208c9da164e23e1085246e0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
