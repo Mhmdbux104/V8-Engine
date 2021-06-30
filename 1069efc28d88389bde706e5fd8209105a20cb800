@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df4534f_016406b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-30T10:45:51Z",
+      "side": 1,
+      "message": "PTAL! This avoid compiling Code object on the heap. This is important since we cannot trim objects there. In addition, Code object do not have a reliable way to indicate the size of the unwinding metadata. It goes until the end of the object, but this is not true anymore if we do not trim the object.",
+      "revId": "1069efc28d88389bde706e5fd8209105a20cb800",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
