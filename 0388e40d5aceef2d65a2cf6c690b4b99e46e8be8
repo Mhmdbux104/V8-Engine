@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94fe449_43d7f0e1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T10:17:37Z",
+      "side": 1,
+      "message": "Same here (see the other comment).",
+      "revId": "0388e40d5aceef2d65a2cf6c690b4b99e46e8be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "82c1beef_429cf40b",
@@ -14,6 +31,40 @@
       "writtenOn": "2021-06-30T09:30:47Z",
       "side": 1,
       "message": "PTAL, Jakob! If we need to grow the buffer on heap, we will need to allocate again, copy and relocate. So we might as well do off-heap. This also solves the issue of large code object. We simply never try to compile them on heap.",
+      "revId": "0388e40d5aceef2d65a2cf6c690b4b99e46e8be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2277cf44_14d0d19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T10:17:37Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "0388e40d5aceef2d65a2cf6c690b4b99e46e8be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f289731f_2c7dfc91",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T10:17:37Z",
+      "side": 1,
+      "message": "Please extend this comment. Why do we fall back? What were the considerations? Also \u0027off-heap\u0027 terminology is a bit confusing since it\u0027s still on the C++ heap.",
       "revId": "0388e40d5aceef2d65a2cf6c690b4b99e46e8be8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
