@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22dff544_edfe2f43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-30T05:34:06Z",
+      "side": 1,
+      "message": "There is one mjsunit test failing: ",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e84f67_4009f4c3",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28623,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-30T05:34:06Z",
+      "side": 1,
+      "message": "Now it goes to the slow path when we pass \u0027undefined\u0027.",
+      "range": {
+        "startLine": 28623,
+        "startChar": 39,
+        "endLine": 28623,
+        "endChar": 50
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872adc4f_115c92ed",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-30T05:34:06Z",
+      "side": 1,
+      "message": "This test fails on ia32 and arm builds. The result returned is 6 and not 6.6.\nThe issue seems to be in CopyDoubleElementsToTypedBuffer() (src/api/api-inl.h), not sure why but:\n    double value \u003d elements.get_scalar(static_cast\u003cint\u003e(i));\n    \n\ncalculates [1, 2, 3] for this array of doubles.",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

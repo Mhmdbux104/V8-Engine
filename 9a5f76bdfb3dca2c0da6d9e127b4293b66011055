@@ -127,6 +127,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "358abf06_215b886a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 911,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-30T05:34:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea91ae0_2f60803a",
+      "range": {
+        "startLine": 911,
+        "startChar": 13,
+        "endLine": 911,
+        "endChar": 37
+      },
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "928ab166_eac3080d",
@@ -293,6 +317,24 @@
       "side": 1,
       "message": "I think right now we only need JSArrays and TypedArray, so if it\u0027s much simpler to just do that, then that\u0027s probably the better option.\n\nIf we want full support for the distinguishing argument index, I think the better solution might be to have the Blink bindings generator pass it into construction of the v8::FunctionTemplate. This way we don\u0027t need to even determine this at optimization-time.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/scripts/v8_interface.py;l\u003d1260?q\u003d%22def%20distinguishing_argument_index%22",
       "parentUuid": "9cb6e259_4c70aae6",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2a62f5_ed0d28e5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-06-30T05:34:06Z",
+      "side": 1,
+      "message": "Thanks. I simplified the code \n\nI had misunderstood this, I thought we were going to support more types and we needed to do the overload resolution at run time.",
+      "parentUuid": "5e0c726d_1acb2d86",
       "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
