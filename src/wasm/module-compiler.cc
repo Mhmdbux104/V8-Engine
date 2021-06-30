@@ -78,6 +78,7 @@ enum class CompileStrategy : uint8_t {
 };
 
 class CompilationStateImpl;
+class CompilationUnitBuilder;
 
 class V8_NODISCARD BackgroundCompileScope {
  public:
@@ -554,6 +555,11 @@ class CompilationStateImpl {
   // for recompilation (e.g. for tier down) to work later.
   void InitializeCompilationProgressAfterDeserialization();
 
+  // Initializes compilation units based on the information encoded in the
+  // {compilation_progress_}.
+  void InitializeCompilationUnits(
+      std::unique_ptr<CompilationUnitBuilder> builder);
+
   // Initialize recompilation of the whole module: Setup compilation progress
   // for recompilation and add the respective compilation units. The callback is
   // called immediately if no recompilation is needed, or called later
@@ -648,6 +654,12 @@ class CompilationStateImpl {
     return native_module_weak_;
   }
 
+  // Encoding of fields in the {compilation_progress_} vector.
+  using RequiredBaselineTierField = base::BitField8<ExecutionTier, 0, 2>;
+  using RequiredTopTierField = base::BitField8<ExecutionTier, 2, 2>;
+  using ReachedTierField = base::BitField8<ExecutionTier, 4, 2>;
+  using MissingRecompilationField = base::BitField8<bool, 6, 1>;
+
  private:
   // Trigger callbacks according to the internal counters below
   // (outstanding_...), plus the given events.
@@ -736,12 +748,6 @@ class CompilationStateImpl {
   base::Mutex publish_mutex_;
   std::vector<std::unique_ptr<WasmCode>> publish_queue_;
   bool publisher_running_ = false;
-
-  // Encoding of fields in the {compilation_progress_} vector.
-  using RequiredBaselineTierField = base::BitField8<ExecutionTier, 0, 2>;
-  using RequiredTopTierField = base::BitField8<ExecutionTier, 2, 2>;
-  using ReachedTierField = base::BitField8<ExecutionTier, 4, 2>;
-  using MissingRecompilationField = base::BitField8<bool, 6, 1>;
 };
 
 CompilationStateImpl* Impl(CompilationState* compilation_state) {
@@ -957,6 +963,32 @@ class CompilationUnitBuilder {
  public:
   explicit CompilationUnitBuilder(NativeModule* native_module)
       : native_module_(native_module) {}
+
+  void AddUnitsFromProgress(const std::vector<uint8_t>& compilation_progress,
+                            ForDebugging for_debugging) {
+    int offset = native_module_->module()->num_imported_functions;
+    for (size_t i = 0; i < compilation_progress.size(); ++i) {
+      uint8_t function_progress = compilation_progress[i];
+      int func_index = offset + static_cast<int>(i);
+      ExecutionTier required_baseline_tier =
+          CompilationStateImpl::RequiredBaselineTierField::decode(
+              function_progress);
+      ExecutionTier required_top_tier =
+          CompilationStateImpl::RequiredTopTierField::decode(function_progress);
+      ExecutionTier reached_tier =
+          CompilationStateImpl::ReachedTierField::decode(function_progress);
+
+      if (reached_tier < required_baseline_tier) {
+        // {AddRecompilationUnits} can be used to create {kDebugging} units.
+        baseline_units_.emplace_back(func_index, required_baseline_tier,
+                                     for_debugging);
+      }
+      if (reached_tier < required_top_tier) {
+        tiering_units_.emplace_back(func_index, required_top_tier,
+                                    for_debugging);
+      }
+    }
+  }
 
   void AddUnits(uint32_t func_index) {
     if (func_index < native_module_->module()->num_imported_functions) {
@@ -1427,46 +1459,29 @@ std::unique_ptr<CompilationUnitBuilder> InitializeCompilation(
       AddExportWrapperUnits(isolate, native_module, builder.get());
   compilation_state->InitializeCompilationProgress(
       lazy_module, num_import_wrappers, num_export_wrappers);
-
   return builder;
 }
 
-void InitializeCompilationUnits(
-    NativeModule* native_module,
-    std::unique_ptr<CompilationUnitBuilder> builder) {
+void InitializeLazyCompilation(NativeModule* native_module) {
   const bool lazy_module = IsLazyModule(native_module->module());
   auto* module = native_module->module();
-
-  const bool prefer_liftoff = native_module->IsTieredDown();
 
   uint32_t start = module->num_imported_functions;
   uint32_t end = start + module->num_declared_functions;
   base::Optional<CodeSpaceWriteScope> lazy_code_space_write_scope;
   for (uint32_t func_index = start; func_index < end; func_index++) {
-    if (prefer_liftoff) {
-      builder->AddRecompilationUnit(func_index, ExecutionTier::kLiftoff);
-      continue;
-    }
     CompileStrategy strategy = GetCompileStrategy(
         module, native_module->enabled_features(), func_index, lazy_module);
-    if (strategy == CompileStrategy::kEager) {
-      builder->AddUnits(func_index);
-    } else {
+    if (strategy == CompileStrategy::kLazy ||
+        strategy == CompileStrategy::kLazyBaselineEagerTopTier) {
       // Open a single scope for all following calls to {UseLazyStub()}, instead
       // of flipping page permissions for each {func_index} individually.
       if (!lazy_code_space_write_scope.has_value()) {
         lazy_code_space_write_scope.emplace(native_module);
       }
-      if (strategy == CompileStrategy::kLazy) {
-        native_module->UseLazyStub(func_index);
-      } else {
-        DCHECK_EQ(strategy, CompileStrategy::kLazyBaselineEagerTopTier);
-        builder->AddTopTierUnit(func_index);
-        native_module->UseLazyStub(func_index);
-      }
+      native_module->UseLazyStub(func_index);
     }
   }
-  builder->Commit();
 }
 
 bool MayCompriseLazyFunctions(const WasmModule* module,
@@ -1597,10 +1612,11 @@ void CompileNativeModule(Isolate* isolate,
         native_module, CompilationTimeCallback::kSynchronous});
   }
 
+  InitializeLazyCompilation(native_module.get());
   // Initialize the compilation units and kick off background compile tasks.
   std::unique_ptr<CompilationUnitBuilder> builder =
       InitializeCompilation(isolate, native_module.get());
-  InitializeCompilationUnits(native_module.get(), std::move(builder));
+  compilation_state->InitializeCompilationUnits(std::move(builder));
 
   compilation_state->WaitForCompilationEvent(
       CompilationEvent::kFinishedExportWrappers);
@@ -2370,10 +2386,13 @@ class AsyncCompileJob::PrepareAndStartCompile : public CompileStep {
       // InitializeCompilationUnits always returns 0 for streaming compilation,
       // then DoAsync would do the same as NextStep already.
 
-      // Add compilation units and kick off compilation.
+      InitializeLazyCompilation(job->native_module_.get());
+      // Add compilation units and kick off compilation. We will not add more
+      // units to the returned CompilationUnitBuilder, so we can call {Commit}
+      // immediately.
       std::unique_ptr<CompilationUnitBuilder> builder =
           InitializeCompilation(job->isolate(), job->native_module_.get());
-      InitializeCompilationUnits(job->native_module_.get(), std::move(builder));
+      compilation_state->InitializeCompilationUnits(std::move(builder));
       // We are in single-threaded mode, so there are no worker tasks that will
       // do the compilation. We call {WaitForCompilationEvent} here so that the
       // main thread paticipates and finishes the compilation.
@@ -2908,6 +2927,17 @@ void CompilationStateImpl::InitializeCompilationProgress(
   // Trigger callbacks if module needs no baseline or top tier compilation. This
   // can be the case for an empty or fully lazy module.
   TriggerCallbacks();
+}
+
+void CompilationStateImpl::InitializeCompilationUnits(
+    std::unique_ptr<CompilationUnitBuilder> builder) {
+  ForDebugging is_debug =
+      native_module_->IsTieredDown() ? kForDebugging : kNoDebugging;
+  {
+    base::MutexGuard guard(&callbacks_mutex_);
+    builder->AddUnitsFromProgress(compilation_progress_, is_debug);
+  }
+  builder->Commit();
 }
 
 void CompilationStateImpl::InitializeCompilationProgressAfterDeserialization() {
