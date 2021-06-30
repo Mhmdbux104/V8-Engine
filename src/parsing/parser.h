@@ -184,22 +184,6 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                original_scope_);
   }
 
-  bool parse_lazily() const { return mode_ == PARSE_LAZILY; }
-  enum Mode { PARSE_LAZILY, PARSE_EAGERLY };
-
-  class V8_NODISCARD ParsingModeScope {
-   public:
-    ParsingModeScope(Parser* parser, Mode mode)
-        : parser_(parser), old_mode_(parser->mode_) {
-      parser_->mode_ = mode;
-    }
-    ~ParsingModeScope() { parser_->mode_ = old_mode_; }
-
-   private:
-    Parser* parser_;
-    Mode old_mode_;
-  };
-
   // Runtime encoding of different completion modes.
   enum CompletionKind {
     kNormalCompletion,
@@ -228,6 +212,16 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                    int start_position, int end_position,
                                    int function_literal_id,
                                    const AstRawString* raw_name);
+
+  FunctionLiteral* DoParseDeserializedFunction(
+      Isolate* isolate, Handle<SharedFunctionInfo> shared_info, ParseInfo* info,
+      int start_position, int end_position, int function_literal_id,
+      const AstRawString* raw_name);
+
+  FunctionLiteral* ParseAndRewriteClassConstructor(Isolate* isolate,
+                                                   ClassScope* scope,
+                                                   int constructor_pos,
+                                                   int constructor_id);
 
   // Called by ParseProgram after setting up the scanner.
   FunctionLiteral* DoParseProgram(Isolate* isolate, ParseInfo* info);
@@ -327,6 +321,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Statement* DeclareClass(const AstRawString* variable_name, Expression* value,
                           ZonePtrList<const AstRawString>* names,
                           int class_token_pos, int end_pos);
+  void DeclareClassMember(ClassScope* class_scope,
+                          ClassLiteralProperty property,
+                          ParsePropertyInfo* prop_info, ClassInfo* class_info);
   void DeclareClassVariable(ClassScope* scope, const AstRawString* name,
                             ClassInfo* class_info, int class_token_pos);
   void DeclareClassBrandVariable(ClassScope* scope, ClassInfo* class_info,
@@ -336,8 +333,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                  ClassLiteralProperty* property,
                                  ClassLiteralProperty::Kind kind,
                                  bool is_static, ClassInfo* class_info);
-  void DeclarePublicClassMethod(const AstRawString* class_name,
-                                ClassLiteralProperty* property,
+  void DeclarePublicClassMethod(ClassLiteralProperty* property,
                                 bool is_constructor, ClassInfo* class_info);
   void DeclarePublicClassField(ClassScope* scope,
                                ClassLiteralProperty* property, bool is_static,
@@ -383,6 +379,12 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
       LanguageMode language_mode,
       ZonePtrList<const AstRawString>* arguments_for_wrapped_function);
 
+  FunctionLiteral* ParseClassMethodOrAccessor(const AstRawString* prop_name,
+                                              FunctionKind function_kind,
+                                              int name_token_position);
+
+  Expression* ParseClassMemberInitializerAssignment();
+
   ObjectLiteral* InitializeObjectLiteral(ObjectLiteral* object_literal) {
     object_literal->CalculateEmitStore(main_zone());
     return object_literal;
@@ -414,8 +416,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                int var_end_pos = kNoSourcePosition);
 
   // Factory methods.
-  FunctionLiteral* DefaultConstructor(const AstRawString* name, bool call_super,
-                                      int pos, int end_pos);
+  ClassConstructor* DefaultConstructor(const AstRawString* name,
+                                       bool call_super, int pos, int end_pos);
 
   // Skip over a lazy function, either using cached data if we have it, or
   // by parsing the function with PreParser. Consumes the ending }.
@@ -793,6 +795,15 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Expression* ImportMetaExpression(int pos);
 
   Expression* ExpressionFromLiteral(Token::Value token, int pos);
+  ClassConstructor* NewClassConstructor(
+      const AstRawString* name, DeclarationScope* scope,
+      const ScopedPtrList<Statement>& body, int expected_property_count,
+      int parameter_count, int function_length,
+      FunctionLiteral::ParameterFlag has_duplicate_parameters,
+      FunctionSyntaxKind function_syntax_kind,
+      FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
+      bool has_braces, int function_literal_id,
+      ProducedPreparseData* produced_preparse_data = nullptr);
 
   V8_INLINE VariableProxy* ExpressionFromPrivateName(
       PrivateNameScopeIterator* private_name_scope, const AstRawString* name,
@@ -1062,7 +1073,6 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Scanner scanner_;
   Zone preparser_zone_;
   PreParser* reusable_preparser_;
-  Mode mode_;
 
   MaybeHandle<FixedArray> maybe_wrapped_arguments_;
 

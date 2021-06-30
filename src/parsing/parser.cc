@@ -35,9 +35,9 @@
 namespace v8 {
 namespace internal {
 
-FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
-                                            bool call_super, int pos,
-                                            int end_pos) {
+ClassConstructor* Parser::DefaultConstructor(const AstRawString* name,
+                                             bool call_super, int pos,
+                                             int end_pos) {
   int expected_property_count = 0;
   const int parameter_count = 0;
 
@@ -79,12 +79,13 @@ FunctionLiteral* Parser::DefaultConstructor(const AstRawString* name,
     expected_property_count = function_state.expected_property_count();
   }
 
-  FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
+  ClassConstructor* constructor = NewClassConstructor(
       name, function_scope, body, expected_property_count, parameter_count,
       parameter_count, FunctionLiteral::kNoDuplicateParameters,
       FunctionSyntaxKind::kAnonymousExpression, default_eager_compile_hint(),
       pos, true, GetNextFunctionLiteralId());
-  return function_literal;
+
+  return constructor;
 }
 
 void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
@@ -293,13 +294,42 @@ Expression* Parser::NewSuperPropertyReference(int pos) {
       NewUnresolved(home_object_name, pos), pos);
 }
 
+ClassConstructor* Parser::NewClassConstructor(
+    const AstRawString* name, DeclarationScope* scope,
+    const ScopedPtrList<Statement>& body, int expected_property_count,
+    int parameter_count, int function_length,
+    FunctionLiteral::ParameterFlag has_duplicate_parameters,
+    FunctionSyntaxKind function_syntax_kind,
+    FunctionLiteral::EagerCompileHint eager_compile_hint, int position,
+    bool has_braces, int function_literal_id,
+    ProducedPreparseData* produced_preparse_data) {
+  ClassConstructor* constructor = factory()->NewClassConstructor(
+      name, scope, body, expected_property_count, parameter_count,
+      function_length, has_duplicate_parameters, function_syntax_kind,
+      eager_compile_hint, position, has_braces, function_literal_id,
+      produced_preparse_data);
+  // class_literal_parsing_scope() could be nullptr when we reparse
+  // a class constructor without initializers for errors or the debugger.
+  if (class_literal_parsing_scope() != nullptr) {
+    class_literal_parsing_scope()->RecordConstructor(constructor);
+  }
+  return constructor;
+}
+
 Expression* Parser::NewSuperCallReference(int pos) {
   VariableProxy* new_target_proxy =
       NewUnresolved(ast_value_factory()->new_target_string(), pos);
+
   VariableProxy* this_function_proxy =
       NewUnresolved(ast_value_factory()->this_function_string(), pos);
-  return factory()->NewSuperCallReference(new_target_proxy, this_function_proxy,
-                                          pos);
+  SuperCallReference* call = factory()->NewSuperCallReference(
+      new_target_proxy, this_function_proxy, pos);
+  // class_literal_parsing_scope() could be nullptr when we reparse
+  // a class constructor without initializers for errors or the debugger.
+  if (class_literal_parsing_scope() != nullptr) {
+    class_literal_parsing_scope()->RecordSuperCall(call);
+  }
+  return call;
 }
 
 Expression* Parser::NewTargetExpression(int pos) {
@@ -428,7 +458,6 @@ Parser::Parser(ParseInfo* info)
       scanner_(info->character_stream(), flags()),
       preparser_zone_(info->zone()->allocator(), "pre-parser-zone"),
       reusable_preparser_(nullptr),
-      mode_(PARSE_EAGERLY),  // Lazy mode must be set explicitly.
       source_range_map_(info->source_range_map()),
       total_preparse_skipped_(0),
       consumed_preparse_data_(info->consumed_preparse_data()),
@@ -861,11 +890,13 @@ void Parser::ParseFunction(Isolate* isolate, ParseInfo* info,
     // function is in heritage position. Otherwise the function scope's skip bit
     // will be correctly inherited from the outer scope.
     ClassScope::HeritageParsingScope heritage(original_scope_->AsClassScope());
-    result = DoParseFunction(isolate, info, start_position, end_position,
-                             function_literal_id, info->function_name());
+    result = DoParseDeserializedFunction(
+        isolate, shared_info, info, start_position, end_position,
+        function_literal_id, info->function_name());
   } else {
-    result = DoParseFunction(isolate, info, start_position, end_position,
-                             function_literal_id, info->function_name());
+    result = DoParseDeserializedFunction(
+        isolate, shared_info, info, start_position, end_position,
+        function_literal_id, info->function_name());
   }
   MaybeResetCharacterStream(info, result);
   MaybeProcessSourceRanges(info, result, stack_limit_);
@@ -1027,6 +1058,106 @@ FunctionLiteral* Parser::DoParseFunction(Isolate* isolate, ParseInfo* info,
 
   DCHECK_IMPLIES(result, function_literal_id == result->function_literal_id());
   return result;
+}
+
+FunctionLiteral* Parser::DoParseDeserializedFunction(
+    Isolate* isolate, Handle<SharedFunctionInfo> shared_info, ParseInfo* info,
+    int start_position, int end_position, int function_literal_id,
+    const AstRawString* raw_name) {
+  bool is_constructor_with_instance_initializtion =
+      IsClassConstructor(flags().function_kind()) &&
+      shared_info->requires_instance_members_initializer();
+  if (!is_constructor_with_instance_initializtion) {
+    return DoParseFunction(isolate, info, start_position, end_position,
+                           function_literal_id, raw_name);
+  }
+
+  // TODO(joyee): we also need to reparse the class body if it's a preparsed
+  // function that calls super() - use Scope::GetHomeObjectScope() to get that
+  // class scope.
+  // Reparse the outer class while skipping the non-fields to get a list of
+  // ClassLiteralProperty and create a InitializeClassMembersStatement and
+  // insert it into the body of the constructorl later.
+  FunctionLiteral* result =
+      ParseAndRewriteClassConstructor(isolate, original_scope_->AsClassScope(),
+                                      start_position, function_literal_id);
+  // Check the reparsed constructor is in sync with flags()
+  DCHECK(result->requires_instance_members_initializer());
+  DCHECK_EQ(result->class_scope_has_private_brand(),
+            flags().class_scope_has_private_brand());
+  // TODO(joyee): check that the class scope doesn't declare any new variables
+  // but instead look up from the scope info. e.g. the number of variables are
+  // the same.
+
+  // The private_name_lookup_skips_outer_class bit should be set by
+  // PostProcessParseResult() during scope analysis later
+  return result;
+}
+
+FunctionLiteral* Parser::ParseAndRewriteClassConstructor(
+    Isolate* isolate, ClassScope* class_scope, int constructor_pos,
+    int constructor_id) {
+  class_scope->PrepareForReparseFromConstructor();
+  int class_token_pos = class_scope->start_position();
+
+  // Insert a FunctionState with the closest outer Declaration scope
+  DeclarationScope* nearest_decl_scope = nullptr;
+  Scope* scope = class_scope;
+  while (nearest_decl_scope == nullptr && scope->outer_scope() != nullptr) {
+    if (scope->outer_scope()->is_declaration_scope()) {
+      nearest_decl_scope = scope->outer_scope()->AsDeclarationScope();
+    } else {
+      scope = scope->outer_scope();
+    }
+  }
+  DCHECK_NOT_NULL(nearest_decl_scope);
+  FunctionState function_state(&function_state_, &scope_, nearest_decl_scope);
+  ResetFunctionLiteralId();
+
+  Scanner::BookmarkScope bookmark(scanner());
+  bookmark.Set(class_scope->start_position());
+  bookmark.Apply();
+
+  // Start lazily, and change to eager when we encounter
+  // constructors or field initializers.
+  ClassLiteralParsingScope class_literal_parsing(
+      this, ParsingClassLiteralFlag::kParseForInstanceInitialization, isolate);
+  // TODO(joyee): ideally we should have a specialized parser that only
+  // parses for function literals and assumes that everything
+  // is correct so that function literal ids match.
+  // For now we make do with the preparser.
+  ParsingModeScope mode(this, PARSE_LAZILY);
+
+  ExpressionParsingScope no_expression_scope(impl());
+  DCHECK_EQ(peek(), Token::CLASS);
+  Expect(Token::CLASS);
+
+  const AstRawString* class_name = NullIdentifier();
+  const AstRawString* variable_name = NullIdentifier();
+  // It's a reparse so we don't need to check for default export and
+  // whether the names are reserved
+  if (peek() == Token::EXTENDS || peek() == Token::LBRACE) {
+    GetDefaultStrings(&class_name, &variable_name);
+  } else {
+    class_name = ParseIdentifier();
+    variable_name = class_name;
+  }
+  bool is_anonymous = class_name == nullptr || class_name->IsEmpty();
+
+  Expression* expr =
+      DoParseClassLiteral(class_scope, class_name, scanner()->location(),
+                          is_anonymous, class_token_pos);
+  DCHECK(expr->IsClassLiteral());
+  ClassConstructor* constructor =
+      expr->AsClassLiteral()->constructor()->AsClassConstructor();
+
+  // Reindex so that the function literal ids match
+  AstFunctionLiteralIdReindexer reindexer(
+      stack_limit_, constructor_id - constructor->function_literal_id());
+  reindexer.Reindex(constructor);
+
+  no_expression_scope.ValidateExpression();
+  return constructor;
 }
 
 Statement* Parser::ParseModuleItem() {
@@ -2637,6 +2768,10 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       SkipFunction(function_name, kind, function_syntax_kind, scope,
                    &num_parameters, &function_length, &produced_preparse_data);
 
+  // PrintF("%.*s should_preparse = %s did_preparse_successfully =%s\n",
+  //         function_name->length(), function_name->raw_data(),
+  //         should_preparse ? "true" : "false",
+  //         did_preparse_successfully ? "true" : "false");
   if (!did_preparse_successfully) {
     // If skipping aborted, it rewound the scanner until before the LPAREN.
     // Consume it in that case.
@@ -2684,11 +2819,21 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
                                : FunctionLiteral::kNoDuplicateParameters;
 
   // Note that the FunctionLiteral needs to be created in the main Zone again.
-  FunctionLiteral* function_literal = factory()->NewFunctionLiteral(
-      function_name, scope, body, expected_property_count, num_parameters,
-      function_length, duplicate_parameters, function_syntax_kind,
-      eager_compile_hint, pos, true, function_literal_id,
-      produced_preparse_data);
+  FunctionLiteral* function_literal;
+
+  if (IsClassConstructor(kind)) {
+    function_literal = NewClassConstructor(
+        function_name, scope, body, expected_property_count, num_parameters,
+        function_length, duplicate_parameters, function_syntax_kind,
+        eager_compile_hint, pos, true, function_literal_id,
+        produced_preparse_data);
+  } else {
+    function_literal = factory()->NewFunctionLiteral(
+        function_name, scope, body, expected_property_count, num_parameters,
+        function_length, duplicate_parameters, function_syntax_kind,
+        eager_compile_hint, pos, true, function_literal_id,
+        produced_preparse_data);
+  }
   function_literal->set_function_token_position(function_token_pos);
   function_literal->set_suspend_count(suspend_count);
 
@@ -2703,6 +2848,41 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
     fni_.AddFunction(function_literal);
   }
   return function_literal;
+}
+
+FunctionLiteral* Parser::ParseClassMethodOrAccessor(
+    const AstRawString* prop_name, FunctionKind function_kind,
+    int name_token_position) {
+  // If we are reparsing class body for the instance member initializer,
+  // there is no need to parse the entire method.
+  DCHECK_IMPLIES(parse_for_instance_initialization(), parse_lazily());
+
+  if (IsClassConstructor(function_kind) &&
+      parse_for_instance_initialization()) {
+    // If it's class constructor, revert to the original mode.
+    ParsingModeScope mode(
+        this, class_literal_parsing_scope()->original_parsing_mode());
+    return ParseFunctionLiteral(
+        prop_name, scanner()->location(), kSkipFunctionNameCheck, function_kind,
+        name_token_position, FunctionSyntaxKind::kAccessorOrMethod,
+        language_mode(), nullptr);
+  }
+
+  return ParseFunctionLiteral(
+      prop_name, scanner()->location(), kSkipFunctionNameCheck, function_kind,
+      name_token_position, FunctionSyntaxKind::kAccessorOrMethod,
+      language_mode(), nullptr);
+}
+
+Expression* Parser::ParseClassMemberInitializerAssignment() {
+  if (parse_for_instance_initialization()) {
+    // Revert to the original mode.
+    ParsingModeScope mode(
+        this, class_literal_parsing_scope()->original_parsing_mode());
+    return ParseAssignmentExpression();
+  } else {
+    return ParseAssignmentExpression();
+  }
 }
 
 bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
@@ -2771,7 +2951,7 @@ bool Parser::SkipFunction(const AstRawString* function_name, FunctionKind kind,
     // Make sure we don't re-preparse inner functions of the aborted function.
     // The error might be in an inner function.
     allow_lazy_ = false;
-    mode_ = PARSE_EAGERLY;
+    set_parsing_mode(PARSE_EAGERLY);
     DCHECK(!pending_error_handler()->stack_overflow());
     // If we encounter an error that the preparser can not identify we reset to
     // the state before preparsing. The caller may then fully parse the function
@@ -3046,9 +3226,17 @@ void Parser::DeclarePublicClassField(ClassScope* scope,
   if (is_computed_name) {
     // We create a synthetic variable name here so that scope
     // analysis doesn't dedupe the vars.
-    Variable* computed_name_var =
-        CreateSyntheticContextVariable(ClassFieldVariableName(
-            ast_value_factory(), class_info->computed_field_count));
+    Variable* computed_name_var = nullptr;
+    const AstRawString* property_name = ClassFieldVariableName(
+        ast_value_factory(), class_info->computed_field_count);
+    if (parse_for_instance_initialization()) {
+      computed_name_var = scope->DeserializeVariable(
+          class_literal_parsing_scope()->isolate(), property_name);
+    }
+    if (computed_name_var == nullptr) {
+      computed_name_var = CreateSyntheticContextVariable(property_name);
+    }
+
     property->set_computed_name_var(computed_name_var);
     class_info->public_members->Add(property, zone());
   }
@@ -3068,10 +3256,18 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
     }
   }
 
-  Variable* private_name_var = CreatePrivateNameVariable(
-      scope, GetVariableMode(kind),
-      is_static ? IsStaticFlag::kStatic : IsStaticFlag::kNotStatic,
-      property_name);
+  Variable* private_name_var = nullptr;
+  if (parse_for_instance_initialization()) {
+    private_name_var = scope->DeserializeVariable(
+        class_literal_parsing_scope()->isolate(), property_name);
+  }
+
+  if (private_name_var == nullptr) {
+    private_name_var = CreatePrivateNameVariable(
+        scope, GetVariableMode(kind),
+        is_static ? IsStaticFlag::kStatic : IsStaticFlag::kNotStatic,
+        property_name);
+  }
   int pos = property->value()->position();
   if (pos == kNoSourcePosition) {
     pos = property->key()->position();
@@ -3085,17 +3281,17 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
 // following fields of class_info, as appropriate:
 //   - constructor
 //   - properties
-void Parser::DeclarePublicClassMethod(const AstRawString* class_name,
-                                      ClassLiteralProperty* property,
+void Parser::DeclarePublicClassMethod(ClassLiteralProperty* property,
                                       bool is_constructor,
                                       ClassInfo* class_info) {
   if (is_constructor) {
     DCHECK(!class_info->constructor);
-    class_info->constructor = property->value()->AsFunctionLiteral();
+    class_info->constructor = property->value()->AsClassConstructor();
     DCHECK_NOT_NULL(class_info->constructor);
     class_info->constructor->set_raw_name(
-        class_name != nullptr ? ast_value_factory()->NewConsString(class_name)
-                              : nullptr);
+        class_info->name != nullptr
+            ? ast_value_factory()->NewConsString(class_info->name)
+            : nullptr);
     return;
   }
 
@@ -3148,8 +3344,7 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
         DefaultConstructor(name, has_extends, pos, end_pos);
   }
 
-  if (name != nullptr) {
-    DCHECK_NOT_NULL(block_scope->class_variable());
+  if (block_scope->class_variable() != nullptr) {
     block_scope->class_variable()->set_initializer_position(end_pos);
   }
 
@@ -3163,10 +3358,18 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
 
   FunctionLiteral* instance_members_initializer_function = nullptr;
   if (class_info->has_instance_members) {
-    instance_members_initializer_function = CreateInitializerFunction(
-        "<instance_members_initializer>", class_info->instance_members_scope,
+    // instance_members_initializer_function = CreateInitializerFunction(
+    //     "<instance_members_initializer>", class_info->instance_members_scope,
+    //     factory()->NewInitializeClassMembersStatement(
+    //         class_info->instance_fields, kNoSourcePosition));
+    block_scope->set_initializer_scope(class_info->instance_members_scope);
+    InitializeClassMembersStatement* stmt =
         factory()->NewInitializeClassMembersStatement(
-            class_info->instance_fields, kNoSourcePosition));
+            class_info->instance_fields, class_info->instance_members_scope,
+            kNoSourcePosition);
+    DCHECK(class_info->constructor->IsClassConstructor());
+    class_info->constructor->AsClassConstructor()->set_initialize_member_stmt(
+        stmt);
     class_info->constructor->set_requires_instance_members_initializer(true);
     class_info->constructor->add_expected_properties(
         class_info->instance_fields->length());
