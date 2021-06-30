@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d0ccb6_cafe60ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:16:45Z",
+      "side": 1,
+      "message": "LGTM % comments, thanks!",
+      "revId": "9578ab73037c59bce9cc7136d726af483bd451c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3622f33_54d2235d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3657,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:16:45Z",
+      "side": 1,
+      "message": "If we change from TryMakeRef to MakeRef, please remove the base::Optional",
+      "range": {
+        "startLine": 3657,
+        "startChar": 0,
+        "endLine": 3657,
+        "endChar": 22
+      },
+      "revId": "9578ab73037c59bce9cc7136d726af483bd451c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

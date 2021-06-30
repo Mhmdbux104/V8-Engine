@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69ff6ca5_6273c851",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:16:45Z",
+      "side": 0,
+      "message": "Similar here for FunctionTemplateInfo like we did for ScopeInfo",
+      "range": {
+        "startLine": 2249,
+        "startChar": 13,
+        "endLine": 2249,
+        "endChar": 42
+      },
+      "revId": "dda047627f820148ee909d7d6c3f028dd6e80cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
