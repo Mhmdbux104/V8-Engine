@@ -173,6 +173,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad45b212_a868844c",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-30T08:34:57Z",
+      "side": 1,
+      "message": "I think it\u0027s still ok to have the DCHECK here, because StoreOwnIC is not supposed to be used for JSProxies (we use it only for initializing computed properties of object literals) and private name handling happens only for DefineOwnIC which is irrelevant for the DCHECK.",
+      "parentUuid": "f06d0ecc_1d33c5af",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c47f798_c244810a",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 17
@@ -184,6 +202,30 @@
       "writtenOn": "2021-06-23T17:51:24Z",
       "side": 1,
       "message": "Please keep this unmodified and add IsAnyStoreOwnICKind() instead.",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80988507_a882f607",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-30T08:34:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c47f798_c244810a",
       "range": {
         "startLine": 102,
         "startChar": 12,
@@ -207,6 +249,30 @@
       "writtenOn": "2021-06-23T18:03:49Z",
       "side": 1,
       "message": "Please don\u0027t add this kind into the predicate (it\u0027s confusing to see it here) but add \"|| IsDefineOwnICKind(..)\" on the callers\u0027 side where necessary.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 50
+      },
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d260c5f_2e4df209",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-06-30T08:34:57Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "8ba39d10_342f9a34",
       "range": {
         "startLine": 118,
         "startChar": 9,
