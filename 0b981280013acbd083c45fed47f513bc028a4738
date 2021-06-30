@@ -144,6 +144,30 @@
       },
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72f069a0_6fdae10b",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-30T11:41:30Z",
+      "side": 1,
+      "message": "Also, similar failure in the \"invalid\" test due to the double return value. Please check out my fixes in https://chromium-review.googlesource.com/c/v8/v8/+/2988608/5..7, thanks!",
+      "parentUuid": "6d4f3b32_7a26cf16",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
