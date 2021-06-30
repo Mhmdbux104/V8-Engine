@@ -16,6 +16,24 @@
       "message": "Note that you\u0027ll also need a v8 source side change in mb_config:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d1?q\u003dmb_config.pyl\u0026sq\u003d",
       "revId": "f49cedc90e51a0096e3ca2b60395c63086fbdfe8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4028fc_f99da843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-06-30T08:49:32Z",
+      "side": 1,
+      "message": "Thank you for the information.\nI have sent CL: https://chromium-review.googlesource.com/c/v8/v8/+/2995611",
+      "parentUuid": "884f8391_18130ae2",
+      "revId": "f49cedc90e51a0096e3ca2b60395c63086fbdfe8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
