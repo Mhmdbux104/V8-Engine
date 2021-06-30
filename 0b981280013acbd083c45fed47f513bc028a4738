@@ -54,6 +54,160 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6578b8d_4f46c7e7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "You are in the (JS)GraphAssembler here, so you can write at a slightly higher level. Roughly this function should look like\n\nTNode\u003cMap\u003e map \u003d LoadMap(heap_object);\nTNode\u003cUint16T\u003e instance_type \u003d LoadField(AccessBuilder::ForMapInstanceType(), map);  // or define LoadInstanceType\nreturn NumberEqual(instance_type, ...);  // may need to add to GraphAssembler",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa2874a_f71c1e81",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "Please add a comment on the choice of this value.",
+      "range": {
+        "startLine": 906,
+        "startChar": 19,
+        "endLine": 906,
+        "endChar": 31
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af0454f_327d02c9",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "Nit: This would be come a bit nicer with base::InRange.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c25f3f8_cbecfd83",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "sequence_types?",
+      "range": {
+        "startLine": 941,
+        "startChar": 26,
+        "endLine": 941,
+        "endChar": 31
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59783fc6_6fee232a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "Simply UndefinedConstant().",
+      "range": {
+        "startLine": 1002,
+        "startChar": 10,
+        "endLine": 1002,
+        "endChar": 70
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3adb5ac0_28c03019",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "You really shouldn\u0027t have to do these manual manipulations of the effect/control chain. I think you should either make more use of the graph assembler abstractions (possibly adding missing definitions) or not use the graph assembler at all.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d00aa6b_ad8bcf12",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "Given the DCHECK, the conditional is redundant.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbfb854_89d3e48b",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T14:51:33Z",
+      "side": 1,
+      "message": "This approach doesn\u0027t look right to me. You\u0027re now generating code for the slow call twice, once here and once later in EffectControlLinearizer.\n\nCould you make the runtime overload resolution happen in the code generated  by EffectControlLinearizer::AdaptFastCallArgument? That would be a natural place because it deals with the sequence types and it already has a way to bailout to the slow call.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8e84f67_4009f4c3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
