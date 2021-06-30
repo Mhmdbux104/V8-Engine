@@ -50,6 +50,42 @@
       "message": "Isn\u0027t the CL missing the changes to HEAP_BROKER_OBJECT_LIST in the header file?",
       "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fffc4f1_14a6aa41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:31:59Z",
+      "side": 1,
+      "message": "No, since the ref kind is the same (RefSerializationKind::kNeverSerialized). Never ever serialized is just an intermediate step.\nWe mark the classes with the macro NEVER_EVER_SERIALIZE in heap-refs.cc",
+      "parentUuid": "f6bd7e3f_8e2ba3d4",
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97f0ced1_7d969e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:31:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b685d65c_10d791b9",
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
