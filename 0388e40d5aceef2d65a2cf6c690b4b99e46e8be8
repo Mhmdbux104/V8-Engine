@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c1beef_429cf40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-06-30T09:30:47Z",
+      "side": 1,
+      "message": "PTAL, Jakob! If we need to grow the buffer on heap, we will need to allocate again, copy and relocate. So we might as well do off-heap. This also solves the issue of large code object. We simply never try to compile them on heap.",
+      "revId": "0388e40d5aceef2d65a2cf6c690b4b99e46e8be8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
