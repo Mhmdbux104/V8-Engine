@@ -16,6 +16,24 @@
       "message": "I\u0027m afraid the compilation dependency changes are not enough. Basically, if the prototype chain has changed by the time we walk it in DependOnStablePrototypeChains, we may end up generating incorrect code, or code that becomes incorrect later.\n\nI see two options:\n1) Wait for Michael\u0027s CL.\n2) Move the call to DependOnStablePrototypeChains into the serializer phase (e.g. into ComputePropertyAccessInfo), preferably only for concurrent inlining.",
       "revId": "0203e96cae74485f7c758c80c858cd7075e19910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "228bb6cf_9bcb8bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T06:01:49Z",
+      "side": 1,
+      "message": "\u003e I\u0027m afraid the compilation dependency changes are not enough. Basically, if the prototype chain has changed by the time we walk it in DependOnStablePrototypeChains, we may end up generating incorrect code, or code that becomes incorrect later.\n\nThanks for thinking about this.. I\u0027m trying to understand how what you describe can happen, given that 1. HeapObjectRef caches the map, and 2. Map::prototype is immutable. The only way I see a possible mismatch is perhaps in stress mode, where we clear serialized PAI\u0027s and Refs after serialization. Did I miss something?\n\nFor reference, here\u0027s the prototype walk you mention: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/compilation-dependencies.cc;l\u003d847;drc\u003dc14f6f4b9c44fe479a8d004576b42723b2a5feb6\n\n\u003e I see two options:\n\u003e 1) Wait for Michael\u0027s CL.\n\u003e 2) Move the call to DependOnStablePrototypeChains into the serializer phase (e.g. into ComputePropertyAccessInfo), preferably only for concurrent inlining.\n\nOption 2) looks like more work/churn than I\u0027d like for a temporary change, so if those remain our only 2 options I\u0027d go with 1).",
+      "parentUuid": "93d63e65_8840ec1e",
+      "revId": "0203e96cae74485f7c758c80c858cd7075e19910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
