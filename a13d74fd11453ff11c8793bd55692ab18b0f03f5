@@ -104,6 +104,63 @@
       "parentUuid": "8fffc4f1_14a6aa41",
       "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e89d1f3_6825ac49",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T10:15:54Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be !is_concurrent_inlining?\n\nI\u0027m wondering when we will remove the two paths here.",
+      "range": {
+        "startLine": 3172,
+        "startChar": 6,
+        "endLine": 3172,
+        "endChar": 31
+      },
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a873c34d_db6891de",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3721,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T10:15:54Z",
+      "side": 1,
+      "message": "I didn\u0027t realize that we did this directly before. This is a bit scary because it can change (from false to true only I think). I think we should look at the cached map instead.",
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "674ac57e_ff20dd25",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3747,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T10:15:54Z",
+      "side": 1,
+      "message": "same here maybe",
+      "revId": "a13d74fd11453ff11c8793bd55692ab18b0f03f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
