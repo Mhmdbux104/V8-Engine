@@ -1168,6 +1168,24 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Label not_optimized;
   __ bind(&not_optimized);
 
+    #ifdef V8_LOG_FUNCTION_EXECUTION
+{  FrameScope scope(masm, StackFrame::EXIT);
+  RegList registers = 0;
+  registers |= kCallerSaved;
+  // Fixme: how to add it to the reglist instead of doing it manually? Also which registers exactly do we need?
+  __ MaybeSaveRegisters(registers);
+  __ Push(rbx);
+  __ Push(kInterpreterBytecodeArrayRegister);
+
+  __ Push(kJavaScriptCallTargetRegister);
+  __ CallRuntime(Runtime::kLogFunctionExecutionStart, 1);
+
+  __ Pop(kInterpreterBytecodeArrayRegister);
+  __ Pop(rbx);
+  __ MaybeRestoreRegisters(registers);
+}
+  #endif  // V8_LOG_FUNCTION_EXECUTION
+
   // Increment invocation count for the function.
   __ incl(
       FieldOperand(feedback_vector, FeedbackVector::kInvocationCountOffset));
@@ -1640,6 +1658,7 @@ void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
 
 // static
 void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
+  // FIXME: does this need to be changed?
   Register feedback_vector = r8;
   Register optimization_state = rcx;
   Register return_address = r15;
