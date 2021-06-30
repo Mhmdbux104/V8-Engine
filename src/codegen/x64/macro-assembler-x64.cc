@@ -3238,8 +3238,7 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
                                             bool save_doubles) {
   ASM_CODE_COMMENT(this);
 #ifdef V8_TARGET_OS_WIN
-  const int kShadowSpace = 4;
-  arg_stack_space += kShadowSpace;
+  arg_stack_space += kRegisterPassedArguments;
 #endif
   // Optionally save all XMM registers.
   if (save_doubles) {
