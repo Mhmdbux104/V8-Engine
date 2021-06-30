@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be39463_73cde393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T10:29:53Z",
+      "side": 1,
+      "message": "FYI in the latest PS I merged the NC macro lists and added back serialization of function maps (we still need that).",
+      "revId": "f7646ce053041cf043a481ee64cfb726171faa4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
