@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd2ab102_7344c8d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:26:02Z",
+      "side": 1,
+      "message": "nit: found",
+      "range": {
+        "startLine": 18,
+        "startChar": 58,
+        "endLine": 18,
+        "endChar": 63
+      },
+      "revId": "9951072a654b82bec68593dc471822ff94a6a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdc4139_81749860",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T09:26:02Z",
+      "side": 1,
+      "message": "I haven\u0027t used lldb myself so I am not sure if this is the right call.\nClemens can you take a look? Thanks!",
+      "revId": "9951072a654b82bec68593dc471822ff94a6a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
