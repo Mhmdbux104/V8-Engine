@@ -880,94 +880,23 @@ class HeapNumberData : public HeapObjectData {
 class ContextData : public HeapObjectData {
  public:
   ContextData(JSHeapBroker* broker, ObjectData** storage,
-              Handle<Context> object);
-
-  ObjectData* previous(
-      JSHeapBroker* broker,
-      SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
-
-  // Returns nullptr if the slot index isn't valid or wasn't serialized,
-  // unless {policy} is {kSerializeIfNeeded}.
-  ObjectData* GetSlot(
-      JSHeapBroker* broker, int index,
-      SerializationPolicy policy = SerializationPolicy::kAssumeSerialized);
-
- private:
-  ZoneMap<int, ObjectData*> slots_;
-  ObjectData* previous_ = nullptr;
+              Handle<Context> object)
+      : HeapObjectData(broker, storage, object) {
+    // TODO(v8:7790): Remove this class once all kNeverSerialized types are
+    // NeverEverSerialize.
+    UNREACHABLE();
+  }
 };
-
-ContextData::ContextData(JSHeapBroker* broker, ObjectData** storage,
-                         Handle<Context> object)
-    : HeapObjectData(broker, storage, object), slots_(broker->zone()) {}
-
-ObjectData* ContextData::previous(JSHeapBroker* broker,
-                                  SerializationPolicy policy) {
-  if (policy == SerializationPolicy::kSerializeIfNeeded &&
-      previous_ == nullptr) {
-    TraceScope tracer(broker, this, "ContextData::previous");
-    Handle<Context> context = Handle<Context>::cast(object());
-    previous_ = broker->GetOrCreateData(context->unchecked_previous());
-  }
-  return previous_;
-}
-
-ObjectData* ContextData::GetSlot(JSHeapBroker* broker, int index,
-                                 SerializationPolicy policy) {
-  DCHECK_GE(index, 0);
-  auto search = slots_.find(index);
-  if (search != slots_.end()) {
-    return search->second;
-  }
-
-  if (policy == SerializationPolicy::kSerializeIfNeeded) {
-    Handle<Context> context = Handle<Context>::cast(object());
-    if (index < context->length()) {
-      TraceScope tracer(broker, this, "ContextData::GetSlot");
-      TRACE(broker, "Serializing context slot " << index);
-      ObjectData* odata = broker->GetOrCreateData(context->get(index));
-      slots_.insert(std::make_pair(index, odata));
-      return odata;
-    }
-  }
-
-  return nullptr;
-}
 
 class NativeContextData : public ContextData {
  public:
-#define DECL_ACCESSOR(type, name) \
-  ObjectData* name() const { return name##_; }
-  BROKER_NATIVE_CONTEXT_FIELDS(DECL_ACCESSOR)
-#undef DECL_ACCESSOR
-
-  const ZoneVector<ObjectData*>& function_maps() const {
-    CHECK_NE(state_, State::kUnserialized);
-    return function_maps_;
-  }
-
-  ObjectData* scope_info() const {
-    CHECK_NE(state_, State::kUnserialized);
-    return scope_info_;
-  }
-
   NativeContextData(JSHeapBroker* broker, ObjectData** storage,
-                    Handle<NativeContext> object);
-  void Serialize(JSHeapBroker* broker);
-  void SerializeOnBackground(JSHeapBroker* broker);
-
- private:
-  // After Serialize is called the class is partially serialized and it the
-  // kSerializedOnMainThread state. It then becomes kFullySerialized once
-  // SerializeOnBackground is called.
-  enum class State { kUnserialized, kSerializedOnMainThread, kFullySerialized };
-  State state_;
-
-#define DECL_MEMBER(type, name) ObjectData* name##_ = nullptr;
-  BROKER_NATIVE_CONTEXT_FIELDS(DECL_MEMBER)
-#undef DECL_MEMBER
-  ZoneVector<ObjectData*> function_maps_;
-  ObjectData* scope_info_ = nullptr;
+                    Handle<NativeContext> object)
+      : ContextData(broker, storage, object) {
+    // TODO(v8:7790): Remove this class once all kNeverSerialized types are
+    // NeverEverSerialize.
+    UNREACHABLE();
+  }
 };
 
 class NameData : public HeapObjectData {
@@ -2009,87 +1938,13 @@ void ScopeInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
 class SharedFunctionInfoData : public HeapObjectData {
  public:
   SharedFunctionInfoData(JSHeapBroker* broker, ObjectData** storage,
-                         Handle<SharedFunctionInfo> object);
-
-  Builtin builtin_id() const { return builtin_id_; }
-  int context_header_size() const { return context_header_size_; }
-  ObjectData* GetBytecodeArray() const { return GetBytecodeArray_; }
-  SharedFunctionInfo::Inlineability GetInlineability() const {
-    return inlineability_;
+                         Handle<SharedFunctionInfo> object)
+      : HeapObjectData(broker, storage, object) {
+    // TODO(v8:7790): Remove this class once all kNeverSerialized types are
+    // NeverEverSerialize.
+    UNREACHABLE();
   }
-  void SerializeFunctionTemplateInfo(JSHeapBroker* broker);
-  ObjectData* scope_info() const { return scope_info_; }
-  void SerializeScopeInfoChain(JSHeapBroker* broker);
-  ObjectData* function_template_info() const { return function_template_info_; }
-  ObjectData* GetTemplateObject(FeedbackSlot slot) const {
-    auto lookup_it = template_objects_.find(slot.ToInt());
-    if (lookup_it != template_objects_.cend()) {
-      return lookup_it->second;
-    }
-    return nullptr;
-  }
-  void SetTemplateObject(FeedbackSlot slot, ObjectData* object) {
-    CHECK(
-        template_objects_.insert(std::make_pair(slot.ToInt(), object)).second);
-  }
-
-#define DECL_ACCESSOR(type, name) \
-  type name() const { return name##_; }
-  BROKER_SFI_FIELDS(DECL_ACCESSOR)
-#undef DECL_ACCESSOR
-
- private:
-  Builtin const builtin_id_;
-  int const context_header_size_;
-  ObjectData* const GetBytecodeArray_;
-#define DECL_MEMBER(type, name) type const name##_;
-  BROKER_SFI_FIELDS(DECL_MEMBER)
-#undef DECL_MEMBER
-  SharedFunctionInfo::Inlineability const inlineability_;
-  ObjectData* function_template_info_;
-  ZoneMap<int, ObjectData*> template_objects_;
-  ObjectData* scope_info_;
 };
-
-SharedFunctionInfoData::SharedFunctionInfoData(
-    JSHeapBroker* broker, ObjectData** storage,
-    Handle<SharedFunctionInfo> object)
-    : HeapObjectData(broker, storage, object),
-      builtin_id_(object->HasBuiltinId() ? object->builtin_id()
-                                         : Builtin::kNoBuiltinId),
-      context_header_size_(object->scope_info().ContextHeaderLength()),
-      GetBytecodeArray_(object->HasBytecodeArray()
-                            ? broker->GetOrCreateData(
-                                  object->GetBytecodeArray(broker->isolate()))
-                            : nullptr)
-#define INIT_MEMBER(type, name) , name##_(object->name())
-          BROKER_SFI_FIELDS(INIT_MEMBER)
-#undef INIT_MEMBER
-      ,
-      inlineability_(
-          object->GetInlineability(broker->isolate(), broker->is_turboprop())),
-      function_template_info_(nullptr),
-      template_objects_(broker->zone()),
-      scope_info_(nullptr) {
-  DCHECK_EQ(HasBuiltinId_, builtin_id_ != Builtin::kNoBuiltinId);
-  DCHECK_EQ(HasBytecodeArray_, GetBytecodeArray_ != nullptr);
-}
-
-void SharedFunctionInfoData::SerializeFunctionTemplateInfo(
-    JSHeapBroker* broker) {
-  if (function_template_info_) return;
-  function_template_info_ = broker->GetOrCreateData(
-      Handle<SharedFunctionInfo>::cast(object())->function_data(kAcquireLoad));
-}
-
-void SharedFunctionInfoData::SerializeScopeInfoChain(JSHeapBroker* broker) {
-  if (scope_info_) return;
-  scope_info_ = broker->GetOrCreateData(
-      Handle<SharedFunctionInfo>::cast(object())->scope_info());
-  if (!scope_info_->should_access_heap()) {
-    scope_info_->AsScopeInfo()->SerializeScopeInfoChain(broker);
-  }
-}
 
 class SourceTextModuleData : public HeapObjectData {
  public:
@@ -2320,12 +2175,12 @@ class CodeDataContainerData : public HeapObjectData {
 HEAP_BROKER_OBJECT_LIST(DEFINE_IS)
 #undef DEFINE_IS
 
-#define DEFINE_AS(Name, Kind)                                      \
-  Name##Data* ObjectData::As##Name() {                             \
-    CHECK(Is##Name());                                             \
-    CHECK(kind_ == kSerializedHeapObject ||                        \
-          kind_ == kBackgroundSerializedHeapObject);               \
-    return static_cast<Name##Data*>(this);                         \
+#define DEFINE_AS(Name, Kind)                        \
+  Name##Data* ObjectData::As##Name() {               \
+    CHECK(Is##Name());                               \
+    CHECK(kind_ == kSerializedHeapObject ||          \
+          kind_ == kBackgroundSerializedHeapObject); \
+    return static_cast<Name##Data*>(this);           \
   }
 HEAP_BROKER_OBJECT_LIST(DEFINE_AS)
 #undef DEFINE_AS
@@ -2570,51 +2425,34 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
 
-ContextRef ContextRef::previous(size_t* depth,
-                                SerializationPolicy policy) const {
+ContextRef ContextRef::previous(size_t* depth) const {
   DCHECK_NOT_NULL(depth);
 
-  if (data_->should_access_heap()) {
-    Context current = *object();
-    while (*depth != 0 && current.unchecked_previous().IsContext()) {
-      current = Context::cast(current.unchecked_previous());
-      (*depth)--;
-    }
-    return MakeRef(broker(), current);
+  Context current = *object();
+  while (*depth != 0 && current.unchecked_previous().IsContext()) {
+    current = Context::cast(current.unchecked_previous());
+    (*depth)--;
   }
-
-  if (*depth == 0) return *this;
-
-  ObjectData* previous_data = data()->AsContext()->previous(broker(), policy);
-  if (previous_data == nullptr || !previous_data->IsContext()) return *this;
-
-  *depth = *depth - 1;
-  return ContextRef(broker(), previous_data).previous(depth, policy);
+  return MakeRef(broker(), current);
 }
 
-base::Optional<ObjectRef> ContextRef::get(int index,
-                                          SerializationPolicy policy) const {
+base::Optional<ObjectRef> ContextRef::get(int index) const {
   CHECK_LE(0, index);
-  if (data_->should_access_heap()) {
-    if (index >= object()->length()) return {};
-    return TryMakeRef(broker(), object()->get(index));
-  }
-  ObjectData* optional_slot =
-      data()->AsContext()->GetSlot(broker(), index, policy);
-  if (optional_slot == nullptr) return {};
-  return ObjectRef(broker(), optional_slot);
+  if (index >= object()->length()) return {};
+  return TryMakeRef(broker(), object()->get(index));
 }
 
-SourceTextModuleRef ContextRef::GetModule(SerializationPolicy policy) const {
+SourceTextModuleRef ContextRef::GetModule() const {
+  // Only called by the serializer.
+  // TODO(v8:7790): Remove this method once the serialization phase is gone.
+  CHECK(broker()->IsMainThread());
   ContextRef current = *this;
   while (current.map().instance_type() != MODULE_CONTEXT_TYPE) {
     size_t depth = 1;
-    current = current.previous(&depth, policy);
+    current = current.previous(&depth);
     CHECK_EQ(depth, 0);
   }
-  return current.get(Context::EXTENSION_INDEX, policy)
-      .value()
-      .AsSourceTextModule();
+  return current.get(Context::EXTENSION_INDEX).value().AsSourceTextModule();
 }
 
 #ifdef DEBUG
@@ -2715,11 +2553,6 @@ void JSHeapBroker::InitializeAndStartSerializing() {
 
   SetTargetNativeContextRef(target_native_context().object());
   target_native_context().Serialize();
-  if (!is_concurrent_inlining()) {
-    // Perform full native context serialization now if we can't do it later on
-    // the background thread.
-    target_native_context().SerializeOnBackground();
-  }
 
   Factory* const f = isolate()->factory();
   if (!is_concurrent_inlining()) {
@@ -2754,9 +2587,8 @@ namespace {
 
 template <RefSerializationKind Kind, class DataT, class ObjectT>
 struct CreateDataFunctor {
-  bool operator()(JSHeapBroker* broker, RefsMap* refs,
-                  Handle<Object> object, RefsMap::Entry** entry_out,
-                  ObjectData** object_data_out) {
+  bool operator()(JSHeapBroker* broker, RefsMap* refs, Handle<Object> object,
+                  RefsMap::Entry** entry_out, ObjectData** object_data_out) {
     USE(broker, refs, object, entry_out, object_data_out);
     UNREACHABLE();
   }
@@ -2764,9 +2596,8 @@ struct CreateDataFunctor {
 
 template <class DataT, class ObjectT>
 struct CreateDataFunctor<RefSerializationKind::kSerialized, DataT, ObjectT> {
-  bool operator()(JSHeapBroker* broker, RefsMap* refs,
-                  Handle<Object> object, RefsMap::Entry** entry_out,
-                  ObjectData** object_data_out) {
+  bool operator()(JSHeapBroker* broker, RefsMap* refs, Handle<Object> object,
+                  RefsMap::Entry** entry_out, ObjectData** object_data_out) {
     if (broker->mode() == JSHeapBroker::kSerializing) {
       RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
       *object_data_out = broker->zone()->New<DataT>(
@@ -2781,9 +2612,8 @@ struct CreateDataFunctor<RefSerializationKind::kSerialized, DataT, ObjectT> {
 template <class DataT, class ObjectT>
 struct CreateDataFunctor<RefSerializationKind::kBackgroundSerialized, DataT,
                          ObjectT> {
-  bool operator()(JSHeapBroker* broker, RefsMap* refs,
-                  Handle<Object> object, RefsMap::Entry** entry_out,
-                  ObjectData** object_data_out) {
+  bool operator()(JSHeapBroker* broker, RefsMap* refs, Handle<Object> object,
+                  RefsMap::Entry** entry_out, ObjectData** object_data_out) {
     if (broker->is_concurrent_inlining()) {
       RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
       *object_data_out = broker->zone()->New<DataT>(
@@ -2821,8 +2651,11 @@ bool NeverEverSerialize() {
 NEVER_EVER_SERIALIZE(ArrayBoilerplateDescription)
 NEVER_EVER_SERIALIZE(BytecodeArray)
 NEVER_EVER_SERIALIZE(Cell)
+NEVER_EVER_SERIALIZE(Context)
+NEVER_EVER_SERIALIZE(NativeContext)
 NEVER_EVER_SERIALIZE(ObjectBoilerplateDescription)
 NEVER_EVER_SERIALIZE(RegExpBoilerplateDescription)
+NEVER_EVER_SERIALIZE(SharedFunctionInfo)
 NEVER_EVER_SERIALIZE(TemplateObjectDescription)
 
 #undef NEVER_EVER_SERIALIZE
@@ -3355,6 +3188,9 @@ int BytecodeArrayRef::handler_table_size() const {
     return BitField::decode(ObjectRef::data()->As##holder()->field()); \
   }
 
+#define HEAP_ACCESSOR_C(holder, result, name) \
+  result holder##Ref::name() const { return object()->name(); }
+
 BIMODAL_ACCESSOR(AllocationSite, Object, nested_site)
 BIMODAL_ACCESSOR_C(AllocationSite, bool, CanInlineCall)
 BIMODAL_ACCESSOR_C(AllocationSite, bool, PointsToLiteral)
@@ -3579,36 +3415,30 @@ BIMODAL_ACCESSOR_C(ScopeInfo, bool, HasContextExtensionSlot)
 BIMODAL_ACCESSOR_C(ScopeInfo, bool, HasOuterScopeInfo)
 BIMODAL_ACCESSOR(ScopeInfo, ScopeInfo, OuterScopeInfo)
 
-BIMODAL_ACCESSOR_C(SharedFunctionInfo, Builtin, builtin_id)
+HEAP_ACCESSOR_C(SharedFunctionInfo, Builtin, builtin_id)
+
 BytecodeArrayRef SharedFunctionInfoRef::GetBytecodeArray() const {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    BytecodeArray bytecode_array;
-    if (!broker()->IsMainThread()) {
-      bytecode_array = object()->GetBytecodeArray(broker()->local_isolate());
-    } else {
-      bytecode_array = object()->GetBytecodeArray(broker()->isolate());
-    }
-    return MakeRef(broker(), bytecode_array);
+  BytecodeArray bytecode_array;
+  if (!broker()->IsMainThread()) {
+    bytecode_array = object()->GetBytecodeArray(broker()->local_isolate());
+  } else {
+    bytecode_array = object()->GetBytecodeArray(broker()->isolate());
   }
-  return BytecodeArrayRef(
-      broker(), ObjectRef::data()->AsSharedFunctionInfo()->GetBytecodeArray());
+  return MakeRefAssumeMemoryFence(broker(), bytecode_array);
 }
+
 #define DEF_SFI_ACCESSOR(type, name) \
-  BIMODAL_ACCESSOR_WITH_FLAG_C(SharedFunctionInfo, type, name)
+  HEAP_ACCESSOR_C(SharedFunctionInfo, type, name)
 BROKER_SFI_FIELDS(DEF_SFI_ACCESSOR)
 #undef DEF_SFI_ACCESSOR
+
 SharedFunctionInfo::Inlineability SharedFunctionInfoRef::GetInlineability()
     const {
-  if (data_->should_access_heap()) {
-    if (!broker()->IsMainThread()) {
-      return object()->GetInlineability(broker()->local_isolate(),
-                                        broker()->is_turboprop());
-    } else {
-      return object()->GetInlineability(broker()->isolate(),
-                                        broker()->is_turboprop());
-    }
-  }
-  return ObjectRef::data()->AsSharedFunctionInfo()->GetInlineability();
+  return broker()->IsMainThread()
+             ? object()->GetInlineability(broker()->isolate(),
+                                          broker()->is_turboprop())
+             : object()->GetInlineability(broker()->local_isolate(),
+                                          broker()->is_turboprop());
 }
 
 base::Optional<FeedbackVectorRef> FeedbackCellRef::value() const {
@@ -3804,7 +3634,6 @@ void NativeContextRef::Serialize() {
   // then, we *must* iterate them and create refs at serialization-time (even
   // though NativeContextRef itself is never-serialized).
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  if (data_->should_access_heap()) {
 #define SERIALIZE_MEMBER(type, name)                                          \
   {                                                                           \
     ObjectData* member_data = broker()->GetOrCreateData(object()->name());    \
@@ -3816,44 +3645,22 @@ void NativeContextRef::Serialize() {
       member_data->AsJSFunction()->Serialize(broker());                       \
     }                                                                         \
   }
-    BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
-    BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
+  BROKER_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
 #undef SERIALIZE_MEMBER
-  } else {
-    data()->AsNativeContext()->Serialize(broker());
-  }
-}
-
-void NativeContextRef::SerializeOnBackground() {
-  if (data_->should_access_heap()) return;
-  CHECK(broker()->mode() == JSHeapBroker::kSerializing ||
-        broker()->mode() == JSHeapBroker::kSerialized);
-  data()->AsNativeContext()->SerializeOnBackground(broker());
-}
-
-bool NativeContextRef::is_unserialized_heap_object() const {
-  return data_->kind() == kUnserializedHeapObject;
 }
 
 ScopeInfoRef NativeContextRef::scope_info() const {
-  if (data_->should_access_heap()) {
-    // The scope_info is immutable after initialization.
-    return MakeRefAssumeMemoryFence(broker(), object()->scope_info());
-  }
-  return ScopeInfoRef(broker(), data()->AsNativeContext()->scope_info());
+  // The scope_info is immutable after initialization.
+  return MakeRefAssumeMemoryFence(broker(), object()->scope_info());
 }
 
-MapRef NativeContextRef::GetFunctionMapFromIndex(int index) const {
+base::Optional<MapRef> NativeContextRef::GetFunctionMapFromIndex(
+    int index) const {
   DCHECK_GE(index, Context::FIRST_FUNCTION_MAP_INDEX);
   DCHECK_LE(index, Context::LAST_FUNCTION_MAP_INDEX);
-  if (data_->should_access_heap()) {
-    CHECK_LT(index, object()->length());
-    return MakeRefAssumeMemoryFence(broker(),
-                                    object()->get(index, kAcquireLoad))
-        .AsMap();
-  }
-  return MapRef(broker(), data()->AsNativeContext()->function_maps().at(
-                              index - Context::FIRST_FUNCTION_MAP_INDEX));
+  CHECK_LT(index, object()->length());
+  return TryMakeRef(broker(), Map::cast(object()->get(index, kAcquireLoad)),
+                    kAssumeMemoryFence);
 }
 
 MapRef NativeContextRef::GetInitialJSArrayMap(ElementsKind kind) const {
@@ -3875,14 +3682,10 @@ MapRef NativeContextRef::GetInitialJSArrayMap(ElementsKind kind) const {
   }
 }
 
-#define DEF_NATIVE_CONTEXT_ACCESSOR(ResultType, Name)                     \
-  ResultType##Ref NativeContextRef::Name() const {                        \
-    if (data_->should_access_heap()) {                                    \
-      return MakeRefAssumeMemoryFence(                                    \
-          broker(), ResultType::cast(object()->Name(kAcquireLoad)));      \
-    }                                                                     \
-    return ResultType##Ref(broker(),                                      \
-                           ObjectRef::data()->AsNativeContext()->Name()); \
+#define DEF_NATIVE_CONTEXT_ACCESSOR(ResultType, Name)              \
+  ResultType##Ref NativeContextRef::Name() const {                 \
+    return MakeRefAssumeMemoryFence(                               \
+        broker(), ResultType::cast(object()->Name(kAcquireLoad))); \
   }
 BROKER_NATIVE_CONTEXT_FIELDS(DEF_NATIVE_CONTEXT_ACCESSOR)
 #undef DEF_NATIVE_CONTEXT_ACCESSOR
@@ -4374,80 +4177,6 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
   return AdvancedReducer::NoChange();
 }
 
-NativeContextData::NativeContextData(JSHeapBroker* broker, ObjectData** storage,
-                                     Handle<NativeContext> object)
-    : ContextData(broker, storage, object),
-      state_(State::kUnserialized),
-      function_maps_(broker->zone()) {}
-
-void NativeContextData::Serialize(JSHeapBroker* broker) {
-  if (state_ != State::kUnserialized) return;
-  state_ = State::kSerializedOnMainThread;
-
-  TraceScope tracer(broker, this, "NativeContextData::Serialize");
-  Handle<NativeContext> context = Handle<NativeContext>::cast(object());
-
-#define SERIALIZE_MEMBER(type, name)                                          \
-  DCHECK_NULL(name##_);                                                       \
-  name##_ = broker->GetOrCreateData(context->name());                         \
-  if (!name##_->should_access_heap()) {                                       \
-    if (name##_->IsMap() &&                                                   \
-        !InstanceTypeChecker::IsContext(name##_->AsMap()->instance_type())) { \
-      name##_->AsMap()->SerializeConstructor(broker);                         \
-    }                                                                         \
-    if (name##_->IsJSFunction()) {                                            \
-      name##_->AsJSFunction()->Serialize(broker);                             \
-    }                                                                         \
-  }
-  BROKER_COMPULSORY_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
-  if (!broker->is_isolate_bootstrapping()) {
-    BROKER_OPTIONAL_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
-  }
-#undef SERIALIZE_MEMBER
-
-  if (!bound_function_with_constructor_map_->should_access_heap()) {
-    bound_function_with_constructor_map_->AsMap()->SerializePrototype(broker);
-  }
-  if (!bound_function_without_constructor_map_->should_access_heap()) {
-    bound_function_without_constructor_map_->AsMap()->SerializePrototype(
-        broker);
-  }
-
-  scope_info_ = broker->GetOrCreateData(context->scope_info());
-}
-
-void NativeContextData::SerializeOnBackground(JSHeapBroker* broker) {
-  if (state_ == State::kFullySerialized) return;
-  DCHECK_EQ(state_, State::kSerializedOnMainThread);
-  state_ = State::kSerializedOnMainThread;
-
-  UnparkedScopeIfNeeded unparked_scope(broker);
-  TraceScope tracer(broker, this, "NativeContextData::SerializeOnBackground");
-  Handle<NativeContext> context = Handle<NativeContext>::cast(object());
-
-#define SERIALIZE_MEMBER(type, name)                             \
-  DCHECK_NULL(name##_);                                          \
-  name##_ = broker->GetOrCreateData(context->name(kAcquireLoad), \
-                                    kAssumeMemoryFence);         \
-  if (!name##_->should_access_heap()) {                          \
-    DCHECK(!name##_->IsJSFunction());                            \
-  }
-  BROKER_COMPULSORY_BACKGROUND_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
-  if (!broker->is_isolate_bootstrapping()) {
-    BROKER_OPTIONAL_BACKGROUND_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
-  }
-#undef SERIALIZE_MEMBER
-
-  DCHECK(function_maps_.empty());
-  int const first = Context::FIRST_FUNCTION_MAP_INDEX;
-  int const last = Context::LAST_FUNCTION_MAP_INDEX;
-  function_maps_.reserve(last + 1 - first);
-  for (int i = first; i <= last; ++i) {
-    function_maps_.push_back(broker->GetOrCreateData(
-        context->get(i, kAcquireLoad), kAssumeMemoryFence));
-  }
-}
-
 void JSFunctionRef::Serialize() {
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
@@ -4487,41 +4216,19 @@ CodeRef JSFunctionRef::code() const {
   return CodeRef(broker(), ObjectRef::data()->AsJSFunction()->code());
 }
 
-void SharedFunctionInfoRef::SerializeFunctionTemplateInfo() {
-  if (data_->should_access_heap()) return;
-  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsSharedFunctionInfo()->SerializeFunctionTemplateInfo(broker());
-}
-
-void SharedFunctionInfoRef::SerializeScopeInfoChain() {
-  if (data_->should_access_heap()) return;
-  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsSharedFunctionInfo()->SerializeScopeInfoChain(broker());
-}
-
 base::Optional<FunctionTemplateInfoRef>
 SharedFunctionInfoRef::function_template_info() const {
-  if (data_->should_access_heap()) {
-    if (!object()->IsApiFunction()) return {};
-    return TryMakeRef(broker(), FunctionTemplateInfo::cast(
-                                    object()->function_data(kAcquireLoad)));
-  }
-  ObjectData* function_template_info =
-      data()->AsSharedFunctionInfo()->function_template_info();
-  if (!function_template_info) return base::nullopt;
-  return FunctionTemplateInfoRef(broker(), function_template_info);
+  if (!object()->IsApiFunction()) return {};
+  return TryMakeRef(broker(), FunctionTemplateInfo::cast(
+                                  object()->function_data(kAcquireLoad)));
 }
 
 int SharedFunctionInfoRef::context_header_size() const {
-  IF_ACCESS_FROM_HEAP_C(scope_info().ContextHeaderLength);
-  return data()->AsSharedFunctionInfo()->context_header_size();
+  return object()->scope_info().ContextHeaderLength();
 }
 
 ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
-  if (data_->should_access_heap()) {
-    return MakeRef(broker(), object()->scope_info());
-  }
-  return ScopeInfoRef(broker(), data()->AsSharedFunctionInfo()->scope_info());
+  return MakeRef(broker(), object()->scope_info());
 }
 
 void JSObjectRef::SerializeObjectCreateMap() {
@@ -4704,8 +4411,14 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
 #undef BIMODAL_ACCESSOR
 #undef BIMODAL_ACCESSOR_B
 #undef BIMODAL_ACCESSOR_C
+#undef BIMODAL_ACCESSOR_WITH_FLAG
+#undef BIMODAL_ACCESSOR_WITH_FLAG_B
+#undef BIMODAL_ACCESSOR_WITH_FLAG_C
+#undef HEAP_ACCESSOR_C
 #undef IF_ACCESS_FROM_HEAP
 #undef IF_ACCESS_FROM_HEAP_C
+#undef IF_ACCESS_FROM_HEAP_WITH_FLAG
+#undef IF_ACCESS_FROM_HEAP_WITH_FLAG_C
 #undef TRACE
 #undef TRACE_MISSING
 
