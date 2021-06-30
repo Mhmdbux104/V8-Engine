@@ -26,6 +26,7 @@ export class Processor extends LogReader {
   _lastTimestamp = 0;
   _lastCodeLogEntry;
   _chunkRemainder = '';
+  _functions = [];
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor() {
@@ -139,6 +140,14 @@ export class Processor extends LogReader {
       'api': {
         parsers: [parseString, parseVarArgs],
         processor: this.processApiEvent
+      },
+      'function-execution-start': {
+        parsers: [parseInt, parseInt],
+        processor: this.processFunctionExecutionStart
+      },
+      'function-execution-end': {
+        parsers: [parseInt],
+        processor: this.processFunctionExecutionEnd
       },
     };
   }
@@ -477,6 +486,17 @@ export class Processor extends LogReader {
     }
     this._apiTimeline.push(
         new ApiLogEntry(type, this._lastTimestamp, name, arg1));
+  }
+
+  processFunctionExecutionStart(function_ptr, startTime) {
+    let profileEntry = this._profile.findEntry(function_ptr);
+    profileEntry.logEntry.startExecution(startTime);
+    this._functions.push(profileEntry);
+  }
+
+  processFunctionExecutionEnd(endTime) {
+    let profileEntry = this._functions.pop();
+    profileEntry.logEntry.endExecution(endTime);
   }
 
   get icTimeline() {

@@ -48,12 +48,30 @@ export class DeoptLogEntry extends LogEntry {
   }
 }
 
+class FunctionExecution {
+  constructor(startTime) {
+    this._start = startTime;
+    this._end = -1;
+  }
+  end(endTime) {
+    this._end = endTime;
+  }
+  get duration() {
+    if (this._end == -1) {
+      throw new Error('Function without end time');
+    }
+    return this._end - this._start;
+  }
+};
+
+
 export class CodeLogEntry extends LogEntry {
   constructor(type, time, kindName, kind, entry) {
     super(type, time);
     this._kind = kind;
     this._kindName = kindName;
     this._entry = entry;
+    this._executions = [];
     entry.logEntry = this;
   }
 
@@ -97,13 +115,37 @@ export class CodeLogEntry extends LogEntry {
   get toolTipDict() {
     const dict = super.toolTipDict;
     dict.size = formatBytes(dict.size);
+    //dict.duration = 0;
     return dict;
+  }
+
+  startExecution(startTime) {
+    this._executions.push(new FunctionExecution(startTime));
+  }
+
+  endExecution(endTime) {
+    this._executions[this._executions.length - 1].end(endTime);
+  }
+
+  get duration() {
+    let sum = 0;
+    for (let e of this._executions) {
+      sum += e.duration;
+    }
+    return sum;
+  }
+
+  get firstExecutionStartTime() {
+    if (this._executions.length > 0) {
+      return this._executions[0].startTime;
+    }
+    return -1;
   }
 
   static get propertyNames() {
     return [
       'functionName', 'sourcePosition', 'kindName', 'size', 'type', 'kind',
-      'script', 'source', 'code', 'variants'
+      'script', 'source', 'code', 'variants', 'duration', 'firstExecutionStartTime'
     ];
   }
 }
