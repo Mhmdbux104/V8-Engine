@@ -191,6 +191,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f04ae48_d5cffca7",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-06-30T11:41:20Z",
+      "side": 1,
+      "message": "I think we can reach this code if StoreOwnIC / DefineOwnIC encounter a map not handled by their handler, so there isn\u0027t a guarantee that the property actually exists or not. Is that not true?",
+      "parentUuid": "ad45b212_a868844c",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c47f798_c244810a",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 17
