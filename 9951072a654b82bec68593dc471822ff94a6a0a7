@@ -39,6 +39,40 @@
       "message": "I haven\u0027t used lldb myself so I am not sure if this is the right call.\nClemens can you take a look? Thanks!",
       "revId": "9951072a654b82bec68593dc471822ff94a6a0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20be8097_4202baa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T09:36:27Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one comment.",
+      "revId": "9951072a654b82bec68593dc471822ff94a6a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d32a33_b1d251f9",
+        "filename": "tools/lldb_commands.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-06-30T09:36:27Z",
+      "side": 1,
+      "message": "Can we also put the cast here instead? It looks like we never use the return value anyway.",
+      "revId": "9951072a654b82bec68593dc471822ff94a6a0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
