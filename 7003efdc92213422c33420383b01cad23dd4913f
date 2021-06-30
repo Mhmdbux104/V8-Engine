@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bf86d4_b13d8ff7",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3662,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T07:41:24Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "range": {
+        "startLine": 3662,
+        "startChar": 9,
+        "endLine": 3662,
+        "endChar": 19
+      },
+      "revId": "7003efdc92213422c33420383b01cad23dd4913f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28ac583_4bea2263",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T07:41:24Z",
+      "side": 1,
+      "message": "Why did this change?",
+      "revId": "7003efdc92213422c33420383b01cad23dd4913f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
