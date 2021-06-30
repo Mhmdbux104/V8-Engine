@@ -1126,6 +1126,22 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Register closure = rdi;
   Register feedback_vector = rbx;
 
+  #ifdef V8_LOG_FUNCTION_EXECUTION
+{  FrameScope scope(masm, StackFrame::INTERNAL);
+  __ Push(rax);
+  __ Push(rdi);
+  __ Push(rbx);
+  __ Push(rsi);
+
+  __ CallRuntime(Runtime::kLogFunctionExecutionStart);
+  __ Pop(rsi);
+  __ Pop(rbx);
+  __ Pop(rdi);
+  __ Pop(rax);
+}
+  #endif  // V8_LOG_FUNCTION_EXECUTION
+  // FIXME: do I need FrameState? Is there a non-manual way to retain the live registers?
+
   // Get the bytecode array from the function object and load it into
   // kInterpreterBytecodeArrayRegister.
   __ LoadTaggedPointerField(
@@ -1640,6 +1656,7 @@ void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
 
 // static
 void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
+  // FIXME: does this need to be changed?
   Register feedback_vector = r8;
   Register optimization_state = rcx;
   Register return_address = r15;
