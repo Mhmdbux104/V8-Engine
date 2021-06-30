@@ -34,6 +34,24 @@
       "parentUuid": "93d63e65_8840ec1e",
       "revId": "0203e96cae74485f7c758c80c858cd7075e19910",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90679191_14a88bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-06-30T07:20:13Z",
+      "side": 1,
+      "message": "Thanks for reminding me of the map caching. I think you\u0027re right that, because of that, the problem can only arise in the stress mode.\n\nSo, if the stress mode isn\u0027t a tree closer and we don\u0027t mind seeing failures there for a short while, then I\u0027m fine with landing.",
+      "parentUuid": "228bb6cf_9bcb8bfe",
+      "revId": "0203e96cae74485f7c758c80c858cd7075e19910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
