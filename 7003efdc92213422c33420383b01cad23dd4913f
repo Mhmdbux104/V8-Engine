@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88adbdd_9d99fc6c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3662,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T09:06:05Z",
+      "side": 1,
+      "message": "Looks like we were missing SLOPPY_FUNCTION_MAP_INDEX in the list of context fields to serialize. Added it there and reverted to MakeRefAssumeMemoryFence here.",
+      "parentUuid": "46bf86d4_b13d8ff7",
+      "range": {
+        "startLine": 3662,
+        "startChar": 9,
+        "endLine": 3662,
+        "endChar": 19
+      },
+      "revId": "7003efdc92213422c33420383b01cad23dd4913f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e28ac583_4bea2263",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-06-30T07:41:24Z",
       "side": 1,
       "message": "Why did this change?",
+      "revId": "7003efdc92213422c33420383b01cad23dd4913f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ded4797_8e429097",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T09:06:05Z",
+      "side": 1,
+      "message": "Is ref construction guaranteed to succeed here for some reason?",
+      "parentUuid": "e28ac583_4bea2263",
       "revId": "7003efdc92213422c33420383b01cad23dd4913f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
