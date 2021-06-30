@@ -2656,6 +2656,9 @@ IGNITION_HANDLER(Abort, InterpreterAssembler) {
 IGNITION_HANDLER(Return, InterpreterAssembler) {
   UpdateInterruptBudgetOnReturn();
   TNode<Object> accumulator = GetAccumulator();
+#ifdef V8_LOG_FUNCTION_EXECUTION
+  CallRuntime(Runtime::kLogFunctionExecutionEnd, NoContextConstant());
+#endif  // V8_LOG_FUNCTION_EXECUTION
   Return(accumulator);
 }
 
