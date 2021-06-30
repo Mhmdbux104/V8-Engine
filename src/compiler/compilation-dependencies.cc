@@ -409,6 +409,7 @@ class FieldRepresentationDependency final : public CompilationDependency {
     // TODO(v8:11670): Consider turn this back into a CHECK inside the
     // constructor, if possible in light of concurrent heap state
     // modifications.
+    if (owner->is_deprecated()) return false;
     if (owner->FindFieldOwner(isolate, descriptor_) != *owner) return false;
 
     return representation_.Equals(owner->instance_descriptors(isolate)
@@ -451,6 +452,7 @@ class FieldTypeDependency final : public CompilationDependency {
     // TODO(v8:11670): Consider turn this back into a CHECK inside the
     // constructor, if possible in light of concurrent heap state
     // modifications.
+    if (owner->is_deprecated()) return false;
     if (owner->FindFieldOwner(isolate, descriptor_) != *owner) return false;
 
     Handle<Object> type = type_.object();
@@ -483,6 +485,7 @@ class FieldConstnessDependency final : public CompilationDependency {
     // TODO(v8:11670): Consider turn this back into a CHECK inside the
     // constructor, if possible in light of concurrent heap state
     // modifications.
+    if (owner->is_deprecated()) return false;
     if (owner->FindFieldOwner(isolate, descriptor_) != *owner) return false;
 
     return PropertyConstness::kConst == owner->instance_descriptors(isolate)
