@@ -2656,6 +2656,7 @@ IGNITION_HANDLER(Abort, InterpreterAssembler) {
 IGNITION_HANDLER(Return, InterpreterAssembler) {
   UpdateInterruptBudgetOnReturn();
   TNode<Object> accumulator = GetAccumulator();
+  // FIXME: here
   Return(accumulator);
 }
 

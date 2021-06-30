@@ -238,6 +238,19 @@ RUNTIME_FUNCTION(Runtime_VerifyType) {
   return *obj;
 }
 
+RUNTIME_FUNCTION(Runtime_LogFunctionExecutionStart) {
+  HandleScope scope(isolate);
+  printf("LogFunctionExecutionStart\n");
+  //LOG(isolate, FunctionExecutionEvent("function-execution-start"));
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_LogFunctionExecutionEnd) {
+  HandleScope scope(isolate);
+  LOG(isolate, FunctionExecutionEvent("function-execution-end"));
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 static bool IsSuitableForOnStackReplacement(Isolate* isolate,
                                             Handle<JSFunction> function) {
   // Don't OSR during serialization.
