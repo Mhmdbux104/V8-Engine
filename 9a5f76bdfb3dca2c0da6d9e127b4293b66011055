@@ -341,6 +341,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42ae500c_00445bbe",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3766,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-06-30T11:01:36Z",
+      "side": 1,
+      "message": "I also agree supporting only JSArrays and TypedArrays is enough for now. +1 for making the code simpler, thanks!",
+      "parentUuid": "af2a62f5_ed0d28e5",
+      "revId": "9a5f76bdfb3dca2c0da6d9e127b4293b66011055",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76a4f093_c77dade0",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 4
