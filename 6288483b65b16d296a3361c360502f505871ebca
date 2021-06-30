@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df05899_355a1927",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3183,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-06-30T10:59:52Z",
+      "side": 1,
+      "message": "This CHECK is occasionally (rarely) failing for me locally. Since we do a direct read of the is_deprecated bit, I don\u0027t think we can keep the CHECK since it may change at any time in the\n\n if (!map.is_deprecated()) map.FindFieldOwner()\n \nsequence (unless we add a lock).\n\nShould we check for deprecation in dependency validation instead?",
+      "revId": "6288483b65b16d296a3361c360502f505871ebca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
