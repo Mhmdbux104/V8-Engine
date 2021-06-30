@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eadc863_53f0b455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-06-30T10:42:20Z",
+      "side": 1,
+      "message": "Jakob PTAL\nAdded a comment to not mistakenly delete it a third time 😄",
+      "revId": "188a4e215ea2274a392141a95a02cbaa6b82ca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
