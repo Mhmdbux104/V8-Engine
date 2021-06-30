@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e0325f_9a58d4a4",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-06-30T04:38:42Z",
+      "side": 1,
+      "message": "good catch!\nremoved.",
+      "parentUuid": "0994ab6b_dab4862f",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "44ec0d8d626b14e9d61aa9c9b74b4b7a4e3050a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156e9f08_bfdd50e7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-29T10:33:57Z",
       "side": 1,
       "message": "I\u0027m missing the property you\u0027ve added here:\nhttps://crrev.com/c/2994302\n\nI think it should also be set.",
+      "range": {
+        "startLine": 2128,
+        "startChar": 210,
+        "endLine": 2128,
+        "endChar": 228
+      },
+      "revId": "44ec0d8d626b14e9d61aa9c9b74b4b7a4e3050a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abf8fe0d_16e118a2",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 2128,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-06-30T04:38:42Z",
+      "side": 1,
+      "message": "OOps!!!\nGood catch.\n\nFixed.",
+      "parentUuid": "156e9f08_bfdd50e7",
       "range": {
         "startLine": 2128,
         "startChar": 210,
