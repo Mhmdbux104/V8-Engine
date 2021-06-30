@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad402b05_98c4b051",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2021-06-30T13:31:47Z",
+      "side": 1,
+      "message": "Node.js only keeps gtest_prod.h in source control because it\u0027s needed to build V8 as a library (with GYP).\nWith the update to V8 9.2, it seems that more files are now needed to build V8 with GN and run its tests. See https://github.com/nodejs/node/pull/38990#issuecomment-865007585",
+      "parentUuid": "c2f42520_1478d916",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 13
+      },
+      "revId": "e4d971c401d101ff6c96471a04762e845c62ff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "efb43401_fe2182f2",
