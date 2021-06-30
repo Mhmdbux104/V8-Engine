@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad81530_0595ccba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-06-30T13:22:09Z",
+      "side": 1,
+      "message": "This is part of another WIP (https://chromium-review.googlesource.com/c/v8/v8/+/2944249) that I\u0027ve been working on to inline the class initializer function into the constructor, but that was more complicated than I thought, and this part is useful in itself to help Node.js and Deno unblock class fields in their built-in snapshots, so I have split this CL out to try to get this merged first. PTAL, thanks!",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
