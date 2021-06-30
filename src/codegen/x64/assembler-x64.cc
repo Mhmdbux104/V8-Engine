@@ -549,6 +549,7 @@ void Assembler::GrowBuffer() {
 
   // Set up new buffer.
   std::unique_ptr<AssemblerBuffer> new_buffer = buffer_->Grow(new_size);
+  new_size = new_buffer->size();
   DCHECK_EQ(new_size, new_buffer->size());
   byte* new_start = new_buffer->start();
 
