@@ -438,8 +438,8 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     // takes over, but that requires the constructor to be callable.
     if (!receiver_map.is_callable()) return NoChange();
 
-    dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype);
+    dependencies()->DependOnStablePrototypeChains(access_info,
+                                                  kStartAtPrototype);
 
     // Monomorphic property access.
     access_builder.BuildCheckMaps(constructor, &effect, control,
@@ -469,8 +469,7 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
 
     if (found_on_proto) {
       dependencies()->DependOnStablePrototypeChains(
-          access_info.lookup_start_object_maps(), kStartAtPrototype,
-          MakeRef(broker(), holder));
+          access_info, kStartAtPrototype, MakeRef(broker(), holder));
     }
 
     // Check that {constructor} is actually {receiver}.
@@ -537,11 +536,14 @@ JSNativeContextSpecialization::InferHasInPrototypeChain(
   // kMayBeInPrototypeChain.
   bool all = true;
   bool none = true;
+  ZoneHandleMap history(zone());
   for (size_t i = 0; i < receiver_maps.size(); ++i) {
+    MapHistory protowalk(zone());
     MapRef map = MakeRef(broker(), receiver_maps[i]);
     if (result == NodeProperties::kUnreliableMaps && !map.is_stable()) {
       return kMayBeInPrototypeChain;
     }
+    protowalk.push_back(map.object());
     while (true) {
       if (IsSpecialReceiverInstanceType(map.instance_type())) {
         return kMayBeInPrototypeChain;
@@ -554,7 +556,9 @@ JSNativeContextSpecialization::InferHasInPrototypeChain(
       if (!map_prototype.has_value()) return kMayBeInPrototypeChain;
       if (map_prototype->equals(prototype)) {
         none = false;
-        break;
+        // We don't break here because we need to record the prototype
+        // chain walk for the dependency below.
+        // break;
       }
       map = map_prototype->map();
       // TODO(v8:11457) Support dictionary mode protoypes here.
@@ -564,7 +568,9 @@ JSNativeContextSpecialization::InferHasInPrototypeChain(
         all = false;
         break;
       }
+      protowalk.push_back(map.object());
     }
+    history.insert({receiver_maps[i], protowalk});
   }
   DCHECK_IMPLIES(all, !none);
   if (!all && !none) return kMayBeInPrototypeChain;
@@ -584,7 +590,7 @@ JSNativeContextSpecialization::InferHasInPrototypeChain(
     WhereToStart start = result == NodeProperties::kUnreliableMaps
                              ? kStartAtReceiver
                              : kStartAtPrototype;
-    dependencies()->DependOnStablePrototypeChains(receiver_maps, start,
+    dependencies()->DependOnStablePrototypeChains(history, start,
                                                   last_prototype);
   }
 
@@ -752,8 +758,7 @@ Reduction JSNativeContextSpecialization::ReduceJSResolvePromise(Node* node) {
     return inference.NoChange();
   }
 
-  dependencies()->DependOnStablePrototypeChains(
-      access_info.lookup_start_object_maps(), kStartAtPrototype);
+  dependencies()->DependOnStablePrototypeChains(access_info, kStartAtPrototype);
 
   // Simply fulfill the {promise} with the {resolution}.
   Node* value = effect =
@@ -1771,6 +1776,9 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
         // store is either holey, or we have a potentially growing store,
         // then we need to check that all prototypes have stable maps with
         // fast elements (and we need to guard against changes to that below).
+
+        // TODO(mvstanton): HasOnlyStablePrototypesWithFastElements should
+        // probably rely on a recorded chain walk or make one?
         if ((IsHoleyOrDictionaryElementsKind(receiver_map.elements_kind()) ||
              IsGrowStoreMode(feedback.keyed_mode().store_mode())) &&
             !receiver_map.HasOnlyStablePrototypesWithFastElements(
@@ -2367,8 +2375,7 @@ JSNativeContextSpecialization::BuildPropertyLoad(
   if (access_info.holder().ToHandle(&holder) &&
       !access_info.HasDictionaryHolder()) {
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   // Generate the actual property access.
@@ -2421,8 +2428,7 @@ JSNativeContextSpecialization::BuildPropertyTest(
   Handle<JSObject> holder;
   if (access_info.holder().ToHandle(&holder)) {
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   Node* value = access_info.IsNotFound() ? jsgraph()->FalseConstant()
@@ -2465,8 +2471,7 @@ JSNativeContextSpecialization::BuildPropertyStore(
   if (access_info.holder().ToHandle(&holder)) {
     DCHECK_NE(AccessMode::kStoreInLiteral, access_mode);
     dependencies()->DependOnStablePrototypeChains(
-        access_info.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+        access_info, kStartAtPrototype, MakeRef(broker(), holder));
   }
 
   DCHECK(!access_info.IsNotFound());

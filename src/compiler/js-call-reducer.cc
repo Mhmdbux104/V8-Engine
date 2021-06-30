@@ -7945,9 +7945,8 @@ Reduction JSCallReducer::ReduceRegExpPrototypeTest(Node* node) {
     }
 
     // Add proper dependencies on the {regexp}s [[Prototype]]s.
-    dependencies()->DependOnStablePrototypeChains(
-        ai_exec.lookup_start_object_maps(), kStartAtPrototype,
-        MakeRef(broker(), holder));
+    dependencies()->DependOnStablePrototypeChains(ai_exec, kStartAtPrototype,
+                                                  MakeRef(broker(), holder));
   } else {
     // TODO(v8:11457) Support dictionary mode protoypes here.
     return inference.NoChange();

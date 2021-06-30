@@ -13,7 +13,6 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/objects-inl.h"
-#include "src/zone/zone-handle-set.h"
 
 namespace v8 {
 namespace internal {
@@ -850,45 +849,69 @@ bool CompilationDependencies::Commit(Handle<Code> code) {
 }
 
 namespace {
-// This function expects to never see a JSProxy.
-void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
+void DependOnStablePrototypeChain(CompilationDependencies* deps,
+                                  ZoneVector<MapRef> maps,
                                   base::Optional<JSObjectRef> last_prototype) {
-  while (true) {
+  CHECK_GT(maps.size(), 0);
+  size_t index = 0;
+  MapRef map = maps[index++];
+  do {
     HeapObjectRef proto = map.prototype().value();
     if (!proto.IsJSObject()) {
-      CHECK_EQ(proto.map().oddball_type(), OddballType::kNull);
+      // We must be at the last map.
+      CHECK_EQ(index, maps.size());
       break;
     }
-    map = proto.map();
+    map = maps[index++];  // as opposed to map = proto.map();
     deps->DependOnStableMap(map);
     if (last_prototype.has_value() && proto.equals(*last_prototype)) break;
-  }
+  } while (index < maps.size());
 }
 }  // namespace
 
-template <class MapContainer>
 void CompilationDependencies::DependOnStablePrototypeChains(
-    MapContainer const& receiver_maps, WhereToStart start,
+    const PropertyAccessInfo& access_info, WhereToStart start,
     base::Optional<JSObjectRef> last_prototype) {
-  for (auto map : receiver_maps) {
+  // TODO(mvstanton): we should rather have MapRefs in the
+  // PropertyAccessInfo so the list doesn't have to be rebuilt.
+  for (auto map : access_info.lookup_start_object_maps()) {
+    ZoneVector<MapRef> maps(zone_);
+    MapHistory history = access_info.prototype_walk(map);
     MapRef receiver_map = MakeRef(broker_, map);
+    size_t start_index = 0;
+    CHECK_EQ(history[0].location(), map.location());
+    if (start == kStartAtReceiver) DependOnStableMap(receiver_map);
+    if (receiver_map.IsPrimitiveMap()) {
+      start_index = 1;
+    }
+    for (size_t i = start_index; i < history.size(); i++) {
+      maps.push_back(MakeRef(broker_, history[i]));
+    }
+    DependOnStablePrototypeChain(this, maps, last_prototype);
+  }
+}
+
+void CompilationDependencies::DependOnStablePrototypeChains(
+    ZoneHandleMap const& receiver_maps, WhereToStart start,
+    base::Optional<JSObjectRef> last_prototype) {
+  for (auto entry : receiver_maps) {
+    ZoneVector<MapRef> maps(zone_);
+    MapRef receiver_map = MakeRef(broker_, entry.first);
+    size_t start_index = 0;
+    CHECK_EQ(entry.second[0].location(), receiver_map.object().location());
     if (start == kStartAtReceiver) DependOnStableMap(receiver_map);
     if (receiver_map.IsPrimitiveMap()) {
       // Perform the implicit ToObject for primitives here.
       // Implemented according to ES6 section 7.3.2 GetV (V, P).
-      base::Optional<JSFunctionRef> constructor =
-          broker_->target_native_context().GetConstructorFunction(receiver_map);
-      if (constructor.has_value()) receiver_map = constructor->initial_map();
+      // Here, this simply means skip the first map in the walk.
+      start_index = 1;
     }
-    DependOnStablePrototypeChain(this, receiver_map, last_prototype);
+    for (size_t i = start_index; i < entry.second.size(); i++) {
+      maps.push_back(MakeRef(broker_, entry.second[i]));
+    }
+    DependOnStablePrototypeChain(this, maps, last_prototype);
   }
 }
-template void CompilationDependencies::DependOnStablePrototypeChains(
-    ZoneVector<Handle<Map>> const& receiver_maps, WhereToStart start,
-    base::Optional<JSObjectRef> last_prototype);
-template void CompilationDependencies::DependOnStablePrototypeChains(
-    ZoneHandleSet<Map> const& receiver_maps, WhereToStart start,
-    base::Optional<JSObjectRef> last_prototype);
 
 void CompilationDependencies::DependOnElementsKinds(
     const AllocationSiteRef& site) {
