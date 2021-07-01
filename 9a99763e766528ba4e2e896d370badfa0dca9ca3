@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32f26c7_8a7c032e",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1902,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-01T09:46:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2094329_dd3ea8d3",
+      "range": {
+        "startLine": 1902,
+        "startChar": 8,
+        "endLine": 1902,
+        "endChar": 16
+      },
+      "revId": "9a99763e766528ba4e2e896d370badfa0dca9ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3da20cc_f8fdeaae",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-30T20:05:54Z",
       "side": 1,
       "message": "Why is this cast guaranteed to be valid? Couldn\u0027t the global contain e.g. an externref, or a struct?",
+      "range": {
+        "startLine": 1916,
+        "startChar": 28,
+        "endLine": 1916,
+        "endChar": 70
+      },
+      "revId": "9a99763e766528ba4e2e896d370badfa0dca9ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb40aa11_cebe1c4d",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-01T09:46:58Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. I ended up restructuring the code to handle this correctly.",
+      "parentUuid": "a3da20cc_f8fdeaae",
       "range": {
         "startLine": 1916,
         "startChar": 28,
