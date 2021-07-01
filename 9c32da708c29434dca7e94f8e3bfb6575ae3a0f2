@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461f4bce_1ed6a3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-01T13:12:57Z",
+      "side": 1,
+      "message": "Hi Paolo, just to let you know I needed to upload a follow-up CL, so I rebased your change on top of main. You\u0027ll need to pull in the changes or rebase your local branch on main too and overwrite my changes and get your name back as an author. Sorry for the hassle, I\u0027ll run the CQ just to make sure everything works as before.",
+      "revId": "9c32da708c29434dca7e94f8e3bfb6575ae3a0f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
