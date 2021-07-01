@@ -4400,7 +4400,6 @@ v8_source_set("v8_base_without_compiler") {
     ":v8_shared_internal_headers",
     ":v8_tracing",
     ":v8_version",
-    "src/inspector:inspector",
   ]
 
   public_deps = [
@@ -5197,7 +5196,13 @@ if (v8_check_header_includes) {
   # if the "check_v8_header_includes" gclient variable is set.
   import("check-header-includes/sources.gni")
   v8_source_set("check_headers") {
-    configs = [ ":internal_config" ]
+    # Doesn't include internal_config as that would bring in the
+    # BUILDING_V8_SHARED defines which breaks builds due to the dependency on
+    # inspector which will brings the USING_V8_SHARED define.
+    configs = [
+      ":internal_config_base",
+      ":v8_header_features",
+    ]
     sources = check_header_includes_sources
 
     # Any rules that contain headers files should be added here either directly
@@ -5711,6 +5716,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_tracing",
+    "src/inspector:inspector",
     "//build/win:default_exe_manifest",
   ]
 
