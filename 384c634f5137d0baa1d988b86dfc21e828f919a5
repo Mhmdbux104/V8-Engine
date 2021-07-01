@@ -16,6 +16,24 @@
       "message": "FYI i uploaded https://chromium-review.googlesource.com/c/v8/v8/+/3000723 to run optional trybots when liftoff-assembler-ia32.h is modified, so it should hopefully catch issues like this next time (failures on nosse3) in presubmit.",
       "revId": "384c634f5137d0baa1d988b86dfc21e828f919a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a1087a_1a1569fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T16:47:24Z",
+      "side": 1,
+      "message": "Nice! The correct link is this though: https://crrev.com/c/3000724 (basically yours +1 :) )",
+      "parentUuid": "3d5dc0f3_062ef1ee",
+      "revId": "384c634f5137d0baa1d988b86dfc21e828f919a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
