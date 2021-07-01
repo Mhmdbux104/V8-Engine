@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba25863_2c0be99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-07-01T13:31:19Z",
+      "side": 1,
+      "message": "Hi Camillo, PTAL -- this resolves a use-after-free issue occurring when an inlined code entry is included in a ProfileNode that outlives its parent. Thanks!",
+      "revId": "34c4fa56f5b0ed99e769383d2c1176dc62caaa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
