@@ -94,6 +94,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb04d112_81594067",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "The AstRawStrings returned to the parsers are all const, so we can\u0027t mutate them from the parser. The AstValueFactory would internalize them by iterating over its private string table, this method allows us to create an internalized copy of an AstRawString on the fly, since the AstValueFactory internalization only happens after the entire thing finishes parsing, but we need to restore the variables as early as the reparsing phase to set up the private_name_var() and computed_name_var() in the literal property AST nodes.",
+      "parentUuid": "954b7174_95491491",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99bcdd22_938e65fc",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 7
@@ -105,6 +129,30 @@
       "writtenOn": "2021-07-01T12:47:08Z",
       "side": 1,
       "message": "Does !name-\u003eis_internalized() hold here or not always?\n\nIf not always, why don\u0027t we set the string in GetInternalized?",
+      "range": {
+        "startLine": 901,
+        "startChar": 3,
+        "endLine": 901,
+        "endChar": 4
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0ea42e_8f565f75",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "I think it does (although not 100% sure, there might be some edge cases in the debugger from what I remember in the local testing of the inlining WIP), but as explained earlier we can\u0027t mutate the AstRawStrings from the parser (we could const_cast but the AstValueFactory internalization assumes that none of its AstRawString has the string set)",
+      "parentUuid": "99bcdd22_938e65fc",
       "range": {
         "startLine": 901,
         "startChar": 3,
@@ -140,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02938a18_d3b47eef",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2722,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "Yes, it\u0027s because of the DCHECKs, the checks for already_resolved_ is quite ubiquitous so I figured might as well just flip the bit - maybe it would be better to convert the checks to check the result of a function instead like `DCHECK(already_resolved())` and include is_being_reparsed_for_initialization_ in that result?",
+      "parentUuid": "cd12711e_04ec7d52",
+      "range": {
+        "startLine": 2721,
+        "startChar": 0,
+        "endLine": 2722,
+        "endChar": 49
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "596fdb9c_2bad168f",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 7
@@ -151,6 +223,30 @@
       "writtenOn": "2021-07-01T12:47:08Z",
       "side": 1,
       "message": "It\u0027s not a handle, right? (Though, this was the case already before your changes.) Should name_string be name_handle and name_handle be name_string?",
+      "range": {
+        "startLine": 2853,
+        "startChar": 9,
+        "endLine": 2853,
+        "endChar": 21
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb376e7_48b08c3d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s probably lost in previous changes, I agree they should be renamed.",
+      "parentUuid": "596fdb9c_2bad168f",
       "range": {
         "startLine": 2853,
         "startChar": 9,
@@ -209,6 +305,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5aa52521_7a7f7fa9",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "Because we only need the isolate and kInternalizeVariableName for the class field initializer reparsing, most of the time (like what was available preivously) isolate is nullptr and we do not internalize the variable, so I figured it is OK to keep the shortcut to avoid what other unrelated code pass to LookupInScopeInfo()?",
+      "parentUuid": "fa79c9c7_9e2cb015",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 70
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b7fdfc4_9c09d891",
         "filename": "src/ast/scopes.h",
         "patchSetId": 7
@@ -232,6 +352,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bf376f5_7805ac86",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "There might be a gap between when the reparsing starts and when we encounter the first initializer, which this boolean fills.",
+      "parentUuid": "3b7fdfc4_9c09d891",
+      "range": {
+        "startLine": 1562,
+        "startChar": 2,
+        "endLine": 1563,
+        "endChar": 29
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "124b1cef_c7726221",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 7
@@ -243,6 +387,30 @@
       "writtenOn": "2021-07-01T12:47:08Z",
       "side": 1,
       "message": "Isn\u0027t this Scope::GetDeclarationScope()?",
+      "range": {
+        "startLine": 1067,
+        "startChar": 0,
+        "endLine": 1073,
+        "endChar": 3
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0362a388_655d91c9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:23:50Z",
+      "side": 1,
+      "message": "Ah, yes, didn\u0027t notice that this is just GetDeclarationScope()",
+      "parentUuid": "124b1cef_c7726221",
       "range": {
         "startLine": 1067,
         "startChar": 0,
