@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfb5aa8_3d5354c9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T15:29:14Z",
+      "side": 1,
+      "message": "I named this function now {AddCompilationUnit}, and I renamed the other {AddCompilationUnits} to {CommitCompilationUnits}.",
+      "parentUuid": "43ab85f3_a6059755",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6fa073_b5e3f4e1",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-01T12:31:13Z",
       "side": 1,
       "message": "Similar here: Maybe \"AddCompilationUnitsBasedOnProgress\"? Or can you come up with something shorter that still contains the difference to the public method above?",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "650cbac7_9be93552",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T15:29:14Z",
+      "side": 1,
+      "message": "This is called {AddCompilationUnitsInternal} now.",
+      "parentUuid": "0b6fa073_b5e3f4e1",
       "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cf3077_4a8ff9f7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T15:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229043e4_509589c9",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ad909e0_37c9916a",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-07-01T12:31:13Z",
       "side": 1,
       "message": "This document seems misplaced; we do not call {Commit} here. The code already tells that we give up ownership of the builder, so I am not sure if this needs another comment.",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0850581c_f27163c5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T15:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad909e0_37c9916a",
       "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
