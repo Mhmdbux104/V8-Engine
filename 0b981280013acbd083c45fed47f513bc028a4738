@@ -334,6 +334,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25ac518e_045ab3a0",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-01T16:34:03Z",
+      "side": 1,
+      "message": "Ok! Working on this.\n\nBut I also was thinking to have a single FastApiCall that represents all the overloads and that stores an array of CFunctionInfo in its params; probably I was not very clear. 😊\nI was not sure how to deal with the multiple Target address nodes, and I like the idea of just removing the address input from FastApiCall and creating it in ECL.",
+      "parentUuid": "e0233f0a_d76b8f8a",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8e84f67_4009f4c3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
