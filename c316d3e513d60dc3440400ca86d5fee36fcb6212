@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e8229e_5be78d12",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-01T13:35:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeab288a_2b53aad0",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 14
+      },
+      "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "460f4735_fd608662",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "I guess you want to close the tree in CI? Please see v8_builder code for clarification",
       "parentUuid": "460f4735_fd608662",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53732db4_dd93bdb2",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-01T13:35:07Z",
+      "side": 1,
+      "message": "I think CI builders in main.star already close the tree by default. My question is whether we have different notification group if the CI builder only runs on the main branch (not beta or stable).",
+      "parentUuid": "08099079_c4666d69",
       "range": {
         "startLine": 62,
         "startChar": 20,
