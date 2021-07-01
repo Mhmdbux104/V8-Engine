@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f672a1c6_92842e27",
+        "filename": "test/cctest/test-inobject-slack-tracking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-01T12:14:19Z",
+      "side": 1,
+      "message": "yeah this just because I broke something and this fixed it. Uploaded what I hope is the actual fix now :D (make allow_lazy_parsing and allow_lazy_compile in sync when we initially set it).",
+      "parentUuid": "83cc032c_ac71a498",
+      "range": {
+        "startLine": 1418,
+        "startChar": 2,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "570d17557c7205428001ebb67f734ea97d882a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8861d4c_902e26f1",
         "filename": "test/cctest/test-parsing.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-01T12:09:56Z",
       "side": 1,
       "message": "Ditto, why is this needed, this is not streaming",
+      "range": {
+        "startLine": 4398,
+        "startChar": 2,
+        "endLine": 4398,
+        "endChar": 33
+      },
+      "revId": "570d17557c7205428001ebb67f734ea97d882a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d4d5bd_c580873d",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-01T12:14:19Z",
+      "side": 1,
+      "message": "It actually sometimes is:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/compiler.cc;l\u003d2870;drc\u003d1cf6b704999754d4b69a2e829db48f0041d622bc",
+      "parentUuid": "c8861d4c_902e26f1",
       "range": {
         "startLine": 4398,
         "startChar": 2,
