@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11f80f1_d4baa2a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T08:03:15Z",
+      "side": 1,
+      "message": "I refactored now also how streaming compilation adds compilation units, because there we also re-calculated the compilation method. Unfortunately this means that we have to take a lock often. I think it\u0027s good to have a single source of truth. If the lock turns out to be too expensive, then I wonder if we should make a copy of the compilation_progress, and then initialize compilation units based on this copy. Wdyt?",
+      "revId": "324d1165e92384d3713d4c8a52a84ba9f1a0ede2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
