@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "532182c4_d6e528ed",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1028,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-01T09:31:46Z",
+      "side": 1,
+      "message": "Done.\n(That\u0027s actually what I wrote first, then switched to the loop because it\u0027s slightly faster than a call, but the difference is probably too small to matter, and memmove is more readable.)",
+      "parentUuid": "cef1f879_941e25d9",
+      "range": {
+        "startLine": 1028,
+        "startChar": 7,
+        "endLine": 1028,
+        "endChar": 30
+      },
+      "revId": "bd0d4bc42ec45a6e6e90229893ed27e5586f4789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "73b651f0_6854ba3f",
         "filename": "src/objects/bigint.cc",
         "patchSetId": 1
