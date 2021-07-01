@@ -262,6 +262,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d28efb6d_926f25bd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-01T13:36:53Z",
+      "side": 1,
+      "message": "After chatting with Georg, we think what you discussed about doing the overload resolution in EffectControlLinearizer::AdaptFastCallArgument is a good approach indeed. The main difference to what you described above would be that we\u0027ll generate only a single fast call node (instead of two, as you wrote above). So we\u0027ll roughly have the following:\n\n1) FastApiCall doesn\u0027t take the target address as an input;\n2) The FastApiCall operator will take an array of CFunctionInfo, as well as an array of Address\u0027es of the corresponding target functions;\n3) EffectControlLinearizer::AdaptFastCallArgument will output both the adapted argument, as well as a new input for the fast call - a Node* constructed from the target address for the chosen overload (the ExternalConstant that we currently create in FastApiCallReducerAssembler::ReduceFastApiCall);\n4) EffectControlLinearizer::LowerFastApiCall will create a Phi that will take the value of the ExternalConstant, returned from AdaptFastCallArgument;\n5) We can safely assume that in the overloads_count \u003d\u003d 1 case, a later pass will remove the redundant Phi (which will only contain a single input), effectively generating the code we have now for this case.\n\n@Georg did I miss something?",
+      "parentUuid": "5b5dde35_bb0805df",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8e84f67_4009f4c3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
