@@ -5,6 +5,7 @@
 #ifndef V8_HEAP_MARKING_VISITOR_INL_H_
 #define V8_HEAP_MARKING_VISITOR_INL_H_
 
+#include "src/common/globals.h"
 #include "src/heap/marking-visitor.h"
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
@@ -464,6 +465,24 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   weak_objects_->transition_arrays.Push(task_id_, array);
+  return size;
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCode(Map map,
+                                                                 Code code) {
+  if (!concrete_visitor()->ShouldVisit(code)) return 0;
+  this->VisitMapPointer(code);
+  int size = Code::BodyDescriptor::SizeOf(map, code);
+
+  HeapObject reloc_info = code.relocation_info_or_undefined(kAcquireLoad);
+
+  if (reloc_info.IsByteArray()) {
+    Code::BodyDescriptor::IterateBody(map, code, size, this);
+  } else {
+    VisitPointers(code, code.RawField(Code::kRelocationInfoOffset),
+                  code.RawField(Code::kDataStart));
+  }
   return size;
 }
 
