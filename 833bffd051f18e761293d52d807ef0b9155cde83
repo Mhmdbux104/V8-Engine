@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c6424a_be461be9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "Thanks, this looks good now. When building debugging units, we don\u0027t look at the required tiers, which is the change I wanted.\nThe follow-up suggestion is referring to this code: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/module-compiler.cc;l\u003d2863;drc\u003da4f34441d6ba2bfec6a21e2ff88afaf2d18eb9db\nIt looks like we should ignore the tiering state there. But that\u0027s independent of this CL.",
+      "parentUuid": "f3ff9e12_9348173d",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de56e429_6a0bad61",

@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec6baf8_18711654",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "Aha, this looks good now. Just a few nits left.",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43ab85f3_a6059755",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "Nit: I liked the old name better, since this adds new units to the builder; I would assume that a \"Build...\" method returns the built thing.\nMaybe \"AddRequiredCompilationUnits\"?",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6fa073_b5e3f4e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 663,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "Similar here: Maybe \"AddCompilationUnitsBasedOnProgress\"? Or can you come up with something shorter that still contains the difference to the public method above?",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "229043e4_509589c9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "nit: missing newline after this new declaration.",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad909e0_37c9916a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T12:31:13Z",
+      "side": 1,
+      "message": "This document seems misplaced; we do not call {Commit} here. The code already tells that we give up ownership of the builder, so I am not sure if this needs another comment.",
+      "revId": "61f46459291f8def6629297d7a5ae26801e8335a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
