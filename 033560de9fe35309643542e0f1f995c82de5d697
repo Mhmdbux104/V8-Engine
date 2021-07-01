@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7068de2a_c906b98f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-01T13:54:52Z",
+      "side": 1,
+      "message": "I think we shouldn\u0027t intertwine this as deeply with regular parsing. Can we come up with an alternative design where we just vanilla reparse the class (skipping inner functions of course); and then matching the resulting Scope on preexisting ScopeInfo from the classes? I\u0027d prefer it if this was nicely separated rather than intertwined in regular parsing. This causes additioanl overhead and weird requirements around dynamic internalization.",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
