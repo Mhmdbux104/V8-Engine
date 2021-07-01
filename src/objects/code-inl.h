@@ -14,6 +14,7 @@
 #include "src/interpreter/bytecode-register.h"
 #include "src/objects/code.h"
 #include "src/objects/dictionary.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/map-inl.h"
 #include "src/objects/maybe-object-inl.h"
@@ -189,6 +190,10 @@ INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
                                      !ObjectInYoungGeneration(value))
 
 CODE_ACCESSORS(relocation_info, ByteArray, kRelocationInfoOffset)
+RELEASE_ACQUIRE_ACCESSORS_CHECKED(Code, relocation_info_or_undefined,
+                                  HeapObject, kRelocationInfoOffset,
+                                  value.IsUndefined() || value.IsByteArray())
+
 CODE_ACCESSORS(deoptimization_data, FixedArray, kDeoptimizationDataOffset)
 #define IS_BASELINE() (kind() == CodeKind::BASELINE)
 ACCESSORS_CHECKED2(Code, source_position_table, ByteArray, kPositionTableOffset,
