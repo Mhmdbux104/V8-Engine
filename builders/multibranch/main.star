@@ -54,6 +54,15 @@ exceptions(
         in_console = "main/Linux64",
     ),
     v8_builder(
+        name = "V8 Fuchsia",
+        bucket = "ci",
+        dimensions = {"host_class": "multibot"},
+        properties = {"target_platform": "fuchsia", "builder_group": "client.v8"},
+        use_goma = GOMA.DEFAULT,
+        in_console = "main/Fuchsia",
+        notifies = ["beta/stable notifier"],
+    ),
+    v8_builder(
         name = "V8 Fuchsia - builder",
         bucket = "ci",
         triggered_by = ["v8-trigger"],
@@ -127,6 +136,16 @@ exceptions(
         use_goma = GOMA.DEFAULT,
         notifies = ["beta/stable notifier"],
         in_console = "br.stable/Fuchsia",
+    ),
+    v8_builder(
+        name = "V8 Fuchsia - builder",
+        bucket = "ci.br.extended",
+        triggered_by = ["v8-trigger-br-extended"],
+        dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+        properties = {"target_platform": "fuchsia", "builder_group": "client.v8"},
+        use_goma = GOMA.DEFAULT,
+        notifies = ["beta/stable notifier"],
+        in_console = "br.extended/Fuchsia",
     ),
 )
 
