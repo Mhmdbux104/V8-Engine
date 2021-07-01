@@ -280,6 +280,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e402b79b_c1ba4fb7",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-01T14:20:04Z",
+      "side": 1,
+      "message": "Re 3+4, AdaptFastCallArgument must produce the target node, just like it produces the argument node. In the case of overloads (2 candidates instead of a single candidate), both nodes for the ambiguous argument will be phis.",
+      "parentUuid": "d28efb6d_926f25bd",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8e84f67_4009f4c3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
