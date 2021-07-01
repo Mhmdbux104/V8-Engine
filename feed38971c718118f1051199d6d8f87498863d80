@@ -16,6 +16,24 @@
       "message": "Is this intended?",
       "revId": "feed38971c718118f1051199d6d8f87498863d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9339f0_1770da13",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-01T06:57:22Z",
+      "side": 0,
+      "message": "Yes, the \"private:\" has been moved above because function {ReduceFastApiCall} can also be private now.",
+      "parentUuid": "edae7377_1fade3f6",
+      "revId": "feed38971c718118f1051199d6d8f87498863d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

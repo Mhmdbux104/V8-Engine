@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab84f1a5_ae2e60b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-01T06:57:22Z",
+      "side": 1,
+      "message": "I think this might happen in function GenerateGraph() if there are no inputs (a CFunction with no args?). Need to refactor the code anyway...",
+      "parentUuid": "3bb36e32_6e6236e2",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6578b8d_4f46c7e7",
@@ -208,6 +226,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8227ff33_c699dc1a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-01T06:57:22Z",
+      "side": 1,
+      "message": "You are right, we are generating code twice. And if EffectControlLinearizer::AdaptFastCallArgument there is already code to check if the instance is a JSArray, or go to a slow call, and there will be soon code to check for TypedArrays. We can make the runtime overload resolution happen there.\n\nHowever, doing this overload resolution in JSCallReducer made everything much simpler because we could generate a different {FastApiCall} node for each overload, and FastApiCall has an input that represents the address of the target function, while FastApiCallParameters contains the signature of that overload.\n\nIf we move the overload resolution to EffectControlLinearizer, this means that a single {FastApiCall} node might represent two functions. We would need to store additional information about the address (in a second Target input node) and about the two signatures (in FastApiCallParameters).\n\nAssuming that all the arguments are identical, with the exception of the \"distinguishable\" argument, which can only be either a JSArray or a typed array, all the other FastApiCall inputs should be valid for both overloads.\nSimplifiedLowering::VisitFastApiCall() would require only tiny changes, given that the UseInfo for a JSArray and for a TypedArray is the same.\n\nThe logic becomes a bit more complicated in EffectControlLinearizer::LowerFastApiCall(), where we need to add the instance type checks (which are already in AdaptFastCallArgument) and to create two fast-call nodes, with the right target addresses.\n\nThis seems feasible, but only because we are limiting ourselves to the case of a JSArray-vs-TypedArray overloads; it would be much more complicated to generalize to more types.\n\nI am working on this now; I didn\u0027t manage to having something ready for review for today CET time, but can you confirm that this solution would be acceptable? Is there some other issue I am missing, maybe?",
+      "parentUuid": "1cbfb854_89d3e48b",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8e84f67_4009f4c3",
         "filename": "test/cctest/test-api.cc",
         "patchSetId": 6
@@ -243,6 +279,30 @@
       "side": 1,
       "message": "I think this is expected with the new treatment of `undefined`.",
       "parentUuid": "f8e84f67_4009f4c3",
+      "range": {
+        "startLine": 28623,
+        "startChar": 39,
+        "endLine": 28623,
+        "endChar": 50
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca6b538_2c7fc5f8",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28623,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-01T06:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b16fa9_6bfae6d4",
       "range": {
         "startLine": 28623,
         "startChar": 39,
