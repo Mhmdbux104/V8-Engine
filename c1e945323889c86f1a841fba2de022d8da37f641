@@ -33,6 +33,40 @@
       "message": "I\u0027ve got a bunch of comments and code for you but I need another day to write it all up.",
       "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338fa0b8_3da2dd6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-01T14:09:28Z",
+      "side": 1,
+      "message": "I had a closer look at all this and understand things much better now.\n\n1.) We (or at least I) had misunderstood the null-or-undefined branching done by ReduceFunctionPrototypeApply. This is done not as an optimization but as a necessity because JSCallWithArrayLike has a different semantics for these values: JSCallWithArrayLike throws for a null or undefined array-like. This behavior matches that of Reflect.apply. Therefore it is actually incorrect to move the null-or-undefined branching into ReduceJSCallWithArrayLike.\n\n2.) The title of your CL suggests that you are introducing some form of speculation. But the opposite is true: you are removing the speculation that length stays zero and generate code for both cases.\n\n3.) I think we can do the same for JSCallWithSpread, therefore removing the length \u003d\u003d 0 speculation entirely.\n\n4.) I think the JSCall introduced in the length \u003d\u003d 0 branch can inherit the speculation mode and feedback relation from the original call.\n\nI took the liberty to transform your changes to address points (1), (3), and (4) here:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2999093\n\nLet me know what you think. I could then upload it into your CL and we can continue from there. I\u0027d like to have some more tests, especially some concerning (4).",
+      "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77919dfb_c67c79fa",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-01T14:09:28Z",
+      "side": 1,
+      "message": "This still looks very magical. It\u0027s not clear here why the insertion depends on the arity.",
+      "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
