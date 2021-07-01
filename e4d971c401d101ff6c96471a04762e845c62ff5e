@@ -87,6 +87,23 @@
       "message": "FYI Victor as Node maintainer.",
       "revId": "e4d971c401d101ff6c96471a04762e845c62ff5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f3d276_4aed6c1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-01T05:48:17Z",
+      "side": 1,
+      "message": "LGTM from my side but leaving this to Micheal/Victor.",
+      "revId": "e4d971c401d101ff6c96471a04762e845c62ff5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
