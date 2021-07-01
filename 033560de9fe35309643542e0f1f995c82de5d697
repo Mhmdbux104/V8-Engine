@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6027e203_b729a922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-01T14:27:56Z",
+      "side": 1,
+      "message": "That was what I did originally, though upon looking at the alternative reparsing routine I was a little concerned that there were too much repetition which may introduce hassle if anyone needs to update the class parsing routine in the future (then they would need to remember to update it in both places), so I tried to refactor for code reuse. But sure I can revert back to that design as well.",
+      "parentUuid": "7068de2a_c906b98f",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
