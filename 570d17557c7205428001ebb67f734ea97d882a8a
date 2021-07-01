@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be186288_284c9b87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-01T12:09:56Z",
+      "side": 1,
+      "message": "lgtm modulo below",
+      "revId": "570d17557c7205428001ebb67f734ea97d882a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cc032c_ac71a498",
+        "filename": "test/cctest/test-inobject-slack-tracking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-01T12:09:56Z",
+      "side": 1,
+      "message": "Why lazy_eval here? This isn\u0027t eval... I\u0027m confused.",
+      "range": {
+        "startLine": 1418,
+        "startChar": 2,
+        "endLine": 1418,
+        "endChar": 28
+      },
+      "revId": "570d17557c7205428001ebb67f734ea97d882a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8861d4c_902e26f1",
+        "filename": "test/cctest/test-parsing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4398,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-01T12:09:56Z",
+      "side": 1,
+      "message": "Ditto, why is this needed, this is not streaming",
+      "range": {
+        "startLine": 4398,
+        "startChar": 2,
+        "endLine": 4398,
+        "endChar": 33
+      },
+      "revId": "570d17557c7205428001ebb67f734ea97d882a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
