@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ed67396_53c3c6fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T08:20:49Z",
+      "side": 1,
+      "message": "Thanks, this looks better! I am still not convinced that we handle the debugging situation correctly, see comments.",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adc20354_95d8bbb8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T08:20:49Z",
+      "side": 1,
+      "message": "Top tier units should always be kNoDebugging, so we don\u0027t need the parameter.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 51
+      },
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1047d7fe_676d822a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T08:20:49Z",
+      "side": 1,
+      "message": "I still think that if {for_debugging} is not {kNoDebugging}, we should ignore the {required_baseline_tier} and just add the respective Liftoff unit explicitly. Maybe we should not handle this in this method, as this will not require the compilation progress at all. We could special-case this in InitializeCompilationUnits instead.\n\nAs a follow-up, we probably should not initialize the required tiers based on the tiering status in InitializeCompilationProgress. The tiering status can change, and then the information in the compilation progress should reflect the tiers that we actually want to have per function. This can then be used when tiering up, where we currently always create TurboFan units, even if --liftoff-only is specified.",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de56e429_6a0bad61",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-01T08:20:49Z",
+      "side": 1,
+      "message": "Yeah, this looks problematic. We should at least leave a TODO to potentially revisit this.\nSince this just reads a byte, it could even be a relaxed atomic read, but that would require more refactoring.",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
