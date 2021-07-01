@@ -170,6 +170,14 @@ Address* Heap::OldSpaceAllocationLimitAddress() {
   return old_space_->allocation_limit_address();
 }
 
+Address* Heap::CodeSpaceAllocationTopAddress() {
+  return code_space_->allocation_top_address();
+}
+
+Address* Heap::CodeSpaceAllocationLimitAddress() {
+  return code_space_->allocation_limit_address();
+}
+
 inline const base::AddressRegion& Heap::code_region() {
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   return tp_heap_->GetCodeRange();
@@ -332,6 +340,30 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
                                                 alignment);
   }
   UNREACHABLE();
+}
+
+V8_WARN_UNUSED_RESULT std::pair<HeapObject, int>
+Heap::AllocateInCodeSpaceAtLeast(int min_size) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK(AllowHeapAllocation::IsAllowed());
+  DCHECK_EQ(gc_state(), NOT_IN_GC);
+  auto alloc_type = AllocationType::kCode;
+  auto origin = AllocationOrigin::kRuntime;
+  int size = min_size;
+  if (size < MaxRegularHeapObjectSize(alloc_type)) {
+    Heap* heap = isolate()->heap();
+    if (!code_space_->EnsureLabMain(min_size, origin)) {
+      return std::make_pair(HeapObject(), 0);
+    }
+    Address* top = heap->CodeSpaceAllocationTopAddress();
+    Address* limit = heap->CodeSpaceAllocationLimitAddress();
+    int remaining_size = static_cast<int>(*limit - *top);
+    DCHECK_LE(size, remaining_size);
+    size = remaining_size;
+  }
+  auto object =
+      AllocateRawWithLightRetrySlowPath(size, alloc_type, origin, kWordAligned);
+  return std::make_pair(object, size);
 }
 
 Address Heap::DeserializerAllocate(AllocationType type, int size_in_bytes) {

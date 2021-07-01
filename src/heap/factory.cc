@@ -298,14 +298,16 @@ void Factory::CodeBuilder::FinalizeOnHeapCode(Handle<Code> code) {
   heap->UndoLastAllocationAt(code->address() + new_object_size, size_to_trim);
 }
 
-MaybeHandle<Code> Factory::NewEmptyCode(CodeKind kind, int buffer_size) {
+std::pair<MaybeHandle<Code>, int> Factory::NewEmptyCode(CodeKind kind,
+                                                        int min_size) {
   STATIC_ASSERT(Code::kOnHeapBodyIsContiguous);
-  const int object_size = Code::SizeFor(buffer_size);
+  const int object_size = Code::SizeFor(min_size);
   Heap* heap = isolate()->heap();
-
-  HeapObject result = heap->AllocateRawWith<Heap::kLightRetry>(
-      object_size, AllocationType::kCode, AllocationOrigin::kRuntime);
-  if (result.is_null()) return MaybeHandle<Code>();
+  HeapObject result;
+  int size;
+  std::tie(result, size) = heap->AllocateInCodeSpaceAtLeast(object_size);
+  if (result.is_null()) return std::make_pair(MaybeHandle<Code>(), 0);
+  int buffer_size = size - Code::kHeaderSize;
 
   DisallowGarbageCollection no_gc;
   result.set_map_after_allocation(*code_map(), SKIP_WRITE_BARRIER);
@@ -327,7 +329,7 @@ MaybeHandle<Code> Factory::NewEmptyCode(CodeKind kind, int buffer_size) {
       !V8_ENABLE_THIRD_PARTY_HEAP_BOOL && !heap->code_region().is_empty(),
       heap->code_region().contains(code->address()));
 
-  return code;
+  return std::make_pair(code, buffer_size);
 }
 
 MaybeHandle<Code> Factory::CodeBuilder::TryBuild() {
