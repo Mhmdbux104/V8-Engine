@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9bb826_7e2aa9b6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T11:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc20354_95d8bbb8",
+      "range": {
+        "startLine": 1003,
+        "startChar": 0,
+        "endLine": 1004,
+        "endChar": 51
+      },
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1047d7fe_676d822a",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ff9e12_9348173d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2910,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T11:54:02Z",
+      "side": 1,
+      "message": "I handle debugging units specially now. I\u0027m not sure I understand this comment though.",
+      "parentUuid": "1047d7fe_676d822a",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de56e429_6a0bad61",
@@ -71,6 +113,24 @@
       "writtenOn": "2021-07-01T08:20:49Z",
       "side": 1,
       "message": "Yeah, this looks problematic. We should at least leave a TODO to potentially revisit this.\nSince this just reads a byte, it could even be a relaxed atomic read, but that would require more refactoring.",
+      "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3626e367_77458310",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-01T11:54:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de56e429_6a0bad61",
       "revId": "833bffd051f18e761293d52d807ef0b9155cde83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
