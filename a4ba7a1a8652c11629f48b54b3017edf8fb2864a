@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52fbaeb7_7be21a60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-01T15:06:29Z",
+      "side": 1,
+      "message": "Already looks good",
+      "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67600343_f5e79cd3",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-07-01T14:27:29Z",
       "side": 1,
       "message": "Very unsure about this logic here and whether this whole logic should go into Code::BodyDescriptor::IterateBody. It seems I need to check at least whether relocation_info is undefined in RelocIterator such that heap verifier, etc. also are able to handle that relocation_info \u003d\u003d\u003d undefined. Then we could keep the default version for the main thread marker but continue to use this code with the load acquire in the concurrent marker. Wdyt?",
+      "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf7cd28_25804ca4",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-01T15:06:29Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "67600343_f5e79cd3",
       "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
