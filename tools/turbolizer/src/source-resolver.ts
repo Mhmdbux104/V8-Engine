@@ -276,7 +276,7 @@ export class SourceResolver {
   }
 
   sourcePositionsToNodeIds(sourcePositions) {
-    const nodeIds = new Set();
+    const nodeIds = new Set<string>();
     for (const sp of sourcePositions) {
       const key = sourcePositionToStringKey(sp);
       const nodeIdsForPosition = this.positionToNodes.get(key);
