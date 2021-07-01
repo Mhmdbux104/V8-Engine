@@ -209,6 +209,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72894152_ec72428b",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-01T09:25:25Z",
+      "side": 1,
+      "message": "We use StoreOwnICs to initialize computed values in object literals where the property name is statically known and the literal boilerplates we create do contain such properties, so \n  DCHECK_IMPLIES(IsStoreOwnIC(), it.IsFound()); (it\u0027s not IsAnyStoreOwnIC!)\nchecks exactly that. \nAs long as we are not using DefineOwnIC for initializing object literals I think we are fine with the shared megamorphic cache issue.\n\nPlease move the check here. If it starts failing then that\u0027ll mean that I\u0027m missing something and we\u0027ll have to look closer and maybe introduce another megamorphic cache for AnyStoreOwnICs.",
+      "parentUuid": "7f04ae48_d5cffca7",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c47f798_c244810a",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 17
