@@ -661,7 +661,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<Code> NewOffHeapTrampolineFor(Handle<Code> code,
                                        Address off_heap_entry);
 
-  MaybeHandle<Code> NewEmptyCode(CodeKind kind, int buffer_size);
+  std::pair<MaybeHandle<Code>, int> NewEmptyCode(CodeKind kind, int min_size);
 
   Handle<Code> CopyCode(Handle<Code> code);
 
