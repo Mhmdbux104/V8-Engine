@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa8262f_9c8853bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-02T11:36:20Z",
+      "side": 1,
+      "message": "PTAL (I have no idea if the package-lock.json is a good thing and how it works)",
+      "revId": "937bb1ccb7b30c21f5d52611c2d1978d8c6a8b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
