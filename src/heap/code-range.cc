@@ -14,6 +14,9 @@ namespace internal {
 
 namespace {
 
+// Mutex for creating process_wide_code_range_.
+base::LazyMutex process_wide_code_range_creation_mutex_ = LAZY_MUTEX_INITIALIZER;
+
 // Weak pointer holding the process-wide CodeRange, if one has been created. All
 // Heaps hold a std::shared_ptr to this, so this is destroyed when no Heaps
 // remain.
@@ -158,6 +161,7 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
 // static
 std::shared_ptr<CodeRange> CodeRange::EnsureProcessWideCodeRange(
     v8::PageAllocator* page_allocator, size_t requested_size) {
+  base::MutexGuard guard(process_wide_code_range_creation_mutex_.Pointer());
   std::shared_ptr<CodeRange> code_range = process_wide_code_range_.Get().lock();
   if (!code_range) {
     code_range = std::make_shared<CodeRange>();
