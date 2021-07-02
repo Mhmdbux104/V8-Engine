@@ -40,11 +40,11 @@ export class SequenceView extends TextView {
   attachSelection(s) {
     const view = this;
     if (!(s instanceof Set)) return;
-    view.selectionHandler.clear();
+    view.registerAllocationSelection.clear();
     view.blockSelectionHandler.clear();
     const selected = new Array();
     for (const key of s) selected.push(key);
-    view.selectionHandler.select(selected, true);
+    view.registerAllocationSelection.select(selected, true);
   }
 
   detachSelection() {
@@ -84,13 +84,6 @@ export class SequenceView extends TextView {
     this.divNode.innerHTML = '';
     this.sequence = data.sequence;
     this.searchInfo = [];
-    this.divNode.onclick = (e: MouseEvent) => {
-      if (!(e.target instanceof HTMLElement)) return;
-      const instructionId = Number.parseInt(e.target.dataset.instructionId, 10);
-      if (!instructionId) return;
-      if (!e.shiftKey) this.broker.broadcastClear(null);
-      this.broker.broadcastInstructionSelect(null, [instructionId], true);
-    };
     this.phaseSelect = (document.getElementById('phase-select') as HTMLSelectElement);
     this.currentPhaseIndex = this.phaseSelect.selectedIndex;
 
@@ -117,6 +110,10 @@ export class SequenceView extends TextView {
 
     function mkBlockLinkHandler(blockId) {
       return mkLinkHandler(blockId, view.blockSelectionHandler);
+    }
+
+    function mkInstructionLinkHandler(instrId) {
+      return mkLinkHandler(instrId, view.registerAllocationSelectionHandler);
     }
 
     function mkOperandLinkHandler(text) {
@@ -158,6 +155,8 @@ export class SequenceView extends TextView {
       const instId = createElement("div", "instruction-id", instruction.id);
       const offsets = view.sourceResolver.instructionToPcOffsets(instruction.id);
       instId.classList.add("clickable");
+      view.addHtmlElementForInstructionId(instruction.id, instId);
+      instId.onclick = mkInstructionLinkHandler(instruction.id);
       instId.dataset.instructionId = instruction.id;
       if (offsets) {
         instId.setAttribute("title", `This instruction generated gap code at pc-offset 0x${offsets.gap.toString(16)}, code at pc-offset 0x${offsets.arch.toString(16)}, condition handling at pc-offset 0x${offsets.condition.toString(16)}.`);
