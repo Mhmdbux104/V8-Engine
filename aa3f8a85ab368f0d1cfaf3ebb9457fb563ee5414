@@ -51,6 +51,24 @@
       "parentUuid": "eb6a7027_4ba21090",
       "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a45711c_bfdddc77",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-02T14:33:12Z",
+      "side": 1,
+      "message": "I was thinking about something like this:\n\n```\nstd::string FailureMessage(std::string msg) {\n#if !defined(DEBUG) \u0026\u0026 defined(OFFICIAL_BUILD)\n  // Official release builds strip all fatal messages for saving binary size,\n  // see src/base/logging.h.\n  USE(SanitizeRegexp);\n  return \"\";\n#else\n  return SanitizeRegexp(msg);\n#endif\n}\n\nstd::string FailureMessage(const char* msg, const char* lhs, const char* rhs) {\n#ifdef DEBUG\n  // For debug builds include lhs and rhs values in the message.\n  return FailureMessage(\n      std::string{msg}.append(\" (\").append(lhs).append(\" vs. \").append(rhs));\n#else\n  return FailureMessage(msg);\n#endif\n}\n```",
+      "parentUuid": "c5564e02_9c4cc6e9",
+      "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
