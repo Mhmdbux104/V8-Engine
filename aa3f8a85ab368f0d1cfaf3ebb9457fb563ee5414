@@ -69,6 +69,24 @@
       "parentUuid": "c5564e02_9c4cc6e9",
       "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd6018b_8794bc05",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1247883
+      },
+      "writtenOn": "2021-07-02T14:39:54Z",
+      "side": 1,
+      "message": "See v3.",
+      "parentUuid": "9a45711c_bfdddc77",
+      "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
