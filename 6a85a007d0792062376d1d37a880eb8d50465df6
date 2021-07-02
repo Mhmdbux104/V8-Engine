@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10665148_e6b665fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-02T14:08:15Z",
+      "side": 1,
+      "message": "Looking good!",
+      "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "105a9311_24901f91",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-02T14:08:15Z",
+      "side": 1,
+      "message": "Please delete this.",
+      "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab392584_0fd8912c",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-02T14:08:15Z",
+      "side": 1,
+      "message": "What is TrySmiPow? Something that you are planning to add?",
+      "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
