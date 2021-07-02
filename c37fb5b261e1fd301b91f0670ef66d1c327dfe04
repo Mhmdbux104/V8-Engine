@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59f183b_9a1495f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-07-02T01:12:46Z",
+      "side": 1,
+      "message": "Hi Camillo, PTAL. This change disables code entry logging and frees the CodeMap when all profilers are stopped in lazy logging mode.\n\nPrior to the implementation of refcounting, we had to keep the CodeMap alive as it owned CodeEntry objects that could be in use by a profiler. Now that refcounting allows them to outlive their CodeMap, we can eliminate keeping around that stale CodeMap that ends up getting its contents overwritten by a later call to StartProfiling anyway.\n\nThis also simplifies the profiler state machine to only three possible states: {logging, profiling, stopped}. We can leverage this to simplify the lifetime of logging classes (ProfilerListener/ProfilingScope/ProfilingCodeObserver) in a later refactor.\n\nThanks a bunch!",
+      "revId": "c37fb5b261e1fd301b91f0670ef66d1c327dfe04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
