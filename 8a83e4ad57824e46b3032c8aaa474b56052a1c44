@@ -33,6 +33,24 @@
       "message": "Hi Piotr! Thanks for your contribution and sorry for the delayed response (I was on vacation the last 3 days).\nThere is already a function FailureMessage() that distinguishes between non-official and official builds. I think it would be cleaner to fix this function instead of re-defining FATAL() to make explicit what the difference in the expected outcome is.\n\nSince you seem to be running unit tests with official builds: I also think there is a similar issue in test/unittests/base/utils/random-number-generator-unittest.cc. Do you want to take a look at this as well?",
       "revId": "8a83e4ad57824e46b3032c8aaa474b56052a1c44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9459eaa2_53021bff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1247883
+      },
+      "writtenOn": "2021-07-02T11:10:27Z",
+      "side": 1,
+      "message": "Hi Patrick, thanks for finding the time to look at my patch.\n\nv2 modifies FailureMessage to match the new reality we have on official builds.\n\nI can confirm some tests from the random-number-generator-unittest.cc were also affected by this. v2 should also take care of those.",
+      "parentUuid": "04d8b62b_40cffede",
+      "revId": "8a83e4ad57824e46b3032c8aaa474b56052a1c44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
