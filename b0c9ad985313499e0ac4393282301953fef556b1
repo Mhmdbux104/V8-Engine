@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3004d337_895d8c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-02T09:13:26Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "886258d4_e5788f5e",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-02T09:13:26Z",
+      "side": 1,
+      "message": "If you think having this build-time flag is unnecessary, I\u0027m happy to undo it. To clarify, the binary size estimate here refers to the final state (after landing three additional advanced algorithms gated by the flag).",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
