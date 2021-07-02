@@ -28,6 +28,7 @@ export class Processor extends LogReader {
   _lastTimestamp = 0;
   _lastCodeLogEntry;
   _chunkRemainder = '';
+  _functions = [];
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor() {
@@ -148,6 +149,12 @@ export class Processor extends LogReader {
         parsers: [parseString, parseVarArgs],
         processor: this.processApiEvent
       },
+      'f-start': {
+        parsers: [parseInt, parseInt],
+        processor: this.processFunctionStart
+      },
+      'f-end':
+          {parsers: [parseInt, parseInt], processor: this.processFunctionEnd},
     };
   }
 
@@ -503,6 +510,34 @@ export class Processor extends LogReader {
       }
     }
     console.error('Couldn\'t find matching timer event start', {type, time});
+  }
+
+  processFunctionStart(instructionStart, startTime) {
+    let profileEntry = this._profile.findEntry(instructionStart);
+    profileEntry.logEntry.startExecution(startTime);
+    this._functions.push(profileEntry);
+  }
+
+  processFunctionEnd(instructionStart, endTime) {
+    let profileEntry = this._profile.findEntry(instructionStart);
+    while (true) {
+      // Search for the function in the function stack and end the execution for
+      // all functions found before it. If a child function has thrown, might
+      // be that this function is not at the top of the stack.
+      if (this._functions.length == 0) {
+        console.error('Couldn\'t find matching function start', {instructionStart});
+        return;
+      }
+      let profileEntryFromStack = this._functions.pop();
+      profileEntryFromStack.logEntry.endExecution(endTime);
+      if (this._functions.length > 0) {
+        this._functions[this._functions.length - 1].logEntry.addChildDuration(
+            profileEntryFromStack.logEntry.lastDuration);
+      }
+      if (profileEntryFromStack == profileEntry) {
+        break;
+      }
+    }
   }
 
   get icTimeline() {

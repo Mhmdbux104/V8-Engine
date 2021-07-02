@@ -342,6 +342,9 @@ declare_args() {
 
   # Enable global allocation site tracking.
   v8_allocation_site_tracking = true
+
+  # Log function execution times.
+  v8_log_function_execution = false
 }
 
 # Derived defaults.
@@ -917,6 +920,9 @@ config("features") {
   }
   if (v8_allocation_site_tracking) {
     defines += [ "V8_ALLOCATION_SITE_TRACKING" ]
+  }
+  if (v8_log_function_execution) {
+    defines += [ "V8_LOG_FUNCTION_EXECUTION" ]
   }
 }
 

@@ -115,7 +115,9 @@ namespace internal {
   F(NotifyDeoptimized, 0, 1)              \
   F(ObserveNode, 1, 1)                    \
   F(ResolvePossiblyDirectEval, 6, 1)      \
-  F(VerifyType, 1, 1)
+  F(VerifyType, 1, 1)                     \
+  F(LogFunctionExecutionStart, 1, 1)      \
+  F(LogFunctionExecutionEnd, 1, 1)
 
 #define FOR_EACH_INTRINSIC_DATE(F, I) F(DateCurrentTime, 0, 1)
 
