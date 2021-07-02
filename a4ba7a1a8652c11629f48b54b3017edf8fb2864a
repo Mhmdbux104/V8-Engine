@@ -68,6 +68,24 @@
       "parentUuid": "67600343_f5e79cd3",
       "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e6a05b7_e694b337",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-07-02T14:17:52Z",
+      "side": 1,
+      "message": "Cool, I\u0027ve updated the CL. I\u0027ve kept the logic for the main and concurrent marker the same.",
+      "parentUuid": "4cf7cd28_25804ca4",
+      "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
