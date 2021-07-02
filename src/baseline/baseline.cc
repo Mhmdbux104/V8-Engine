@@ -5,6 +5,7 @@
 #include "src/baseline/baseline.h"
 
 #include "src/handles/maybe-handles.h"
+#include "src/objects/shared-function-info-inl.h"
 
 // TODO(v8:11421): Remove #if once baseline compiler is ported to other
 // architectures.
@@ -17,7 +18,6 @@
 #include "src/heap/factory-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects/script-inl.h"
-#include "src/objects/shared-function-info-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -74,6 +74,10 @@ void EmitReturnBaseline(MacroAssembler* masm) {
 
 namespace v8 {
 namespace internal {
+
+bool CanCompileWithBaseline(Isolate* isolate, SharedFunctionInfo shared) {
+  return false;
+}
 
 MaybeHandle<Code> GenerateBaselineCode(Isolate* isolate,
                                        Handle<SharedFunctionInfo> shared) {
