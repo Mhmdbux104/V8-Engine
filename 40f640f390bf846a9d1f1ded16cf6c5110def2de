@@ -16,6 +16,40 @@
       "message": "Santiago, I\u0027d like to try this change, if it works out I\u0027ll remove the no-longer-used scheduled-effect-control phase and associated framework.  PTAL thanks.",
       "revId": "40f640f390bf846a9d1f1ded16cf6c5110def2de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95620d3a_38142126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-02T11:18:44Z",
+      "side": 1,
+      "message": "LGTM % nit, thanks!",
+      "revId": "40f640f390bf846a9d1f1ded16cf6c5110def2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15579285_be6a3e5d",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2928,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-02T11:18:44Z",
+      "side": 1,
+      "message": "nit: remove extra //",
+      "revId": "40f640f390bf846a9d1f1ded16cf6c5110def2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
