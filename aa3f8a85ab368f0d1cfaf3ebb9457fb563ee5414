@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08974f71_41dfc456",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-02T13:12:14Z",
+      "side": 1,
+      "message": "Thanks Piotr, the changes are looking good! Just one comment.",
+      "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6a7027_4ba21090",
+        "filename": "test/unittests/base/logging-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-02T13:12:14Z",
+      "side": 1,
+      "message": "I would prefer if we could FailureMessage() so that it is the bottleneck for different behaviour with official/non-official builds in the test.",
+      "revId": "aa3f8a85ab368f0d1cfaf3ebb9457fb563ee5414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
