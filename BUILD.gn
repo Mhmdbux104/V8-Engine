@@ -3469,6 +3469,7 @@ v8_header_set("v8_internal_headers") {
   ]
 
   deps = [
+    ":cppgc_base",
     ":cppgc_headers",
     ":generate_bytecode_builtins_list",
     ":run_torque",
