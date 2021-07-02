@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dfa058d_c10dd45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-02T12:19:47Z",
+      "side": 1,
+      "message": "There are plenty of embedders in google3 for instance who do not use the inspector at all. I suspect there are more outside of Google, although clearly not Node or Chromium.\n\nWhile it might be possible to fold inspector and v8 together, the nice thing about this approach is that it actually solidifies the divide between the v8 internals and inspector. Reducing the amount of coupling inside the wider v8 project is likely to lead to better code health.\n\nI think the only reason that you wouldn\u0027t do this is if you felt that debug-interface.h + the existing v8 external interfaces were insufficient for the future direction of inspector.",
+      "parentUuid": "cddf0f41_0f614f7d",
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e94edccd_c720ddc8",
         "filename": "BUILD.gn",
         "patchSetId": 8
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-02T12:01:17Z",
       "side": 1,
       "message": "What advantage does this change have? Wouldn\u0027t it be easier from embedders\u0027 perspective if they don\u0027t have to think about explicitly depending on the inspector?",
+      "range": {
+        "startLine": 5641,
+        "startChar": 4,
+        "endLine": 5641,
+        "endChar": 42
+      },
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd14927_7b0859e9",
+        "filename": "BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 5641,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-02T12:19:47Z",
+      "side": 1,
+      "message": "The advantage is that an embedder can choose not to have an inspector at all saving on binary size.",
+      "parentUuid": "e94edccd_c720ddc8",
       "range": {
         "startLine": 5641,
         "startChar": 4,
