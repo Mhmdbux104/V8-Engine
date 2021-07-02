@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d49f548_e7a31c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-02T13:12:46Z",
+      "side": 1,
+      "message": "\u003e Cleaner separation is a very good point. For google3 you would need to port this to to blaze build though.\nThat\u0027s true. I should update the BUILD.bazel file!",
+      "parentUuid": "34632dfc_ef4f5db6",
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e94edccd_c720ddc8",
         "filename": "BUILD.gn",
         "patchSetId": 8
