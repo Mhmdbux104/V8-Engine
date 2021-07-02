@@ -178,30 +178,112 @@
     got_interpreted = %IsBeingInterpreted();
     return 42 + arguments.length;
   }
+
+  var len = 2;
   function foo() {
-    let v = [];
-    v.push(42);
-    let result = fortytwo.apply(null, v);
+    let args = []
+    for (var i = 0; i < len; i++) { args.push(1); }
+    let result = fortytwo.apply(null, args);
     return result;
   }
 
   %PrepareFunctionForOptimization(fortytwo);
   %PrepareFunctionForOptimization(foo);
-  assertEquals(43, foo(1));
+  assertEquals(44, foo());
   %OptimizeFunctionOnNextCall(foo);
   assertTrue(got_interpreted);
-  assertEquals(43, foo(1));
-  assertTrue(got_interpreted);
-  assertUnoptimized(foo);
-
-  // Call again, verifies that it stays optimized, but the call is not inlined.
-  %PrepareFunctionForOptimization(foo);
-  assertEquals(43, foo(1));
-  %OptimizeFunctionOnNextCall(foo);
-  assertTrue(got_interpreted);
-  assertEquals(43, foo(1));
+  assertEquals(44, foo());
   assertTrue(got_interpreted);
   assertOptimized(foo);
+
+  len = 0;
+  assertEquals(42, foo());
+  assertFalse(got_interpreted);
+  assertOptimized(foo);
+})();
+
+// Test on speculative optimization of introduced JSCall (array_size != 0)
+(function () {
+  "use strict";
+  var got_interpreted = true;
+  var F = Math.imul;
+  function bar(x, y) {
+    got_interpreted = %IsBeingInterpreted();
+    return F(x, y);
+  }
+  function foo(x, y) {
+    return bar.apply(null, [x, y]);
+  }
+
+  // Optimize Math.imul
+  %PrepareFunctionForOptimization(bar);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(2, foo(1, 2));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(got_interpreted);
+  assertEquals(2, foo(1, 2));
+  assertFalse(got_interpreted);
+  assertOptimized(foo);
+  foo('a', 'b');
+  assertUnoptimized(foo);
+
+  // Deoptimize when target changes
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(2, foo(1, 2));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(got_interpreted);
+  assertEquals(2, foo(1, 2));
+  assertFalse(got_interpreted);
+  assertOptimized(foo);
+  F = Math.min;
+  assertEquals(1, foo(1, 2));
+  assertUnoptimized(foo);
+
+  // No deopt-loop at polymorphic callsite.
+  %PrepareFunctionForOptimization(foo);
+  %OptimizeFunctionOnNextCall(foo);
+  assertEquals(1, foo(1, 2));
+  F = Math.imul;
+  assertEquals(2, foo(1, 2));
+  assertOptimized(foo);
+  assertFalse(got_interpreted);
+})();
+
+// Test on speculative optimization of introduced JSCall (array_size == 0)
+(function () {
+  "use strict";
+  var got_interpreted = true;
+  var F = Math.imul;
+  function bar(x, y) {
+    got_interpreted = %IsBeingInterpreted();
+    return F(x, y);
+  }
+  function foo() {
+    return bar.apply(null, []);
+  }
+
+  %PrepareFunctionForOptimization(bar);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals(0, foo());
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(got_interpreted);
+  assertEquals(0, foo());
+  assertFalse(got_interpreted);
+  assertOptimized(foo);
+
+  // Deoptimize when target changes
+  F = Math.min;
+  assertEquals(NaN, foo());
+  assertUnoptimized(foo);
+  %PrepareFunctionForOptimization(foo);
+  %OptimizeFunctionOnNextCall(foo);
+  assertEquals(NaN, foo());
+
+  // No deopt-loop at polymorphic callsite
+  F = Math.imul;
+  assertEquals(0, foo());
+  assertOptimized(foo);
+  assertFalse(got_interpreted);
 })();
 
 // Test Reflect.apply().
@@ -252,23 +334,31 @@
 // Test spread call with empty array.
 (function () {
   "use strict";
-  var sum_js_got_interpreted = true;
-  function sum_js(a, b, c) {
-    sum_js_got_interpreted = %IsBeingInterpreted();
-    return a + b + c;
-  }
-  function foo(x, y, z) {
-    const args = [];
-    return sum_js(x, y, z, ...args);
+  var max_got_interpreted = true;
+  function max() {
+    max_got_interpreted = %IsBeingInterpreted();
+    return Math.max(...arguments);
   }
 
-  %PrepareFunctionForOptimization(sum_js);
+  var len = 2;
+  function foo(x, y, z) {
+    let args = [];
+    for (var i = 0; i < len; i++) { args.push(4 + i); }
+    return max(x, y, z, ...args);
+  }
+
+  %PrepareFunctionForOptimization(max);
   %PrepareFunctionForOptimization(foo);
-  assertEquals('abc', foo('a', 'b', 'c'));
+  assertEquals(5, foo(1, 2, 3));
   %OptimizeFunctionOnNextCall(foo);
-  assertTrue(sum_js_got_interpreted);
-  assertEquals('abc', foo('a', 'b', 'c'));
-  assertFalse(sum_js_got_interpreted);
+  assertTrue(max_got_interpreted);
+  assertEquals(5, foo(1, 2, 3));
+  assertTrue(max_got_interpreted);
+  assertOptimized(foo);
+
+  len = 0;
+  assertEquals(3, foo(1, 2, 3));
+  assertFalse(max_got_interpreted);
   assertOptimized(foo);
 })();
 
