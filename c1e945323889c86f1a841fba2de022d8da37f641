@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d7944f28_496ea4fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-02T07:37:36Z",
+      "side": 1,
+      "message": "Thanks Georg for the insights and changes!\n\nI just realized this difference between F.prtotype.apply and Reflect.apply. Yes, the null-or-undefined branch should only be applied to F.prototype.apply.\n\nYour changes looks good! I can add tests for the speculation at JSCall side later.",
+      "parentUuid": "338fa0b8_3da2dd6d",
+      "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "77919dfb_c67c79fa",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-01T14:09:28Z",
       "side": 1,
       "message": "This still looks very magical. It\u0027s not clear here why the insertion depends on the arity.",
+      "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5854d430_c9073841",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-02T07:37:36Z",
+      "side": 1,
+      "message": "This comes from my inappropriate change on moving null-or-undefined branching. It can avoid a failure on the first and second tests in test/mjsunit/compiler/reflect-apply.js. These lines should be removed later.",
+      "parentUuid": "77919dfb_c67c79fa",
       "revId": "c1e945323889c86f1a841fba2de022d8da37f641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
