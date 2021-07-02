@@ -16,6 +16,24 @@
       "message": "IC code lgtm once the final nits are addressed\nAnd I\u0027d suggest to land the perf-tests upfront in order to see the positive effect of this CL.",
       "revId": "9f9989fd69d0fecc063399236c24ab6cdddaad1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2822009a_8fe975b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-07-02T21:32:40Z",
+      "side": 1,
+      "message": "I\u0027ve added the perf tests to https://chromium-review.googlesource.com/c/v8/v8/+/2999030",
+      "parentUuid": "3af7d86d_6c78d85b",
+      "revId": "9f9989fd69d0fecc063399236c24ab6cdddaad1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
