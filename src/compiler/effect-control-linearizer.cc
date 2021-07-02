@@ -34,6 +34,30 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+namespace {
+
+struct FastCallOverloadsResolutionResult {
+  static FastCallOverloadsResolutionResult Invalid(Zone* zone) {
+    return FastCallOverloadsResolutionResult(-1, CTypeInfo::Type::kVoid);
+  }
+
+  FastCallOverloadsResolutionResult(int distinguishable_arg_index_,
+                                    CTypeInfo::Type element_type_)
+      : distinguishable_arg_index(distinguishable_arg_index_),
+        element_type(element_type_) {
+    // Only overload resolution of JSArray vs TypedArray supported.
+    DCHECK(distinguishable_arg_index_ < 0 ||
+           element_type_ != CTypeInfo::Type::kVoid);
+  }
+
+  bool is_valid() const { return distinguishable_arg_index >= 0; }
+
+  int distinguishable_arg_index;
+  CTypeInfo::Type element_type;
+};
+
+}  //  namespace
+
 enum class MaintainSchedule { kMaintain, kDiscard };
 enum class MaskArrayIndexEnable { kDoNotMaskArrayIndex, kMaskArrayIndex };
 
@@ -198,6 +222,11 @@ class EffectControlLinearizer {
   Node* LowerLoadMessage(Node* node);
   Node* AdaptFastCallArgument(Node* node, CTypeInfo arg_type,
                               GraphAssemblerLabel<0>* if_error);
+  std::pair<Node*, Node*> AdaptOverloadedFastCallArgument(
+      Node* node,
+      const ZoneVector<std::pair<Address, const CFunctionInfo*>>& c_functions,
+      const FastCallOverloadsResolutionResult& overloads_resolution_result,
+      GraphAssemblerLabel<0>* if_error);
   Node* PrepareFastCall(Node* target);
   Node* GenerateFastCallAndCleanup(const CallDescriptor* call_descriptor,
                                    int inputs_size, Node** inputs,
@@ -4992,6 +5021,14 @@ MachineType MachineTypeFor(CTypeInfo::Type type) {
 
 Node* EffectControlLinearizer::AdaptFastCallArgument(
     Node* node, CTypeInfo arg_type, GraphAssemblerLabel<0>* if_error) {
+  auto adapt_argument = __ MakeLabel();
+
+  // Check that the argument is not undefined.
+  __ GotoIf(ObjectIsSmi(node), &adapt_argument);
+  __ GotoIf(__ TaggedEqual(node, __ UndefinedConstant()), if_error);
+  __ Goto(&adapt_argument);
+
+  __ Bind(&adapt_argument);
   switch (arg_type.GetSequenceType()) {
     case CTypeInfo::SequenceType::kScalar: {
       switch (arg_type.GetType()) {
@@ -5039,10 +5076,182 @@ Node* EffectControlLinearizer::AdaptFastCallArgument(
 
       return stack_slot;
     }
+    case CTypeInfo::SequenceType::kIsTypedArray:
+      // TODO(mslekova): Implement typed arrays.
+      return node;
     default: {
-      UNREACHABLE();  // TODO(mslekova): Implement typed arrays.
+      UNREACHABLE();
     }
   }
+}
+
+namespace {
+
+ElementsKind GetTypedArrayElementsKind(CTypeInfo::Type type) {
+  switch (type) {
+    case CTypeInfo::Type::kInt32:
+      return INT32_ELEMENTS;
+    case CTypeInfo::Type::kUint32:
+      return UINT32_ELEMENTS;
+    case CTypeInfo::Type::kInt64:
+      return BIGINT64_ELEMENTS;
+    case CTypeInfo::Type::kUint64:
+      return BIGUINT64_ELEMENTS;
+    case CTypeInfo::Type::kFloat32:
+      return FLOAT32_ELEMENTS;
+    case CTypeInfo::Type::kFloat64:
+      return FLOAT64_ELEMENTS;
+    case CTypeInfo::Type::kVoid:
+    case CTypeInfo::Type::kBool:
+    case CTypeInfo::Type::kV8Value:
+    case CTypeInfo::Type::kApiObject:
+      UNREACHABLE();
+      break;
+  }
+}
+
+FastCallOverloadsResolutionResult ResolveFastCallOverloads(
+    Zone* zone,
+    const ZoneVector<std::pair<Address, const CFunctionInfo*>>& candidates,
+    unsigned int arg_count) {
+  DCHECK_GT(arg_count, 0);
+
+  static constexpr int kReceiver = 1;
+
+  // Only the case of the overload resolution of two functions, one with a
+  // JSArray param and the other with a typed array param is currently
+  // supported.
+  DCHECK_EQ(candidates.size(), 2);
+
+  for (unsigned int arg_index = 0; arg_index < arg_count; arg_index++) {
+    int index_of_func_with_js_array_arg = -1;
+    int index_of_func_with_typed_array_arg = -1;
+    CTypeInfo::Type element_type = CTypeInfo::Type::kVoid;
+
+    for (size_t i = 0; i < candidates.size(); i++) {
+      const CTypeInfo& type_info =
+          candidates[i].second->ArgumentInfo(arg_index + kReceiver);
+      CTypeInfo::SequenceType sequence_type = type_info.GetSequenceType();
+
+      if (sequence_type == CTypeInfo::SequenceType::kIsSequence) {
+        DCHECK_LT(index_of_func_with_js_array_arg, 0);
+        index_of_func_with_js_array_arg = static_cast<int>(i);
+      } else if (sequence_type == CTypeInfo::SequenceType::kIsTypedArray) {
+        DCHECK_LT(index_of_func_with_typed_array_arg, 0);
+        index_of_func_with_typed_array_arg = static_cast<int>(i);
+        element_type = type_info.GetType();
+      } else {
+        DCHECK(index_of_func_with_js_array_arg < 0 &&
+               index_of_func_with_typed_array_arg < 0);
+      }
+    }
+
+    if (index_of_func_with_js_array_arg >= 0 &&
+        index_of_func_with_typed_array_arg >= 0) {
+      return {static_cast<int>(arg_index), element_type};
+    }
+  }
+
+  // No overload found with a JSArray and a typed array as i-th argument.
+  return FastCallOverloadsResolutionResult::Invalid(zone);
+}
+
+}  // namespace
+
+std::pair<Node*, Node*>
+EffectControlLinearizer::AdaptOverloadedFastCallArgument(
+    Node* node,
+    const ZoneVector<std::pair<Address, const CFunctionInfo*>>& c_functions,
+    const FastCallOverloadsResolutionResult& overloads_resolution_result,
+    GraphAssemblerLabel<0>* if_error) {
+  static constexpr int kReceiver = 1;
+
+  auto merge = __ MakeLabel(MachineRepresentation::kTagged,
+                            MachineRepresentation::kTagged);
+
+  for (size_t func_index = 0; func_index < c_functions.size(); func_index++) {
+    const CFunctionInfo* c_signature = c_functions[func_index].second;
+    CTypeInfo arg_type = c_signature->ArgumentInfo(
+        overloads_resolution_result.distinguishable_arg_index + kReceiver);
+
+    auto next = __ MakeLabel();
+
+    // Check that the argument is not undefined.
+    __ GotoIf(__ TaggedEqual(node, __ UndefinedConstant()), if_error);
+
+    // Check that the value is a HeapObject.
+    Node* value_is_smi = ObjectIsSmi(node);
+    __ GotoIf(value_is_smi, if_error);
+
+    switch (arg_type.GetSequenceType()) {
+      case CTypeInfo::SequenceType::kIsSequence: {
+        CHECK_EQ(arg_type.GetType(), CTypeInfo::Type::kVoid);
+
+        int kAlign = alignof(uintptr_t);
+        int kSize = sizeof(uintptr_t);
+        Node* stack_slot = __ StackSlot(kSize, kAlign);
+
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 stack_slot, 0, node);
+
+        // Check that the value is a JSArray.
+        Node* value_map = __ LoadField(AccessBuilder::ForMap(), node);
+        Node* value_instance_type =
+            __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+        Node* value_is_js_array = __ Word32Equal(
+            value_instance_type, __ Int32Constant(JS_ARRAY_TYPE));
+        __ GotoIfNot(value_is_js_array, &next);
+
+        Node* target_address = __ ExternalConstant(
+            ExternalReference::Create(c_functions[func_index].first));
+        __ Goto(&merge, target_address, stack_slot);
+        break;
+      }
+
+      case CTypeInfo::SequenceType::kIsTypedArray: {
+        int kAlign = alignof(uintptr_t);
+        int kSize = sizeof(uintptr_t);
+        Node* stack_slot = __ StackSlot(kSize, kAlign);
+
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 stack_slot, 0, node);
+
+        // Check that the value is a TypedArray with a type that matches the
+        // type declared in the c-function.
+        ElementsKind typed_array_elements_kind =
+            GetTypedArrayElementsKind(overloads_resolution_result.element_type);
+
+        Node* value_map = __ LoadField(AccessBuilder::ForMap(), node);
+        Node* value_bit_field2 =
+            __ LoadField(AccessBuilder::ForMapBitField2(), value_map);
+        Node* value_elements_kind = __ WordShr(
+            __ WordAnd(value_bit_field2,
+                       __ Int32Constant(Map::Bits2::ElementsKindBits::kMask)),
+            __ Int32Constant(Map::Bits2::ElementsKindBits::kShift));
+        Node* is_same_kind = __ Word32Equal(
+            value_elements_kind,
+            __ Int32Constant(GetPackedElementsKind(typed_array_elements_kind)));
+        __ GotoIfNot(is_same_kind, &next);
+
+        Node* target_address = __ ExternalConstant(
+            ExternalReference::Create(c_functions[func_index].first));
+        __ Goto(&merge, target_address, stack_slot);
+        break;
+      }
+
+      default: {
+        UNREACHABLE();
+      }
+    }
+
+    __ Bind(&next);
+  }
+  __ Goto(if_error);
+
+  __ Bind(&merge);
+  return {merge.PhiAt(0), merge.PhiAt(1)};
 }
 
 Node* EffectControlLinearizer::PrepareFastCall(Node* target) {
@@ -5108,7 +5317,12 @@ Node* EffectControlLinearizer::GenerateFastCallAndCleanup(
 Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   FastApiCallNode n(node);
   FastApiCallParameters const& params = n.Parameters();
-  const CFunctionInfo* c_signature = params.signature();
+
+  static constexpr int kReceiver = 1;
+
+  const ZoneVector<std::pair<Address, const CFunctionInfo*>>& c_functions =
+      params.functions();
+  const CFunctionInfo* c_signature = params.functions()[0].second;
   const int c_arg_count = c_signature->ArgumentCount();
   CallDescriptor* js_call_descriptor = params.descriptor();
   int js_arg_count = static_cast<int>(js_call_descriptor->ParameterCount());
@@ -5154,27 +5368,78 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   CallDescriptor* call_descriptor =
       Linkage::GetSimplifiedCDescriptor(graph()->zone(), builder.Build());
 
-  call_descriptor->SetCFunctionInfo(c_signature);
-
-  Node* target_address = PrepareFastCall(n.target());
-
-  Node** const inputs = graph()->zone()->NewArray<Node*>(
-      c_arg_count + n.FastCallExtraInputCount());
-  inputs[0] = n.target();
-
   // Hint to fast path.
   auto if_success = __ MakeLabel();
   auto if_error = __ MakeDeferredLabel();
 
-  for (int i = FastApiCallNode::kFastTargetInputCount;
-       i < c_arg_count + FastApiCallNode::kFastTargetInputCount; ++i) {
-    Node* value = NodeProperties::GetValueInput(node, i);
-    CTypeInfo type = c_signature->ArgumentInfo(i - 1);
-    inputs[i] = AdaptFastCallArgument(value, type, &if_error);
+  // Overload resolution
+
+  bool generate_fast_call = false;
+  int distinguishable_arg_index = INT_MIN;
+  FastCallOverloadsResolutionResult overloads_resolution_result =
+      FastCallOverloadsResolutionResult::Invalid(graph()->zone());
+
+  if (c_functions.size() == 1) {
+    generate_fast_call = true;
+  } else if (c_functions.size() == 2) {
+    overloads_resolution_result =
+        ResolveFastCallOverloads(graph()->zone(), c_functions, c_arg_count);
+    distinguishable_arg_index =
+        overloads_resolution_result.distinguishable_arg_index;
+    generate_fast_call = overloads_resolution_result.is_valid();
   }
 
+  if (!generate_fast_call) {
+    // Only generate the slow call (Can this happen?)
+    Node** const slow_inputs = graph()->zone()->NewArray<Node*>(
+        n.SlowCallArgumentCount() +
+        FastApiCallNode::kEffectAndControlInputCount);
+
+    int fast_call_params = c_arg_count;
+    CHECK_EQ(value_input_count - fast_call_params, n.SlowCallArgumentCount());
+    int index = 0;
+    for (; index < n.SlowCallArgumentCount(); ++index) {
+      slow_inputs[index] = n.SlowCallArgument(index);
+    }
+
+    slow_inputs[index] = __ effect();
+    slow_inputs[index + 1] = __ control();
+    Node* slow_call_result = __ Call(
+        params.descriptor(),
+        index + FastApiCallNode::kEffectAndControlInputCount, slow_inputs);
+    return slow_call_result;
+  }
+
+  // Generate fast call.
+
+  Node** const inputs = graph()->zone()->NewArray<Node*>(
+      c_arg_count + n.FastCallExtraInputCount() + 1);
+
+  // If there are multiple overloads the target address will be a Phi node
+  // created by AdaptOverloadedFastCallArgument.
+  inputs[0] =
+      (c_functions.size() == 1)
+          ? __ ExternalConstant(ExternalReference::Create(c_functions[0].first))
+          : nullptr;
+
+  for (int i = 0; i < c_arg_count; ++i) {
+    Node* value = NodeProperties::GetValueInput(node, i);
+
+    if (i == distinguishable_arg_index + kReceiver) {
+      std::pair<Node*, Node*> pair = AdaptOverloadedFastCallArgument(
+          value, c_functions, overloads_resolution_result, &if_error);
+      inputs[0] = pair.first;
+      inputs[i + 1] = pair.second;
+    } else {
+      CTypeInfo type = c_signature->ArgumentInfo(i);
+      inputs[i + 1] = AdaptFastCallArgument(value, type, &if_error);
+    }
+  }
+  DCHECK_NOT_NULL(inputs[0]);
+  Node* target_address = PrepareFastCall(inputs[0]);
+
   Node* c_call_result = GenerateFastCallAndCleanup(
-      call_descriptor, c_arg_count + n.FastCallExtraInputCount(), inputs,
+      call_descriptor, c_arg_count + n.FastCallExtraInputCount() + 1, inputs,
       target_address, c_signature, c_arg_count, stack_slot);
 
   Node* fast_call_result;
@@ -5231,7 +5496,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
         n.SlowCallArgumentCount() +
         FastApiCallNode::kEffectAndControlInputCount);
 
-    int fast_call_params = c_arg_count + FastApiCallNode::kFastTargetInputCount;
+    int fast_call_params = c_arg_count /*+ 1*/;
     CHECK_EQ(value_input_count - fast_call_params, n.SlowCallArgumentCount());
     int index = 0;
     for (; index < n.SlowCallArgumentCount(); ++index) {
