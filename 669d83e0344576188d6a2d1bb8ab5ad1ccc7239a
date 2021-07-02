@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34632dfc_ef4f5db6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-02T13:10:40Z",
+      "side": 1,
+      "message": "Cleaner separation is a very good point. For google3 you would need to port this to to blaze build though.\n\nFor the record, an alternative to binary size reduction is to fold inspector into V8 and use ifdefs to remove the inspector based on build flags. But the downside is that you would need to test that build config to make sure it doesn\u0027t break.",
+      "parentUuid": "8dfa058d_c10dd45a",
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e94edccd_c720ddc8",
         "filename": "BUILD.gn",
         "patchSetId": 8
