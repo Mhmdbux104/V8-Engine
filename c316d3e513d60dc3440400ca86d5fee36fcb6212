@@ -117,6 +117,30 @@
       },
       "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4b6b3c_f6bc901e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-07-02T06:29:36Z",
+      "side": 1,
+      "message": "#58 makes this a builder in CI, this builder uses v8_builder and lib.star#213 makes it default to not closing the tree. Builders constructed with the multibranch routines will close the tree in CI, yes, but the exceptions do not (this might even be unintended and a bug; what do you think @machenbach?). Tree closer builders get a tree closer notifier but in CI a builder that does not close the tree does not notify either (see notify.star for all notifiers).",
+      "parentUuid": "53732db4_dd93bdb2",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
