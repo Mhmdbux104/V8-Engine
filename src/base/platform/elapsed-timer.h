@@ -14,7 +14,9 @@ namespace base {
 class ElapsedTimer final {
  public:
 #ifdef DEBUG
-  ElapsedTimer() : started_(false) {}
+  ElapsedTimer() : start_ticks_(), started_(false) {}
+#else
+  ElapsedTimer() : start_ticks_() {}
 #endif
 
   // Starts this timer. Once started a timer can be checked with
@@ -22,6 +24,7 @@ class ElapsedTimer final {
   // This method must not be called on an already started timer.
   void Start() {
     DCHECK(!IsStarted());
+    DCHECK(!is_paused_);
     start_ticks_ = Now();
 #ifdef DEBUG
     started_ = true;
@@ -33,6 +36,7 @@ class ElapsedTimer final {
   // started before.
   void Stop() {
     DCHECK(IsStarted());
+    DCHECK(!is_paused_);
     start_ticks_ = TimeTicks();
 #ifdef DEBUG
     started_ = false;
@@ -54,12 +58,31 @@ class ElapsedTimer final {
   // on a previously started timer.
   TimeDelta Restart() {
     DCHECK(IsStarted());
+    DCHECK(!is_paused_);
     TimeTicks ticks = Now();
     TimeDelta elapsed = ticks - start_ticks_;
     DCHECK_GE(elapsed.InMicroseconds(), 0);
     start_ticks_ = ticks;
     DCHECK(IsStarted());
     return elapsed;
+  }
+
+  void Pause() {
+    DCHECK(IsStarted());
+    DCHECK(!is_paused_);
+#ifdef DEBUG
+    is_paused_ = true;
+#endif
+    paused_elapsed_ = Elapsed();
+  }
+
+  void Resume() {
+    DCHECK(IsStarted());
+    DCHECK(is_paused_);
+    start_ticks_ = Now() - paused_elapsed_;
+#ifdef DEBUG
+    is_paused_ = false;
+#endif
   }
 
   // Returns the time elapsed since the previous start. This method may only
@@ -85,10 +108,13 @@ class ElapsedTimer final {
     DCHECK(!now.IsNull());
     return now;
   }
-
-  TimeTicks start_ticks_;
+  union {
+    TimeTicks start_ticks_;
+    TimeDelta paused_elapsed_;
+  };
 #ifdef DEBUG
   bool started_;
+  bool is_paused_ = false;
 #endif
 };
 
