@@ -28620,7 +28620,7 @@ TEST(FastApiCalls) {
 
   // Corner cases - bool
   CallAndCheck<bool>(false, Behavior::kNoException,
-                     ApiCheckerResult::kFastCalled, v8::Undefined(isolate));
+                     ApiCheckerResult::kSlowCalled, v8::Undefined(isolate));
   CallAndCheck<bool>(false, Behavior::kNoException,
                      ApiCheckerResult::kFastCalled, v8::Null(isolate));
   CallAndCheck<bool>(false, Behavior::kNoException,
