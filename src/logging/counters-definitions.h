@@ -100,7 +100,7 @@ namespace internal {
   /* The maximum of 100M backtracks takes roughly 2 seconds on my machine. */  \
   HR(regexp_backtracks, V8.RegExpBacktracks, 1, 100000000, 50)
 
-#define HISTOGRAM_TIMER_LIST(HT)                                               \
+#define NESTED_TIMED_HISTOGRAM_LIST(HT)                                        \
   /* Timer histograms, not thread safe: HT(name, caption, max, unit) */        \
   /* Garbage collection timers. */                                             \
   HT(gc_idle_notification, V8.GCIdleNotification, 10000, MILLISECOND)          \
