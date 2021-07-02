@@ -123,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83aec488_6dcbe6ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-02T11:38:00Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s what I\u0027m thinking. The class scope itself should result in the same; and we shouldn\u0027t need to descent into actual method bodies I\u0027m guessing; although we might need to shift the context indices if we avoid allocating unnecessary variables; but we could re-apply whether variables should be context allocated by looking at the preexisting ScopeInfo if that\u0027s an issue.",
+      "parentUuid": "3652ef21_1db98035",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
