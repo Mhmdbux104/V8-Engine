@@ -227,6 +227,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "852f1139_e6a6fb66",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1162379
+      },
+      "writtenOn": "2021-07-02T20:48:32Z",
+      "side": 1,
+      "message": "StoreNamedOwnProperty + StoreOwnIC is used for object literal properties following object spreads as well, in which case there is also no guarantee that the field already exists --- I don\u0027t think a DCHECK makes sense here.\n\nWhat I can do is have a DCHECK specific to private names + StoreOwnIC, however I am not confident that we can guarantee that the property exists when a monomorphic or polymorphic handler sees an unknown map.",
+      "parentUuid": "72894152_ec72428b",
+      "revId": "b86d137585a74fda402c49c40a5c063d25559186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c47f798_c244810a",
         "filename": "src/objects/feedback-vector.h",
         "patchSetId": 17
