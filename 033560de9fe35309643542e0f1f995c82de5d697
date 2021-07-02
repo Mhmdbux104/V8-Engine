@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4c4ed7_80283180",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-02T09:42:56Z",
+      "side": 1,
+      "message": "I wouldn\u0027t actually expect a lot of patching to be required post-parsing? Can\u0027t we simply reparse the class literal in its outer context and let the parser recreate all the inner scopes? The resulting scope should look exactly the same as for the initial parse; and all resolution should match the initial (nolazy) resolution. That should result in the equivalent bytecode accessing the same context slots. This sounds kinda similar to how we reparse to get source positions.",
+      "parentUuid": "6027e203_b729a922",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
