@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd16643e_325dc3ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-02T08:31:26Z",
+      "side": 1,
+      "message": "I think this is non-controversial and should:\na) allow changing inspector code without forcing rebuilds of nearly everything\nb) allow shipping v8 without inspector\n",
+      "revId": "e049a86a7610e2827bb83a423bef60f4e5aa3d27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
