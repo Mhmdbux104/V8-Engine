@@ -85,6 +85,17 @@ std::string SanitizeRegexp(std::string msg) {
   return msg;
 }
 
+std::string FailureMessage(std::string msg) {
+#if !defined(DEBUG) && defined(OFFICIAL_BUILD)
+  // Official release builds strip all fatal messages for saving binary size,
+  // see src/base/logging.h.
+  USE(SanitizeRegexp);
+  return "";
+#else
+  return SanitizeRegexp(msg);
+#endif
+}
+
 std::string FailureMessage(const char* msg, const char* lhs, const char* rhs) {
 #ifdef DEBUG
   return SanitizeRegexp(
@@ -93,7 +104,7 @@ std::string FailureMessage(const char* msg, const char* lhs, const char* rhs) {
   // Official release builds strip all fatal messages for saving binary size,
   // see src/base/logging.h.
   USE(SanitizeRegexp);
-  return "ignored";
+  return "";
 #else
   return SanitizeRegexp(msg);
 #endif
@@ -273,7 +284,8 @@ TEST(LoggingDeathTest, OutputLongValues) {
 }
 
 TEST(LoggingDeathTest, FatalKills) {
-  ASSERT_DEATH_IF_SUPPORTED(FATAL("Dread pirate"), "Dread pirate");
+  ASSERT_DEATH_IF_SUPPORTED(FATAL("Dread pirate"),
+                            FailureMessage("Dread pirate"));
 }
 
 TEST(LoggingDeathTest, DcheckIsOnlyFatalInDebug) {
