@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3652ef21_1db98035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-02T10:17:01Z",
+      "side": 1,
+      "message": "Does that mean we could create a new ClassScope (not just the inner ones), instead of using the deserialized ClassScope? I think that should work, though not 100% sure if preparsing the non-field initializers here would result in any inconsistencies yet, I\u0027ll give it a try.",
+      "parentUuid": "bc4c4ed7_80283180",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
