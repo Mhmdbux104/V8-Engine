@@ -16,6 +16,23 @@
       "message": "Santiago, PTAL at this fix.",
       "revId": "04a5943e6852674a97698f560292eacde898e3bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1eeaa8_daa8e479",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-02T16:05:31Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "04a5943e6852674a97698f560292eacde898e3bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
