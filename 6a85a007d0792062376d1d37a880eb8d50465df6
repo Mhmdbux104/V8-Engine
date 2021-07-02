@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94c4ac8_3a9376e4",
+        "filename": "src/compiler/js-type-hint-lowering.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1310441
+      },
+      "writtenOn": "2021-07-02T15:49:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105a9311_24901f91",
+      "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab392584_0fd8912c",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-02T14:08:15Z",
       "side": 1,
       "message": "What is TrySmiPow? Something that you are planning to add?",
+      "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2782952f_a76d7c5f",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1310441
+      },
+      "writtenOn": "2021-07-02T15:49:22Z",
+      "side": 1,
+      "message": "I was thinking to have Smi**Smi-\u003eSmi similar to SmiMul but might not worth it.",
+      "parentUuid": "ab392584_0fd8912c",
       "revId": "6a85a007d0792062376d1d37a880eb8d50465df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
