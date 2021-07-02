@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddf0f41_0f614f7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-02T11:56:07Z",
+      "side": 1,
+      "message": "I\u0027m not sure the direction makes sense to me.\n\nI can\u0027t imagine a scenario where you would/could build V8 without inspector. In fact, I\u0027d rather argue that we should fold the inspector into V8 and avoid cyclic dependencies this way. Would this be a viable alternative?",
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
