@@ -33,6 +33,24 @@
       "message": "Some random Q: What speaks agianst std:shared_ptr in this case?",
       "revId": "34c4fa56f5b0ed99e769383d2c1176dc62caaa8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7658cbc2_f972f00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-07-02T20:15:13Z",
+      "side": 1,
+      "message": "It\u0027s primarily so that we can avoid storing a pointer to a StringsStorage with each code entry to free the associated name/resource_name strings, in case the shared_ptr was freed in another context.\n\nWe\u0027d have to either do that or manage the lifetime of strings independently (i.e. having retainers free strings before freeing the CodeEntry), which can also be error prone.",
+      "parentUuid": "b9d11868_b5bf1d32",
+      "revId": "34c4fa56f5b0ed99e769383d2c1176dc62caaa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
