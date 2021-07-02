@@ -294,7 +294,8 @@ class AccessInfoFactory final {
   PropertyAccessInfo LookupSpecialFieldAccessor(Handle<Map> map,
                                                 Handle<Name> name) const;
   PropertyAccessInfo LookupTransition(Handle<Map> map, Handle<Name> name,
-                                      MaybeHandle<JSObject> holder) const;
+                                      MaybeHandle<JSObject> holder,
+                                      PropertyAttributes attrs) const;
   PropertyAccessInfo ComputeDataFieldAccessInfo(Handle<Map> receiver_map,
                                                 Handle<Map> map,
                                                 MaybeHandle<JSObject> holder,
