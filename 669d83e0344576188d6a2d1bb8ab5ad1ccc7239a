@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efb9c7ce_50bafc2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-02T13:36:56Z",
+      "side": 1,
+      "message": "Bazel done as much as it can be.\n\nIt\u0027s in an early stage so far and doesn\u0027t support shared libraries by the looks of things.",
+      "parentUuid": "2d49f548_e7a31c00",
+      "revId": "669d83e0344576188d6a2d1bb8ab5ad1ccc7239a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e94edccd_c720ddc8",
