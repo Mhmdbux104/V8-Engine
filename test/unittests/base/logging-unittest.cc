@@ -93,7 +93,7 @@ std::string FailureMessage(const char* msg, const char* lhs, const char* rhs) {
   // Official release builds strip all fatal messages for saving binary size,
   // see src/base/logging.h.
   USE(SanitizeRegexp);
-  return "ignored";
+  return "";
 #else
   return SanitizeRegexp(msg);
 #endif
@@ -273,7 +273,11 @@ TEST(LoggingDeathTest, OutputLongValues) {
 }
 
 TEST(LoggingDeathTest, FatalKills) {
+#ifndef OFFICIAL_BUILD
   ASSERT_DEATH_IF_SUPPORTED(FATAL("Dread pirate"), "Dread pirate");
+#else
+  ASSERT_DEATH_IF_SUPPORTED(FATAL("Dread pirate"), "");
+#endif
 }
 
 TEST(LoggingDeathTest, DcheckIsOnlyFatalInDebug) {
