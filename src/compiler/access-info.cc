@@ -77,6 +77,8 @@ std::ostream& operator<<(std::ostream& os, AccessMode access_mode) {
       return os << "StoreInLiteral";
     case AccessMode::kHas:
       return os << "Has";
+    case AccessMode::kDefine:
+      return os << "Define";
   }
   UNREACHABLE();
 }
@@ -296,7 +298,8 @@ bool PropertyAccessInfo::Merge(PropertyAccessInfo const* that,
             break;
           }
           case AccessMode::kStore:
-          case AccessMode::kStoreInLiteral: {
+          case AccessMode::kStoreInLiteral:
+          case AccessMode::kDefine: {
             // For stores, the field map and field representation information
             // must match exactly, otherwise we cannot merge the stores. We
             // also need to make sure that in case of transitioning stores,
@@ -760,7 +763,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
           // prototype. According to ES6 section 9.1.9 [[Set]], we need to
           // create a new data property on the receiver. We can still optimize
           // if such a transition already exists.
-          return LookupTransition(receiver_map, name, holder);
+          return LookupTransition(receiver_map, name, holder, NONE);
         }
       }
       if (map->is_dictionary_map()) {
@@ -833,9 +836,17 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
       }
     }
 
-    // Don't search on the prototype when storing in literals.
-    if (access_mode == AccessMode::kStoreInLiteral) {
-      return LookupTransition(receiver_map, name, holder);
+    // Don't search on the prototype when storing in literals, or performing a
+    // Define operation
+    if (access_mode == AccessMode::kStoreInLiteral ||
+        access_mode == AccessMode::kDefine) {
+      PropertyAttributes attrs = NONE;
+      if (name->IsPrivate()) {
+        // When PrivateNames are added to an object, they are by definition
+        // non-enumerable.
+        attrs = DONT_ENUM;
+      }
+      return LookupTransition(receiver_map, name, holder, attrs);
     }
 
     // Don't lookup private symbols on the prototype chain.
@@ -890,7 +901,7 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
         // to transition to a new data property.
         // Implemented according to ES6 section 9.1.9 [[Set]] (P, V, Receiver)
         if (access_mode == AccessMode::kStore) {
-          return LookupTransition(receiver_map, name, holder);
+          return LookupTransition(receiver_map, name, holder, NONE);
         }
         // The property was not found (access returns undefined or throws
         // depending on the language mode of the load operation.
@@ -1076,11 +1087,12 @@ PropertyAccessInfo AccessInfoFactory::LookupSpecialFieldAccessor(
 }
 
 PropertyAccessInfo AccessInfoFactory::LookupTransition(
-    Handle<Map> map, Handle<Name> name, MaybeHandle<JSObject> holder) const {
-  // Check if the {map} has a data transition with the given {name}.
+    Handle<Map> map, Handle<Name> name, MaybeHandle<JSObject> holder,
+    PropertyAttributes attrs) const {
+  // Check if the {map} has a data transition with the given {name} and {attrs}.
   Map transition =
       TransitionsAccessor(isolate(), map, broker()->is_concurrent_inlining())
-          .SearchTransition(*name, kData, NONE);
+          .SearchTransition(*name, kData, attrs);
   if (transition.is_null()) {
     return Invalid();
   }

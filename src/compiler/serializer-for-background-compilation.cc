@@ -217,6 +217,7 @@ namespace compiler {
   V(StaGlobal)                        \
   V(StaInArrayLiteral)                \
   V(StaKeyedProperty)                 \
+  V(StaKeyedPropertyAsDefine)         \
   V(StaLookupSlot)                    \
   V(StaModuleVariable)                \
   V(StaNamedOwnProperty)              \
@@ -3087,6 +3088,7 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       break;
     case AccessMode::kStore:
     case AccessMode::kStoreInLiteral:
+    case AccessMode::kDefine:
       // For MapInference (StoreField case).
       if (access_info.IsDataField() || access_info.IsFastDataConstant()) {
         Handle<Map> transition_map;
@@ -3291,6 +3293,7 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
           map.SerializePrototype();
           break;
         case AccessMode::kStore:
+        case AccessMode::kDefine:
           map.SerializeForElementStore();
           break;
         case AccessMode::kStoreInLiteral:
@@ -3509,6 +3512,14 @@ void SerializerForBackgroundCompilation::VisitStaKeyedProperty(
   Hints const& key = register_hints(iterator->GetRegisterOperand(1));
   FeedbackSlot slot = iterator->GetSlotOperand(2);
   ProcessKeyedPropertyAccess(receiver, key, slot, AccessMode::kStore, true);
+}
+
+void SerializerForBackgroundCompilation::VisitStaKeyedPropertyAsDefine(
+    BytecodeArrayIterator* iterator) {
+  Hints* receiver = &register_hints(iterator->GetRegisterOperand(0));
+  Hints const& key = register_hints(iterator->GetRegisterOperand(1));
+  FeedbackSlot slot = iterator->GetSlotOperand(2);
+  ProcessKeyedPropertyAccess(receiver, key, slot, AccessMode::kDefine, true);
 }
 
 void SerializerForBackgroundCompilation::VisitStaInArrayLiteral(
