@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ce6db7_33aa8f33",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5341,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:56:43Z",
+      "side": 1,
+      "message": "Why do we use a StackSlot here?",
+      "range": {
+        "startLine": 5341,
+        "startChar": 3,
+        "endLine": 5341,
+        "endChar": 45
+      },
+      "revId": "1d95e85ca1062ca67b0406fa25f401aee14a30da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
