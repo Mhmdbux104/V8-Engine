@@ -110,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe07327_a33fae1e",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa2874a_f71c1e81",
+      "range": {
+        "startLine": 906,
+        "startChar": 19,
+        "endLine": 906,
+        "endChar": 31
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af0454f_327d02c9",
@@ -123,6 +147,24 @@
       "writtenOn": "2021-06-30T14:51:33Z",
       "side": 1,
       "message": "Nit: This would be come a bit nicer with base::InRange.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c753919_eb6c6214",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 926,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af0454f_327d02c9",
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +192,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac13059e_01037882",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c25f3f8_cbecfd83",
+      "range": {
+        "startLine": 941,
+        "startChar": 26,
+        "endLine": 941,
+        "endChar": 31
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59783fc6_6fee232a",
@@ -163,6 +229,30 @@
       "writtenOn": "2021-06-30T14:51:33Z",
       "side": 1,
       "message": "Simply UndefinedConstant().",
+      "range": {
+        "startLine": 1002,
+        "startChar": 10,
+        "endLine": 1002,
+        "endChar": 70
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41b1cb7_ae675d9f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1002,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59783fc6_6fee232a",
       "range": {
         "startLine": 1002,
         "startChar": 10,
@@ -203,6 +293,24 @@
       "writtenOn": "2021-06-30T14:51:33Z",
       "side": 1,
       "message": "Given the DCHECK, the conditional is redundant.",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d2c127_60b15abc",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d00aa6b_ad8bcf12",
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +454,24 @@
       "side": 1,
       "message": "Ok! Working on this.\n\nBut I also was thinking to have a single FastApiCall that represents all the overloads and that stores an array of CFunctionInfo in its params; probably I was not very clear. 😊\nI was not sure how to deal with the multiple Target address nodes, and I like the idea of just removing the address input from FastApiCall and creating it in ECL.",
       "parentUuid": "e0233f0a_d76b8f8a",
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0ea143_98a7c2f8",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4051,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-02T08:26:25Z",
+      "side": 1,
+      "message": "Almost done, still work in progress.\nThe logic for runtime overload resolution is now in EffectControlLinearizer but there is still something to fix.",
+      "parentUuid": "25ac518e_045ab3a0",
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
