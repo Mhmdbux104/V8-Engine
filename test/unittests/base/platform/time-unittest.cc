@@ -377,6 +377,54 @@ TEST(TimeTicks, IsMonotonic) {
   }
 }
 
+TEST(ElapsedTimer, StartStop) {
+  TimeDelta sleep_time = TimeDelta::FromMilliseconds(10);
+  TimeDelta wait_time = TimeDelta::FromMilliseconds(100);
+  TimeDelta noise = TimeDelta::FromMilliseconds(100);
+  ElapsedTimer waiter;
+  ElapsedTimer timer;
+  DCHECK(!timer.IsStarted());
+
+  timer.Start();
+  DCHECK(timer.IsStarted());
+
+  waiter.Start();
+  while (!waiter.HasExpired(wait_time)) {
+    base::OS::Sleep(sleep_time);
+  }
+  TimeDelta delta = timer.Elapsed();
+  DCHECK(timer.IsStarted());
+  EXPECT_GE(delta, wait_time);
+  EXPECT_LT(delta, wait_time + noise);
+
+  timer.Pause();
+  DCHECK(timer.IsStarted());
+
+  waiter.Restart();
+  while (!waiter.HasExpired(wait_time)) {
+    base::OS::Sleep(sleep_time);
+  }
+  timer.Resume();
+  DCHECK(timer.IsStarted());
+  delta = timer.Elapsed();
+  timer.Pause();
+  DCHECK(timer.IsStarted());
+  EXPECT_GE(delta, wait_time);
+  EXPECT_LT(delta, wait_time + noise);
+
+  waiter.Restart();
+  while (!waiter.HasExpired(wait_time)) {
+    base::OS::Sleep(sleep_time);
+  }
+  timer.Resume();
+  DCHECK(timer.IsStarted());
+  delta = timer.Elapsed();
+  EXPECT_GE(delta, wait_time);
+  EXPECT_LT(delta, wait_time + noise);
+
+  timer.Stop();
+  DCHECK(!timer.IsStarted());
+}
 
 #if V8_OS_ANDROID
 #define MAYBE_ThreadNow DISABLED_ThreadNow
