@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df776520_2c900cc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1450442
+      },
+      "writtenOn": "2021-07-04T16:48:18Z",
+      "side": 1,
+      "message": "PTAL\n\nSee https://chromium-review.googlesource.com/c/chromium/src/+/3002072 for the second half of this fix.",
+      "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
