@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "190fe9a9_1785eadf",
+        "filename": "src/compiler/simplified-operator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1977,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 0,
+      "message": "nit: this is still a valid check I think.",
+      "range": {
+        "startLine": 1977,
+        "startChar": 2,
+        "endLine": 1977,
+        "endChar": 16
+      },
+      "revId": "9809bb7c9a04cb92c60401e05d3477f388fe3f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

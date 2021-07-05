@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f31793a_e6b0986d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Still LGTM, mostly nits. Thanks a lot!",
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "123dab8a_722ed486",
@@ -26,6 +43,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b22e047e_de3eeeb2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5017,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Float64 should be a Number, which is tagged (unless it\u0027s a Smi). Not sure about this, @Georg?",
+      "parentUuid": "123dab8a_722ed486",
+      "range": {
+        "startLine": 5014,
+        "startChar": 0,
+        "endLine": 5017,
+        "endChar": 29
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97b5042_4b5d6bc6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5236,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Oh wow, you implemented half of the TypedArray work (which I was supposed to implement), thanks! Do you mind if, after you\u0027ve landed this CL, I refactor it slightly to look similar to what is done in https://chromium-review.googlesource.com/c/v8/v8/+/2999094?",
+      "range": {
+        "startLine": 5236,
+        "startChar": 12,
+        "endLine": 5236,
+        "endChar": 37
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "233bb3de_fab07390",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 10
@@ -42,6 +106,122 @@
         "startChar": 2,
         "endLine": 5428,
         "endChar": 3
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b8a2f6_4bbb1cec",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Looks like it can, if (!overloads_resolution_result.is_valid).",
+      "parentUuid": "233bb3de_fab07390",
+      "range": {
+        "startLine": 5425,
+        "startChar": 2,
+        "endLine": 5428,
+        "endChar": 3
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a727d67a_857a5665",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5433,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "nit: please add a constant for this.",
+      "range": {
+        "startLine": 5433,
+        "startChar": 50,
+        "endLine": 5433,
+        "endChar": 51
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8df343_5a130674",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5437,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Why is this assignment not included in the else block of the loop below?",
+      "range": {
+        "startLine": 5437,
+        "startChar": 2,
+        "endLine": 5437,
+        "endChar": 11
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529c5100_c991e845",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5448,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "Not sure I read the algorithm correctly, but shouldn\u0027t this be inputs[i]? I might be wrong though, so please add a comment where you describe the inputs of the fast call node with ascii art (for inspiration - https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/js-call-reducer.cc;l\u003d947?q\u003djs-call-redu\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F)",
+      "range": {
+        "startLine": 5448,
+        "startChar": 13,
+        "endLine": 5448,
+        "endChar": 14
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d43c84_4b406697",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:49:17Z",
+      "side": 1,
+      "message": "nit: should we have a typedef for the vector or for the pair contained in the vector? It feels like the code would be slightly more concise and readable.",
+      "range": {
+        "startLine": 892,
+        "startChar": 6,
+        "endLine": 892,
+        "endChar": 64
       },
       "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
