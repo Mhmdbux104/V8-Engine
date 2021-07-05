@@ -16,6 +16,92 @@
       "message": "Just putting this up for review to land prior to https://chromium-review.googlesource.com/c/v8/v8/+/2795831",
       "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eff3040_1cf1e2fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-05T09:44:27Z",
+      "side": 1,
+      "message": "lgtm w/ comments below",
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d0f88b_569b2e96",
+        "filename": "test/js-perf-test/ClassFields.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-05T09:44:27Z",
+      "side": 1,
+      "message": "Do you need opt and no-opt versions of the test? (See compare-super-and-normal-property-access.js and SuperIC.json for how to do it such that only the target function is optimized / not optimized).",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2e7df98_20e463d1",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-05T09:44:27Z",
+      "side": 1,
+      "message": "Would it make sense to create more than once instance here, so that a bigger percentage of the time is spent in the thing we want to measure? (Otherwise the test harness will dominate all measurements.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcab7c3_22620ef6",
+        "filename": "test/js-perf-test/ClassFields/define-public-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-05T09:44:27Z",
+      "side": 1,
+      "message": "You\u0027re checking only the last instance, is that intentional? (Between setUp and tearDown, the benchmark is ran many times.) Probably OK though, and should prevent getting rid of the object allocation accidentally in the optimized code.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
