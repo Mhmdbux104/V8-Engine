@@ -141,6 +141,30 @@
       },
       "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edc4778_6ba54c4e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-05T07:11:43Z",
+      "side": 1,
+      "message": "Hmm, so \"V8 Linux64 - builder\" is the most important reference builder. It should close the tree. Probably was never noticed since when it goes red, several others usually do too and some other then closes the tree.\n\nIf IIUC we need to add the flag there and probably at all the other exceptional builders.\n\nSo just:\nclose_tree \u003d true",
+      "parentUuid": "cf4b6b3c_f6bc901e",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 42
+      },
+      "revId": "c316d3e513d60dc3440400ca86d5fee36fcb6212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

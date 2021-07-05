@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0100697_5e506c3c",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-05T07:11:43Z",
+      "side": 1,
+      "message": "nit: Would be great if it could be below the builder. But I assume the order comes from the fact that it\u0027s in the exception list?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8f3ae8f_a8805171",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-05T07:11:43Z",
+      "side": 1,
+      "message": "What makes this appear? Why is there a change in br.extended?",
+      "range": {
+        "startLine": 1392,
+        "startChar": 1,
+        "endLine": 1395,
+        "endChar": 12
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
