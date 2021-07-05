@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "123dab8a_722ed486",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5017,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-05T00:30:37Z",
+      "side": 1,
+      "message": "This check for arg !\u003d undefined does not work when arg a Float64.\nHow should I handle that case?",
+      "range": {
+        "startLine": 5014,
+        "startChar": 0,
+        "endLine": 5017,
+        "endChar": 29
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233bb3de_fab07390",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-05T00:30:37Z",
+      "side": 1,
+      "message": "Can this happen?",
+      "range": {
+        "startLine": 5425,
+        "startChar": 2,
+        "endLine": 5428,
+        "endChar": 3
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
