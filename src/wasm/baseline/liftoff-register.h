@@ -131,7 +131,6 @@ static constexpr int kBitsPerFpRegCode =
 // GpRegPair requires 1 extra bit, S128RegPair also needs an extra bit.
 static constexpr int kBitsPerRegPair =
     (kNeedS128RegPair ? 2 : 1) + 2 * kBitsPerGpRegCode;
-
 static_assert(2 * kBitsPerGpRegCode >= kBitsPerFpRegCode,
               "encoding for gp pair and fp pair collides");
 
@@ -354,7 +353,6 @@ class LiftoffRegList {
   DoubleRegister set(DoubleRegister reg) {
     return set(LiftoffRegister(reg)).fp();
   }
-
   LiftoffRegister set(LiftoffRegister reg) {
     if (reg.is_pair()) {
       regs_ |= storage_t{1} << reg.low().liftoff_code();
