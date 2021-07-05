@@ -87,6 +87,30 @@
       },
       "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d064eb9a_c500a631",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1450442
+      },
+      "writtenOn": "2021-07-05T09:48:34Z",
+      "side": 1,
+      "message": "Ah that makes sense now. I was wondering what DevTools related logic was doing in the spec.\n\nIn that case something like `is_silent` sounds like the best approach then yeah. I\u0027m not sure how I feel about every api having to mark their promises as silent, but it seems at the moment only streams is suffering from this issue so that should be manageable.",
+      "parentUuid": "530ac201_6d4ca63b",
+      "range": {
+        "startLine": 1991,
+        "startChar": 6,
+        "endLine": 1991,
+        "endChar": 59
+      },
+      "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
