@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "028aac15_3a7975ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-05T11:27:07Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0100697_5e506c3c",
@@ -48,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d00246_1260cf6c",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-05T11:27:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9507694a_28138b3e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 3
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8f3ae8f_a8805171",
@@ -85,6 +126,30 @@
       "side": 1,
       "message": "main.star#140",
       "parentUuid": "f8f3ae8f_a8805171",
+      "range": {
+        "startLine": 1392,
+        "startChar": 1,
+        "endLine": 1395,
+        "endChar": 12
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95250adc_2d6df32a",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-05T11:27:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "634e4e33_2798831d",
       "range": {
         "startLine": 1392,
         "startChar": 1,
