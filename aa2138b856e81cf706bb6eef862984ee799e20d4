@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84300a89_c88d3c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-05T12:15:26Z",
+      "side": 1,
+      "message": "Hey Yang,\n\nHere\u0027s the first step necessary to eagerly evaluate accessor properties. Pretty straight-forward porting of the existing side effect checking from Runtime.evaluate() to Runtime.callFunctionOn().\n\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "aa2138b856e81cf706bb6eef862984ee799e20d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
