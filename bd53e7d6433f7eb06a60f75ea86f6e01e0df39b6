@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "bd53e7d6433f7eb06a60f75ea86f6e01e0df39b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2193dea_c3d0967c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-05T08:17:24Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "bd53e7d6433f7eb06a60f75ea86f6e01e0df39b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922dd3b3_39ace0ce",
+        "filename": "tools/system-analyzer/view/timeline/timeline-track-base.mjs",
+        "patchSetId": 2
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-05T08:17:24Z",
+      "side": 1,
+      "message": "Is it on purpose that durationPercent is never passed?",
+      "revId": "bd53e7d6433f7eb06a60f75ea86f6e01e0df39b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
