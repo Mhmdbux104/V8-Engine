@@ -16,6 +16,24 @@
       "message": "PTAL (I have no idea if the package-lock.json is a good thing and how it works)",
       "revId": "937bb1ccb7b30c21f5d52611c2d1978d8c6a8b4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98d1153_a47652a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:36:55Z",
+      "side": 1,
+      "message": "Yes, I think we should commit:\nhttps://github.com/npm/cli/blob/release-6.14.7/docs/content/configuring-npm/package-lock-json.md\n`This file is intended to be committed into source repositories, and serves various purposes...`",
+      "parentUuid": "7fa8262f_9c8853bb",
+      "revId": "937bb1ccb7b30c21f5d52611c2d1978d8c6a8b4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6eaf739_a7221b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:36:55Z",
+      "side": 1,
+      "message": "Great, thanks for that Camillo!\nLGTM, just two nits.",
+      "revId": "a4af21f01b574f4cef14a06e361d521307767ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df09f0e_177d016b",
+        "filename": "tools/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:36:55Z",
+      "side": 1,
+      "message": "Does this become a link in a md reader?\nWhat about [http://v8.dev/tools](http://v8.dev/tools)?",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 59
+      },
+      "revId": "a4af21f01b574f4cef14a06e361d521307767ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4316f0_38962793",
+        "filename": "tools/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:36:55Z",
+      "side": 1,
+      "message": "The default port will be only visible in the link. I think it is important if we read in a md reader:\n... a local webserver [http://localhost:8000](http://localhost:8000):",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 82
+      },
+      "revId": "a4af21f01b574f4cef14a06e361d521307767ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
