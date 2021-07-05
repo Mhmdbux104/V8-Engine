@@ -16,6 +16,24 @@
       "message": "If we\u0027re exposing them trough one interface (tracing), what\u0027s wrong with exposing them through another interface (CDP) in a more fine-granular basis? I don\u0027t see how we add constraints to the implementation by exposing an alternative API to access the same set of underlying data that we already expose.\n\nThe point of CDP interface was to enable a lower overhead API (both in terms of sampling counters less often and at times potentially more meaningful for the client, as well as lower processing overhead). That said, the only intend of this was to enable v8\u0027s team access to aggregated counters from large scale batch jobs running chromium, so I leave it to v8 owners\u0027s judgement. If these data are of no use for v8 team, I\u0027m fine with removing these.\n\nWe won\u0027t be able to offer the tracing based ones due to overhead and complexity of processing traces in our setting.",
       "revId": "0305b058d1fdf252739dc0e84556536573cd96d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680236fa_180061cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-05T09:23:18Z",
+      "side": 1,
+      "message": "As discussed separately:\n- We do have profiler support which opens up a whole new set of possibilities for investigation\n- RCS isn\u0027t a low-overhead API at runtime (we get 10-15% execution slowdown) but it\u0027s definitely low-overhead for processing the generated data\n- RCS is only reliably used when enabled at startup, other cases break tests and I don\u0027t think it\u0027s worth the time to fix it for this use-case (we do already expose this through tracing, which is the way to go forward)",
+      "parentUuid": "9d084773_d1182eb9",
+      "revId": "0305b058d1fdf252739dc0e84556536573cd96d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
