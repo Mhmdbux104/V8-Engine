@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5348799c_324be7e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-05T15:39:24Z",
+      "side": 1,
+      "message": "Should read `in an atomic relaxed *way*`. Updated text",
+      "parentUuid": "4e66315f_c4b6037b",
+      "range": {
+        "startLine": 9,
+        "startChar": 43,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "ed85951b7f2daae1d97c249b2152c9aa147310d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ceae0697_907242bc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-05T08:27:41Z",
       "side": 1,
       "message": "I think we can keep these accessors since we already did the work of figuring out which ones can be non-atomic and which ones have to be relaxed. WDYT?",
+      "revId": "ed85951b7f2daae1d97c249b2152c9aa147310d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16094663_a23a72cf",
+        "filename": "src/objects/map-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-05T15:39:24Z",
+      "side": 1,
+      "message": "Resolving to submit.",
+      "parentUuid": "39125d19_419dcdeb",
       "revId": "ed85951b7f2daae1d97c249b2152c9aa147310d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
