@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fe5145_4f119daf",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-05T12:36:00Z",
+      "side": 1,
+      "message": "Note that I\u0027m not sure how that builder deals with goma/no goma. You might need to audit this recipe and see what it actually does.\n\nAlso the use_rbe switch below is not understood by that recipe yet.",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 23
+      },
+      "revId": "79b6ba41fd42b27e88670b629c08fb1acad93547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "abdefda8_653e11ea",
