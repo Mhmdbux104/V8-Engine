@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "67d54eff_d7aabeaa",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-05T11:42:46Z",
+      "side": 1,
+      "message": "Thanks for the tip! As discussed on chat, we have a flag in the GN build so that we can save a bit of binary size if we want (currently on Android, to be re-evaluated in the future), whereas we assume that users of the Bazel build would prefer better performance. So in order to keep the Bazel build as simple as possible, it was an intentional choice to hardcode advanced_algorithms\u003dTrue here.",
+      "parentUuid": "33cbaab8_00b43c69",
+      "range": {
+        "startLine": 2513,
+        "startChar": 8,
+        "endLine": 2513,
+        "endChar": 33
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "886258d4_e5788f5e",
         "filename": "gni/v8.gni",
         "patchSetId": 2
