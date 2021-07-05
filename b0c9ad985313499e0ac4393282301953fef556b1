@@ -193,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7b5189_6ae3b694",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-05T13:59:06Z",
+      "side": 1,
+      "message": "Turns out the compiler emits multiplication-by-magic code for `upper / 3` anyway, so I\u0027ve simplified it to that instead.",
+      "parentUuid": "89d3470f_56ffc7e4",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8396fcd3_d2a38ad3",
@@ -216,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42acd1cf_73a5fc98",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-05T13:59:06Z",
+      "side": 1,
+      "message": "No, it\u0027s Wikipedia\u0027s \"p_0\" (in TeX spelling, i.e. \"p with subscript 0\"), see comment in line 111 (https://en.wikipedia.org/wiki/Toom%E2%80%93Cook_multiplication#Faster_evaluation defines it as \"p_0 \u003c- m_0 + m_2\").\nSince I\u0027m using \"p_*\" for Wikipedia\u0027s \"p(*)\", it wasn\u0027t easy to find an obvious renaming for their \"p_0\"...",
+      "parentUuid": "8396fcd3_d2a38ad3",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "074b302a_8f45ccff",
@@ -229,6 +277,30 @@
       "writtenOn": "2021-07-05T13:13:01Z",
       "side": 1,
       "message": "nit: should we use R4 here and in the next line?",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 190,
+        "endChar": 44
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3639c2_03346ee3",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-05T13:59:06Z",
+      "side": 1,
+      "message": "Doesn\u0027t make a difference; I\u0027m following https://en.wikipedia.org/wiki/Toom%E2%80%93Cook_multiplication#Interpolation which uses \"r(∞)\".",
+      "parentUuid": "074b302a_8f45ccff",
       "range": {
         "startLine": 190,
         "startChar": 39,
