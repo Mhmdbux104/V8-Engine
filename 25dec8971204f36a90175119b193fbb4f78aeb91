@@ -33,6 +33,23 @@
       "message": "Nico, PTAL. I\u0027ll take a look after you.",
       "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf94011a_f089136c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-05T15:19:05Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
