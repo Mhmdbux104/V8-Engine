@@ -39,6 +39,30 @@
       },
       "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d31ff03_e1232b6b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1450442
+      },
+      "writtenOn": "2021-07-05T09:19:38Z",
+      "side": 1,
+      "message": "My reasoning for this was that in the spec it states:\n\nIf promise.[[PromiseIsHandled]] is false, perform HostPromiseRejectionTracker(promise, \"reject\").\n\nhttps://262.ecma-international.org/12.0/#sec-rejectpromise\n\nSo I figured has_handler is specifically used for suppressing rejected promises that are created by native code.\nThe same flag is also used to suppress logged exceptions: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/runtime/runtime-promise.cc;l\u003d37?q\u003dhas_handler%20f:v8\u0026ss\u003dchromium%2Fchromium%2Fsrc\u0026start\u003d11\n\nUsing `handled_hint` could work, but it requires all apis to set this flag for their promises, which is currently not the case I believe.\n\nIf you prefer to still send the event over CDP, perhaps the best approach would be to send some extra data and handle this case on the client side instead?",
+      "parentUuid": "0b63d9c6_e503b0d6",
+      "range": {
+        "startLine": 1991,
+        "startChar": 6,
+        "endLine": 1991,
+        "endChar": 59
+      },
+      "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
