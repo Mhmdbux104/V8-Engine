@@ -16,6 +16,23 @@
       "message": "Sigurd PTAL",
       "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57e2c6a_0fe227dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-07-05T09:03:31Z",
+      "side": 1,
+      "message": "Nico, PTAL. I\u0027ll take a look after you.",
+      "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
