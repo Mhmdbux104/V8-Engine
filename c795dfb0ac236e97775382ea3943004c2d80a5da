@@ -63,6 +63,30 @@
       },
       "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "530ac201_6d4ca63b",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-05T09:28:13Z",
+      "side": 1,
+      "message": "I think the HostPromiseRejectionTracker is for the window.onunhandledrejection event. That is exposed as a Web API and a different use case from DevTools. It is similar to window.onerror in that caught exceptions and handled rejections do not trigger these callbacks respectively.\n\nDevTools however should be able to break on caught exceptions and handled rejections.\n\nIf you look a few lines further up\n`if (catch_type \u003d\u003d Isolate::CAUGHT_BY_DESUGARING) return;`\n\nwe have something similar for catch blocks that are the result of implementation details that should not be exposed to developers. I\u0027m suggesting something similar: for Promises that are implementation details and should not be exposed to developers, we should set a separate flag on the Promise object to signal to the debugger that it should not trigger an exception event. This flag should not be the has_handler flag though, since has_handler is already in use. Hence the test breakages. You can call the new flag is_silent or something.",
+      "parentUuid": "5d31ff03_e1232b6b",
+      "range": {
+        "startLine": 1991,
+        "startChar": 6,
+        "endLine": 1991,
+        "endChar": 59
+      },
+      "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
