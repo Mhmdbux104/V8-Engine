@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d6029f7d_eadc3e23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:45:18Z",
+      "side": 1,
+      "message": "En passant review...",
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33cbaab8_00b43c69",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 2513,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T10:45:18Z",
+      "side": 1,
+      "message": "Is v8_advanced_bigint_algorithms supposed to be always true?\nOtherwise you can declare a flag with a default value:\n```\nv8_flag(name \u003d \"v8_advanced_bigint_algorithms\", default \u003d True)\n```\n\nthen in conditional_defines add:\n```\n  \"v8_advanced_bigint_algorithms\": \"V8_ADVANCED_BIGINT_ALGORITHMS\",\n```\n\nand in the sources:\n\n```\n] + select({\n  \":is_v8_advanced_bigint_algorithms\": [ \"src/bigint/mul-toom.cc\" ],\n  \"//conditions:default\": [],\n})\n```\n\nThis allows the embedder to pass the flag to bazel or add it to bazelrc.\n\nIf we always want this to be true anyways, lgtm! 😊",
+      "range": {
+        "startLine": 2513,
+        "startChar": 8,
+        "endLine": 2513,
+        "endChar": 33
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "886258d4_e5788f5e",
         "filename": "gni/v8.gni",
         "patchSetId": 2
