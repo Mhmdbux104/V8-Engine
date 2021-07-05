@@ -170,6 +170,14 @@ Address* Heap::OldSpaceAllocationLimitAddress() {
   return old_space_->allocation_limit_address();
 }
 
+Address* Heap::CodeSpaceAllocationTopAddress() {
+  return code_space_->allocation_top_address();
+}
+
+Address* Heap::CodeSpaceAllocationLimitAddress() {
+  return code_space_->allocation_limit_address();
+}
+
 inline const base::AddressRegion& Heap::code_region() {
 #ifdef V8_ENABLE_THIRD_PARTY_HEAP
   return tp_heap_->GetCodeRange();
@@ -332,6 +340,42 @@ HeapObject Heap::AllocateRawWith(int size, AllocationType allocation,
                                                 alignment);
   }
   UNREACHABLE();
+}
+
+V8_WARN_UNUSED_RESULT std::pair<HeapObject, int>
+Heap::AllocateInCodeSpaceAtLeast(int min_size) {
+  DCHECK(AllowHandleAllocation::IsAllowed());
+  DCHECK(AllowHeapAllocation::IsAllowed());
+  DCHECK_EQ(gc_state(), NOT_IN_GC);
+  auto type = AllocationType::kCode;
+  auto origin = AllocationOrigin::kRuntime;
+  int large_object_threshold = MaxRegularHeapObjectSize(type);
+  // Falls back to AllocateRawWithLightRetrySlowPath if large code object.
+  if (min_size >= large_object_threshold) {
+    HeapObject object =
+        AllocateRawWithLightRetrySlowPath(min_size, type, origin, kWordAligned);
+    return std::make_pair(object, min_size);
+  }
+  // Ensure we have a LAB in the code space. Runs GC a few times if needed.
+  const int kMaxNumberOfGCs = 2;
+  int gc_count = 0;
+  while (!code_space_->EnsureLabMain(min_size, origin) &&
+         gc_count++ < kMaxNumberOfGCs) {
+    CollectGarbage(AllocationSpace::CODE_SPACE,
+                   GarbageCollectionReason::kAllocationFailure);
+  }
+  if (gc_count == kMaxNumberOfGCs) {
+    return std::make_pair(HeapObject(), 0);
+  }
+  // Get the size of the current LAB and allocate.
+  Heap* heap = isolate()->heap();
+  Address* top = heap->CodeSpaceAllocationTopAddress();
+  Address* limit = heap->CodeSpaceAllocationLimitAddress();
+  int remaining_size = static_cast<int>(*limit - *top);
+  int size = std::min(large_object_threshold, remaining_size);
+  DCHECK_LE(min_size, size);
+  AllocationResult alloc = AllocateRaw(size, type, origin, kWordAligned);
+  return std::make_pair(alloc.ToObjectChecked(), size);
 }
 
 Address Heap::DeserializerAllocate(AllocationType type, int size_in_bytes) {

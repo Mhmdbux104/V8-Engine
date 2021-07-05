@@ -208,7 +208,8 @@ std::unique_ptr<AssemblerBuffer> NewAssemblerBuffer(int size) {
 std::unique_ptr<AssemblerBuffer> NewOnHeapAssemblerBuffer(Isolate* isolate,
                                                           int estimated) {
   int size = std::max(AssemblerBase::kMinimalBufferSize, estimated);
-  MaybeHandle<Code> code =
+  MaybeHandle<Code> code;
+  std::tie(code, size) =
       isolate->factory()->NewEmptyCode(CodeKind::BASELINE, size);
   if (code.is_null()) return {};
   return std::make_unique<OnHeapAssemblerBuffer>(code.ToHandleChecked(), size);

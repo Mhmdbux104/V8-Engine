@@ -312,6 +312,11 @@ class V8_EXPORT_PRIVATE PagedSpace
     return &pending_allocation_mutex_;
   }
 
+  // Sets up a linear allocation area that fits the given number of bytes.
+  // Returns false if there is not enough space and the caller has to retry
+  // after collecting garbage.
+  inline bool EnsureLabMain(int size_in_bytes, AllocationOrigin origin);
+
  private:
   class ConcurrentAllocationMutex {
    public:
@@ -361,10 +366,6 @@ class V8_EXPORT_PRIVATE PagedSpace
 
   Page* AllocatePage();
 
-  // Sets up a linear allocation area that fits the given number of bytes.
-  // Returns false if there is not enough space and the caller has to retry
-  // after collecting garbage.
-  inline bool EnsureLabMain(int size_in_bytes, AllocationOrigin origin);
   // Allocates an object from the linear allocation area. Assumes that the
   // linear allocation area is large enought to fit the object.
   inline AllocationResult AllocateFastUnaligned(int size_in_bytes);
