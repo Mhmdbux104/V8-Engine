@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b31ff7_ff9130e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-05T09:39:47Z",
+      "side": 1,
+      "message": "We should move cheaper bailout checks to the top to avoid unnecessarily spending time on more expensive checks.",
+      "revId": "e336f1d08fd1baef901aa1626d838d243bf1ee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
