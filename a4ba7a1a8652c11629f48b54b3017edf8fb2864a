@@ -86,6 +86,24 @@
       "parentUuid": "4cf7cd28_25804ca4",
       "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130ecab4_a40f138a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-05T08:32:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9e6a05b7_e694b337",
+      "revId": "a4ba7a1a8652c11629f48b54b3017edf8fb2864a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
