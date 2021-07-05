@@ -73,6 +73,30 @@
       },
       "revId": "771b94d7f95c01f55d63e76f3cc906c89139957f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7e045f_fc009b53",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2677,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-05T10:43:44Z",
+      "side": 1,
+      "message": "Ack, I misunderstood the TODO when I read it. I now address this in another CL, to land before this one: https://crrev.com/c/3003156\nThis CL is rebased on top of that other fix.",
+      "parentUuid": "13bc93bc_7d331771",
+      "range": {
+        "startLine": 2677,
+        "startChar": 43,
+        "endLine": 2677,
+        "endChar": 56
+      },
+      "revId": "771b94d7f95c01f55d63e76f3cc906c89139957f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
