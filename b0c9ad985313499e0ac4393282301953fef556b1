@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3969d94_ff6ac7a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:13:01Z",
+      "side": 1,
+      "message": "LGTM, thanks! I read your algorithm along with the slides and I didn\u0027t find anything wrong in the implementation.",
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33cbaab8_00b43c69",
@@ -124,6 +141,99 @@
         "startChar": 2,
         "endLine": 93,
         "endChar": 31
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c86e406_2382fad9",
+        "filename": "gni/v8.gni",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:13:01Z",
+      "side": 1,
+      "message": "I think it\u0027s good to have it as an option and the solution you added after Victor\u0027s comment is fine.",
+      "parentUuid": "886258d4_e5788f5e",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 31
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d3470f_56ffc7e4",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:13:01Z",
+      "side": 1,
+      "message": "nit: This is the same logic as for the lower half, could we move it to a function?",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8396fcd3_d2a38ad3",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:13:01Z",
+      "side": 1,
+      "message": "Question for my understanding: is that P(0)?",
+      "range": {
+        "startLine": 89,
+        "startChar": 33,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074b302a_8f45ccff",
+        "filename": "src/bigint/mul-toom.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-05T13:13:01Z",
+      "side": 1,
+      "message": "nit: should we use R4 here and in the next line?",
+      "range": {
+        "startLine": 190,
+        "startChar": 39,
+        "endLine": 190,
+        "endChar": 44
       },
       "revId": "b0c9ad985313499e0ac4393282301953fef556b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
