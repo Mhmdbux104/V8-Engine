@@ -50,6 +50,24 @@
       "message": "LGTM\n\nJust one thought here: When selecting something in a larger file, it can be hard to find the corresponding highlighted instructions in the other panel if you have not scrolled to that exact position. I think it could be another useful extension to automatically (maybe add a check box to turn this off) scroll to the highlighted instructions in the other views. Wdyt?",
       "revId": "41c7e03882354f2efa8efb8e2159fe5001c35811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b035fb46_d4a01fc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-05T15:41:57Z",
+      "side": 1,
+      "message": "I thought about scrolling to the position but sometimes one node will have several disassembly instructions associated with it. What would be the right approach then? Scroll to the first one that appears?\n\nI think it could be a good idea, but it could potentially be annoying if the focus is taken away from the user in a disruptive way.",
+      "parentUuid": "d39329fa_a0431b0d",
+      "revId": "41c7e03882354f2efa8efb8e2159fe5001c35811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
