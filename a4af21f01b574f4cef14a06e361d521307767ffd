@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "094c680f_dccb9191",
+        "filename": "tools/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-05T16:20:16Z",
+      "side": 1,
+      "message": "Yes according to https://www.markdownguide.org/basic-syntax/#urls-and-email-addresses (and it working in vscode as well)",
+      "parentUuid": "3df09f0e_177d016b",
+      "range": {
+        "startLine": 5,
+        "startChar": 40,
+        "endLine": 5,
+        "endChar": 59
+      },
+      "revId": "a4af21f01b574f4cef14a06e361d521307767ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb4316f0_38962793",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-05T10:36:55Z",
       "side": 1,
       "message": "The default port will be only visible in the link. I think it is important if we read in a md reader:\n... a local webserver [http://localhost:8000](http://localhost:8000):",
+      "range": {
+        "startLine": 9,
+        "startChar": 41,
+        "endLine": 9,
+        "endChar": 82
+      },
+      "revId": "a4af21f01b574f4cef14a06e361d521307767ffd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f69044e_cbff6b04",
+        "filename": "tools/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-05T16:20:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb4316f0_38962793",
       "range": {
         "startLine": 9,
         "startChar": 41,
