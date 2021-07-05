@@ -128,6 +128,8 @@ constexpr Register kGpParamRegisters[] = {};
 constexpr Register kGpReturnRegisters[] = {};
 constexpr DoubleRegister kFpParamRegisters[] = {};
 constexpr DoubleRegister kFpReturnRegisters[] = {};
+constexpr Simd128Register kVpParamRegisters[] = {};
+constexpr Simd128Register kVpReturnRegisters[] = {};
 
 #endif
 
