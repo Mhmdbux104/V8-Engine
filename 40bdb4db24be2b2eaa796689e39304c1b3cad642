@@ -16,6 +16,23 @@
       "message": "@Jakob: PTAL at ./src/ic/binary-op-assembler.cc. Thanks 😊",
       "revId": "40bdb4db24be2b2eaa796689e39304c1b3cad642",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "196905f4_224ef089",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-05T10:23:00Z",
+      "side": 1,
+      "message": "src/ic/ LGTM, thanks!",
+      "revId": "40bdb4db24be2b2eaa796689e39304c1b3cad642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
