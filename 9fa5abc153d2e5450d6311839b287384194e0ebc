@@ -16,6 +16,23 @@
       "message": "one more try to get it green on the bots (like I said before, the assertOptimized isn\u0027t super meaningful, the test is just to make sure that some turbofan pathways get exercised in the test suite)",
       "revId": "9fa5abc153d2e5450d6311839b287384194e0ebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587a7392_f6d71c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-05T11:10:06Z",
+      "side": 1,
+      "message": "interpreter lgtm",
+      "revId": "9fa5abc153d2e5450d6311839b287384194e0ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
