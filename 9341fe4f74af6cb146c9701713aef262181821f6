@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "499f3bf9_c57c0e7d",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-07-05T12:42:00Z",
+      "side": 1,
+      "message": "Agreed, I like this since it would give us a bit more freedom in the future about what happens in those methods exactly.",
+      "parentUuid": "949afe6c_49afc8ba",
+      "range": {
+        "startLine": 154,
+        "startChar": 12,
+        "endLine": 154,
+        "endChar": 35
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13315552_f5894765",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-05T08:32:04Z",
       "side": 1,
       "message": "Can we add a comment explaining that the object may have been marked (incompletely) by the concurrent marker at this point?",
+      "range": {
+        "startLine": 3761,
+        "startChar": 27,
+        "endLine": 3761,
+        "endChar": 52
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1152731_d0888fc3",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3761,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-07-05T12:42:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13315552_f5894765",
       "range": {
         "startLine": 3761,
         "startChar": 27,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07735429_081d4361",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-07-05T12:42:00Z",
+      "side": 1,
+      "message": "Good point. I wanted to avoid the potential handle scope creation in NotifyCodeObjectChangeStart. I guess I could simply create a local fake handle. Another reason I removed Handle here was that NotifyObjectLayoutChange (and those NotifyCodeObjectChangeStart/End methods) also don\u0027t take a Handle either. Wdyt?",
+      "parentUuid": "b656330b_0494dc46",
+      "range": {
+        "startLine": 1130,
+        "startChar": 31,
+        "endLine": 1130,
+        "endChar": 41
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f7077db0_67720ab2",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 9
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-05T08:32:04Z",
       "side": 1,
       "message": "IIUC, then this load here is an optimization so that the regular IterateBody() method doesn\u0027t need to do the acquire load?\n\nI wonder if it\u0027s really worth it and we shouldn\u0027t just always have an acquire load in IterateBody().",
+      "range": {
+        "startLine": 478,
+        "startChar": 60,
+        "endLine": 478,
+        "endChar": 72
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09275f1e_5c5f8678",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-07-05T12:42:00Z",
+      "side": 1,
+      "message": "Great idea, done!",
+      "parentUuid": "f7077db0_67720ab2",
       "range": {
         "startLine": 478,
         "startChar": 60,
