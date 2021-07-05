@@ -159,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79803c16_e84d4ef5",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-05T12:57:37Z",
+      "side": 1,
+      "message": "Let\u0027s keep them in sync and not use a Handle.",
+      "parentUuid": "07735429_081d4361",
+      "range": {
+        "startLine": 1130,
+        "startChar": 31,
+        "endLine": 1130,
+        "endChar": 41
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7077db0_67720ab2",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Great idea, done!",
       "parentUuid": "f7077db0_67720ab2",
+      "range": {
+        "startLine": 478,
+        "startChar": 60,
+        "endLine": 478,
+        "endChar": 72
+      },
+      "revId": "9341fe4f74af6cb146c9701713aef262181821f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1742065f_11ef00e6",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-05T12:57:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09275f1e_5c5f8678",
       "range": {
         "startLine": 478,
         "startChar": 60,
