@@ -158,6 +158,30 @@
       },
       "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f01f111_ab4a8b30",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-05T12:41:12Z",
+      "side": 1,
+      "message": "The comment was here in order to remove this. To clarify: Right now there is an entry for this builder in milo for main and br.extended branch. This makes no sense. It\u0027s our newest and oldest branch, with the two missing in the middle.\n\nOr am I holding it wrong?",
+      "parentUuid": "95250adc_2d6df32a",
+      "range": {
+        "startLine": 1392,
+        "startChar": 1,
+        "endLine": 1395,
+        "endChar": 12
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
