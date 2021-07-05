@@ -16,6 +16,29 @@
       "message": "PTAL\n\nSee https://chromium-review.googlesource.com/c/chromium/src/+/3002072 for the second half of this fix.",
       "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b63d9c6_e503b0d6",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-05T08:35:49Z",
+      "side": 1,
+      "message": "I\u0027m not sure I agree with this. Even if a rejected promise has been handled, the rejection should still be considered an exception. I\u0027d be fine with setting `uncaught` to false, but the CDP message should still be sent imo.\n\nI can see the use case of silencing promises that were created as part of internal steps in Blink, but that probably should use a separate flag than has_handler?",
+      "range": {
+        "startLine": 1991,
+        "startChar": 6,
+        "endLine": 1991,
+        "endChar": 59
+      },
+      "revId": "c795dfb0ac236e97775382ea3943004c2d80a5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
