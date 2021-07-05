@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d50b098_fb306ccf",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-05T16:08:39Z",
+      "side": 0,
+      "message": "can you remove the declaration as well?",
+      "range": {
+        "startLine": 633,
+        "startChar": 0,
+        "endLine": 633,
+        "endChar": 65
+      },
+      "revId": "34c4fa56f5b0ed99e769383d2c1176dc62caaa8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
