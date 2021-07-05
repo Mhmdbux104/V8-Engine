@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92236a66_f23dc910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-05T14:53:34Z",
+      "side": 1,
+      "message": "PTAL! The bots are failing since the result from generated_inspector_files is being cached and there is no link showing that it depends on js_protocol.pdl.",
+      "revId": "11223a8296942511e9a83b5b8d324bca31178091",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
