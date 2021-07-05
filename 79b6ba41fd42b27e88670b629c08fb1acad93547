@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdefda8_653e11ea",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-07-05T11:15:38Z",
+      "side": 1,
+      "message": "cool feature I was not aware of",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 43
+      },
+      "revId": "79b6ba41fd42b27e88670b629c08fb1acad93547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
