@@ -748,54 +748,53 @@ void LiftoffAssembler::MergeStackWith(CacheState& target, uint32_t arity,
                                 cache_state_.stack_state[stack_base + i]);
   }
 
-  if (cache_state_.cached_instance != target.cached_instance &&
-      target.cached_instance != no_reg) {
+  // Check whether the cached instance and/or memory start need to be moved to
+  // another register. Register moves are executed as part of the
+  // {StackTransferRecipe}. {handle_cache_reg} returns whether the register
+  // content has to be reloaded after executing the stack transfers.
+  auto handle_cache_reg = [&target, &transfers, jump_direction](
+                              Register src_reg, Register* dst_reg) -> bool {
+    // If the registers match, or the destination has no cache register, nothing
+    // needs to be done.
+    if (src_reg == *dst_reg || *dst_reg == no_reg) return false;
+    // On forward jumps, just reset the cached register in the target state.
     if (jump_direction == kForwardJump) {
-      // On forward jumps, just reset the cached instance in the target state.
-      target.ClearCachedInstanceRegister();
-    } else {
-      // On backward jumps, we already generated code assuming that the instance
-      // is available in that register. Thus move it there.
-      if (cache_state_.cached_instance == no_reg) {
-        LoadInstanceFromFrame(target.cached_instance);
-      } else {
-        Move(target.cached_instance, cache_state_.cached_instance,
-             kPointerKind);
-      }
-      if (target.cached_instance == cache_state_.cached_mem_start) {
-        // We just overwrote the cached mem-start register, so we have to tell
-        // the cache state about it.
-        cache_state_.ClearCachedMemStartRegister();
-      }
+      target.ClearCacheRegister(dst_reg);
+      return false;
     }
+    // If the source state has to cached content, we reload later.
+    if (src_reg == no_reg) return true;
+    // Otherwise the source has the content, but in the wrong register. Execute
+    // a register move as part of the stack transfer.
+    transfers.MoveRegister(LiftoffRegister{*dst_reg}, LiftoffRegister{src_reg},
+                           kPointerKind);
+    return false;
+  };
+  bool reload_instance =
+      handle_cache_reg(cache_state_.cached_instance, &target.cached_instance);
+  bool reload_mem_start =
+      handle_cache_reg(cache_state_.cached_mem_start, &target.cached_mem_start);
+
+  // Now execute stack transfers and register moves/loads.
+  transfers.Execute();
+
+  if (reload_instance) {
+    LoadInstanceFromFrame(target.cached_instance);
   }
-  if (cache_state_.cached_mem_start != target.cached_mem_start &&
-      target.cached_mem_start != no_reg) {
-    if (jump_direction == kForwardJump) {
-      // On forward jumps, reset the cached memory start in the target state.
-      target.ClearCachedMemStartRegister();
-    } else {
-      // On backward jumps, we already generated code assuming that the
-      // memory start is available in that register. Thus move it there.
-      if (cache_state_.cached_mem_start == no_reg) {
-        // {target.cached_instance} already got restored above, so we can use it
-        // if it exists.
-        Register instance = target.cached_instance;
-        if (instance == no_reg) {
-          // We don't have the instance available yet. Store it into the target
-          // mem_start, so that we can load the mem_start from there.
-          instance = target.cached_mem_start;
-          LoadInstanceFromFrame(instance);
-        }
-        LoadFromInstance(
-            target.cached_mem_start, instance,
-            ObjectAccess::ToTagged(WasmInstanceObject::kMemoryStartOffset),
-            sizeof(size_t));
-      } else {
-        Move(target.cached_mem_start, cache_state_.cached_mem_start,
-             kPointerKind);
-      }
+  if (reload_mem_start) {
+    // {target.cached_instance} already got restored above, so we can use it
+    // if it exists.
+    Register instance = target.cached_instance;
+    if (instance == no_reg) {
+      // We don't have the instance available yet. Store it into the target
+      // mem_start, so that we can load the mem_start from there.
+      instance = target.cached_mem_start;
+      LoadInstanceFromFrame(instance);
     }
+    LoadFromInstance(
+        target.cached_mem_start, instance,
+        ObjectAccess::ToTagged(WasmInstanceObject::kMemoryStartOffset),
+        sizeof(size_t));
   }
 }
 
