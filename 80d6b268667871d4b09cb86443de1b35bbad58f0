@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce23e219_4744a56c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-06T18:02:50Z",
+      "side": 1,
+      "message": "Thanks, please check before landing this if the experimental fuchsia builder is green. Only land if it\u0027s green. Then after landing please watch some commits after this that nothing get\u0027s blocked. E.g. use this link:\nhttps://chromium-review.googlesource.com/q/project:v8/v8+status:open+label:commit-queue%253E%253D1+branch:main\n\nmight take a few minutes until the change is live after committing.",
+      "revId": "80d6b268667871d4b09cb86443de1b35bbad58f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
