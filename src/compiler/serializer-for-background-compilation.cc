@@ -1170,7 +1170,6 @@ Hints SerializerForBackgroundCompilation::Run() {
                                                        shared.object());
   }
 
-  feedback_vector_ref.Serialize();
   TraverseBytecode();
 
   if (return_value_hints().IsEmpty()) {
@@ -2110,7 +2109,6 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
           // Call; target is feedback cell or callee.
           if (target->IsFeedbackCell() && target->AsFeedbackCell().value()) {
             FeedbackVectorRef vector = *target->AsFeedbackCell().value();
-            vector.Serialize();
             VirtualClosure virtual_closure(
                 vector.shared_function_info().object(), vector.object(),
                 Hints());

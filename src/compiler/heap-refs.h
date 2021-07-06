@@ -582,8 +582,6 @@ class FeedbackVectorRef : public HeapObjectRef {
   SharedFunctionInfoRef shared_function_info() const;
   double invocation_count() const;
 
-  void Serialize();
-  bool serialized() const;
   FeedbackCellRef GetClosureFeedbackCell(int index) const;
 };
 
