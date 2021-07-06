@@ -9,6 +9,7 @@
 
 #include "include/v8config.h"
 #include "src/common/globals.h"
+#include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
@@ -181,6 +182,14 @@ class ConcurrentMarkingVisitor final
         Object object = p.Relaxed_Load();
         slot_snapshot_->add(p, object);
       }
+    }
+
+    void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+      CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+      // TODO(code_cage_base):
+      PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+      Object code = slot.Relaxed_Load(code_cage_base);
+      slot_snapshot_->add(slot, code);
     }
 
     void VisitPointers(HeapObject host, MaybeObjectSlot start,

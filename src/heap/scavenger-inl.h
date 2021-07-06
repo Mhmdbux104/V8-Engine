@@ -453,6 +453,22 @@ void ScavengeVisitor::VisitPointers(HeapObject host, MaybeObjectSlot start,
   return VisitPointersImpl(host, start, end);
 }
 
+void ScavengeVisitor::VisitCodePointer(HeapObject host, CodeObjectSlot slot) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  // TODO(code_cage_base):
+  PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+  // Unchecked cast because we can't rely on the map currently
+  // not being a forwarding pointer.
+  Code target = Code::unchecked_cast(slot.load(code_cage_base));
+#ifdef DEBUG
+  Code old_target = target;
+#endif
+  FullObjectSlot full_slot(&target);
+  VisitHeapObjectImpl(full_slot, target);
+  // Code objects are never in new-space, so the slot contents must not change.
+  DCHECK_EQ(old_target, target);
+}
+
 void ScavengeVisitor::VisitCodeTarget(Code host, RelocInfo* rinfo) {
   Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
 #ifdef DEBUG
