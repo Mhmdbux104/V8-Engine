@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457a2e0a_79b0820d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3875,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T08:36:52Z",
+      "side": 1,
+      "message": "Since we are calling TryMakeRef there is no need to serialize it in SourceTextModuleRef::Serialize, even though this is an ObjectRef.",
+      "revId": "90288f7ccad5955856577ad5a613bc830d6dcef1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea363ae_98139a7b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2296,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T08:36:52Z",
+      "side": 0,
+      "message": "Now that we don\u0027t serialize SourceTextModules, this method is unused and can be removed.",
+      "revId": "5fe5be5621c27a0efbbaf7d1eb8bd6a2392a9bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
