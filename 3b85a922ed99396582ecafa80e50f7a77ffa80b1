@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6d97771_626e57c0",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-07-06T14:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdacb86e_1fa27ac7",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d66e2264_59bde2f1",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7968b2c0_87387314",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-07-06T14:42:57Z",
+      "side": 1,
+      "message": "Oops, true :$",
+      "parentUuid": "d66e2264_59bde2f1",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc0ca35d_a38bdc3e",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-06T14:27:33Z",
       "side": 1,
       "message": "Since this is a testing function only, I would say we can remove the sampling from here.",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16de73f4_eda6010b",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-07-06T14:42:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0ca35d_a38bdc3e",
       "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
