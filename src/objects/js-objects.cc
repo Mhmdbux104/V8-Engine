@@ -2647,7 +2647,9 @@ void JSObject::JSObjectShortPrint(StringStream* accumulator) {
           printed = true;
         }
         if (!printed) {
-          accumulator->Add("<JS%sObject", global_object ? "Global " : "");
+          accumulator->Add("<JS");
+          if (global_object) accumulator->Add("Global");
+          accumulator->Add(IsJSGlobalProxy() ? "Proxy" : "Object");
         }
       }
       if (IsJSPrimitiveWrapper()) {
