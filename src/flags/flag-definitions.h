@@ -181,14 +181,8 @@ struct MaybeBoolFlag {
 #define ENABLE_CONTROL_FLOW_INTEGRITY_BOOL false
 #endif
 
-#if V8_TARGET_ARCH_IA32 || V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64 ||     \
-    V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_RISCV64 || V8_TARGET_ARCH_MIPS64 || \
-    V8_TARGET_ARCH_MIPS
-#define ENABLE_SPARKPLUG true
-#else
-// TODO(v8:11421): Enable Sparkplug for other architectures
+// FIXME: define it in a more robust way
 #define ENABLE_SPARKPLUG false
-#endif
 
 // Supported ARM configurations are:
 //  "armv6":       ARMv6 + VFPv2
@@ -1895,8 +1889,13 @@ DEFINE_STRING(logfile, "v8.log",
               "a temporary file.")
 DEFINE_BOOL(logfile_per_isolate, true, "Separate log files for each isolate.")
 
+#ifdef V8_LOG_FUNCTION_EXECUTION
+DEFINE_BOOL(log, true,
+            "Minimal logging (no API, code, GC, suspect, or handles samples).")
+#else
 DEFINE_BOOL(log, false,
             "Minimal logging (no API, code, GC, suspect, or handles samples).")
+#endif
 DEFINE_BOOL(log_all, false, "Log all events to the log file.")
 
 DEFINE_BOOL(log_api, false, "Log API events to the log file.")

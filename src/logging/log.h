@@ -166,6 +166,8 @@ class Logger : public CodeEventListener {
                      int start_position, int end_position,
                      const char* function_name = nullptr,
                      size_t function_name_length = 0, bool is_one_byte = true);
+  void FunctionExecutionStartEvent(JSFunction function);
+  void FunctionExecutionEndEvent(JSFunction function);
 
   void CompilationCacheEvent(const char* action, const char* cache_type,
                              SharedFunctionInfo sfi);

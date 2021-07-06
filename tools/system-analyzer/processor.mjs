@@ -28,6 +28,7 @@ export class Processor extends LogReader {
   _lastTimestamp = 0;
   _lastCodeLogEntry;
   _chunkRemainder = '';
+  _functions = [];
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor() {
@@ -148,6 +149,10 @@ export class Processor extends LogReader {
         parsers: [parseString, parseVarArgs],
         processor: this.processApiEvent
       },
+      'f-start':
+          {parsers: [parseInt, parseInt], processor: this.processFunctionStart},
+      'f-end':
+          {parsers: [parseInt, parseInt], processor: this.processFunctionEnd},
     };
   }
 
@@ -215,6 +220,7 @@ export class Processor extends LogReader {
         }
       }
     });
+    this.cleanupFunctionStack();
   }
 
   processV8Version(majorVersion, minorVersion) {
@@ -503,6 +509,59 @@ export class Processor extends LogReader {
       }
     }
     console.error('Couldn\'t find matching timer event start', {type, time});
+  }
+
+  processFunctionStart(instructionStart, startTime) {
+    let profileEntry = this._profile.findEntry(instructionStart);
+    profileEntry.logEntry.startExecution(startTime);
+    this._functions.push(profileEntry);
+  }
+
+  processFunctionEnd(instructionStart, endTime) {
+    let profileEntry = this._profile.findEntry(instructionStart);
+    let found = false;
+    for (let i = this._functions.length - 1; i >= 0; --i) {
+      if (this._functions[i] === profileEntry) {
+        found = true;
+        break;
+      }
+    }
+
+    if (!found) {
+      console.log('Function end without function start');
+      console.log(profileEntry);
+      console.log(this._functions);
+      throw new Error('Function end without function start');
+    }
+
+    if (profileEntry !== this._functions[this._functions.length - 1]) {
+      console.log('Function not found at the top of the stack');
+      console.log(profileEntry);
+    }
+
+    // Search for the function in the function stack and end the execution for
+    // all functions found before it. If a child function has thrown, might
+    // be that this function is not at the top of the stack.
+    while (true) {
+      let profileEntryFromStack = this._functions.pop();
+      profileEntryFromStack.logEntry.endExecution(endTime);
+      if (this._functions.length > 0) {
+        this._functions[this._functions.length - 1].logEntry.addChildDuration(
+            profileEntryFromStack.logEntry.lastDuration);
+      }
+      if (profileEntryFromStack == profileEntry) {
+        break;
+      }
+      console.log('evicted function ');
+      console.log(profileEntryFromStack);
+    }
+  }
+
+  cleanupFunctionStack() {
+    while (this._functions.length > 0) {
+      let profileEntryFromStack = this._functions.pop();
+      profileEntryFromStack.logEntry.removeUnfinishedExecution();
+    }
   }
 
   get icTimeline() {
