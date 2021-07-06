@@ -350,8 +350,15 @@ int main(int argc, char* argv[]) {
   }
 #endif  // V8_TRAP_HANDLER_SUPPORTED && V8_ENABLE_WEBASSEMBLY
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  // Need to use a caged ArrayBufferAllocator
+  CcTest::set_array_buffer_allocator(
+      v8::ArrayBuffer::Allocator::NewCagedAllocator(
+          platform->GetDataCagePageAllocator()));
+#else
   CcTest::set_array_buffer_allocator(
       v8::ArrayBuffer::Allocator::NewDefaultAllocator());
+#endif
 
   v8::RegisterExtension(std::make_unique<i::PrintExtension>());
   v8::RegisterExtension(std::make_unique<i::ProfilerExtension>());
