@@ -515,6 +515,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b43a173a_c3718587",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 5428,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-06T08:18:47Z",
+      "side": 1,
+      "message": "+1 to being more defensive. I\u0027ll take care to update the rules in my CL for TypedArrays, thanks!",
+      "parentUuid": "f7f8f5d6_925adcd2",
+      "range": {
+        "startLine": 5425,
+        "startChar": 2,
+        "endLine": 5428,
+        "endChar": 3
+      },
+      "revId": "b15b17b4c5569b357097f9f74f9727a2dde179c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a727d67a_857a5665",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 10
