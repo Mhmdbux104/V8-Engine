@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "404b8144_cd51ebec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T13:15:49Z",
+      "side": 1,
+      "message": "Nico PTAL\n\nI am solving a couple of different, yet related issues. I added some comments to try and help with reviewing.",
+      "revId": "374551b8638f802908dff0e9190e0d213a3c7e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1897f069_cde83aad",
+        "filename": "tools/turbolizer/src/code-view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T13:15:49Z",
+      "side": 1,
+      "message": "lines related to sourcePositionToHtmlElements are the drive-by #1",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "374551b8638f802908dff0e9190e0d213a3c7e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ad8f7b_05083e96",
+        "filename": "tools/turbolizer/src/code-view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T13:15:49Z",
+      "side": 1,
+      "message": "This is the off-by-one error",
+      "revId": "374551b8638f802908dff0e9190e0d213a3c7e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349901c8_ffa528be",
+        "filename": "tools/turbolizer/src/source-resolver.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-06T13:15:49Z",
+      "side": 1,
+      "message": "The lines in this file are the ones I talk about renaming in drive-by #2",
+      "revId": "374551b8638f802908dff0e9190e0d213a3c7e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
