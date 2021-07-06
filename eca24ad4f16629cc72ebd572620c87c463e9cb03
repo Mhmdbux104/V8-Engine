@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cd17d7_d3a10efc",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-06T20:42:47Z",
+      "side": 1,
+      "message": "Forgot that! And yes, it was an implementation detail anyway.",
+      "parentUuid": "9c4fbd7e_b15b8346",
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12059c73_4db5b63d",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-07-06T06:43:55Z",
       "side": 1,
       "message": "With the fast_api_call namespace, the \"FastCall\" prefix seems unnecessary and dropping it would make this easier to read.",
+      "range": {
+        "startLine": 5068,
+        "startChar": 10,
+        "endLine": 5068,
+        "endChar": 58
+      },
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c5ac04_ddaffbf6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5068,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-06T20:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12059c73_4db5b63d",
       "range": {
         "startLine": 5068,
         "startChar": 10,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77572c3c_4f602b50",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-06T20:42:47Z",
+      "side": 1,
+      "message": "Done. I removed it because we don\u0027t have that target-address as first input in FastApiCall nodes.",
+      "parentUuid": "16ec214b_07a04526",
+      "range": {
+        "startLine": 5316,
+        "startChar": 50,
+        "endLine": 5316,
+        "endChar": 78
+      },
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a3b6ceb_bbc67bda",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-07-06T06:43:55Z",
       "side": 1,
       "message": "Please name these files fast-api-calls.(cc|h), i.e. with plural \"s\" matching v8-fast-api-calls.h.\n\nThere\u0027s another CL that also adds such files although it hasn\u0027t had any activity lately:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2718666",
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d677b75_cff9c2dd",
+        "filename": "src/compiler/fast-api-call.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-06T20:42:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3b6ceb_bbc67bda",
       "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
