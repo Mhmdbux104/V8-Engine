@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13d80f4_e94f98e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-06T06:43:55Z",
+      "side": 1,
+      "message": "Looks pretty good overall but there are some test failures.",
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c4fbd7e_b15b8346",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-06T06:43:55Z",
+      "side": 1,
+      "message": "I\u0027d remove the \"_phi_node\" suffix. In the argument case it\u0027s not actually a phi node (anymore), and in any case the user of this result doesn\u0027t need to know what it is.",
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12059c73_4db5b63d",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5068,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-06T06:43:55Z",
+      "side": 1,
+      "message": "With the fast_api_call namespace, the \"FastCall\" prefix seems unnecessary and dropping it would make this easier to read.",
+      "range": {
+        "startLine": 5068,
+        "startChar": 10,
+        "endLine": 5068,
+        "endChar": 58
+      },
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ec214b_07a04526",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 5316,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-06T06:43:55Z",
+      "side": 1,
+      "message": "Nit: I\u0027d make that the first summand, corresponding to the position of the target node in the array.\n\nWe used to have\n  static constexpr int kFastTargetInputCount \u003d 1;\nin simplified-operator.h.\nActually why did you have to remove kFastTargetInputCount from FastCallExtraInputCount?",
+      "range": {
+        "startLine": 5316,
+        "startChar": 50,
+        "endLine": 5316,
+        "endChar": 78
+      },
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3b6ceb_bbc67bda",
+        "filename": "src/compiler/fast-api-call.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-06T06:43:55Z",
+      "side": 1,
+      "message": "Please name these files fast-api-calls.(cc|h), i.e. with plural \"s\" matching v8-fast-api-calls.h.\n\nThere\u0027s another CL that also adds such files although it hasn\u0027t had any activity lately:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/2718666",
+      "revId": "eca24ad4f16629cc72ebd572620c87c463e9cb03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
