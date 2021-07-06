@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9592f10_76175e2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119600
+      },
+      "writtenOn": "2021-07-06T08:05:25Z",
+      "side": 1,
+      "message": "Thanks Nico!\n\nLGTM (rubber-stamp)",
+      "revId": "25dec8971204f36a90175119b193fbb4f78aeb91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
