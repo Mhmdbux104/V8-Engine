@@ -182,6 +182,30 @@
       },
       "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b1731c_a8232fd3",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 11
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-06T14:38:42Z",
+      "side": 1,
+      "message": "Done, the builder on the extended branch was removed.",
+      "parentUuid": "8f01f111_ab4a8b30",
+      "range": {
+        "startLine": 1392,
+        "startChar": 1,
+        "endLine": 1395,
+        "endChar": 12
+      },
+      "revId": "92631042436d296ddd27b9fb4a29041e0070af59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
