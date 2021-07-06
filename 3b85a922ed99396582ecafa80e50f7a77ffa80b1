@@ -16,6 +16,57 @@
       "message": "PTAL!",
       "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdacb86e_1fa27ac7",
+        "filename": "src/logging/counters-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-06T14:27:33Z",
+      "side": 1,
+      "message": "You could increase the minimum to 100000, to avoid unused buckets.",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66e2264_59bde2f1",
+        "filename": "src/wasm/function-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-06T14:27:33Z",
+      "side": 1,
+      "message": "That\u0027s 100M, not 100k. We have the \"KB\" constant defined in globals.h, so you can write this as \"100 * kB\" (and remove the comment).\nProbably the same term can be used as the minimum when defining the histogram.",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0ca35d_a38bdc3e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-06T14:27:33Z",
+      "side": 1,
+      "message": "Since this is a testing function only, I would say we can remove the sampling from here.",
+      "revId": "3b85a922ed99396582ecafa80e50f7a77ffa80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
