@@ -1,7 +1,7 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import {formatBytes} from '../helper.mjs';
+import {formatBytes, formatDurationMicros} from '../helper.mjs';
 
 import {LogEntry} from './log.mjs';
 
@@ -48,12 +48,36 @@ export class DeoptLogEntry extends LogEntry {
   }
 }
 
+class FunctionExecution {
+  constructor(startTime) {
+    this._startTime = startTime;
+    this._endTime = -1;
+  }
+
+  end(endTime) {
+    this._endTime = endTime;
+  }
+
+  get startTime() {
+    return this._startTime;
+  }
+
+  get duration() {
+    if (this._endTime == -1) {
+      throw new Error('Function without end time');
+    }
+    return this._endTime - this._startTime;
+  }
+};
+
 export class CodeLogEntry extends LogEntry {
   constructor(type, time, kindName, kind, entry) {
     super(type, time);
     this._kind = kind;
     this._kindName = kindName;
     this._entry = entry;
+    this._executions = [];
+    this._childDurationSum = 0;
     entry.logEntry = this;
   }
 
@@ -94,6 +118,10 @@ export class CodeLogEntry extends LogEntry {
     return entries.map(each => each.logEntry);
   }
 
+  get executionCount() {
+    return this._executions.length;
+  }
+
   toString() {
     return `Code(${this.type})`;
   }
@@ -101,13 +129,57 @@ export class CodeLogEntry extends LogEntry {
   get toolTipDict() {
     const dict = super.toolTipDict;
     dict.size = formatBytes(dict.size);
+    dict.durationSum = formatDurationMicros(dict.durationSum);
+    dict.selfDurationSum = formatDurationMicros(dict.selfDurationSum);
+    dict.firstExecutionStartTime =
+        formatDurationMicros(dict.firstExecutionStartTime);
     return dict;
+  }
+
+  startExecution(startTime) {
+    this._executions.push(new FunctionExecution(startTime));
+  }
+
+  endExecution(endTime) {
+    this._executions[this._executions.length - 1].end(endTime);
+  }
+
+  removeUnfinishedExecution() {
+    this._executions.pop();
+  }
+
+  addChildDuration(duration) {
+    this._childDurationSum += duration;
+  }
+
+  get lastDuration() {
+    return this._executions[this._executions.length - 1].duration;
+  }
+
+  get durationSum() {
+    let sum = 0;
+    for (let e of this._executions) {
+      sum += e.duration;
+    }
+    return sum;
+  }
+
+  get selfDurationSum() {
+    return this.durationSum - this._childDurationSum;
+  }
+
+  get firstExecutionStartTime() {
+    if (this._executions.length > 0) {
+      return this._executions[0].startTime;
+    }
+    return -1;
   }
 
   static get propertyNames() {
     return [
       'functionName', 'sourcePosition', 'kindName', 'size', 'type', 'kind',
-      'script', 'source', 'code', 'variants'
+      'script', 'source', 'code', 'variants', 'durationSum', 'selfDurationSum',
+      'firstExecutionStartTime', 'executionCount'
     ];
   }
 }
