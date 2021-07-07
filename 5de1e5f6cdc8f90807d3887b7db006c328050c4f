@@ -16,6 +16,23 @@
       "message": "Michael PTAL\nMerge conflict would be resolved before submission. Bots could run and were green though",
       "revId": "5de1e5f6cdc8f90807d3887b7db006c328050c4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e62164a_e4cf6e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T09:29:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "5de1e5f6cdc8f90807d3887b7db006c328050c4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
