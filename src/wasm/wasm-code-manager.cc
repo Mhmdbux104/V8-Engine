@@ -838,9 +838,11 @@ size_t WasmCodeAllocator::GetNumCodeSpaces() const {
 constexpr base::AddressRegion WasmCodeAllocator::kUnrestrictedRegion;
 
 namespace {
-BoundsCheckStrategy GetBoundsChecks() {
+BoundsCheckStrategy GetBoundsChecks(const WasmModule* module) {
   if (!FLAG_wasm_bounds_checks) return kNoBoundsChecks;
   if (FLAG_wasm_enforce_bounds_checks) return kExplicitBoundsChecks;
+  // We do not have trap handler support for memory64 yet.
+  if (module->is_memory64) return kExplicitBoundsChecks;
     // TODO(clemensb): Enable trap handling in the arm64 simulator.
 #ifndef USE_SIMULATOR
   if (trap_handler::IsTrapHandlerEnabled()) return kTrapHandler;
@@ -861,7 +863,7 @@ NativeModule::NativeModule(const WasmFeatures& enabled,
       module_(std::move(module)),
       import_wrapper_cache_(std::unique_ptr<WasmImportWrapperCache>(
           new WasmImportWrapperCache())),
-      bounds_checks_(GetBoundsChecks()) {
+      bounds_checks_(GetBoundsChecks(module_.get())) {
   DCHECK(engine_scope_);
   // We receive a pointer to an empty {std::shared_ptr}, and install ourselve
   // there.
