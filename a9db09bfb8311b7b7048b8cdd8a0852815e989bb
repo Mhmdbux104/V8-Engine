@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188f5576_067e19a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T13:54:47Z",
+      "side": 1,
+      "message": "Hi Santiago,\nI chatted with Leszek, and he conveyed the common understanding of FitsRepresentation(), which means that the object can fit into the given representation *possibly after a conversion step.* The right predicate for my case is Representation::CanBeInPlaceChangedTo().",
+      "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
