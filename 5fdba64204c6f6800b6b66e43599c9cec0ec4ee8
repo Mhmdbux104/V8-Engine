@@ -16,6 +16,40 @@
       "message": "PTAL.",
       "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047d8129_d682add4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-07T14:54:14Z",
+      "side": 1,
+      "message": "Thanks. I am suggesting another approach, but this one LGTM too.",
+      "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c611374_7e8b599f",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-07T14:54:14Z",
+      "side": 1,
+      "message": "I think a simpler stategy would be to have every Control block store a vector of initialized locals. When pushing a block, it would start with a copy of its parent\u0027s initialization vector. Then setting a local as initialized is a matter of setting a bit in the current control\u0027s vector, and rollback is a nop.\nThat said I do not mind your approach either.",
+      "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
