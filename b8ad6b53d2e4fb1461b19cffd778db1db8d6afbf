@@ -39,6 +39,30 @@
       },
       "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f372bbdb_5a745dd1",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-07T17:02:00Z",
+      "side": 1,
+      "message": "Would it be clearer to rename `physical` to `resident`?",
+      "parentUuid": "7b6de559_a21e85f9",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

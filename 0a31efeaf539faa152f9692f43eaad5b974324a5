@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2df514c1_294f6018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-07T17:02:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0a31efeaf539faa152f9692f43eaad5b974324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e397e3_aa9e8a99",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-07T17:02:00Z",
+      "side": 1,
+      "message": "Just just to make sure: is it guaranteed that the escaped pointer is never invalidated (i.e. never accesses the freed (relocated) backing store)?\n\nIf `current_page_stats_` always refers to the last element of `pages_stats`, maybe it could be a bit safer to avoid caching with a simple getter:\nPageStatistics\u0026 current_page_stats() { return pages_stats.back(); }\n\n(might not be worth a trouble, so feel free to ignore).",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "0a31efeaf539faa152f9692f43eaad5b974324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c123af_d92f381e",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-07T17:02:00Z",
+      "side": 1,
+      "message": "drive-by nit: const",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 15
+      },
+      "revId": "0a31efeaf539faa152f9692f43eaad5b974324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
