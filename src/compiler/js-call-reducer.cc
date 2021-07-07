@@ -4867,7 +4867,7 @@ Reduction JSCallReducer::ReduceJSCallWithSpread(Node* node) {
       n.effect(), n.control());
 }
 
-Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
+Reduction JSCallReducer::ReduceJSConstruct(Node* node, unsigned int depth) {
   JSConstructNode n(node);
   ConstructParameters const& p = n.Parameters();
   int arity = p.arity_without_implicit_args();
@@ -4913,6 +4913,11 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     } else if (feedback_target.has_value() &&
                !HeapObjectMatcher(new_target).HasResolvedValue() &&
                feedback_target->map().is_constructor()) {
+      if (depth >= kMaxBoundFunctionDepth) {
+        return ReduceForInsufficientFeedback(
+            node, DeoptimizeReason::kTooManyNestedBoundFunctions);
+      }
+
       Node* new_target_feedback = jsgraph()->Constant(*feedback_target);
 
       // Check that the {new_target} is still the {new_target_feedback}.
@@ -4930,7 +4935,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       }
 
       // Try to further reduce the JSConstruct {node}.
-      return Changed(node).FollowedBy(ReduceJSConstruct(node));
+      return Changed(node).FollowedBy(ReduceJSConstruct(node, ++depth));
     }
   }
 
@@ -5011,6 +5016,10 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
           break;
       }
     } else if (target_ref.IsJSBoundFunction()) {
+      if (depth >= kMaxBoundFunctionDepth) {
+        return ReduceForInsufficientFeedback(
+            node, DeoptimizeReason::kTooManyNestedBoundFunctions);
+      }
       JSBoundFunctionRef function = target_ref.AsJSBoundFunction();
       if (!function.serialized()) return NoChange();
       ObjectRef bound_target_function = function.bound_target_function();
@@ -5056,7 +5065,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
                                         p.frequency(), FeedbackSource()));
 
       // Try to further reduce the JSConstruct {node}.
-      return Changed(node).FollowedBy(ReduceJSConstruct(node));
+      return Changed(node).FollowedBy(ReduceJSConstruct(node, ++depth));
     }
 
     // TODO(bmeurer): Also support optimizing proxies here.
@@ -5066,6 +5075,11 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
   // we can just fold the construction and construct the bound target
   // function directly instead.
   if (target->opcode() == IrOpcode::kJSCreateBoundFunction) {
+    if (depth >= kMaxBoundFunctionDepth) {
+      return ReduceForInsufficientFeedback(
+          node, DeoptimizeReason::kTooManyNestedBoundFunctions);
+    }
+
     Node* bound_target_function = NodeProperties::GetValueInput(target, 0);
     int const bound_arguments_length =
         static_cast<int>(CreateBoundFunctionParametersOf(target->op()).arity());
@@ -5095,7 +5109,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
                                       p.frequency(), FeedbackSource()));
 
     // Try to further reduce the JSConstruct {node}.
-    return Changed(node).FollowedBy(ReduceJSConstruct(node));
+    return Changed(node).FollowedBy(ReduceJSConstruct(node, ++depth));
   }
 
   return NoChange();
