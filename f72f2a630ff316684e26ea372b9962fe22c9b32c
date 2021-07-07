@@ -37,6 +37,41 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0368cef3_7a7fc8fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-07T09:20:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand the argument. Wouldn\u0027t AllocateRawWithLightRetrySlowPath also run GC if it cannot allocate?\n\nI can try to make it more conservative, but we can never know a good estimate size without a first pass to the bytecotes (which is costly). It is also hard to estimate reloc info size (although I might try to move this to a zone instead).\n\nIf we are conservative, could this not fragmentate the memory? Taking the \"rest\" of the LAB would avoid fragmentation.",
+      "parentUuid": "8bd82f5e_3eca24fd",
+      "revId": "f72f2a630ff316684e26ea372b9962fe22c9b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb562270_b3c953cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-07T09:20:35Z",
+      "side": 1,
+      "message": "Thanks for the review Michael!",
+      "revId": "f72f2a630ff316684e26ea372b9962fe22c9b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f0a127_413f0397",
         "filename": "src/heap/heap-inl.h",
         "patchSetId": 8
@@ -48,6 +83,30 @@
       "writtenOn": "2021-07-07T08:56:34Z",
       "side": 1,
       "message": "IIUC, then this breaks --no-inline-new which is supposed to disable LAB allocation.",
+      "range": {
+        "startLine": 372,
+        "startChar": 17,
+        "endLine": 372,
+        "endChar": 21
+      },
+      "revId": "f72f2a630ff316684e26ea372b9962fe22c9b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865820ec_8aaeb13e",
+        "filename": "src/heap/heap-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-07T09:20:35Z",
+      "side": 1,
+      "message": "Thanks. I am not versed with the heap/GC code. Should I just add !FLAG_inline_new to the fallback if?",
+      "parentUuid": "d2f0a127_413f0397",
       "range": {
         "startLine": 372,
         "startChar": 17,
