@@ -6,7 +6,9 @@
 
 #include "src/execution/isolate.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 #include <stdlib.h>
 
@@ -6183,5 +6185,3 @@ V8_EXPORT_PRIVATE extern bool _v8_internal_Simulator_ExecDebugCommand(
   i::MemCopy(command_copy.get(), command, len + 1);
   return simulator->ExecDebugCommand(std::move(command_copy));
 }
-
-#endif  // USE_SIMULATOR

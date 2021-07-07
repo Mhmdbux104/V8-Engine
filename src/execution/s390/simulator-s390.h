@@ -15,8 +15,9 @@
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
 
-#if defined(USE_SIMULATOR)
-// Running with a simulator.
+#ifndef USE_SIMULATOR
+#error This header should only be included in simulator builds.
+#endif
 
 #include "src/base/hashmap.h"
 #include "src/codegen/assembler.h"
@@ -1245,5 +1246,4 @@ class Simulator : public SimulatorBase {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // defined(USE_SIMULATOR)
 #endif  // V8_EXECUTION_S390_SIMULATOR_S390_H_

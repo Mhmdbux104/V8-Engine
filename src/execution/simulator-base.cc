@@ -7,7 +7,9 @@
 #include "src/execution/isolate.h"
 #include "src/execution/simulator.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 namespace v8 {
 namespace internal {
@@ -98,5 +100,3 @@ Redirection* Redirection::Get(Address external_function,
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // defined(USE_SIMULATOR)

@@ -4,8 +4,9 @@
 
 #include "src/execution/mips64/simulator-mips64.h"
 
-// Only build the simulator if not compiling for real MIPS hardware.
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 #include <limits.h>
 #include <stdarg.h>
@@ -7720,5 +7721,3 @@ void Simulator::GlobalMonitor::RemoveLinkedAddress(
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // USE_SIMULATOR

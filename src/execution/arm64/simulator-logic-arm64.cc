@@ -4,7 +4,9 @@
 
 #include "src/execution/arm64/simulator-arm64.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 #include <cmath>
 
@@ -4226,5 +4228,3 @@ LogicVRegister Simulator::ucvtf(VectorFormat vform, LogicVRegister dst,
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // USE_SIMULATOR

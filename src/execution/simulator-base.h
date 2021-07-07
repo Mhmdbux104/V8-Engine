@@ -11,7 +11,9 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This header should only be included in simulator builds.
+#endif
 
 namespace v8 {
 namespace internal {
@@ -179,5 +181,4 @@ class Redirection {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // defined(USE_SIMULATOR)
 #endif  // V8_EXECUTION_SIMULATOR_BASE_H_

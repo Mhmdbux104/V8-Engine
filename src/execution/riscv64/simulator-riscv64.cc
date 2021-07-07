@@ -42,8 +42,9 @@
 
 #include "src/execution/riscv64/simulator-riscv64.h"
 
-// Only build the simulator if not compiling for real RISCV hardware.
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This header should only be included in simulator builds.
+#endif
 
 #include <limits.h>
 #include <math.h>
@@ -3811,5 +3812,3 @@ void Simulator::GlobalMonitor::RemoveLinkedAddress(
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // USE_SIMULATOR

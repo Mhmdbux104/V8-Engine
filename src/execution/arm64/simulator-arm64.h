@@ -8,7 +8,9 @@
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This header should only be included in simulator builds.
+#endif
 
 #include <stdarg.h>
 
@@ -2517,5 +2519,4 @@ inline float Simulator::FPDefaultNaN<float>() {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // defined(USE_SIMULATOR)
 #endif  // V8_EXECUTION_ARM64_SIMULATOR_ARM64_H_

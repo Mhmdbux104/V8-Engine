@@ -2652,7 +2652,6 @@ v8_header_set("v8_internal_headers") {
     "src/execution/protectors.h",
     "src/execution/runtime-profiler.h",
     "src/execution/shared-mutex-guard-if-off-thread.h",
-    "src/execution/simulator-base.h",
     "src/execution/simulator.h",
     "src/execution/stack-guard.h",
     "src/execution/thread-id.h",
@@ -3140,6 +3139,10 @@ v8_header_set("v8_internal_headers") {
     "src/zone/zone.h",
   ]
 
+  if (target_is_simulator) {
+    sources += [ "src/execution/simulator-base.h" ]
+  }
+
   if (v8_use_perfetto) {
     sources -= [ "//base/trace_event/common/trace_event_common.h" ]
   }
@@ -3332,10 +3335,12 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/backend/arm/instruction-codes-arm.h",
       "src/compiler/backend/arm/unwinding-info-writer-arm.h",
       "src/execution/arm/frame-constants-arm.h",
-      "src/execution/arm/simulator-arm.h",
       "src/regexp/arm/regexp-macro-assembler-arm.h",
       "src/wasm/baseline/arm/liftoff-assembler-arm.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/arm/simulator-arm.h" ]
+    }
   } else if (v8_current_cpu == "arm64") {
     sources += [  ### gcmole(arch:arm64) ###
       "src/baseline/arm64/baseline-assembler-arm64-inl.h",
@@ -3355,10 +3360,12 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/backend/arm64/unwinding-info-writer-arm64.h",
       "src/diagnostics/arm64/disasm-arm64.h",
       "src/execution/arm64/frame-constants-arm64.h",
-      "src/execution/arm64/simulator-arm64.h",
       "src/regexp/arm64/regexp-macro-assembler-arm64.h",
       "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/arm64/simulator-arm64.h" ]
+    }
     if (v8_control_flow_integrity) {
       sources += [ "src/execution/arm64/pointer-authentication-arm64.h" ]
     }
@@ -3379,10 +3386,12 @@ v8_header_set("v8_internal_headers") {
       "src/codegen/mips/register-mips.h",
       "src/compiler/backend/mips/instruction-codes-mips.h",
       "src/execution/mips/frame-constants-mips.h",
-      "src/execution/mips/simulator-mips.h",
       "src/regexp/mips/regexp-macro-assembler-mips.h",
       "src/wasm/baseline/mips/liftoff-assembler-mips.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/mips/simulator-mips.h" ]
+    }
   } else if (v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
     sources += [  ### gcmole(arch:mips64el) ###
       "src/baseline/mips64/baseline-assembler-mips64-inl.h",
@@ -3394,10 +3403,12 @@ v8_header_set("v8_internal_headers") {
       "src/codegen/mips64/register-mips64.h",
       "src/compiler/backend/mips64/instruction-codes-mips64.h",
       "src/execution/mips64/frame-constants-mips64.h",
-      "src/execution/mips64/simulator-mips64.h",
       "src/regexp/mips64/regexp-macro-assembler-mips64.h",
       "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/mips64/simulator-mips64.h" ]
+    }
   } else if (v8_current_cpu == "ppc") {
     sources += [  ### gcmole(arch:ppc) ###
       "src/codegen/ppc/assembler-ppc-inl.h",
@@ -3409,10 +3420,12 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/backend/ppc/instruction-codes-ppc.h",
       "src/compiler/backend/ppc/unwinding-info-writer-ppc.h",
       "src/execution/ppc/frame-constants-ppc.h",
-      "src/execution/ppc/simulator-ppc.h",
       "src/regexp/ppc/regexp-macro-assembler-ppc.h",
       "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/ppc/simulator-ppc.h" ]
+    }
   } else if (v8_current_cpu == "ppc64") {
     sources += [  ### gcmole(arch:ppc64) ###
       "src/codegen/ppc/assembler-ppc-inl.h",
@@ -3424,10 +3437,12 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/backend/ppc/instruction-codes-ppc.h",
       "src/compiler/backend/ppc/unwinding-info-writer-ppc.h",
       "src/execution/ppc/frame-constants-ppc.h",
-      "src/execution/ppc/simulator-ppc.h",
       "src/regexp/ppc/regexp-macro-assembler-ppc.h",
       "src/wasm/baseline/ppc/liftoff-assembler-ppc.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/ppc/simulator-ppc.h" ]
+    }
   } else if (v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     sources += [  ### gcmole(arch:s390) ###
       "src/baseline/s390/baseline-assembler-s390-inl.h",
@@ -3441,10 +3456,12 @@ v8_header_set("v8_internal_headers") {
       "src/compiler/backend/s390/instruction-codes-s390.h",
       "src/compiler/backend/s390/unwinding-info-writer-s390.h",
       "src/execution/s390/frame-constants-s390.h",
-      "src/execution/s390/simulator-s390.h",
       "src/regexp/s390/regexp-macro-assembler-s390.h",
       "src/wasm/baseline/s390/liftoff-assembler-s390.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/s390/simulator-s390.h" ]
+    }
   } else if (v8_current_cpu == "riscv64") {
     sources += [  ### gcmole(arch:riscv64) ###
       "src/codegen/riscv64/assembler-riscv64-inl.h",
@@ -3454,10 +3471,12 @@ v8_header_set("v8_internal_headers") {
       "src/codegen/riscv64/register-riscv64.h",
       "src/compiler/backend/riscv64/instruction-codes-riscv64.h",
       "src/execution/riscv64/frame-constants-riscv64.h",
-      "src/execution/riscv64/simulator-riscv64.h",
       "src/regexp/riscv64/regexp-macro-assembler-riscv64.h",
       "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/riscv64/simulator-riscv64.h" ]
+    }
   }
 
   public_deps = [
@@ -3795,7 +3814,6 @@ v8_source_set("v8_base_without_compiler") {
     "src/execution/microtask-queue.cc",
     "src/execution/protectors.cc",
     "src/execution/runtime-profiler.cc",
-    "src/execution/simulator-base.cc",
     "src/execution/stack-guard.cc",
     "src/execution/thread-id.cc",
     "src/execution/thread-local-top.cc",
@@ -4092,6 +4110,10 @@ v8_source_set("v8_base_without_compiler") {
     "src/zone/zone.cc",
   ]
 
+  if (target_is_simulator) {
+    sources += [ "src/execution/simulator-base.cc" ]
+  }
+
   if (v8_enable_webassembly) {
     sources += [
       "src/asmjs/asm-js.cc",
@@ -4234,9 +4256,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/arm/eh-frame-arm.cc",
       "src/diagnostics/arm/unwinder-arm.cc",
       "src/execution/arm/frame-constants-arm.cc",
-      "src/execution/arm/simulator-arm.cc",
       "src/regexp/arm/regexp-macro-assembler-arm.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/arm/simulator-arm.cc" ]
+    }
   } else if (v8_current_cpu == "arm64") {
     sources += [  ### gcmole(arch:arm64) ###
       "src/codegen/arm64/assembler-arm64.cc",
@@ -4257,10 +4281,14 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/arm64/unwinder-arm64.cc",
       "src/execution/arm64/frame-constants-arm64.cc",
       "src/execution/arm64/pointer-auth-arm64.cc",
-      "src/execution/arm64/simulator-arm64.cc",
-      "src/execution/arm64/simulator-logic-arm64.cc",
       "src/regexp/arm64/regexp-macro-assembler-arm64.cc",
     ]
+    if (target_is_simulator) {
+      sources += [
+        "src/execution/arm64/simulator-arm64.cc",
+        "src/execution/arm64/simulator-logic-arm64.cc",
+      ]
+    }
     if (v8_enable_webassembly && current_cpu == "arm64" && is_mac) {
       sources += [
         "src/trap-handler/handler-inside-posix.cc",
@@ -4284,9 +4312,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/mips/disasm-mips.cc",
       "src/diagnostics/mips/unwinder-mips.cc",
       "src/execution/mips/frame-constants-mips.cc",
-      "src/execution/mips/simulator-mips.cc",
       "src/regexp/mips/regexp-macro-assembler-mips.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/mips/simulator-mips.cc" ]
+    }
   } else if (v8_current_cpu == "mips64" || v8_current_cpu == "mips64el") {
     sources += [  ### gcmole(arch:mips64el) ###
       "src/codegen/mips64/assembler-mips64.cc",
@@ -4301,9 +4331,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/mips64/disasm-mips64.cc",
       "src/diagnostics/mips64/unwinder-mips64.cc",
       "src/execution/mips64/frame-constants-mips64.cc",
-      "src/execution/mips64/simulator-mips64.cc",
       "src/regexp/mips64/regexp-macro-assembler-mips64.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/mips64/simulator-mips64.cc" ]
+    }
   } else if (v8_current_cpu == "ppc") {
     sources += [  ### gcmole(arch:ppc) ###
       "src/codegen/ppc/assembler-ppc.cc",
@@ -4319,9 +4351,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/ppc/eh-frame-ppc.cc",
       "src/diagnostics/ppc/unwinder-ppc.cc",
       "src/execution/ppc/frame-constants-ppc.cc",
-      "src/execution/ppc/simulator-ppc.cc",
       "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/ppc/simulator-ppc.cc" ]
+    }
   } else if (v8_current_cpu == "ppc64") {
     sources += [  ### gcmole(arch:ppc64) ###
       "src/codegen/ppc/assembler-ppc.cc",
@@ -4337,9 +4371,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/ppc/eh-frame-ppc.cc",
       "src/diagnostics/ppc/unwinder-ppc.cc",
       "src/execution/ppc/frame-constants-ppc.cc",
-      "src/execution/ppc/simulator-ppc.cc",
       "src/regexp/ppc/regexp-macro-assembler-ppc.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/ppc/simulator-ppc.cc" ]
+    }
   } else if (v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     sources += [  ### gcmole(arch:s390) ###
       "src/codegen/s390/assembler-s390.cc",
@@ -4355,9 +4391,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/s390/eh-frame-s390.cc",
       "src/diagnostics/s390/unwinder-s390.cc",
       "src/execution/s390/frame-constants-s390.cc",
-      "src/execution/s390/simulator-s390.cc",
       "src/regexp/s390/regexp-macro-assembler-s390.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/s390/simulator-s390.cc" ]
+    }
   } else if (v8_current_cpu == "riscv64") {
     sources += [  ### gcmole(arch:riscv64) ###
       "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
@@ -4375,9 +4413,11 @@ v8_source_set("v8_base_without_compiler") {
       "src/diagnostics/riscv64/disasm-riscv64.cc",
       "src/diagnostics/riscv64/unwinder-riscv64.cc",
       "src/execution/riscv64/frame-constants-riscv64.cc",
-      "src/execution/riscv64/simulator-riscv64.cc",
       "src/regexp/riscv64/regexp-macro-assembler-riscv64.cc",
     ]
+    if (target_is_simulator) {
+      sources += [ "src/execution/riscv64/simulator-riscv64.cc" ]
+    }
   }
 
   # Architecture independent but platform-specific sources

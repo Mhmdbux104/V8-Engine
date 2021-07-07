@@ -52,6 +52,19 @@
 // globals.h defines USE_SIMULATOR.
 #include "src/common/globals.h"
 
+#ifndef USE_SIMULATOR
+#error This header should only be included in simulator builds.
+#endif
+
+#include "src/base/hashmap.h"
+#include "src/codegen/assembler.h"
+#include "src/codegen/riscv64/constants-riscv64.h"
+#include "src/execution/simulator-base.h"
+#include "src/utils/allocation.h"
+
+namespace v8 {
+namespace internal {
+
 template <typename T>
 int Compare(const T& a, const T& b) {
   if (a == b)
@@ -68,18 +81,6 @@ template <typename T,
 T Nabs(T a) {
   return a < 0 ? a : -a;
 }
-
-#if defined(USE_SIMULATOR)
-// Running with a simulator.
-
-#include "src/base/hashmap.h"
-#include "src/codegen/assembler.h"
-#include "src/codegen/riscv64/constants-riscv64.h"
-#include "src/execution/simulator-base.h"
-#include "src/utils/allocation.h"
-
-namespace v8 {
-namespace internal {
 
 // -----------------------------------------------------------------------------
 // Utility types and functions for RISCV
@@ -819,5 +820,4 @@ class Simulator : public SimulatorBase {
 }  // namespace internal
 }  // namespace v8
 
-#endif  // defined(USE_SIMULATOR)
 #endif  // V8_EXECUTION_RISCV64_SIMULATOR_RISCV64_H_

@@ -4,8 +4,9 @@
 
 #include "src/execution/s390/simulator-s390.h"
 
-// Only build the simulator if not compiling for real s390 hardware.
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -11337,5 +11338,3 @@ EVALUATE(CXZT) {
 
 }  // namespace internal
 }  // namespace v8
-
-#endif  // USE_SIMULATOR

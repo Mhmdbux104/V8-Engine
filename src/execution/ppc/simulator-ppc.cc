@@ -4,7 +4,9 @@
 
 #include "src/execution/ppc/simulator-ppc.h"
 
-#if defined(USE_SIMULATOR)
+#ifndef USE_SIMULATOR
+#error This file should only be compiled for simulator builds.
+#endif
 
 #include <stdarg.h>
 #include <stdlib.h>
@@ -5312,4 +5314,3 @@ bool Simulator::GlobalMonitor::NotifyStoreExcl(uintptr_t addr,
 }  // namespace v8
 
 #undef SScanF
-#endif  // USE_SIMULATOR
