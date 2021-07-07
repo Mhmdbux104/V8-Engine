@@ -16,6 +16,23 @@
       "message": "Really great to move this up to globals, it\u0027s a good thing to know generally.",
       "revId": "5db480e3f22ecc2d009ace9aa5e9588e5cc6fccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c9007b_054fa4b4",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 4179,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T15:57:07Z",
+      "side": 0,
+      "message": "Should we modify this to use PointsToLiteral rather than delete it?\nsite.boilerplate would return `{}` if we are not pointing to a literal.\n\nAlso, since the AllocationSiteRef::boilerplate() has a TryMakeRef we might just add:\n  if (!site.boilerplate().has_value()) return NoChange();\n\nUnless there\u0027s a reason I\u0027m missing that we are guaranteed a boilerplate here",
+      "revId": "5db480e3f22ecc2d009ace9aa5e9588e5cc6fccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

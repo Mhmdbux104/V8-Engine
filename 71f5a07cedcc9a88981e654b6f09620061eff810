@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fac7c150_bf7278a0",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T15:57:07Z",
+      "side": 1,
+      "message": "Should we do this before returning true rather than at the top of the method? Otherwise we might set serialized_as_boilerplate_ as true but then not really serialize it and return false, but we call it again and now we return true (as if we had serialized it correctly)",
+      "range": {
+        "startLine": 2152,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 36
+      },
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19b1fa4_0e75dc6d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T15:57:07Z",
+      "side": 1,
+      "message": "Are we expecting to serialize here? i.e. does it make sense to DCHECK it?",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7da471bf_51c99bb7",
@@ -31,6 +71,52 @@
       "writtenOn": "2021-07-07T09:28:32Z",
       "side": 1,
       "message": "Elegant choice to move the flag into the dependency.",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccfc72b_00fcb166",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T15:57:07Z",
+      "side": 1,
+      "message": "I can see that this was an int* but I don\u0027t understand why not just use an int like max_depth. I don\u0027t see us using the value after calling TryAllocateFastLiteral (i.e. we don\u0027t care for it as an \"out value\")",
+      "range": {
+        "startLine": 1654,
+        "startChar": 49,
+        "endLine": 1654,
+        "endChar": 51
+      },
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac8197e_59074ca0",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T15:57:07Z",
+      "side": 1,
+      "message": "nit: double space",
+      "range": {
+        "startLine": 1675,
+        "startChar": 57,
+        "endLine": 1675,
+        "endChar": 59
+      },
       "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
