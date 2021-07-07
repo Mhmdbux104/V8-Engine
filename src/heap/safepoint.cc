@@ -21,13 +21,24 @@ namespace internal {
 GlobalSafepoint::GlobalSafepoint(Heap* heap)
     : heap_(heap), local_heaps_head_(nullptr), active_safepoint_scopes_(0) {}
 
-void GlobalSafepoint::EnterSafepointScope(StopMainThread stop_main_thread) {
+void GlobalSafepoint::EnterSafepointScopeWithTracing(
+    StopMainThread stop_main_thread) {
   if (++active_safepoint_scopes_ > 1) return;
 
   TimedHistogramScope timer(
       heap_->isolate()->counters()->gc_time_to_safepoint());
   TRACE_GC(heap_->tracer(), GCTracer::Scope::TIME_TO_SAFEPOINT);
 
+  StopThreads(stop_main_thread);
+}
+
+void GlobalSafepoint::EnterSafepointScope(StopMainThread stop_main_thread) {
+  if (++active_safepoint_scopes_ > 1) return;
+
+  StopThreads(stop_main_thread);
+}
+
+void GlobalSafepoint::StopThreads(StopMainThread stop_main_thread) {
   local_heaps_mutex_.Lock();
 
   barrier_.Arm();
@@ -152,7 +163,8 @@ void GlobalSafepoint::Barrier::WaitInUnpark() {
 }
 
 SafepointScope::SafepointScope(Heap* heap) : safepoint_(heap->safepoint()) {
-  safepoint_->EnterSafepointScope(GlobalSafepoint::StopMainThread::kNo);
+  safepoint_->EnterSafepointScopeWithTracing(
+      GlobalSafepoint::StopMainThread::kNo);
 }
 
 SafepointScope::~SafepointScope() {
