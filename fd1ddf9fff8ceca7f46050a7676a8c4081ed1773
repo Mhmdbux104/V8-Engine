@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76b62aef_43d1e487",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-07T13:21:17Z",
+      "side": 1,
+      "message": "PTAL. (Dominik, FYI)\n\nWriting a test would be quite hard I think.",
+      "revId": "fd1ddf9fff8ceca7f46050a7676a8c4081ed1773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
