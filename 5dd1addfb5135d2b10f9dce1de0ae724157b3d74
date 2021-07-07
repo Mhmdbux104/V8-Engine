@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ee5402_fefd15b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-07T14:55:25Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9e135d2_b6c52b0d",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceebf10d_bc275ff1",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-07T14:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9e135d2_b6c52b0d",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe558ea4_ccf3fd39",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-07-07T12:02:59Z",
       "side": 1,
       "message": "Let\u0027s keep a TODO here to improve this strategy, so that we don\u0027t completely discard the inputs.",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcd13b6_e84824ea",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-07T14:55:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe558ea4_ccf3fd39",
       "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
