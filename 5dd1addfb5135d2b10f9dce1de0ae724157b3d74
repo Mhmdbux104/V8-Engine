@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed13e60c_6680331f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-07T12:02:59Z",
+      "side": 1,
+      "message": "LGTM with nits, thanks!",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9e135d2_b6c52b0d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-07T12:02:59Z",
+      "side": 1,
+      "message": "nit: Let\u0027s remove the \"!\" and switch the if and else blocks.",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe558ea4_ccf3fd39",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-07T12:02:59Z",
+      "side": 1,
+      "message": "Let\u0027s keep a TODO here to improve this strategy, so that we don\u0027t completely discard the inputs.",
+      "revId": "5dd1addfb5135d2b10f9dce1de0ae724157b3d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
