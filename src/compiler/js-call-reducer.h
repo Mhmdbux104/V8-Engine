@@ -132,7 +132,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
       CallFrequency const& frequency, FeedbackSource const& feedback_source,
       SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation,
       Node* target, Effect effect, Control control);
-  Reduction ReduceJSConstruct(Node* node);
+  Reduction ReduceJSConstruct(Node* node, unsigned int depth = 0);
   Reduction ReduceJSConstructWithArrayLike(Node* node);
   Reduction ReduceJSConstructWithSpread(Node* node);
   Reduction ReduceJSCall(Node* node);
@@ -266,6 +266,7 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
   std::set<Node*> waitlist_;
 
   bool has_wasm_calls_ = false;
+  unsigned int kMaxBoundFunctionDepth = 3000;
 };
 
 }  // namespace compiler
