@@ -20,6 +20,11 @@ InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToNew(MemoryChunk* chunk) {
   return InvalidatedSlotsFilter(chunk, chunk->invalidated_slots<OLD_TO_NEW>());
 }
 
+InvalidatedSlotsFilter InvalidatedSlotsFilter::OldToCode(MemoryChunk* chunk) {
+  // OLD_TO_CODE slots are never invalidated.
+  return InvalidatedSlotsFilter(chunk, nullptr);
+}
+
 InvalidatedSlotsFilter::InvalidatedSlotsFilter(
     MemoryChunk* chunk, InvalidatedSlots* invalidated_slots) {
   invalidated_slots = invalidated_slots ? invalidated_slots : &empty_;

@@ -41,6 +41,13 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
     VisitPointersImpl(host, start, end);
   }
 
+  V8_INLINE void VisitCodePointer(HeapObject host, CodeObjectSlot slot) final {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // TODO(code_cage_base):
+    // PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+    UNIMPLEMENTED();
+  }
+
   V8_INLINE void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
     Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
     HandleSlot(host, FullHeapObjectSlot(&target), target);
@@ -117,8 +124,15 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
       // We cannot call MarkCompactCollector::RecordSlot because that checks
       // that the host page is not in young generation, which does not hold
       // for pending large pages.
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          MemoryChunk::FromHeapObject(host), slot.address());
+      if (V8_EXTERNAL_CODE_SPACE_BOOL &&
+          MemoryChunk::FromHeapObject(target)->IsFlagSet(
+              MemoryChunk::IS_EXECUTABLE)) {
+        RememberedSet<OLD_TO_CODE>::Insert<AccessMode::ATOMIC>(
+            MemoryChunk::FromHeapObject(host), slot.address());
+      } else {
+        RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
+            MemoryChunk::FromHeapObject(host), slot.address());
+      }
     }
   }
 
