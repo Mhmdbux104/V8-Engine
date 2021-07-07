@@ -16,6 +16,46 @@
       "message": "Hi Santiago,\nI chatted with Leszek, and he conveyed the common understanding of FitsRepresentation(), which means that the object can fit into the given representation *possibly after a conversion step.* The right predicate for my case is Representation::CanBeInPlaceChangedTo().",
       "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad27c9d_100a4a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T14:42:26Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6091c484_537a715b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T14:42:26Z",
+      "side": 1,
+      "message": "drive-by suggestion:\n  TRACE_BROKER_MISSING(broker, \"Mismatched representation for \" \u003c\u003c holder \u003c\u003c \". Expected \" \u003c\u003c representation \u003c\u003c \", have: \u003c\u003c value_representation);\n\nor similar to be a bit more explicit in the error message.",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 77
+      },
+      "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
