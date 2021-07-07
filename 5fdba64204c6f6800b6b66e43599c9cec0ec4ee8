@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "693cb788_05b19352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-07T15:39:08Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c611374_7e8b599f",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-07-07T14:54:14Z",
       "side": 1,
       "message": "I think a simpler stategy would be to have every Control block store a vector of initialized locals. When pushing a block, it would start with a copy of its parent\u0027s initialization vector. Then setting a local as initialized is a matter of setting a bit in the current control\u0027s vector, and rollback is a nop.\nThat said I do not mind your approach either.",
+      "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad99a802_7c6e515d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2146,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-07T15:39:08Z",
+      "side": 1,
+      "message": "I agree that that would be simpler; however I prefer the current approach because it avoids O(nested_block_depth * num_locals) memory consumption. We expect both of those numbers to get pretty big for certain functions, and we want validation to be efficient and scalable.",
+      "parentUuid": "8c611374_7e8b599f",
       "revId": "5fdba64204c6f6800b6b66e43599c9cec0ec4ee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
