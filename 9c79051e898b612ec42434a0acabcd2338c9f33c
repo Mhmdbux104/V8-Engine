@@ -16,6 +16,274 @@
       "message": "PTAL for a first round of reviews, especially from Mark regarding the inline assembly. Actual uses of trap_handler::ProbeMemory will be added in a follow-up CL. I have a prototype that is working, but I need to clean up a few things before uploading it.",
       "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e1bece_dcd2e877",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4272,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Nit: capitalise as \"Trap\"",
+      "range": {
+        "startLine": 4272,
+        "startChar": 8,
+        "endLine": 4272,
+        "endChar": 12
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf0a0f9_1f698dd2",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "I would recommend declaring these as unsized arrays:\n\n extern \"C\" char probe_memory_address[];\n\nvoid* is misleading because dereferencing probe_memory_address (rather than taking its address) will not give the address you want.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48afb2cf_7bc34815",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Could you prefix these new globals with \"v8_\" or \"V8\" to give some namespacing?",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65730412_98ac9c9f",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Nit: It\u0027s better to put #error strings in \"\" quotes.  This allows apostrophes in the strings.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "909e6257_d520ec4f",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Nit: This is mixing the terms \"pc\" and \"ip\" within the same code block.  Can you use \"ip\" to match the existing code?",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "232b55ce_beafc62c",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Could you name this \"simulated_ip_reg\"/\"simulated_pc_reg\" just to emphasise that it\u0027s the simulated value?",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd2040d_dfe93bce",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Technically you need to use .pushsection/.popsection in a top-level asm() block, otherwise it is not defined what section the code will get put into.  (It might get put into a non-executable data section.)",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982a16b1_2a64a46c",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Is there anything that stops this from being built on Windows?  Windows uses different calling conventions on x86-64.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7610c977_2d7a128e",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "It would be good to say what you mean by \"probe\".  e.g. \"Probe a memory address by doing a 1-byte read from the given address.  If the address is not readable, this will cause a trap as usual, but the trap handler will recognise the address of the instruction doing the access and treat it specially...\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca6e14a2_b48ef9c3",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Nit: 2 spaces, should be 1",
+      "range": {
+        "startLine": 491,
+        "startChar": 30,
+        "endLine": 491,
+        "endChar": 46
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8705c11f_f1dd6c60",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Can you also add a test that calls ProbeMemory() and covers the case where it enters the trap handler and returns a non-zero value?\n\nThat will involve registering some dummy values with trap_handler::RegisterHandlerData().",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8135c6_3df1c0f1",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "You can just set this flag from C++ code.  That would be simpler.  It\u0027s not necessary to do it in assembled code.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619b3efa_ad6357b8",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be matched with a v8::internal::trap_handler::RemoveTrapHandler() at the end to clean up?  The existing tests do that.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6446eaf7_b6383dc1",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-07T19:01:51Z",
+      "side": 1,
+      "message": "You should also clean up by unregistering the data (with ReleaseHandlerData()).",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
