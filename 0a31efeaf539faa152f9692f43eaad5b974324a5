@@ -62,6 +62,29 @@
       },
       "revId": "0a31efeaf539faa152f9692f43eaad5b974324a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8956e3_14bca3ad",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-07T17:50:21Z",
+      "side": 1,
+      "message": "This line is now redundant.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 145,
+        "endChar": 65
+      },
+      "revId": "0a31efeaf539faa152f9692f43eaad5b974324a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
