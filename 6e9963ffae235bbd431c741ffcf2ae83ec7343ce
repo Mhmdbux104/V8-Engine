@@ -39,6 +39,30 @@
       },
       "revId": "6e9963ffae235bbd431c741ffcf2ae83ec7343ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9033f0cc_d364f97b",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2021-07-07T09:31:00Z",
+      "side": 1,
+      "message": "The issue is that these are being compared as floats, and floats can\u0027t represent INT32_MAX, only INT32_MAX + 1.\n\nIf m.Call(i) is actually an int, then the right fix is to instead change all these to CHECK_EQ.  If it is indeed a float, as I assume due to the use of CHECK_FLOAT_EQ, then this change is correct.",
+      "parentUuid": "8ceddd8e_65f3521e",
+      "range": {
+        "startLine": 4431,
+        "startChar": 8,
+        "endLine": 4431,
+        "endChar": 47
+      },
+      "revId": "6e9963ffae235bbd431c741ffcf2ae83ec7343ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
