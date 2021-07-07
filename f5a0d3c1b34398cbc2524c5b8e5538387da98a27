@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b43b271_64f012b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-07T12:40:08Z",
+      "side": 1,
+      "message": "Hi Georg, here\u0027s a tentative fix for the stack overflow that you assigned to me earlier today. PTAL, thanks!",
+      "revId": "f5a0d3c1b34398cbc2524c5b8e5538387da98a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
