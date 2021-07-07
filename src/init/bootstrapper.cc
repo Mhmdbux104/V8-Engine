@@ -3709,7 +3709,7 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     // TODO(ishell): Consider using Representation::HeapObject() here and rely
     // on the inplace update logic to take care of the case where someone ever
     // stores a Smi into the done field. The logic works fine but in --jitless
-    // mode FLAG_track_heap_object_fields is off and the logic doesn't handle
+    // mode FLAG_track_field_types is off and the logic doesn't handle
     // generalizations of HeapObject representation properly.
     map = Map::CopyWithField(isolate(), map, factory->done_string(),
                              FieldType::Any(isolate()), NONE,
