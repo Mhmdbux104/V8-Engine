@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fef688a_389fedea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T21:55:01Z",
+      "side": 1,
+      "message": "Thanks all",
+      "revId": "2c241466a2e422a6cd320debcf5406cbbcef0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9545322b_3273c943",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-07T21:00:31Z",
       "side": 1,
       "message": "I think that if you have a hierarchy of types that implements NameProvider::GetHumanReadableName, and it is folded to the same gc info index, you could get different multiple different names for the same gc info index.\nIf this happens, it\u0027s already an issue on ToT as well.\nI think it\u0027s mostly a problem if the first object you encounter returns a name different then the root of the hierarchy.\nwdyt? Could this happen?\n(since it\u0027s the ~same behavior as ToT I don\u0027t consider this blocking).",
+      "range": {
+        "startLine": 102,
+        "startChar": 34,
+        "endLine": 102,
+        "endChar": 57
+      },
+      "revId": "2c241466a2e422a6cd320debcf5406cbbcef0518",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf7dbf90_c740a64c",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T21:55:01Z",
+      "side": 1,
+      "message": "We should generally see only one use of GetHumanReadableName() which is not enforced though.\n\nIgnoring that, we read the name from the GCInfo, so there should always be the same one. In case there\u0027s a hierarchy of names and folding that may result in a name that is not intended (maybe?). It\u0027s still always the same name per index.",
+      "parentUuid": "9545322b_3273c943",
       "range": {
         "startLine": 102,
         "startChar": 34,
