@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd28e68_7f9ae8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T12:28:59Z",
+      "side": 1,
+      "message": "Hi Santiago, unfortunately I missed a necessary distinction yesterday in my use of FitsRepresentation(). Thanks for the look,\n--Michael\n",
+      "revId": "fc4577efb5cb57b3ca3506618fcd953e963d42c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
