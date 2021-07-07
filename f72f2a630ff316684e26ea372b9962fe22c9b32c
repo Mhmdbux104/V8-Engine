@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f72f2a630ff316684e26ea372b9962fe22c9b32c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd82f5e_3eca24fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T08:48:21Z",
+      "side": 1,
+      "message": "Why can we not simply make `min_size` more conservative when allocating code as we anyways can return it to the LAB?\n\nThese GCs can really hurt as there as we are (a) not close to the limit, and (b) not under OOM constraints.",
+      "revId": "f72f2a630ff316684e26ea372b9962fe22c9b32c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
