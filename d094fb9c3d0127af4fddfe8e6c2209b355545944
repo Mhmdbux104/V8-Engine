@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f23fc836_9a94acd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-07T10:11:51Z",
+      "side": 1,
+      "message": "lgtm, thanks! I didn\u0027t look carefully at the tests, assuming Maya did so.",
+      "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c604078_edd65427",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-07T10:11:51Z",
+      "side": 1,
+      "message": "Why this extra condition?",
+      "range": {
+        "startLine": 151,
+        "startChar": 34,
+        "endLine": 151,
+        "endChar": 58
+      },
+      "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b063e76_48734549",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-07T10:11:51Z",
+      "side": 1,
+      "message": "Is this change still valid now that you excluded the \u0027undefined\u0027 detection?",
+      "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
