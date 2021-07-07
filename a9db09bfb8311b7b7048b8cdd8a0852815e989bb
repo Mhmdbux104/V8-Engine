@@ -56,6 +56,30 @@
       },
       "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db4ef35_33c68bbc",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T15:02:56Z",
+      "side": 1,
+      "message": "This is great, thank you. From the log in the test:\n\n\"[0x55f91deb1200]   Missing Mismatched representation for 0x55f91def3638. Expected double, have: smi (../../src/compiler/heap-refs.cc:601)\"",
+      "parentUuid": "6091c484_537a715b",
+      "range": {
+        "startLine": 599,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 77
+      },
+      "revId": "a9db09bfb8311b7b7048b8cdd8a0852815e989bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
