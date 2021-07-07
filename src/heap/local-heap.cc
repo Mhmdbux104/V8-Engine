@@ -138,8 +138,13 @@ bool LocalHeap::IsParked() {
   return state == kParked || state == kParkedSafepointRequested;
 }
 
+bool LocalHeap::SharedCollectionSafepointRequested() {
+  return heap_->shared_collection_in_safepoint_requested_.load(
+      std::memory_order_relaxed);
+}
+
 void LocalHeap::ParkSlowPath(ThreadState current_state) {
-  if (is_main_thread()) {
+  if (is_main_thread() && !SharedCollectionSafepointRequested()) {
     while (true) {
       CHECK_EQ(current_state, kSafepointRequested);
       heap_->CollectGarbageForBackground(this);
@@ -158,7 +163,7 @@ void LocalHeap::ParkSlowPath(ThreadState current_state) {
 }
 
 void LocalHeap::UnparkSlowPath() {
-  if (is_main_thread()) {
+  if (is_main_thread() && !SharedCollectionSafepointRequested()) {
     ThreadState expected = kParkedSafepointRequested;
     CHECK(state_.compare_exchange_strong(expected, kSafepointRequested));
     heap_->CollectGarbageForBackground(this);
@@ -167,6 +172,17 @@ void LocalHeap::UnparkSlowPath() {
       ThreadState expected = kParked;
       if (!state_.compare_exchange_strong(expected, kRunning)) {
         CHECK_EQ(expected, kParkedSafepointRequested);
+        GCTracer::Scope::ScopeId scope_id;
+        ThreadKind thread_kind;
+
+        if (is_main_thread()) {
+          scope_id = GCTracer::Scope::UNPARK;
+          thread_kind = ThreadKind::kMain;
+        } else {
+          scope_id = GCTracer::Scope::BACKGROUND_UNPARK;
+          thread_kind = ThreadKind::kBackground;
+        }
+
         TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
                   ThreadKind::kBackground);
         heap_->safepoint()->WaitInUnpark();
@@ -182,12 +198,22 @@ void LocalHeap::EnsureParkedBeforeDestruction() {
 }
 
 void LocalHeap::SafepointSlowPath() {
-  if (is_main_thread()) {
+  if (is_main_thread() && !SharedCollectionSafepointRequested()) {
     CHECK_EQ(kSafepointRequested, state_relaxed());
     heap_->CollectGarbageForBackground(this);
   } else {
-    TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_SAFEPOINT,
-              ThreadKind::kBackground);
+    GCTracer::Scope::ScopeId scope_id;
+    ThreadKind thread_kind;
+
+    if (is_main_thread()) {
+      scope_id = GCTracer::Scope::SAFEPOINT;
+      thread_kind = ThreadKind::kMain;
+    } else {
+      scope_id = GCTracer::Scope::BACKGROUND_SAFEPOINT;
+      thread_kind = ThreadKind::kBackground;
+    }
+
+    TRACE_GC1(heap_->tracer(), scope_id, thread_kind);
     ThreadState expected = kSafepointRequested;
     CHECK(state_.compare_exchange_strong(expected, kSafepoint));
     heap_->safepoint()->WaitInSafepoint();

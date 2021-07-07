@@ -192,6 +192,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
 
+  bool SharedCollectionSafepointRequested();
+
   void EnsurePersistentHandles();
 
   void InvokeGCEpilogueCallbacksInSafepoint();
