@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef5be6b_432bc454",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1034,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T09:28:32Z",
+      "side": 0,
+      "message": "Really great to move this up to globals, it\u0027s a good thing to know generally.",
+      "revId": "5db480e3f22ecc2d009ace9aa5e9588e5cc6fccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

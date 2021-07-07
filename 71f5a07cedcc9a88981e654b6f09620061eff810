@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd7a2ff_8ae4b4ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T09:28:32Z",
+      "side": 1,
+      "message": "Thanks Georg, this is an improved organization.",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da471bf_51c99bb7",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1099,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T09:28:32Z",
+      "side": 1,
+      "message": "Elegant choice to move the flag into the dependency.",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33d09a2_d4595a63",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1689,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-07T09:28:32Z",
+      "side": 1,
+      "message": "nit: this might be good as a predicate on ObjectRef...HasEmptyProperties()? Up to you.",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
