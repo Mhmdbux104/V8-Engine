@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d517b314_bcea4e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-07T08:37:37Z",
+      "side": 1,
+      "message": "Thanks Peter!",
+      "revId": "6e9963ffae235bbd431c741ffcf2ae83ec7343ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ceddd8e_65f3521e",
+        "filename": "test/cctest/compiler/test-run-machops.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-07T08:37:37Z",
+      "side": 1,
+      "message": "Is this correct?\n\n`std::numeric_limits\u003cint32_t\u003e::max() \u003d\u003d INT32_MAX`, but `upper_bound \u003d\u003d INT32_MAX + 1`.\n\nThe return of m.Call(i) should be \"morally\" an integer, since it is the result of TruncateFloat32ToInt32. It should not be allowed to be INT32_MAX + 1.",
+      "range": {
+        "startLine": 4431,
+        "startChar": 8,
+        "endLine": 4431,
+        "endChar": 47
+      },
+      "revId": "6e9963ffae235bbd431c741ffcf2ae83ec7343ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
