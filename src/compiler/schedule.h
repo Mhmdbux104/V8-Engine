@@ -191,7 +191,7 @@ class V8_EXPORT_PRIVATE BasicBlock final
   Id id_;
 };
 
-std::ostream& operator<<(std::ostream&, const BasicBlock&);
+V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream&, const BasicBlock&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Control&);
 std::ostream& operator<<(std::ostream&, const BasicBlock::Id&);
 

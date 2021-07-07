@@ -2093,8 +2093,11 @@ v8_source_set("v8_initializers") {
   allow_circular_includes_from = [ ":torque_generated_initializers" ]
 
   deps = [
+    ":cppgc_headers",
+    ":run_torque",
     ":torque_generated_initializers",
-    ":v8_base_without_compiler",
+    ":v8_internal_headers",
+    ":v8_libbase",
     ":v8_shared_internal_headers",
     ":v8_tracing",
   ]
@@ -2153,6 +2156,8 @@ v8_source_set("v8_initializers") {
     "src/builtins/torque-csa-header-includes.h",
     "src/codegen/code-stub-assembler.cc",
     "src/codegen/code-stub-assembler.h",
+    "src/compiler/code-assembler.cc",
+    "src/compiler/code-assembler.h",
     "src/heap/setup-heap-internal.cc",
     "src/ic/accessor-assembler.cc",
     "src/ic/accessor-assembler.h",
@@ -2500,7 +2505,6 @@ v8_header_set("v8_internal_headers") {
     "src/compiler/bytecode-graph-builder.h",
     "src/compiler/bytecode-liveness-map.h",
     "src/compiler/checkpoint-elimination.h",
-    "src/compiler/code-assembler.h",
     "src/compiler/common-node-cache.h",
     "src/compiler/common-operator-reducer.h",
     "src/compiler/common-operator.h",
@@ -3501,7 +3505,6 @@ v8_compiler_sources = [
   "src/compiler/bytecode-liveness-map.cc",
   "src/compiler/c-linkage.cc",
   "src/compiler/checkpoint-elimination.cc",
-  "src/compiler/code-assembler.cc",
   "src/compiler/common-node-cache.cc",
   "src/compiler/common-operator-reducer.cc",
   "src/compiler/common-operator.cc",
@@ -3945,6 +3948,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/objects/map-updater.cc",
     "src/objects/map.cc",
     "src/objects/module.cc",
+    "src/objects/object-type.cc",
     "src/objects/objects.cc",
     "src/objects/ordered-hash-table.cc",
     "src/objects/osr-optimized-code-cache.cc",
