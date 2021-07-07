@@ -43,6 +43,23 @@ namespace v8 {
 namespace internal {
 namespace trap_handler {
 
+#if V8_HOST_ARCH_X64 && !V8_TARGET_ARCH_X64  // simulator build on x64
+// These are addresses inside the "ProbeMemory" function, defined in
+// "handler-outside-simulators.cc".
+extern "C" void* probe_memory_address;
+extern "C" void* probe_memory_continuation;
+#endif
+
+#if V8_OS_LINUX
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
+#elif V8_OS_MACOSX
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext->__ss.__##reg
+#elif V8_OS_FREEBSD
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext.mc_##reg
+#else
+#error Unsupported platform.
+#endif
+
 bool IsKernelGeneratedSignal(siginfo_t* info) {
   // On macOS, only `info->si_code > 0` is relevant, because macOS leaves
   // si_code at its default of 0 for signals that don’t originate in hardware.
@@ -106,19 +123,32 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
     SigUnmaskStack unmask(sigs);
 
     ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
-#if V8_OS_LINUX && V8_TARGET_ARCH_X64
-    auto* context_ip = &uc->uc_mcontext.gregs[REG_RIP];
-#elif V8_OS_MACOSX && V8_TARGET_ARCH_ARM64
-    auto* context_ip = &uc->uc_mcontext->__ss.__pc;
-#elif V8_OS_MACOSX && V8_TARGET_ARCH_X64
-    auto* context_ip = &uc->uc_mcontext->__ss.__rip;
-#elif V8_OS_FREEBSD && V8_TARGET_ARCH_X64
-    auto* context_ip = &uc->uc_mcontext.mc_rip;
+#if V8_HOST_ARCH_X64
+    auto* context_ip = CONTEXT_REG(rip, RIP);
+#elif V8_HOST_ARCH_ARM64
+    auto* context_ip = CONTEXT_REG(pc, PC);
 #else
-#error Unsupported platform
+#error Unsupported architecture.
 #endif
     uintptr_t fault_addr = *context_ip;
     uintptr_t landing_pad = 0;
+
+#if V8_HOST_ARCH_X64 && !V8_TARGET_ARCH_X64  // simulator build on x64
+    if (fault_addr == reinterpret_cast<uintptr_t>(&probe_memory_address)) {
+      // The simulated pc will be in %rsi (see handler-outside-simulators.cc).
+      auto* pc_reg = CONTEXT_REG(rsi, RSI);
+      if (TryFindLandingPad(*pc_reg, &landing_pad)) {
+        auto* return_reg = CONTEXT_REG(rax, RAX);
+        *return_reg = landing_pad;
+        // Continue at the memory probing continuation.
+        *context_ip = reinterpret_cast<uintptr_t>(&probe_memory_continuation);
+        // We will return to wasm code, so restore the g_thread_in_wasm_code
+        // flag.
+        g_thread_in_wasm_code = true;
+        return true;
+      }
+    }
+#else
     if (TryFindLandingPad(fault_addr, &landing_pad)) {
       // Tell the caller to return to the landing pad.
       *context_ip = landing_pad;
@@ -126,6 +156,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
       g_thread_in_wasm_code = true;
       return true;
     }
+#endif
   }  // end signal mask scope
 
   // If we get here, it's not a recoverable wasm fault, so we go to the next
