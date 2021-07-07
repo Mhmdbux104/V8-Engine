@@ -63,6 +63,30 @@
       },
       "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce5be4e_16ec227f",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T19:07:01Z",
+      "side": 1,
+      "message": "Done. I will do the Blink API dance without deprecation period but with preserving that the build works.",
+      "parentUuid": "f372bbdb_5a745dd1",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

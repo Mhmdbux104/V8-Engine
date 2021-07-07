@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af87e4f7_a61a850d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T19:07:01Z",
+      "side": 1,
+      "message": "Addressed comments and also reworked the API even further. I noticed when reading out the dump in Blink that we had a lot of redundance in our type info representation which made the returned objects huge. \n\n(At some point we pass on this madness to JSON but at least the C++ parts are more compact with the new representation.)\n\nI will remove the unneeded parts once I have updated Blink.",
+      "revId": "a89b36f4137203b38c1d2427cb224316da3c09c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
