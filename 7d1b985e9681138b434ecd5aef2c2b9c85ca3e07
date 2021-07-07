@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b14d60c_aaacd013",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T13:34:31Z",
+      "side": 1,
+      "message": "LGTM with comment. Thanks!",
+      "revId": "7d1b985e9681138b434ecd5aef2c2b9c85ca3e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ca2770_642b4025",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3691,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-07T13:34:31Z",
+      "side": 1,
+      "message": "nit: WDYT about `policy \u003d\u003d SerializationPolicy::kAssumeSerialized`? It\u0027s the same since we only have two values in the enum, but it makes it more clear.",
+      "range": {
+        "startLine": 3691,
+        "startChar": 8,
+        "endLine": 3691,
+        "endChar": 57
+      },
+      "revId": "7d1b985e9681138b434ecd5aef2c2b9c85ca3e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
