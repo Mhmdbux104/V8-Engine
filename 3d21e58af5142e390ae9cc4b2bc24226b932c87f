@@ -16,6 +16,137 @@
       "message": "Added default arguments to InterpretAndExecuteModule in PS2 to stay compatible with other uses.",
       "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2e33ed_b9027b8b",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Please rename to kNoVerifyFunctions",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "789c910d_920be971",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Inlining the OwnedVector::Of call in the parameter avoids the std::move without regressing readability.",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ac85db_c0b653ed",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Can\u0027t we use NativeModule::CreateCompilationEnv instead? That would also avoid the clumsy definition of use_trap_handler above.",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde51d64_c35b3a4a",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Please add a line of comment for each of these returns.",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d5eaaee_893a4db0",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Maybe \"use_liftoff_as_reference\", or just \"liftoff_as_reference\"?",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 18
+      },
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d319e32e_05cb5a81",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "We should try to re-enable this before landing. Maybe it\u0027s enough to put another FlagScope (to reset the tier mask to 0) in the CompileReferenceModule function?",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb32608_e271c8bb",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-07T12:06:27Z",
+      "side": 1,
+      "message": "Can we write this as 16 * 1024 to make the number a bit less magic?",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
