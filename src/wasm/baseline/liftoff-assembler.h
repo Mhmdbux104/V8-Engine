@@ -290,9 +290,16 @@ class LiftoffAssembler : public TurboAssembler {
       return new_cache_reg;
     }
 
+<<<<<<< HEAD   (ac03ed Version 9.2.230.17)
     void ClearCachedInstanceRegister() {
       if (cached_instance == no_reg) return;
       int liftoff_code = LiftoffRegister{cached_instance}.liftoff_code();
+=======
+    void ClearCacheRegister(Register* cache) {
+      DCHECK(cache == &cached_instance || cache == &cached_mem_start);
+      if (*cache == no_reg) return;
+      int liftoff_code = LiftoffRegister{*cache}.liftoff_code();
+>>>>>>> CHANGE (cb6218 [liftoff] Fix merges with moves of cache registers)
       DCHECK_EQ(1, register_use_count[liftoff_code]);
       register_use_count[liftoff_code] = 0;
       used_registers.clear(cached_instance);
