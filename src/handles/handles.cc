@@ -37,7 +37,15 @@ bool HandleBase::IsDereferenceAllowed() const {
   if (object.IsSmi()) return true;
   HeapObject heap_object = HeapObject::cast(object);
   if (IsReadOnlyHeapObject(heap_object)) return true;
+
   Isolate* isolate = GetIsolateFromWritableObject(heap_object);
+  if (isolate->is_shared()) {
+    // For shared objects we are not interested in the shared isolate but the
+    // calling client isolate.
+    isolate = Isolate::Current();
+    DCHECK_NOT_NULL(isolate);
+  }
+
   RootIndex root_index;
   if (isolate->roots_table().IsRootHandleLocation(location_, &root_index) &&
       RootsTable::IsImmortalImmovable(root_index)) {
