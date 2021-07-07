@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "097bd78e_4a5d98b7",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T20:38:55Z",
+      "side": 1,
+      "message": "Reworked to only reuse the type name in future.",
+      "parentUuid": "9dcc72a6_e2de8dca",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 13
+      },
+      "revId": "6eb1c052accbe5634ed237865e449d23d8585a77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564ab4c9_2a926089",
