@@ -45,6 +45,7 @@ bool HandleBase::IsDereferenceAllowed() const {
   }
   if (isolate->IsBuiltinsTableHandleLocation(location_)) return true;
   if (!AllowHandleDereference::IsAllowed()) return false;
+  if (isolate->is_shared()) return true;
 
   LocalHeap* local_heap = isolate->CurrentLocalHeap();
 

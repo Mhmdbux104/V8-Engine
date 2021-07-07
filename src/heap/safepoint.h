@@ -77,6 +77,7 @@ class GlobalSafepoint {
   enum class StopMainThread { kYes, kNo };
 
   void EnterSafepointScope(StopMainThread stop_main_thread);
+  void EnterSafepointScopeWithTracing(StopMainThread stop_main_thread);
   void LeaveSafepointScope(StopMainThread stop_main_thread);
 
   template <typename Callback>

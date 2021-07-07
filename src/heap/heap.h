@@ -2432,6 +2432,8 @@ class Heap {
 
   std::unique_ptr<CollectionBarrier> collection_barrier_;
 
+  std::atomic<bool> shared_collection_in_safepoint_requested_{false};
+
   int gc_callbacks_depth_ = 0;
 
   bool deserialization_complete_ = false;

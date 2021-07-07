@@ -66,6 +66,7 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
@@ -2270,7 +2271,12 @@ void Heap::CollectSharedGarbage(GarbageCollectionReason gc_reason) {
 void Heap::PerformSharedGarbageCollection(Isolate* initiator,
                                           GarbageCollectionReason gc_reason) {
   DCHECK(IsShared());
-  base::MutexGuard guard(isolate()->client_isolate_mutex());
+  ParkedMutexGuard guard(initiator->main_thread_local_isolate(),
+                         isolate()->client_isolate_mutex());
+
+  // The shared GC runs on the thread of the client GC starting the GC.
+  v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate()));
+  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate()));
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = MARK_COMPACTOR;
@@ -2284,6 +2290,8 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
     GlobalSafepoint::StopMainThread stop_main_thread =
         initiator == client ? GlobalSafepoint::StopMainThread::kNo
                             : GlobalSafepoint::StopMainThread::kYes;
+    CHECK(!client_heap->shared_collection_in_safepoint_requested_.exchange(
+        true, std::memory_order_relaxed));
 
     client_heap->safepoint()->EnterSafepointScope(stop_main_thread);
 
@@ -2294,10 +2302,13 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
   PerformGarbageCollection(MARK_COMPACTOR);
 
   isolate()->IterateClientIsolates([initiator](Isolate* client) {
+    Heap* client_heap = client->heap();
     GlobalSafepoint::StopMainThread stop_main_thread =
         initiator == client ? GlobalSafepoint::StopMainThread::kNo
                             : GlobalSafepoint::StopMainThread::kYes;
-    client->heap()->safepoint()->LeaveSafepointScope(stop_main_thread);
+    CHECK(client_heap->shared_collection_in_safepoint_requested_.exchange(
+        false, std::memory_order_relaxed));
+    client_heap->safepoint()->LeaveSafepointScope(stop_main_thread);
   });
 
   tracer()->Stop(collector);
