@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc47f344_ca3e5ec4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T13:39:02Z",
+      "side": 1,
+      "message": "ptal, I want to get the API rolled so that I can work on fixing the presentation in the BlinkGCDumpProvider asap. We can then try to improve phyiscal size (RSS) tracking.",
+      "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6de559_a21e85f9",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T13:39:02Z",
+      "side": 1,
+      "message": "The main change is adding a `committed_size` so that `phyiscal_size` refers to RSS (if properly tracked).",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "b8ad6b53d2e4fb1461b19cffd778db1db8d6afbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

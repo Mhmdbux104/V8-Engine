@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27688df_f50010d9",
+        "filename": "src/heap/cppgc/heap-statistics-collector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-07T13:39:02Z",
+      "side": 0,
+      "message": "I refactored this part as well to go through the regular VisitHeapObjectHeader path.",
+      "range": {
+        "startLine": 136,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 18
+      },
+      "revId": "9908d102f81efd0fe5ad5934a0ab284b9f16c1ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
