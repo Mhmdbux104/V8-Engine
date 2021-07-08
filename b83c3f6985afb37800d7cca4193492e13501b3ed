@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0453630_bfa7f639",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1208063
+      },
+      "writtenOn": "2021-07-08T16:05:03Z",
+      "side": 1,
+      "message": "Maybe write this the other way around?\n    \"Implement uninitialized memory allocation by allocating zeroed memory\"\nmakes more sense than\n   \"Implement zeroed memory allocation by allocating uninitialized memory\"",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 0
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
