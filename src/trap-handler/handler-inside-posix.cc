@@ -43,6 +43,31 @@ namespace v8 {
 namespace internal {
 namespace trap_handler {
 
+#if V8_HOST_ARCH_X64 && !V8_TARGET_ARCH_X64  // simulator build on x64
+// These are addresses inside the "ProbeMemory" function, defined in
+// "handler-outside-simulators.cc".
+extern "C" char v8_probe_memory_address[];
+extern "C" char v8_probe_memory_continuation[];
+#endif
+
+#if V8_OS_LINUX
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
+#elif V8_OS_MACOSX
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext->__ss.__##reg
+#elif V8_OS_FREEBSD
+#define CONTEXT_REG(reg, REG) &uc->uc_mcontext.mc_##reg
+#else
+#error "Unsupported platform."
+#endif
+
+#if V8_HOST_ARCH_X64
+#define CONTEXT_IP() CONTEXT_REG(rip, RIP);
+#elif V8_HOST_ARCH_ARM64
+#define CONTEXT_IP() CONTEXT_REG(pc, PC);
+#else
+#error Unsupported architecture.
+#endif
+
 bool IsKernelGeneratedSignal(siginfo_t* info) {
   // On macOS, only `info->si_code > 0` is relevant, because macOS leaves
   // si_code at its default of 0 for signals that don’t originate in hardware.
@@ -74,11 +99,42 @@ class SigSegvMaskScope {
   sigset_t old_mask_;
 };
 
+#if V8_HOST_ARCH_X64 && !V8_TARGET_ARCH_X64  // simulator build on x64
+bool TryHandleSignalFromSimulator(ucontext_t* uc) {
+  auto* context_ip = CONTEXT_IP();
+  uintptr_t fault_addr = *context_ip;
+  // Only handle signals triggered by the load in {ProbeMemory}.
+  if (fault_addr != reinterpret_cast<uintptr_t>(&v8_probe_memory_address)) {
+    return false;
+  }
+
+  // The simulated ip will be in the second parameter register, which is
+  // %rdx on Windows, and %rsi on Linux, Mac, and others.
+#if V8_OS_WIN
+  auto* simulated_ip_reg = CONTEXT_REG(rdx, RDX);
+#else
+  auto* simulated_ip_reg = CONTEXT_REG(rsi, RSI);
+#endif
+  uintptr_t landing_pad = 0;
+  if (!TryFindLandingPad(*simulated_ip_reg, &landing_pad)) return false;
+  TH_DCHECK(landing_pad != 0);
+
+  auto* return_reg = CONTEXT_REG(rax, RAX);
+  *return_reg = landing_pad;
+  // Continue at the memory probing continuation.
+  *context_ip = reinterpret_cast<uintptr_t>(&v8_probe_memory_continuation);
+  // We will return to wasm code, so restore the g_thread_in_wasm_code
+  // flag.
+  g_thread_in_wasm_code = true;
+  return true;
+}
+#endif  // simulator build on x64
+
 bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // Ensure the faulting thread was actually running Wasm code. This should be
-  // the first check in the trap handler to guarantee that the IsThreadInWasm
-  // flag is only set in wasm code. Otherwise a later signal handler is executed
-  // with the flag set.
+  // the first check in the trap handler to guarantee that the
+  // g_thread_in_wasm_code flag is only set in wasm code. Otherwise a later
+  // signal handler is executed with the flag set.
   if (!g_thread_in_wasm_code) return false;
 
   // Clear g_thread_in_wasm_code, primarily to protect against nested faults.
@@ -100,17 +156,11 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   SigSegvMaskScope mask_sig_segv;
 
   ucontext_t* uc = reinterpret_cast<ucontext_t*>(context);
-#if V8_OS_LINUX && V8_TARGET_ARCH_X64
-  auto* context_ip = &uc->uc_mcontext.gregs[REG_RIP];
-#elif V8_OS_MACOSX && V8_TARGET_ARCH_ARM64
-  auto* context_ip = &uc->uc_mcontext->__ss.__pc;
-#elif V8_OS_MACOSX && V8_TARGET_ARCH_X64
-  auto* context_ip = &uc->uc_mcontext->__ss.__rip;
-#elif V8_OS_FREEBSD && V8_TARGET_ARCH_X64
-  auto* context_ip = &uc->uc_mcontext.mc_rip;
+
+#if V8_HOST_ARCH_X64 && !V8_TARGET_ARCH_X64  // simulator build on x64
+  return TryHandleSignalFromSimulator(uc);
 #else
-#error Unsupported platform
-#endif
+  auto* context_ip = CONTEXT_IP();
   uintptr_t fault_addr = *context_ip;
   uintptr_t landing_pad = 0;
   if (!TryFindLandingPad(fault_addr, &landing_pad)) return false;
@@ -120,6 +170,7 @@ bool TryHandleSignal(int signum, siginfo_t* info, void* context) {
   // We will return to wasm code, so restore the g_thread_in_wasm_code flag.
   g_thread_in_wasm_code = true;
   return true;
+#endif
 }
 
 void HandleSignal(int signum, siginfo_t* info, void* context) {
