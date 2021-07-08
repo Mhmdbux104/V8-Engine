@@ -16,6 +16,23 @@
       "message": "ptal, I will land this only after the Blink change landed which removes the API usage.",
       "revId": "f0d1964fe33ac9068a661c343190b0f1bd27e01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c674dc00_0db90c0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-08T21:35:09Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "f0d1964fe33ac9068a661c343190b0f1bd27e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
