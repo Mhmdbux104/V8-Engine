@@ -16,6 +16,23 @@
       "message": "Michael PTAL. Unfortunately the CF test is gigantic so I\u0027m not adding it.",
       "revId": "5687f85debb72ab526e5c8bf500af2e70ddbe2f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9611c4e8_c262824b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T08:23:01Z",
+      "side": 1,
+      "message": "Just saw that Michael is OOO until next week. Santiago PTAL",
+      "revId": "5687f85debb72ab526e5c8bf500af2e70ddbe2f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
