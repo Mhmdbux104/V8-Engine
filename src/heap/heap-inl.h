@@ -88,9 +88,9 @@ CodeFlushMode Heap::GetCodeFlushMode(Isolate* isolate) {
   if (isolate->disable_bytecode_flushing()) {
     return CodeFlushMode::kDoNotFlushCode;
   }
-  if (FLAG_stress_flush_bytecode) {
+  if (FLAG_stress_flush_code) {
     return CodeFlushMode::kStressFlushCode;
-  } else if (FLAG_flush_bytecode) {
+  } else if (FLAG_flush_code) {
     return CodeFlushMode::kFlushCode;
   }
   return CodeFlushMode::kDoNotFlushCode;
