@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb656d00_6b79ecd4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:43:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "701fbb82_1d0ce51a",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58d79d13_239c7d32",
@@ -79,6 +103,41 @@
       "side": 1,
       "message": "Which test do you mean?\n\nThe CF repro is unfortunately gigantic and it feels not worth trying to simplify it since it\u0027s time-consuming and we are close to removing serialization.",
       "parentUuid": "58d79d13_239c7d32",
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5eecf02_49405e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:43:02Z",
+      "side": 1,
+      "message": "Triggering auto-submit",
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "648512bf_c107514a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:43:02Z",
+      "side": 1,
+      "message": "Yeah I meant the CF one. We can land without the test but it would be a good safety net to add it to our test suite, if we could minimize it somehow.",
+      "parentUuid": "30cdef21_e3989508",
       "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
