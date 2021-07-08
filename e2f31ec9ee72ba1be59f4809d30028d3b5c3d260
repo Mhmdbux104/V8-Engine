@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc3effb9_1003f906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-08T09:22:04Z",
+      "side": 1,
+      "message": "PTAL. We actually already had a Verify function for RelocInfo.",
+      "revId": "e2f31ec9ee72ba1be59f4809d30028d3b5c3d260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
