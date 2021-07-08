@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cc60879_a360fbdb",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:39:56Z",
+      "side": 1,
+      "message": "Ack.\nI do have some concerns regarding half-serializing the class like starting to store inobject_fields_ but then failing to serializing recursively a boilerplate and returning false. We might need a \"cleanup\" method in case the serialization goes awry and have to return JSObjectData to an unserialized status. This method would do stuff like `inobject_fields_.clear()`",
+      "parentUuid": "2f0b8ef8_071c8e86",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7da471bf_51c99bb7",
@@ -130,6 +148,30 @@
       "side": 1,
       "message": "TryAllocateFastLiteral updates the value in each recursive call.",
       "parentUuid": "4ccfc72b_00fcb166",
+      "range": {
+        "startLine": 1654,
+        "startChar": 49,
+        "endLine": 1654,
+        "endChar": 51
+      },
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc01987_faa5cb05",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:39:56Z",
+      "side": 1,
+      "message": "Ah, I see. It is not quite like max_depth because when we come back we want max_properties to retain the substracted value. Ack.",
+      "parentUuid": "a3d0eb2c_c9fb70f0",
       "range": {
         "startLine": 1654,
         "startChar": 49,
