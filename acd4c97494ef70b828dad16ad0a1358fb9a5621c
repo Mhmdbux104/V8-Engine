@@ -73,6 +73,30 @@
       },
       "revId": "acd4c97494ef70b828dad16ad0a1358fb9a5621c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e3de21_46c7eff1",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-08T13:44:36Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "009832fa_08c9c99c",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "acd4c97494ef70b828dad16ad0a1358fb9a5621c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
