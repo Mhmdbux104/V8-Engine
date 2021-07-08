@@ -53,6 +53,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
@@ -3121,6 +3122,10 @@ void Isolate::Deinit() {
   // All client isolates should already be detached.
   DCHECK_NULL(client_isolate_head_);
 
+  if (shared_isolate_) {
+    DetachFromSharedIsolate();
+  }
+
   // Help sweeper threads complete sweeping to stop faster.
   heap_.mark_compact_collector()->DrainSweepingWorklists();
   heap_.mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
@@ -3169,10 +3174,6 @@ void Isolate::Deinit() {
   cancelable_task_manager()->CancelAndWait();
 
   main_thread_local_isolate_->heap()->FreeLinearAllocationArea();
-
-  if (shared_isolate_) {
-    DetachFromSharedIsolate();
-  }
 
   heap_.TearDown();
 
@@ -5130,7 +5131,8 @@ void Isolate::AppendAsClientIsolate(Isolate* client) {
 }
 
 void Isolate::RemoveAsClientIsolate(Isolate* client) {
-  base::MutexGuard guard(&client_isolate_mutex_);
+  ParkedMutexGuard guard(client->main_thread_local_isolate(),
+                         &client_isolate_mutex_);
 
   if (client->next_client_isolate_) {
     client->next_client_isolate_->prev_client_isolate_ =
