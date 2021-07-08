@@ -435,6 +435,17 @@ class PageAllocator {
   virtual bool DiscardSystemPages(void* address, size_t size) { return true; }
 
   /**
+   * Decommits any wired memory pages in the given range, allowing the OS to
+   * reclaim them, and marks the region as inacessible (kNoAccess). The address
+   * range stays reserved and can be accessed again later by changing its
+   * permissions. However, in that case the memory content is guaranteed to be
+   * zero-initialized again. Returns true on success, false otherwise.
+   *
+   * TODO(v8) can this be merged with any of the other similarly-sounding APIs?
+   */
+  virtual bool DecommitPages(void* address, size_t size) { return false; }
+
+  /**
    * INTERNAL ONLY: This interface has not been stabilised and may change
    * without notice from one release to another without being deprecated first.
    */
@@ -498,6 +509,93 @@ class PageAllocator {
   virtual bool CanAllocateSharedPages() { return false; }
 };
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+/**
+ * V8 Virtual Memory Cage.
+ *
+ * When the virtual memory cage is enabled, the embedder is expected to reserve
+ * the virtual memory for the cage and pass and expose it to V8 using an
+ * instance of this class. The size and alignment requirements of the cage are
+ * available through the static RequiredSize and RequiredAlignment methods. The
+ * embedder is furthermore responsible for managing the Data Cage. In
+ * particular, this involves providing a DataCagePageAllocator to V8 and
+ * ArrayBufferAllocators to each Isolate which all allocate their memory inside
+ * the Data Cage.
+ * TODO(1218005) Maybe don't call the sub-regions "cages" as well to avoid
+ * confusion? In any case, the names should probably be identical to the
+ * internal names for these virtual memory regions (where they are currently
+ * called cages).
+ */
+class VirtualMemoryCage {
+ public:
+  // +-  ~~~  -+----------------+-----------------------  ~~~  -+-  ~~~  -+
+  // |  16 GB  |      4 GB      |                               |  16 GB  |
+  // +-  ~~~  -+----------------+-----------------------  ~~~  -+-  ~~~  -+
+  // ^         ^                ^                               ^
+  // Guard     Pointer Cage     Data Cage                       Guard
+  // Region    (contains all    (contains all ArrayBuffer and   Region
+  // (front)   V8 heaps)        WASM memory backing stores)     (back)
+  //
+  // | < base ------------------------- size ---------------------------> |
+  //           | < usable base -------- usable size ----------> |
+
+  VirtualMemoryCage() : base_(0), size_(0) {}
+
+  VirtualMemoryCage(uintptr_t base, size_t size) : base_(base), size_(size) {}
+
+  bool IsValid() {
+    return size_ >= kMinimumSize && size_ <= kMaximumSize &&
+           (base_ % kRequiredAlignment) == 0;
+  }
+
+  // The base and size of the cage including guard regions.
+  uintptr_t base() { return base_; }
+  size_t size() { return size_; }
+
+  // The base and size of the cage excluding guard regions.
+  size_t UsableBase() { return IsValid() ? base_ + kGuardRegionSize : 0; }
+  size_t UsableSize() { return IsValid() ? size_ - 2 * kGuardRegionSize : 0; }
+
+  // The base and size of the pointer cage sub-region.
+  uintptr_t PointerCageBase() { return base_ + kGuardRegionSize; }
+  size_t PointerCageSize() { return IsValid() ? kPointerCageSize : 0; }
+
+  // The base and size of the data cage sub-region.
+  uintptr_t DataCageBase() { return PointerCageBase() + PointerCageSize(); }
+  size_t DataCageSize() {
+    return IsValid() ? size_ - 2 * kGuardRegionSize - PointerCageSize() : 0;
+  }
+
+  bool Contains(uintptr_t addr) {
+    return addr >= UsableBase() && addr < UsableBase() + UsableSize();
+  }
+
+  bool Contains(void* ptr) {
+    return Contains(reinterpret_cast<uintptr_t>(ptr));
+  }
+
+  static constexpr size_t kGB = 1UL << 30;
+  static constexpr size_t kTB = 1UL << 40;
+
+  // TODO(saelo) determine proper value for this
+  static constexpr size_t kGuardRegionSize = 16 * kGB;
+  // Keep in sync with kPtrComprCageReservationSize in v8-internals.h
+  static constexpr size_t kPointerCageSize = 4 * kGB;
+
+  // Keep in sync with kVirtualMemoryCageSize in v8-internals.h
+  static constexpr size_t kMaximumSize = 1 * kTB + 2 * kGuardRegionSize;
+  static constexpr size_t kMinimumSize =
+      kPointerCageSize + 2 * kGuardRegionSize;
+  static constexpr size_t kOptimalSize = kMaximumSize;
+  // Keep in sync with kVirtualMemoryCageAlignment in v8-internals.h
+  static constexpr size_t kRequiredAlignment = 4 * kGB;
+
+ private:
+  uintptr_t base_;
+  size_t size_;
+};
+#endif
+
 /**
  * V8 Platform abstraction layer.
  *
@@ -508,6 +606,28 @@ class Platform {
  public:
   virtual ~Platform() = default;
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  /**
+   * When the Virtual Memory Cage is enabled, the embedder is required
+   * to reserve the virtual memory for the cage and expose that to V8
+   * through this method.
+   *
+   * Currently, embedders are allowed to not provide a virtual memory
+   * cage even if V8_VIRTUAL_MEMORY_CAGE is defined. In the future, this
+   * will be disallowed and this method will become pure virtual.
+   */
+  virtual VirtualMemoryCage GetVirtualMemoryCage() {
+    return VirtualMemoryCage();
+  }
+
+  /**
+   * Whether the platform provides a virtual memory cage.
+   *
+   * This method will eventually be removed, see above.
+   */
+  bool HasVirtualMemoryCage() { return GetVirtualMemoryCage().IsValid(); }
+#endif
+
   /**
    * Allows the embedder to manage memory page allocations.
    */
@@ -515,6 +635,17 @@ class Platform {
     // TODO(bbudge) Make this abstract after all embedders implement this.
     return nullptr;
   }
+
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  /**
+   * Page allocator that allocates pages inside the data cage part of the
+   * virtual memory cage.
+   */
+  virtual PageAllocator* GetDataCagePageAllocator() {
+    // TODO(saelo) make this abstract.
+    return nullptr;
+  }
+#endif
 
   /**
    * Enables the embedder to respond in cases where V8 can't allocate large

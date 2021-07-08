@@ -8,6 +8,7 @@
 #include <queue>
 
 #include "include/libplatform/libplatform.h"
+#include "src/base/bounded-page-allocator.h"
 #include "src/base/debug/stack_trace.h"
 #include "src/base/logging.h"
 #include "src/base/page-allocator.h"
@@ -114,6 +115,7 @@ DefaultPlatform::DefaultPlatform(
   if (thread_pool_size_ > 0) {
     EnsureBackgroundTaskRunnerInitialized();
   }
+  SetupVirtualMemoryCage();
 }
 
 DefaultPlatform::~DefaultPlatform() {
@@ -122,6 +124,11 @@ DefaultPlatform::~DefaultPlatform() {
   for (const auto& it : foreground_task_runner_map_) {
     it.second->Terminate();
   }
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  page_allocator_->FreePages(reinterpret_cast<void*>(cage_.base()),
+                             cage_.size());
+  cage_ = VirtualMemoryCage();
+#endif
 }
 
 namespace {
@@ -272,6 +279,12 @@ v8::PageAllocator* DefaultPlatform::GetPageAllocator() {
   return page_allocator_.get();
 }
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+v8::PageAllocator* DefaultPlatform::GetDataCagePageAllocator() {
+  return data_cage_page_allocator_.get();
+}
+#endif
+
 void DefaultPlatform::NotifyIsolateShutdown(Isolate* isolate) {
   base::MutexGuard guard(&lock_);
   auto it = foreground_task_runner_map_.find(isolate);
@@ -279,6 +292,22 @@ void DefaultPlatform::NotifyIsolateShutdown(Isolate* isolate) {
     it->second->Terminate();
     foreground_task_runner_map_.erase(it);
   }
+}
+
+void DefaultPlatform::SetupVirtualMemoryCage() {
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  size_t size = VirtualMemoryCage::kOptimalSize;
+  uintptr_t base = reinterpret_cast<uintptr_t>(page_allocator_->AllocatePages(
+      nullptr, size, VirtualMemoryCage::kRequiredAlignment,
+      base::PageAllocator::kNoAccess));
+  if (!base) return;
+
+  cage_ = VirtualMemoryCage(base, size);
+  CHECK(cage_.IsValid());
+  data_cage_page_allocator_ = std::make_unique<v8::base::BoundedPageAllocator>(
+      page_allocator_.get(), cage_.DataCageBase(), cage_.DataCageSize(),
+      page_allocator_->AllocatePageSize());
+#endif
 }
 
 }  // namespace platform
