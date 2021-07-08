@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "614ee9fc_c12302c0",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T17:08:21Z",
+      "side": 1,
+      "message": "Ack, done. There is actually more code around there that can/should be cleaned up. I did some cleanup in a preparatory CL now: https://crrev.com/c/3015562",
+      "parentUuid": "06693469_a8360385",
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1797e88_c73f5760",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-08T13:17:09Z",
       "side": 1,
       "message": "Remove the \"but\" here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "478577aa_e395d363",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T17:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1797e88_c73f5760",
       "range": {
         "startLine": 28,
         "startChar": 36,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f332c13a_a1c8d4d4",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T17:08:21Z",
+      "side": 1,
+      "message": "The \"movb\" below is a read. This is also described in the header file.",
+      "parentUuid": "b30a9701_e3da3427",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ced5256_305163ac",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-07-08T13:17:09Z",
       "side": 1,
       "message": "Can you also test the case of an invalid memory acccess while the thread-in-wasm flag is set?",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0856705f_3cd63e00",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T17:08:21Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "5ced5256_305163ac",
       "range": {
         "startLine": 42,
         "startChar": 33,
