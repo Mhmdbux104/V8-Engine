@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d69346de3980efc1c5c943027ea42a7fab4fe1fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a504493_49d3bba7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-07-08T12:11:26Z",
+      "side": 1,
+      "message": "No additional failing tests, what\u0027s not to like? LGTM!",
+      "revId": "d69346de3980efc1c5c943027ea42a7fab4fe1fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
