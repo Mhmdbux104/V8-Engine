@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7115255e_9f1a6bb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T09:15:23Z",
+      "side": 1,
+      "message": "LGTM with one last comment.",
+      "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ee41eb_e49d534f",
+        "filename": "test/fuzzer/wasm-fuzzer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T09:15:23Z",
+      "side": 1,
+      "message": "The \"use_liftoff\" parameter seems to be unused in all overrides.",
+      "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
