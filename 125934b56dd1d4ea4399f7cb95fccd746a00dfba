@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fef624_26979b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T16:30:56Z",
+      "side": 1,
+      "message": "PTAL if this is the right fix, or if we should fix the firing DCHECK instead.",
+      "revId": "125934b56dd1d4ea4399f7cb95fccd746a00dfba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
