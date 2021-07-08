@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bcc1e2d_eb61f489",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-08T08:43:58Z",
+      "side": 1,
+      "message": "Drive-by question: is this (source/header) used on x64 even if we\u0027re not running a simulator? Should one check `target_cpu \u003d\u003d arm64`?\nContext: We compile V8 on x64 using bazel, and I would like to know if we should add these to the bazel script.",
+      "range": {
+        "startLine": 3371,
+        "startChar": 8,
+        "endLine": 3371,
+        "endChar": 66
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0e1bece_dcd2e877",
         "filename": "BUILD.gn",
         "patchSetId": 4
