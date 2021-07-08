@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51120974_d56b58d8",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-08T09:31:00Z",
+      "side": 1,
+      "message": "We don\u0027t do simulator builds on bazel, so I guess we don\u0027t need to add the header?\n\nWe have a bot in experiments in the waterfall (we will eventually notice if this CL breaks it):\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20bazel\n\nBut unfortunately, it does not work in the try-bot in Gerrit (it timesout).\n\nYou can also try in your machine (if you want):\n1. Install bazel (apt-get for example)\n2. Run: bazel build :d8\nIt will create the directories bazel-gen bazel-bin and bazel-v8. d8 will be located in bazel-bin.",
+      "parentUuid": "0a655e86_06289834",
+      "range": {
+        "startLine": 3371,
+        "startChar": 8,
+        "endLine": 3371,
+        "endChar": 66
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0e1bece_dcd2e877",
