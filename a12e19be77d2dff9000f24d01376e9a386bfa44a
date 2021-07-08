@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4208cb4_56a265c8",
+        "filename": "builders/experiments.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-08T08:59:58Z",
+      "side": 1,
+      "message": "Note that this might lead to a clash of the uploaded archives in the recipe. The URL is just built out of pieces needed for building, not the builder name, e.g.:\nhttps://storage.googleapis.com/chromium-v8/official/canary/v8-linux64-libs-rel-9.3.305.zip\nuploaded by:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Official%20Linux64/16356\n\nI assume this builder might lead to a name clash unless it replaces \"canary\" with something else. I don\u0027t know how it will work as we usually don\u0027t have an official builder on main branch, only on our release branches.\n\nAlso: On main branch we don\u0027t have a proper version file and the lib path is built with the v8 version. Maybe it doesn\u0027t work at all or it just keeps using the same stale version. The latter wouldn\u0027t be too bad.",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "a12e19be77d2dff9000f24d01376e9a386bfa44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
