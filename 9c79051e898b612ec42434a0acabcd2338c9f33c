@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4fa94b_d8ec9253",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 4272,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0e1bece_dcd2e877",
+      "range": {
+        "startLine": 4272,
+        "startChar": 8,
+        "endLine": 4272,
+        "endChar": 12
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddf0a0f9_1f698dd2",
@@ -125,6 +149,24 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "I would recommend declaring these as unsized arrays:\n\n extern \"C\" char probe_memory_address[];\n\nvoid* is misleading because dereferencing probe_memory_address (rather than taking its address) will not give the address you want.",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81844182_40461aac",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddf0a0f9_1f698dd2",
       "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f259c56_2ef0453c",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48afb2cf_7bc34815",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65730412_98ac9c9f",
@@ -163,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c8af57_48ecace2",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65730412_98ac9c9f",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "909e6257_d520ec4f",
@@ -176,6 +254,30 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "Nit: This is mixing the terms \"pc\" and \"ip\" within the same code block.  Can you use \"ip\" to match the existing code?",
+      "range": {
+        "startLine": 138,
+        "startChar": 13,
+        "endLine": 138,
+        "endChar": 25
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "936cd2a2_710287b5",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "909e6257_d520ec4f",
       "range": {
         "startLine": 138,
         "startChar": 13,
@@ -209,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "958d0977_2fce418e",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "232b55ce_beafc62c",
+      "range": {
+        "startLine": 139,
+        "startChar": 12,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dd2040d_dfe93bce",
@@ -222,6 +348,24 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "Technically you need to use .pushsection/.popsection in a top-level asm() block, otherwise it is not defined what section the code will get put into.  (It might get put into a non-executable data section.)",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11194543_eea6768e",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Interesting. Looks like this is missing from other code in V8 as well (e.g. here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/base/asm/x64/push_registers_asm.cc).\nI added it here, for completeness.",
+      "parentUuid": "8dd2040d_dfe93bce",
       "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -243,6 +387,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25aac7d1_32d6d56e",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Good point. This might be relevant for Windows asan builds, which implicitly use the arm/arm64 simulator. I added support now.",
+      "parentUuid": "982a16b1_2a64a46c",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7610c977_2d7a128e",
@@ -256,6 +418,30 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "It would be good to say what you mean by \"probe\".  e.g. \"Probe a memory address by doing a 1-byte read from the given address.  If the address is not readable, this will cause a trap as usual, but the trap handler will recognise the address of the instruction doing the access and treat it specially...\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 25
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd7b021_54272bc2",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7610c977_2d7a128e",
       "range": {
         "startLine": 23,
         "startChar": 3,
@@ -289,6 +475,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a972f15d_d4c3687f",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca6e14a2_b48ef9c3",
+      "range": {
+        "startLine": 491,
+        "startChar": 30,
+        "endLine": 491,
+        "endChar": 46
+      },
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8705c11f_f1dd6c60",
@@ -302,6 +512,24 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "Can you also add a test that calls ProbeMemory() and covers the case where it enters the trap handler and returns a non-zero value?\n\nThat will involve registering some dummy values with trap_handler::RegisterHandlerData().",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57400b8_e5c3faa0",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Oh, totally missed that case. Sure, done.",
+      "parentUuid": "8705c11f_f1dd6c60",
       "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -323,6 +551,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b4ffe2_50b035cc",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f8135c6_3df1c0f1",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "619b3efa_ad6357b8",
@@ -340,6 +586,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef592915_13b526ed",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Since each test runs in its own process, it is not really necessary. There is also no external API (in include/v8.h) to remove the trap handler. I wonder if we should even have that method.\n\nI added a call here now for consistency, but I might clean this up in a follow-up CL.",
+      "parentUuid": "619b3efa_ad6357b8",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6446eaf7_b6383dc1",
@@ -353,6 +617,24 @@
       "writtenOn": "2021-07-07T19:01:51Z",
       "side": 1,
       "message": "You should also clean up by unregistering the data (with ReleaseHandlerData()).",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4635abd3_c28b1585",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T11:28:45Z",
+      "side": 1,
+      "message": "Similar to above, it\u0027s not needed, but I added it anyway.",
+      "parentUuid": "6446eaf7_b6383dc1",
       "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
