@@ -491,6 +491,27 @@ bool OS::DiscardSystemPages(void* address, size_t size) {
   return ret == 0;
 }
 
+bool OS::DecommitPages(void* address, size_t size) {
+  bool ret;
+#if defined(V8_OS_LINUX)
+  // On Linux, MADV_DONTNEED guarantees that the pages (from an anonymous
+  // mapping) will be zero-initialized on next access.
+  ret = madvise(address, size, MADV_DONTNEED) == 0;
+  ret &= mprotect(address, size, PROT_NONE) == 0;
+#elif defined(V8_OS_MACOSX)
+  // On Apple platforms, MADV_DONTNEED does not make any guarantees that the
+  // pages will actually be removed. Instead, we use mmap with a fixed address
+  // here to replace the existing mapping with a new one.
+  void* ptr = mmap(address, size, PROT_NONE,
+                   MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+  ret = ptr == address;
+#else
+  // TODO(1218005) figure out what to do on other platforms.
+  ret = false;
+#endif
+  return ret;
+}
+
 // static
 bool OS::HasLazyCommits() {
 #if V8_OS_AIX || V8_OS_LINUX || V8_OS_MACOSX
