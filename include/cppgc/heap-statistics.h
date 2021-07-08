@@ -36,15 +36,6 @@ struct HeapStatistics final {
    * these objects.
    */
   struct ObjectStatistics {
-    /** Number of distinct object types. */
-    size_t num_types = 0;
-    /** Name of each type. */
-    std::vector<std::string> type_name;
-    /** Number of allocated objects per each type. */
-    std::vector<size_t> type_count;
-    /** Overall size of allocated objects per each type. */
-    std::vector<size_t> type_bytes;
-
     /**
      * Number of allocated bytes per type.
      *
@@ -68,12 +59,6 @@ struct HeapStatistics final {
   struct PageStatistics {
     /** Overall committed amount of memory for the page. */
     size_t committed_size_bytes = 0;
-    /**
-     * Resident amount of memory held by the page.
-     *
-     * Deprecated, use `resident_size_bytes`.
-     */
-    size_t physical_size_bytes = 0;
     /** Resident amount of memory held by the page. */
     size_t resident_size_bytes = 0;
     /** Amount of memory actually used on the page. */
@@ -109,12 +94,6 @@ struct HeapStatistics final {
     std::string name;
     /** Overall committed amount of memory for the heap. */
     size_t committed_size_bytes = 0;
-    /**
-     * Resident amount of memory held by the heap.
-     *
-     * Deprecated, use `resident_size_bytes`.
-     */
-    size_t physical_size_bytes = 0;
     /** Resident amount of memory held by the heap. */
     size_t resident_size_bytes = 0;
     /** Amount of memory actually used on the space. */
@@ -123,19 +102,10 @@ struct HeapStatistics final {
     std::vector<PageStatistics> page_stats;
     /** Statistics for the freelist of the space. */
     FreeListStatistics free_list_stats;
-    /** Statistics for object allocated on the space. Filled only when
-     * NameProvider::HideInternalNames() is false. */
-    ObjectStatistics object_stats;
   };
 
   /** Overall committed amount of memory for the heap. */
   size_t committed_size_bytes = 0;
-  /**
-   *Resident amount of memory help by the heap.
-   *
-   * Deprecated, use `resident_size_bytes`.
-   */
-  size_t physical_size_bytes = 0;
   /** Resident amount of memory help by the heap. */
   size_t resident_size_bytes = 0;
   /** Amount of memory actually used on the heap. */
