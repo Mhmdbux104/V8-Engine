@@ -39,6 +39,30 @@
       },
       "revId": "b72b94af9e5ff2f13d74c6ef0a55c007ac876d1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1497377_5bd5f677",
+        "filename": "src/utils/memcopy.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:48:51Z",
+      "side": 1,
+      "message": "\u003e is this part of the change necessary?\n\nNo. I made it to preserve the \"fast path\" for empty arrays in the change to baseline-compiler.cc and source-position-table.cc. Let me know if you prefer me to drop this line again.",
+      "parentUuid": "ee961760_621d43ba",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "b72b94af9e5ff2f13d74c6ef0a55c007ac876d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
