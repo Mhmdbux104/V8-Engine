@@ -51,6 +51,24 @@
       "parentUuid": "0b6c5a6e_f14873db",
       "revId": "7d2898edeeb96275a7e4720a14f08342a5efc687",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f32f8e_7aeb6a52",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4919,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T06:47:27Z",
+      "side": 1,
+      "message": "Disabling speculation only works when there has been speculation, which is not generally the case here. Moreover, it makes no sense to generate code that deopts only so that next time we optimize we can skip the optimization -- we can simply skip it right now and here.",
+      "parentUuid": "496e5e30_2391692b",
+      "revId": "7d2898edeeb96275a7e4720a14f08342a5efc687",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
