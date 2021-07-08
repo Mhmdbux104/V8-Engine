@@ -289,6 +289,9 @@ def multibranch_builder(**kwargs):
             args["notifies"] = ["beta/stable notifier"]
             if _builder_is_not_supported(branch.bucket, first_branch_version):
                 continue
+        if args.get("triggered_by", None):
+            args["triggered_by"] = [branch.bucket + "/" + t for t in args["triggered_by"]]
+        
         v8_basic_builder(defaults_ci, bucket = branch.bucket, **args)
         added_builders.append(branch.bucket + "/" + kwargs["name"])
     return added_builders

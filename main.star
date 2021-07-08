@@ -154,3 +154,29 @@ exec("//cq.star")
 exec("//gitiles.star")
 exec("//milo.star")
 exec("//notify.star")
+
+
+
+def _reverse_trigger(ctx):
+    bb = ctx.output["cr-buildbucket.cfg"]
+    for bk in bb.buckets:
+        triggers = dict()
+        for b in bk.swarming.builders:
+            if b.properties:
+                props = json.decode(b.properties)
+                tb = props.pop("triggered_by", None)
+                if tb:
+                    l = triggers.get(tb, [])
+                    l.append(b.name)
+                    triggers[tb] = l
+                    print(triggers)
+                b.properties = json.encode(props)
+        for b in bk.swarming.builders:
+            t = triggers.get(b.name, [])
+            if t:
+                print(t)
+                props = json.decode(b.properties)
+                props["triggers"]= t
+                b.properties = json.encode(props)
+
+lucicfg.generator(_reverse_trigger)
