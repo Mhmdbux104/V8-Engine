@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28eb76bd_e3d3ce6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:13:23Z",
+      "side": 1,
+      "message": "Thanks, lgtm after updating the description.\n\nGiven how slow the test is we should exclude it for now.\n\nThe reason why it\u0027s slow is that the union types are getting too large. We should add a limit there in a separate CL and then land the test.",
+      "revId": "82ef1b665bc82579b0dd5123556f4a74c14fe9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982a6d01_fab14a20",
+        "filename": "test/mjsunit/compiler/regress-crbug-1226264.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:13:23Z",
+      "side": 1,
+      "message": "You can remove the outer main function.",
+      "revId": "82ef1b665bc82579b0dd5123556f4a74c14fe9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
