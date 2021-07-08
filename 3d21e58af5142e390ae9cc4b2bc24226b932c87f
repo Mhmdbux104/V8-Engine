@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9554e803_408f73b5",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2e33ed_b9027b8b",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "789c910d_920be971",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-07T12:06:27Z",
       "side": 1,
       "message": "Inlining the OwnedVector::Of call in the parameter avoids the std::move without regressing readability.",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83dda2d_cd666eea",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "789c910d_920be971",
       "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00174a4b_0a224a81",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done, also hoisted it out of the loop.",
+      "parentUuid": "73ac85db_c0b653ed",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dde51d64_c35b3a4a",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-07-07T12:06:27Z",
       "side": 1,
       "message": "Please add a line of comment for each of these returns.",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377665f8_a302cd0c",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dde51d64_c35b3a4a",
       "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8ec8b7_adcbab37",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5eaaee_893a4db0",
+      "range": {
+        "startLine": 512,
+        "startChar": 7,
+        "endLine": 512,
+        "endChar": 18
+      },
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d319e32e_05cb5a81",
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13aa3caa_a677c271",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "This ended up here by mistake, I don\u0027t think this is needed at all, not even in CompileReferenceModule since I call Liftoff directly there.",
+      "parentUuid": "d319e32e_05cb5a81",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcb32608_e271c8bb",
@@ -145,6 +265,24 @@
       "writtenOn": "2021-07-07T12:06:27Z",
       "side": 1,
       "message": "Can we write this as 16 * 1024 to make the number a bit less magic?",
+      "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4577d6_738e8953",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T08:49:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcb32608_e271c8bb",
       "revId": "3d21e58af5142e390ae9cc4b2bc24226b932c87f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
