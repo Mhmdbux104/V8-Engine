@@ -128,23 +128,14 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm,
                            UseScratchRegisterScope* temps, Register addr,
                            Register offset, T offset_imm,
                            bool i64_offset = false) {
-  if (offset.is_valid()) {
-    if (offset_imm == 0) {
-      return i64_offset ? MemOperand(addr.X(), offset.X())
-                        : MemOperand(addr.X(), offset.W(), UXTW);
-    }
-    DCHECK_GE(kMaxUInt32, offset_imm);
-    if (i64_offset) {
-      Register tmp = temps->AcquireX();
-      assm->Add(tmp, offset.X(), offset_imm);
-      return MemOperand(addr.X(), tmp);
-    } else {
-      Register tmp = temps->AcquireW();
-      assm->Add(tmp, offset.W(), offset_imm);
-      return MemOperand(addr.X(), tmp, UXTW);
-    }
+  if (!offset.is_valid()) return MemOperand(addr.X(), offset_imm);
+  Register effective_addr = addr.X();
+  if (offset_imm) {
+    effective_addr = temps->AcquireX();
+    assm->Add(effective_addr, addr.X(), offset_imm);
   }
-  return MemOperand(addr.X(), offset_imm);
+  return i64_offset ? MemOperand(effective_addr, offset.X())
+                    : MemOperand(effective_addr, offset.W(), UXTW);
 }
 
 // Certain load instructions do not support offset (register or immediate).
