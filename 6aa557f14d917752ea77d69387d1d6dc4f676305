@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38e065f_d613c9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-08T12:26:23Z",
+      "side": 1,
+      "message": "Hey Seth,\n\nthis is the idea I talked about in the doc to make @export the default. This CL changes that for class declarations. I\u0027m planning to follow up with a similar change for structs, enums and macros if we agree on this being a good change.\n\nI prefered to have the non-exported class \u0027internal\u0027 but it turned out that we have a namespace internal and a field named internal in one class which led to an issue with parsing. Instead of trying to work around that, I chose to use \u0027private\u0027 as this is unlikely to ever be used in a conflicting way. We can certainly discuss that, however.\n\nPTAL\n\nThanks",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
