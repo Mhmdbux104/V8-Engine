@@ -272,10 +272,15 @@ def multibranch_builder(**kwargs):
     close_tree = kwargs.pop("close_tree", True)
     for branch in branch_descriptors:
         args = dict(kwargs)
+        if args.get("triggered_by", None):
+            args["properties"]["triggered_by"] = args["triggered_by"]
+            args["triggered_by"] = [branch.bucket + "/" + t for t in args["triggered_by"]]
         triggered_by_gitiles = args.pop("triggered_by_gitiles", True)
         first_branch_version = args.pop("first_branch_version", None)
         if triggered_by_gitiles:
-            args["triggered_by"] = [branch.poller_name]
+            ts = args.get("triggered_by", [])
+            ts.append(branch.poller_name)
+            args["triggered_by"] = ts
             args["use_goma"] = args.get("use_goma", GOMA.DEFAULT)
         else:
             args["dimensions"] = {"host_class": "multibot"}
@@ -289,6 +294,8 @@ def multibranch_builder(**kwargs):
             args["notifies"] = ["beta/stable notifier"]
             if _builder_is_not_supported(branch.bucket, first_branch_version):
                 continue
+        
+
         v8_basic_builder(defaults_ci, bucket = branch.bucket, **args)
         added_builders.append(branch.bucket + "/" + kwargs["name"])
     return added_builders
