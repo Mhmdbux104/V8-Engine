@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "701fbb82_1d0ce51a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:36:10Z",
+      "side": 1,
+      "message": "I think ultimately a GC predicate failure will be the only thing distinguishing TryMakeRef and MakeRef. In any case there\u0027s no harm in keeping TryMakeRef here.",
+      "parentUuid": "b804b4dc_aca56c2a",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58d79d13_239c7d32",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-08T09:25:07Z",
       "side": 1,
       "message": "LGTM, thanks!\n\nCan we add the previously failing test as regress-1227279?",
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cdef21_e3989508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:36:10Z",
+      "side": 1,
+      "message": "Which test do you mean?\n\nThe CF repro is unfortunately gigantic and it feels not worth trying to simplify it since it\u0027s time-consuming and we are close to removing serialization.",
+      "parentUuid": "58d79d13_239c7d32",
       "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
