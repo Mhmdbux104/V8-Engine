@@ -62,7 +62,9 @@ Handle<ByteArray> BytecodeOffsetTableBuilder::ToBytecodeOffsetTable(
     IsolateT* isolate) {
   Handle<ByteArray> table = isolate->factory()->NewByteArray(
       static_cast<int>(bytes_.size()), AllocationType::kOld);
-  MemCopy(table->GetDataStartAddress(), bytes_.data(), bytes_.size());
+  if (!bytes_.empty()) {
+    MemCopy(table->GetDataStartAddress(), bytes_.data(), bytes_.size());
+  }
   return table;
 }
 
