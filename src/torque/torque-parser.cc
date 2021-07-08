@@ -891,7 +891,7 @@ base::Optional<ParseResult> MakeClassDeclaration(
        ANNOTATION_HAS_SAME_INSTANCE_TYPE_AS_PARENT,
        ANNOTATION_GENERATE_CPP_CLASS, ANNOTATION_CUSTOM_CPP_CLASS,
        ANNOTATION_CUSTOM_MAP, ANNOTATION_GENERATE_BODY_DESCRIPTOR,
-       ANNOTATION_EXPORT, ANNOTATION_DO_NOT_GENERATE_CAST,
+       ANNOTATION_DO_NOT_GENERATE_CAST,
        ANNOTATION_HIGHEST_INSTANCE_TYPE_WITHIN_PARENT,
        ANNOTATION_LOWEST_INSTANCE_TYPE_WITHIN_PARENT},
       {ANNOTATION_RESERVE_BITS_IN_INSTANCE_TYPE,
@@ -922,9 +922,6 @@ base::Optional<ParseResult> MakeClassDeclaration(
   if (annotations.Contains(ANNOTATION_GENERATE_BODY_DESCRIPTOR)) {
     flags |= ClassFlag::kGenerateBodyDescriptor;
   }
-  if (annotations.Contains(ANNOTATION_EXPORT)) {
-    flags |= ClassFlag::kExport;
-  }
   if (annotations.Contains(ANNOTATION_HIGHEST_INSTANCE_TYPE_WITHIN_PARENT)) {
     flags |= ClassFlag::kHighestInstanceTypeWithinParent;
   }
@@ -932,8 +929,16 @@ base::Optional<ParseResult> MakeClassDeclaration(
     flags |= ClassFlag::kLowestInstanceTypeWithinParent;
   }
 
-  auto is_extern = child_results->NextAs<bool>();
-  if (is_extern) flags |= ClassFlag::kExtern;
+  const auto is_extern = child_results->NextAs<bool>();
+  const auto is_private = child_results->NextAs<bool>();
+  if (is_extern && is_private) {
+    ReportError("A declaration cannot be both extern and private.");
+  } else if (is_extern) {
+    flags |= ClassFlag::kExtern;
+  } else if (!is_private) {
+    flags |= ClassFlag::kExport;
+  }
+
   auto transient = child_results->NextAs<bool>();
   if (transient) flags |= ClassFlag::kTransient;
   std::string kind = child_results->NextAs<Identifier*>()->value;
@@ -2594,8 +2599,9 @@ struct TorqueGrammar : Grammar {
       Rule({Token("const"), &name, Token(":"), &type, Token("generates"),
             &externalString, Token(";")},
            AsSingletonVector<Declaration*, MakeExternConstDeclaration>()),
-      Rule({annotations, CheckIf(Token("extern")), CheckIf(Token("transient")),
-            OneOf({"class", "shape"}), &name, Token("extends"), &type,
+      Rule({annotations, CheckIf(Token("extern")), CheckIf(Token("private")),
+            CheckIf(Token("transient")), OneOf({"class", "shape"}), &name,
+            Token("extends"), &type,
             Optional<std::string>(
                 Sequence({Token("generates"), &externalString})),
             &optionalClassBody},

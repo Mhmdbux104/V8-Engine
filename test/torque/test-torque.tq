@@ -755,7 +755,7 @@ macro TestStructConstructor(implicit context: Context)() {
   check(a.b.GetX() == 2);
 }
 
-class InternalClass extends HeapObject {
+private class InternalClass extends HeapObject {
   macro Flip() labels NotASmi {
     const tmp = Cast<Smi>(this.b) otherwise NotASmi;
     this.b = this.a;
@@ -821,7 +821,7 @@ macro TestNewFixedArrayFromSpread(implicit context: Context)(): Object {
   return new FixedArray{map: kFixedArrayMap, length: 5, objects: ...i};
 }
 
-class SmiPair extends HeapObject {
+private class SmiPair extends HeapObject {
   macro GetA():&Smi {
     return &this.a;
   }
@@ -922,7 +922,7 @@ macro TestStaticAssert() {
   static_assert(!(Convert<intptr>(-5) <= Convert<intptr>(-6)));
 }
 
-class SmiBox extends HeapObject {
+private class SmiBox extends HeapObject {
   value: Smi;
   unrelated: Smi;
 }
@@ -1165,28 +1165,26 @@ macro TestBitFieldMultipleFlags(a: bool, b: int32, c: bool) {
   static_assert(simpleExpression == expectedReduction);
 }
 
-@export
 class ExportedSubClass extends ExportedSubClassBase {
   c_field: int32;
   d_field: int32;
   e_field: Smi;
 }
 
-@export
 class ExportedSubClassBase extends HeapObject {
   a: HeapObject;
   b: HeapObject;
 }
 
 @abstract
-class AbstractInternalClass extends HeapObject {
+private class AbstractInternalClass extends HeapObject {
 }
 
-class AbstractInternalClassSubclass1 extends AbstractInternalClass {}
+private class AbstractInternalClassSubclass1 extends AbstractInternalClass {}
 
-class AbstractInternalClassSubclass2 extends AbstractInternalClass {}
+private class AbstractInternalClassSubclass2 extends AbstractInternalClass {}
 
-class InternalClassWithSmiElements extends FixedArrayBase {
+private class InternalClassWithSmiElements extends FixedArrayBase {
   data: Smi;
   object: Oddball;
   entries[length]: Smi;
@@ -1197,7 +1195,7 @@ struct InternalClassStructElement {
   b: Smi;
 }
 
-class InternalClassWithStructElements extends HeapObject {
+private class InternalClassWithStructElements extends HeapObject {
   dummy1: int32;
   dummy2: int32;
   const count: Smi;
@@ -1277,7 +1275,6 @@ macro TestFullyGeneratedClassFromCpp(): ExportedSubClass {
   ExportedSubClass{a: Null, b: Null, c_field: 7, d_field: 8, e_field: 9};
 }
 
-@export
 class ExportedSubClass2 extends ExportedSubClassBase {
   x_field: int32;
   y_field: int32;
