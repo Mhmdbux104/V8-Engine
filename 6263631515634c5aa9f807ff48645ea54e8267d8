@@ -33,6 +33,161 @@
       "message": "Forgot: I generally think splitting off v8.h makes sense, so such changes are worthwhile either way.",
       "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e919accd_77b987ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "lgtm % comments but note that thread_state.h will soon depend on cppgc stuff (which does use IWYU % v8.h itself).",
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9186dd91_c9ee29d5",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "What do we need this one for?",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 16
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edf2b3d_32abf781",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "Isolate is not needed in here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75940c1_2f21bff8",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "nit: Let\u0027s remove that comment.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35a21436_4e75edd6",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "nit: signal",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 36
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c73f25_ebd15871",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "nit: Since you are here, can you add `backticks` to the identifiers in comments so that doxygen creates crosslinks?\n\n(Freel free to ignore: Alternatively, the doc should move above the identifier below.)",
+      "range": {
+        "startLine": 35,
+        "startChar": 7,
+        "endLine": 35,
+        "endChar": 50
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca7aeaf_755e8c55",
+        "filename": "include/v8-gc-callbacks.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:02:29Z",
+      "side": 1,
+      "message": "nit: \n\n/**\n * Callback used to intercept garbage collections.\n */",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
