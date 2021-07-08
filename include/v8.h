@@ -70,6 +70,7 @@ class NumberObject;
 class Object;
 class ObjectOperationDescriptor;
 class ObjectTemplate;
+class PageAllocator;
 class Platform;
 class Primitive;
 class PrimitiveArray;
@@ -5411,6 +5412,21 @@ class V8_EXPORT ArrayBuffer : public Object {
      * |delete allocator| once it is no longer in use.
      */
     static Allocator* NewDefaultAllocator();
+
+    /**
+     * PageAllocator based convenience allocator.
+     *
+     * This allocator will allocate its backing memory through the provided
+     * PageAllocator. This allows ensuring that all backing stores are allocated
+     * inside a fixed virtual memory region by using a BoundedPageAllocator,
+     * which is necessary when V8_VIRTUAL_MEMORY_CAGE is enabled.
+     *
+     * Caller takes ownership, i.e. the returned object needs to be freed using
+     * |delete allocator| once it is no longer in use. The caller is responsible
+     * for keeping the provided PageAllocator alive during the lifetime of this
+     * ArrayBufferAllocator.
+     */
+    static Allocator* NewCagedAllocator(PageAllocator* page_allocator);
   };
 
   /**
