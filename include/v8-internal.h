@@ -476,6 +476,17 @@ class Internals {
 #endif  // V8_COMPRESS_POINTERS
 };
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+// Size of the virtual memory cage, excluding any guard regions surrounding it.
+constexpr size_t kVirtualMemoryCageSize = 1UL << 40;  // 1 TB
+constexpr size_t kVirtualMemoryCageAlignment =
+    Internals::kPtrComprCageBaseAlignment;
+#endif  // V8_VIRTUAL_MEMORY_CAGE
+
+// For now, even if the virtual memory cage is enabled, we still allow backing
+// stores to be allocated outside of it as fallback.
+constexpr bool kAllowBackingStoresOutsideDataCage = true;
+
 // Only perform cast check for types derived from v8::Data since
 // other types do not implement the Cast method.
 template <bool PerformCheck>
