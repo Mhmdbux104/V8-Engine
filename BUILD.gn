@@ -2292,6 +2292,7 @@ v8_header_set("v8_headers") {
   sources = [
     "include/v8-cppgc.h",
     "include/v8-fast-api-calls.h",
+    "include/v8-gc-callbacks.h",
     "include/v8-internal.h",
     "include/v8-profiler.h",
     "include/v8-util.h",
