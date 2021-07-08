@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b804b4dc_aca56c2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:25:07Z",
+      "side": 1,
+      "message": "Is this the only reason we have to change it to a TryMakeRef? If so, can we add a comment/static_assert/DCHECK to remind us to go back to MakeRef?",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58d79d13_239c7d32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-08T09:25:07Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nCan we add the previously failing test as regress-1227279?",
+      "revId": "fa1e7c8fcd38b70bb3869216837781cfd5d82d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
