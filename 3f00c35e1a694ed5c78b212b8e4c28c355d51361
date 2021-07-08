@@ -52,6 +52,23 @@
       "parentUuid": "3ea62f62_d6952ec9",
       "revId": "3f00c35e1a694ed5c78b212b8e4c28c355d51361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dffdbf_ea34e450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-08T17:30:08Z",
+      "side": 1,
+      "message": "Missing LGTM from an OWNER for these files:\n    include/v8-fast-api-calls.h\n    src/d8/d8-test.cc\n    \n",
+      "revId": "3f00c35e1a694ed5c78b212b8e4c28c355d51361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
