@@ -33,6 +33,24 @@
       "message": "You can remove the outer main function.",
       "revId": "82ef1b665bc82579b0dd5123556f4a74c14fe9f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded6ab3d_ab4f9a9e",
+        "filename": "test/mjsunit/compiler/regress-crbug-1226264.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-08T12:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982a6d01_fab14a20",
+      "revId": "82ef1b665bc82579b0dd5123556f4a74c14fe9f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
