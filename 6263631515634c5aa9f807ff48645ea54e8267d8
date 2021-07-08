@@ -16,6 +16,23 @@
       "message": "thread_state.h will very soon (O(days)) just `third_party/blink/renderer/platform/heap/v8_wrapper/thread_state.h`. \n\nI guess since that also includes v8.h the change makes sense there as well?\n\nThe new one also includeds v8-cppgc.h (which includes v8.h), so I am not sure that\u0027s an overall win?",
       "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be57e293_d0ff7aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T16:54:21Z",
+      "side": 1,
+      "message": "Forgot: I generally think splitting off v8.h makes sense, so such changes are worthwhile either way.",
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
