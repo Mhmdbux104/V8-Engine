@@ -22,6 +22,29 @@
       },
       "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adabad07_e5ba6a39",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1208063
+      },
+      "writtenOn": "2021-07-08T17:09:50Z",
+      "side": 1,
+      "message": "Non-actionable comment, just for the record:\n\nOn Linux, the differences between the MAP_FIXED approach vs just having a big RW region with MADV_DONTNEED are, as far as I know:\n\n - obviously with a big RW region, accesses to unused addresses\n   won\u0027t fault\n - with MADV_DONTNEED, reallocation doesn\u0027t require mmap or mprotect\n   (so the kernel doesn\u0027t have to scan through the page tables)\n - clobbering the region with MAP_FIXED will delete page tables,\n   MADV_DONTNEED will leave the page tables intact\n - MADV_DONTNEED only takes the mmap semaphore in read mode and\n   uses locks at the page table level (2 MiB granularity), so it\n   can run in parallel with page faults; MAP_FIXED holds the\n   mmap semaphore in write mode while unmapping, so parallel page\n   faults in the same process will block until the mmap operation\n   is complete\n - currently page fault handling first tries to find the VMA in\n   the per-thread \"vmacache\" (which is a 1-way 4-set cache), then\n   falls back to a binary tree walk on failure.\n   so if you alternatingly have page faults in two separate VMAs,\n   there\u0027s a 25% chance that each fault will miss in the vmacache\n   and do a binary tree walk; but if they\u0027re the same VMA, they\u0027ll\n   all hit\n - for RLIMIT_DATA purposes a huge RW VMA would be accounted as\n   memory usage (and Chrome limits RLIMIT_DATA for renderers to 8\n   or 16 GiB)",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 52
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
