@@ -1168,6 +1168,21 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   Label not_optimized;
   __ bind(&not_optimized);
 
+#ifdef V8_LOG_FUNCTION_EXECUTION
+  {
+    FrameScope scope(masm, StackFrame::EXIT);
+    // Registers which are live at this point (see comment above).
+    RegList registers = Register::ListOf(rax, rdi, rdx, rsi, feedback_vector,
+                                         kInterpreterBytecodeArrayRegister);
+    __ MaybeSaveRegisters(registers);
+
+    __ Push(kJavaScriptCallTargetRegister);  // Parameter
+    __ CallRuntime(Runtime::kLogFunctionExecutionStart, 1);
+
+    __ MaybeRestoreRegisters(registers);
+  }
+#endif  // V8_LOG_FUNCTION_EXECUTION
+
   // Increment invocation count for the function.
   __ incl(
       FieldOperand(feedback_vector, FeedbackVector::kInvocationCountOffset));
