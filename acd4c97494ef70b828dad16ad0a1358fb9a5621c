@@ -33,6 +33,46 @@
       "message": "PTAL",
       "revId": "acd4c97494ef70b828dad16ad0a1358fb9a5621c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4c8e12_dc0bcb15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-08T10:20:28Z",
+      "side": 1,
+      "message": "I kept writing and discarding comments on both NestedTimedHistogram and NestedTimedHistogramScope, trying to figure out if there was a neater way to decouple them -- and I couldn\u0027t find one, so lgtm 😊",
+      "revId": "acd4c97494ef70b828dad16ad0a1358fb9a5621c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009832fa_08c9c99c",
+        "filename": "src/logging/counters-scopes.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-08T10:20:28Z",
+      "side": 1,
+      "message": "previous_scope_ (for consistency with NestedTimedHistogramScope)?",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 18
+      },
+      "revId": "acd4c97494ef70b828dad16ad0a1358fb9a5621c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

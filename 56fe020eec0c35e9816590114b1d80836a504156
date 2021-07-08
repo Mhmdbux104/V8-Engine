@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d37ee5_7e5601a6",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-08T10:20:28Z",
+      "side": 0,
+      "message": "no ExternalCallbackScope?",
+      "range": {
+        "startLine": 2249,
+        "startChar": 2,
+        "endLine": 2249,
+        "endChar": 35
+      },
+      "revId": "56fe020eec0c35e9816590114b1d80836a504156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
