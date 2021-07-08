@@ -33,6 +33,24 @@
       "message": "The \"use_liftoff\" parameter seems to be unused in all overrides.",
       "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4e213d_7b6766d6",
+        "filename": "test/fuzzer/wasm-fuzzer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-08T09:39:30Z",
+      "side": 1,
+      "message": "This was on purpose, since this will be used soon to generate GC instructions depending on this value. Do you want me to remove it in the meantime? (Also renamed this to liftoff_as_reference).",
+      "parentUuid": "53ee41eb_e49d534f",
+      "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
