@@ -67,6 +67,24 @@
       "message": "Why do you prefer a keyword \u0027private\u0027 rather than an annotation \u0027@private\u0027? I think it would be more consistent for everything to use the annotation style. (I\u0027m already not sure why extern and transient are special; I think they probably got added before we settled on the annotation style.) Also, annotations can handle being in any order, whereas using CheckIf would provide different error messages for \"extern private class\" and \"private extern class\".",
       "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01305591_49f0bf53",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-08T14:25:00Z",
+      "side": 1,
+      "message": "Another thought: if you prefer the keyword, perhaps we could use OneOf here to specify that it can be either extern or private but not both.",
+      "parentUuid": "6d6ab0d6_5efce6e5",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
