@@ -58,6 +58,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0b8ef8_071c8e86",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:00:51Z",
+      "side": 1,
+      "message": "We can\u0027t predict if serialization will complete. E.g. we can abort early if the boilerplate is too large.",
+      "parentUuid": "b19b1fa4_0e75dc6d",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7da471bf_51c99bb7",
@@ -88,6 +106,30 @@
       "writtenOn": "2021-07-07T15:57:07Z",
       "side": 1,
       "message": "I can see that this was an int* but I don\u0027t understand why not just use an int like max_depth. I don\u0027t see us using the value after calling TryAllocateFastLiteral (i.e. we don\u0027t care for it as an \"out value\")",
+      "range": {
+        "startLine": 1654,
+        "startChar": 49,
+        "endLine": 1654,
+        "endChar": 51
+      },
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3d0eb2c_c9fb70f0",
+        "filename": "src/compiler/js-create-lowering.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-08T09:00:51Z",
+      "side": 1,
+      "message": "TryAllocateFastLiteral updates the value in each recursive call.",
+      "parentUuid": "4ccfc72b_00fcb166",
       "range": {
         "startLine": 1654,
         "startChar": 49,
