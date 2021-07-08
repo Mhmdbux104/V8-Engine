@@ -63,6 +63,24 @@
       "message": "Why did this disappear?",
       "revId": "9809bb7c9a04cb92c60401e05d3477f388fe3f72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70828eca_8d56aff8",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-08T00:49:56Z",
+      "side": 0,
+      "message": "I don\u0027t remember why this happened in some of the refactorings... :(",
+      "parentUuid": "7b09c92e_b0d1fbb3",
+      "revId": "9809bb7c9a04cb92c60401e05d3477f388fe3f72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

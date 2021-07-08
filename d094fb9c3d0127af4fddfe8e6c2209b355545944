@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12725fc5_3fa95bb0",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-08T00:49:56Z",
+      "side": 1,
+      "message": "You are right, it is supposed to throw with \u0027undefined\u0027. See fast-api-sequences.js, line 73.",
+      "parentUuid": "2c604078_edd65427",
+      "range": {
+        "startLine": 151,
+        "startChar": 34,
+        "endLine": 151,
+        "endChar": 58
+      },
+      "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b063e76_48734549",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-07T10:11:51Z",
       "side": 1,
       "message": "Is this change still valid now that you excluded the \u0027undefined\u0027 detection?",
+      "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84db516_f29e435f",
+        "filename": "test/mjsunit/compiler/fast-api-calls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-08T00:49:56Z",
+      "side": 1,
+      "message": "You are right, it is not valid. But there is actually a deopt.",
+      "parentUuid": "8b063e76_48734549",
       "revId": "d094fb9c3d0127af4fddfe8e6c2209b355545944",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
