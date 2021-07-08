@@ -3145,8 +3145,22 @@ uint64_t HeapNumberRef::value_as_bits() const {
 }
 
 // Immutable after initialization.
-BIMODAL_ACCESSOR_WITH_FLAG(JSBoundFunction, JSReceiver, bound_target_function)
-BIMODAL_ACCESSOR_WITH_FLAG(JSBoundFunction, Object, bound_this)
+base::Optional<JSReceiverRef> JSBoundFunctionRef::bound_target_function()
+    const {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+    return TryMakeRef(broker(), object()->bound_target_function(),
+                      kAssumeMemoryFence);
+  }
+  return JSReceiverRef(broker(),
+                       data()->AsJSBoundFunction()->bound_target_function());
+}
+base::Optional<ObjectRef> JSBoundFunctionRef::bound_this() const {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+    return TryMakeRef(broker(), object()->bound_this(), kAssumeMemoryFence);
+  }
+  return JSReceiverRef(broker(),
+                       data()->AsJSBoundFunction()->bound_target_function());
+}
 BIMODAL_ACCESSOR_WITH_FLAG(JSBoundFunction, FixedArray, bound_arguments)
 
 // Immutable after initialization.
@@ -4106,15 +4120,6 @@ void JSFunctionRef::SerializeCodeAndFeedback() {
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   data()->AsJSFunction()->SerializeCodeAndFeedback(broker());
-}
-
-bool JSBoundFunctionRef::serialized() const {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
-    return true;
-  }
-  if (data_->AsJSBoundFunction()->serialized()) return true;
-  TRACE_BROKER_MISSING(broker(), "data for JSBoundFunction " << this);
-  return false;
 }
 
 bool JSBoundFunctionRef::Serialize() {
