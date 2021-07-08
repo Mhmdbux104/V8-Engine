@@ -16,6 +16,40 @@
       "message": "Hey Seth,\n\nthis is the idea I talked about in the doc to make @export the default. This CL changes that for class declarations. I\u0027m planning to follow up with a similar change for structs, enums and macros if we agree on this being a good change.\n\nI prefered to have the non-exported class \u0027internal\u0027 but it turned out that we have a namespace internal and a field named internal in one class which led to an issue with parsing. Instead of trying to work around that, I chose to use \u0027private\u0027 as this is unlikely to ever be used in a conflicting way. We can certainly discuss that, however.\n\nPTAL\n\nThanks",
       "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac21644_d953498b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-08T13:43:55Z",
+      "side": 1,
+      "message": "Thanks. LGTM but I have a question.",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6ab0d6_5efce6e5",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-08T13:43:55Z",
+      "side": 1,
+      "message": "Why do you prefer a keyword \u0027private\u0027 rather than an annotation \u0027@private\u0027? I think it would be more consistent for everything to use the annotation style. (I\u0027m already not sure why extern and transient are special; I think they probably got added before we settled on the annotation style.) Also, annotations can handle being in any order, whereas using CheckIf would provide different error messages for \"extern private class\" and \"private extern class\".",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
