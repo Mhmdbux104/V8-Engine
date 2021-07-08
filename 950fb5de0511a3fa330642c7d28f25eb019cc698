@@ -51,6 +51,24 @@
       "parentUuid": "53ee41eb_e49d534f",
       "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723544c9_d2bab741",
+        "filename": "test/fuzzer/wasm-fuzzer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-08T10:09:06Z",
+      "side": 1,
+      "message": "Ah, thanks for renaming. If you are already preparing the CL to use it, that\u0027s fine. In general it\u0027s a bit nicer to only introduce stuff once it\u0027s being used.",
+      "parentUuid": "db4e213d_7b6766d6",
+      "revId": "950fb5de0511a3fa330642c7d28f25eb019cc698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
