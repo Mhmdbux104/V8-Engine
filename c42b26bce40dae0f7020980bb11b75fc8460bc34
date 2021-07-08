@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00d32acf_ea74c457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-08T03:54:42Z",
+      "side": 1,
+      "message": "Done in Patchset 7.",
+      "parentUuid": "3308a877_1fe53ff3",
+      "revId": "c42b26bce40dae0f7020980bb11b75fc8460bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a17ff4d_6a353327",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0bd7940f_72ea03bf",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-08T03:54:42Z",
+      "side": 1,
+      "message": "Sorry for the mistake. Those cases are revised in Patchset 7.",
+      "parentUuid": "8a17ff4d_6a353327",
+      "revId": "c42b26bce40dae0f7020980bb11b75fc8460bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d7972d2_8f9e76e5",
         "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
         "patchSetId": 6
@@ -65,6 +101,24 @@
       "writtenOn": "2021-07-05T11:55:06Z",
       "side": 1,
       "message": "That\u0027s not true anymore with your changes. Can you keep the old test and add a new one instead?",
+      "revId": "c42b26bce40dae0f7020980bb11b75fc8460bc34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e271e7a3_6aa22841",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-08T03:54:42Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1d7972d2_8f9e76e5",
       "revId": "c42b26bce40dae0f7020980bb11b75fc8460bc34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

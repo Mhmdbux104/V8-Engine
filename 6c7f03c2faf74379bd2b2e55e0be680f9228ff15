@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264c55eb_6cd58813",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349169
+      },
+      "writtenOn": "2021-07-08T03:54:42Z",
+      "side": 1,
+      "message": "Thanks Georg for reviewing the CL! The test cases are modified based on the comments. PTAL, thanks!",
+      "revId": "6c7f03c2faf74379bd2b2e55e0be680f9228ff15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
