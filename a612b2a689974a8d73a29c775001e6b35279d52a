@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e194db1e_17fcd00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-08T17:24:53Z",
+      "side": 1,
+      "message": "Thanks. I know you +1ed, but I\u0027m happy to try and make a change that works well with your upcom",
+      "revId": "a612b2a689974a8d73a29c775001e6b35279d52a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
