@@ -1682,7 +1682,7 @@ class FixedArrayBaseData : public HeapObjectData {
   FixedArrayBaseData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<FixedArrayBase> object, ObjectDataKind kind)
       : HeapObjectData(broker, storage, object, kind),
-        length_(object->length()) {}
+        length_(object->length(kAcquireLoad)) {}
 
   int length() const { return length_; }
 
@@ -3018,7 +3018,9 @@ int ArrayBoilerplateDescriptionRef::constants_elements_length() const {
 ObjectRef FixedArrayRef::get(int i) const { return TryGet(i).value(); }
 
 base::Optional<ObjectRef> FixedArrayRef::TryGet(int i) const {
-  return TryMakeRef(broker(), object()->get(i, kRelaxedLoad));
+  base::Optional<Object> maybe_obj = object()->try_get(i, kRelaxedLoad);
+  if (!maybe_obj) return {};
+  return TryMakeRef(broker(), *maybe_obj);
 }
 
 Float64 FixedDoubleArrayRef::GetFromImmutableFixedDoubleArray(int i) const {
@@ -3935,7 +3937,9 @@ base::Optional<FixedArrayBaseRef> JSObjectRef::elements(
 }
 
 int FixedArrayBaseRef::length() const {
-  IF_ACCESS_FROM_HEAP_C(length);
+  if (data_->should_access_heap()) {
+    return object()->length(kAcquireLoad);
+  }
   return data()->AsFixedArrayBase()->length();
 }
 

@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_HASH_TABLE_INL_H_
 #define V8_OBJECTS_HASH_TABLE_INL_H_
 
+#include "src/base/optional.h"
 #include "src/execution/isolate-utils-inl.h"
 #include "src/heap/heap.h"
 #include "src/objects/fixed-array-inl.h"
@@ -196,17 +197,16 @@ Object HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
 }
 
 template <typename Derived, typename Shape>
-Object HashTable<Derived, Shape>::KeyAt(InternalIndex entry,
-                                        RelaxedLoadTag tag) {
+base::Optional<Object> HashTable<Derived, Shape>::TryKeyAt(InternalIndex entry,
+                                                           RelaxedLoadTag tag) {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
-  return KeyAt(cage_base, entry, tag);
+  return TryKeyAt(cage_base, entry, tag);
 }
 
 template <typename Derived, typename Shape>
-Object HashTable<Derived, Shape>::KeyAt(PtrComprCageBase cage_base,
-                                        InternalIndex entry,
-                                        RelaxedLoadTag tag) {
-  return get(cage_base, EntryToIndex(entry) + kEntryKeyIndex, tag);
+base::Optional<Object> HashTable<Derived, Shape>::TryKeyAt(
+    PtrComprCageBase cage_base, InternalIndex entry, RelaxedLoadTag tag) {
+  return try_get(cage_base, EntryToIndex(entry) + kEntryKeyIndex, tag);
 }
 
 template <typename Derived, typename Shape>

@@ -8,6 +8,7 @@
 #include "src/base/compiler-specific.h"
 #include "src/base/export-template.h"
 #include "src/base/macros.h"
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate-utils.h"
 #include "src/objects/fixed-array.h"
@@ -161,9 +162,11 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
   // Returns the key at entry.
   inline Object KeyAt(InternalIndex entry);
   inline Object KeyAt(PtrComprCageBase cage_base, InternalIndex entry);
-  inline Object KeyAt(InternalIndex entry, RelaxedLoadTag tag);
-  inline Object KeyAt(PtrComprCageBase cage_base, InternalIndex entry,
-                      RelaxedLoadTag tag);
+  inline base::Optional<Object> TryKeyAt(InternalIndex entry,
+                                         RelaxedLoadTag tag);
+  inline base::Optional<Object> TryKeyAt(PtrComprCageBase cage_base,
+                                         InternalIndex entry,
+                                         RelaxedLoadTag tag);
 
   static const int kElementsStartIndex = kPrefixStartIndex + Shape::kPrefixSize;
   static const int kEntrySize = Shape::kEntrySize;

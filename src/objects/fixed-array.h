@@ -114,12 +114,9 @@ class FixedArray
       Handle<Object> value);
 
   // Relaxed accessors.
-  inline Object get(int index, RelaxedLoadTag) const;
-  inline Object get(PtrComprCageBase cage_base, int index,
-                    RelaxedLoadTag) const;
-  inline void set(int index, Object value, RelaxedStoreTag,
-                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
-  inline void set(int index, Smi value, RelaxedStoreTag);
+  inline base::Optional<Object> try_get(int index, RelaxedLoadTag) const;
+  inline base::Optional<Object> try_get(PtrComprCageBase cage_base, int index,
+                                        RelaxedLoadTag) const;
 
   // Acquire/release accessors.
   inline Object get(int index, AcquireLoadTag) const;

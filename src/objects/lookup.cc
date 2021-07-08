@@ -4,6 +4,7 @@
 
 #include "src/objects/lookup.h"
 
+#include "src/base/optional.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-inl.h"
@@ -1495,8 +1496,11 @@ ConcurrentLookupIterator::TryGetOwnConstantElement(
 
     if (charcode > unibrow::Latin1::kMaxChar) return kGaveUp;
 
-    Object value = isolate->factory()->single_character_string_cache()->get(
-        charcode, kRelaxedLoad);
+    base::Optional<Object> maybe_value =
+        isolate->factory()->single_character_string_cache()->try_get(
+            charcode, kRelaxedLoad);
+    if (!maybe_value) return kGaveUp;
+    Object value = *maybe_value;
     if (value == ReadOnlyRoots(isolate).undefined_value()) return kGaveUp;
 
     *result_out = value;

@@ -17,6 +17,7 @@
 #include "src/ast/scopes.h"
 #include "src/base/bits.h"
 #include "src/base/debug/stack_trace.h"
+#include "src/base/optional.h"
 #include "src/base/overflowing-math.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/builtins/accessors.h"
@@ -5896,7 +5897,10 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   // EnsureCapacity will guarantee the hash table is never full.
   for (InternalIndex entry = FirstProbe(hash, capacity);;
        entry = NextProbe(entry, count++, capacity)) {
-    Object element = KeyAt(cage_base, entry, kRelaxedLoad);
+    base::Optional<Object> maybe_element =
+        TryKeyAt(cage_base, entry, kRelaxedLoad);
+    if (!maybe_element) return {};
+    Object element = *maybe_element;
     if (isolate->heap()->IsPendingAllocation(element)) return {};
     if (element == undefined) return {};
     if (ShapeT::kMatchNeedsHoleCheck && element == the_hole) continue;

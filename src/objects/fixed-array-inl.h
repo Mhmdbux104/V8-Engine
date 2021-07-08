@@ -65,6 +65,9 @@ bool FixedArray::ContainsOnlySmisOrHoles() {
   return true;
 }
 
+// TODO(solanes, v8:7790): These ::get accessors are relaxed getters. Either add
+// the RelaxedLoadTag on them, or make the load non-atomic. They have many call
+// sites so it is a big refactor.
 Object FixedArray::get(int index) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return get(cage_base, index);
@@ -72,8 +75,7 @@ Object FixedArray::get(int index) const {
 
 Object FixedArray::get(PtrComprCageBase cage_base, int index) const {
   DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
-  return TaggedField<Object>::Relaxed_Load(cage_base, *this,
-                                           OffsetOfElementAt(index));
+  return try_get(cage_base, index, kRelaxedLoad).value();
 }
 
 Handle<Object> FixedArray::get(FixedArray array, int index, Isolate* isolate) {
@@ -119,28 +121,26 @@ void FixedArray::NoWriteBarrierSet(FixedArray array, int index, Object value) {
   RELAXED_WRITE_FIELD(array, offset, value);
 }
 
-Object FixedArray::get(int index, RelaxedLoadTag) const {
+base::Optional<Object> FixedArray::try_get(int index,
+                                           RelaxedLoadTag tag) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
-  return get(cage_base, index);
+  return try_get(cage_base, index, tag);
 }
 
-Object FixedArray::get(PtrComprCageBase cage_base, int index,
-                       RelaxedLoadTag) const {
-  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
-  return RELAXED_READ_FIELD(*this, OffsetOfElementAt(index));
-}
-
-void FixedArray::set(int index, Object value, RelaxedStoreTag,
-                     WriteBarrierMode mode) {
-  DCHECK_NE(map(), GetReadOnlyRoots().fixed_cow_array_map());
-  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
-  RELAXED_WRITE_FIELD(*this, OffsetOfElementAt(index), value);
-  CONDITIONAL_WRITE_BARRIER(*this, OffsetOfElementAt(index), value, mode);
-}
-
-void FixedArray::set(int index, Smi value, RelaxedStoreTag tag) {
-  DCHECK(Object(value).IsSmi());
-  set(index, value, tag, SKIP_WRITE_BARRIER);
+base::Optional<Object> FixedArray::try_get(PtrComprCageBase cage_base,
+                                           int index, RelaxedLoadTag) const {
+  // Due to left/right trimming we have to take extra precaution when reading an
+  // element to not read off of the object.
+  const Address addr = address();
+  const int len = length(kAcquireLoad);
+  // Since we can't guarantee the length due to trimming, we can't DCHECK that
+  // the index is within bounds.
+  if (index >= len) return {};
+  auto result = TaggedField<Object>::Relaxed_Load(cage_base, *this,
+                                                  OffsetOfElementAt(index));
+  if (len != length(kAcquireLoad)) return {};
+  if (addr != address()) return {};
+  return result;
 }
 
 Object FixedArray::get(int index, AcquireLoadTag) const {
