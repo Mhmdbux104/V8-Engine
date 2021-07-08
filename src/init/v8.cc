@@ -202,6 +202,14 @@ void V8::InitializeOncePerProcess() {
 void V8::InitializePlatform(v8::Platform* platform) {
   CHECK(!platform_);
   CHECK(platform);
+#if defined V8_VIRTUAL_MEMORY_CAGE
+  // TODO(1218005) Should this DCHECK move somewhere else?
+  DCHECK_EQ(v8::VirtualMemoryCage::kOptimalSize -
+                2 * v8::VirtualMemoryCage::kGuardRegionSize,
+            kVirtualMemoryCageSize);
+  CHECK(kAllowBackingStoresOutsideDataCage ||
+        platform->GetVirtualMemoryCage().IsValid());
+#endif
   platform_ = platform;
   v8::base::SetPrintStackTrace(platform_->GetStackTracePrinter());
   v8::tracing::TracingCategoryObserver::SetUp();
