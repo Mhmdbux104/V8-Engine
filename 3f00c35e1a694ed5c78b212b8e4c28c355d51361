@@ -34,6 +34,24 @@
       "parentUuid": "0b82af8c_c135d72b",
       "revId": "3f00c35e1a694ed5c78b212b8e4c28c355d51361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a8fba5_32e90b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-08T08:09:40Z",
+      "side": 1,
+      "message": "Yes, LGTM from my side too. 😊",
+      "parentUuid": "3ea62f62_d6952ec9",
+      "revId": "3f00c35e1a694ed5c78b212b8e4c28c355d51361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
