@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06693469_a8360385",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-08T13:17:09Z",
+      "side": 1,
+      "message": "I wonder if we should move the whole #if block into its own function for readability. This testing code is kind of distracting from the actual code below.",
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1797e88_c73f5760",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-08T13:17:09Z",
+      "side": 1,
+      "message": "Remove the \"but\" here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 40
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30a9701_e3da3427",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-08T13:17:09Z",
+      "side": 1,
+      "message": "This {ProbeMemory} will work for writes, but wouldn\u0027t it overwrite memory for reads?",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ced5256_305163ac",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-08T13:17:09Z",
+      "side": 1,
+      "message": "Can you also test the case of an invalid memory acccess while the thread-in-wasm flag is set?",
+      "range": {
+        "startLine": 42,
+        "startChar": 33,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "06c4f14d81a4628ac3ef115bd2c00f14132ee128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
