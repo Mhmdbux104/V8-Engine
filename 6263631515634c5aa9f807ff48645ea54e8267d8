@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa0dbe1_9e90cf3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-08T17:22:06Z",
+      "side": 1,
+      "message": "\u003e If it\u0027s going away that soon then maybe it\u0027s not worth it.\n\u003e \n\u003e But right now if I\u0027m reading https://commondatastorage.googleapis.com/chromium-browser-clang/include-analysis.html#view\u003dedges\u0026filter\u003d%5Ev8%2Finclude%2Fv8%5C.h%24\u0026sort\u003dasize\u0026includer\u003d\u0026included\u003d%5Ev8%2Finclude%2Fv8%5C.h%24 correctly, then this is the biggest win possible by targeting just a single file. I believe we can generate the results ourselves with specific build flags. Presumably you\u0027re going to flip \"enable_blink_heap_use_v8_oilpan\" soon?\n\u003e \n\nCL is already here [1] and we want to land the in the next couple days.\n\n[1] https://chromium-review.googlesource.com/c/chromium/src/+/2964158\n\n\u003e Looking at the file you mentioned, that too looks like it doesn\u0027t actually use v8\u0027s apis. Perhaps we can forward declare the types there as well.\n\u003e \n\u003e We have to be careful here that we don\u0027t create header churn that impact embedders who find we\u0027ve reverted a change that is no longer useful to us, so I\u0027m happy to iterate to get it right first time.",
+      "parentUuid": "12ae2076_c02f4492",
+      "revId": "6263631515634c5aa9f807ff48645ea54e8267d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9186dd91_c9ee29d5",
