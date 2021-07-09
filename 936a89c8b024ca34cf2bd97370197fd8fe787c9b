@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe5e209_5b149ba2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T14:46:40Z",
+      "side": 1,
+      "message": "Georg PTAL.\nFeel free to modify and/or +2 on my behalf",
+      "revId": "936a89c8b024ca34cf2bd97370197fd8fe787c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
