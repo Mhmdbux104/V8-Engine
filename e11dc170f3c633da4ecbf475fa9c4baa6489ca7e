@@ -56,6 +56,30 @@
       },
       "revId": "e11dc170f3c633da4ecbf475fa9c4baa6489ca7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b22b00_6122b577",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-09T13:48:18Z",
+      "side": 1,
+      "message": "Ah, right. Looks like we had the same issue before. And it\u0027s probably not wrong to write the W portion and use the full X register, but it\u0027s indeed better to just use W here. Fixed.",
+      "parentUuid": "589e4cf1_10ae1109",
+      "range": {
+        "startLine": 495,
+        "startChar": 49,
+        "endLine": 495,
+        "endChar": 50
+      },
+      "revId": "e11dc170f3c633da4ecbf475fa9c4baa6489ca7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
