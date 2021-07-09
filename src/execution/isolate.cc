@@ -53,6 +53,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/ic/stub-cache.h"
 #include "src/init/bootstrapper.h"
@@ -3122,6 +3123,10 @@ void Isolate::Deinit() {
   // All client isolates should already be detached.
   DCHECK_NULL(client_isolate_head_);
 
+  if (shared_isolate_) {
+    DetachFromSharedIsolate();
+  }
+
   // Help sweeper threads complete sweeping to stop faster.
   heap_.mark_compact_collector()->DrainSweepingWorklists();
   heap_.mark_compact_collector()->sweeper()->EnsureIterabilityCompleted();
@@ -3170,10 +3175,6 @@ void Isolate::Deinit() {
   cancelable_task_manager()->CancelAndWait();
 
   main_thread_local_isolate_->heap()->FreeLinearAllocationArea();
-
-  if (shared_isolate_) {
-    DetachFromSharedIsolate();
-  }
 
   heap_.TearDown();
 
@@ -5102,15 +5103,13 @@ void Isolate::AttachToSharedIsolate(Isolate* shared) {
   DCHECK(shared->is_shared());
   DCHECK_NULL(shared_isolate_);
   shared->AppendAsClientIsolate(this);
-  shared_isolate_ = shared;
   heap()->InitSharedSpaces();
 }
 
 void Isolate::DetachFromSharedIsolate() {
   DCHECK_NOT_NULL(shared_isolate_);
-  shared_isolate_->RemoveAsClientIsolate(this);
-  shared_isolate_ = nullptr;
   heap()->DeinitSharedSpaces();
+  shared_isolate_->RemoveAsClientIsolate(this);
 }
 
 void Isolate::AppendAsClientIsolate(Isolate* client) {
@@ -5128,10 +5127,12 @@ void Isolate::AppendAsClientIsolate(Isolate* client) {
   client->next_client_isolate_ = client_isolate_head_;
 
   client_isolate_head_ = client;
+  client->shared_isolate_ = this;
 }
 
 void Isolate::RemoveAsClientIsolate(Isolate* client) {
-  base::MutexGuard guard(&client_isolate_mutex_);
+  ParkedMutexGuard guard(client->main_thread_local_isolate(),
+                         &client_isolate_mutex_);
 
   if (client->next_client_isolate_) {
     client->next_client_isolate_->prev_client_isolate_ =
@@ -5145,6 +5146,8 @@ void Isolate::RemoveAsClientIsolate(Isolate* client) {
     DCHECK_EQ(client_isolate_head_, client);
     client_isolate_head_ = client->next_client_isolate_;
   }
+
+  client->shared_isolate_ = nullptr;
 }
 
 }  // namespace internal

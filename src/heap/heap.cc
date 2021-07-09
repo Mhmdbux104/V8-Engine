@@ -66,6 +66,7 @@
 #include "src/heap/objects-visiting-inl.h"
 #include "src/heap/objects-visiting.h"
 #include "src/heap/paged-spaces-inl.h"
+#include "src/heap/parked-scope.h"
 #include "src/heap/read-only-heap.h"
 #include "src/heap/remembered-set.h"
 #include "src/heap/safepoint.h"
@@ -213,7 +214,7 @@ Heap::Heap()
     : isolate_(isolate()),
       memory_pressure_level_(MemoryPressureLevel::kNone),
       global_pretenuring_feedback_(kInitialFeedbackCapacity),
-      safepoint_(new GlobalSafepoint(this)),
+      safepoint_(new IsolateSafepoint(this)),
       external_string_table_(this),
       collection_barrier_(new CollectionBarrier(this)) {
   // Ensure old_generation_size_ is a multiple of kPageSize.
@@ -1688,6 +1689,8 @@ bool Heap::CollectGarbage(AllocationSpace space,
                           force_gc_on_next_allocation_;
   if (force_gc_on_next_allocation_) force_gc_on_next_allocation_ = false;
 
+  safepoint()->AcquireToken(isolate());
+
   DevToolsTraceEventScope devtools_trace_event_scope(
       this, IsYoungGenerationCollector(collector) ? "MinorGC" : "MajorGC",
       GarbageCollectionReasonToString(gc_reason));
@@ -1878,6 +1881,8 @@ bool Heap::CollectGarbage(AllocationSpace space,
       FatalProcessOutOfMemory("Reached heap limit");
     }
   }
+
+  safepoint()->ReleaseToken(isolate());
 
   return freed_global_handles > 0;
 }
@@ -2270,7 +2275,12 @@ void Heap::CollectSharedGarbage(GarbageCollectionReason gc_reason) {
 void Heap::PerformSharedGarbageCollection(Isolate* initiator,
                                           GarbageCollectionReason gc_reason) {
   DCHECK(IsShared());
-  base::MutexGuard guard(isolate()->client_isolate_mutex());
+  ParkedMutexGuard guard(initiator->main_thread_local_isolate(),
+                         isolate()->client_isolate_mutex());
+
+  // The shared GC runs on the thread of the client GC starting the GC.
+  v8::Locker locker(reinterpret_cast<v8::Isolate*>(isolate()));
+  v8::Isolate::Scope isolate_scope(reinterpret_cast<v8::Isolate*>(isolate()));
 
   const char* collector_reason = nullptr;
   GarbageCollector collector = MARK_COMPACTOR;
@@ -2281,23 +2291,25 @@ void Heap::PerformSharedGarbageCollection(Isolate* initiator,
     DCHECK_NOT_NULL(client->shared_isolate());
     Heap* client_heap = client->heap();
 
-    GlobalSafepoint::StopMainThread stop_main_thread =
-        initiator == client ? GlobalSafepoint::StopMainThread::kNo
-                            : GlobalSafepoint::StopMainThread::kYes;
+    IsolateSafepoint::StopMainThread stop_main_thread =
+        initiator == client ? IsolateSafepoint::StopMainThread::kNo
+                            : IsolateSafepoint::StopMainThread::kYes;
+    client_heap->safepoint()->EnterSafepointScope(stop_main_thread, initiator);
 
-    client_heap->safepoint()->EnterSafepointScope(stop_main_thread);
-
-    client_heap->shared_old_allocator_->FreeLinearAllocationArea();
-    client_heap->shared_map_allocator_->FreeLinearAllocationArea();
+    if (client_heap->shared_old_allocator_)
+      client_heap->shared_old_allocator_->FreeLinearAllocationArea();
+    if (client_heap->shared_map_allocator_)
+      client_heap->shared_map_allocator_->FreeLinearAllocationArea();
   });
 
   PerformGarbageCollection(MARK_COMPACTOR);
 
   isolate()->IterateClientIsolates([initiator](Isolate* client) {
-    GlobalSafepoint::StopMainThread stop_main_thread =
-        initiator == client ? GlobalSafepoint::StopMainThread::kNo
-                            : GlobalSafepoint::StopMainThread::kYes;
-    client->heap()->safepoint()->LeaveSafepointScope(stop_main_thread);
+    Heap* client_heap = client->heap();
+    IsolateSafepoint::StopMainThread stop_main_thread =
+        initiator == client ? IsolateSafepoint::StopMainThread::kNo
+                            : IsolateSafepoint::StopMainThread::kYes;
+    client_heap->safepoint()->LeaveSafepointScope(stop_main_thread, initiator);
   });
 
   tracer()->Stop(collector);
