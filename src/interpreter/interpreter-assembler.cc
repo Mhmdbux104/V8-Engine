@@ -709,6 +709,10 @@ TNode<HeapObject> InterpreterAssembler::LoadFeedbackVector() {
   return CodeStubAssembler::LoadFeedbackVector(function);
 }
 
+TNode<JSFunction> InterpreterAssembler::LoadCurrentJSFunction() {
+  return CAST(LoadRegister(Register::function_closure()));
+}
+
 void InterpreterAssembler::CallPrologue() {
   if (!Bytecodes::MakesCallAlongCriticalPath(bytecode_)) {
     // Bytecodes that make a call along the critical path save the bytecode
