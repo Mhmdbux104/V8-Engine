@@ -136,6 +136,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57debdd3_55fbefff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-09T12:28:58Z",
+      "side": 1,
+      "message": "Ok, I did some digging and this is indeed a valid (if unusual) state. Even more confusingly,\n\n    let x \u003d { foo: {} };\n    let y \u003d { foo: 2.2 };\n\nresults in a HeapObject field, but\n\n    let x \u003d { foo: {} };\n    x.foo \u003d 2.2\n    \nresults in a Tagged field, as does\n\n    let y \u003d { foo: 2.2 };\n    let x \u003d { foo: {} };\n\nNone of these are wrong, but it\u0027s a bit of an edge case.\n\nHowever, based on this, I think the predicate should be on Object after all, similar to FitsRepresentation, rather than dancing around with OptimalRepresentation. I\u0027d be happy with e.g. Object::FitsRepresentationWithoutCoersion (or similar).",
+      "parentUuid": "0e9c7362_39fcf1ca",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9972fd33_9651055f",
         "filename": "src/objects/property-details.h",
         "patchSetId": 1
