@@ -85,6 +85,24 @@
       "parentUuid": "6d6ab0d6_5efce6e5",
       "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38bce5e0_74a41e2e",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-09T08:28:55Z",
+      "side": 1,
+      "message": "I did think about OneOf, but I think this excludes neither, which we need, but maybe I\u0027m wrong.\n\nRegarding having it as an annotation instead. We can certainly use this instead. I was just prefering that because it is consistent with \u0027extern\u0027. However, while the difference between \u0027class\u0027 and \u0027extern class\u0027 is significant, making the class @private (or then I\u0027d even prefern @internal) is just a minor tweak so I guess I\u0027m fine with using annotations instead. The order-independance is clearly a point for using annotations.",
+      "parentUuid": "01305591_49f0bf53",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
