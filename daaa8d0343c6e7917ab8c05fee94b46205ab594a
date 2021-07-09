@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d273dc9a_6f217f38",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T10:59:42Z",
+      "side": 1,
+      "message": "Done.\n(\"computed\" is an overstatement, \"chosen\" is more accurate.)",
+      "parentUuid": "0a7035c2_ce462d63",
+      "range": {
+        "startLine": 366,
+        "startChar": 34,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5547d67_3d6f1f51",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e86bb4d8_a04be3b5",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T10:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5547d67_3d6f1f51",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 14
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38996e21_d4ad2bb1",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-07-09T08:46:56Z",
       "side": 1,
       "message": "nit: these two lines are used a couple of times in this function and below. Should we add a helper function to execute them? I don\u0027t insist in any way on doing so.",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 74
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ef1edf_5f0daf91",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T10:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38996e21_d4ad2bb1",
       "range": {
         "startLine": 478,
         "startChar": 6,
