@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d7afa3_ba0fcefc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "First round of comments.",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a9bd16d_f666322b",
@@ -66,6 +83,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7af241c9_633e654a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "Sounds like an alias for SetPermissions(address, size, kNoAccess) call. Doesn\u0027t it?",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74effcd5_9988a707",
         "filename": "include/v8-platform.h",
         "patchSetId": 7
@@ -105,6 +139,75 @@
         "startChar": 45,
         "endLine": 524,
         "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc69496e_6ee2df27",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "Maybe \"and pass/expose\"?",
+      "range": {
+        "startLine": 524,
+        "startChar": 35,
+        "endLine": 524,
+        "endChar": 54
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d29526_6752ff57",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "Just an idea.\nI wonder if it gives us anything if we \"expose\" the guard regions existence in the API? Can we just expose the required/recommended guard region size via respective non-constant method and \"ask\" embedder to reserve those around the usable cage?",
+      "range": {
+        "startLine": 542,
+        "startChar": 5,
+        "endLine": 542,
+        "endChar": 10
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c41211_c0cfde38",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "Maybe k[V8]HeapCageSize.",
+      "range": {
+        "startLine": 590,
+        "startChar": 26,
+        "endLine": 590,
+        "endChar": 42
       },
       "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -175,6 +278,23 @@
         "endLine": 395,
         "endChar": 0
       },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8b3512_c675c1a1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-09T11:49:16Z",
+      "side": 1,
+      "message": "The page size value can be cached in a constant field.",
       "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
