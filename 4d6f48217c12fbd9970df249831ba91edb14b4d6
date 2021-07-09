@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce411f5c_f9de3cb3",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-09T16:06:21Z",
+      "side": 1,
+      "message": "To avoid this dispatching in the loop I think SweepFinalizer could be templatized based on FreeHandler (and other classes also). The check would have to be moved a few frames above.\n\nThe problem with static dispatching is that templates are viral. I\u0027m not not sure though what\u0027s clearer - maybe a simple virtual interface would work out?",
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43471b9b_fc407f00",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-09T16:06:21Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 10
+      },
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12c32a1_fa8c5e86",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-09T16:06:21Z",
+      "side": 1,
+      "message": "nit: not needed",
+      "range": {
+        "startLine": 504,
+        "startChar": 2,
+        "endLine": 504,
+        "endChar": 10
+      },
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

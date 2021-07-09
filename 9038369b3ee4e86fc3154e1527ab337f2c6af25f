@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d44c91_0f2cdfdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-09T16:06:21Z",
+      "side": 1,
+      "message": "Cool idea! Generally lgtm % nits + question.",
+      "revId": "9038369b3ee4e86fc3154e1527ab337f2c6af25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
