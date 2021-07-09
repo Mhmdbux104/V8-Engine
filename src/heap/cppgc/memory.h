@@ -70,6 +70,8 @@ V8_INLINE void SetMemoryInaccessible(void* address, size_t size) {
 #endif  // Release builds.
 }
 
+V8_INLINE CheckMemoryIsInaccessible(void* address, size_t size) {}
+
 }  // namespace internal
 }  // namespace cppgc
 
