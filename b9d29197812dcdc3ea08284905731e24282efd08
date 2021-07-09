@@ -39,6 +39,30 @@
       },
       "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79129aab_2fdcd1e8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T13:10:52Z",
+      "side": 1,
+      "message": "Actually Blink Oilpan gets it right: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/heap/impl/heap_page.cc;l\u003d1510",
+      "parentUuid": "1cc4a429_a862731c",
+      "range": {
+        "startLine": 640,
+        "startChar": 21,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
