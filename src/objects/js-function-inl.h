@@ -27,9 +27,7 @@ namespace internal {
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSFunctionOrBoundFunction)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSBoundFunction)
-OBJECT_CONSTRUCTORS_IMPL(JSFunction, JSFunctionOrBoundFunction)
-
-CAST_ACCESSOR(JSFunction)
+TQ_OBJECT_CONSTRUCTORS_IMPL(JSFunction)
 
 ACCESSORS(JSFunction, raw_feedback_cell, FeedbackCell, kFeedbackCellOffset)
 RELEASE_ACQUIRE_ACCESSORS(JSFunction, raw_feedback_cell, FeedbackCell,
@@ -196,10 +194,6 @@ bool JSFunction::has_closure_feedback_cell_array() const {
          raw_feedback_cell().value().IsClosureFeedbackCellArray();
 }
 
-Context JSFunction::context() {
-  return TaggedField<Context, kContextOffset>::load(*this);
-}
-
 bool JSFunction::has_context() const {
   return TaggedField<HeapObject, kContextOffset>::load(*this).IsContext();
 }
@@ -208,12 +202,6 @@ JSGlobalProxy JSFunction::global_proxy() { return context().global_proxy(); }
 
 NativeContext JSFunction::native_context() {
   return context().native_context();
-}
-
-void JSFunction::set_context(HeapObject value, WriteBarrierMode mode) {
-  DCHECK(value.IsUndefined() || value.IsContext());
-  WRITE_FIELD(*this, kContextOffset, value);
-  CONDITIONAL_WRITE_BARRIER(*this, kContextOffset, value, mode);
 }
 
 RELEASE_ACQUIRE_ACCESSORS_CHECKED(JSFunction, prototype_or_initial_map,
