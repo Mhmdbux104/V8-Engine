@@ -103,6 +103,24 @@
       "parentUuid": "01305591_49f0bf53",
       "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd0b8c6_67a2db7c",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2602,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-09T13:22:06Z",
+      "side": 1,
+      "message": "I think it should be possible to use OneOf inside Optional, but I still like the annotation better. As you say, this is a minor tweak that just causes the code for the class to be generated in a different file. LGTM, thanks.",
+      "parentUuid": "38bce5e0_74a41e2e",
+      "revId": "6aa557f14d917752ea77d69387d1d6dc4f676305",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
