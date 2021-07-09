@@ -3145,6 +3145,57 @@ TEST(DeletePropertyGeneralizesConstness) {
   }
 }
 
+TEST(CheckRepresentationPredicates) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+  // Isolate* isolate = CcTest::i_isolate();
+
+  Representation rep_smi = Representation::Smi();
+  Representation rep_double = Representation::Double();
+  Representation rep_heapobject = Representation::HeapObject();
+  Representation rep_tagged = Representation::Tagged();
+
+  CHECK(rep_smi.CanBeInPlaceChangedTo(rep_smi));
+  CHECK(!rep_smi.CanBeInPlaceChangedTo(rep_double));
+  CHECK(!rep_smi.CanBeInPlaceChangedTo(rep_heapobject));
+  CHECK(rep_smi.CanBeInPlaceChangedTo(rep_tagged));
+
+  CHECK(!rep_double.CanBeInPlaceChangedTo(rep_smi));
+  CHECK(rep_double.CanBeInPlaceChangedTo(rep_double));
+  CHECK(!rep_double.CanBeInPlaceChangedTo(rep_heapobject));
+  CHECK(rep_double.CanBeInPlaceChangedTo(rep_tagged));
+
+  CHECK(!rep_heapobject.CanBeInPlaceChangedTo(rep_smi));
+  CHECK(!rep_heapobject.CanBeInPlaceChangedTo(rep_double));
+  CHECK(rep_heapobject.CanBeInPlaceChangedTo(rep_heapobject));
+  CHECK(rep_heapobject.CanBeInPlaceChangedTo(rep_tagged));
+
+  CHECK(!rep_tagged.CanBeInPlaceChangedTo(rep_smi));
+  CHECK(!rep_tagged.CanBeInPlaceChangedTo(rep_double));
+  CHECK(!rep_tagged.CanBeInPlaceChangedTo(rep_heapobject));
+  CHECK(rep_tagged.CanBeInPlaceChangedTo(rep_tagged));
+
+  CHECK(rep_smi.CompatiblyRestsIn(rep_smi));
+  CHECK(!rep_smi.CompatiblyRestsIn(rep_double));
+  CHECK(!rep_smi.CompatiblyRestsIn(rep_heapobject));
+  CHECK(rep_smi.CompatiblyRestsIn(rep_tagged));
+
+  CHECK(!rep_double.CompatiblyRestsIn(rep_smi));
+  CHECK(rep_double.CompatiblyRestsIn(rep_double));
+  CHECK(rep_double.CompatiblyRestsIn(rep_heapobject));
+  CHECK(rep_double.CompatiblyRestsIn(rep_tagged));
+
+  CHECK(!rep_heapobject.CompatiblyRestsIn(rep_smi));
+  CHECK(!rep_heapobject.CompatiblyRestsIn(rep_double));
+  CHECK(rep_heapobject.CompatiblyRestsIn(rep_heapobject));
+  CHECK(rep_heapobject.CompatiblyRestsIn(rep_tagged));
+
+  CHECK(!rep_tagged.CompatiblyRestsIn(rep_smi));
+  CHECK(!rep_tagged.CompatiblyRestsIn(rep_double));
+  CHECK(!rep_tagged.CompatiblyRestsIn(rep_heapobject));
+  CHECK(rep_tagged.CompatiblyRestsIn(rep_tagged));
+}
+
 }  // namespace test_field_type_tracking
 }  // namespace compiler
 }  // namespace internal

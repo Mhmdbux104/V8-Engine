@@ -591,7 +591,7 @@ base::Optional<ObjectRef> GetOwnFastDataPropertyFromHeap(
     // egregious types of wrong values.
     Representation constant_representation =
         constant->OptimalRepresentation(broker->isolate());
-    if (!constant_representation.CanBeInPlaceChangedTo(representation)) {
+    if (!constant_representation.CompatiblyRestsIn(representation)) {
       TRACE_BROKER_MISSING(broker,
                            "Mismatched representation for "
                                << holder << ". Expected " << representation

@@ -159,6 +159,16 @@ class Representation {
     return true;
   }
 
+  // Like CanBeInPlaceChangedTo() but executed in the context of having
+  // discovered an object in the field whose representation is {other}, and
+  // derived the objects optimal representation. In this case, a discovered
+  // HeapNumber gives us an optimal representation of Double. In this context,
+  // we aren't concerned about possibly having to box the value.
+  bool CompatiblyRestsIn(const Representation& other) const {
+    if (IsDouble() && other.IsHeapObject()) return true;
+    return CanBeInPlaceChangedTo(other);
+  }
+
   // Return the most generic representation that this representation can be
   // changed to in-place. If an in-place representation change is not allowed,
   // then this will return the current representation.
