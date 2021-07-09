@@ -58,6 +58,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e688325_aaeba1ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-09T11:47:27Z",
+      "side": 1,
+      "message": "Thx much. Discussion on conceptualisation...",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7153b248_b1516005",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-09T11:47:27Z",
+      "side": 1,
+      "message": "Point very much taken. However no existing methods do the job (neither fits_representation nor is_more_general_than, nor generalizes_to (with a check that the result is the same as the recorded field representation)). I may be misguided in trying to wrap this in a predicate as opposed to a set of conjunctions at the call site, but since the original bug came from that conjunction-based approach I wrote out truth tables and ended up with this unique combo.\n\nThe key here is that the compiler context is different from the usual runtime context. In the latter, they are concerned with boxing, so there is a strong distinction between, say, Double and HeapObject, plus they track them separately. In the compiler case, our query is from the position of discovering a value with no necessity to introduce change.\n\nWDYT about this: the predicate is not placed in property-details.h, but kept in heap-refs.cc, or somewhere in src/compiler? That way this point of view is namespace limited to the compiler. Indeed, it must be the case that from a runtime-centric view this particular query never need be asked, as this code is pretty old.",
+      "parentUuid": "489c0635_914103a5",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9972fd33_9651055f",
@@ -71,6 +106,30 @@
       "writtenOn": "2021-07-09T09:04:59Z",
       "side": 1,
       "message": "bikeshedding: \"IsCompatibleWith\"?",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55871262_7f79bcab",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-09T11:47:27Z",
+      "side": 1,
+      "message": "I agree the name is awkward. I think adding a new method should encode as much meaning in the name as possible. I want to express that having found a value in a field, we have a yes/no decision on whether that value is allowed to be in that field.\n\nHey what about this: IsStoreCompatibleWith, or ValidWhenStoredIn? Thus, it would read: \"is a value with double rep validly stored in a field with heap object rep?\" (yes). or, \"is a value with HeapObject rep validly stored in a field with smi rep?\" (no).",
+      "parentUuid": "9972fd33_9651055f",
       "range": {
         "startLine": 167,
         "startChar": 7,
