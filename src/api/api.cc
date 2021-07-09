@@ -370,6 +370,40 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
   }
 };
 
+// ArrayBufferAllocator to use when the virtual memory cage is enabled, in which
+// case all ArrayBuffer backing stores need to be allocated inside the data
+// cage. Note, the current implementation is extremely inefficient as it uses
+// the BoundedPageAllocator. In the future, we'll need a proper allocator
+// implementation.
+class CagedArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
+ public:
+  explicit CagedArrayBufferAllocator(PageAllocator* page_allocator)
+      : page_allocator_(page_allocator),
+        page_size_(page_allocator->AllocatePageSize()) {
+    CHECK(page_allocator_);
+  }
+
+  void* Allocate(size_t length) override {
+    return page_allocator_->AllocatePages(nullptr, RoundUp(length, page_size_),
+                                          page_size_, PageAllocator::kReadWrite);
+  }
+
+  void* AllocateUninitialized(size_t length) override {
+    return Allocate(length);
+  }
+
+  void Free(void* data, size_t length) override {
+    page_allocator_->FreePages(data, RoundUp(length, page_size_));
+  }
+
+ private:
+  // PageAllocator to allocate backing memory from. Owned by the client, which
+  // is responsible for keeping the page allocator alive during the lifetime of
+  // this object.
+  PageAllocator* page_allocator_;
+  const size_t page_size_;
+};
+
 struct SnapshotCreatorData {
   explicit SnapshotCreatorData(Isolate* isolate)
       : isolate_(isolate),
@@ -7619,6 +7653,12 @@ void* v8::ArrayBuffer::Allocator::Reallocate(void* data, size_t old_length,
 // static
 v8::ArrayBuffer::Allocator* v8::ArrayBuffer::Allocator::NewDefaultAllocator() {
   return new ArrayBufferAllocator();
+}
+
+// static
+v8::ArrayBuffer::Allocator* v8::ArrayBuffer::Allocator::NewCagedAllocator(
+    PageAllocator* page_allocator) {
+  return new CagedArrayBufferAllocator(page_allocator);
 }
 
 bool v8::ArrayBuffer::IsDetachable() const {

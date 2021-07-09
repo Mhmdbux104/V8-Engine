@@ -5006,6 +5006,9 @@ int Shell::Main(int argc, char* argv[]) {
   g_platform = v8::platform::NewDefaultPlatform(
       options.thread_pool_size, v8::platform::IdleTaskSupport::kEnabled,
       in_process_stack_dumping, std::move(tracing));
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  CHECK(g_platform->GetVirtualMemoryCage().IsValid());
+#endif
   g_default_platform = g_platform.get();
   if (i::FLAG_verify_predictable) {
     g_platform = MakePredictablePlatform(std::move(g_platform));
@@ -5045,6 +5048,10 @@ int Shell::Main(int argc, char* argv[]) {
   MultiMappedAllocator multi_mapped_mock_allocator;
 #endif  // V8_OS_LINUX
   if (options.mock_arraybuffer_allocator) {
+    CHECK_WITH_MSG(!V8_VIRTUAL_MEMORY_CAGE_BOOL ||
+                       internal::kAllowBackingStoresOutsideDataCage,
+                   "The mock arraybuffer allocator is incompatible with "
+                   "v8_enable_virtual_memory_cage");
     if (memory_limit) {
       Shell::array_buffer_allocator = &mock_arraybuffer_allocator_with_limit;
     } else {
@@ -5052,10 +5059,23 @@ int Shell::Main(int argc, char* argv[]) {
     }
 #if V8_OS_LINUX
   } else if (options.multi_mapped_mock_allocator) {
+    CHECK_WITH_MSG(!V8_VIRTUAL_MEMORY_CAGE_BOOL ||
+                       internal::kAllowBackingStoresOutsideDataCage,
+                   "The multi-mapped arraybuffer allocator is incompatible "
+                   "with v8_enable_virtual_memory_cage");
     Shell::array_buffer_allocator = &multi_mapped_mock_allocator;
 #endif  // V8_OS_LINUX
   } else {
+#if V8_VIRTUAL_MEMORY_CAGE
+    // When the virtual memory cage is enabled, we need to use an ArrayBuffer
+    // allocator that allocates backing stores exclusively inside the data cage
+    // part.
+    Shell::array_buffer_allocator =
+        v8::ArrayBuffer::Allocator::NewCagedAllocator(
+            g_platform->GetDataCagePageAllocator());
+#else
     Shell::array_buffer_allocator = &shell_array_buffer_allocator;
+#endif
   }
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
 #ifdef ENABLE_VTUNE_JIT_INTERFACE

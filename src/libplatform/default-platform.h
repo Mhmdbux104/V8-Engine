@@ -54,6 +54,9 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   void SetTimeFunctionForTesting(TimeFunction time_function);
 
   // v8::Platform implementation.
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  VirtualMemoryCage GetVirtualMemoryCage() override { return cage_; }
+#endif
   int NumberOfWorkerThreads() override;
   std::shared_ptr<TaskRunner> GetForegroundTaskRunner(
       v8::Isolate* isolate) override;
@@ -68,10 +71,18 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   v8::TracingController* GetTracingController() override;
   StackTracePrinter GetStackTracePrinter() override;
   v8::PageAllocator* GetPageAllocator() override;
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  v8::PageAllocator* GetDataCagePageAllocator() override;
+#endif
 
   void NotifyIsolateShutdown(Isolate* isolate);
 
  private:
+  // Reserves and creates the virtual memory cage and configures the page
+  // allocator for the data cage. Does nothing if V8_VIRTUAL_MEMORY_CAGE is not
+  // enabled.
+  void SetupVirtualMemoryCage();
+
   base::Mutex lock_;
   const int thread_pool_size_;
   IdleTaskSupport idle_task_support_;
@@ -83,6 +94,11 @@ class V8_PLATFORM_EXPORT DefaultPlatform : public NON_EXPORTED_BASE(Platform) {
   std::unique_ptr<PageAllocator> page_allocator_;
 
   TimeFunction time_function_for_testing_ = nullptr;
+
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  VirtualMemoryCage cage_;
+  std::unique_ptr<PageAllocator> data_cage_page_allocator_;
+#endif
 };
 
 }  // namespace platform
