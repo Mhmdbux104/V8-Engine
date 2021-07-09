@@ -156,6 +156,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d5bbe2a_fcc7bd01",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-09T09:05:08Z",
+      "side": 1,
+      "message": "True. I\u0027ve removed the DCHECKs in favor of overwriting existing data.",
+      "parentUuid": "27ee9968_339c8db1",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7da471bf_51c99bb7",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 19
