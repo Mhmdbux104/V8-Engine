@@ -16,6 +16,63 @@
       "message": "PTAL.\nAndreas as main reviewer for the overall effort.\nJakob as src/execution owner.\n+v8-arm-ports for maybe finding a more central place to put the probing for SIMD.",
       "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581a8051_0339a374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-09T15:05:49Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0c117e_18cfd9c6",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-09T15:05:49Z",
+      "side": 1,
+      "message": "I wonder if it would be cleaner to move the address calculation into ProbeMemory, and add a second parameter here for the access size. All calls to ProbeMemory have the shape {ProbeMemory(address + access_size -1)}, So changing the code to {ProbeMemory(address, access_size)} looks more clean.",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8ff01c_f8b3d424",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-09T15:05:49Z",
+      "side": 1,
+      "message": "Why did you move this line?",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
