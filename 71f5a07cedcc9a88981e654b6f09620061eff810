@@ -138,6 +138,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "27ee9968_339c8db1",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T08:48:17Z",
+      "side": 1,
+      "message": "The scenario that I\u0027m imagining is we call AllocationSiteRef::SerializeRecursive for an AllocationSite. It serializes a couple of inobject_fields_ for the JSObjectData but then it fails returning false.\nWe call it again for the same AllocationSite and now we will hit the DCHECKs.\nIf it\u0027s a scenario that may happen we are not properly defending against it.\n\nIn any case, it is part of the serialization that we are planning to remove before launch so this is not a blocker.",
+      "parentUuid": "5779b0d9_ec0a7513",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7da471bf_51c99bb7",
         "filename": "src/compiler/js-create-lowering.cc",
         "patchSetId": 19

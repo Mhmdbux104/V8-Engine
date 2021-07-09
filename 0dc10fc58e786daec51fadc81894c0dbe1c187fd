@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca84148a_3e7313f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T08:48:17Z",
+      "side": 1,
+      "message": "LGTM % comments. Thanks!",
+      "revId": "0dc10fc58e786daec51fadc81894c0dbe1c187fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1fad2a4_25ca1ec2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 1163,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T08:48:17Z",
+      "side": 1,
+      "message": "Please add `DCHECK(!broker-\u003eis_concurrent_inlining());` which we add for NeverSerialized kind",
+      "range": {
+        "startLine": 1163,
+        "startChar": 54,
+        "endLine": 1163,
+        "endChar": 55
+      },
+      "revId": "0dc10fc58e786daec51fadc81894c0dbe1c187fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7278a23f_d7ca0d60",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 4201,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T08:48:17Z",
+      "side": 1,
+      "message": "nit: double dot",
+      "range": {
+        "startLine": 4201,
+        "startChar": 31,
+        "endLine": 4201,
+        "endChar": 33
+      },
+      "revId": "0dc10fc58e786daec51fadc81894c0dbe1c187fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
