@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bd536f_8582614b",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2152,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-09T06:44:36Z",
+      "side": 1,
+      "message": "You are right, done.",
+      "parentUuid": "fac7c150_bf7278a0",
+      "range": {
+        "startLine": 2152,
+        "startChar": 0,
+        "endLine": 2152,
+        "endChar": 36
+      },
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b19b1fa4_0e75dc6d",
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "Ack.\nI do have some concerns regarding half-serializing the class like starting to store inobject_fields_ but then failing to serializing recursively a boilerplate and returning false. We might need a \"cleanup\" method in case the serialization goes awry and have to return JSObjectData to an unserialized status. This method would do stuff like `inobject_fields_.clear()`",
       "parentUuid": "2f0b8ef8_071c8e86",
+      "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5779b0d9_ec0a7513",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-09T06:44:36Z",
+      "side": 1,
+      "message": "I think I know what you mean. I don\u0027t see a real issue though. The key is that serialization must be in sync with ReduceJSCreateArrayOrObjectLiteral (or else we\u0027ll get CHECK failures).",
+      "parentUuid": "8cc60879_a360fbdb",
       "revId": "71f5a07cedcc9a88981e654b6f09620061eff810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
