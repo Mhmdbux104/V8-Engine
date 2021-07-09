@@ -20,9 +20,9 @@ class RootVisitor;
 
 // Used to bring all threads with heap access to a safepoint such that e.g. a
 // garbage collection can be performed.
-class GlobalSafepoint {
+class IsolateSafepoint {
  public:
-  explicit GlobalSafepoint(Heap* heap);
+  explicit IsolateSafepoint(Heap* heap);
 
   // Wait until unpark operation is safe again
   void WaitInUnpark();
@@ -76,8 +76,17 @@ class GlobalSafepoint {
 
   enum class StopMainThread { kYes, kNo };
 
-  void EnterSafepointScope(StopMainThread stop_main_thread);
-  void LeaveSafepointScope(StopMainThread stop_main_thread);
+  void EnterSafepointScope(StopMainThread stop_main_thread, Isolate* initiator);
+  void EnterSafepointScopeWithTracing(StopMainThread stop_main_thread,
+                                      Isolate* initiator);
+  void LeaveSafepointScope(StopMainThread stop_main_thread, Isolate* initiator);
+
+  void StopThreads(StopMainThread stop_main_thread);
+
+  void AcquireToken(Isolate* initiator);
+  void ReleaseToken(Isolate* initiator);
+
+  bool SharedCollectionInProgress();
 
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
@@ -118,6 +127,11 @@ class GlobalSafepoint {
 
   int active_safepoint_scopes_;
 
+  base::Mutex token_mutex_;
+  base::ConditionVariable token_cv_;
+  Isolate* token_owner_ = nullptr;
+  int token_scopes_ = 0;
+
   friend class Heap;
   friend class LocalHeap;
   friend class PersistentHandles;
@@ -126,11 +140,13 @@ class GlobalSafepoint {
 
 class V8_NODISCARD SafepointScope {
  public:
-  V8_EXPORT_PRIVATE explicit SafepointScope(Heap* heap);
+  V8_EXPORT_PRIVATE explicit SafepointScope(Heap* heap,
+                                            Isolate* initiator = nullptr);
   V8_EXPORT_PRIVATE ~SafepointScope();
 
  private:
-  GlobalSafepoint* safepoint_;
+  IsolateSafepoint* safepoint_;
+  Isolate* initiator_;
 };
 
 }  // namespace internal
