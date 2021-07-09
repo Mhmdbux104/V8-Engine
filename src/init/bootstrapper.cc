@@ -57,6 +57,16 @@
 #include "src/objects/js-segmenter.h"
 #include "src/objects/js-segments.h"
 #endif  // V8_INTL_SUPPORT
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-duration-inl.h"
+#include "src/objects/js-temporal-instant-inl.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-month-day-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-plain-year-month-inl.h"
+#include "src/objects/js-temporal-time-zone-inl.h"
+#include "src/objects/js-temporal-zoned-date-time-inl.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/ordered-hash-table.h"
 #include "src/objects/property-cell.h"
@@ -4556,6 +4566,644 @@ void Genesis::InitializeGlobal_harmony_relative_indexing_methods() {
     SimpleInstallFunction(isolate(), typed_array_prototype, "at",
                           Builtin::kTypedArrayPrototypeAt, 1, true);
   }
+}
+
+void Genesis::InitializeGlobal_harmony_temporal() {
+  if (!FLAG_harmony_temporal) return;
+  // -- T e m p o r a l
+  // #sec-temporal-objects
+  Handle<JSObject> temporal =
+      factory()->NewJSObject(isolate_->object_function(), AllocationType::kOld);
+  Handle<JSGlobalObject> global(native_context()->global_object(), isolate());
+  JSObject::AddProperty(isolate_, global, "Temporal", temporal, DONT_ENUM);
+
+  // The initial value of the @@toStringTag property is the string value
+  // *"Temporal"*.
+  // https://github.com/tc39/proposal-temporal/issues/1539
+  InstallToStringTag(isolate_, temporal, "Temporal");
+
+  {  // -- n o w
+    // #sec-temporal-now-object
+    Handle<JSObject> now = factory()->NewJSObject(isolate_->object_function(),
+                                                  AllocationType::kOld);
+    JSObject::AddProperty(isolate_, temporal, "now", now, DONT_ENUM);
+
+    // Note: There are NO Temporal.now.plainTime
+    // See https://github.com/tc39/proposal-temporal/issues/1540
+#define TEMPORAL_NOW_LIST(V)               \
+  V(timeZone, TimeZone, 0)                 \
+  V(instant, Instant, 0)                   \
+  V(plainDateTime, PlainDateTime, 1)       \
+  V(plainDateTimeISO, PlainDateTimeISO, 0) \
+  V(zonedDateTime, ZonedDateTime, 1)       \
+  V(zonedDateTimeISO, ZonedDateTimeISO, 0) \
+  V(plainDate, PlainDate, 1)               \
+  V(plainDateISO, PlainDateISO, 0)         \
+  V(plainTimeISO, PlainTimeISO, 0)
+
+#define INSTALL_TEMPORAL_NOW_FUNC(p, N, n) \
+  SimpleInstallFunction(isolate(), now, #p, Builtin::kTemporalNow##N, n, false);
+
+    TEMPORAL_NOW_LIST(INSTALL_TEMPORAL_NOW_FUNC)
+#undef INSTALL_TEMPORAL_NOW_FUNC
+#undef TEMPORAL_NOW_LIST
+  }
+#define INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(N, U, args)                         \
+  Handle<JSFunction> obj_func = InstallFunction(                               \
+      isolate(), temporal, #N, JS_TEMPORAL_##U##_TYPE,                         \
+      JSTemporal##N::kHeaderSize, 0, factory()->the_hole_value(),              \
+      Builtin::kTemporal##N##Constructor);                                     \
+  obj_func->shared().set_length(args);                                         \
+  obj_func->shared().DontAdaptArguments();                                     \
+  InstallWithIntrinsicDefaultProto(isolate_, obj_func,                         \
+                                   Context::JS_TEMPORAL_##U##_FUNCTION_INDEX); \
+  Handle<JSObject> prototype(JSObject::cast(obj_func->instance_prototype()),   \
+                             isolate());                                       \
+  InstallToStringTag(isolate(), prototype, "Temporal." #N);
+
+#define INSTALL_TEMPORAL_FUNC(T, name, N, arg)                                \
+  SimpleInstallFunction(isolate(), obj_func, #name, Builtin::kTemporal##T##N, \
+                        arg, false);
+
+#define INSTALL_TEMPORAL_FROM_FUNC(T) INSTALL_TEMPORAL_FUNC(T, from, From, 1)
+
+#define INSTALL_TEMPORAL_COMPARE_FUNC(T) \
+  INSTALL_TEMPORAL_FUNC(T, compare, Compare, 2)
+
+  {  // -- P l a i n D a t e
+     // #sec-temporal-plaindate-objects
+     // #sec-temporal.plaindate
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(PlainDate, PLAIN_DATE, 3)
+    INSTALL_TEMPORAL_FROM_FUNC(PlainDate)
+    INSTALL_TEMPORAL_COMPARE_FUNC(PlainDate)
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_GETTER_LIST_INTL(V) \
+  V(era, Era)                        \
+  V(eraYear, EraYear)
+#else
+#define TEMPORAL_GETTER_LIST_INTL(V)
+#endif  // V8_INTL_SUPPORT
+
+#define TEMPORAL_GETTER_LIST(V) \
+  TEMPORAL_GETTER_LIST_INTL(V)  \
+  V(calendar, Calendar)         \
+  V(year, Year)                 \
+  V(month, Month)               \
+  V(monthCode, MonthCode)       \
+  V(day, Day)                   \
+  V(dayOfWeek, DayOfWeek)       \
+  V(dayOfYear, DayOfYear)       \
+  V(weekOfYear, WeekOfYear)     \
+  V(daysInWeek, DaysInWeek)     \
+  V(daysInMonth, DaysInMonth)   \
+  V(daysInYear, DaysInYear)     \
+  V(monthsInYear, MonthsInYear) \
+  V(inLeapYear, InLeapYear)
+
+#define INSTALL_TEMPORAL_PLAIN_DATE_GETTER_FUNC(p, N)                          \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalPlainDatePrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_PLAIN_DATE_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef TEMPORAL_GETTER_LIST_INTL
+#undef INSTALL_TEMPORAL_PLAIN_DATE_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)              \
+  V(toPlainYearMonth, ToPlainYearMonth, 0) \
+  V(toPlainMonthDay, ToPlainMonthDay, 0)   \
+  V(getISOFiels, GetISOFields, 0)          \
+  V(add, Add, 1)                           \
+  V(subtract, Subtract, 1)                 \
+  V(with, With, 1)                         \
+  V(withCalendar, WithCalendar, 1)         \
+  V(until, Until, 1)                       \
+  V(since, Since, 1)                       \
+  V(equals, Equals, 1)                     \
+  V(getISOFields, GetISOFields, 0)         \
+  V(toPlainDateTime, ToPlainDateTime, 0)   \
+  V(toZonedDateTime, ToZonedDateTime, 1)   \
+  V(toString, ToString, 0)                 \
+  V(toJSON, ToJSON, 0)                     \
+  V(valueOf, ValueOf, 0)
+
+#define INSTALL_TEMPORAL_PLAIN_DATE_FUNC(p, N, min) \
+  SimpleInstallFunction(isolate(), prototype, #p,   \
+                        Builtin::kTemporalPlainDatePrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_PLAIN_DATE_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_PLAIN_DATE_FUNC
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(R)                          \
+  SimpleInstallFunction(isolate(), prototype, "toLocaleString",            \
+                        Builtin::kTemporal##R##PrototypeToLocaleString, 0, \
+                        false);
+#else
+#define TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(R)                 \
+  /* Install Intl fallback functions. */                          \
+    SimpleInstallFunction(isolate(), prototype, "toLocaleString", \
+                          Builtin::kTemporal ##R## PrototypeToString,
+                          0, false);
+#endif  // V8_INTL_SUPPORT
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(PlainDate)
+  }
+  {  // -- P l a i n T i m e
+     // #sec-temporal-plaintime-objects
+     // #sec-temporal.plaintime
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(PlainTime, PLAIN_TIME, 0)
+    INSTALL_TEMPORAL_FROM_FUNC(PlainTime)
+    INSTALL_TEMPORAL_COMPARE_FUNC(PlainTime)
+
+#define TEMPORAL_GETTER_LIST(V) \
+  V(calendar, Calendar)         \
+  V(hour, Hour)                 \
+  V(minute, Minute)             \
+  V(second, Second)             \
+  V(millisecond, Millisecond)   \
+  V(microsecond, Microsecond)   \
+  V(nanosecond, Nanosecond)
+
+#define INSTALL_TEMPORAL_PLAIN_TIME_GETTER_FUNC(p, N)                          \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalPlainTimePrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_PLAIN_TIME_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef INSTALL_TEMPORAL_PLAIN_TIME_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)            \
+  V(add, Add, 1)                         \
+  V(subtract, Subtract, 1)               \
+  V(with, With, 1)                       \
+  V(until, Until, 1)                     \
+  V(since, Since, 1)                     \
+  V(round, Round, 1)                     \
+  V(equals, Equals, 1)                   \
+  V(toPlainDateTime, ToPlainDateTime, 1) \
+  V(toZonedDateTime, ToZonedDateTime, 1) \
+  V(getISOFields, GetISOFields, 0)       \
+  V(toString, ToString, 0)               \
+  V(toJSON, ToJSON, 0)                   \
+  V(valueOf, ValueOf, 0)
+
+#define INSTALL_TEMPORAL_PLAIN_TIME_FUNC(p, N, min) \
+  SimpleInstallFunction(isolate(), prototype, #p,   \
+                        Builtin::kTemporalPlainTimePrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_PLAIN_TIME_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_PLAIN_TIME_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(PlainTime)
+  }
+  {  // -- P l a i n D a t e T i m e
+    // #sec-temporal-plaindatetime-objects
+    // #sec-temporal.plaindatetime
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(PlainDateTime, PLAIN_DATE_TIME, 3)
+    INSTALL_TEMPORAL_FROM_FUNC(PlainDateTime)
+    INSTALL_TEMPORAL_COMPARE_FUNC(PlainDateTime)
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_GETTER_LIST_INTL(V) \
+  V(era, Era)                        \
+  V(eraYear, EraYear)
+#else
+#define TEMPORAL_GETTER_LIST_INTL(V)
+#endif  // V8_INTL_SUPPORT
+
+#define TEMPORAL_GETTER_LIST(V) \
+  TEMPORAL_GETTER_LIST_INTL(V)  \
+  V(calendar, Calendar)         \
+  V(year, Year)                 \
+  V(month, Month)               \
+  V(monthCode, MonthCode)       \
+  V(day, Day)                   \
+  V(hour, Hour)                 \
+  V(minute, Minute)             \
+  V(second, Second)             \
+  V(millisecond, Millisecond)   \
+  V(microsecond, Microsecond)   \
+  V(nanosecond, Nanosecond)     \
+  V(dayOfWeek, DayOfWeek)       \
+  V(dayOfYear, DayOfYear)       \
+  V(weekOfYear, WeekOfYear)     \
+  V(daysInWeek, DaysInWeek)     \
+  V(daysInMonth, DaysInMonth)   \
+  V(daysInYear, DaysInYear)     \
+  V(monthsInYear, MonthsInYear) \
+  V(inLeapYear, InLeapYear)
+
+#define INSTALL_TEMPORAL_PLAIN_DATE_TIME_GETTER_FUNC(p, N)                     \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalPlainDateTimePrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_PLAIN_DATE_TIME_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef TEMPORAL_GETTER_LIST_INTL
+#undef INSTALL_TEMPORAL_PLAIN_DATE_TIME_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)              \
+  V(with, With, 1)                         \
+  V(withPlainTime, WithPlainTime, 0)       \
+  V(withPlainDate, WithPlainDate, 1)       \
+  V(withCalendar, WithCalendar, 1)         \
+  V(add, Add, 1)                           \
+  V(subtract, Subtract, 1)                 \
+  V(until, Until, 1)                       \
+  V(since, Since, 1)                       \
+  V(round, Round, 1)                       \
+  V(equals, Equals, 1)                     \
+  V(toJSON, ToJSON, 0)                     \
+  V(valueOf, ValueOf, 0)                   \
+  V(toZonedDateTime, ToZonedDateTime, 1)   \
+  V(toPlainDate, ToPlainDate, 0)           \
+  V(toPlainYearMonth, ToPlainYearMonth, 0) \
+  V(toPlainMonthDay, ToPlainMonthDay, 0)   \
+  V(toPlainTime, ToPlainTime, 0)           \
+  V(getISOFields, GetISOFields, 0)
+
+#define INSTALL_TEMPORAL_PLAIN_DATE_TIME_FUNC(p, N, min)                  \
+  SimpleInstallFunction(isolate(), prototype, #p,                         \
+                        Builtin::kTemporalPlainDateTimePrototype##N, min, \
+                        false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_PLAIN_DATE_TIME_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_PLAIN_DATE_TIME_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(PlainDateTime)
+  }
+  {  // -- Z o n e d D a t e T i m e
+    // #sec-temporal-zoenddatetime-objects
+    // #sec-temporal.zoenddatetime
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(ZonedDateTime, ZONED_DATE_TIME, 2)
+    INSTALL_TEMPORAL_FROM_FUNC(ZonedDateTime)
+    INSTALL_TEMPORAL_COMPARE_FUNC(ZonedDateTime)
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_GETTER_LIST_INTL(V) \
+  V(era, Era)                        \
+  V(eraYear, EraYear)
+#else
+#define TEMPORAL_GETTER_LIST_INTL(V)
+#endif  // V8_INTL_SUPPORT
+
+#define TEMPORAL_GETTER_LIST(V)           \
+  TEMPORAL_GETTER_LIST_INTL(V)            \
+  V(calendar, Calendar)                   \
+  V(timeZone, TimeZone)                   \
+  V(year, Year)                           \
+  V(month, Month)                         \
+  V(monthCode, MonthCode)                 \
+  V(day, Day)                             \
+  V(hour, Hour)                           \
+  V(minute, Minute)                       \
+  V(second, Second)                       \
+  V(millisecond, Millisecond)             \
+  V(microsecond, Microsecond)             \
+  V(nanosecond, Nanosecond)               \
+  V(epochSeconds, EpochSeconds)           \
+  V(epochMilliseconds, EpochMilliseconds) \
+  V(epochMicroseconds, EpochMicroseconds) \
+  V(epochNanoseconds, EpochNanoseconds)   \
+  V(dayOfWeek, DayOfWeek)                 \
+  V(dayOfYear, DayOfYear)                 \
+  V(weekOfYear, WeekOfYear)               \
+  V(hoursInDay, HoursInDay)               \
+  V(daysInWeek, DaysInWeek)               \
+  V(daysInMonth, DaysInMonth)             \
+  V(daysInYear, DaysInYear)               \
+  V(monthsInYear, MonthsInYear)           \
+  V(inLeapYear, InLeapYear)               \
+  V(offsetNanoseconds, OffsetNanoseconds) \
+  V(offset, Offset)
+
+#define INSTALL_TEMPORAL_ZONED_DATE_TIME_GETTER_FUNC(p, N)                     \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalZonedDateTimePrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_ZONED_DATE_TIME_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef TEMPORAL_GETTER_LIST_INTL
+#undef INSTALL_TEMPORAL_ZONED_DATE_TIME_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)              \
+  V(with, With, 1)                         \
+  V(withPlainTime, WithPlainTime, 0)       \
+  V(withPlainDate, WithPlainDate, 1)       \
+  V(withTimeZone, WithTimeZone, 1)         \
+  V(withCalendar, WithCalendar, 1)         \
+  V(add, Add, 1)                           \
+  V(subtract, Subtract, 1)                 \
+  V(until, Until, 1)                       \
+  V(since, Since, 1)                       \
+  V(round, Round, 1)                       \
+  V(equals, Equals, 1)                     \
+  V(toString, ToString, 0)                 \
+  V(toJSON, ToJSON, 0)                     \
+  V(valueOf, ValueOf, 0)                   \
+  V(startOfDay, StartOfDay, 0)             \
+  V(toInstant, ToInstant, 0)               \
+  V(toPlainDate, ToPlainDate, 0)           \
+  V(toPlainTime, ToPlainTime, 0)           \
+  V(toPlainDateTime, ToPlainDateTime, 0)   \
+  V(toPlainYearMonth, ToPlainYearMonth, 0) \
+  V(toPlainMonthDay, ToPlainMonthDay, 0)   \
+  V(getISOFields, GetISOFields, 0)
+
+#define INSTALL_TEMPORAL_ZONED_DATE_TIME_FUNC(p, N, min)                  \
+  SimpleInstallFunction(isolate(), prototype, #p,                         \
+                        Builtin::kTemporalZonedDateTimePrototype##N, min, \
+                        false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_ZONED_DATE_TIME_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_ZONED_DATE_TIME_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(ZonedDateTime)
+  }
+  {  // -- D u r a t i o n
+    // #sec-temporal-duration-objects
+    // #sec-temporal.duration
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(Duration, DURATION, 0)
+    INSTALL_TEMPORAL_FROM_FUNC(Duration)
+    INSTALL_TEMPORAL_COMPARE_FUNC(Duration)
+
+#define TEMPORAL_GETTER_LIST(V) \
+  V(years, Years)               \
+  V(months, Months)             \
+  V(weeks, Weeks)               \
+  V(days, Days)                 \
+  V(hours, Hours)               \
+  V(minutes, Minutes)           \
+  V(seconds, Seconds)           \
+  V(milliseconds, Milliseconds) \
+  V(microseconds, Microseconds) \
+  V(nanoseconds, Nanoseconds)   \
+  V(sign, Sign)                 \
+  V(blank, Blank)
+
+#define INSTALL_TEMPORAL_DURATION_GETTER_FUNC(p, N)                            \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalDurationPrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_DURATION_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef INSTALL_TEMPORAL_DURATION_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V) \
+  V(with, With, 1)            \
+  V(negated, Negated, 0)      \
+  V(abs, Abs, 0)              \
+  V(add, Add, 1)              \
+  V(subtract, Subtract, 1)    \
+  V(round, Round, 1)          \
+  V(total, Total, 1)          \
+  V(toString, ToString, 0)    \
+  V(toJSON, ToJSON, 0)        \
+  V(valueOf, ValueOf, 0)
+
+#define INSTALL_TEMPORAL_DURATION_FUNC(p, N, min) \
+  SimpleInstallFunction(isolate(), prototype, #p, \
+                        Builtin::kTemporalDurationPrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_DURATION_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_DURATION_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(Duration)
+  }
+  {  // -- I n s t a n t
+    // #sec-temporal-instant-objects
+    // #sec-temporal.instant
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(Instant, INSTANT, 1)
+    INSTALL_TEMPORAL_FROM_FUNC(Instant)
+    INSTALL_TEMPORAL_COMPARE_FUNC(Instant)
+    INSTALL_TEMPORAL_FUNC(Instant, fromEpochSeconds, FromEpochSeconds, 1)
+    INSTALL_TEMPORAL_FUNC(Instant, fromEpochMilliseconds, FromEpochMilliseconds,
+                          1)
+    INSTALL_TEMPORAL_FUNC(Instant, fromEpochMicroseconds, FromEpochMicroseconds,
+                          1)
+    INSTALL_TEMPORAL_FUNC(Instant, fromEpochNanoseconds, FromEpochNanoseconds,
+                          1)
+
+#define TEMPORAL_GETTER_LIST(V)           \
+  V(epochSeconds, EpochSeconds)           \
+  V(epochMilliseconds, EpochMilliseconds) \
+  V(epochMicroseconds, EpochMicroseconds) \
+  V(epochNanoseconds, EpochNanoseconds)
+
+#define INSTALL_TEMPORAL_INSTANT_GETTER_FUNC(p, N)                             \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalInstantPrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_INSTANT_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef INSTALL_TEMPORAL_INSTANT_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)            \
+  V(add, Add, 1)                         \
+  V(subtract, Subtract, 1)               \
+  V(until, Until, 1)                     \
+  V(since, Since, 1)                     \
+  V(round, Round, 1)                     \
+  V(equals, Equals, 1)                   \
+  V(toString, ToString, 0)               \
+  V(toJSON, ToJSON, 0)                   \
+  V(valueOf, ValueOf, 0)                 \
+  V(toZonedDateTime, ToZonedDateTime, 1) \
+  V(toZonedDateTimeISO, ToZonedDateTimeISO, 1)
+
+#define INSTALL_TEMPORAL_INSTANT_FUNC(p, N, min)  \
+  SimpleInstallFunction(isolate(), prototype, #p, \
+                        Builtin::kTemporalInstantPrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_INSTANT_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_INSTANT_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(Instant)
+  }
+  {  // -- P l a i n Y e a r M o n t h
+    // #sec-temporal-plainyearmonth-objects
+    // #sec-temporal.plainyearmonth
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(PlainYearMonth, PLAIN_YEAR_MONTH, 2)
+    INSTALL_TEMPORAL_FROM_FUNC(PlainYearMonth)
+    INSTALL_TEMPORAL_COMPARE_FUNC(PlainYearMonth)
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_GETTER_LIST_INTL(V) \
+  V(era, Era)                        \
+  V(eraYear, EraYear)
+#else
+#define TEMPORAL_GETTER_LIST_INTL(V)
+#endif  // V8_INTL_SUPPORT
+
+#define TEMPORAL_GETTER_LIST(V) \
+  TEMPORAL_GETTER_LIST_INTL(V)  \
+  V(calendar, Calendar)         \
+  V(year, Year)                 \
+  V(month, Month)               \
+  V(monthCode, MonthCode)       \
+  V(daysInYear, DaysInYear)     \
+  V(daysInMonth, DaysInMonth)   \
+  V(monthsInYear, MonthsInYear) \
+  V(inLeapYear, InLeapYear)
+
+#define INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_GETTER_FUNC(p, N)                    \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalPlainYearMonthPrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef TEMPORAL_GETTER_LIST_INTL
+#undef INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)    \
+  V(with, With, 1)               \
+  V(add, Add, 1)                 \
+  V(subtract, Subtract, 1)       \
+  V(until, Until, 1)             \
+  V(since, Since, 1)             \
+  V(equals, Equals, 1)           \
+  V(toString, ToString, 0)       \
+  V(toJSON, ToJSON, 0)           \
+  V(valueOf, ValueOf, 0)         \
+  V(toPlainDate, ToPlainDate, 1) \
+  V(getISOFields, GetISOFields, 0)
+
+#define INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_FUNC(p, N, min)                  \
+  SimpleInstallFunction(isolate(), prototype, #p,                          \
+                        Builtin::kTemporalPlainYearMonthPrototype##N, min, \
+                        false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_PLAIN_YEAR_MONTH_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(PlainYearMonth)
+  }
+  {  // -- P l a i n M o n t h D a y
+    // #sec-temporal-plainmonthday-objects
+    // #sec-temporal.plainmonthday
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(PlainMonthDay, PLAIN_MONTH_DAY, 2)
+    INSTALL_TEMPORAL_FROM_FUNC(PlainMonthDay)
+    // Notice there are no Temporal.PlainMonthDay.compare in the spec.
+
+#define TEMPORAL_GETTER_LIST(V) \
+  V(calendar, Calendar)         \
+  V(monthCode, MonthCode)       \
+  V(day, Day)
+
+#define INSTALL_TEMPORAL_PLAIN_MONTH_DAY_GETTER_FUNC(p, N)                     \
+  SimpleInstallGetter(isolate(), prototype, isolate_->factory()->p##_string(), \
+                      Builtin::kTemporalPlainMonthDayPrototype##N, true);
+
+    TEMPORAL_GETTER_LIST(INSTALL_TEMPORAL_PLAIN_MONTH_DAY_GETTER_FUNC)
+#undef TEMPORAL_GETTER_LIST
+#undef INSTALL_TEMPORAL_PLAIN_MONTH_DAY_GETTER_FUNC
+
+#define TEMPORAL_FUNC_LIST(V)    \
+  V(with, With, 1)               \
+  V(equals, Equals, 1)           \
+  V(toString, ToString, 0)       \
+  V(toJSON, ToJSON, 0)           \
+  V(valueOf, ValueOf, 0)         \
+  V(toPlainDate, ToPlainDate, 1) \
+  V(getISOFields, GetISOFields, 0)
+
+#define INSTALL_TEMPORAL_PLAIN_MONTH_DAY_FUNC(p, N, min)                  \
+  SimpleInstallFunction(isolate(), prototype, #p,                         \
+                        Builtin::kTemporalPlainMonthDayPrototype##N, min, \
+                        false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_PLAIN_MONTH_DAY_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_PLAIN_MONTH_DAY_FUNC
+
+    TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC(PlainMonthDay)
+  }
+#undef TEMPORAL_INSTALL_TO_LOCALE_STRING_FUNC
+  {  // -- T i m e Z o n e
+    // #sec-temporal-timezone-objects
+    // #sec-temporal.timezone
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(TimeZone, TIME_ZONE, 1)
+    INSTALL_TEMPORAL_FROM_FUNC(TimeZone)
+
+    // #sec-get-temporal.timezone.prototype.id
+    SimpleInstallGetter(isolate(), prototype,
+                        factory()->InternalizeUtf8String("id"),
+                        Builtin::kTemporalTimeZonePrototypeId, true);
+
+#define TEMPORAL_FUNC_LIST(V)                            \
+  V(getOffsetNanosecondsFor, GetOffsetNanosecondsFor, 1) \
+  V(getOffsetStringFor, GetOffsetStringFor, 1)           \
+  V(getPlainDateTimeFor, GetPlainDateTimeFor, 1)         \
+  V(getInstantFor, GetInstantFor, 1)                     \
+  V(getPossibleInstantsFor, GetPossibleInstantsFor, 1)   \
+  V(getNextTransition, GetNextTransition, 1)             \
+  V(getPreviousTransition, GetPreviousTransition, 1)     \
+  V(toString, ToString, 0)                               \
+  V(toJSON, ToJSON, 0)
+
+#define INSTALL_TEMPORAL_TIME_ZONE_FUNC(p, N, min) \
+  SimpleInstallFunction(isolate(), prototype, #p,  \
+                        Builtin::kTemporalTimeZonePrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_TIME_ZONE_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef INSTALL_TEMPORAL_TIME_ZONE_FUNC
+  }
+  {  // -- C a l e n d a r
+    // #sec-temporal-calendar-objects
+    // #sec-temporal.calendar
+    INSTALL_TEMPORAL_CTR_AND_PROTOTYPE(Calendar, CALENDAR, 1)
+    INSTALL_TEMPORAL_FROM_FUNC(Calendar)
+
+    // #sec-get-temporal.calendar.prototype.id
+    SimpleInstallGetter(isolate(), prototype,
+                        factory()->InternalizeUtf8String("id"),
+                        Builtin::kTemporalCalendarPrototypeId, true);
+
+#ifdef V8_INTL_SUPPORT
+#define TEMPORAL_FUNC_LIST_INTL(V) \
+  V(era, Era, 1)                   \
+  V(eraYear, EraYear, 1)
+#else
+#define TEMPORAL_FUNC_LIST_INTL(V)
+#endif  // V8_INTL_SUPPORT
+
+#define TEMPORAL_FUNC_LIST(V)                    \
+  TEMPORAL_FUNC_LIST_INTL(V)                     \
+  V(dateFromFields, DateFromFields, 2)           \
+  V(yearMonthFromFields, YearMonthFromFields, 2) \
+  V(monthDayFromFields, MonthDayFromFields, 2)   \
+  V(dateAdd, DateAdd, 3)                         \
+  V(dateUntil, DateUntil, 3)                     \
+  V(year, Year, 1)                               \
+  V(month, Month, 1)                             \
+  V(monthCode, MonthCode, 1)                     \
+  V(day, Day, 1)                                 \
+  V(dayOfWeek, DayOfWeek, 1)                     \
+  V(dayOfYear, DayOfYear, 1)                     \
+  V(weekOfYear, WeekOfYear, 1)                   \
+  V(daysInWeek, DaysInWeek, 1)                   \
+  V(daysInMonth, DaysInMonth, 1)                 \
+  V(daysInYear, DaysInYear, 1)                   \
+  V(monthsInYear, MonthsInYear, 1)               \
+  V(inLeapYear, InLeapYear, 1)                   \
+  V(fields, Fields, 1)                           \
+  V(mergeFields, MergeFields, 2)                 \
+  V(toString, ToString, 0)                       \
+  V(toJSON, ToJSON, 0)
+
+#define INSTALL_TEMPORAL_CALENDAR_FUNC(p, N, min) \
+  SimpleInstallFunction(isolate(), prototype, #p, \
+                        Builtin::kTemporalCalendarPrototype##N, min, false);
+    TEMPORAL_FUNC_LIST(INSTALL_TEMPORAL_CALENDAR_FUNC)
+#undef TEMPORAL_FUNC_LIST
+#undef TEMPORAL_FUNC_LIST_INTL
+#undef INSTALL_TEMPORAL_CALENDAE_FUNC
+  }
+#undef INSTALL_TEMPORAL_CTR_AND_PROTOTYPE
+#undef INSTALL_TEMPORAL_FUNC
+#undef INSTALL_TEMPORAL_FROM_FUNC
+#undef INSTALL_TEMPORAL_COMPARE_FUNC
 }
 
 #ifdef V8_INTL_SUPPORT
