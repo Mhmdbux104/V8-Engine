@@ -3145,6 +3145,66 @@ TEST(DeletePropertyGeneralizesConstness) {
   }
 }
 
+bool ChangedTo(Representation object, Representation field) {
+  return object.CanBeInPlaceChangedTo(field);
+}
+
+bool RestsIn(Representation object, Representation field) {
+  return object.CompatiblyRestsIn(field);
+}
+
+#define DO_REP_CHECK(r_object, r_field, Pred)           \
+  CHECK_##Pred(r_object.CanBeInPlaceChangedTo(r_field), \
+               r_object.CompatiblyRestsIn(r_field))
+
+#define CHECK_SAME(r_object, r_field) DO_REP_CHECK(r_object, r_field, EQ)
+
+#define CHECK_NOT_SAME(r_object, r_field) DO_REP_CHECK(r_object, r_field, NE)
+
+TEST(CheckRepresentationPredicates) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+
+  Representation rep_smi = Representation::Smi();
+  Representation rep_double = Representation::Double();
+  Representation rep_heapobject = Representation::HeapObject();
+  Representation rep_tagged = Representation::Tagged();
+
+  // CompatiblyRestsIn differs from CanBeInPlaceChangedTo in
+  // only one respect: an object with Double representation is
+  // considered to be fine when found resting in a field
+  // of representation HeapObject.
+  //
+  // The reason is that such objects are boxed -- they
+  // are HeapNumbers which are HeapObjects. From a runtime
+  // perspective, boxing is an action that must be performed.
+  CHECK_SAME(rep_smi, rep_smi);
+  CHECK_SAME(rep_smi, rep_double);
+  CHECK_SAME(rep_smi, rep_heapobject);
+  CHECK_SAME(rep_smi, rep_tagged);
+
+  CHECK_SAME(rep_double, rep_smi);
+  CHECK_SAME(rep_double, rep_double);
+  CHECK_NOT_SAME(rep_double, rep_heapobject);
+  CHECK(!rep_double.CanBeInPlaceChangedTo(rep_heapobject));
+  CHECK(rep_double.CompatiblyRestsIn(rep_heapobject));
+  CHECK_SAME(rep_double, rep_tagged);
+
+  CHECK_SAME(rep_heapobject, rep_smi);
+  CHECK_SAME(rep_heapobject, rep_double);
+  CHECK_SAME(rep_heapobject, rep_heapobject);
+  CHECK_SAME(rep_heapobject, rep_tagged);
+
+  CHECK_SAME(rep_tagged, rep_smi);
+  CHECK_SAME(rep_tagged, rep_double);
+  CHECK_SAME(rep_tagged, rep_heapobject);
+  CHECK_SAME(rep_tagged, rep_tagged);
+}
+
+#undef CHECK_NOT_SAME
+#undef CHECK_SAME
+#undef DO_REP_CHECK
+
 }  // namespace test_field_type_tracking
 }  // namespace compiler
 }  // namespace internal
