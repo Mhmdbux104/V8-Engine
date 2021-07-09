@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3453b36_48d46964",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T09:04:59Z",
+      "side": 1,
+      "message": "nit: coherence check, or just `check` is fine :)",
+      "range": {
+        "startLine": 15,
+        "startChar": 52,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9c7b8471_29637e6a",
@@ -14,6 +37,92 @@
       "writtenOn": "2021-07-09T08:30:06Z",
       "side": 1,
       "message": "Hi Santiago, hi Leszek,\n\nI have a patch that makes (hopefully :)) a final adjustment to the Representation-based sanity check for a found property value. CanBeInPlaceChangedTo was *almost* correct except for the case of a Double and HeapObject. Hopefully the rather lengthy CL comment explains my thinking here.\n\nAll the best, thanks for your thoughts!\n--Michael",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489c0635_914103a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T09:04:59Z",
+      "side": 1,
+      "message": "My only concern is that we would have methods which are really similar yet different (CompatiblyRestsIn, CanBeInPlaceChangedTo, FitsRepresentation) and might lead to some unexpected results down the line.\nIs repurposing one of the existing methods like FitsRepresentation a no-go?",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9972fd33_9651055f",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T09:04:59Z",
+      "side": 1,
+      "message": "bikeshedding: \"IsCompatibleWith\"?",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49140f6b_fac5dfbd",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T09:04:59Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 3151,
+        "startChar": 0,
+        "endLine": 3151,
+        "endChar": 44
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fad182_bc439a87",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T09:04:59Z",
+      "side": 1,
+      "message": "Maybe add a comment here and in line 3185 to note that it is the only difference between the two methods? It\u0027s not clear from the first look that there is even a difference since we have to find the `!`.",
+      "range": {
+        "startLine": 3165,
+        "startChar": 0,
+        "endLine": 3165,
+        "endChar": 59
+      },
       "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
