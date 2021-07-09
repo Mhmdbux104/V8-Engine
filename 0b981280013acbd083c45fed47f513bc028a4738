@@ -676,6 +676,30 @@
       },
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379bfd74_8262d902",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-09T13:03:34Z",
+      "side": 1,
+      "message": "Sg :) Should we do this as a follow-up CL? I can do it as part of the one I\u0027m cooking (based on Paolo\u0027s work) - https://chromium-review.googlesource.com/c/v8/v8/+/2999094",
+      "parentUuid": "8590f80b_188810ec",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
