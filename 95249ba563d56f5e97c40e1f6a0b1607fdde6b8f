@@ -22,6 +22,30 @@
       },
       "revId": "95249ba563d56f5e97c40e1f6a0b1607fdde6b8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4851e67_26da063e",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T14:03:56Z",
+      "side": 0,
+      "message": "This is populated (last CL) and the current way to return the stats.",
+      "parentUuid": "bf51a29f_0c92c7ac",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "95249ba563d56f5e97c40e1f6a0b1607fdde6b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
