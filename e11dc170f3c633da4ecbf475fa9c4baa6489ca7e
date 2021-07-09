@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "e11dc170f3c633da4ecbf475fa9c4baa6489ca7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb640169_0aafe1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T13:33:39Z",
+      "side": 1,
+      "message": "LGTM with a comment; happy to take another look if you end up making nontrivial changes.",
+      "revId": "e11dc170f3c633da4ecbf475fa9c4baa6489ca7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589e4cf1_10ae1109",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T13:33:39Z",
+      "side": 1,
+      "message": "This is surprising, we treated `offset_reg` as a W register above.",
+      "range": {
+        "startLine": 495,
+        "startChar": 49,
+        "endLine": 495,
+        "endChar": 50
+      },
+      "revId": "e11dc170f3c633da4ecbf475fa9c4baa6489ca7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
