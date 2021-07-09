@@ -16,6 +16,92 @@
       "message": "PTAL. Take your time, I know it\u0027s big :-)",
       "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda372db_7aa74621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-09T08:46:56Z",
+      "side": 1,
+      "message": "LGTM, thanks! I trust that you followed the algorithm from the paper precisely, so that\u0027s only nits.",
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7035c2_ce462d63",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-09T08:46:56Z",
+      "side": 1,
+      "message": "nit: could you add a comment how you computed these constants?",
+      "range": {
+        "startLine": 366,
+        "startChar": 34,
+        "endLine": 366,
+        "endChar": 38
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5547d67_3d6f1f51",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-09T08:46:56Z",
+      "side": 1,
+      "message": "nit: you should maybe `\u003ddelete` the default \u0026 copy constructor, and operator\u003d, to avoid some issues with the dynamic memory.",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 14
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38996e21_d4ad2bb1",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-09T08:46:56Z",
+      "side": 1,
+      "message": "nit: these two lines are used a couple of times in this function and below. Should we add a helper function to execute them? I don\u0027t insist in any way on doing so.",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 479,
+        "endChar": 74
+      },
+      "revId": "daaa8d0343c6e7917ab8c05fee94b46205ab594a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
