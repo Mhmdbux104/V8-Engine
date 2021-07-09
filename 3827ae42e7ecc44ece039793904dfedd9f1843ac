@@ -93,6 +93,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9c7362_39fcf1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-09T12:00:00Z",
+      "side": 1,
+      "message": "I\u0027m surprised that a HeapNumber is considered compatible with a field representation of HeapObject. Is this for cases like this?\n\n  let foo \u003d {}\n  \n  foo.bar \u003d {}\n  foo.bar \u003d 4.2\n  \nI could have sworn that this would force a transition to Tagged -- that is, that a HeapNumber on a HeapObject representation should indeed be considered surprising.",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9972fd33_9651055f",
