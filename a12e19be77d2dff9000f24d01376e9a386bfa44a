@@ -94,6 +94,30 @@
       },
       "revId": "a12e19be77d2dff9000f24d01376e9a386bfa44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65edac2f_fae6c470",
+        "filename": "builders/experiments.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-09T05:37:09Z",
+      "side": 1,
+      "message": "Let me explain more.  upload_archive\u003dFalse to disable uploading.  upload_archive is enabled by default.  (I avoid using negative tone switch (e.g. no_upload, disable_upload) because it is misleading)",
+      "parentUuid": "d20806d7_efe7b6ae",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "a12e19be77d2dff9000f24d01376e9a386bfa44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
