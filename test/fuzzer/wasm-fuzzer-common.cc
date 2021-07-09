@@ -143,16 +143,8 @@ void InterpretAndExecuteModule(i::Isolate* isolate,
       exception_ref = true;
     }
   } else {
-    Handle<WasmInstanceObject> instance_ref;
-    {
-      ErrorThrower thrower(isolate, "WebAssembly Instantiation");
-      DCHECK(GetWasmEngine()
-                 ->SyncInstantiate(isolate, &thrower, module_ref, {},
-                                   {})  // no imports & memory
-                 .ToHandle(&instance_ref));
-    }
     result_ref = testing::CallWasmFunctionForTesting(
-        isolate, instance_ref, "main", static_cast<int>(compiled_args.size()),
+        isolate, instance, "main", static_cast<int>(compiled_args.size()),
         compiled_args.begin(), &exception_ref);
     // Reached max steps, do not try to execute the test module as it might
     // never terminate.
@@ -160,6 +152,16 @@ void InterpretAndExecuteModule(i::Isolate* isolate,
     // If there is nondeterminism, we cannot guarantee the behavior of the test
     // module, and in particular it may not terminate.
     if (*nondeterminism != 0) return;
+  }
+
+  // Try to instantiate and execute the module_object.
+  {
+    ErrorThrower thrower(isolate, "Second Instantiation");
+    // We instantiated before, so the second instantiation must also succeed:
+    CHECK(GetWasmEngine()
+              ->SyncInstantiate(isolate, &thrower, module_object, {},
+                                {})  // no imports & memory
+              .ToHandle(&instance));
   }
 
   result = testing::CallWasmFunctionForTesting(
