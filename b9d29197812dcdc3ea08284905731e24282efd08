@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "190dff50_8e8bbe5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T12:58:45Z",
+      "side": 1,
+      "message": "Anton, can you have a first look?\n\nI still need to add usages and some tests but the main logic in the sweeper should be final.",
+      "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc4a429_a862731c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T12:58:45Z",
+      "side": 1,
+      "message": "I would like to fix this as a follow up.\n\nI think this is actually a problem for current Oilpan as well where we map in phyiscal pages and do repeated unnecessary zeroing.",
+      "range": {
+        "startLine": 640,
+        "startChar": 21,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
