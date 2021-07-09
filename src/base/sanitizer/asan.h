@@ -22,6 +22,13 @@
 
 #define DISABLE_ASAN __attribute__((no_sanitize_address))
 
+#define ASAN_CHECK_MEMORY_REGION_IS_POISONED(start, size)                    \
+  do {                                                                       \
+    for (size_t i = 0; i < size; i++) {                                      \
+      CHECK(__asan_address_is_poisoned(reinterpret_cast<char*>(start) + i)); \
+    }                                                                        \
+  } while (0)
+
 #else  // !V8_USE_ADDRESS_SANITIZER
 
 #define DISABLE_ASAN
@@ -34,6 +41,9 @@
   USE(start, size)
 
 #define ASAN_UNPOISON_MEMORY_REGION(start, size) \
+  ASAN_POISON_MEMORY_REGION(start, size)
+
+#define ASAN_CHECK_MEMORY_REGION_IS_POISONED(start, size) \
   ASAN_POISON_MEMORY_REGION(start, size)
 
 #endif  // !V8_USE_ADDRESS_SANITIZER

@@ -456,11 +456,16 @@ void CppHeap::TraceEpilogue(TraceSummary* trace_summary) {
         compactable_space_handling = compactor_.CompactSpacesIfEnabled();
     const cppgc::internal::Sweeper::SweepingConfig sweeping_config{
         // In case the GC was forced, also finalize sweeping right away.
-        current_flags_ & TraceFlags::kForced
-            ? cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic
-            : cppgc::internal::Sweeper::SweepingConfig::SweepingType::
-                  kIncrementalAndConcurrent,
-        compactable_space_handling};
+        .sweeping_type = current_flags_ & TraceFlags::kForced
+                             ? cppgc::internal::Sweeper::SweepingConfig::
+                                   SweepingType::kAtomic
+                             : cppgc::internal::Sweeper::SweepingConfig::
+                                   SweepingType::kIncrementalAndConcurrent,
+        .compactable_space_handling = compactable_space_handling,
+        .free_memory_handling =
+            current_flags_ & TraceFlags::kReduceMemory
+                ? cppgc::internal::FreeMemoryHandling::kDiscardWherePossible
+                : cppgc::internal::FreeMemoryHandling::kDoNotDiscard};
     DCHECK_IMPLIES(
         !isolate_,
         cppgc::internal::Sweeper::SweepingConfig::SweepingType::kAtomic ==
