@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f233f2a_5bd8c686",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T20:02:47Z",
+      "side": 1,
+      "message": "Reversed the branch and loop now to only check the condition once.\n\nHow about we go with this approach for now which should definitely be fast and try to refactor to virtual calls as a followup?",
+      "parentUuid": "cab87e36_97c78e8c",
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43471b9b_fc407f00",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 11
