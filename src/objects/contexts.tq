@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 @abstract
-@export
 @customCppClass
 // We normally don't generate a BodyDescriptor for an abstact class, but here we
 // do since all context classes share the same BodyDescriptor.
