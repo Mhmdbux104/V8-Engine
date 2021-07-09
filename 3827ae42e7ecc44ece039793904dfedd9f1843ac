@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7b8471_29637e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-09T08:30:06Z",
+      "side": 1,
+      "message": "Hi Santiago, hi Leszek,\n\nI have a patch that makes (hopefully :)) a final adjustment to the Representation-based sanity check for a found property value. CanBeInPlaceChangedTo was *almost* correct except for the case of a Double and HeapObject. Hopefully the rather lengthy CL comment explains my thinking here.\n\nAll the best, thanks for your thoughts!\n--Michael",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
