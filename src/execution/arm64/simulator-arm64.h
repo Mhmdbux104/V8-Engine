@@ -1502,6 +1502,12 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
                                        AddrMode addr_mode);
   void CheckMemoryAccess(uintptr_t address, uintptr_t stack);
 
+  // Try to access a specific memory address, using a 1-byte read. Returns true
+  // if that was successful, false is the access triggered a signal which was
+  // then handled by the trap handler (also see {trap_handler::ProbeMemory}).
+  // If no trap handler is available, this always returns true.
+  V8_NOINLINE bool ProbeMemory(uintptr_t address);
+
   // Memory read helpers.
   template <typename T, typename A>
   T MemoryRead(A address) {
