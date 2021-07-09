@@ -7,7 +7,10 @@
 #include <algorithm>
 
 #include "include/cppgc/internal/logging.h"
+#include "include/cppgc/platform.h"
 #include "src/base/bits.h"
+#include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/base/sanitizer/asan.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -16,10 +19,12 @@ namespace cppgc {
 namespace internal {
 
 namespace {
+
 uint32_t BucketIndexForSize(uint32_t size) {
   return v8::base::bits::WhichPowerOfTwo(
       v8::base::bits::RoundDownToPowerOfTwo32(size));
 }
+
 }  // namespace
 
 class FreeList::Entry : public HeapObjectHeader {
@@ -58,6 +63,20 @@ FreeList& FreeList::operator=(FreeList&& other) V8_NOEXCEPT {
   Append(std::move(other));
   DCHECK(other.IsEmpty());
   return *this;
+}
+
+void FreeList::AddAndDiscardMemory(PageAllocator& page_allocator,
+                                   FreeList::Block block) {
+  Add(block);
+  uintptr_t block_start = reinterpret_cast<uintptr_t>(block.address);
+  uintptr_t begin_address =
+      RoundUp(block_start + sizeof(Entry), page_allocator.CommitPageSize());
+  uintptr_t end_address =
+      RoundDown(block_start + block.size, page_allocator.CommitPageSize());
+  if (begin_address < end_address) {
+    page_allocator.DiscardSystemPages(reinterpret_cast<void*>(begin_address),
+                                      end_address - begin_address);
+  }
 }
 
 void FreeList::Add(FreeList::Block block) {

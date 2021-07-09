@@ -129,7 +129,11 @@ class InlinedFinalizationBuilder final {
     size_t largest_new_free_list_entry = 0;
   };
 
-  explicit InlinedFinalizationBuilder(BasePage* page) : page_(page) {}
+  InlinedFinalizationBuilder(BasePage* page, PageAllocator& page_allocator,
+                             FreeMemoryHandling free_memory_handling)
+      : page_(page),
+        page_allocator_(page_allocator),
+        free_memory_handling_(free_memory_handling) {}
 
   void AddFinalizer(HeapObjectHeader* header, size_t size) {
     header->Finalize();
@@ -137,7 +141,13 @@ class InlinedFinalizationBuilder final {
   }
 
   void AddFreeListEntry(Address start, size_t size) {
-    NormalPageSpace::From(page_->space()).free_list().Add({start, size});
+    if (free_memory_handling_ == FreeMemoryHandling::kDiscardWherePossible) {
+      NormalPageSpace::From(page_->space())
+          .free_list()
+          .AddAndDiscardMemory(page_allocator_, {start, size});
+    } else {
+      NormalPageSpace::From(page_->space()).free_list().Add({start, size});
+    }
   }
 
   ResultType GetResult(bool is_empty, size_t largest_new_free_list_entry) {
@@ -146,6 +156,8 @@ class InlinedFinalizationBuilder final {
 
  private:
   BasePage* page_;
+  PageAllocator& page_allocator_;
+  FreeMemoryHandling free_memory_handling_;
 };
 
 // Builder that produces results for deferred processing.
@@ -153,7 +165,12 @@ class DeferredFinalizationBuilder final {
  public:
   using ResultType = SpaceState::SweptPageState;
 
-  explicit DeferredFinalizationBuilder(BasePage* page) { result_.page = page; }
+  DeferredFinalizationBuilder(BasePage* page, PageAllocator& page_allocator,
+                              FreeMemoryHandling free_memory_handling)
+      : page_allocator_(page_allocator),
+        free_memory_handling_(free_memory_handling) {
+    result_.page = page;
+  }
 
   void AddFinalizer(HeapObjectHeader* header, size_t size) {
     if (header->IsFinalizable()) {
@@ -168,7 +185,12 @@ class DeferredFinalizationBuilder final {
     if (found_finalizer_) {
       result_.unfinalized_free_list.push_back({start, size});
     } else {
-      result_.cached_free_list.Add({start, size});
+      if (free_memory_handling_ == FreeMemoryHandling::kDiscardWherePossible) {
+        result_.cached_free_list.AddAndDiscardMemory(page_allocator_,
+                                                     {start, size});
+      } else {
+        result_.cached_free_list.Add({start, size});
+      }
     }
     found_finalizer_ = false;
   }
@@ -181,13 +203,17 @@ class DeferredFinalizationBuilder final {
 
  private:
   ResultType result_;
+  PageAllocator& page_allocator_;
   bool found_finalizer_ = false;
+  FreeMemoryHandling free_memory_handling_;
 };
 
 template <typename FinalizationBuilder>
-typename FinalizationBuilder::ResultType SweepNormalPage(NormalPage* page) {
+typename FinalizationBuilder::ResultType SweepNormalPage(
+    NormalPage* page, PageAllocator& page_allocator,
+    FreeMemoryHandling free_memory_handling) {
   constexpr auto kAtomicAccess = AccessMode::kAtomic;
-  FinalizationBuilder builder(page);
+  FinalizationBuilder builder(page, page_allocator, free_memory_handling);
 
   PlatformAwareObjectStartBitmap& bitmap = page->object_start_bitmap();
   bitmap.Clear();
@@ -248,7 +274,9 @@ typename FinalizationBuilder::ResultType SweepNormalPage(NormalPage* page) {
 // - merges freelists to the space's freelist.
 class SweepFinalizer final {
  public:
-  explicit SweepFinalizer(cppgc::Platform* platform) : platform_(platform) {}
+  explicit SweepFinalizer(cppgc::Platform* platform,
+                          FreeMemoryHandling free_memory_handling)
+      : platform_(platform), free_memory_handling_(free_memory_handling) {}
 
   void FinalizeHeap(SpaceStates* space_states) {
     for (SpaceState& space_state : *space_states) {
@@ -308,7 +336,12 @@ class SweepFinalizer final {
 
     // Merge freelist with finalizers.
     for (auto entry : page_state->unfinalized_free_list) {
-      space_freelist.Add(std::move(entry));
+      if (free_memory_handling_ == FreeMemoryHandling::kDiscardWherePossible) {
+        space_freelist.AddAndDiscardMemory(*platform_->GetPageAllocator(),
+                                           std::move(entry));
+      } else {
+        space_freelist.Add(std::move(entry));
+      }
     }
 
     largest_new_free_list_entry_ = std::max(
@@ -325,14 +358,18 @@ class SweepFinalizer final {
  private:
   cppgc::Platform* platform_;
   size_t largest_new_free_list_entry_ = 0;
+  FreeMemoryHandling free_memory_handling_;
 };
 
 class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   friend class HeapVisitor<MutatorThreadSweeper>;
 
  public:
-  explicit MutatorThreadSweeper(SpaceStates* states, cppgc::Platform* platform)
-      : states_(states), platform_(platform) {}
+  explicit MutatorThreadSweeper(SpaceStates* states, cppgc::Platform* platform,
+                                FreeMemoryHandling free_memory_handling)
+      : states_(states),
+        platform_(platform),
+        free_memory_handling_(free_memory_handling) {}
 
   void Sweep() {
     for (SpaceState& state : *states_) {
@@ -356,7 +393,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
       if (remaining_budget <= 0.) return false;
 
       // First, prioritize finalization of pages that were swept concurrently.
-      SweepFinalizer finalizer(platform_);
+      SweepFinalizer finalizer(platform_, free_memory_handling_);
       if (!finalizer.FinalizeSpaceWithDeadline(&state, deadline_in_seconds)) {
         return false;
       }
@@ -391,7 +428,8 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
 
   bool VisitNormalPage(NormalPage& page) {
     const InlinedFinalizationBuilder::ResultType result =
-        SweepNormalPage<InlinedFinalizationBuilder>(&page);
+        SweepNormalPage<InlinedFinalizationBuilder>(
+            &page, *platform_->GetPageAllocator(), free_memory_handling_);
     if (result.is_empty) {
       NormalPage::Destroy(&page);
     } else {
@@ -417,6 +455,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   SpaceStates* states_;
   cppgc::Platform* platform_;
   size_t largest_new_free_list_entry_ = 0;
+  FreeMemoryHandling free_memory_handling_;
 };
 
 class ConcurrentSweepTask final : public cppgc::JobTask,
@@ -424,8 +463,13 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   friend class HeapVisitor<ConcurrentSweepTask>;
 
  public:
-  explicit ConcurrentSweepTask(HeapBase& heap, SpaceStates* states)
-      : heap_(heap), states_(states) {}
+  explicit ConcurrentSweepTask(HeapBase& heap, SpaceStates* states,
+                               Platform* platform,
+                               FreeMemoryHandling free_memory_handling)
+      : heap_(heap),
+        states_(states),
+        platform_(platform),
+        free_memory_handling_(free_memory_handling) {}
 
   void Run(cppgc::JobDelegate* delegate) final {
     StatsCollector::EnabledConcurrentScope stats_scope(
@@ -447,7 +491,8 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
  private:
   bool VisitNormalPage(NormalPage& page) {
     SpaceState::SweptPageState sweep_result =
-        SweepNormalPage<DeferredFinalizationBuilder>(&page);
+        SweepNormalPage<DeferredFinalizationBuilder>(
+            &page, *platform_->GetPageAllocator(), free_memory_handling_);
     const size_t space_index = page.space().index();
     DCHECK_GT(states_->size(), space_index);
     SpaceState& space_state = (*states_)[space_index];
@@ -476,7 +521,9 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
 
   HeapBase& heap_;
   SpaceStates* states_;
+  Platform* platform_;
   std::atomic_bool is_completed_{false};
+  FreeMemoryHandling free_memory_handling_;
 };
 
 // This visitor:
@@ -541,6 +588,7 @@ class Sweeper::SweeperImpl final {
                                              StatsCollector::kAtomicSweep);
     is_in_progress_ = true;
     platform_ = platform;
+    config_ = config;
 #if DEBUG
     // Verify bitmap for all spaces regardless of |compactable_space_handling|.
     ObjectStartBitmapVerifier().Verify(heap_);
@@ -576,7 +624,7 @@ class Sweeper::SweeperImpl final {
     {
       // First, process unfinalized pages as finalizing a page is faster than
       // sweeping.
-      SweepFinalizer finalizer(platform_);
+      SweepFinalizer finalizer(platform_, config_.free_memory_handling);
       while (auto page = space_state.swept_unfinalized_pages.Pop()) {
         finalizer.FinalizePage(&*page);
         if (size <= finalizer.largest_new_free_list_entry()) return true;
@@ -585,7 +633,8 @@ class Sweeper::SweeperImpl final {
     {
       // Then, if no matching slot is found in the unfinalized pages, search the
       // unswept page. This also helps out the concurrent sweeper.
-      MutatorThreadSweeper sweeper(&space_states_, platform_);
+      MutatorThreadSweeper sweeper(&space_states_, platform_,
+                                   config_.free_memory_handling);
       while (auto page = space_state.unswept_pages.Pop()) {
         sweeper.SweepPage(**page);
         if (size <= sweeper.largest_new_free_list_entry()) return true;
@@ -623,11 +672,12 @@ class Sweeper::SweeperImpl final {
     MutatorThreadSweepingScope sweeping_in_progresss(*this);
 
     // First, call finalizers on the mutator thread.
-    SweepFinalizer finalizer(platform_);
+    SweepFinalizer finalizer(platform_, config_.free_memory_handling);
     finalizer.FinalizeHeap(&space_states_);
 
     // Then, help out the concurrent thread.
-    MutatorThreadSweeper sweeper(&space_states_, platform_);
+    MutatorThreadSweeper sweeper(&space_states_, platform_,
+                                 config_.free_memory_handling);
     sweeper.Sweep();
 
     FinalizeSweep();
@@ -674,7 +724,8 @@ class Sweeper::SweeperImpl final {
       StatsCollector::EnabledScope stats_scope(
           stats_collector_, StatsCollector::kIncrementalSweep);
 
-      MutatorThreadSweeper sweeper(&space_states_, platform_);
+      MutatorThreadSweeper sweeper(&space_states_, platform_,
+                                   config_.free_memory_handling);
       {
         StatsCollector::EnabledScope stats_scope(
             stats_collector_, internal_scope_id, "deltaInSeconds",
@@ -753,9 +804,11 @@ class Sweeper::SweeperImpl final {
   void ScheduleConcurrentSweeping() {
     DCHECK(platform_);
 
-    concurrent_sweeper_handle_ = platform_->PostJob(
-        cppgc::TaskPriority::kUserVisible,
-        std::make_unique<ConcurrentSweepTask>(*heap_.heap(), &space_states_));
+    concurrent_sweeper_handle_ =
+        platform_->PostJob(cppgc::TaskPriority::kUserVisible,
+                           std::make_unique<ConcurrentSweepTask>(
+                               *heap_.heap(), &space_states_, platform_,
+                               config_.free_memory_handling));
   }
 
   void CancelSweepers() {
@@ -767,7 +820,7 @@ class Sweeper::SweeperImpl final {
   void SynchronizeAndFinalizeConcurrentSweeping() {
     CancelSweepers();
 
-    SweepFinalizer finalizer(platform_);
+    SweepFinalizer finalizer(platform_, config_.free_memory_handling);
     finalizer.FinalizeHeap(&space_states_);
   }
 
@@ -775,6 +828,7 @@ class Sweeper::SweeperImpl final {
   StatsCollector* const stats_collector_;
   SpaceStates space_states_;
   cppgc::Platform* platform_;
+  SweepingConfig config_;
   IncrementalSweepTask::Handle incremental_sweeper_handle_;
   std::unique_ptr<cppgc::JobHandle> concurrent_sweeper_handle_;
   // Indicates whether the sweeping phase is in progress.
