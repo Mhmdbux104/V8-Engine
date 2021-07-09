@@ -16,7 +16,6 @@ struct DescriptorEntry {
   value: JSAny|Weak<Map>|AccessorInfo|AccessorPair|ClassPositions;
 }
 
-@export
 @customCppClass
 class DescriptorArray extends HeapObject {
   const number_of_all_descriptors: uint16;
@@ -28,4 +27,6 @@ class DescriptorArray extends HeapObject {
 }
 
 // A descriptor array where all values are held strongly.
-class StrongDescriptorArray extends DescriptorArray {}
+@internal
+class StrongDescriptorArray extends DescriptorArray {
+}

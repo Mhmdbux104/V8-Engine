@@ -755,6 +755,7 @@ macro TestStructConstructor(implicit context: Context)() {
   check(a.b.GetX() == 2);
 }
 
+@internal
 class InternalClass extends HeapObject {
   macro Flip() labels NotASmi {
     const tmp = Cast<Smi>(this.b) otherwise NotASmi;
@@ -821,6 +822,7 @@ macro TestNewFixedArrayFromSpread(implicit context: Context)(): Object {
   return new FixedArray{map: kFixedArrayMap, length: 5, objects: ...i};
 }
 
+@internal
 class SmiPair extends HeapObject {
   macro GetA():&Smi {
     return &this.a;
@@ -922,6 +924,7 @@ macro TestStaticAssert() {
   static_assert(!(Convert<intptr>(-5) <= Convert<intptr>(-6)));
 }
 
+@internal
 class SmiBox extends HeapObject {
   value: Smi;
   unrelated: Smi;
@@ -1165,27 +1168,31 @@ macro TestBitFieldMultipleFlags(a: bool, b: int32, c: bool) {
   static_assert(simpleExpression == expectedReduction);
 }
 
-@export
 class ExportedSubClass extends ExportedSubClassBase {
   c_field: int32;
   d_field: int32;
   e_field: Smi;
 }
 
-@export
 class ExportedSubClassBase extends HeapObject {
   a: HeapObject;
   b: HeapObject;
 }
 
 @abstract
+@internal
 class AbstractInternalClass extends HeapObject {
 }
 
-class AbstractInternalClassSubclass1 extends AbstractInternalClass {}
+@internal
+class AbstractInternalClassSubclass1 extends AbstractInternalClass {
+}
 
-class AbstractInternalClassSubclass2 extends AbstractInternalClass {}
+@internal
+class AbstractInternalClassSubclass2 extends AbstractInternalClass {
+}
 
+@internal
 class InternalClassWithSmiElements extends FixedArrayBase {
   data: Smi;
   object: Oddball;
@@ -1197,6 +1204,7 @@ struct InternalClassStructElement {
   b: Smi;
 }
 
+@internal
 class InternalClassWithStructElements extends HeapObject {
   dummy1: int32;
   dummy2: int32;
@@ -1277,7 +1285,6 @@ macro TestFullyGeneratedClassFromCpp(): ExportedSubClass {
   ExportedSubClass{a: Null, b: Null, c_field: 7, d_field: 8, e_field: 9};
 }
 
-@export
 class ExportedSubClass2 extends ExportedSubClassBase {
   x_field: int32;
   y_field: int32;
