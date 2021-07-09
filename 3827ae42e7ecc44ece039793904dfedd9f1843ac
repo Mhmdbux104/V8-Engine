@@ -154,6 +154,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba45bc76_ac41688b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T12:53:25Z",
+      "side": 1,
+      "message": "I\u0027d also be okay with naming it Object::FitsRepresentationWithoutCoersion if we end up with an implementation closer to FitsRepresentation",
+      "parentUuid": "57debdd3_55fbefff",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fe15a0_e83039e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T12:53:25Z",
+      "side": 1,
+      "message": "I think having it in the compiler could be a good encapsulation.",
+      "parentUuid": "7153b248_b1516005",
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9972fd33_9651055f",
         "filename": "src/objects/property-details.h",
         "patchSetId": 1
@@ -189,6 +225,30 @@
       "side": 1,
       "message": "I agree the name is awkward. I think adding a new method should encode as much meaning in the name as possible. I want to express that having found a value in a field, we have a yes/no decision on whether that value is allowed to be in that field.\n\nHey what about this: IsStoreCompatibleWith, or ValidWhenStoredIn? Thus, it would read: \"is a value with double rep validly stored in a field with heap object rep?\" (yes). or, \"is a value with HeapObject rep validly stored in a field with smi rep?\" (no).",
       "parentUuid": "9972fd33_9651055f",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 24
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51acf54b_3ab5b3b1",
+        "filename": "src/objects/property-details.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T12:53:25Z",
+      "side": 1,
+      "message": "ValidWhenStoredIn SGTM if we keep it in this file / in the compiler namespace.",
+      "parentUuid": "55871262_7f79bcab",
       "range": {
         "startLine": 167,
         "startChar": 7,
@@ -283,6 +343,30 @@
       "side": 1,
       "message": "DOne, in fact I changed the test to make it clear that I\u0027m keen to highlight and patrol the difference between the predicates, if that helps.",
       "parentUuid": "d0fad182_bc439a87",
+      "range": {
+        "startLine": 3165,
+        "startChar": 0,
+        "endLine": 3165,
+        "endChar": 59
+      },
+      "revId": "3827ae42e7ecc44ece039793904dfedd9f1843ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff01b0e9_161aa9bd",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T12:53:25Z",
+      "side": 1,
+      "message": "I like this new test! Thanks!",
+      "parentUuid": "217c488f_c23ebb6b",
       "range": {
         "startLine": 3165,
         "startChar": 0,

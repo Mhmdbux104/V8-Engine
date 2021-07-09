@@ -16,6 +16,29 @@
       "message": "I made the test a little more clear.",
       "revId": "827271464c06d48c29dfcca0232f3f28d561cca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235f7353_4db05439",
+        "filename": "test/cctest/test-field-type-tracking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T12:53:25Z",
+      "side": 1,
+      "message": "unused?",
+      "range": {
+        "startLine": 3148,
+        "startChar": 0,
+        "endLine": 3154,
+        "endChar": 1
+      },
+      "revId": "827271464c06d48c29dfcca0232f3f28d561cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
