@@ -33,6 +33,23 @@
       "message": "lgtm, thanks!",
       "revId": "f0d1964fe33ac9068a661c343190b0f1bd27e01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18435d7a_61c944d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T08:37:25Z",
+      "side": 1,
+      "message": "Checked that Blink indeeds builds when we remove the old APIs, landing now.",
+      "revId": "f0d1964fe33ac9068a661c343190b0f1bd27e01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
