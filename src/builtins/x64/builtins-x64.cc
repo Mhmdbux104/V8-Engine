@@ -62,11 +62,23 @@ static void GenerateTailCallToReturnedCode(
     // Push a copy of the target function, the new target and the actual
     // argument count.
     __ Push(kJavaScriptCallTargetRegister);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
+
     __ Push(kJavaScriptCallNewTargetRegister);
+
     __ SmiTag(kJavaScriptCallArgCountRegister);
     __ Push(kJavaScriptCallArgCountRegister);
+
     // Function is also the parameter to the runtime call.
+    __ Push(Immediate(0));  // Padding.
     __ Push(kJavaScriptCallTargetRegister);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
 
     __ CallRuntime(function_id, 1);
     __ movq(rcx, rax);
@@ -101,7 +113,24 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     // Preserve the incoming parameters on the stack.
     __ SmiTag(rcx, rax);
     __ Push(rsi);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
+
     __ Push(rcx);
+    __ Push(Immediate(0));  // Padding, we cannot combine this with the
+                            // arguments because we may accidentally drop this
+                            // after calculating an aligned number of arguments.
+
+    // [ arg 0 ]
+    // [ receiver ]
+    // [ return address ]
+    // [ saved rbp ]      <- rbp
+    // [ tag ]
+    // [ rsi ]
+    // [ rcx ] (tagged number of arguments)
+    // [ 0 (padding) ]
 
     // TODO(victorgomes): When the arguments adaptor is completely removed, we
     // should get the formal parameter count and copy the arguments in its
@@ -111,10 +140,37 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     // Set up pointer to first argument (skip receiver).
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
                                   kSystemPointerSize));
+
+    {
+      // If rax is even, push padding, since we push the receiver below.
+      Label skip_padding;
+      __ testq(rax, Immediate(1));
+      __ j(not_zero, &skip_padding);
+      __ pushq(Immediate(0));
+      __ bind(&skip_padding);
+    }
+
     // Copy arguments to the expression stack.
     __ PushArray(rbx, rax, rcx);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
+
+    // [ arg 0 ]
+    // [ receiver ]
+    // [ return address ]
+    // [ saved rbp ]      <- rbp
+    // [ stack marker ]
+    // [ rsi ] (context)
+    // [ rcx ] (tagged number of arguments)
+    // [ 0 (padding) ]
+    // [ padding (if argc is even) ]
+    // [ preserved args ]
+    // [   args...      ]
+    // [ receiver (hole) ]
 
     // Call the function.
     // rax: number of arguments (untagged)
@@ -130,8 +186,21 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
 
   // Remove caller arguments from the stack and return.
   __ PopReturnAddressTo(rcx);
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   SmiIndex index = masm->SmiToIndex(rbx, rbx, kSystemPointerSizeLog2);
   __ leaq(rsp, Operand(rsp, index.reg, index.scale, 1 * kSystemPointerSize));
+  // account for padding
+  __ addq(rsp, Immediate(kSystemPointerSize));
+  __ andq(rsp, Immediate(-16));
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   __ PushReturnAddressFrom(rcx);
 
   __ ret(0);
@@ -168,6 +237,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   __ Push(rdi);
   __ PushRoot(RootIndex::kTheHoleValue);
   __ Push(rdx);
+
+  __ CheckStackAlignment();
 
   // ----------- S t a t e -------------
   //  --         sp[0*kSystemPointerSize]: new target
@@ -212,6 +283,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Push the allocated receiver to the stack.
   __ Push(rax);
 
+  __ CheckStackAlignment();
+
   // We need two copies because we may have to return the original one
   // and the calling conventions dictate that the called function pops the
   // receiver. The second copy is pushed after the arguments, we saved in r8
@@ -237,11 +310,21 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // correct position (including any undefined), instead of delaying this to
   // InvokeFunction.
 
+  __ CheckStackAlignment();
+  // make sure rax is odd, so that we push odd number of args, + receivere, to
+  // keep alignment.
+  __ movq(r9, rax);
+  __ andq(r9, Immediate(-2));
+  __ addq(r9, Immediate(1));
+  // We already have padding on the stack, so copying 1 over is fine.
+
   // Copy arguments to the expression stack.
-  __ PushArray(rbx, rax, rcx);
+  __ PushArray(rbx, r9, rcx);
 
   // Push implicit receiver.
   __ Push(r8);
+
+  __ CheckStackAlignment();
 
   // Call the function.
   __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall);
@@ -284,6 +367,12 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   __ PopReturnAddressTo(rcx);
   SmiIndex index = masm->SmiToIndex(rbx, rbx, kSystemPointerSizeLog2);
   __ leaq(rsp, Operand(rsp, index.reg, index.scale, 1 * kSystemPointerSize));
+
+  // account for padding
+  __ addq(rsp, Immediate(kSystemPointerSize));
+  __ andq(rsp, Immediate(-16));
+  __ CheckStackAlignment();
+
   __ PushReturnAddressFrom(rcx);
   __ ret(0);
 
@@ -342,6 +431,11 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     NoRootArrayScope uninitialized_root_register(masm);
     // Set up frame.
     __ pushq(rbp);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
+
     __ movq(rbp, rsp);
 
     // Push the stack frame type.
@@ -350,6 +444,7 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
     // been set up.
     __ AllocateStackSpace(kSystemPointerSize);
     // Save callee-saved registers (X64/X32/Win64 calling conventions).
+    __ pushq(r12);  // padding
     __ pushq(r12);
     __ pushq(r13);
     __ pushq(r14);
@@ -378,6 +473,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
                   EntryFrameConstants::kXMMRegisterSize *
                       EntryFrameConstants::kCalleeSaveXMMRegisters);
 #endif
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
 
     // Initialize the root register.
     // C calling convention. The first argument is passed in arg_reg_1.
@@ -426,6 +525,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ Push(Immediate(StackFrame::INNER_JSENTRY_FRAME));
   __ bind(&cont);
 
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   // Jump to a faked try block that does the invoke, with a faked catch
   // block that sets the pending exception.
   __ jmp(&invoke);
@@ -456,6 +559,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   // Unlink this frame from the handler chain.
   __ PopStackHandler();
 
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   __ bind(&exit);
   // Check if the current stack frame is marked as the outermost JS frame.
   __ Pop(rbx);
@@ -469,6 +576,10 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   {
     Operand c_entry_fp_operand = masm->ExternalReferenceAsOperand(c_entry_fp);
     __ Pop(c_entry_fp_operand);
+  }
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
   }
 
   // Restore callee-saved registers (X64 conventions).
@@ -497,7 +608,12 @@ void Generate_JSEntryVariant(MacroAssembler* masm, StackFrame::Type type,
   __ popq(r14);
   __ popq(r13);
   __ popq(r12);
+  __ popq(r12);                                     // padding
   __ addq(rsp, Immediate(2 * kSystemPointerSize));  // remove markers
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
 
   // Restore frame pointer and return.
   __ popq(rbp);
@@ -574,6 +690,10 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
     // Push the function onto the stack.
     __ Push(rdi);
 
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
+
 #ifdef V8_TARGET_OS_WIN
     // Load the previous frame pointer to access C arguments on stack
     __ movq(kScratchRegister, Operand(rbp, 0));
@@ -611,6 +731,14 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     __ bind(&enough_stack_space);
 
+    // if rax is even need to push padding (since we push receiver)
+    // TODO(zhin)
+    Label skip_padding;
+    __ testq(rax, Immediate(1));
+    __ j(not_zero, &skip_padding);
+    __ pushq(Immediate(0));
+    __ bind(&skip_padding);
+
     // Copy arguments to the stack in a loop.
     // Register rbx points to array of pointers to handle locations.
     // Push the values of these handles.
@@ -626,6 +754,10 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     // Push the receiver.
     __ Push(r9);
+
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
 
     // Invoke the builtin code.
     Handle<Code> builtin = is_construct
@@ -728,6 +860,8 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   // Pop return address.
   __ PopReturnAddressTo(rax);
 
+  __ CheckStackAlignment();
+
   // ----------- S t a t e -------------
   //  -- rax    : return address
   //  -- rdx    : the JSGeneratorObject to resume
@@ -744,7 +878,15 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   __ LoadTaggedPointerField(
       rbx, FieldOperand(rdx, JSGeneratorObject::kParametersAndRegistersOffset));
 
+  // TODO padding.
   {
+    // If rcx is even, push padding (accounting for receiver) to keep alignment.
+    Label skip_padding;
+    __ testq(rcx, Immediate(1));
+    __ j(not_zero, &skip_padding);
+    __ pushq(Immediate(0));
+    __ bind(&skip_padding);
+
     Label done_loop, loop;
     __ bind(&loop);
     __ decq(rcx);
@@ -759,6 +901,8 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ PushTaggedPointerField(
         FieldOperand(rdx, JSGeneratorObject::kReceiverOffset),
         decompr_scratch1);
+
+    __ CheckStackAlignment();
   }
 
   // Underlying function needs to have bytecode available.
@@ -800,10 +944,13 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(rdx);
+    /* __ pushq(Immediate(0));  // Padding. */
     __ Push(rdi);
     // Push hole as receiver since we do not use it for stepping.
     __ PushRoot(RootIndex::kTheHoleValue);
+    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kDebugOnFunctionCall);
+    /* __ addq(rsp, Immediate(kSystemPointerSize));  // Drop padding. */
     __ Pop(rdx);
     __ LoadTaggedPointerField(
         rdi, FieldOperand(rdx, JSGeneratorObject::kFunctionOffset));
@@ -814,7 +961,10 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(rdx);
+    /* __ pushq(Immediate(0));  // Padding. */
+    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kDebugPrepareStepInSuspendedGenerator);
+    /* __ addq(rsp, Immediate(kSystemPointerSize));  // Drop padding. */
     __ Pop(rdx);
     __ LoadTaggedPointerField(
         rdi, FieldOperand(rdx, JSGeneratorObject::kFunctionOffset));
@@ -882,6 +1032,9 @@ static void LeaveInterpreterFrame(MacroAssembler* masm, Register scratch1,
   // Drop receiver + arguments.
   Register return_pc = scratch2;
   __ PopReturnAddressTo(return_pc);
+  // Account for padding.
+  __ addq(params_size, Immediate(kSystemPointerSize));
+  __ andq(params_size, Immediate(-16));
   __ addq(rsp, params_size);
   __ PushReturnAddressFrom(return_pc);
 }
@@ -1178,9 +1331,20 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ bind(&push_stack_frame);
   FrameScope frame_scope(masm, StackFrame::MANUAL);
   __ pushq(rbp);  // Caller's frame pointer.
+
+  if (FLAG_debug_code) {
+    // return address + base pointer
+    __ CheckStackAlignment();
+  }
+
   __ movq(rbp, rsp);
   __ Push(kContextRegister);                 // Callee's context.
   __ Push(kJavaScriptCallTargetRegister);    // Callee's JS function.
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   __ Push(kJavaScriptCallArgCountRegister);  // Actual argument count.
 
   // Reset code age and the OSR arming. The OSR field and BytecodeAgeOffset are
@@ -1202,6 +1366,15 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ SmiTag(rcx, kInterpreterBytecodeOffsetRegister);
   __ Push(rcx);
 
+  // Padding
+  STATIC_ASSERT(TurboAssembler::kExtraSlotClaimedByPrologue == 1);
+  __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
+  __ Push(kInterpreterAccumulatorRegister);
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   // Allocate the local and temporary register file on the stack.
   Label stack_overflow;
   {
@@ -1218,6 +1391,9 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     // If ok, push undefined as the initial value for all register file entries.
     Label loop_header;
     Label loop_check;
+    // TODO(zhin): Round down the number of bytes to push, since we already have
+    // an undefined padding above.
+    __ andq(rcx, Immediate(-16));
     __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
     __ j(always, &loop_check, Label::kNear);
     __ bind(&loop_header);
@@ -1227,6 +1403,10 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     __ bind(&loop_check);
     __ subq(rcx, Immediate(kSystemPointerSize));
     __ j(greater_equal, &loop_header, Label::kNear);
+  }
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
   }
 
   // If the bytecode array has a valid incoming new target or generator object
@@ -1263,6 +1443,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movq(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister, kScratchRegister,
                   times_system_pointer_size, 0));
+  __ CheckStackAlignment();
   __ call(kJavaScriptCallCodeStartRegister);
   masm->isolate()->heap()->SetInterpreterEntryReturnPCOffset(masm->pc_offset());
 
@@ -1359,10 +1540,17 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ int3();  // Should not return.
 }
 
-static void GenerateInterpreterPushArgs(MacroAssembler* masm, Register num_args,
-                                        Register start_address,
-                                        Register scratch) {
-  ASM_CODE_COMMENT(masm);
+static void Generate_InterpreterPushArgs(MacroAssembler* masm,
+                                         Register num_args,
+                                         Register start_address,
+                                         Register scratch, Register padding) {
+  // Push padding if *padding* is set (either 0 or 1).
+  Label skip_padding;
+  __ testq(padding, Immediate(1));
+  __ j(zero, &skip_padding);
+  __ pushq(Immediate(0));
+  __ bind(&skip_padding);
+
   // Find the argument with lowest address.
   __ movq(scratch, num_args);
   __ negq(scratch);
@@ -1401,17 +1589,43 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
   // Pop return address to allow tail-call after pushing arguments.
   __ PopReturnAddressTo(kScratchRegister);
 
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
     // Don't copy receiver.
     __ decq(rcx);
   }
 
+  bool push_root = receiver_mode == ConvertReceiverMode::kNullOrUndefined;
+
+  Label skip_padding;
+  __ movq(r9, Immediate(0));
+  __ testq(rcx, Immediate(1));
+  if (push_root) {
+    // Add padding only if rcx is even.
+    __ j(not_zero, &skip_padding);
+    __ movq(r9, Immediate(1));
+  } else {
+    // Add padding only if rcx is odd.
+    __ j(zero, &skip_padding);
+    __ movq(r9, Immediate(1));
+  }
+
+  __ bind(&skip_padding);
+
+  // rcx == number of args to be pushed
   // rbx and rdx will be modified.
-  GenerateInterpreterPushArgs(masm, rcx, rbx, rdx);
+  Generate_InterpreterPushArgs(masm, rcx, rbx, rdx, r9);
 
   // Push "undefined" as the receiver arg if we need to.
-  if (receiver_mode == ConvertReceiverMode::kNullOrUndefined) {
+  if (push_root) {
     __ PushRoot(RootIndex::kUndefinedValue);
+  }
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
   }
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
@@ -1462,16 +1676,31 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   // Pop return address to allow tail-call after pushing arguments.
   __ PopReturnAddressTo(kScratchRegister);
 
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     // The spread argument should not be pushed.
     __ decl(rax);
   }
 
+  // Add 1 slot of padding if rax (argc) is even, to account for the receiver
+  // slot.
+  __ movq(r9, rax);
+  __ notq(r9);
+  __ andq(r9, Immediate(1));
+  // TODO this is buggy?
+
   // rcx and r8 will be modified.
-  GenerateInterpreterPushArgs(masm, rax, rcx, r8);
+  Generate_InterpreterPushArgs(masm, rax, rcx, r8, r9);
 
   // Push slot for the receiver to be constructed.
   __ Push(Immediate(0));
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     // Pass the spread in the register rbx.
@@ -1545,6 +1774,7 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
 
   __ bind(&trampoline_loaded);
   __ addq(rbx, Immediate(interpreter_entry_return_pc_offset.value()));
+  __ CheckStackAlignment();
   __ Push(rbx);
 
   // Initialize dispatch table register.
@@ -1650,6 +1880,7 @@ void Builtins::Generate_BaselineOutOfLinePrologue(MacroAssembler* masm) {
         !AreAliased(feedback_vector, optimization_state, return_address, reg));
   }
 #endif
+  __ int3();
 
   auto descriptor =
       Builtins::CallInterfaceDescriptorFor(Builtin::kBaselineOutOfLinePrologue);
@@ -1861,13 +2092,15 @@ void Builtins::Generate_NotifyDeoptimized(MacroAssembler* masm) {
   // Enter an internal frame.
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
+    __ pushq(Immediate(0));  // Padding.
     __ CallRuntime(Runtime::kNotifyDeoptimized);
     // Tear down internal frame.
   }
 
   DCHECK_EQ(kInterpreterAccumulatorRegister.code(), rax.code());
   __ movq(rax, Operand(rsp, kPCOnStackSize));
-  __ ret(1 * kSystemPointerSize);  // Remove rax.
+  __ ret(2 * kSystemPointerSize);  // Remove rax.
+  // remove padding? where is this called, is there padding?
 }
 
 // static
@@ -1900,9 +2133,19 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
     }
     __ bind(&no_this_arg);
     __ PopReturnAddressTo(rcx);
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
     __ leaq(rsp,
             Operand(rsp, rax, times_system_pointer_size, kSystemPointerSize));
+    // Drop padding slot too.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
+    __ Push(Immediate(0));  // Padding.
     __ Push(rdx);
+    if (FLAG_debug_code) {
+      __ CheckStackAlignment();
+    }
     __ PushReturnAddressFrom(rcx);
   }
 
@@ -1938,6 +2181,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
 
 // static
 void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
+  ASM_CODE_COMMENT(masm);
   // Stack Layout:
   // rsp[0]           : Return address
   // rsp[8]           : Argument 0 (receiver: callable to call)
@@ -1962,13 +2206,67 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     Label done;
     __ testq(rax, rax);
     __ j(not_zero, &done, Label::kNear);
+    // If we have 0 arguments, we have a padding slot on top right now.
+    // Simply push undefined to keep stack alignment.
     __ PushRoot(RootIndex::kUndefinedValue);
-    __ incq(rax);
+    __ CheckStackAlignment();
+    /// Call function, argc is already 0, no need to change it.
+    __ PushReturnAddressFrom(rbx);
+    __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
     __ bind(&done);
   }
 
+  Label arguments_ready;
+  // TODO draw some diagrams here, and factor the copying logic into a helper
+  // function. If even, copy arguments one slot higher in memory.
+  {
+    Label even;
+    // r8, r9, r10
+    Register count = r8;
+    Register tmp = kScratchRegister;
+    __ movq(count, rax);
+    Register i = r9;
+    __ xorq(i, i);
+    __ movq(count, rax);
+    __ testq(rax, Immediate(1));
+    __ j(zero, &even);
+
+    // Odd.
+    __ subq(rsp, Immediate(kSystemPointerSize));
+    // Move each argument down 1 slot
+    Label loop_odd;
+    __ bind(&loop_odd);
+    __ movq(tmp,
+            Operand(rsp, i, times_system_pointer_size, kSystemPointerSize));
+    __ movq(Operand(rsp, i, times_system_pointer_size, 0), tmp);
+    __ incq(i);
+    __ cmpq(i, count);
+    __ j(equal, &arguments_ready);
+    __ jmp(&loop_odd);
+
+    __ bind(&even);
+    __ decq(count);
+    // Move each argument up 1 slot.
+    Label loop_even;
+    __ bind(&loop_even);
+    __ movq(tmp, Operand(rsp, count, times_system_pointer_size, 0));
+    __ movq(Operand(rsp, count, times_system_pointer_size, kSystemPointerSize),
+            tmp);
+    __ decq(count);
+    __ testq(count, count);
+    __ j(not_zero, &loop_even);
+    // move last argument
+    __ movq(tmp, Operand(rsp, count, times_system_pointer_size, 0));
+    __ movq(Operand(rsp, count, times_system_pointer_size, kSystemPointerSize),
+            tmp);
+    __ addq(rsp, Immediate(kSystemPointerSize));
+  }
+
+  __ bind(&arguments_ready);
+
   // 4. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
+  __ CheckStackAlignment();
   __ PushReturnAddressFrom(rbx);
   __ decq(rax);  // One fewer argument (first argument is new receiver).
 
@@ -2009,6 +2307,10 @@ void Builtins::Generate_ReflectApply(MacroAssembler* masm) {
     __ PopReturnAddressTo(rcx);
     __ leaq(rsp,
             Operand(rsp, rax, times_system_pointer_size, kSystemPointerSize));
+    // Remove any padding in the arguments.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
+    __ pushq(Immediate(0));  // Padding to keep alignment.
     __ Push(rdx);
     __ PushReturnAddressFrom(rcx);
   }
@@ -2062,7 +2364,12 @@ void Builtins::Generate_ReflectConstruct(MacroAssembler* masm) {
     __ PopReturnAddressTo(rcx);
     __ leaq(rsp,
             Operand(rsp, rax, times_system_pointer_size, kSystemPointerSize));
+    // Remove any padding in the arguments.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
+    __ pushq(Immediate(0));  // Padding to keep alignment.
     __ PushRoot(RootIndex::kUndefinedValue);
+    __ CheckStackAlignment();
     __ PushReturnAddressFrom(rcx);
   }
 
@@ -2129,7 +2436,10 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
     Label copy, check;
     Register src = r8, dest = rsp, num = r9, current = r12;
     __ movq(src, rsp);
+    // Make sure we allocate multiple-of-16 bytes on the stack.
     __ leaq(kScratchRegister, Operand(rcx, times_system_pointer_size, 0));
+    __ addq(kScratchRegister, Immediate(kSystemPointerSize));
+    __ andq(kScratchRegister, Immediate(-16));
     __ AllocateStackSpace(kScratchRegister);
     __ leaq(num, Operand(rax, 2));  // Number of words to copy.
                                     // +2 for receiver and return address.
@@ -2359,6 +2669,9 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
         __ Push(rdi);
         __ movq(rax, rcx);
         __ Push(rsi);
+        if (FLAG_debug_code) {
+          __ CheckStackAlignment();
+        }
         __ Call(BUILTIN_CODE(masm->isolate(), ToObject),
                 RelocInfo::CODE_TARGET);
         __ Pop(rsi);
@@ -2385,6 +2698,8 @@ void Builtins::Generate_CallFunction(MacroAssembler* masm,
   __ movzxwq(
       rbx, FieldOperand(rdx, SharedFunctionInfo::kFormalParameterCountOffset));
 
+  // [ receiver ]
+  // [ return address ]
   __ InvokeFunctionCode(rdi, no_reg, rbx, rax, InvokeType::kJump);
 
   // The function is a "classConstructor", need to raise an exception.
@@ -2444,6 +2759,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 
     // Save Return Address and Receiver into registers.
     __ Pop(r8);
+    __ CheckStackAlignment();
     __ Pop(r10);
 
     // Push [[BoundArguments]] to the stack.
@@ -2452,6 +2768,15 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
       __ LoadTaggedPointerField(
           rcx, FieldOperand(rdi, JSBoundFunction::kBoundArgumentsOffset));
       __ SmiUntagField(rbx, FieldOperand(rcx, FixedArray::kLengthOffset));
+
+      // misaligned at this point.
+      // Need to push padding if rbx is odd.
+      Label skip_padding;
+      __ testq(rbx, Immediate(1));
+      __ j(zero, &skip_padding);
+      __ pushq(Immediate(0));
+      __ bind(&skip_padding);
+
       __ addq(rax, rbx);  // Adjust effective number of arguments.
       __ bind(&loop);
       // Instead of doing decl(rbx) here subtract kTaggedSize from the header
@@ -2468,6 +2793,7 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 
     // Recover Receiver and Return Address.
     __ Push(r10);
+    __ CheckStackAlignment();
     __ Push(r8);
   }
   __ bind(&no_bound_arguments);
@@ -2669,6 +2995,7 @@ void Generate_OSREntry(MacroAssembler* masm, Register entry_address) {
 void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
   {
     FrameScope scope(masm, StackFrame::INTERNAL);
+    __ pushq(Immediate(0x0));  // For padding.
     __ CallRuntime(Runtime::kCompileForOnStackReplacement);
   }
 
@@ -2715,6 +3042,7 @@ void Builtins::Generate_BaselineOnStackReplacement(MacroAssembler* masm) {
 
 #if V8_ENABLE_WEBASSEMBLY
 void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
+  ASM_CODE_COMMENT(masm);
   // The function index was pushed to the stack by the caller as int32.
   __ Pop(r15);
   // Convert to Smi for the runtime call.
@@ -2722,6 +3050,12 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
   {
     HardAbortScope hard_abort(masm);  // Avoid calls to Abort.
     FrameScope scope(masm, StackFrame::WASM_COMPILE_LAZY);
+
+    static_assert(
+        WasmCompileLazyFrameConstants::kNumberOfSavedGpParamRegs % 2 == 0,
+        "need even number of saved gp param regs for alignment");
+    // Padding to keep frame 16-bytes aligned.
+    __ pushq(Immediate(0));
 
     // Save all parameter registers (see wasm-linkage.h). They might be
     // overwritten in the runtime call below. We don't have any callee-saved
@@ -2749,6 +3083,7 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     // Initialize the JavaScript context with 0. CEntry will use it to
     // set the current context on the isolate.
     __ Move(kContextRegister, Smi::zero());
+    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kWasmCompileLazy, 2);
     // The entrypoint address is the return value.
     __ movq(r15, kReturnRegister0);
@@ -2763,6 +3098,8 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     for (Register reg : base::Reversed(wasm::kGpParamRegisters)) {
       __ Pop(reg);
     }
+
+    __ addq(rsp, Immediate(kSystemPointerSize));  // Remove padding.
   }
   // Finally, jump to the entrypoint.
   __ jmp(r15);
@@ -2966,6 +3303,9 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ movq(MemOperand(rbp, kParamCountOffset), param_count);
   __ movq(MemOperand(rbp, kReturnCountOffset), return_count);
   __ movq(MemOperand(rbp, kValueTypesArrayStartOffset), valuetypes_array_ptr);
+
+  // TODO(zhin): why can't i simply align stack here?
+  /* __ andq(rsp, Immediate(-16)); */
 
   // -------------------------------------------
   // Parameter handling.
@@ -3182,6 +3522,64 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ addq(current_int_param_slot, Immediate(kSystemPointerSize));
   __ addq(current_float_param_slot, Immediate(kSystemPointerSize));
 
+  // Since we create 2 sections (int and float), each param_size slot, it doesn'
+  // tmatter if we have odd or even number of params, any number * 2 is even, so
+  // rsp would have been even.
+  //
+  // Align Wasm frame to kSimd128Size. We need to
+  // align before pushing all the arguments. Scratch registers, no other
+  // register is unused. Use 2 scratch registers so we don't change the
+  // alignment of rsp here.
+  // TODO(zhin): can we simply and(rsp, -16), then we don't need to add rax?
+  __ pushq(rax);
+  __ pushq(rbx);
+  Label count_floats_to_push;
+  Label alignment_done;
+  Label align_frame;
+  Label check_rsp;
+
+  __ movq(rax, Immediate(0));
+  __ movq(rbx, Immediate(0));
+  // Figure out how many ints will be pushed.
+  __ cmpq(start_int_section, current_int_param_slot);
+  __ j(less_equal, &count_floats_to_push);
+
+  __ movq(rbx, start_int_section);
+  __ subq(rbx, current_int_param_slot);
+
+  // Figure out how many floats will be pushed.
+  __ bind(&count_floats_to_push);
+  __ cmpq(start_float_section, current_float_param_slot);
+  __ j(less_equal, &check_rsp);
+
+  __ movq(rax, start_float_section);
+  __ subq(rax, current_float_param_slot);
+
+  __ bind(&check_rsp);
+  // rbx = total number of bytes (int and float) that will be pushed.
+  __ addq(rbx, rax);
+  // rax = what rsp will be after pushing all the values.
+  // We need to account because we don't (yet) have a guarantee that the caller
+  // of this wrapper would have aligned the frame. So rsp could be 0x8 or 0x0.
+  __ movq(rax, rsp);
+  __ subq(rax, rbx);
+  /* __ movq(rax, rbx); */
+
+  // If rsp is not aligned after pushing all the values, align it.
+  __ andq(rax, Immediate(8));
+  __ j(not_zero, &align_frame);
+
+  __ popq(rbx);
+  __ popq(rax);
+  __ jmp(&alignment_done);
+
+  __ bind(&align_frame);
+  // Restore scratch registers before pushing our alignment.
+  __ popq(rbx);
+  __ popq(rax);
+  __ pushq(Immediate(0));
+  __ bind(&alignment_done);
+
   // -------------------------------------------
   // Final stack parameters loop.
   // -------------------------------------------
@@ -3257,11 +3655,25 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ jmp(&loop_through_valuetypes);
 
   __ bind(&params_done);
+
+  // After all the params are pushed, we should have an aligned sp.
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   // Restore function_data after we are done with parameter placement.
   function_data = rdi;
   __ movq(function_data, MemOperand(rbp, kFunctionDataOffset));
 
   __ bind(&prepare_for_wasm_call);
+
+  // If there were parameters to push, we would have aligned the stack (by
+  // pushing a padding before any parameters are pushed), so this will be a
+  // no-op. If there are no parameters, we jumped here, and the stack could be
+  // misaligned (since the caller may not have aligned the stack), so we align
+  // it. TOOD(zhin): we jumped here if we have no params, align stack pointer?
+  __ andq(rsp, Immediate(-16));
+
   // -------------------------------------------
   // Prepare for the Wasm call.
   // -------------------------------------------
@@ -3290,6 +3702,9 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // -------------------------------------------
   // Call the Wasm function.
   // -------------------------------------------
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
   __ call(function_entry);
   function_entry = no_reg;
 
@@ -3351,7 +3766,9 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // Add one to also pop the receiver. The receiver is passed to a JSFunction
   // over the stack but is neither included in the number of parameters passed
   // to this function nor in the number of parameters expected in this function.
-  __ addq(caller_frame_slots_count, Immediate(1));
+  // Account for padding slots as well, by making sure number of slots is even.
+  __ addq(caller_frame_slots_count, Immediate(2));
+  __ andq(caller_frame_slots_count, Immediate(-2));
   __ shlq(caller_frame_slots_count, Immediate(kSystemPointerSizeLog2));
   __ addq(rsp, caller_frame_slots_count);
   __ pushq(return_addr);
@@ -3587,6 +4004,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   const Register kCCallArg1 = rsi;
   const Register kCCallArg2 = rdx;
   const Register kCCallArg3 = rcx;
+  // TODO(zhin): align to 16 bytes
   const int kArgExtraStackSpace = 0;
   const int kMaxRegisterResultSize = 2;
 #endif  // V8_TARGET_OS_WIN
@@ -3635,7 +4053,9 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ movq(kCCallArg2, r15);  // argv.
     __ Move(kCCallArg3, ExternalReference::isolate_address(masm->isolate()));
   }
+  __ CheckStackAlignment();
   __ call(rbx);
+  __ CheckStackAlignment();
 
   if (result_size > kMaxRegisterResultSize) {
     // Read result values stored on stack. Result is stored
@@ -3669,6 +4089,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // Exit the JavaScript to C++ exit frame.
   __ LeaveExitFrame(save_doubles == SaveFPRegsMode::kSave,
                     argv_mode == ArgvMode::kStack);
+  // drop argumnts
   __ ret(0);
 
   // Handling of exception.
@@ -3861,6 +4282,7 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ bind(&end_profiler_check);
 
   // Call the api function!
+  __ CheckStackAlignment();
   __ call(rax);
 
   // Load the value from ReturnValue
@@ -3926,11 +4348,15 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
 
   if (stack_space_operand == nullptr) {
     DCHECK_NE(stack_space, 0);
-    __ ret(stack_space * kSystemPointerSize);
+    // Account for any padding.
+    __ ret(RoundUp(stack_space, 2) * kSystemPointerSize);
   } else {
     DCHECK_EQ(stack_space, 0);
     __ PopReturnAddressTo(rcx);
     __ addq(rsp, rbx);
+    // Account for any padding.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
     __ jmp(rcx);
   }
 
@@ -4006,6 +4432,11 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   //   rsp[6 * kSystemPointerSize]: undefined (kNewTarget)
 
   __ PopReturnAddressTo(rax);
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
   __ Push(kScratchRegister);
   __ Push(call_data);
@@ -4013,6 +4444,11 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   __ Push(kScratchRegister);
   __ PushAddress(ExternalReference::isolate_address(masm->isolate()));
   __ Push(holder);
+
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
+
   __ PushReturnAddressFrom(rax);
 
   // Keep a pointer to kHolder (= implicit_args) in a scratch register.
@@ -4042,6 +4478,7 @@ void Builtins::Generate_CallApiCallback(MacroAssembler* masm) {
   __ leaq(kScratchRegister,
           Operand(argc, times_system_pointer_size,
                   (FCA::kArgsLength + 1 /* receiver */) * kSystemPointerSize));
+  // TODO padding
   __ movq(StackSpaceOperand(3), kScratchRegister);
 
   Register arguments_arg = arg_reg_1;
@@ -4109,8 +4546,20 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
                             decompr_scratch1);
   __ PushReturnAddressFrom(scratch);
 
+  // receiver
+  // data
+  // return value
+  // return value default
+  // isolate
+  // holder
+  // should throw on error
+  // name
+  // return address         <- sp (unaligned)
+
   // v8::PropertyCallbackInfo::args_ array and name handle.
   const int kStackUnwindSpace = PropertyCallbackArguments::kArgsLength + 1;
+  static_assert(kStackUnwindSpace % 2 == 0,
+                "slots must be a multiple of 2 for stack pointer alignment");
 
   // Allocate v8::PropertyCallbackInfo in non-GCed stack space.
   const int kArgStackSpace = 1;
@@ -4118,6 +4567,10 @@ void Builtins::Generate_CallApiGetter(MacroAssembler* masm) {
   // Load address of v8::PropertyAccessorInfo::args_ array.
   __ leaq(scratch, Operand(rsp, 2 * kSystemPointerSize));
 
+  // rbp
+  // 0x6 (marker)
+  // 0x0 (reserved for entry sp)
+  // 0x0    <- extra stack space for v8::PropertyCallbackInfo
   __ EnterApiExitFrame(kArgStackSpace);
 
   // Create v8::PropertyCallbackInfo object on the stack and initialize
@@ -4234,6 +4687,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   {
     AllowExternalCallThatCantCauseGC scope(masm);
+    __ CheckStackAlignment();
     __ CallCFunction(ExternalReference::new_deoptimizer_function(), 6);
   }
   // Preserve deoptimizer object in register rax and get the input
@@ -4262,6 +4716,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   // Remove the return address from the stack.
   __ addq(rsp, Immediate(kPCOnStackSize));
+  __ CheckStackAlignment();
 
   // Compute a pointer to the unwinding limit in register rcx; that is
   // the first stack slot not part of the input frame.
@@ -4282,6 +4737,10 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   __ cmpq(rcx, rsp);
   __ j(not_equal, &pop_loop);
 
+  // Might have to drop a padding.
+  __ addq(rsp, Immediate(kSystemPointerSize));
+  __ andq(rsp, Immediate(-16));
+
   // Compute the output frame in the deoptimizer.
   __ pushq(rax);
   __ PrepareCallCFunction(2);
@@ -4294,6 +4753,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   __ popq(rax);
 
   __ movq(rsp, Operand(rax, Deoptimizer::caller_frame_top_offset()));
+  /* __ CheckStackAlignment(); */
 
   // Replace the current (input) frame with the output frames.
   Label outer_push_loop, inner_push_loop, outer_loop_header, inner_loop_header;

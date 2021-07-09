@@ -425,6 +425,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   }
   const CFunctionInfo* GetCFunctionInfo() const { return c_function_info_; }
 
+  void Print() const;
+
  private:
   friend class Linkage;
 

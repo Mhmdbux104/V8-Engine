@@ -812,6 +812,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
   }
   bool adjust_stack =
       GetSlotAboveSPBeforeTailCall(instr, &first_unused_stack_slot);
+  /* DCHECK_EQ(first_unused_stack_slot % 2, 0); */
   if (adjust_stack) AssembleTailCallBeforeGap(instr, first_unused_stack_slot);
   AssembleGaps(instr);
   if (adjust_stack) AssembleTailCallAfterGap(instr, first_unused_stack_slot);

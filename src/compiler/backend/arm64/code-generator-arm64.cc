@@ -3104,6 +3104,8 @@ void CodeGenerator::AssembleConstructFrame() {
   if (frame_access_state()->has_frame()) {
     // Link the frame
     if (call_descriptor->IsJSFunctionCall()) {
+      static_assert(InterpreterFrameConstants::kFixedFrameSize == 56,
+                    "hi");  // 7
       STATIC_ASSERT(InterpreterFrameConstants::kFixedFrameSize % 16 == 8);
       DCHECK_EQ(required_slots % 2, 1);
       __ Prologue();

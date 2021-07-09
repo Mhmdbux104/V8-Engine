@@ -203,7 +203,7 @@ void LiftoffAssembler::PrepareTailCall(int num_callee_stack_params,
 }
 
 void LiftoffAssembler::AlignFrameSize() {
-  max_used_spill_offset_ = RoundUp(max_used_spill_offset_, kSystemPointerSize);
+  max_used_spill_offset_ = RoundUp(max_used_spill_offset_, kSimd128Size);
 }
 
 void LiftoffAssembler::PatchPrepareStackFrame(int offset) {

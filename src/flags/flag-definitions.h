@@ -1319,7 +1319,7 @@ DEFINE_BOOL(debug_code, DEBUG_BOOL,
 DEFINE_BOOL_READONLY(debug_code, false, "")
 #endif
 #ifdef V8_CODE_COMMENTS
-DEFINE_BOOL(code_comments, false,
+DEFINE_BOOL(code_comments, true,
             "emit comments in code disassembly; for more readable source "
             "positions you should add --no-concurrent_recompilation")
 #else

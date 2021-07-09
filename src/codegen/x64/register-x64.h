@@ -7,6 +7,7 @@
 
 #include "src/codegen/register.h"
 #include "src/codegen/reglist.h"
+#include "src/common/globals.h"
 
 namespace v8 {
 namespace internal {
@@ -157,8 +158,12 @@ constexpr Register arg_reg_4 = rcx;
 
 // Returns the number of padding slots needed for stack pointer alignment.
 constexpr int ArgumentPaddingSlots(int argument_count) {
+  // Stack frames are aligned to 16 bytes.
+  constexpr int kStackFrameAlignment = 16;
+  constexpr int alignment_mask = kStackFrameAlignment / kSystemPointerSize - 1;
+  return argument_count & alignment_mask;
   // No argument padding required.
-  return 0;
+  /* return 0; */
 }
 
 constexpr bool kSimpleFPAliasing = true;

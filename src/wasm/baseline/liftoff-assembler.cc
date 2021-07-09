@@ -931,6 +931,8 @@ void LiftoffAssembler::PrepareBuiltinCall(
   SpillAllRegisters();
   int param_slots = static_cast<int>(call_descriptor->ParameterSlotCount());
   if (param_slots > 0) {
+    constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+    param_slots = RoundUp(param_slots, kAlignmentInSlots);
     stack_slots.Construct(param_slots);
   }
   // Execute the stack transfers before filling the instance register.
@@ -1003,6 +1005,8 @@ void LiftoffAssembler::PrepareCall(const ValueKindSig* sig,
   }
 
   if (param_slots > 0) {
+    constexpr int kAlignmentInSlots = kSimd128Size / kSystemPointerSize;
+    param_slots = RoundUp(param_slots, kAlignmentInSlots);
     stack_slots.Construct(param_slots);
   }
   // Execute the stack transfers before filling the instance register.

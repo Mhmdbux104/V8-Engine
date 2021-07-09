@@ -250,6 +250,7 @@ class FrameAccessState : public ZoneObject {
   void SetFrameAccessToSP() { access_frame_with_fp_ = false; }
 
   int GetSPToFPSlotCount() const {
+    // is fixedslotocuntabovefp still correct when has_frame is not true?
     int frame_slot_count =
         (has_frame() ? frame()->GetTotalFrameSlotCount() : kElidedFrameSlots) -
         StandardFrameConstants::kFixedSlotCountAboveFp;

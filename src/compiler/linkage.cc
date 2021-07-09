@@ -10,6 +10,7 @@
 #include "src/compiler/frame.h"
 #include "src/compiler/osr.h"
 #include "src/compiler/pipeline.h"
+#include "src/utils/ostreams.h"
 
 namespace v8 {
 namespace internal {
@@ -68,6 +69,8 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor& d) {
             << "s" << d.ParameterSlotCount() << "i" << d.InputCount() << "f"
             << d.FrameStateCount();
 }
+
+void CallDescriptor::Print() const { StdoutStream{} << *this << std::endl; }
 
 MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
   size_t param_count = ParameterCount();

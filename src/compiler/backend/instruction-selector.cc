@@ -3022,6 +3022,9 @@ void InstructionSelector::VisitTailCall(Node* node) {
   auto callee = CallDescriptorOf(node->op());
   DCHECK(caller->CanTailCall(callee));
   const int stack_param_delta = callee->GetStackParameterDelta(caller);
+#if V8_TARGET_ARCH_X64
+  DCHECK_EQ(0, stack_param_delta % 2);
+#endif
   CallBuffer buffer(zone(), callee, nullptr);
 
   // Compute InstructionOperands for inputs and outputs.

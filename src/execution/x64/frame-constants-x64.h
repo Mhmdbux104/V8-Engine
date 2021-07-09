@@ -36,10 +36,10 @@ class EntryFrameConstants : public AllStatic {
 #else
   // This is the offset to where JSEntry pushes the current value of
   // Isolate::c_entry_fp onto the stack.
-  // On x64, there are 5 pushq() and 3 Push() calls between setting up rbp and
+  // On x64, there are 6 pushq() and 3 Push() calls between setting up rbp and
   // pushing the c_entry_fp.
   static constexpr int kCallerFPOffset =
-      -3 * kSystemPointerSize + -5 * kSystemPointerSize;
+      -3 * kSystemPointerSize + -6 * kSystemPointerSize;
 #endif
 };
 
@@ -49,9 +49,11 @@ class WasmCompileLazyFrameConstants : public TypedFrameConstants {
   static constexpr int kNumberOfSavedFpParamRegs = 6;
 
   // FP-relative.
-  static constexpr int kWasmInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+  // TODO padding
+  // not sure if +1 is correct below?
+  static constexpr int kWasmInstanceOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(1);
   static constexpr int kFixedFrameSizeFromFp =
-      TypedFrameConstants::kFixedFrameSizeFromFp +
+      TypedFrameConstants::kFixedFrameSizeFromFp + 1 +  // Padding.
       kNumberOfSavedGpParamRegs * kSystemPointerSize +
       kNumberOfSavedFpParamRegs * kSimd128Size;
 };
