@@ -63,6 +63,30 @@
       },
       "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22269155_0178377c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T13:18:52Z",
+      "side": 1,
+      "message": "Sorry, misread our code: We also get it right :) Will add the CheckMemoryInaccessible() and prolong the lifetime of the discarded counter since we do not access that memory anymore.",
+      "parentUuid": "79129aab_2fdcd1e8",
+      "range": {
+        "startLine": 640,
+        "startChar": 21,
+        "endLine": 640,
+        "endChar": 28
+      },
+      "revId": "b9d29197812dcdc3ea08284905731e24282efd08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
