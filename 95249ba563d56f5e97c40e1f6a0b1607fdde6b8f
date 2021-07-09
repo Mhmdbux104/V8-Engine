@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf51a29f_0c92c7ac",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-09T13:54:24Z",
+      "side": 0,
+      "message": "I think this vector is currently left unpopulated.\nShould it be removed?",
+      "range": {
+        "startLine": 133,
+        "startChar": 34,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "95249ba563d56f5e97c40e1f6a0b1607fdde6b8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
