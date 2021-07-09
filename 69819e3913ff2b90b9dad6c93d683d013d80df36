@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "3ea565d2_17bd3a63",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "PTAL",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "2647baf3_9fe76ee1",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "I did a first quick pass at the CL.\nGiven what we discussed offline, do we need to add some builtins/CSA code specific to Contexts to make this safe?",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "26423e5e_8ee1026d",
         "filename": "/PATCHSET_LEVEL",
@@ -48,10 +49,10 @@
       "side": 1,
       "message": "We allocate and initialize contexts in generated code as well. Some of these",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "96f49f02_cd4dfb71",
         "filename": "/PATCHSET_LEVEL",
@@ -66,10 +67,27 @@
       "message": "OOps, this was an incomplete sentence I wrote before the meeting today. As discussed, there\u0027s the issue with generated code writing into contexts.",
       "parentUuid": "26423e5e_8ee1026d",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": false
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afbcb68e_bb9ae884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-09T13:44:22Z",
+      "side": 1,
+      "message": "FYI I think this CL can be abandoned",
+      "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "5c3ecb22_577f0225",
         "filename": "src/compiler/heap-refs.h",
@@ -89,10 +107,10 @@
         "endChar": 23
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a85d3901_0be3e9b7",
         "filename": "src/compiler/js-heap-broker.cc",
@@ -112,10 +130,10 @@
         "endChar": 63
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "a6e5af7b_7cacfea6",
         "filename": "src/compiler/js-heap-broker.cc",
@@ -135,10 +153,10 @@
         "endChar": 79
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "9713f349_0b896e38",
         "filename": "src/objects/contexts.h",
@@ -158,10 +176,10 @@
         "endChar": 39
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "5526eb41_a75e5e59",
         "filename": "src/objects/contexts.h",
@@ -175,10 +193,10 @@
       "side": 1,
       "message": "Please keep NATIVE_CONTEXT_FIELDS as the union of all, it\u0027s confusing to have it not include NATIVE_CONTEXT_IMMUTABLE_FIELDS. You can introduce a NATIVE_CONTEXT_MUTABLE_FIELDS and also a TODO saying that there are still immutable fields listed as mutable. I suspect that most are actually immutable.",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "0889706c_e0982396",
         "filename": "src/objects/contexts.h",
@@ -198,10 +216,10 @@
         "endChar": 8
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "88a05603_67191de3",
         "filename": "src/objects/contexts.h",
@@ -215,10 +233,10 @@
       "side": 1,
       "message": "The formatting is weird.",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7d2ecc48_deda3965",
         "filename": "src/objects/contexts.h",
@@ -232,10 +250,10 @@
       "side": 1,
       "message": "I like it!",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "130ec8f5_22713e13",
         "filename": "src/objects/contexts.h",
@@ -249,10 +267,10 @@
       "side": 1,
       "message": "I have a feeling this is the kind of TODO that stays in the code forever. Please either do it now or remove the TODO.",
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "3a0d0816_d0b53a2a",
         "filename": "src/objects/contexts.h",
@@ -272,10 +290,10 @@
         "endChar": 4
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "e4b1bbbe_8e932461",
         "filename": "src/objects/objects.cc",
@@ -295,8 +313,7 @@
         "endChar": 53
       },
       "revId": "69819e3913ff2b90b9dad6c93d683d013d80df36",
-      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
-      "unresolved": true
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
