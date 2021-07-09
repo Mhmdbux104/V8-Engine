@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09f23edd_265f5036",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-09T20:20:49Z",
+      "side": 1,
+      "message": "Sure, to me any option is fine (didn\u0027t mean to block the CL).\n\n(I think you already have this in mind, but just in case):\nTo avoid repetitive virtual calls the same approach with reversing the loop could be done (by passing unfinalized_free_list to the call):\n\n```\nstruct DiscardingFreeHandler: FreeHandlerBase {\n  virtual void FreeFreeList(UnfinalizedFreeList\u0026 unfinalized_free_list) {\n    for (auto entry : page_state-\u003eunfinalized_free_list) {\n      ...\n    }\n  }\n};\n```",
+      "parentUuid": "9f233f2a_5bd8c686",
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43471b9b_fc407f00",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 11
