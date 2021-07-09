@@ -28,6 +28,7 @@ export class Processor extends LogReader {
   _lastTimestamp = 0;
   _lastCodeLogEntry;
   _chunkRemainder = '';
+  _functions = [];
   MAJOR_VERSION = 7;
   MINOR_VERSION = 6;
   constructor() {
@@ -148,6 +149,10 @@ export class Processor extends LogReader {
         parsers: [parseString, parseVarArgs],
         processor: this.processApiEvent
       },
+      'f-start':
+          {parsers: [parseInt, parseInt], processor: this.processFunctionStart},
+      'f-end':
+          {parsers: [parseInt, parseInt], processor: this.processFunctionEnd},
     };
   }
 
@@ -215,6 +220,7 @@ export class Processor extends LogReader {
         }
       }
     });
+    this.cleanupFunctionStack();
   }
 
   processV8Version(majorVersion, minorVersion) {
@@ -503,6 +509,59 @@ export class Processor extends LogReader {
       }
     }
     console.error('Couldn\'t find matching timer event start', {type, time});
+  }
+
+  processFunctionStart(instructionStart, startTime) {
+    this._lastTimestamp = startTime;
+    let profileEntry = this._profile.findEntry(instructionStart);
+    profileEntry.logEntry.startExecution(startTime);
+    this._functions.push(profileEntry);
+  }
+
+  processFunctionEnd(instructionStart, endTime) {
+    this._lastTimestamp = endTime;
+    let profileEntry = this._profile.findEntry(instructionStart);
+    let found = false;
+    for (let i = this._functions.length - 1; i >= 0; --i) {
+      if (this._functions[i] === profileEntry) {
+        found = true;
+        break;
+      }
+    }
+
+    if (!found) {
+      throw new Error('Function end without function start');
+    }
+
+    // If a child function has thrown, the function which now ended won't be at
+    // the top of the stack. In that case, end the execution of all functions
+    // up until the function which now ended. This makes duration counting
+    // slightly inaccurate for functions which throw or let the exception pass
+    // through.
+    while (true) {
+      let profileEntryFromStack = this._functions.pop();
+      profileEntryFromStack.logEntry.endExecution(endTime);
+      if (this._functions.length > 0) {
+        this._functions[this._functions.length - 1].logEntry.addChildDuration(
+            profileEntryFromStack.logEntry.lastDuration);
+      }
+      if (profileEntryFromStack == profileEntry) {
+        break;
+      }
+    }
+  }
+
+  cleanupFunctionStack() {
+    // Functions on the stack might have child functions which have already
+    // ended and whose execution times have been recorded in the child duration
+    // sum. Thus, we cannot simply discard executions which are currently on the
+    // stack. Instead, we use this._lastFunctionTime as the end time for all
+    // functions current on the stack.
+    while (this._functions.length > 0) {
+      let profileEntryFromStack = this._functions.pop();
+      profileEntryFromStack.logEntry.endUnfinishedExecutions(
+          this._lastTimestamp);
+    }
   }
 
   get icTimeline() {
