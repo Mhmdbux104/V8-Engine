@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67144ea6_ddae8265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a6d7afa3_ba0fcefc",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732082f7_fe96ac6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Cool, thanks!",
+      "parentUuid": "1b9c4497_9442121b",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a9bd16d_f666322b",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-07-09T11:46:56Z",
       "side": 1,
       "message": "fwiw, Chrome may not do that for performance reasons :/, see [1].\n\nI suspect that a similar issue would apply here.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:gin/v8_platform.cc;l\u003d268?q\u003dv8_platform.cc\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 65
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf447871_529358b6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Right, ok. I guess either Chrome will do it when implementing the new API (if we introduce it), e.g. by doing it the same way it is currently implemented in base/platform (i.e. just mmap(MAP_FIXED, PROT_NONE) or VirtualFree) or we just drop that requirement and do a SetPermissions ourselves if we deem it important enough",
+      "parentUuid": "1a9bd16d_f666322b",
       "range": {
         "startLine": 439,
         "startChar": 56,
@@ -94,6 +154,48 @@
       "writtenOn": "2021-07-09T11:49:16Z",
       "side": 1,
       "message": "Sounds like an alias for SetPermissions(address, size, kNoAccess) call. Doesn\u0027t it?",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b43cec8_661c1805",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "The issue is that, from what I can tell, none of the other APIs guarantee that the page content will be zero on next access. `SetPermissions(address, size, kNoAccess)` doesn\u0027t seem to guarantee that, even though it would do the right thing on Windows, and probably on Linux, but not on Apple platforms (See e.g. https://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/page_allocator.h;drc\u003d0ec17e4452120719f6bf5f86f50c781123ee8f5d;bpv\u003d1;bpt\u003d1;l\u003d161 and https://source.chromium.org/chromium/chromium/src/+/main:base/allocator/partition_allocator/page_allocator_internals_posix.h;l\u003d329;drc\u003d0ec17e4452120719f6bf5f86f50c781123ee8f5d;bpv\u003d1;bpt\u003d1). `DiscardSystemPages` seems to be mostly advisory and doesn\u0027t guarantee zero initialization either, even though it again probably works correctly on Windows and Linux (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/platform/platform-posix.cc;l\u003d466;drc\u003d0ec17e4452120719f6bf5f86f50c781123ee8f5d;bpv\u003d1;bpt\u003d1). So I guess the question is which one is worse: introducing a new API (currently the case) or changing the contract of an existing API.",
+      "parentUuid": "7af241c9_633e654a",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db389cc_8c966baf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Yes, precisely (and maybe it also guarantees PROT_NONE for the region afterwards, although that is not really important since we could just do a SetPermission ourselves)",
+      "parentUuid": "13471eed_3d1b8835",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 445,
+        "endChar": 9
+      },
       "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +269,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d00352_a2d494a6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc69496e_6ee2df27",
+      "range": {
+        "startLine": 524,
+        "startChar": 35,
+        "endLine": 524,
+        "endChar": 54
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c54c71a_ef7d7ca6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Yes, essentially. (I think) the issue is that PartitionAlloc creates its ArrayBuffer partition/pool very early during initialization, but with this cage, that partition needs to be inside the cage. So the way I currently imaging things will work is\n\n1. PartitionAlloc initializes itself, reserving the V8 cage and placing its ArrayBuffer partition inside of that\n2. later on, gin initializes V8 and constructs an instance of the VirtualMemoryCage class (as well as the PageAllocators) from some API exposed by PartitionAlloc\n\nThis is roughly how my ArrayBufferCaging prototypes worked (https://chromium-review.googlesource.com/c/chromium/src/+/2928518 and https://chromium-review.googlesource.com/c/v8/v8/+/2928180)\n\nThe other way around might also work, but only if no ArrayBuffers are allocated before V8 is initialized, and it will probably require more significant changes to PartitionAlloc. In any case, I think PartitionAlloc will need to be aware to some degree of V8 internals (i.e., the cage size and its rough layout)...",
+      "parentUuid": "75610506_f2ab42f4",
+      "range": {
+        "startLine": 523,
+        "startChar": 45,
+        "endLine": 524,
+        "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d29526_6752ff57",
@@ -180,6 +330,30 @@
       "writtenOn": "2021-07-09T11:49:16Z",
       "side": 1,
       "message": "Just an idea.\nI wonder if it gives us anything if we \"expose\" the guard regions existence in the API? Can we just expose the required/recommended guard region size via respective non-constant method and \"ask\" embedder to reserve those around the usable cage?",
+      "range": {
+        "startLine": 542,
+        "startChar": 5,
+        "endLine": 542,
+        "endChar": 10
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd89347_cd7f898d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Right, I think currently, a V8 embedder would just use `VirtualMemoryCage::kOptimalSize` to reserve the memory, then construct the cage instance from that and maybe query `DataCageBase()` and `DataCageSize()` to create the page- and ArrayBuffer allocators without worrying about other internals of the cage. So for that we don\u0027t need to expose the guard regions (they are just public now because they are needed for other public constants...).\nHowever, probably PartitionAlloc will need to be aware of the layout of the cage (see discussion in other comments, but basically, it\u0027ll probably need to create it\u0027s ArrayBuffer partition inside the DataCage part before V8 is initialized), and so maybe we should just expose the entire layout to the embedder?",
+      "parentUuid": "40d29526_6752ff57",
       "range": {
         "startLine": 542,
         "startChar": 5,
@@ -215,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfecee2d_0a2113c6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Ack\n\nI guess this is part of the overall TODO of \"figure out how to properly name these things\". I\u0027m fine with doing s/PointerCage/HeapCage/.",
+      "parentUuid": "83c41211_c0cfde38",
+      "range": {
+        "startLine": 590,
+        "startChar": 26,
+        "endLine": 590,
+        "endChar": 42
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9c3a448_74261bdf",
         "filename": "include/v8-platform.h",
         "patchSetId": 7
@@ -226,6 +424,30 @@
       "writtenOn": "2021-07-09T11:46:56Z",
       "side": 1,
       "message": "Could we expect that `GetPageAllocator()` returns the cage-based allocator in case a VirtualMemoryCage has been passed to v8?",
+      "range": {
+        "startLine": 651,
+        "startChar": 25,
+        "endLine": 651,
+        "endChar": 49
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591dec90_254ee830",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Unfortunately, I think we can\u0027t, and we\u0027ll continue to need two page allocators: one that always allocates inside the cage and one that always allocates outside the cage. For example, there is the Code region and maybe other sensitive memory areas that V8 creates which must not be corrupted by an attacker (which they easily could if they were inside the cage).\nI guess we\u0027ll need to make it clear that the other allocator must *not* allocate pages inside the cage though, good point. Or maybe we should even rename the other PageAllocator if the virtual memory cage is enabled, to something like \"GetUncagedPageAllocator()\".",
+      "parentUuid": "a9c3a448_74261bdf",
       "range": {
         "startLine": 651,
         "startChar": 25,
@@ -261,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c794916a_52c33f20",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5429,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "No, it doesn\u0027t need to have the name \"Cage\" in it. I just couldn\u0027t think of a better name (as usual) that concisely expresses that this allocator will allocate its backing memory using the provided page allocator. I\u0027m fine with calling it \"ManagedAllocator\", but I think I\u0027d still have the client explicitly pass a page allocator instance to it, since there\u0027ll be at least two different ones when the virtual memory cage is enabled. I\u0027m also fine with keeping it \"CagedAllocator\" but having it automatically use the PlatformDataCagePageAllocator instead of requiring the client to pass it one.",
+      "parentUuid": "b16defba_03d2a703",
+      "range": {
+        "startLine": 5429,
+        "startChar": 22,
+        "endLine": 5429,
+        "endChar": 39
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0453630_bfa7f639",
         "filename": "src/api/api.cc",
         "patchSetId": 7
@@ -272,6 +518,30 @@
       "writtenOn": "2021-07-08T16:05:03Z",
       "side": 1,
       "message": "Maybe write this the other way around?\n    \"Implement uninitialized memory allocation by allocating zeroed memory\"\nmakes more sense than\n   \"Implement zeroed memory allocation by allocating uninitialized memory\"",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 395,
+        "endChar": 0
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc76f63c_82df53fc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0453630_bfa7f639",
       "range": {
         "startLine": 385,
         "startChar": 0,
@@ -301,6 +571,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cc768d26_6f2533df",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a8b3512_c675c1a1",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "adabad07_e5ba6a39",
         "filename": "src/base/platform/platform-posix.cc",
         "patchSetId": 7
@@ -312,6 +600,30 @@
       "writtenOn": "2021-07-08T17:09:50Z",
       "side": 1,
       "message": "Non-actionable comment, just for the record:\n\nOn Linux, the differences between the MAP_FIXED approach vs just having a big RW region with MADV_DONTNEED are, as far as I know:\n\n - obviously with a big RW region, accesses to unused addresses\n   won\u0027t fault\n - with MADV_DONTNEED, reallocation doesn\u0027t require mmap or mprotect\n   (so the kernel doesn\u0027t have to scan through the page tables)\n - clobbering the region with MAP_FIXED will delete page tables,\n   MADV_DONTNEED will leave the page tables intact\n - MADV_DONTNEED only takes the mmap semaphore in read mode and\n   uses locks at the page table level (2 MiB granularity), so it\n   can run in parallel with page faults; MAP_FIXED holds the\n   mmap semaphore in write mode while unmapping, so parallel page\n   faults in the same process will block until the mmap operation\n   is complete\n - currently page fault handling first tries to find the VMA in\n   the per-thread \"vmacache\" (which is a 1-way 4-set cache), then\n   falls back to a binary tree walk on failure.\n   so if you alternatingly have page faults in two separate VMAs,\n   there\u0027s a 25% chance that each fault will miss in the vmacache\n   and do a binary tree walk; but if they\u0027re the same VMA, they\u0027ll\n   all hit\n - for RLIMIT_DATA purposes a huge RW VMA would be accounted as\n   memory usage (and Chrome limits RLIMIT_DATA for renderers to 8\n   or 16 GiB)",
+      "range": {
+        "startLine": 494,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 52
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "116ab9dd_d2fa8d06",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-09T12:54:48Z",
+      "side": 1,
+      "message": "Great, thanks Jann!",
+      "parentUuid": "adabad07_e5ba6a39",
       "range": {
         "startLine": 494,
         "startChar": 0,
