@@ -700,6 +700,30 @@
       },
       "revId": "0b981280013acbd083c45fed47f513bc028a4738",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cf55461_bc5ad4ed",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-09T16:56:46Z",
+      "side": 1,
+      "message": "Ok! Let\u0027s do this in a separate CL.",
+      "parentUuid": "379bfd74_8262d902",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "0b981280013acbd083c45fed47f513bc028a4738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
