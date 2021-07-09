@@ -1,0 +1,188 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <iomanip>
+#include <sstream>
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-objects-inl.h"
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-duration-inl.h"
+#include "src/objects/js-temporal-instant-inl.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-month-day-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-plain-year-month-inl.h"
+#include "src/objects/js-temporal-time-zone-inl.h"
+#include "src/objects/js-temporal-zoned-date-time-inl.h"
+#include "src/objects/js-temporal.h"
+
+namespace v8 {
+namespace internal {
+
+// #sec-temporal-totemporaldate
+MaybeHandle<JSTemporalPlainDate> JSTemporal::ToTemporalDate(
+    Isolate* isolate, Handle<Object> item, Handle<JSReceiver> options) {
+  Handle<JSTemporalPlainDate> result;
+  if (item->IsJSObject()) {
+    // a. If item has an [[InitializedTemporalDate]] internal slot, then
+    if (item->IsJSTemporalPlainDate()) {
+      // i. Return item.
+      result = Handle<JSTemporalPlainDate>::cast(item);
+      return result;
+    }
+    // b. If item has an [[InitializedTemporalZonedDateTime]] internal slot,
+    // then
+    if (item->IsJSTemporalZonedDateTime()) {
+      TEMPORAL_UNIMPLEMENTED(JSTemporalPlainDate)
+    }
+    // c. If item has an [[InitializedTemporalDateTime]] internal slot, then
+    if (item->IsJSTemporalPlainDateTime()) {
+      // i. Return ! CreateTemporalDate(item.[[ISOYear]], item.[[ISOMonth]],
+      // item.[[ISODay]], item.[[Calendar]]).
+      Handle<JSTemporalPlainDateTime> date_time;
+      date_time = Handle<JSTemporalPlainDateTime>::cast(item);
+      Handle<JSTemporalCalendar> calendar = Handle<JSTemporalCalendar>::cast(
+          Handle<JSObject>(date_time->calendar(), isolate));
+      return CreateTemporalDate(isolate, date_time->iso_year(),
+                                date_time->iso_month(), date_time->iso_day(),
+                                calendar);
+    }
+    // TODO(ftang) Handle ojbect
+    TEMPORAL_UNIMPLEMENTED(JSTemporalPlainDate)
+  }
+  // 4. Perform ? ToTemporalOverflow(options).
+  // 5. Let string be ? ToString(item).
+  Handle<String> string;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, string, Object::ToString(isolate, item),
+                             JSTemporalPlainDate);
+  // 6. Let result be ? ParseTemporalDateString(string).
+  Maybe<JSTemporal::DateRecord> maybe_result =
+      JSTemporal::ParseTemporalDateString(isolate, string);
+  MAYBE_RETURN(maybe_result, MaybeHandle<JSTemporalPlainDate>());
+  JSTemporal::DateRecord parsed = maybe_result.FromJust();
+
+  // 7. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
+  // result.[[Day]]) is true.
+  // 8. Let calendar be ? ToTemporalCalendarWithISODefault(result.[[Calendar]]).
+  Handle<JSTemporalCalendar> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ToTemporalCalendarWithISODefault(isolate, parsed.calendar),
+      JSTemporalPlainDate);
+  // 9. Return ? CreateTemporalDate(result.[[Year]], result.[[Month]],
+  // result.[[Day]], calendar).
+  return CreateTemporalDate(isolate, parsed.year, parsed.month, parsed.day,
+                            calendar);
+}
+
+// #sec-temporal-totemporaldatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporal::ToTemporalDateTime(
+    Isolate* isolate, Handle<Object> item,
+    Handle<JSReceiver> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainDateTime)}
+
+// #sec-temporal-totemporaltime
+MaybeHandle<JSTemporalPlainTime> JSTemporal::ToTemporalTime(
+    Isolate* isolate, Handle<Object> item,
+    Handle<JSReceiver> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainTime)}
+
+// #sec-temporal-totemporalmonthday
+MaybeHandle<JSTemporalPlainMonthDay> JSTemporal::ToTemporalMonthDay(
+    Isolate* isolate, Handle<Object> item,
+    Handle<JSReceiver> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainMonthDay)}
+
+// #sec-temporal-totemporalyearmonth
+MaybeHandle<JSTemporalPlainYearMonth> JSTemporal::ToTemporalYearMonth(
+    Isolate* isolate, Handle<Object> item, Handle<JSReceiver> options){
+    TEMPORAL_UNIMPLEMENTED(JSTemporalPlainYearMonth)}
+
+// #sec-temporal-totemporalzoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporal::ToTemporalZonedDateTime(
+    Isolate* isolate, Handle<Object> item,
+    Handle<JSReceiver> options){TEMPORAL_UNIMPLEMENTED(JSTemporalZonedDateTime)}
+
+// #sec-temporal-totemporalcalendar
+MaybeHandle<JSTemporalCalendar> JSTemporal::ToTemporalCalendar(
+    Isolate* isolate, Handle<Object> temporal_calendar_like) {
+  // 1.If Type(temporalCalendarLike) is Object, then
+  if (temporal_calendar_like->IsJSObject()) {
+    // a. If temporalCalendarLike has an [[InitializedTemporalDate]],
+    // [[InitializedTemporalDateTime]], [[InitializedTemporalMonthDay]],
+    // [[InitializedTemporalTime]], [[InitializedTemporalYearMonth]], or
+    // [[InitializedTemporalZonedDateTime]] internal slot, then i. Return
+    // temporalCalendarLike.[[Calendar]].
+
+#define EXTRACT_CALENDAR(T)                                             \
+  if (temporal_calendar_like->IsJSTemporal##T()) {                      \
+    Handle<JSTemporal##T> t =                                           \
+        Handle<JSTemporal##T>::cast(temporal_calendar_like);            \
+    Handle<JSObject> o = Handle<JSObject>(t->calendar(), isolate);      \
+    CHECK(o->IsJSTemporalCalendar());                                   \
+    Handle<JSTemporalCalendar> r = Handle<JSTemporalCalendar>::cast(o); \
+    return r;                                                           \
+  }
+
+    EXTRACT_CALENDAR(PlainDate)
+    EXTRACT_CALENDAR(PlainDateTime)
+    EXTRACT_CALENDAR(PlainMonthDay)
+    EXTRACT_CALENDAR(PlainTime)
+    EXTRACT_CALENDAR(PlainYearMonth)
+    EXTRACT_CALENDAR(ZonedDateTime)
+
+#undef EXTRACT_CALENDAR
+
+    // b. If ? HasProperty(temporalCalendarLike, "calendar") is false, return
+    // temporalCalendarLike. c. Set temporalCalendarLike to ?
+    // Get(temporalCalendarLike, "calendar"). d. If Type(temporalCalendarLike)
+    // is Object and ? HasProperty(temporalCalendarLike, "calendar") is false,
+    // return temporalCalendarLike.
+    TEMPORAL_UNIMPLEMENTED(JSTemporalCalendar)
+  }
+
+  // 2. Let identifier be ? ToString(temporalCalendarLike).
+  Handle<String> identifier;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, identifier,
+                             Object::ToString(isolate, temporal_calendar_like),
+                             JSTemporalCalendar);
+  // 3. If ! IsBuiltinCalendar(identifier) is false, then
+  if (!JSTemporalCalendar::IsBuiltinCalendar(isolate, identifier)) {
+    // a. Let identifier be ? ParseTemporalCalendarString(identifier).
+    TEMPORAL_UNIMPLEMENTED(JSTemporalCalendar)
+  }
+  // 4. Return ? CreateTemporalCalendar(identifier).
+  return CreateTemporalCalendar(isolate, identifier);
+}
+
+// #sec-temporal-totemporalcalendarwithisodefault
+MaybeHandle<JSTemporalCalendar> JSTemporal::ToTemporalCalendarWithISODefault(
+    Isolate* isolate, Handle<Object> temporal_calendar_like) {
+  // 1. If temporalCalendarLike is undefined, then
+  if (temporal_calendar_like->IsUndefined()) {
+    // a. Return ? GetISO8601Calendar().
+    return JSTemporalCalendar::GetISO8601Calendar(isolate);
+  }
+  // 2. Return ? ToTemporalCalendar(temporalCalendarLike).
+  return ToTemporalCalendar(isolate, temporal_calendar_like);
+}
+
+MaybeHandle<JSTemporalCalendar> JSTemporal::ToTemporalCalendarWithISODefault(
+    Isolate* isolate, const std::string& calendar) {
+  // TODO(ftang) create other kind of calendar based on calendar
+  return JSTemporalCalendar::GetISO8601Calendar(isolate);
+}
+
+MaybeHandle<JSTemporalInstant> JSTemporal::ToTemporalInstant(
+    Isolate* isolate, Handle<Object> item){TEMPORAL_UNIMPLEMENTED(
+    JSTemporalInstant)} MaybeHandle<JSTemporalDuration> JSTemporal::
+    ToTemporalDuration(Isolate* isolate,
+                       Handle<Object> item){TEMPORAL_UNIMPLEMENTED(
+        JSTemporalDuration)} MaybeHandle<JSTemporalTimeZone> JSTemporal::
+        ToTemporalTimeZone(Isolate* isolate, Handle<Object> item) {
+  TEMPORAL_UNIMPLEMENTED(JSTemporalTimeZone)
+}
+
+}  // namespace internal
+}  // namespace v8

@@ -1,0 +1,531 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include <iomanip>
+#include <sstream>
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-objects-inl.h"
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-duration-inl.h"
+#include "src/objects/js-temporal-instant-inl.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-month-day-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-plain-year-month-inl.h"
+#include "src/objects/js-temporal-time-zone-inl.h"
+#include "src/objects/js-temporal-zoned-date-time-inl.h"
+#include "src/objects/js-temporal.h"
+
+namespace v8 {
+namespace internal {
+
+namespace {
+// #sec-temporal-isodatetimewithinlimits
+bool ISODateTimeWithinLimits(int32_t year, int32_t month, int32_t day,
+                             int32_t hour, int32_t minute, int32_t second,
+                             int32_t millisecond, int32_t microsecond,
+                             int32_t nanosecond) {
+  /**
+   * Note: It is really overkill to decide within the limit by following the
+   * specified algorithm literally, which require the conversion to BigInt.
+   * Take a short cut and use pre-calculated year/month/day boundary instead.
+   *
+   * Math:
+   * (-8.64 x 10^21- 8.64 x 10^16,  8.64 x 10^21 + 8.64 x 10^16) ns
+   * = (-8.64 x 9999 x 10^16,  8.64 x 9999 x 10^16) ns
+   * = (-8.64 x 9999 x 10^10,  8.64 x 9999 x 10^10) millisecond
+   * = (-8.64 x 9999 x 10^7,  8.64 x 9999 x 10^7) second
+   * = (-86400 x 9999 x 10^3,  86400 x 9999 x 10^3) second
+   * = (-9999 x 10^3,  9999 x 10^3) days => Because 60*60*24 = 86400
+   * 9999000 days is about 27376 years, 4 months and 7 days.
+   * Therefore 9999000 days before Jan 1 1970 is around Auguest 23, -25407 and
+   * 9999000 days after Jan 1 1970 is around April 9, 29346.
+   */
+  if (year > -25407 && year < 29346) return true;
+  if (year < -25407 || year > 29346) return false;
+  if (year == -25407) {
+    if (month > 8) return true;
+    if (month < 8) return false;
+    return (day > 23);
+  } else {
+    DCHECK_EQ(year, 29346);
+    if (month > 4) return false;
+    if (month < 4) return true;
+    return (day > 23);
+  }
+  // 1. Assert: year, month, day, hour, minute, second, millisecond,
+  // microsecond, and nanosecond are integers.
+  // 2. Let ns be ! GetEpochFromISOParts(year, month, day, hour, minute,
+  // second, millisecond, microsecond, nanosecond).
+  // 3. If ns ≤ -8.64 × 10^21 - 8.64 × 10^16, then
+  // 4. If ns ≥ 8.64 × 10^21 + 8.64 × 10^16, then
+  // 5. Return true.
+}
+
+// #sec-temporal-isoyearmonthwithinlimits
+bool ISOYearMonthWithinLimits(int32_t year, int32_t month) {
+  // 1. Assert: year and month are integers.
+  // 2. If year < −271821 or year > 275760, then
+  return !((year < -271821 || year > 275760) ||
+           // a. Return false.
+           // 3. If year is −271821 and month < 4, then
+           (year == -271821 && month < 4) ||
+           // a. Return false.
+           // 4. If year is 275760 and month > 9, then
+           (year == 275760 && month > 9));
+  // a. Return false.
+  // 5. Return true.
+}
+}  // namespace
+
+#define ORDINARY_CREATE_FROM_CONSTRUCTOR(obj, target, new_target, T)       \
+  Handle<JSReceiver> new_target_receiver =                                 \
+      Handle<JSReceiver>::cast(new_target);                                \
+  Handle<Map> map;                                                         \
+  ASSIGN_RETURN_ON_EXCEPTION(                                              \
+      isolate, map,                                                        \
+      JSFunction::GetDerivedMap(isolate, target, new_target_receiver), T); \
+  Handle<T> object =                                                       \
+      Handle<T>::cast(isolate->factory()->NewFastOrSlowJSObjectFromMap(map));
+
+#define THROW_INVALID_RANGE(T)                                                \
+  THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue), \
+                  T);
+
+#define CONSTRUCTOR(name)                                                    \
+  Handle<JSFunction>(                                                        \
+      JSFunction::cast(                                                      \
+          isolate->context().native_context().temporal_##name##_function()), \
+      isolate)
+
+// #sec-temporal-createtemporalcalendar
+MaybeHandle<JSTemporalCalendar> JSTemporal::CreateTemporalCalendar(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<String> identifier) {
+  // 1. Assert: ! IsBuiltinCalendar(identifier) is true.
+  // 2. If newTarget is not provided, set newTarget to %Temporal.Calendar%.
+  // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.Calendar.prototype%", « [[InitializedTemporalCalendar]],
+  // [[Identifier]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalCalendar)
+
+  DisallowGarbageCollection no_gc;
+  // 4. Set object.[[Identifier]] to identifier.
+  // 5. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalCalendar> JSTemporal::CreateTemporalCalendar(
+    Isolate* isolate, Handle<String> identifier) {
+  return CreateTemporalCalendar(isolate, CONSTRUCTOR(calendar),
+                                CONSTRUCTOR(calendar), identifier);
+}
+
+// #sec-temporal-createtemporaldate
+MaybeHandle<JSTemporalPlainDate> JSTemporal::CreateTemporalDate(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t iso_year, int32_t iso_month, int32_t iso_day,
+    Handle<JSObject> calendar) {
+  // 1. Assert: isoYear is an integer.
+  // 2. Assert: isoMonth is an integer.
+  // 3. Assert: isoDay is an integer.
+  // 4. Assert: Type(calendar) is Object.
+  // 5. If ! IsValidISODate(isoYear, isoMonth, isoDay) is false, throw a
+  // RangeError exception.
+  if (!IsValidISODate(iso_year, iso_month, iso_day)) {
+    THROW_INVALID_RANGE(JSTemporalPlainDate);
+  }
+  // 6. If ! ISODateTimeWithinLimits(isoYear, isoMonth, isoDay, 12, 0, 0, 0, 0,
+  // 0) is false, throw a RangeError exception.
+  if (!ISODateTimeWithinLimits(iso_year, iso_month, iso_day, 12, 0, 0, 0, 0,
+                               0)) {
+    THROW_INVALID_RANGE(JSTemporalPlainDate);
+  }
+  // 7. If newTarget is not present, set it to %Temporal.PlainDate%.
+
+  // 8. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.PlainDate.prototype%", « [[InitializedTemporalDate]],
+  // [[ISOYear]], [[ISOMonth]], [[ISODay]], [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalPlainDate)
+  DisallowGarbageCollection no_gc;
+  // 9. Set object.[[ISOYear]] to isoYear.
+  object->set_iso_year(iso_year);
+  // 10. Set object.[[ISOMonth]] to isoMonth.
+  object->set_iso_month(iso_month);
+  // 11. Set object.[[ISODay]] to isoDay.
+  object->set_iso_day(iso_day);
+  // 12. Set object.[[Calendar]] to calendar.
+  object->set_calendar(*calendar);
+  // 13. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalPlainDate> JSTemporal::CreateTemporalDate(
+    Isolate* isolate, int32_t iso_year, int32_t iso_month, int32_t iso_day,
+    Handle<JSObject> calendar) {
+  return CreateTemporalDate(isolate, CONSTRUCTOR(plain_date),
+                            CONSTRUCTOR(plain_date), iso_year, iso_month,
+                            iso_day, calendar);
+}
+
+// #sec-temporal-createtemporaldatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporal::CreateTemporalDateTime(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t iso_year, int32_t iso_month, int32_t iso_day, int32_t hour,
+    int32_t minute, int32_t second, int32_t millisecond, int32_t microsecond,
+    int32_t nanosecond, Handle<JSObject> calendar) {
+  // 1. Assert: isoYear, isoMonth, isoDay, hour, minute, second, millisecond,
+  // microsecond, and nanosecond are integers.
+  // 2. Assert: Type(calendar) is Object.
+  // 3. If ! IsValidISODate(isoYear, isoMonth, isoDay) is false, throw a
+  // RangeError exception.
+  if (!IsValidISODate(iso_year, iso_month, iso_day)) {
+    THROW_INVALID_RANGE(JSTemporalPlainDateTime);
+  }
+  // 4. If ! IsValidTime(hour, minute, second, millisecond, microsecond,
+  // nanosecond) is false, throw a RangeError exception.
+  if (!IsValidTime(hour, minute, second, millisecond, microsecond,
+                   nanosecond)) {
+    THROW_INVALID_RANGE(JSTemporalPlainDateTime);
+  }
+  // 5. If ! ISODateTimeWithinLimits(isoYear, isoMonth, isoDay, hour, minute,
+  // second, millisecond, microsecond, nanosecond) is false, then
+  if (!ISODateTimeWithinLimits(iso_year, iso_month, iso_day, hour, minute,
+                               second, millisecond, microsecond, nanosecond)) {
+    // a. Throw a RangeError exception.
+    THROW_INVALID_RANGE(JSTemporalPlainDateTime);
+  }
+  // 6. If newTarget is not present, set it to %Temporal.PlainDateTime%.
+  // 7. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.PlainDateTime.prototype%", « [[InitializedTemporalDateTime]],
+  // [[ISOYear]], [[ISOMonth]], [[ISODay]], [[ISOHour]], [[ISOMinute]],
+  // [[ISOSecond]], [[ISOMillisecond]], [[ISOMicrosecond]], [[ISONanosecond]],
+  // [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalPlainDateTime)
+
+  DisallowGarbageCollection no_gc;
+  // 8. Set object.[[ISOYear]] to isoYear.
+  object->set_iso_year(iso_year);
+  // 9. Set object.[[ISOMonth]] to isoMonth.
+  object->set_iso_month(iso_month);
+  // 10. Set object.[[ISODay]] to isoDay.
+  object->set_iso_day(iso_day);
+  // 11. Set object.[[ISOHour]] to hour.
+  object->set_iso_hour(hour);
+  // 12. Set object.[[ISOMinute]] to minute.
+  object->set_iso_minute(minute);
+  // 13. Set object.[[ISOSecond]] to second.
+  object->set_iso_second(second);
+  // 14. Set object.[[ISOMillisecond]] to millisecond.
+  object->set_iso_millisecond(millisecond);
+  // 15. Set object.[[ISOMicrosecond]] to microsecond.
+  object->set_iso_microsecond(microsecond);
+  // 16. Set object.[[ISONanosecond]] to nanosecond.
+  object->set_iso_nanosecond(nanosecond);
+  // 17. Set object.[[Calendar]] to calendar.
+  object->set_calendar(*calendar);
+  // 18. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalPlainDateTime> JSTemporal::CreateTemporalDateTime(
+    Isolate* isolate, int32_t iso_year, int32_t iso_month, int32_t iso_day,
+    int32_t hour, int32_t minute, int32_t second, int32_t millisecond,
+    int32_t microsecond, int32_t nanosecond, Handle<JSObject> calendar) {
+  return CreateTemporalDateTime(isolate, CONSTRUCTOR(plain_date_time),
+                                CONSTRUCTOR(plain_date_time), iso_year,
+                                iso_month, iso_day, hour, minute, second,
+                                millisecond, microsecond, nanosecond, calendar);
+}
+
+// #sec-temporal-createtemporaltime
+MaybeHandle<JSTemporalPlainTime> JSTemporal::CreateTemporalTime(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t hour, int32_t minute, int32_t second, int32_t millisecond,
+    int32_t microsecond, int32_t nanosecond) {
+  // 2. If ! IsValidTime(hour, minute, second, millisecond, microsecond,
+  // nanosecond) is false, throw a RangeError exception.
+  if (!IsValidTime(hour, minute, second, millisecond, microsecond,
+                   nanosecond)) {
+    THROW_INVALID_RANGE(JSTemporalPlainTime);
+  }
+
+  // 4. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.PlainTime.prototype%", « [[InitializedTemporalTime]],
+  // [[ISOHour]], [[ISOMinute]], [[ISOSecond]], [[ISOMillisecond]],
+  // [[ISOMicrosecond]], [[ISONanosecond]], [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalPlainTime)
+  DisallowGarbageCollection no_gc;
+  // 5. Set object.[[ISOHour]] to hour.
+  object->set_iso_hour(hour);
+  // 6. Set object.[[ISOMinute]] to minute.
+  object->set_iso_minute(minute);
+  // 7. Set object.[[ISOSecond]] to second.
+  object->set_iso_second(second);
+  // 8. Set object.[[ISOMillisecond]] to millisecond.
+  object->set_iso_millisecond(millisecond);
+  // 9. Set object.[[ISOMicrosecond]] to microsecond.
+  object->set_iso_microsecond(microsecond);
+  // 10. Set object.[[ISONanosecond]] to nanosecond.
+  object->set_iso_nanosecond(nanosecond);
+  // 11. Set object.[[Calendar]] to ? GetISO8601Calendar().
+  Handle<JSTemporalCalendar> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             JSTemporalCalendar::GetISO8601Calendar(isolate),
+                             JSTemporalPlainTime);
+  object->set_calendar(*calendar);
+
+  // 12. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalPlainTime> JSTemporal::CreateTemporalTime(
+    Isolate* isolate, int32_t hour, int32_t minute, int32_t second,
+    int32_t millisecond, int32_t microsecond, int32_t nanosecond) {
+  return CreateTemporalTime(isolate, CONSTRUCTOR(plain_time),
+                            CONSTRUCTOR(plain_time), hour, minute, second,
+                            millisecond, microsecond, nanosecond);
+}
+
+MaybeHandle<JSTemporalPlainMonthDay> JSTemporal::CreateTemporalMonthDay(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t iso_month, int32_t iso_day, Handle<JSObject> calendar,
+    int32_t reference_iso_year) {
+  // 1. Assert: isoMonth, isoDay, and referenceISOYear are integers.
+  // 2. Assert: Type(calendar) is Object.
+  // 3. If ! IsValidISODate(referenceISOYear, isoMonth, isoDay) is false, throw
+  // a RangeError exception.
+  if (!IsValidISODate(reference_iso_year, iso_month, iso_day)) {
+    THROW_INVALID_RANGE(JSTemporalPlainMonthDay);
+  }
+  // 4. If newTarget is not present, set it to %Temporal.PlainMonthDay%.
+  // 5. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.PlainMonthDay.prototype%", « [[InitializedTemporalMonthDay]],
+  // [[ISOMonth]], [[ISODay]], [[ISOYear]], [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalPlainMonthDay)
+  DisallowGarbageCollection no_gc;
+  // 6. Set object.[[ISOMonth]] to isoMonth.
+  object->set_iso_month(iso_month);
+  // 7. Set object.[[ISODay]] to isoDay.
+  object->set_iso_day(iso_day);
+  // 8. Set object.[[Calendar]] to calendar.
+  object->set_calendar(*calendar);
+  // 9. Set object.[[ISOYear]] to referenceISOYear.
+  object->set_iso_year(reference_iso_year);
+  // 10. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalPlainMonthDay> JSTemporal::CreateTemporalMonthDay(
+    Isolate* isolate, int32_t iso_month, int32_t iso_day,
+    Handle<JSObject> calendar, int32_t reference_iso_year) {
+  return CreateTemporalMonthDay(isolate, CONSTRUCTOR(plain_month_day),
+                                CONSTRUCTOR(plain_month_day), iso_month,
+                                iso_day, calendar, reference_iso_year);
+}
+
+// #sec-temporal-createtemporalyearmonth
+MaybeHandle<JSTemporalPlainYearMonth> JSTemporal::CreateTemporalYearMonth(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t iso_year, int32_t iso_month, Handle<JSObject> calendar,
+    int32_t reference_iso_day) {
+  // 1. Assert: isoYear, isoMonth, and referenceISODay are integers.
+  // 2. Assert: Type(calendar) is Object.
+  // 3. If ! IsValidISODate(isoYear, isoMonth, referenceISODay) is false, throw
+  // a RangeError exception.
+  if (!IsValidISODate(iso_year, iso_month, reference_iso_day)) {
+    THROW_INVALID_RANGE(JSTemporalPlainYearMonth);
+  }
+  // 4. If ! ISOYearMonthWithinLimits(isoYear, isoMonth) is false, throw a
+  // RangeError exception.
+  if (!ISOYearMonthWithinLimits(iso_year, iso_month)) {
+    THROW_INVALID_RANGE(JSTemporalPlainYearMonth);
+  }
+  // 5. If newTarget is not present, set it to %Temporal.PlainYearMonth%.
+  // 6. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.PlainYearMonth.prototype%", « [[InitializedTemporalYearMonth]],
+  // [[ISOYear]], [[ISOMonth]], [[ISODay]], [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalPlainYearMonth)
+  DisallowGarbageCollection no_gc;
+  // 7. Set object.[[ISOYear]] to isoYear.
+  object->set_iso_year(iso_year);
+  // 8. Set object.[[ISOMonth]] to isoMonth.
+  object->set_iso_month(iso_month);
+  // 9. Set object.[[Calendar]] to calendar.
+  object->set_calendar(*calendar);
+  // 10. Set object.[[ISODay]] to referenceISODay.
+  object->set_iso_day(reference_iso_day);
+  // 11. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalPlainYearMonth> JSTemporal::CreateTemporalYearMonth(
+    Isolate* isolate, int32_t iso_year, int32_t iso_month,
+    Handle<JSObject> calendar, int32_t reference_iso_day) {
+  return CreateTemporalYearMonth(isolate, CONSTRUCTOR(plain_year_month),
+                                 CONSTRUCTOR(plain_year_month), iso_year,
+                                 iso_month, calendar, reference_iso_day);
+}
+
+// #sec-temporal-createtemporalzoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporal::CreateTemporalZonedDateTime(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<BigInt> epoch_nanoseconds, Handle<JSObject> time_zone,
+    Handle<JSObject> calendar) {
+  // 1. Assert: Type(epochNanoseconds) is BigInt.
+  // 2. Assert: ! IsValidEpochNanoseconds(epochNanoseconds) is true.
+  CHECK(JSTemporalInstant::IsValidEpochNanoseconds(isolate, epoch_nanoseconds));
+  // 3. Assert: Type(timeZone) is Object.
+  // 4. Assert: Type(calendar) is Object.
+  // 5. If newTarget is not present, set it to %Temporal.ZonedDateTime%.
+  // 6. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.ZonedDateTime.prototype%", «
+  // [[InitializedTemporalZonedDateTime]], [[Nanoseconds]], [[TimeZone]],
+  // [[Calendar]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalZonedDateTime)
+  DisallowGarbageCollection no_gc;
+  // 7. Set object.[[Nanoseconds]] to epochNanoseconds.
+  object->set_nanoseconds(*epoch_nanoseconds);
+  // 8. Set object.[[TimeZone]] to timeZone.
+  object->set_time_zone(*time_zone);
+  // 9. Set object.[[Calendar]] to calendar.
+  object->set_calendar(*calendar);
+  // 10. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalZonedDateTime> JSTemporal::CreateTemporalZonedDateTime(
+    Isolate* isolate, Handle<BigInt> epoch_nanoseconds,
+    Handle<JSObject> time_zone, Handle<JSObject> calendar) {
+  return CreateTemporalZonedDateTime(isolate, CONSTRUCTOR(zoned_date_time),
+                                     CONSTRUCTOR(zoned_date_time),
+                                     epoch_nanoseconds, time_zone, calendar);
+}
+
+// #sec-temporal-createtemporalduration
+MaybeHandle<JSTemporalDuration> JSTemporal::CreateTemporalDuration(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    int32_t years, int32_t months, int32_t weeks, int32_t days, int32_t hours,
+    int32_t minutes, int32_t seconds, int32_t milliseconds,
+    int32_t microseconds, int32_t nanoseconds) {
+  // 1. If ! IsValidDuration(years, months, weeks, days, hours, minutes,
+  // seconds, milliseconds, microseconds, nanoseconds) is false, throw a
+  // RangeError exception.
+  if (!JSTemporalDuration::IsValidDuration(years, months, weeks, days, hours,
+                                           minutes, seconds, milliseconds,
+                                           microseconds, nanoseconds)) {
+    THROW_INVALID_RANGE(JSTemporalDuration);
+  }
+
+  // 2. If newTarget is not present, set it to %Temporal.Duration%.
+  // 3. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.Duration.prototype%", « [[InitializedTemporalDuration]],
+  // [[Years]], [[Months]], [[Weeks]], [[Days]], [[Hours]], [[Minutes]],
+  // [[Seconds]], [[Milliseconds]], [[Microseconds]], [[Nanoseconds]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalDuration)
+  DisallowGarbageCollection no_gc;
+  // 4. Set object.[[Years]] to years.
+  object->set_years(years);
+  // 5. Set object.[[Months]] to months.
+  object->set_months(months);
+  // 6. Set object.[[Weeks]] to weeks.
+  object->set_weeks(weeks);
+  // 7. Set object.[[Days]] to days.
+  object->set_days(days);
+  // 8. Set object.[[Hours]] to hours.
+  object->set_hours(hours);
+  // 9. Set object.[[Minutes]] to minutes.
+  object->set_minutes(minutes);
+  // 10. Set object.[[Seconds]] to seconds.
+  object->set_seconds(seconds);
+  // 11. Set object.[[Milliseconds]] to milliseconds.
+  object->set_milliseconds(milliseconds);
+  // 12. Set object.[[Microseconds]] to microseconds.
+  object->set_microseconds(microseconds);
+  // 13. Set object.[[Nanoseconds]] to nanoseconds.
+  object->set_nanoseconds(nanoseconds);
+  // 14. Return object.
+  return object;
+}
+
+MaybeHandle<JSTemporalDuration> JSTemporal::CreateTemporalDuration(
+    Isolate* isolate, int32_t years, int32_t months, int32_t weeks,
+    int32_t days, int32_t hours, int32_t minutes, int32_t seconds,
+    int32_t milliseconds, int32_t microseconds, int32_t nanoseconds) {
+  return CreateTemporalDuration(isolate, CONSTRUCTOR(duration),
+                                CONSTRUCTOR(duration), years, months, weeks,
+                                days, hours, minutes, seconds, milliseconds,
+                                microseconds, nanoseconds);
+}
+
+// #sec-temporal-createtemporalinstant
+MaybeHandle<JSTemporalInstant> JSTemporal::CreateTemporalInstant(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<BigInt> epoch_nanoseconds) {
+  // 1. Assert: Type(epochNanoseconds) is BigInt.
+  // 2. Assert: ! IsValidEpochNanoseconds(epochNanoseconds) is true.
+  CHECK(JSTemporalInstant::IsValidEpochNanoseconds(isolate, epoch_nanoseconds));
+
+  // 4. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.Instant.prototype%", « [[InitializedTemporalInstant]],
+  // [[Nanoseconds]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalInstant)
+  DisallowGarbageCollection no_gc;
+  // 5. Set object.[[Nanoseconds]] to ns.
+  object->set_nanoseconds(*epoch_nanoseconds);
+  return object;
+}
+
+MaybeHandle<JSTemporalInstant> JSTemporal::CreateTemporalInstant(
+    Isolate* isolate, Handle<BigInt> epoch_nanoseconds) {
+  return JSTemporal::CreateTemporalInstant(
+      isolate, CONSTRUCTOR(instant), CONSTRUCTOR(instant), epoch_nanoseconds);
+}
+
+// #sec-temporal-createtemporaltimezone
+MaybeHandle<JSTemporalTimeZone> JSTemporal::CreateTemporalTimeZone(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<String> identifier) {
+  // 1. If newTarget is not present, set it to %Temporal.TimeZone%.
+  // 2. Let object be ? OrdinaryCreateFromConstructor(newTarget,
+  // "%Temporal.TimeZone.prototype%", « [[InitializedTemporalTimeZone]],
+  // [[Identifier]], [[OffsetNanoseconds]] »).
+  ORDINARY_CREATE_FROM_CONSTRUCTOR(object, target, new_target,
+                                   JSTemporalTimeZone)
+  DisallowGarbageCollection no_gc;
+  object->set_is_offset(true);
+  object->set_offset_milliseconds_or_time_zone_index(0);
+  // TODO(ftang)
+  TEMPORAL_UNIMPLEMENTED(JSTemporalTimeZone);
+  // 3. Set object.[[Identifier]] to identifier.
+
+  // 4. If identifier satisfies the syntax of a TimeZoneNumericUTCOffset
+  // (see 13.33), then a. Set object.[[OffsetNanoseconds]] to !
+  // ParseTimeZoneOffsetString(identifier).
+  // 5. Else,
+  // a. Assert: ! CanonicalizeTimeZoneName(identifier) is identifier.
+  // b. Set object.[[OffsetNanoseconds]] to undefined.
+  // 6. Return object.
+}
+
+MaybeHandle<JSTemporalTimeZone> JSTemporal::CreateTemporalTimeZone(
+    Isolate* isolate, Handle<String> identifier) {
+  return CreateTemporalTimeZone(isolate, CONSTRUCTOR(time_zone),
+                                CONSTRUCTOR(time_zone), identifier);
+}
+
+}  // namespace internal
+}  // namespace v8
