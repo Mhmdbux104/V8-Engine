@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cab87e36_97c78e8c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T19:11:09Z",
+      "side": 1,
+      "message": "I started out with a virtual interface but realized we may call this a lot if the page is heavily fragmented. Let me think about it while I factor out some other stuff...",
+      "parentUuid": "ce411f5c_f9de3cb3",
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43471b9b_fc407f00",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 11
@@ -31,6 +49,30 @@
       "writtenOn": "2021-07-09T16:06:21Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 399,
+        "startChar": 2,
+        "endLine": 399,
+        "endChar": 10
+      },
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9e1f4f0_466bdbda",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T19:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43471b9b_fc407f00",
       "range": {
         "startLine": 399,
         "startChar": 2,
@@ -54,6 +96,30 @@
       "writtenOn": "2021-07-09T16:06:21Z",
       "side": 1,
       "message": "nit: not needed",
+      "range": {
+        "startLine": 504,
+        "startChar": 2,
+        "endLine": 504,
+        "endChar": 10
+      },
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6a3f42_f88c8f6c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T19:11:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c12c32a1_fa8c5e86",
       "range": {
         "startLine": 504,
         "startChar": 2,
