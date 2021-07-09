@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43957b5_42efd48b",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-09T21:42:28Z",
+      "side": 1,
+      "message": "I don\u0027t think this expectation is safe. `LiftoffCompiler::ArraySet` passes a user-controlled value in a register here. I bet one could use this to construct a variant of the crash we\u0027ve seen in GetMemOp recently: make a Liftoff function F1 pass an i32 value on the stack to a TF function F2, which passes it on via register to another Liftoff function F3. F1 will write only 32 bits to the stack, F2 will read the full X register from the stack, F3 will blindly and erroneously trust that the upper half of the register is zero.",
+      "range": {
+        "startLine": 467,
+        "startChar": 25,
+        "endLine": 467,
+        "endChar": 77
+      },
+      "revId": "16d1558a797e047b128d00f026c8e5d86980cb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
