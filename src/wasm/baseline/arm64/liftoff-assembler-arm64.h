@@ -128,23 +128,14 @@ inline MemOperand GetMemOp(LiftoffAssembler* assm,
                            UseScratchRegisterScope* temps, Register addr,
                            Register offset, T offset_imm,
                            bool i64_offset = false) {
-  if (offset.is_valid()) {
-    if (offset_imm == 0) {
-      return i64_offset ? MemOperand(addr.X(), offset.X())
-                        : MemOperand(addr.X(), offset.W(), UXTW);
-    }
-    DCHECK_GE(kMaxUInt32, offset_imm);
-    if (i64_offset) {
-      Register tmp = temps->AcquireX();
-      assm->Add(tmp, offset.X(), offset_imm);
-      return MemOperand(addr.X(), tmp);
-    } else {
-      Register tmp = temps->AcquireW();
-      assm->Add(tmp, offset.W(), offset_imm);
-      return MemOperand(addr.X(), tmp, UXTW);
-    }
+  if (!offset.is_valid()) return MemOperand(addr.X(), offset_imm);
+  Register effective_addr = addr.X();
+  if (offset_imm) {
+    effective_addr = temps->AcquireX();
+    assm->Add(effective_addr, addr.X(), offset_imm);
   }
-  return MemOperand(addr.X(), offset_imm);
+  return i64_offset ? MemOperand(effective_addr, offset.X())
+                    : MemOperand(effective_addr, offset.W(), UXTW);
 }
 
 // Certain load instructions do not support offset (register or immediate).
@@ -470,10 +461,18 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                                           LiftoffRegister src,
                                           LiftoffRegList pinned,
                                           SkipWriteBarrier skip_write_barrier) {
-  // Store the value.
   UseScratchRegisterScope temps(this);
-  MemOperand dst_op =
-      liftoff::GetMemOp(this, &temps, dst_addr, offset_reg, offset_imm);
+  // For the write barrier (below), we cannot have both an offset register and
+  // an immediate offset. Add them to a 32-bit offset initially.
+  if (offset_reg.is_valid() && offset_imm) {
+    Register effective_offset = temps.AcquireW();
+    Add(effective_offset, offset_reg.W(), offset_imm);
+    offset_reg = effective_offset;
+    offset_imm = 0;
+  }
+  MemOperand dst_op = offset_reg.is_valid()
+                          ? MemOperand(dst_addr.X(), offset_reg.W(), UXTW)
+                          : MemOperand(dst_addr.X(), offset_imm);
   StoreTaggedField(src.gp(), dst_op);
 
   if (skip_write_barrier || FLAG_disable_write_barriers) return;
@@ -493,8 +492,7 @@ void LiftoffAssembler::StoreTaggedPointer(Register dst_addr,
                 &exit);
   CallRecordWriteStubSaveRegisters(
       dst_addr,
-      dst_op.IsRegisterOffset() ? Operand(dst_op.regoffset().X())
-                                : Operand(dst_op.offset()),
+      offset_reg.is_valid() ? Operand(offset_reg.W()) : Operand(offset_imm),
       RememberedSetAction::kEmit, SaveFPRegsMode::kSave,
       StubCallMode::kCallWasmRuntimeStub);
   bind(&exit);
