@@ -16,6 +16,23 @@
       "message": "Changed to @internal annotation. PTAL",
       "revId": "b284590002bb9424c7c6508f33c47833b97c90e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "525a68bc_3aad0e76",
+        "filename": "src/torque/torque-parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 935,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-09T13:28:32Z",
+      "side": 1,
+      "message": "Apparently I can\u0027t finish more than one thought before hitting send. We generally prefer to call Error rather than ReportError if the situation seems recoverable, so that the Torque language server can keep making progress and catch more issues. In this case I think we could arbitrarily declare that one of the two traits wins, something like:\n\n  if (is_extern \u0026\u0026 is_internal) {\n    Error(\"A declaration cannot be both extern and internal.\");\n    is_internal \u003d false;\n  }\n  if (is_extern) {\n    flags |\u003d ClassFlag::kExtern;\n  } else if (!is_internal) {\n    flags |\u003d ClassFlag::kExport;\n  }",
+      "revId": "b284590002bb9424c7c6508f33c47833b97c90e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
