@@ -4207,8 +4207,6 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   if (feedback.IsInsufficient()) return NoChange();
 
   AllocationSiteRef site = feedback.AsLiteral().value();
-  if (!site.IsFastLiteral()) return NoChange();
-
   base::Optional<JSArrayRef> boilerplate_array =
       site.boilerplate()->AsJSArray();
   int const array_length = boilerplate_array->GetBoilerplateLength().AsSmi();
