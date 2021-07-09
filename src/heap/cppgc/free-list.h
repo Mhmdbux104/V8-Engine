@@ -8,11 +8,12 @@
 #include <array>
 
 #include "include/cppgc/heap-statistics.h"
+#include "include/cppgc/platform.h"
 #include "src/base/macros.h"
-#include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/heap-object-header.h"
 
 namespace cppgc {
+
 namespace internal {
 
 class V8_EXPORT_PRIVATE FreeList {
@@ -34,7 +35,9 @@ class V8_EXPORT_PRIVATE FreeList {
   Block Allocate(size_t);
 
   // Adds block to the freelist. The minimal block size is two words.
-  void Add(Block);
+  // Returns the start of the free list payload that will not be accessed by
+  // the free list itself.
+  Address Add(Block);
 
   // Append other freelist into this.
   void Append(FreeList&&);
