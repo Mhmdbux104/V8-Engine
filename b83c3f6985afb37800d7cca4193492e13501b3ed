@@ -1,6 +1,161 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9c4497_9442121b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "Overall the approach sg\n\nI checked now V8\u0027s API and will look at the rest next week. The biggest challenge I see which you already started tackling is that we need to keep v8::PageAllocator, the default platform (d8), and Chrome (PartitionAlloc) in sync wrt to the expected behavior of \"Decommit\".",
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9bd16d_f666322b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "fwiw, Chrome may not do that for performance reasons :/, see [1].\n\nI suspect that a similar issue would apply here.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:gin/v8_platform.cc;l\u003d268?q\u003dv8_platform.cc\u0026ss\u003dchromium",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 65
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13471eed_3d1b8835",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "This is similar to DiscardSystemPages w/ the difference that it guarantees zero initialization when touching memory, right?",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 445,
+        "endChar": 9
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74effcd5_9988a707",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "(I realize you kicked off the discussion with PA folks. We should incorporate their feedback here.)",
+      "range": {
+        "startLine": 449,
+        "startChar": 15,
+        "endLine": 449,
+        "endChar": 28
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75610506_f2ab42f4",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "Is that because you want to create this reservation as early as possible and no V8 is running at this point?\n\nTo turn it around: Why is it not good enough to just use the provided v8::PageAllocator to allocate the cage ourselves transparently?",
+      "range": {
+        "startLine": 523,
+        "startChar": 45,
+        "endLine": 524,
+        "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c3a448_74261bdf",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "Could we expect that `GetPageAllocator()` returns the cage-based allocator in case a VirtualMemoryCage has been passed to v8?",
+      "range": {
+        "startLine": 651,
+        "startChar": 25,
+        "endLine": 651,
+        "endChar": 49
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16defba_03d2a703",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5429,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-09T11:46:56Z",
+      "side": 1,
+      "message": "Do we need to bind this to the term \"Cage\" here? \n\nCouldn\u0027t it just be a \"ManagedAllocator\" that uses the platform provided PageAllocator (cage-based) internally?",
+      "range": {
+        "startLine": 5429,
+        "startChar": 22,
+        "endLine": 5429,
+        "endChar": 39
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0453630_bfa7f639",
