@@ -70,6 +70,30 @@
       },
       "revId": "a12e19be77d2dff9000f24d01376e9a386bfa44a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d20806d7_efe7b6ae",
+        "filename": "builders/experiments.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-09T05:34:42Z",
+      "side": 1,
+      "message": "How about this?  I added upload_archive property to disable uploading archives.\nhttps://chromium-review.googlesource.com/c/chromium/tools/build/+/3017428",
+      "parentUuid": "4319572c_cfd96054",
+      "range": {
+        "startLine": 231,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 43
+      },
+      "revId": "a12e19be77d2dff9000f24d01376e9a386bfa44a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
