@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778deb2d_2cf4c2b9",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1516223
+      },
+      "writtenOn": "2021-07-10T14:35:19Z",
+      "side": 1,
+      "message": "Please use k@w5.se instead. The chromium.org address stopped being mine when I quit Google.",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b85ecb1e_73af98a1",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1516223
+      },
+      "writtenOn": "2021-07-10T14:35:19Z",
+      "side": 1,
+      "message": "These can all be constexpr, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38ef8783_a0dce13a",
+        "filename": "test/bigint/bigint-shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1516223
+      },
+      "writtenOn": "2021-07-10T14:35:19Z",
+      "side": 1,
+      "message": "General note about testing with random numbers: according to the GMP docs [https://gmplib.org/manual/Integer-Random-Numbers], \"integer[s] with long strings of zeros and ones in the binary representation [are] useful for testing functions and algorithms, since this kind of random numbers have proven to be more likely to trigger corner-case bugs.\" If you aren\u0027t doing that already, you may want to do so in a follow-up CL.",
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
