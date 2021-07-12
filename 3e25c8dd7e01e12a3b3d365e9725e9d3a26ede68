@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52669a9e_3b57ada4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-07-12T11:50:02Z",
+      "side": 1,
+      "message": "Nah, we just never removed them; and flipping the overall flag / double flag / field types flags have been useful at times. I\u0027m fine with removing the flags.",
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ecd2c7_3553b74f",
