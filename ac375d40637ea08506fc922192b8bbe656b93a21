@@ -16,6 +16,182 @@
       "message": "Hi Georg and Camillo, this change is ready for a review.\n\n@Georg - PTAL at src/compiler parts and test/.\n@Camillo - PTAL at include/, d8/ and test/.\n\nThank you!",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54053b90_ae0c05ad",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5081,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "What\u0027s the plan for this?",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af548702_ce5dd0b2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "range": {
+        "startLine": 5085,
+        "startChar": 45,
+        "endLine": 5085,
+        "endChar": 52
+      },
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66aee0e_a2b8c7fa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5087,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please keep these definitions next to the StackSlot call.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de89e8b5_a1b2db37",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5091,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please do that now.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db44502e_dcb9c7a5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "You might want to keep that outside of the loop and choose the size large enough for all cases.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f18faa4_c8c76407",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5165,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please do that now.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f9fbd3_d54452f4",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Why the special case for undefined?",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "978983f1_54ef0111",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please update the message.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94174aff_099419d1",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please wrap long lines.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "860d75a0_e4a6cf96",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-12T14:07:20Z",
+      "side": 1,
+      "message": "Please add many more tests, especially ones where the input doesn\u0027t have the expected form.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
