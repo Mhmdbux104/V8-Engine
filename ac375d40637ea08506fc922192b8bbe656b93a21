@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb18e9d5_afc0c6bd",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5081,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Sorry, that should have been included in this CL, my mistake when merging (forgot to add it).\nStill, I have a question regarding external buffers, please see my comment in the source.",
+      "parentUuid": "54053b90_ae0c05ad",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af548702_ce5dd0b2",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-12T14:07:20Z",
       "side": 1,
       "message": "This needs a comment.",
+      "range": {
+        "startLine": 5085,
+        "startChar": 45,
+        "endLine": 5085,
+        "endChar": 52
+      },
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ca57a0_0f861808",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5085,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af548702_ce5dd0b2",
       "range": {
         "startLine": 5085,
         "startChar": 45,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c232ae5_bc23c3b5",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5087,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66aee0e_a2b8c7fa",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de89e8b5_a1b2db37",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-07-12T14:07:20Z",
       "side": 1,
       "message": "Please do that now.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c10c703_526748aa",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5091,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "I added *some* explanation, please let me know if it makes sense to you.",
+      "parentUuid": "de89e8b5_a1b2db37",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "588496fd_d780867f",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5150,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "I\u0027m not sure that would be much of an issue, but wouldn\u0027t reserving e.g. 16 bytes (because of sizeof(FastApiTypedArray\u003cint32_t\u003e) ) and then writing only 8 of them (in the case of writing a single uintptr_t) leave us with unitialized memory, which the embedder might mistakenly read, and also break the stack structure for the arguments after this one?",
+      "parentUuid": "db44502e_dcb9c7a5",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f18faa4_c8c76407",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
@@ -122,6 +218,24 @@
       "writtenOn": "2021-07-12T14:07:20Z",
       "side": 1,
       "message": "Please do that now.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0af3a7_d055de96",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5165,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Coming in the next PS, just to ease readability of the diffs.",
+      "parentUuid": "6f18faa4_c8c76407",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -145,6 +259,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d01ce889_ff78a06f",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Because we have a test with `undefined`. But since we left out the undefined handling from Paolo\u0027s CL (for the fast path), I could either add it back here or remove the test, WDYT?",
+      "parentUuid": "21f9fbd3_d54452f4",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "978983f1_54ef0111",
         "filename": "src/d8/d8-test.cc",
         "patchSetId": 7
@@ -156,6 +288,24 @@
       "writtenOn": "2021-07-12T14:07:20Z",
       "side": 1,
       "message": "Please update the message.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f0516a_f8b4cbb2",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Did you mean the TypedArray message? It mentioned \"first argument\", while it should have been \"second argument\". But I think this message is fine.",
+      "parentUuid": "978983f1_54ef0111",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +327,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe04074c_617a37ca",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94174aff_099419d1",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "860d75a0_e4a6cf96",
@@ -190,6 +358,24 @@
       "writtenOn": "2021-07-12T14:07:20Z",
       "side": 1,
       "message": "Please add many more tests, especially ones where the input doesn\u0027t have the expected form.",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e01d9243_ca1fe9c3",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Will add them in the next PS. For instance, should we try passing numbers, undefined, objects, JS arrays, strings, proxies?",
+      "parentUuid": "860d75a0_e4a6cf96",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

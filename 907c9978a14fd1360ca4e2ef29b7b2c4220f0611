@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb749b1c_5e530c68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-12T15:32:58Z",
+      "side": 1,
+      "message": "Deduplication of the code in ECL and more tests are coming next.",
+      "revId": "907c9978a14fd1360ca4e2ef29b7b2c4220f0611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
