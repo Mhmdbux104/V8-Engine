@@ -22,6 +22,30 @@
       },
       "revId": "16d1558a797e047b128d00f026c8e5d86980cb10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a31b0e6_cfb2f37d",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-12T16:59:28Z",
+      "side": 1,
+      "message": "Ah, this is all not nice. We have call sites that guarantee that the offset is a (zero-extended) 32-bit value, and others that don\u0027t. So we need to zero-extend here even though this is only needed for some very rare corner cases.\nI added an unconditional UXTW now. I think long-term we should try to optimize Liftoff a bit on arm64 anyway; we mostly focussed on x64 in the previous years.",
+      "parentUuid": "e43957b5_42efd48b",
+      "range": {
+        "startLine": 467,
+        "startChar": 25,
+        "endLine": 467,
+        "endChar": 77
+      },
+      "revId": "16d1558a797e047b128d00f026c8e5d86980cb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
