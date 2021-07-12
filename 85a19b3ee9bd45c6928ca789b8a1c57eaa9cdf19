@@ -16,6 +16,24 @@
       "message": "lgtm\n\nI see now why this fails. We internally account for 4K guard pages that we actually cannot commit (because SupportsCommittingGuardPages() is false). Since we still want compile-time constant offset we assume 4K pages and that have less than PageAllocator::CommitPageSize() memory to discard.",
       "revId": "85a19b3ee9bd45c6928ca789b8a1c57eaa9cdf19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda5a55d_a444029c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-07-12T19:24:48Z",
+      "side": 1,
+      "message": "\u003e lgtm\n\u003e \n\u003e I see now why this fails. We internally account for 4K guard pages that we actually cannot commit (because SupportsCommittingGuardPages() is false). Since we still want compile-time constant offset we assume 4K pages and that have less than PageAllocator::CommitPageSize() memory to discard.\n\nMakes sense, yes I can see that `kGuardPageSize` is hard coded to be 4K \nand `kGuardPageSize % allocator-\u003eCommitPageSize() \u003d\u003d 0;` should never return true on PPC. Aside these unit tests are there other side effects we need to be concerned about?  (i.e fixing kGuardPageSize to work with PPC as well?)",
+      "parentUuid": "70c26ec5_18e6e0f1",
+      "revId": "85a19b3ee9bd45c6928ca789b8a1c57eaa9cdf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
