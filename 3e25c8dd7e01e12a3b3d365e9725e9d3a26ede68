@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6285a466_ce722d53",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T16:44:53Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "cce76e98_171ce7d9",
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ecd2c7_3553b74f",
@@ -82,6 +100,30 @@
       "writtenOn": "2021-07-12T10:02:00Z",
       "side": 1,
       "message": "this comment might no longer be necessary if the below is addressed.",
+      "range": {
+        "startLine": 1448,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 25
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "054934b0_27d1fcbe",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T16:44:53Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "89ecd2c7_3553b74f",
       "range": {
         "startLine": 1448,
         "startChar": 0,
@@ -115,6 +157,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2152c7a_cc75c95a",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T16:44:53Z",
+      "side": 1,
+      "message": "Okay here I was able to a) remove the TODO by setting the representation to HeapObject, b) test that if I get an iterator result and change the done field to contain a smi, then the DescriptorArray appropriately ends up with Tagged representation.\n\nAnd this worked when compiling in lite mode with --jitless, too. So thanks for prompting me to check it out!",
+      "parentUuid": "f2b6b937_6a0fef63",
+      "range": {
+        "startLine": 3712,
+        "startChar": 12,
+        "endLine": 3712,
+        "endChar": 34
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b290306_99425754",
@@ -138,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "101b633d_72225ad9",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T16:44:53Z",
+      "side": 1,
+      "message": "I like that -- if I think \"optimal representation,\" then Tagged seems to be a way of avoiding answering :).",
+      "parentUuid": "6b290306_99425754",
+      "range": {
+        "startLine": 485,
+        "startChar": 9,
+        "endLine": 489,
+        "endChar": 3
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1596012_bbdd9e92",
@@ -151,6 +241,30 @@
       "writtenOn": "2021-07-12T10:02:00Z",
       "side": 1,
       "message": "as above, no need to check this.",
+      "range": {
+        "startLine": 503,
+        "startChar": 13,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f023cb_84be87cf",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T16:44:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1596012_bbdd9e92",
       "range": {
         "startLine": 503,
         "startChar": 13,
