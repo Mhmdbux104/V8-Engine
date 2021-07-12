@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47f3abf_11f99621",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T10:36:43Z",
+      "side": 1,
+      "message": "Figured out the issue where I was not bailing out when zapping was enabled. On Windows we seem to be able to more aggressively discard pages and map them back zeroed, which showed up as non-zapped memory.",
+      "revId": "f221b7955d7c6d4a9a16a20039c0c2cd314981b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
