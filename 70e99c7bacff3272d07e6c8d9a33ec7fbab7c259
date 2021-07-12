@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d318e803_f7ea82bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T12:08:16Z",
+      "side": 1,
+      "message": "ptal, mostly trivial fixes and wiring. After this CL we should not only discard memory but also report some approximation through stats collection.",
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce56ebb_e65086b3",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T12:08:16Z",
+      "side": 1,
+      "message": "I think we overdo it a bit with nesting names (e.g. ...::Sweeper::SweepingConfig::FreeMemoryHandling::...) but I sticked to the style.",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

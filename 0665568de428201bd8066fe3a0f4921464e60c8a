@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00cf81af_8e516d6e",
+        "filename": "include/cppgc/heap-statistics.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T12:08:16Z",
+      "side": 0,
+      "message": "Left-over from the past removals.",
+      "range": {
+        "startLine": 99,
+        "startChar": 34,
+        "endLine": 99,
+        "endChar": 51
+      },
+      "revId": "0665568de428201bd8066fe3a0f4921464e60c8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
