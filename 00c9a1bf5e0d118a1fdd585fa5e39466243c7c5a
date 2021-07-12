@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d591a991_0e8aea7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-07-12T15:40:54Z",
+      "side": 1,
+      "message": "Simulator changes LGTM with a nit!\n\nA natural central place for the probing for SIMD memory accesses would be the `SimMemory` methods, but adding probing there would mean multiple one-byte accesses for most SIMD loads/stores (which I\u0027m guessing is too slow).\n\nYou could add a parameter to the methods to disable probing for all but the last access in a SIMD operation, of course, but that would result in more intrusive changes than in the current CL. One benefit is that if the probing was done in `SimMemory::Read` and `SimMemory::Write` by default, it would be hard to miss if adding more calls to these functions in the future.",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0c117e_18cfd9c6",
@@ -71,6 +88,23 @@
         "endLine": 72,
         "endChar": 45
       },
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c53387_92614d50",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1221720
+      },
+      "writtenOn": "2021-07-12T15:40:54Z",
+      "side": 1,
+      "message": "You could use `set_pc` here to set both `pc_` and `pc_modified_`.",
       "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
