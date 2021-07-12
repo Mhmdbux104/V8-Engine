@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdd833b0_af9c8466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T09:43:34Z",
+      "side": 1,
+      "message": "Thanks Santiago, thanks Leszek. I think the new predicate on Object is much better. Thanks for the idea to switch back there, Leszek!",
+      "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
