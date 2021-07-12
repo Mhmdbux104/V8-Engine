@@ -16,6 +16,23 @@
       "message": "Thanks Santiago, thanks Leszek. I think the new predicate on Object is much better. Thanks for the idea to switch back there, Leszek!",
       "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9304a95f_75c6431f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T11:52:26Z",
+      "side": 1,
+      "message": "Hi Georg, since Santiago is on vacation, would you be able to look at the compiler part of the CL?",
+      "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
