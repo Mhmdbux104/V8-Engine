@@ -33,6 +33,23 @@
       "message": "Nico, can you confirm that this is moving the code in the right direction wrt. your Torque plans?",
       "revId": "f6a0f9dd1ad7cbf7de62208ded17caaa5152ffb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c78e0e_9908ea02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-12T14:12:50Z",
+      "side": 1,
+      "message": "Regardless of where we are going with Torque long term, this is a useful simplification of the status quo.\n\nThanks Seth!",
+      "revId": "f6a0f9dd1ad7cbf7de62208ded17caaa5152ffb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
