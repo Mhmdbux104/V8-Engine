@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3257f0bd_7535b5f2",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-12T10:00:23Z",
+      "side": 1,
+      "message": "We could.... But what happen if one does not have buildifier installed? Should we check buildifier is in the PATH and skip formatting otherwise?",
+      "parentUuid": "837b88cc_1b11b488",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 100
+      },
+      "revId": "aa298ea085c4b135b5d7cfc2e31dc0d3941f1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0020fa57_38ec759d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-12T08:13:03Z",
       "side": 1,
       "message": "width",
+      "range": {
+        "startLine": 252,
+        "startChar": 7,
+        "endLine": 252,
+        "endChar": 86
+      },
+      "revId": "aa298ea085c4b135b5d7cfc2e31dc0d3941f1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78a6d0d_a29b54e5",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-12T10:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0020fa57_38ec759d",
       "range": {
         "startLine": 252,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0bfb17_9969414f",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-12T10:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebf175b_3f4640cd",
+      "range": {
+        "startLine": 295,
+        "startChar": 8,
+        "endLine": 296,
+        "endChar": 96
+      },
+      "revId": "aa298ea085c4b135b5d7cfc2e31dc0d3941f1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7063f2_bc269cfd",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-12T08:13:03Z",
       "side": 1,
       "message": "width",
+      "range": {
+        "startLine": 2892,
+        "startChar": 7,
+        "endLine": 2892,
+        "endChar": 84
+      },
+      "revId": "aa298ea085c4b135b5d7cfc2e31dc0d3941f1c25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9909f5c6_f759c350",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 2892,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-12T10:00:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af7063f2_bc269cfd",
       "range": {
         "startLine": 2892,
         "startChar": 7,
