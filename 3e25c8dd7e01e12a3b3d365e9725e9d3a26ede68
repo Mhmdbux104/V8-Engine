@@ -16,6 +16,115 @@
       "message": "Hi Leszek, here is a removal of flags we always keep.",
       "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d94f9fe_fac1445d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-12T10:02:00Z",
+      "side": 1,
+      "message": "+Toon in case he recalls a reason for keeping these flags.",
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ecd2c7_3553b74f",
+        "filename": "src/ic/accessor-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-12T10:02:00Z",
+      "side": 1,
+      "message": "this comment might no longer be necessary if the below is addressed.",
+      "range": {
+        "startLine": 1448,
+        "startChar": 0,
+        "endLine": 1450,
+        "endChar": 25
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2b6b937_6a0fef63",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3712,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-12T10:02:00Z",
+      "side": 1,
+      "message": "is this still the case if the below OptimalRepresentation comment is addressed?",
+      "range": {
+        "startLine": 3712,
+        "startChar": 12,
+        "endLine": 3712,
+        "endChar": 34
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b290306_99425754",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-12T10:02:00Z",
+      "side": 1,
+      "message": "this shouldn\u0027t check FLAG_track_field_types, and should just return HeapObject. The HeapObject representation is still useful even without type tracking, for eliding Smi checks.",
+      "range": {
+        "startLine": 485,
+        "startChar": 9,
+        "endLine": 489,
+        "endChar": 3
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1596012_bbdd9e92",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-12T10:02:00Z",
+      "side": 1,
+      "message": "as above, no need to check this.",
+      "range": {
+        "startLine": 503,
+        "startChar": 13,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "3e25c8dd7e01e12a3b3d365e9725e9d3a26ede68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
