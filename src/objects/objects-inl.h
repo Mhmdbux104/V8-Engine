@@ -497,7 +497,7 @@ ElementsKind Object::OptimalElementsKind(PtrComprCageBase cage_base) const {
   return PACKED_ELEMENTS;
 }
 
-bool Object::FitsRepresentation(Representation representation) {
+bool Object::FitsRepresentation(Representation representation) const {
   if (FLAG_track_fields && representation.IsSmi()) {
     return IsSmi();
   } else if (FLAG_track_double_fields && representation.IsDouble()) {
@@ -508,6 +508,14 @@ bool Object::FitsRepresentation(Representation representation) {
     return false;
   }
   return true;
+}
+
+bool Object::FitsRepresentationWithoutCoersion(
+    Representation representation) const {
+  if (FLAG_track_double_fields && IsSmi() && representation.IsDouble()) {
+    return false;
+  }
+  return FitsRepresentation(representation);
 }
 
 bool Object::ToUint32(uint32_t* value) const {

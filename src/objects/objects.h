@@ -327,7 +327,13 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
   inline ElementsKind OptimalElementsKind(PtrComprCageBase cage_base) const;
 
-  inline bool FitsRepresentation(Representation representation);
+  inline bool FitsRepresentation(Representation representation) const;
+
+  // Like FitsRepresentation(), with the exception that although a smi is
+  // a number, it cannot be stored in a field with double representation
+  // without conversion to a HeapNumber.
+  inline bool FitsRepresentationWithoutCoersion(
+      Representation representation) const;
 
   inline bool FilterKey(PropertyFilter filter);
 
