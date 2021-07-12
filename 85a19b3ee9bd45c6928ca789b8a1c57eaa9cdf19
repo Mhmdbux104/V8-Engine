@@ -34,6 +34,24 @@
       "parentUuid": "70c26ec5_18e6e0f1",
       "revId": "85a19b3ee9bd45c6928ca789b8a1c57eaa9cdf19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7d3213_d2e4b54e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T19:43:40Z",
+      "side": 1,
+      "message": "You will (a) waste some memory as it will be commited but not be used for the payload (8K/128K) and (b) not have them protected as guard pages. Other than that everything will work as expected.\n\nNote that currently cppgc is only used in PDFium and soon in Blink. There\u0027s no production usage directly in V8/node yet.",
+      "parentUuid": "fda5a55d_a444029c",
+      "revId": "85a19b3ee9bd45c6928ca789b8a1c57eaa9cdf19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
