@@ -523,10 +523,9 @@ Handle<JSObject> CreateArrayLiteral(
 inline DeepCopyHints DecodeCopyHints(int flags) {
   DeepCopyHints copy_hints =
       (flags & AggregateLiteral::kIsShallow) ? kObjectIsShallow : kNoHints;
-  if (FLAG_track_double_fields) {
-    // Make sure we properly clone mutable heap numbers on 32-bit platforms.
-    copy_hints = kNoHints;
-  }
+  // TODO(mvstanton): this method seems to be a no-op now.
+  // Make sure we properly clone mutable heap numbers on 32-bit platforms.
+  copy_hints = kNoHints;
   return copy_hints;
 }
 
