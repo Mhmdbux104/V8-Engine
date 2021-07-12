@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c164ae_4c9f5715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T15:59:14Z",
+      "side": 1,
+      "message": "ptal, this will not affect regular GCs during benchmarking but the GCs that take that preceed a final heap dump in system health benchmarks.",
+      "revId": "6d1f2b17c1b14a9c756b96507cf10b63248e37c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
