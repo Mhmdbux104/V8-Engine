@@ -2066,7 +2066,6 @@ DEFINE_BOOL(predictable, false, "enable predictable mode")
 DEFINE_NEG_IMPLICATION(predictable, memory_reducer)
 // TODO(v8:11848): These flags were recursively implied via --single-threaded
 // before. Audit them, and remove any unneeded implications.
-DEFINE_IMPLICATION(predictable, single_threaded_gc)
 DEFINE_NEG_IMPLICATION(predictable, concurrent_recompilation)
 DEFINE_NEG_IMPLICATION(predictable, compiler_dispatcher)
 DEFINE_NEG_IMPLICATION(predictable, stress_concurrent_inlining)
