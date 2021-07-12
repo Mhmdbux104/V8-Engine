@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cd20e9_2484948a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-12T11:52:41Z",
+      "side": 1,
+      "message": "Ack, I got the terminology wrong. Fixed.",
+      "parentUuid": "141a3c7d_2c9e0d4d",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "ddf614a9fb6bd2c30d123c02ba1c2cd6880b72f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c43c06_34cc54b6",
@@ -60,6 +84,54 @@
       "writtenOn": "2021-07-09T17:45:05Z",
       "side": 1,
       "message": "Same here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "ddf614a9fb6bd2c30d123c02ba1c2cd6880b72f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d16300_5298bbed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-12T11:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c43c06_34cc54b6",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 10,
+        "endChar": 36
+      },
+      "revId": "ddf614a9fb6bd2c30d123c02ba1c2cd6880b72f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "003c81e9_78dbecd0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-12T11:52:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4277a7b9_9423c161",
       "range": {
         "startLine": 10,
         "startChar": 25,
