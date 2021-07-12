@@ -34,6 +34,24 @@
       "parentUuid": "1b435cf7_e5d833ef",
       "revId": "fb28cfe603b7f301a26f93b37d11c3a55f10643b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b56c0225_82022ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-07-12T17:59:58Z",
+      "side": 1,
+      "message": "Thanks for the information, and yes PPC page sizes are 64K in size.\nI will make a CL to exclude them via #define.",
+      "parentUuid": "7ebe2bda_065e623e",
+      "revId": "fb28cfe603b7f301a26f93b37d11c3a55f10643b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
