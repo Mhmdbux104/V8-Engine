@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fc1646_66fd44b5",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T15:02:15Z",
+      "side": 1,
+      "message": "Done. I hope it makes the message useful if I display the expected representation with the type of object we found (Smi, HeapNumber or HeapObject).",
+      "parentUuid": "5c8cec5f_295e9d68",
+      "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01befb37_8df22fbe",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-12T12:30:24Z",
       "side": 1,
       "message": "Please move this comment to the header.",
+      "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17a2738_a2e5b0bd",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-12T15:02:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01befb37_8df22fbe",
       "revId": "6cf55117319f59eaddcdf5785d8cb2db279817e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
