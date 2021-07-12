@@ -788,11 +788,21 @@ bool WasmCodeAllocator::SetThreadWritable(bool writable) {
 }
 
 void WasmCodeAllocator::FreeCode(base::Vector<WasmCode* const> codes) {
+  DCHECK(!codes.empty());
+#ifdef DEBUG
+  {
+    // Zap code space to make us crash if anyone is still executing this code.
+    CodeSpaceWriteScope code_space_write_scope(this);
+    for (WasmCode* code : codes) {
+      ZapCode(code->instruction_start(), code->instructions().size());
+    }
+  }
+#endif
+
   // Zap code area and collect freed code regions.
   DisjointAllocationPool freed_regions;
   size_t code_size = 0;
   for (WasmCode* code : codes) {
-    ZapCode(code->instruction_start(), code->instructions().size());
     FlushInstructionCache(code->instruction_start(),
                           code->instructions().size());
     code_size += code->instructions().size();
@@ -1361,7 +1371,9 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
   DCHECK(!code_space.empty());
   UpdateCodeSize(jump_table_size, ExecutionTier::kNone, kNoDebugging);
   CodeSpaceWriteScope code_space_write_scope(this);
+#if DEBUG
   ZapCode(reinterpret_cast<Address>(code_space.begin()), code_space.size());
+#endif
   std::unique_ptr<WasmCode> code{
       new WasmCode{this,                  // native_module
                    kAnonymousFuncIndex,   // index
