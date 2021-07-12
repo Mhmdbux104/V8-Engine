@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4d301bb_1fb56863",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb42884d_831ce31d",
+        "filename": "src/heap/cppgc/stats-collector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "nit: Also add DCHECK_IMPLIES(allocated \u003d\u003d 0, discarded \u003d\u003d 0)?",
+      "range": {
+        "startLine": 338,
+        "startChar": 2,
+        "endLine": 338,
+        "endChar": 16
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce56ebb_e65086b3",
@@ -36,6 +76,99 @@
         "startChar": 15,
         "endLine": 30,
         "endChar": 33
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36320505_15f96ae2",
+        "filename": "src/heap/cppgc/sweeper.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "Ack. I\u0027m not opposed to changing it.",
+      "parentUuid": "0ce56ebb_e65086b3",
+      "range": {
+        "startLine": 30,
+        "startChar": 15,
+        "endLine": 30,
+        "endChar": 33
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa882dd0_f4051cba",
+        "filename": "test/unittests/heap/cppgc/heap-statistics-collector-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "nit: Why not EXPECT_NE?",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 11
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5338bc4c_476e3004",
+        "filename": "test/unittests/heap/cppgc/heap-statistics-collector-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "nit: Add comment that you expect a single page here and for that page EXPECT_GT should hold. If you have more pages then those pages might need EXPECT_GE.",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4a60b8_94b0e9b7",
+        "filename": "test/unittests/heap/cppgc/tests.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-12T12:47:47Z",
+      "side": 1,
+      "message": "Method name is precise but the gc is conservative.",
+      "range": {
+        "startLine": 90,
+        "startChar": 27,
+        "endLine": 90,
+        "endChar": 50
       },
       "revId": "70e99c7bacff3272d07e6c8d9a33ec7fbab7c259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
