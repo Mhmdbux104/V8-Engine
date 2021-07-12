@@ -327,7 +327,9 @@ class Object : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
 
   inline ElementsKind OptimalElementsKind(PtrComprCageBase cage_base) const;
 
-  inline bool FitsRepresentation(Representation representation);
+  inline bool FitsRepresentation(Representation representation) const;
+  inline bool FitsRepresentationWithoutCoersion(
+      Representation representation) const;
 
   inline bool FilterKey(PropertyFilter filter);
 

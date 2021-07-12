@@ -3145,6 +3145,53 @@ TEST(DeletePropertyGeneralizesConstness) {
   }
 }
 
+#define DO_REP_CHECK(object, rep, Pred)         \
+  CHECK_##Pred(object->FitsRepresentation(rep), \
+               object->FitsRepresentationWithoutCoersion(rep))
+
+#define CHECK_SAME(object, rep) DO_REP_CHECK(object, rep, EQ)
+
+#define CHECK_NOT_SAME(object, rep) DO_REP_CHECK(object, rep, NE)
+
+TEST(CheckFitsRepresentationPredicates) {
+  CcTest::InitializeVM();
+  v8::HandleScope scope(CcTest::isolate());
+  i::Factory* factory = CcTest::i_isolate()->factory();
+
+  Handle<Smi> smi_value = factory->last_script_id();
+  Handle<HeapNumber> double_value = factory->nan_value();
+  Handle<OrderedHashMap> heapobject_value = factory->empty_ordered_hash_map();
+
+  Representation rep_smi = Representation::Smi();
+  Representation rep_double = Representation::Double();
+  Representation rep_heapobject = Representation::HeapObject();
+  Representation rep_tagged = Representation::Tagged();
+
+  // FitsRepresentation and FitsRepresentationWithoutCoersion should give
+  // the same answer with the exception of a Smi object and a Double
+  // field representation. In order to store the Smi in the field,
+  // conversion to a HeapNumber would be required, so
+  // FitsRepresentationWithoutCoersion returns false for that case.
+  CHECK_SAME(smi_value, rep_smi);
+  CHECK_NOT_SAME(smi_value, rep_double);
+  CHECK_SAME(smi_value, rep_heapobject);
+  CHECK_SAME(smi_value, rep_tagged);
+
+  CHECK_SAME(double_value, rep_smi);
+  CHECK_SAME(double_value, rep_double);
+  CHECK_SAME(double_value, rep_heapobject);
+  CHECK_SAME(double_value, rep_tagged);
+
+  CHECK_SAME(heapobject_value, rep_smi);
+  CHECK_SAME(heapobject_value, rep_double);
+  CHECK_SAME(heapobject_value, rep_heapobject);
+  CHECK_SAME(heapobject_value, rep_tagged);
+}
+
+#undef CHECK_NOT_SAME
+#undef CHECK_SAME
+#undef DO_REP_CHECK
+
 }  // namespace test_field_type_tracking
 }  // namespace compiler
 }  // namespace internal
