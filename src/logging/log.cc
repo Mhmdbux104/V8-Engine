@@ -1636,6 +1636,24 @@ void Logger::FunctionEvent(const char* reason, int script_id, double time_delta,
   msg.WriteToLogFile();
 }
 
+void Logger::FunctionExecutionStartEvent(JSFunction function) {
+  MSG_BUILDER();
+  Address instruction_start =
+      function.abstract_code(isolate_).raw_instruction_start();
+  msg << "f-start" << kNext << reinterpret_cast<void*>(instruction_start)
+      << kNext << Time();
+  msg.WriteToLogFile();
+}
+
+void Logger::FunctionExecutionEndEvent(JSFunction function) {
+  MSG_BUILDER();
+  Address instruction_start =
+      function.abstract_code(isolate_).raw_instruction_start();
+  msg << "f-end" << kNext << reinterpret_cast<void*>(instruction_start) << kNext
+      << Time();
+  msg.WriteToLogFile();
+}
+
 void Logger::CompilationCacheEvent(const char* action, const char* cache_type,
                                    SharedFunctionInfo sfi) {
   if (!FLAG_log_function_events) return;
