@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a225b1aa_d8c713aa",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-12T08:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09f23edd_265f5036",
+      "revId": "4d6f48217c12fbd9970df249831ba91edb14b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43471b9b_fc407f00",
