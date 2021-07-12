@@ -16,6 +16,46 @@
       "message": "PTAL, thanks.",
       "revId": "d3eeb5ff7e3cd54bebbd4aec9df497369b007691",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b0329ee_6dff21d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-12T07:15:01Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d3eeb5ff7e3cd54bebbd4aec9df497369b007691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7781c3c2_0fad0afa",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4169,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-12T07:15:01Z",
+      "side": 1,
+      "message": "nit: This check seems useless here. If typecheck_type was nullptr, we have already crashed on the loop condition. Maybe move it at the end of the loop body?",
+      "range": {
+        "startLine": 4169,
+        "startChar": 2,
+        "endLine": 4169,
+        "endChar": 25
+      },
+      "revId": "d3eeb5ff7e3cd54bebbd4aec9df497369b007691",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
