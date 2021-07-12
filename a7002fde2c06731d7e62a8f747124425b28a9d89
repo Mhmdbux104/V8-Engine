@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57501e12_b4aaa82f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-07-12T16:07:28Z",
+      "side": 1,
+      "message": "Hello Dominik, would you please take a look at src/heap? I had to update it to respect the new signature of JSFinalizationRegistry::set_next_dirty, which now takes HeapObject rather than Object. (This is a slightly more precise type, since the next_dirty field has a union type Undefined|JSFinalizationRegistry.)",
+      "revId": "a7002fde2c06731d7e62a8f747124425b28a9d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
