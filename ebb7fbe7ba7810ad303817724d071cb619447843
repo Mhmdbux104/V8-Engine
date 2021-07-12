@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a53915_04233a0f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-12T08:39:25Z",
+      "side": 1,
+      "message": "Just FYI. This CL will probably either add a new method (for example called DecommitPages) to the PageAllocator interface or change an existing one to guarantee zero (re-)initialization of the memory. This then needs to be implemented by partition alloc and exposed through gin/ on the Chromium side in a follow-up CL.",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
