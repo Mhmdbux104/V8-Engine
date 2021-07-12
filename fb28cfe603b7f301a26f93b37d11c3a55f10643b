@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b435cf7_e5d833ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-07-12T17:30:00Z",
+      "side": 1,
+      "message": "Hi Michael, \n\n3 of the newly added tests are failing on PPC:\n```\nBriefStatisticsWithDiscardingOnNormalPage\nExpected: (brief_stats.committed_size_bytes) \u003e (brief_stats.resident_size_bytes), actual: 131072 vs 131072\n\nDetailedStatisticsWithDiscardingOnNormalPage\nExpected: (page_stats.committed_size_bytes) \u003e (page_stats.resident_size_bytes), actual: 131072 vs 131072\n\nDiscardingNormalPageMemory\nExpected: (end) \u003e (start), actual: 140735797854208 vs 140735797854208\n```\n\nIssue might be related to the PPC page size difference with other platforms.\n\nI was wondering if there changes me need to make on PPC or checks could be changed to `\u003e\u003d` instead of `\u003e` ?",
+      "revId": "fb28cfe603b7f301a26f93b37d11c3a55f10643b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
