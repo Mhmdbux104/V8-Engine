@@ -18,83 +18,59 @@ const fast_c_api = new d8.test.FastCAPI();
 // `add_all_sequence` has the following signature:
 // double add_all_sequence(bool /*should_fallback*/, Local<Array>)
 
-const max_safe_float = 2**24 - 1;
-const add_all_result_full = -42 + 45 +
-  Number.MIN_SAFE_INTEGER + Number.MAX_SAFE_INTEGER +
-  max_safe_float * 0.5 + Math.PI;
-const full_array = [-42, 45,
-  Number.MIN_SAFE_INTEGER, Number.MAX_SAFE_INTEGER,
-  max_safe_float * 0.5, Math.PI];
+(function () {
+  function add_all_sequence(arg) {
+    return fast_c_api.add_all_sequence(false /* should_fallback */, arg);
+  }
 
-function add_all_sequence_smi(arg) {
-  return fast_c_api.add_all_sequence(false /* should_fallback */, arg);
-}
+  %PrepareFunctionForOptimization(add_all_sequence);
+  assertEquals(3, add_all_sequence([-42, 45]));
+  %OptimizeFunctionOnNextCall(add_all_sequence);
 
-%PrepareFunctionForOptimization(add_all_sequence_smi);
-assertEquals(3, add_all_sequence_smi([-42, 45]));
-%OptimizeFunctionOnNextCall(add_all_sequence_smi);
+  assertEquals(3, add_all_sequence([-42, 45]));
 
-function add_all_sequence_full(arg) {
-  return fast_c_api.add_all_sequence(false /* should_fallback */, arg);
-}
-
-%PrepareFunctionForOptimization(add_all_sequence_full);
-if (fast_c_api.supports_fp_params) {
-  assertEquals(add_all_result_full, add_all_sequence_full(full_array));
-} else {
-  assertEquals(3, add_all_sequence_smi([-42, 45]));
-}
-%OptimizeFunctionOnNextCall(add_all_sequence_full);
-
-if (fast_c_api.supports_fp_params) {
-  // Test that regular call hits the fast path.
-  fast_c_api.reset_counts();
-  assertEquals(add_all_result_full, add_all_sequence_full(full_array));
-  assertOptimized(add_all_sequence_full);
-  assertEquals(1, fast_c_api.fast_call_count());
-  assertEquals(0, fast_c_api.slow_call_count());
-} else {
   // Smi only test - regular call hits the fast path.
   fast_c_api.reset_counts();
-  assertEquals(3, add_all_sequence_smi([-42, 45]));
-  assertOptimized(add_all_sequence_smi);
+  assertEquals(3, add_all_sequence([-42, 45]));
+  assertOptimized(add_all_sequence);
   assertEquals(1, fast_c_api.fast_call_count());
   assertEquals(0, fast_c_api.slow_call_count());
-}
+})();
 
-function add_all_sequence_mismatch(arg) {
-  return fast_c_api.add_all_sequence(false /*should_fallback*/, arg);
-}
+(function () {
+  function add_all_sequence_mismatch(arg) {
+    return fast_c_api.add_all_sequence(false /*should_fallback*/, arg);
+  }
 
-%PrepareFunctionForOptimization(add_all_sequence_mismatch);
-assertThrows(() => add_all_sequence_mismatch());
-%OptimizeFunctionOnNextCall(add_all_sequence_mismatch);
+  %PrepareFunctionForOptimization(add_all_sequence_mismatch);
+  add_all_sequence_mismatch();
+  %OptimizeFunctionOnNextCall(add_all_sequence_mismatch);
 
-// Test that passing non-array arguments falls down the slow path.
-fast_c_api.reset_counts();
-assertThrows(() => add_all_sequence_mismatch(42));
-assertOptimized(add_all_sequence_mismatch);
-assertEquals(0, fast_c_api.fast_call_count());
-assertEquals(1, fast_c_api.slow_call_count());
+  // Test that passing non-array arguments falls down the slow path.
+  fast_c_api.reset_counts();
+  assertThrows(() => add_all_sequence_mismatch(42));
+  assertOptimized(add_all_sequence_mismatch);
+  assertEquals(0, fast_c_api.fast_call_count());
+  assertEquals(1, fast_c_api.slow_call_count());
 
-fast_c_api.reset_counts();
-assertThrows(() => add_all_sequence_mismatch({}));
-assertOptimized(add_all_sequence_mismatch);
-assertEquals(0, fast_c_api.fast_call_count());
-assertEquals(1, fast_c_api.slow_call_count());
+  fast_c_api.reset_counts();
+  assertThrows(() => add_all_sequence_mismatch({}));
+  assertOptimized(add_all_sequence_mismatch);
+  assertEquals(0, fast_c_api.fast_call_count());
+  assertEquals(1, fast_c_api.slow_call_count());
 
-fast_c_api.reset_counts();
-assertThrows(() => add_all_sequence_mismatch('string'));
-assertOptimized(add_all_sequence_mismatch);
-assertEquals(0, fast_c_api.fast_call_count());
-assertEquals(1, fast_c_api.slow_call_count());
+  fast_c_api.reset_counts();
+  assertThrows(() => add_all_sequence_mismatch('string'));
+  assertOptimized(add_all_sequence_mismatch);
+  assertEquals(0, fast_c_api.fast_call_count());
+  assertEquals(1, fast_c_api.slow_call_count());
 
-fast_c_api.reset_counts();
-assertThrows(() => add_all_sequence_mismatch(Symbol()));
-assertOptimized(add_all_sequence_mismatch);
-assertEquals(0, fast_c_api.fast_call_count());
-assertEquals(1, fast_c_api.slow_call_count());
-
+  fast_c_api.reset_counts();
+  assertThrows(() => add_all_sequence_mismatch(Symbol()));
+  assertOptimized(add_all_sequence_mismatch);
+  assertEquals(0, fast_c_api.fast_call_count());
+  assertEquals(1, fast_c_api.slow_call_count());
+})();
 
 //----------- Test function overloads with same arity. -----------
 //Only overloads between JSArray and TypedArray are supported
@@ -109,12 +85,12 @@ assertEquals(1, fast_c_api.slow_call_count());
 
   %PrepareFunctionForOptimization(overloaded_test);
   let result = overloaded_test();
-  assertEquals(0, result);
+  assertEquals(6, result);
 
   fast_c_api.reset_counts();
   %OptimizeFunctionOnNextCall(overloaded_test);
   result = overloaded_test();
-  assertEquals(0, result);
+  assertEquals(6, result);
   assertOptimized(overloaded_test);
   assertEquals(1, fast_c_api.fast_call_count());
 })();
@@ -165,11 +141,11 @@ assertEquals(1, fast_c_api.slow_call_count());
   }
 
   %PrepareFunctionForOptimization(overloaded_test);
-  assertThrows(() => overloaded_test());
+  assertEquals(0, overloaded_test());
 
   fast_c_api.reset_counts();
   %OptimizeFunctionOnNextCall(overloaded_test);
-  assertThrows(() => overloaded_test());
+  assertEquals(0, overloaded_test());
   assertOptimized(overloaded_test);
   assertEquals(0, fast_c_api.fast_call_count());
 })();
@@ -196,4 +172,45 @@ assertEquals(1, fast_c_api.slow_call_count());
   // (SimplifiedLowering takes the type from the first overloaded function).
   assertUnoptimized(overloaded_test);
   assertEquals(0, fast_c_api.fast_call_count());
+})();
+
+//----------- Test different TypedArray functions. -----------
+// ----------- add_all_<TYPE>_typed_array -----------
+// `add_all_<TYPE>_typed_array` have the following signature:
+// double add_all_<TYPE>_typed_array(bool /*should_fallback*/, FastApiTypedArray<TYPE>)
+
+(function () {
+  function int32_test(should_fallback = false) {
+    let typed_array = new Int32Array([-42, 1, 2, 3]);
+    return fast_c_api.add_all_int32_typed_array(false /* should_fallback */, typed_array);
+  }
+
+  %PrepareFunctionForOptimization(int32_test);
+  let result = int32_test();
+  assertEquals(-36, result);
+
+  fast_c_api.reset_counts();
+  %OptimizeFunctionOnNextCall(int32_test);
+  result = int32_test();
+  assertEquals(-36, result);
+  assertOptimized(int32_test);
+  assertEquals(1, fast_c_api.fast_call_count());
+})();
+
+(function () {
+  function uint32_test(should_fallback = false) {
+    let typed_array = new Uint32Array([1, 2, 3]);
+    return fast_c_api.add_all_uint32_typed_array(false /* should_fallback */, typed_array);
+  }
+
+  %PrepareFunctionForOptimization(uint32_test);
+  let result = uint32_test();
+  assertEquals(6, result);
+
+  fast_c_api.reset_counts();
+  %OptimizeFunctionOnNextCall(uint32_test);
+  result = uint32_test();
+  assertEquals(6, result);
+  assertOptimized(uint32_test);
+  assertEquals(1, fast_c_api.fast_call_count());
 })();

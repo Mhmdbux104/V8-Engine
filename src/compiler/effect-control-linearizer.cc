@@ -5053,9 +5053,59 @@ Node* EffectControlLinearizer::AdaptFastCallArgument(
 
       return stack_slot;
     }
-    case CTypeInfo::SequenceType::kIsTypedArray:
-      // TODO(mslekova): Implement typed arrays.
-      return node;
+    case CTypeInfo::SequenceType::kIsTypedArray: {
+      // Check that the value is a HeapObject.
+      Node* value_is_smi = ObjectIsSmi(node);
+      __ GotoIf(value_is_smi, if_error);
+
+      ElementsKind expected_elements_kind =
+          fast_api_call::GetTypedArrayElementsKind(arg_type.GetType());
+      Node* value_map = __ LoadField(AccessBuilder::ForMap(), node);
+      Node* value_instance_type =
+          __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+      Node* value_is_typed_array = __ Word32Equal(
+          value_instance_type, __ Int32Constant(JS_TYPED_ARRAY_TYPE));
+      __ GotoIfNot(value_is_typed_array, if_error);
+
+      Node* bit_field2 =
+          __ LoadField(AccessBuilder::ForMapBitField2(), value_map);
+      Node* mask = __ Int32Constant(Map::Bits2::ElementsKindBits::kMask);
+      Node* andit = __ Word32And(bit_field2, mask);
+      Node* shift = __ Int32Constant(Map::Bits2::ElementsKindBits::kShift);
+      Node* kind = __ Word32Shr(andit, shift);
+
+      Node* value_is_expected_elements_kind =
+          __ Word32Equal(kind, __ Int32Constant(expected_elements_kind));
+      __ GotoIfNot(value_is_expected_elements_kind, if_error);
+
+      // TODO(mslekova): Check for IsDetached, IsExternalized or IsShared.
+
+      // Unpack the store and length, and store them to a struct
+      // FastApiTypedArray.
+      int kAlign = alignof(FastApiTypedArray<int32_t>);
+      int kSize = sizeof(FastApiTypedArray<int32_t>);
+      CHECK_EQ(kSize, sizeof(uintptr_t) + sizeof(size_t));
+
+      Node* elements =
+          __ LoadField(AccessBuilder::ForJSTypedArrayBasePointer(), node);
+      // TODO(mslekova): Explain this magic.
+      Node* raw_elements_start = __ IntAdd(
+          elements, __ Int32Constant(JSTypedArray::kHeaderSize -
+                                     JSTypedArray::kBasePointerOffset - 1));
+      Node* length_in_bytes =
+          __ LoadField(AccessBuilder::ForJSTypedArrayLength(), node);
+
+      Node* stack_slot = __ StackSlot(kSize, kAlign);
+
+      __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                   kNoWriteBarrier),
+               stack_slot, 0, raw_elements_start);
+      __ Store(
+          StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
+          stack_slot, sizeof(uintptr_t), length_in_bytes);
+
+      return stack_slot;
+    }
     default: {
       UNREACHABLE();
     }
@@ -5069,14 +5119,8 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
     GraphAssemblerLabel<0>* if_error) {
   static constexpr int kReceiver = 1;
 
-  auto merge = __ MakeLabel(MachineRepresentation::kTagged);
-
-  int kAlign = alignof(uintptr_t);
-  int kSize = sizeof(uintptr_t);
-  Node* stack_slot = __ StackSlot(kSize, kAlign);
-  __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
-                               kNoWriteBarrier),
-           stack_slot, 0, node);
+  auto merge = __ MakeLabel(MachineRepresentation::kTagged,
+                            MachineRepresentation::kTagged);
 
   for (size_t func_index = 0; func_index < c_functions.size(); func_index++) {
     const CFunctionInfo* c_signature = c_functions[func_index].signature;
@@ -5101,34 +5145,74 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
             value_instance_type, __ Int32Constant(JS_ARRAY_TYPE));
         __ GotoIfNot(value_is_js_array, &next);
 
+        int kAlign = alignof(uintptr_t);
+        int kSize = sizeof(uintptr_t);
+        Node* stack_slot = __ StackSlot(kSize, kAlign);
+
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 stack_slot, 0, node);
+
         Node* target_address = __ ExternalConstant(
             ExternalReference::Create(c_functions[func_index].address));
-        __ Goto(&merge, target_address);
+        __ Goto(&merge, target_address, stack_slot);
         break;
       }
 
       case CTypeInfo::SequenceType::kIsTypedArray: {
         // Check that the value is a TypedArray with a type that matches the
         // type declared in the c-function.
-        ElementsKind typed_array_elements_kind =
+        // TODO(mslekova): Deduplicate with AdaptFastCallArgument.
+        ElementsKind expected_elements_kind =
             fast_api_call::GetTypedArrayElementsKind(
                 overloads_resolution_result.element_type);
-
         Node* value_map = __ LoadField(AccessBuilder::ForMap(), node);
-        Node* value_bit_field2 =
+        Node* value_instance_type =
+            __ LoadField(AccessBuilder::ForMapInstanceType(), value_map);
+        Node* value_is_typed_array = __ Word32Equal(
+            value_instance_type, __ Int32Constant(JS_TYPED_ARRAY_TYPE));
+        __ GotoIfNot(value_is_typed_array, &next);
+
+        Node* bit_field2 =
             __ LoadField(AccessBuilder::ForMapBitField2(), value_map);
-        Node* value_elements_kind = __ WordShr(
-            __ WordAnd(value_bit_field2,
-                       __ Int32Constant(Map::Bits2::ElementsKindBits::kMask)),
-            __ Int32Constant(Map::Bits2::ElementsKindBits::kShift));
-        Node* is_same_kind = __ Word32Equal(
-            value_elements_kind,
-            __ Int32Constant(GetPackedElementsKind(typed_array_elements_kind)));
-        __ GotoIfNot(is_same_kind, &next);
+        Node* mask = __ Int32Constant(Map::Bits2::ElementsKindBits::kMask);
+        Node* andit = __ Word32And(bit_field2, mask);
+        Node* shift = __ Int32Constant(Map::Bits2::ElementsKindBits::kShift);
+        Node* kind = __ Word32Shr(andit, shift);
+
+        Node* value_is_expected_elements_kind =
+            __ Word32Equal(kind, __ Int32Constant(expected_elements_kind));
+        __ GotoIfNot(value_is_expected_elements_kind, &next);
+
+        // TODO(mslekova): Check for IsDetached, IsExternalized or IsShared.
+
+        // Unpack the store and length, and store them to a struct
+        // FastApiTypedArray.
+        Node* elements =
+            __ LoadField(AccessBuilder::ForJSTypedArrayBasePointer(), node);
+        // TODO(mslekova): Explain this magic.
+        Node* raw_elements_start = __ IntAdd(
+            elements, __ Int32Constant(JSTypedArray::kHeaderSize -
+                                       JSTypedArray::kBasePointerOffset - 1));
+        Node* length_in_bytes =
+            __ LoadField(AccessBuilder::ForJSTypedArrayLength(), node);
+
+        int kAlign = alignof(FastApiTypedArray<int32_t>);
+        int kSize = sizeof(FastApiTypedArray<int32_t>);
+        CHECK_EQ(kSize, sizeof(uintptr_t) + sizeof(size_t));
+
+        Node* stack_slot = __ StackSlot(kSize, kAlign);
+
+        __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
+                                     kNoWriteBarrier),
+                 stack_slot, 0, raw_elements_start);
+        __ Store(StoreRepresentation(MachineRepresentation::kWord32,
+                                     kNoWriteBarrier),
+                 stack_slot, sizeof(uintptr_t), length_in_bytes);
 
         Node* target_address = __ ExternalConstant(
             ExternalReference::Create(c_functions[func_index].address));
-        __ Goto(&merge, target_address);
+        __ Goto(&merge, target_address, stack_slot);
         break;
       }
 
@@ -5142,7 +5226,7 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
   __ Goto(if_error);
 
   __ Bind(&merge);
-  return {merge.PhiAt(0), stack_slot};
+  return {merge.PhiAt(0), merge.PhiAt(1)};
 }
 
 Node* EffectControlLinearizer::WrapFastCall(
