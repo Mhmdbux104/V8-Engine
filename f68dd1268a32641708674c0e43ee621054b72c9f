@@ -33,6 +33,24 @@
       "message": "Thanks! lgtm. I wonder if we can just drop that optimization. If it\u0027s just to reduce the number of strong pointers then I am not sure how important that is. Though I think it is better as a follow up CL for later.",
       "revId": "f68dd1268a32641708674c0e43ee621054b72c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc5bdc8_5ed83705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-13T18:26:52Z",
+      "side": 1,
+      "message": "test-heap.cc has two tests that fail at\n    CHECK(code-\u003emarked_for_deoptimization());\nwhen removing it completely.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/heap/test-heap.cc;l\u003d4165?q\u003dCellsInOptimizedCodeAreWeak\u0026ss\u003dchromium",
+      "parentUuid": "d9f1e45c_01bada9a",
+      "revId": "f68dd1268a32641708674c0e43ee621054b72c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
