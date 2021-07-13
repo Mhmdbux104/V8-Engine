@@ -16,6 +16,23 @@
       "message": "PTAL, PS2 contains the fix. It\u0027s really unfortunate that we don\u0027t have CQ coverage for PKU :/ ",
       "revId": "f43dc333c64ea4cdaaccee77d5e4c593b1b0dac6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fba1490_b2c04574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-13T13:16:07Z",
+      "side": 1,
+      "message": "Ha, nice typo. LGTM.",
+      "revId": "f43dc333c64ea4cdaaccee77d5e4c593b1b0dac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
