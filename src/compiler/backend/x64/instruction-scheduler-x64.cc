@@ -122,8 +122,6 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64BitcastDL:
     case kX64BitcastIF:
     case kX64BitcastLD:
-    case kX64Lea32:
-    case kX64Lea:
     case kX64Dec32:
     case kX64Inc32:
     case kX64Pinsrb:
@@ -349,9 +347,11 @@ int InstructionScheduler::GetTargetInstructionFlags(
     case kX64S8x2Reverse:
     case kX64V128AnyTrue:
     case kX64I8x16AllTrue:
-      return (instr->addressing_mode() == kMode_None)
-                 ? kNoOpcodeFlags
-                 : kIsLoadOperation | kHasSideEffect;
+      return (instr->addressing_mode() == kMode_None) ? kNoOpcodeFlags
+                                                      : kIsLoadOperation;
+    case kX64Lea32:
+    case kX64Lea:
+      return kNoOpcodeFlags;
 
     case kX64Idiv:
     case kX64Idiv32:
