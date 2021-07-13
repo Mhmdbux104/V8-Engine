@@ -34,6 +34,24 @@
       "parentUuid": "9d084773_d1182eb9",
       "revId": "0305b058d1fdf252739dc0e84556536573cd96d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3d2ade6_4a9069bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T15:47:13Z",
+      "side": 1,
+      "message": "And it seems like pprof is working with chrome, which will help us quite a bit more to investigate where to squeeze out CPU cycles.",
+      "parentUuid": "680236fa_180061cf",
+      "revId": "0305b058d1fdf252739dc0e84556536573cd96d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
