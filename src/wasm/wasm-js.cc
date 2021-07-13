@@ -1466,8 +1466,18 @@ void WebAssemblyTag(const v8::FunctionCallbackInfo<v8::Value>& args) {
   // Set the tag index to 0. It is only used for debugging purposes, and has no
   // meaningful value when declared outside of a wasm module.
   auto tag = i::WasmExceptionTag::New(i_isolate, 0);
-  i::Handle<i::Object> exception =
+  i::Handle<i::JSObject> exception =
       i::WasmExceptionObject::New(i_isolate, &sig, tag);
+
+  if (enabled_features.has_type_reflection()) {
+    // Install type getter.
+    i::JSObject::AddProperty(
+        i_isolate, exception, "type",
+        i::Handle<i::Object>(i_isolate->native_context()->wasm_exception_type(),
+                             i_isolate),
+        i::DONT_ENUM);
+  }
+
   args.GetReturnValue().Set(Utils::ToLocal(exception));
 }
 
@@ -1621,6 +1631,7 @@ constexpr const char* kName_WasmGlobalObject = "WebAssembly.Global";
 constexpr const char* kName_WasmMemoryObject = "WebAssembly.Memory";
 constexpr const char* kName_WasmInstanceObject = "WebAssembly.Instance";
 constexpr const char* kName_WasmTableObject = "WebAssembly.Table";
+constexpr const char* kName_WasmExceptionObject = "WebAssembly.Tag";
 
 #define EXTRACT_THIS(var, WasmType)                                  \
   i::Handle<i::WasmType> var;                                        \
@@ -1849,6 +1860,24 @@ void WebAssemblyMemoryType(const v8::FunctionCallbackInfo<v8::Value>& args) {
     max_size.emplace(static_cast<uint32_t>(max_size64));
   }
   auto type = i::wasm::GetTypeForMemory(i_isolate, min_size, max_size);
+  args.GetReturnValue().Set(Utils::ToLocal(type));
+}
+
+// WebAssembly.Tag.type() -> FunctionType
+void WebAssemblyTagType(const v8::FunctionCallbackInfo<v8::Value>& args) {
+  v8::Isolate* isolate = args.GetIsolate();
+  HandleScope scope(isolate);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ScheduledErrorThrower thrower(i_isolate, "WebAssembly.Tag.type()");
+
+  EXTRACT_THIS(tag, WasmExceptionObject);
+  if (thrower.error()) return;
+
+  int n = tag->serialized_signature().length();
+  std::vector<i::wasm::ValueType> data(n);
+  tag->serialized_signature().copy_out(0, data.data(), n);
+  const i::wasm::FunctionSig sig{0, data.size(), data.data()};
+  auto type = i::wasm::GetTypeForFunction(i_isolate, &sig);
   args.GetReturnValue().Set(Utils::ToLocal(type));
 }
 
@@ -2290,6 +2319,16 @@ void WasmJs::Install(Isolate* isolate, bool exposed_on_global_object) {
     Handle<JSFunction> exception_constructor =
         InstallConstructorFunc(isolate, webassembly, "Tag", WebAssemblyTag);
     context->set_wasm_exception_constructor(*exception_constructor);
+
+    if (enabled_features.has_type_reflection()) {
+      Handle<String> name = v8_str(isolate, "type");
+      Handle<JSFunction> tag_type =
+          CreateFunc(isolate, name, WebAssemblyTagType, true,
+                     SideEffectType::kHasNoSideEffect);
+      tag_type->shared().set_length(1);
+      context->set_wasm_exception_type(*tag_type);
+    }
+
     SetDummyInstanceTemplate(isolate, exception_constructor);
     JSFunction::EnsureHasInitialMap(exception_constructor);
     Handle<JSObject> exception_proto(
