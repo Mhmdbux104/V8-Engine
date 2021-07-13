@@ -587,7 +587,7 @@ class V8_EXPORT_PRIVATE WasmInstanceObject : public JSObject {
                                     Handle<WasmModuleObject>);
 };
 
-// Representation of WebAssembly.Exception JavaScript-level object.
+// Representation of WebAssembly.Tag JavaScript-level object.
 class WasmExceptionObject : public JSObject {
  public:
   DECL_CAST(WasmExceptionObject)
