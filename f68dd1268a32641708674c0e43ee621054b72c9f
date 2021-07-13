@@ -16,6 +16,23 @@
       "message": "Mythri, this is the fix for the issue I told you about. Adding Leszek for another pair of eyes. Thanks!",
       "revId": "f68dd1268a32641708674c0e43ee621054b72c9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f1e45c_01bada9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-13T18:12:33Z",
+      "side": 1,
+      "message": "Thanks! lgtm. I wonder if we can just drop that optimization. If it\u0027s just to reduce the number of strong pointers then I am not sure how important that is. Though I think it is better as a follow up CL for later.",
+      "revId": "f68dd1268a32641708674c0e43ee621054b72c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
