@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de28dd6b_e2b116ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T13:19:16Z",
+      "side": 1,
+      "message": "Hi Jakob, since I remember you gave me the cool idea to use the Python flags config, could you take a look at this one please? Thanks!",
+      "revId": "5c328e774c55ea6d07b89408831e8c783112333a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
