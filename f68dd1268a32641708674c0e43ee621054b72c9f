@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99676fe_272f2d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-13T17:46:23Z",
+      "side": 1,
+      "message": "Mythri, this is the fix for the issue I told you about. Adding Leszek for another pair of eyes. Thanks!",
+      "revId": "f68dd1268a32641708674c0e43ee621054b72c9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
