@@ -1743,6 +1743,14 @@ void InstanceBuilder::ProcessExports(Handle<WasmInstanceObject> instance) {
               isolate_);
           wrapper =
               WasmExceptionObject::New(isolate_, exception.sig, exception_tag);
+          if (enabled_.has_type_reflection()) {
+            JSObject::AddProperty(
+                isolate_, Handle<JSObject>::cast(wrapper), "type",
+                Handle<Object>(
+                    isolate_->native_context()->wasm_exception_type(),
+                    isolate_),
+                DONT_ENUM);
+          }
           exception_wrappers_[exp.index] = wrapper;
         }
         desc.set_value(wrapper);
