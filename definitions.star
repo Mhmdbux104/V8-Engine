@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 versions = {
+    "main": "9.3",
     "beta": "9.2",
     "stable": "9.1",
     "extended": "9.0",
