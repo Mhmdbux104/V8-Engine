@@ -423,6 +423,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a148911_3317e44d",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T13:00:55Z",
+      "side": 1,
+      "message": "Right, let\u0027s see if adding Windows support is easy enough to do it in a follow-up CL. I\u0027ll need to fire up a Windows VM to test this.\nAs the goal of this CL is to get fuzzer coverage, and most fuzzers run on Linux anyway, I limited support to POSIX for now. That should be good enough initially, and if any configuration we are testing fails we will learn about that immediately and can fix it.\nNote that this is not production code anyway, so temporary breakages are not the end of the world.",
+      "parentUuid": "28fa25c0_b7c6bb10",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7610c977_2d7a128e",
