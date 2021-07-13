@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "748fb961_08acc475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T12:53:48Z",
+      "side": 1,
+      "message": "The problem with putting the probing in SimMemory::Read/Write is not so much performance (the overhead should be negligible), but that sometimes some effect of the instruction is already applied before those methods are called. E.g. Simulator::ld1r first calls dst.ClearForWrite() before doing the first read.\nHence I think it\u0027s better to explicitly probe before doing anything else.\nIf there is no central bottleneck that I missed, then I think the code as it is is actually OK. It\u0027s just 8 locations after all.",
+      "parentUuid": "d591a991_0e8aea7d",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df0c117e_18cfd9c6",
@@ -82,6 +100,30 @@
       "writtenOn": "2021-07-09T15:05:49Z",
       "side": 1,
       "message": "I wonder if it would be cleaner to move the address calculation into ProbeMemory, and add a second parameter here for the access size. All calls to ProbeMemory have the shape {ProbeMemory(address + access_size -1)}, So changing the code to {ProbeMemory(address, access_size)} looks more clean.",
+      "range": {
+        "startLine": 72,
+        "startChar": 38,
+        "endLine": 72,
+        "endChar": 45
+      },
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737c9a79_02617779",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T12:53:48Z",
+      "side": 1,
+      "message": "Right, I like that idea. If it ever turns out that for some reason or some future use cases we need to check more than just the last accessed byte, this refactoring will also make it easier to change this. Done.",
+      "parentUuid": "df0c117e_18cfd9c6",
       "range": {
         "startLine": 72,
         "startChar": 38,
@@ -109,6 +151,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9c86674_75166f1a",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T12:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0c53387_92614d50",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8ff01c_f8b3d424",
@@ -126,6 +186,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c04146e7_b0352165",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1821,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T12:53:48Z",
+      "side": 1,
+      "message": "Oh, I think I thought it\u0027s used for computing the access_size, but since it\u0027s not, I moved it back.",
+      "parentUuid": "eb8ff01c_f8b3d424",
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f5cbf81_daa58913",
@@ -139,6 +217,30 @@
       "writtenOn": "2021-07-09T21:49:16Z",
       "side": 1,
       "message": "nit: if",
+      "range": {
+        "startLine": 1506,
+        "startChar": 35,
+        "endLine": 1506,
+        "endChar": 37
+      },
+      "revId": "00c9a1bf5e0d118a1fdd585fa5e39466243c7c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3effdf40_b8d30509",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1506,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-13T12:53:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f5cbf81_daa58913",
       "range": {
         "startLine": 1506,
         "startChar": 35,
