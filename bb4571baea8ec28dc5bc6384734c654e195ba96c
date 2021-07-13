@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc317e83_0cd3e6a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T12:54:55Z",
+      "side": 1,
+      "message": "Hi Zhi, could you PTAL? This should save us from future timeouts, this regression test doesn\u0027t really need TSAN coverage IMO.",
+      "revId": "bb4571baea8ec28dc5bc6384734c654e195ba96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
