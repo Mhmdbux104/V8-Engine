@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1dfcd0f6_80fdefdc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-13T15:09:44Z",
+      "side": 1,
+      "message": "Thanks for the context. This makes sense as something to measure and I could see how profiling might be more convenient here. \n\nHowever I\u0027m still really concerned that all this will measure is the overhead of the LogFunctionExecutionStart/Stop functions, particularly as these functions write to a file on ever function invocation. I also don\u0027t think the fact that you are comparing one-shot vs multi-shot functions helps here since the one-shot functions will also call other functions themself and so will still see quite some overhead from these logging functions. I think you might end up measuring a proxy for \"number of function calls made by one-shot vs multi-shot\" instead of actual JavaScript runtime since the logging ends up dominating. \n\nDid you try running this on a page with and without the logging with RCS enabled to see the relative overhead on both the JS and C++ buckets?",
+      "parentUuid": "208a80b5_06ebf69f",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82cb81b9_13f3edd3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 18
