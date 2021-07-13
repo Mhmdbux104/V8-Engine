@@ -16,6 +16,23 @@
       "message": "Thanks Georg, comments addressed.",
       "revId": "22d6d05bfebc4a22b8fdd820c2ba7e197e5fa689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a6a7472_a44c27a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-13T08:05:31Z",
+      "side": 1,
+      "message": "Leszek, could you have a second look?",
+      "revId": "22d6d05bfebc4a22b8fdd820c2ba7e197e5fa689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
