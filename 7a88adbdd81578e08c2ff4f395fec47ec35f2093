@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7a88adbdd81578e08c2ff4f395fec47ec35f2093",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476662dd_693bd408",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3010,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-13T16:30:02Z",
+      "side": 1,
+      "message": "Is this correct?\nWith v8_enable_runtime_call_stats \u003d\u003d false we always enter the path we previously only did when runtime_stats were enabled via flag?",
+      "revId": "7a88adbdd81578e08c2ff4f395fec47ec35f2093",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
