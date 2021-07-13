@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42925d9d_828589cb",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T10:10:08Z",
+      "side": 1,
+      "message": "nit: d8.file.execute is the new way 😊 (I haven\u0027t come around to remove the old code)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "fe0219adaf54bf518bb0a20276f790ba6666fc97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
