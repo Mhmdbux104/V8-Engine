@@ -46,6 +46,30 @@
       },
       "revId": "16d1558a797e047b128d00f026c8e5d86980cb10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f96236a_9840b6b3",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-13T09:38:41Z",
+      "side": 1,
+      "message": "Agreed. Specifically, I think Liftoff should write full zero-extended X regs to stack slots (like TF does), to maintain our assumptions about stuff being zero-extended. Not in this CL though :-)",
+      "parentUuid": "5a31b0e6_cfb2f37d",
+      "range": {
+        "startLine": 467,
+        "startChar": 25,
+        "endLine": 467,
+        "endChar": 77
+      },
+      "revId": "16d1558a797e047b128d00f026c8e5d86980cb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
