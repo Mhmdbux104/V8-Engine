@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d742f0_0a268c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T07:47:56Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3c9a9ef_26cb9177",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1643,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T07:47:56Z",
+      "side": 1,
+      "message": "nit: maybe add a little comment why you used the f-ing abbreviation here (we should have probably done this in a few more places) 😄",
+      "range": {
+        "startLine": 1643,
+        "startChar": 0,
+        "endLine": 1643,
+        "endChar": 73
+      },
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f505aedf_d5878f57",
+        "filename": "tools/system-analyzer/processor.mjs",
+        "patchSetId": 18
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T07:47:56Z",
+      "side": 1,
+      "message": "nit: I guess for performance reasons we could turn this into a faster for (let i \u003d 0...) loop, probably good enough though.",
+      "range": {
+        "startLine": 542,
+        "startChar": 34,
+        "endLine": 542,
+        "endChar": 54
+      },
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
