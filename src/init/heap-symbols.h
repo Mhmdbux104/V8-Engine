@@ -224,7 +224,6 @@
   V(_, global_string, "global")                                       \
   V(_, globalThis_string, "globalThis")                               \
   V(_, groups_string, "groups")                                       \
-  V(_, GrowableSharedArrayBuffer_string, "GrowableSharedArrayBuffer") \
   V(_, has_string, "has")                                             \
   V(_, has_indices_string, "hasIndices")                              \
   V(_, ignoreCase_string, "ignoreCase")                               \
@@ -299,7 +298,7 @@
   V(_, ReflectHas_string, "Reflect.has")                              \
   V(_, RegExp_string, "RegExp")                                       \
   V(_, regexp_to_string, "[object RegExp]")                           \
-  V(_, ResizableArrayBuffer_string, "ResizableArrayBuffer")           \
+  V(_, resizable_string, "resizable")                                 \
   V(_, resolve_string, "resolve")                                     \
   V(_, return_string, "return")                                       \
   V(_, revoke_string, "revoke")                                       \

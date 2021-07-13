@@ -2723,11 +2723,10 @@ Handle<JSArrayBuffer> Factory::NewJSSharedArrayBuffer(
   Handle<Map> map;
   if (backing_store->is_resizable()) {
     DCHECK(FLAG_harmony_rab_gsab);
-    map = Handle<Map>(isolate()
-                          ->native_context()
-                          ->growable_shared_array_buffer_fun()
-                          .initial_map(),
-                      isolate());
+    // FIXME: how to get the right map? Do we need a different map?
+    map = Handle<Map>(
+        isolate()->native_context()->shared_array_buffer_fun().initial_map(),
+        isolate());
   } else {
     map = Handle<Map>(
         isolate()->native_context()->shared_array_buffer_fun().initial_map(),
