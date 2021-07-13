@@ -5390,7 +5390,9 @@ Reduction JSCallReducer::ReduceForInsufficientFeedback(
   Node* frame_state =
       NodeProperties::FindFrameStateBefore(node, jsgraph()->Dead());
   Node* deoptimize = graph()->NewNode(
-      common()->Deoptimize(DeoptimizeKind::kSoft, reason, FeedbackSource()),
+      common()->Deoptimize(DeoptimizeKind::kSoft, reason,
+                           static_cast<NodeId>(graph()->NodeCount()),
+                           FeedbackSource()),
       frame_state, effect, control);
   // TODO(bmeurer): This should be on the AdvancedReducer somehow.
   NodeProperties::MergeControlToEnd(graph(), common(), deoptimize);

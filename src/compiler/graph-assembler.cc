@@ -829,10 +829,11 @@ Node* GraphAssembler::DeoptimizeIf(DeoptimizeReason reason,
                                    FeedbackSource const& feedback,
                                    Node* condition, Node* frame_state,
                                    IsSafetyCheck is_safety_check) {
-  return AddNode(
-      graph()->NewNode(common()->DeoptimizeIf(DeoptimizeKind::kEager, reason,
-                                              feedback, is_safety_check),
-                       condition, frame_state, effect(), control()));
+  return AddNode(graph()->NewNode(
+      common()->DeoptimizeIf(DeoptimizeKind::kEager, reason,
+                             static_cast<NodeId>(graph()->NodeCount()),
+                             feedback, is_safety_check),
+      condition, frame_state, effect(), control()));
 }
 
 Node* GraphAssembler::DeoptimizeIf(DeoptimizeKind kind, DeoptimizeReason reason,
@@ -840,7 +841,9 @@ Node* GraphAssembler::DeoptimizeIf(DeoptimizeKind kind, DeoptimizeReason reason,
                                    Node* condition, Node* frame_state,
                                    IsSafetyCheck is_safety_check) {
   return AddNode(graph()->NewNode(
-      common()->DeoptimizeIf(kind, reason, feedback, is_safety_check),
+      common()->DeoptimizeIf(kind, reason,
+                             static_cast<NodeId>(graph()->NodeCount()),
+                             feedback, is_safety_check),
       condition, frame_state, effect(), control()));
 }
 
@@ -850,7 +853,9 @@ Node* GraphAssembler::DeoptimizeIfNot(DeoptimizeKind kind,
                                       Node* condition, Node* frame_state,
                                       IsSafetyCheck is_safety_check) {
   return AddNode(graph()->NewNode(
-      common()->DeoptimizeUnless(kind, reason, feedback, is_safety_check),
+      common()->DeoptimizeUnless(kind, reason,
+                                 static_cast<NodeId>(graph()->NodeCount()),
+                                 feedback, is_safety_check),
       condition, frame_state, effect(), control()));
 }
 
