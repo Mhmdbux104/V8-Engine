@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8360144c_d6aa7b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-13T18:28:08Z",
+      "side": 1,
+      "message": "Forgot to say: Leszek, please see the issue for context. Even though the CL already landed I\u0027d still appreciate your input.",
+      "revId": "374354bfe4a30740b96936b33e522d6fcd1cda67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
