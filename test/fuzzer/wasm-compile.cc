@@ -1633,7 +1633,7 @@ FunctionSig* GenerateSig(Zone* zone, DataRange* data, SigKind sig_kind) {
 class WasmCompileFuzzer : public WasmExecutionFuzzer {
   bool GenerateModule(Isolate* isolate, Zone* zone,
                       base::Vector<const uint8_t> data,
-                      ZoneBuffer* buffer) override {
+                      ZoneBuffer* buffer, bool liftoff_as_reference) override {
     TestSignatures sigs;
 
     WasmModuleBuilder builder(zone);
@@ -1693,12 +1693,21 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     for (int i = 0; i < num_functions; ++i) {
       builder.SetIndirectFunction(i, i);
     }
-
+    if (liftoff_as_reference) {
+      ValueType t[4] = {ValueType::kI32,
+                   ValueType::kI64,
+                   ValueType::kF32,
+                   ValueType::kF64};
+      uint32_t count = 4;
+      uint32_t offset[4];
+      StructType struct_fuz(count, offset, t);
+      builder.AddStructType(struct_fuz.get());
+    }
     builder.SetMaxMemorySize(32);
     // We enable shared memory to be able to test atomics.
     builder.SetHasSharedMemory();
     builder.WriteTo(buffer);
-
+    
     return true;
   }
 };
