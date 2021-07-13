@@ -33,6 +33,46 @@
       "message": "Leszek, could you have a second look?",
       "revId": "22d6d05bfebc4a22b8fdd820c2ba7e197e5fa689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5da8bfe_3dab5968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-13T08:13:13Z",
+      "side": 1,
+      "message": "lgtm with suggestion / implementation bikeshedding",
+      "revId": "22d6d05bfebc4a22b8fdd820c2ba7e197e5fa689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861af526_09ce379d",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-13T08:13:13Z",
+      "side": 1,
+      "message": "I don\u0027t have a _strong_ opinion here, so I won\u0027t block on it, but I\u0027d find it more readable if this were a copy of the above, or maybe even if there was a parameter on the above for \"allow_coersion\", with default \"true\". These kinds of nested predicates with carved out exclusions are hard to reason about for me.",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 518,
+        "endChar": 44
+      },
+      "revId": "22d6d05bfebc4a22b8fdd820c2ba7e197e5fa689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
