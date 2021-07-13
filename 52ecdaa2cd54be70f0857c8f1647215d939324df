@@ -35,6 +35,74 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10be4b53_11357a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-13T08:57:48Z",
+      "side": 1,
+      "message": "A couple of drive-by comments.",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a765372_1f058890",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-13T08:57:48Z",
+      "side": 1,
+      "message": "I worry that the frame building and runtime calls will distort the performance behaviour, particularly of relatively short functions where the runtime calls might be 2-3x the overhead of the function itself. Did you do any analysis of this? Would sampling profiling (e.g., --prof) not give the numbers you are looking for?",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82cb81b9_13f3edd3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-13T08:57:48Z",
+      "side": 1,
+      "message": "Is this required, or could we just pass --log-all at runtime?",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b315a13_80df2984",
+        "filename": "src/interpreter/interpreter-assembler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-13T08:57:48Z",
+      "side": 1,
+      "message": "nit - could you replace the other LoadRegister(Register::function_closure)... calls to call this new function instead.",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3c9a9ef_26cb9177",
