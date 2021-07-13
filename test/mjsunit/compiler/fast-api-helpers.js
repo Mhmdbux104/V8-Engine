@@ -1,0 +1,20 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+// Flags: --turbo-fast-api-calls --allow-natives-syntax --opt
+
+// Helper for sequence tests.
+function optimize_and_check(func, fast_count, slow_count, expected) {
+  %PrepareFunctionForOptimization(func);
+  let result = func();
+  assertEquals(expected, result);
+
+  fast_c_api.reset_counts();
+  %OptimizeFunctionOnNextCall(func);
+  result = func();
+  assertEquals(expected, result);
+  assertOptimized(func);
+  assertEquals(fast_count, fast_c_api.fast_call_count());
+  assertEquals(slow_count, fast_c_api.slow_call_count());
+}
