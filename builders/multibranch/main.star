@@ -257,6 +257,7 @@ in_category(
     ),
     main_multibranch_builder(
         name = "V8 Linux64 - debug",
+        parent_builder = "V8 Linux64 - debug builder",
         triggered_by_gitiles = False,
         dimensions = {"host_class": "multibot"},
         properties = {"builder_group": "client.v8"},
