@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c07214e4be2b7eadbea502ea3d5b11605b310934",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50141017_39a28176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-13T09:53:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c07214e4be2b7eadbea502ea3d5b11605b310934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d10a7dd_505b9854",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-13T09:53:17Z",
+      "side": 1,
+      "message": "To unify different implementations more, we could move this business to the `CodeSpaceWriteScope` ctor/dtor, as the M1 version already does it (see code-space-access.cc:23). Not in this CL though :-)",
+      "range": {
+        "startLine": 1959,
+        "startChar": 2,
+        "endLine": 1959,
+        "endChar": 53
+      },
+      "revId": "c07214e4be2b7eadbea502ea3d5b11605b310934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
