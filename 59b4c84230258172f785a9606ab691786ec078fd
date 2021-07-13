@@ -33,6 +33,24 @@
       "message": "I just realized that exception types do not expect a \"result\" field unlike function types. I will upload a patch and ping you again when this is fixed.",
       "revId": "59b4c84230258172f785a9606ab691786ec078fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69eb7fc5_1630dfbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-13T16:05:45Z",
+      "side": 1,
+      "message": "Fixed, this is ready for review now.",
+      "parentUuid": "d9dad588_e94ebb54",
+      "revId": "59b4c84230258172f785a9606ab691786ec078fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
