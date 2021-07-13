@@ -407,6 +407,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "28fa25c0_b7c6bb10",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-13T02:46:35Z",
+      "side": 1,
+      "message": "I didn\u0027t mean you should try to make this work on Windows.  What I meant was that you should probably make sure that this won\u0027t accidentally get compiled in on Windows.  I didn\u0027t see any conditionals in the .cc file or the GN file that would stop this being built on Windows.\n\nBack when we used the Microsoft C++ compiler for building Chromium/V8 for Windows, this inline assembly syntax wasn\u0027t supported by the compiler, so this would have been rejected, but I\u0027m not sure what the situation is now with Clang on Windows.",
+      "parentUuid": "25aac7d1_32d6d56e",
+      "revId": "9c79051e898b612ec42434a0acabcd2338c9f33c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7610c977_2d7a128e",
         "filename": "src/trap-handler/trap-handler-simulator.h",
         "patchSetId": 4
