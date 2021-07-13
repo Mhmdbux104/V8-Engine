@@ -396,6 +396,24 @@
       "parentUuid": "860d75a0_e4a6cf96",
       "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06963635_e6b102ae",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T09:11:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e01d9243_ca1fe9c3",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
