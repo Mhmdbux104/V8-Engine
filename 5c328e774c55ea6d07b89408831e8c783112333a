@@ -16,6 +16,23 @@
       "message": "Hi Jakob, since I remember you gave me the cool idea to use the Python flags config, could you take a look at this one please? Thanks!",
       "revId": "5c328e774c55ea6d07b89408831e8c783112333a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a776007_d32946ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-13T13:20:23Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "5c328e774c55ea6d07b89408831e8c783112333a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
