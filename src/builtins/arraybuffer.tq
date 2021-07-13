@@ -18,38 +18,8 @@ transitioning javascript builtin ArrayBufferPrototypeGetByteLength(
     ThrowTypeError(
         MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
   }
-  // 4. If IsResizableArrayBuffer(O) is true, throw a TypeError exception.
-  if (IsResizableArrayBuffer(o)) {
-    ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  }
-  // 5. If IsDetachedBuffer(O) is true, throw a TypeError exception.
+  // 4. If IsDetachedBuffer(O) is true, throw a TypeError exception.
   // TODO(v8:4895): We don't actually throw here.
-  // 6. Let length be O.[[ArrayBufferByteLength]].
-  const length = o.byte_length;
-  // 7. Return length.
-  return Convert<Number>(length);
-}
-
-// #sec-get-sharedarraybuffer.prototype.bytelength
-transitioning javascript builtin SharedArrayBufferPrototypeGetByteLength(
-    js-implicit context: NativeContext, receiver: JSAny)(): Number {
-  // 1. Let O be the this value.
-  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferData]]).
-  const functionName = 'get SharedArrayBuffer.prototype.byteLength';
-  const o = Cast<JSArrayBuffer>(receiver) otherwise
-  ThrowTypeError(
-      MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  // 3. Perform ? RequireInternalSlot(O, [[ArrayBufferData]]).
-  if (!IsSharedArrayBuffer(o)) {
-    ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  }
-  // 4. If IsResizableArrayBuffer(O) is true, throw a TypeError exception.
-  if (IsResizableArrayBuffer(o)) {
-    ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  }
   // 5. Let length be O.[[ArrayBufferByteLength]].
   const length = o.byte_length;
   // 6. Return length.
@@ -80,53 +50,62 @@ transitioning javascript builtin ResizableArrayBufferPrototypeGetByteLength(
   return Convert<Number>(length);
 }
 
-// #sec-get-resizablearraybuffer.prototype.maxbytelength
-transitioning javascript builtin ResizableArrayBufferPrototypeGetMaxByteLength(
+// #sec-get-arraybuffer.prototype.maxbytelength
+transitioning javascript builtin ArrayBufferPrototypeGetMaxByteLength(
     js-implicit context: NativeContext, receiver: JSAny)(): Number {
   // 1. Let O be the this value.
-  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferMaxByteLength]]).
-  const functionName = 'get ResizableArrayBuffer.prototype.maxByteLength';
+  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferData]]).
+  const functionName = 'get ArrayBuffer.prototype.maxByteLength';
   const o = Cast<JSArrayBuffer>(receiver) otherwise
   ThrowTypeError(
       MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  if (!IsResizableArrayBuffer(o)) {
-    ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  }
   // 3. If IsSharedArrayBuffer(O) is true, throw a TypeError exception.
   if (IsSharedArrayBuffer(o)) {
     ThrowTypeError(
         MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
   }
-  // 4. Let length be O.[[ArrayBufferMaxByteLength]].
-  const length = o.max_byte_length;
-  // 5. Return length.
-  return Convert<Number>(length);
+  // 4. If IsDetachedBuffer(O) is true, return 0_F.
+  if (IsDetachedBuffer(o)) {
+    return Convert<Number>(0);
+  }
+  // FIXME: add a test for this
+  // 5. If IsResizableArrayBuffer(O) is true, then
+  if (IsResizableArrayBuffer(o)) {
+    // a. Let length be O.[[ArrayBufferMaxByteLength]].
+    // 7. Return F(length);
+    return Convert<Number>(o.max_byte_length);
+  }
+  // 6. Else,
+  // a. Let length be O.[[ArrayBufferByteLength]].
+  // 7. Return F(length);
+  return Convert<Number>(o.byte_length);
 }
 
 // #sec-get-growablesharedarraybuffer.prototype.maxbytelength
 transitioning javascript builtin
-GrowableSharedArrayBufferPrototypeGetMaxByteLength(
+SharedArrayBufferPrototypeGetMaxByteLength(
     js-implicit context: NativeContext, receiver: JSAny)(): Number {
   // 1. Let O be the this value.
-  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferMaxByteLength]]).
-  const functionName = 'get GrowableSharedArrayBuffer.prototype.maxByteLength';
+  // 2. Perform ? RequireInternalSlot(O, [[ArrayBufferData]]).
+  const functionName = 'get SharedArrayBuffer.prototype.maxByteLength';
   const o = Cast<JSArrayBuffer>(receiver) otherwise
   ThrowTypeError(
       MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  if (!IsResizableArrayBuffer(o)) {
-    ThrowTypeError(
-        MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
-  }
   // 3. If IsSharedArrayBuffer(O) is false, throw a TypeError exception.
   if (!IsSharedArrayBuffer(o)) {
     ThrowTypeError(
         MessageTemplate::kIncompatibleMethodReceiver, functionName, receiver);
   }
-  // 4. Let length be O.[[ArrayBufferMaxByteLength]].
-  const length = o.max_byte_length;
-  // 5. Return length.
-  return Convert<Number>(length);
+  // 4. If IsResizableArrayBuffer(O) is true, then
+  if (IsResizableArrayBuffer(o)) {
+    // a. Let length be O.[[ArrayBufferMaxByteLength]].
+    // 6. Return F(length);
+    return Convert<Number>(o.max_byte_length);
+  }
+  // 5. Else,
+  // a. Let length be O.[[ArrayBufferByteLength]].
+  // 6. Return F(length);
+  return Convert<Number>(o.byte_length);
 }
 
 // #sec-arraybuffer.isview

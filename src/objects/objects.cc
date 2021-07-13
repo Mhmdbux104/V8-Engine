@@ -6878,5 +6878,19 @@ void JSFinalizationRegistry::RemoveCellFromUnregisterTokenMap(
   weak_cell.set_key_list_next(undefined);
 }
 
+bool ReadFromOptionsBag(Handle<Object> options, Handle<String> option_name,
+                        Isolate* isolate, Handle<Object>* out) {
+  if (options->IsJSReceiver()) {
+    // FIXME: add test: get throws
+    Handle<JSReceiver> js_options = Handle<JSReceiver>::cast(options);
+    if (!JSObject::GetProperty(isolate, js_options, option_name)
+             .ToHandle(out)) {
+      DCHECK(isolate->has_pending_exception());
+      return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace internal
 }  // namespace v8
