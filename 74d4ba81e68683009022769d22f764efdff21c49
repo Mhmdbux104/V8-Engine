@@ -51,6 +51,29 @@
       "parentUuid": "d8e9202f_87f542c1",
       "revId": "74d4ba81e68683009022769d22f764efdff21c49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0e00689_d0c05073",
+        "filename": "src/compiler/backend/mid-tier-register-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-13T11:37:08Z",
+      "side": 1,
+      "message": "Is this correct? Maybe I misunderstand it but shouldn\u0027t this fail once it is frozen?",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 34
+      },
+      "revId": "74d4ba81e68683009022769d22f764efdff21c49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
