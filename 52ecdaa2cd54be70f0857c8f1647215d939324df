@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "208a80b5_06ebf69f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-13T10:41:14Z",
+      "side": 1,
+      "message": "In particular, a question we\u0027re trying to answer is: \"what percentage of the JS time is spent in one-shot functions (in total)\".\n\nAs many-shot functions are shorter (on average) than one-shot functions, the overhead makes us over-estimate the time spent in many-shot functions. The computation being inaccurate in that direction is fine, since we\u0027re looking for an upper bound for the time spent in one-shot functions.\n\nMore info: https://docs.google.com/document/d/163Mh6sS2b5WOuu6e9xYdHz4cGz8zcqvCN4pwV-cD1x4/edit#",
+      "parentUuid": "ed169a8b_41d1149c",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82cb81b9_13f3edd3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 18
