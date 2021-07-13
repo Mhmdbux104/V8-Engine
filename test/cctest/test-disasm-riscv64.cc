@@ -527,5 +527,24 @@ TEST(Previleged) {
   VERIFY_RUN();
 }
 */
+
+TEST(RVV) {
+  SET_UP();
+  COMPARE(vl(v2, a0, 0, VSew::E8), "02050107       vle8.v       v2, (a0)");
+  COMPARE(vl(v2, a0, 0, VSew::E16), "02055107       vle16.v       v2, (a0)");
+  COMPARE(vl(v2, a0, 0, VSew::E32), "02056107       vle32.v       v2, (a0)");
+  COMPARE(vadd_vv(v0, v0, v1), "02008057       vadd.vv       v0, v0, v1");
+  COMPARE(vadd_vx(v0, v1, t0), "0212c057       vadd.vx       v0, v1, t0");
+  COMPARE(vadd_vi(v0, v1, 3), "0211b057       vadd.vi       v0, v1, 3");
+  COMPARE(vsub_vv(v2, v3, v4), "0a320157       vsub.vv       v2, v3, v4");
+  COMPARE(vsub_vx(v2, v3, a4), "0a374157       vsub.vx       v2, v3, a4");
+  COMPARE(vsadd_vv(v0, v0, v1), "86008057       vsadd.vv       v0, v0, v1");
+  COMPARE(vsadd_vx(v4, v5, t1), "86534257       vsadd.vx       v4, v5, t1");
+  COMPARE(vsadd_vi(v6, v7, 5), "8672b357       vsadd.vi       v6, v7, 5");
+  COMPARE(vssub_vv(v2, v3, v4), "8e320157       vssub.vv       v2, v3, v4");
+  COMPARE(vssub_vx(v2, v3, t4), "8e3ec157       vssub.vx       v2, v3, t4");
+  VERIFY_RUN();
+}
+
 }  // namespace internal
 }  // namespace v8
