@@ -540,6 +540,7 @@ class NativeContextRef : public ContextRef {
   ScopeInfoRef scope_info() const;
   MapRef GetFunctionMapFromIndex(int index) const;
   MapRef GetInitialJSArrayMap(ElementsKind kind) const;
+  bool IsInitialJSArrayMap(MapRef map) const;
   base::Optional<JSFunctionRef> GetConstructorFunction(const MapRef& map) const;
   bool GlobalIsDetached() const;
 };
@@ -712,7 +713,6 @@ class V8_EXPORT_PRIVATE MapRef : public HeapObjectRef {
   // Available after calling JSFunctionRef::Serialize on a function that has
   // this map as initial map.
   ObjectRef GetConstructor() const;
-  base::Optional<MapRef> AsElementsKind(ElementsKind kind) const;
 };
 
 struct HolderLookupResult {

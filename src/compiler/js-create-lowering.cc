@@ -466,9 +466,12 @@ Reduction JSCreateLowering::ReduceNewArray(
 
   // Constructing an Array via new Array(N) where N is an unsigned
   // integer, always creates a holey backing store.
-  ASSIGN_RETURN_NO_CHANGE_IF_DATA_MISSING(
-      initial_map,
-      initial_map.AsElementsKind(GetHoleyElementsKind(elements_kind)));
+  elements_kind = GetHoleyElementsKind(elements_kind);
+  DCHECK(IsFastElementsKind(elements_kind));
+  if (elements_kind != initial_map.elements_kind()) {
+    if (!native_context().IsInitialJSArrayMap(initial_map)) return NoChange();
+    initial_map = native_context().GetInitialJSArrayMap(elements_kind);
+  }
 
   // Because CheckBounds performs implicit conversion from string to number, an
   // additional CheckNumber is required to behave correctly for calls with a
@@ -525,9 +528,11 @@ Reduction JSCreateLowering::ReduceNewArray(
   if (NodeProperties::GetType(length).Max() > 0.0) {
     elements_kind = GetHoleyElementsKind(elements_kind);
   }
-  ASSIGN_RETURN_NO_CHANGE_IF_DATA_MISSING(
-      initial_map, initial_map.AsElementsKind(elements_kind));
   DCHECK(IsFastElementsKind(elements_kind));
+  if (elements_kind != initial_map.elements_kind()) {
+    if (!native_context().IsInitialJSArrayMap(initial_map)) return NoChange();
+    initial_map = native_context().GetInitialJSArrayMap(elements_kind);
+  }
 
   // Setup elements and properties.
   Node* elements;
@@ -566,8 +571,10 @@ Reduction JSCreateLowering::ReduceNewArray(
 
   // Determine the appropriate elements kind.
   DCHECK(IsFastElementsKind(elements_kind));
-  ASSIGN_RETURN_NO_CHANGE_IF_DATA_MISSING(
-      initial_map, initial_map.AsElementsKind(elements_kind));
+  if (elements_kind != initial_map.elements_kind()) {
+    if (!native_context().IsInitialJSArrayMap(initial_map)) return NoChange();
+    initial_map = native_context().GetInitialJSArrayMap(elements_kind);
+  }
 
   // Check {values} based on the {elements_kind}. These checks are guarded
   // by the {elements_kind} feedback on the {site}, so it's safe to just
