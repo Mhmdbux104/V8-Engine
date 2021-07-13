@@ -2440,10 +2440,12 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I64x2ExtMulHighI32x4S) \
   V(I64x2ExtMulLowI32x4U)  \
   V(I64x2ExtMulHighI32x4U) \
-  V(I16x8Q15MulRSatS)      \
   V(I64x2Ne)               \
   V(I64x2GtS)              \
   V(I64x2GeS)              \
+  V(I64x2Shl)              \
+  V(I64x2ShrS)             \
+  V(I64x2ShrU)             \
   V(I32x4Add)              \
   V(I32x4Sub)              \
   V(I32x4Mul)              \
@@ -2462,6 +2464,9 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I32x4ExtMulHighI16x8S) \
   V(I32x4ExtMulLowI16x8U)  \
   V(I32x4ExtMulHighI16x8U) \
+  V(I32x4Shl)              \
+  V(I32x4ShrS)             \
+  V(I32x4ShrU)             \
   V(I16x8Add)              \
   V(I16x8Sub)              \
   V(I16x8Mul)              \
@@ -2477,15 +2482,14 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I16x8GeU)              \
   V(I16x8SConvertI32x4)    \
   V(I16x8UConvertI32x4)    \
-  V(I16x8AddSatS)          \
-  V(I16x8SubSatS)          \
-  V(I16x8AddSatU)          \
-  V(I16x8SubSatU)          \
   V(I16x8RoundingAverageU) \
   V(I16x8ExtMulLowI8x16S)  \
   V(I16x8ExtMulHighI8x16S) \
   V(I16x8ExtMulLowI8x16U)  \
   V(I16x8ExtMulHighI8x16U) \
+  V(I16x8Shl)              \
+  V(I16x8ShrS)             \
+  V(I16x8ShrU)             \
   V(I8x16Add)              \
   V(I8x16Sub)              \
   V(I8x16MinS)             \
@@ -2500,15 +2504,26 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I8x16GeU)              \
   V(I8x16SConvertI16x8)    \
   V(I8x16UConvertI16x8)    \
-  V(I8x16AddSatS)          \
-  V(I8x16SubSatS)          \
-  V(I8x16AddSatU)          \
-  V(I8x16SubSatU)          \
   V(I8x16RoundingAverageU) \
+  V(I8x16Shl)              \
+  V(I8x16ShrS)             \
+  V(I8x16ShrU)             \
   V(S128And)               \
   V(S128Or)                \
   V(S128Xor)               \
   V(S128AndNot)
+
+#define SIMD_BINOP_UNIQUE_REGISTER_LIST(V) \
+  V(I16x8AddSatS)                          \
+  V(I16x8SubSatS)                          \
+  V(I16x8AddSatU)                          \
+  V(I16x8SubSatU)                          \
+  V(I16x8Q15MulRSatS)                      \
+  V(I8x16AddSatS)                          \
+  V(I8x16SubSatS)                          \
+  V(I8x16AddSatU)                          \
+  V(I8x16SubSatU)                          \
+  V(I8x16Swizzle)
 
 #define SIMD_UNOP_LIST(V)      \
   V(F64x2Abs)                  \
@@ -2537,6 +2552,7 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I64x2UConvertI32x4Low)     \
   V(I64x2UConvertI32x4High)    \
   V(I64x2Abs)                  \
+  V(I64x2BitMask)              \
   V(I32x4Neg)                  \
   V(I32x4Abs)                  \
   V(I32x4SConvertI16x8Low)     \
@@ -2547,6 +2563,7 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I32x4TruncSatF64x2UZero)   \
   V(I32x4ExtAddPairwiseI16x8S) \
   V(I32x4ExtAddPairwiseI16x8U) \
+  V(I32x4BitMask)              \
   V(I16x8Neg)                  \
   V(I16x8Abs)                  \
   V(I16x8SConvertI8x16Low)     \
@@ -2555,24 +2572,12 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   V(I16x8UConvertI8x16High)    \
   V(I16x8ExtAddPairwiseI8x16S) \
   V(I16x8ExtAddPairwiseI8x16U) \
+  V(I16x8BitMask)              \
   V(I8x16Neg)                  \
   V(I8x16Abs)                  \
   V(I8x16Popcnt)               \
+  V(I8x16BitMask)              \
   V(S128Not)
-
-#define SIMD_SHIFT_LIST(V) \
-  V(I64x2Shl)              \
-  V(I64x2ShrS)             \
-  V(I64x2ShrU)             \
-  V(I32x4Shl)              \
-  V(I32x4ShrS)             \
-  V(I32x4ShrU)             \
-  V(I16x8Shl)              \
-  V(I16x8ShrS)             \
-  V(I16x8ShrU)             \
-  V(I8x16Shl)              \
-  V(I8x16ShrS)             \
-  V(I8x16ShrU)
 
 #define SIMD_BOOL_LIST(V) \
   V(V128AnyTrue)          \
@@ -2624,7 +2629,19 @@ SIMD_VISIT_EXTRACT_LANE(I8x16, S)
 SIMD_TYPES(SIMD_VISIT_REPLACE_LANE)
 #undef SIMD_VISIT_REPLACE_LANE
 
-#define SIMD_VISIT_BINOP(Opcode)                                          \
+#define SIMD_VISIT_BINOP(Opcode)                                           \
+  void InstructionSelector::Visit##Opcode(Node* node) {                    \
+    S390OperandGenerator g(this);                                          \
+    InstructionOperand temps[] = {g.TempSimd128Register()};                \
+    Emit(kS390_##Opcode, g.DefineAsRegister(node),                         \
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)), \
+         arraysize(temps), temps);                                         \
+  }
+SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
+#undef SIMD_VISIT_BINOP
+#undef SIMD_BINOP_LIST
+
+#define SIMD_VISIT_BINOP_UNIQUE_REGISTER(Opcode)                          \
   void InstructionSelector::Visit##Opcode(Node* node) {                   \
     S390OperandGenerator g(this);                                         \
     InstructionOperand temps[] = {g.TempSimd128Register(),                \
@@ -2633,9 +2650,9 @@ SIMD_TYPES(SIMD_VISIT_REPLACE_LANE)
          g.UseUniqueRegister(node->InputAt(0)),                           \
          g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps); \
   }
-SIMD_BINOP_LIST(SIMD_VISIT_BINOP)
-#undef SIMD_VISIT_BINOP
-#undef SIMD_BINOP_LIST
+SIMD_BINOP_UNIQUE_REGISTER_LIST(SIMD_VISIT_BINOP_UNIQUE_REGISTER)
+#undef SIMD_VISIT_BINOP_UNIQUE_REGISTER
+#undef SIMD_BINOP_UNIQUE_REGISTER_LIST
 
 #define SIMD_VISIT_UNOP(Opcode)                                     \
   void InstructionSelector::Visit##Opcode(Node* node) {             \
@@ -2648,23 +2665,12 @@ SIMD_UNOP_LIST(SIMD_VISIT_UNOP)
 #undef SIMD_VISIT_UNOP
 #undef SIMD_UNOP_LIST
 
-#define SIMD_VISIT_SHIFT(Opcode)                        \
-  void InstructionSelector::Visit##Opcode(Node* node) { \
-    S390OperandGenerator g(this);                       \
-    Emit(kS390_##Opcode, g.DefineAsRegister(node),      \
-         g.UseUniqueRegister(node->InputAt(0)),         \
-         g.UseUniqueRegister(node->InputAt(1)));        \
-  }
-SIMD_SHIFT_LIST(SIMD_VISIT_SHIFT)
-#undef SIMD_VISIT_SHIFT
-#undef SIMD_SHIFT_LIST
-
-#define SIMD_VISIT_BOOL(Opcode)                                           \
-  void InstructionSelector::Visit##Opcode(Node* node) {                   \
-    S390OperandGenerator g(this);                                         \
-    InstructionOperand temps[] = {g.TempRegister()};                      \
-    Emit(kS390_##Opcode, g.DefineAsRegister(node),                        \
-         g.UseUniqueRegister(node->InputAt(0)), arraysize(temps), temps); \
+#define SIMD_VISIT_BOOL(Opcode)                                     \
+  void InstructionSelector::Visit##Opcode(Node* node) {             \
+    S390OperandGenerator g(this);                                   \
+    InstructionOperand temps[] = {g.TempRegister()};                \
+    Emit(kS390_##Opcode, g.DefineAsRegister(node),                  \
+         g.UseRegister(node->InputAt(0)), arraysize(temps), temps); \
   }
 SIMD_BOOL_LIST(SIMD_VISIT_BOOL)
 #undef SIMD_VISIT_BOOL
@@ -2681,31 +2687,18 @@ SIMD_CONVERSION_LIST(SIMD_VISIT_CONVERSION)
 #undef SIMD_VISIT_CONVERSION
 #undef SIMD_CONVERSION_LIST
 
-#define SIMD_VISIT_QFMOP(Opcode)                        \
-  void InstructionSelector::Visit##Opcode(Node* node) { \
-    S390OperandGenerator g(this);                       \
-    Emit(kS390_##Opcode, g.DefineSameAsFirst(node),     \
-         g.UseUniqueRegister(node->InputAt(0)),         \
-         g.UseUniqueRegister(node->InputAt(1)),         \
-         g.UseRegister(node->InputAt(2)));              \
+#define SIMD_VISIT_QFMOP(Opcode)                                           \
+  void InstructionSelector::Visit##Opcode(Node* node) {                    \
+    S390OperandGenerator g(this);                                          \
+    Emit(kS390_##Opcode, g.DefineSameAsFirst(node),                        \
+         g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1)), \
+         g.UseRegister(node->InputAt(2)));                                 \
   }
 SIMD_VISIT_QFMOP(F64x2Qfma)
 SIMD_VISIT_QFMOP(F64x2Qfms)
 SIMD_VISIT_QFMOP(F32x4Qfma)
 SIMD_VISIT_QFMOP(F32x4Qfms)
 #undef SIMD_VISIT_QFMOP
-
-#define SIMD_VISIT_BITMASK(Opcode)                      \
-  void InstructionSelector::Visit##Opcode(Node* node) { \
-    S390OperandGenerator g(this);                       \
-    Emit(kS390_##Opcode, g.DefineAsRegister(node),      \
-         g.UseUniqueRegister(node->InputAt(0)));        \
-  }
-SIMD_VISIT_BITMASK(I8x16BitMask)
-SIMD_VISIT_BITMASK(I16x8BitMask)
-SIMD_VISIT_BITMASK(I32x4BitMask)
-SIMD_VISIT_BITMASK(I64x2BitMask)
-#undef SIMD_VISIT_BITMASK
 
 #define SIMD_VISIT_PMIN_MAX(Type)                                           \
   void InstructionSelector::Visit##Type(Node* node) {                       \
@@ -2748,14 +2741,6 @@ void InstructionSelector::VisitI8x16Shuffle(Node* node) {
 #else
 void InstructionSelector::VisitI8x16Shuffle(Node* node) { UNREACHABLE(); }
 #endif  // V8_ENABLE_WEBASSEMBLY
-
-void InstructionSelector::VisitI8x16Swizzle(Node* node) {
-  S390OperandGenerator g(this);
-  InstructionOperand temps[] = {g.TempSimd128Register()};
-  Emit(kS390_I8x16Swizzle, g.DefineAsRegister(node),
-       g.UseUniqueRegister(node->InputAt(0)),
-       g.UseUniqueRegister(node->InputAt(1)), arraysize(temps), temps);
-}
 
 // This is a replica of SimdShuffle::Pack4Lanes. However, above function will
 // not be available on builds with webassembly disabled, hence we need to have
