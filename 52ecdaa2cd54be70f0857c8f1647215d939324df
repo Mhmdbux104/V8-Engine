@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed169a8b_41d1149c",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-13T10:16:45Z",
+      "side": 1,
+      "message": "We were interested primarily in the exact execution counts and relative times when this happens in the page lifetime.\n\nGiven that this is quite invasive we opted for a compile-time flag and indeed profiling is the better choice here for accurate timing numbers.",
+      "parentUuid": "9a765372_1f058890",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82cb81b9_13f3edd3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 18
