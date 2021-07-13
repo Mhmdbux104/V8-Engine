@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a1c493_db840820",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T08:53:29Z",
+      "side": 1,
+      "message": "Thanks, Camillo! Refactored the tests and will add more of them.",
+      "revId": "7613e3ca853366155ac47bfce2e0ddea519eae41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

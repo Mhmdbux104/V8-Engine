@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc1c841a_e4cd4917",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T08:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5554689_64c3f9dc",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 48
+      },
+      "revId": "afbee6967a74d66a3546012d61f439c44015723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81742108_bebf26f9",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-13T08:19:05Z",
       "side": 1,
       "message": "nit: can you also add the case with an empty TypeArray (I guess just one of them is good enough)",
+      "range": {
+        "startLine": 184,
+        "startChar": 22,
+        "endLine": 184,
+        "endChar": 53
+      },
+      "revId": "afbee6967a74d66a3546012d61f439c44015723e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8906fb9_6e062a0f",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-13T08:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81742108_bebf26f9",
       "range": {
         "startLine": 184,
         "startChar": 22,
