@@ -520,7 +520,7 @@ static inline Instr SetCBranchOffset(int32_t pos, int32_t target_pos,
   int32_t imm8 = ((imm & 0x20) >> 5) | ((imm & 0x6)) | ((imm & 0xc0) >> 3) |
                  ((imm & 0x18) << 2) | ((imm & 0x100) >> 1);
   imm8 = ((imm8 & 0x1f) << 2) | ((imm8 & 0xe0) << 5);
-  DCHECK(Assembler::IsCBranch(instr | imm8 & kRvcBImm8Mask));
+  DCHECK(Assembler::IsCBranch(instr | (imm8 & kRvcBImm8Mask)));
 
   return instr | (imm8 & kRvcBImm8Mask);
 }
