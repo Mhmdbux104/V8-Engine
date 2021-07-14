@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ab6023e_009021b5",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-14T13:10:01Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood the code here, and forgot to update the comment when I understood it.",
+      "parentUuid": "44153d54_45f7ae9f",
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f24ec8_0cb7f461",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 3
@@ -144,6 +162,30 @@
       "side": 1,
       "message": "I\u0027m open to suggestions. {GetTypeForFunctionOrException} would be too verbose IMO and I can\u0027t think of anything much better.\nIn any case we already use \"FunctionSig\" to represent exception types, and there is no distinction between the two in the binary format, so I think the name should not be surprising.",
       "parentUuid": "d2f24ec8_0cb7f461",
+      "range": {
+        "startLine": 1881,
+        "startChar": 23,
+        "endLine": 1881,
+        "endChar": 41
+      },
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1003a925_7920842e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-14T13:10:01Z",
+      "side": 1,
+      "message": "I think {GetTypeForFunctionOrException} would be okay. As you prefer, though, let\u0027s not have a naming discussion.",
+      "parentUuid": "3c55c1bf_2420fb8c",
       "range": {
         "startLine": 1881,
         "startChar": 23,
