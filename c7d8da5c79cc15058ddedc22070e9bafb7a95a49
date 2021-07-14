@@ -16,6 +16,23 @@
       "message": "Leszek, could you take another look?",
       "revId": "c7d8da5c79cc15058ddedc22070e9bafb7a95a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23cb0a83_d604630f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:39:08Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c7d8da5c79cc15058ddedc22070e9bafb7a95a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

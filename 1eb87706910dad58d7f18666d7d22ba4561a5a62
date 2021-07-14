@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38456cd_74d18a54",
+        "filename": "src/runtime/runtime-literals.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:39:08Z",
+      "side": 0,
+      "message": "Can we get rid of DeepCopyHints entirely now? Happy for this to be a followup.",
+      "range": {
+        "startLine": 523,
+        "startChar": 7,
+        "endLine": 523,
+        "endChar": 20
+      },
+      "revId": "1eb87706910dad58d7f18666d7d22ba4561a5a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
