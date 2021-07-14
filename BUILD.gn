@@ -1731,6 +1731,11 @@ v8_header_set("torque_runtime_support") {
   configs = [ ":internal_config" ]
 }
 
+#v8_source_set("foo") {
+#  configs = []
+#  sources = [ "foo.h" ]
+#}
+
 v8_source_set("torque_generated_initializers") {
   visibility = [ ":*" ]  # Only targets in this file can depend on this.
 
