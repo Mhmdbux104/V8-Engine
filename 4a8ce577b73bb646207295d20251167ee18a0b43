@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47964a44_f64345fc",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T10:55:10Z",
+      "side": 1,
+      "message": "Resolved by the other comment (this is set directly on the prototype now).",
+      "parentUuid": "71bc4aa9_d0e43275",
+      "range": {
+        "startLine": 1746,
+        "startChar": 0,
+        "endLine": 1753,
+        "endChar": 11
+      },
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87e4f891_98ad533e",
@@ -143,6 +167,24 @@
       "writtenOn": "2021-07-14T08:34:21Z",
       "side": 1,
       "message": "As far as I understand you add this function to the context so that you can add the function to a new object created in {WasmExceptionObject::New}. I\u0027m wondering, why can you not do a similar implementation as for {Table::Set} and install the function on the WasmExceptionObject prototype? Then you would not have to set the {type} function on each object, and you would not need this extension to the context.",
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f85a0cb_66e5b671",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2330,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T10:55:10Z",
+      "side": 1,
+      "message": "Done. Thanks for the suggestion, that greatly simplifies things!",
+      "parentUuid": "66c73f49_8336b2dd",
       "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
