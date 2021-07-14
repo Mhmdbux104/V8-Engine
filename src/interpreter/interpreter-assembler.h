@@ -144,6 +144,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   // undefined.
   TNode<HeapObject> LoadFeedbackVector();
 
+  TNode<JSFunction> LoadCurrentJSFunction();
+
   // Call JSFunction or Callable |function| with |args| arguments, possibly
   // including the receiver depending on |receiver_mode|. After the call returns
   // directly dispatches to the next bytecode.

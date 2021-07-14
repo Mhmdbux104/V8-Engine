@@ -2655,6 +2655,11 @@ IGNITION_HANDLER(Abort, InterpreterAssembler) {
 // Return the value in the accumulator.
 IGNITION_HANDLER(Return, InterpreterAssembler) {
   UpdateInterruptBudgetOnReturn();
+#ifdef V8_LOG_FUNCTION_EXECUTION
+  TNode<JSFunction> current_function = LoadCurrentJSFunction();
+  CallRuntime(Runtime::kLogFunctionExecutionEnd, NoContextConstant(),
+              current_function);
+#endif  // V8_LOG_FUNCTION_EXECUTION
   TNode<Object> accumulator = GetAccumulator();
   Return(accumulator);
 }
