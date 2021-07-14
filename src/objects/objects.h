@@ -888,6 +888,9 @@ class BooleanBit : public AllStatic {
   }
 };
 
+bool ReadFromOptionsBag(Handle<Object> options, Handle<String> option_name,
+                        Isolate* isolate, Handle<Object>* out);
+
 }  // namespace internal
 }  // namespace v8
 
