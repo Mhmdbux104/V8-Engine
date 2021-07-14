@@ -134,6 +134,30 @@
       },
       "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300a1141_e4f8064a",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5414,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-14T09:57:26Z",
+      "side": 1,
+      "message": "Yes. That\u0027s what I mean.\n\nI guess this can be a problem on the other archs as well...\n\nIn x64 (and ia32), we don\u0027t check when emitting: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/assembler-x64-inl.h;drc\u003d7ac3b55a2038a0c6d46816cb6cb9175e341733ad;l\u003d69",
+      "parentUuid": "aabc1e03_cc24b9e3",
+      "range": {
+        "startLine": 5414,
+        "startChar": 6,
+        "endLine": 5414,
+        "endChar": 16
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
