@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51f21c01_6fbcc9d5",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-14T06:51:39Z",
+      "side": 1,
+      "message": "Right. I\u0027ll run some measurements to see how much the overhead is and whether we can subtract it from the measured times when processing the data. Thanks!",
+      "parentUuid": "1dfcd0f6_80fdefdc",
+      "revId": "52ecdaa2cd54be70f0857c8f1647215d939324df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82cb81b9_13f3edd3",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 18
