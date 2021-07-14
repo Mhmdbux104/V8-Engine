@@ -106,21 +106,24 @@ int ValueInputCountOfReturn(Operator const* const op);
 class DeoptimizeParameters final {
  public:
   DeoptimizeParameters(DeoptimizeKind kind, DeoptimizeReason reason,
-                       FeedbackSource const& feedback,
+                       NodeId node_id, FeedbackSource const& feedback,
                        IsSafetyCheck is_safety_check)
       : kind_(kind),
         reason_(reason),
+        node_id_(node_id),
         feedback_(feedback),
         is_safety_check_(is_safety_check) {}
 
   DeoptimizeKind kind() const { return kind_; }
   DeoptimizeReason reason() const { return reason_; }
+  NodeId node_id() const { return node_id_; }
   const FeedbackSource& feedback() const { return feedback_; }
   IsSafetyCheck is_safety_check() const { return is_safety_check_; }
 
  private:
   DeoptimizeKind const kind_;
   DeoptimizeReason const reason_;
+  NodeId const node_id_;
   FeedbackSource const feedback_;
   IsSafetyCheck is_safety_check_;
 };
@@ -486,13 +489,13 @@ class V8_EXPORT_PRIVATE CommonOperatorBuilder final
   const Operator* IfDefault(BranchHint hint = BranchHint::kNone);
   const Operator* Throw();
   const Operator* Deoptimize(DeoptimizeKind kind, DeoptimizeReason reason,
-                             FeedbackSource const& feedback);
+                             NodeId node_id, FeedbackSource const& feedback);
   const Operator* DeoptimizeIf(
-      DeoptimizeKind kind, DeoptimizeReason reason,
+      DeoptimizeKind kind, DeoptimizeReason reason, NodeId node_id,
       FeedbackSource const& feedback,
       IsSafetyCheck is_safety_check = IsSafetyCheck::kSafetyCheck);
   const Operator* DeoptimizeUnless(
-      DeoptimizeKind kind, DeoptimizeReason reason,
+      DeoptimizeKind kind, DeoptimizeReason reason, NodeId node_id,
       FeedbackSource const& feedback,
       IsSafetyCheck is_safety_check = IsSafetyCheck::kSafetyCheck);
   // DynamicCheckMapsWithDeoptUnless will call the dynamic map check builtin if

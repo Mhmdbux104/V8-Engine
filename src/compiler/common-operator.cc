@@ -90,7 +90,7 @@ int ValueInputCountOfReturn(Operator const* const op) {
 
 bool operator==(DeoptimizeParameters lhs, DeoptimizeParameters rhs) {
   return lhs.kind() == rhs.kind() && lhs.reason() == rhs.reason() &&
-         lhs.feedback() == rhs.feedback() &&
+         lhs.node_id() == rhs.node_id() && lhs.feedback() == rhs.feedback() &&
          lhs.is_safety_check() == rhs.is_safety_check();
 }
 
@@ -100,13 +100,13 @@ bool operator!=(DeoptimizeParameters lhs, DeoptimizeParameters rhs) {
 
 size_t hash_value(DeoptimizeParameters p) {
   FeedbackSource::Hash feebdack_hash;
-  return base::hash_combine(p.kind(), p.reason(), feebdack_hash(p.feedback()),
-                            p.is_safety_check());
+  return base::hash_combine(p.kind(), p.reason(), p.node_id(),
+                            feebdack_hash(p.feedback()), p.is_safety_check());
 }
 
 std::ostream& operator<<(std::ostream& os, DeoptimizeParameters p) {
-  return os << p.kind() << ", " << p.reason() << ", " << p.is_safety_check()
-            << ", " << p.feedback();
+  return os << p.kind() << ", " << p.reason() << ", " << p.node_id() << ", "
+            << p.is_safety_check() << ", " << p.feedback();
 }
 
 DeoptimizeParameters const& DeoptimizeParametersOf(Operator const* const op) {
@@ -133,11 +133,14 @@ const Operator* CommonOperatorBuilder::MarkAsSafetyCheck(
   }
   DeoptimizeParameters p = DeoptimizeParametersOf(op);
   if (p.is_safety_check() == safety_check) return op;
+  const NodeId node_id = p.node_id();
   switch (op->opcode()) {
     case IrOpcode::kDeoptimizeIf:
-      return DeoptimizeIf(p.kind(), p.reason(), p.feedback(), safety_check);
+      return DeoptimizeIf(p.kind(), p.reason(), node_id, p.feedback(),
+                          safety_check);
     case IrOpcode::kDeoptimizeUnless:
-      return DeoptimizeUnless(p.kind(), p.reason(), p.feedback(), safety_check);
+      return DeoptimizeUnless(p.kind(), p.reason(), node_id, p.feedback(),
+                              safety_check);
     default:
       UNREACHABLE();
   }
@@ -756,7 +759,7 @@ struct CommonOperatorGlobalCache final {
               Operator::kFoldable | Operator::kNoThrow,  // properties
               "Deoptimize",                              // name
               1, 1, 1, 0, 0, 1,                          // counts
-              DeoptimizeParameters(kKind, kReason, FeedbackSource(),
+              DeoptimizeParameters(kKind, kReason, 0, FeedbackSource(),
                                    IsSafetyCheck::kNoSafetyCheck)) {}
   };
 #define CACHED_DEOPTIMIZE(Kind, Reason)                                    \
@@ -774,7 +777,7 @@ struct CommonOperatorGlobalCache final {
               Operator::kFoldable | Operator::kNoThrow,  // properties
               "DeoptimizeIf",                            // name
               2, 1, 1, 0, 1, 1,                          // counts
-              DeoptimizeParameters(kKind, kReason, FeedbackSource(),
+              DeoptimizeParameters(kKind, kReason, 0, FeedbackSource(),
                                    is_safety_check)) {}
   };
 #define CACHED_DEOPTIMIZE_IF(Kind, Reason, IsCheck)                          \
@@ -794,7 +797,7 @@ struct CommonOperatorGlobalCache final {
               Operator::kFoldable | Operator::kNoThrow,  // properties
               "DeoptimizeUnless",                        // name
               2, 1, 1, 0, 1, 1,                          // counts
-              DeoptimizeParameters(kKind, kReason, FeedbackSource(),
+              DeoptimizeParameters(kKind, kReason, 0, FeedbackSource(),
                                    is_safety_check)) {}
   };
 #define CACHED_DEOPTIMIZE_UNLESS(Kind, Reason, IsCheck) \
@@ -813,7 +816,7 @@ struct CommonOperatorGlobalCache final {
               Operator::kFoldable | Operator::kNoThrow,    // properties
               "DynamicCheckMapsWithDeoptUnless",           // name
               6, 1, 1, 0, 1, 1,                            // counts
-              DeoptimizeParameters(DeoptimizeKind::kEagerWithResume, kReason,
+              DeoptimizeParameters(DeoptimizeKind::kEagerWithResume, kReason, 0,
                                    FeedbackSource(),
                                    IsSafetyCheck::kCriticalSafetyCheck)) {}
   };
@@ -997,8 +1000,9 @@ const Operator* CommonOperatorBuilder::Branch(BranchHint hint,
 }
 
 const Operator* CommonOperatorBuilder::Deoptimize(
-    DeoptimizeKind kind, DeoptimizeReason reason,
+    DeoptimizeKind kind, DeoptimizeReason reason, NodeId node_id,
     FeedbackSource const& feedback) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE(Kind, Reason)                               \
   if (kind == DeoptimizeKind::k##Kind &&                              \
       reason == DeoptimizeReason::k##Reason && !feedback.IsValid()) { \
@@ -1006,8 +1010,9 @@ const Operator* CommonOperatorBuilder::Deoptimize(
   }
   CACHED_DEOPTIMIZE_LIST(CACHED_DEOPTIMIZE)
 #undef CACHED_DEOPTIMIZE
+#endif  // DEBUG
   // Uncached
-  DeoptimizeParameters parameter(kind, reason, feedback,
+  DeoptimizeParameters parameter(kind, reason, node_id, feedback,
                                  IsSafetyCheck::kNoSafetyCheck);
   return zone()->New<Operator1<DeoptimizeParameters>>(  // --
       IrOpcode::kDeoptimize,                            // opcodes
@@ -1018,8 +1023,9 @@ const Operator* CommonOperatorBuilder::Deoptimize(
 }
 
 const Operator* CommonOperatorBuilder::DeoptimizeIf(
-    DeoptimizeKind kind, DeoptimizeReason reason,
+    DeoptimizeKind kind, DeoptimizeReason reason, NodeId node_id,
     FeedbackSource const& feedback, IsSafetyCheck is_safety_check) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE_IF(Kind, Reason, IsCheck)                          \
   if (kind == DeoptimizeKind::k##Kind &&                                     \
       reason == DeoptimizeReason::k##Reason &&                               \
@@ -1028,8 +1034,10 @@ const Operator* CommonOperatorBuilder::DeoptimizeIf(
   }
   CACHED_DEOPTIMIZE_IF_LIST(CACHED_DEOPTIMIZE_IF)
 #undef CACHED_DEOPTIMIZE_IF
+#endif  // DEBUG
   // Uncached
-  DeoptimizeParameters parameter(kind, reason, feedback, is_safety_check);
+  DeoptimizeParameters parameter(kind, reason, node_id, feedback,
+                                 is_safety_check);
   return zone()->New<Operator1<DeoptimizeParameters>>(  // --
       IrOpcode::kDeoptimizeIf,                          // opcode
       Operator::kFoldable | Operator::kNoThrow,         // properties
@@ -1039,8 +1047,9 @@ const Operator* CommonOperatorBuilder::DeoptimizeIf(
 }
 
 const Operator* CommonOperatorBuilder::DeoptimizeUnless(
-    DeoptimizeKind kind, DeoptimizeReason reason,
+    DeoptimizeKind kind, DeoptimizeReason reason, NodeId node_id,
     FeedbackSource const& feedback, IsSafetyCheck is_safety_check) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE_UNLESS(Kind, Reason, IsCheck)                      \
   if (kind == DeoptimizeKind::k##Kind &&                                     \
       reason == DeoptimizeReason::k##Reason &&                               \
@@ -1049,8 +1058,10 @@ const Operator* CommonOperatorBuilder::DeoptimizeUnless(
   }
   CACHED_DEOPTIMIZE_UNLESS_LIST(CACHED_DEOPTIMIZE_UNLESS)
 #undef CACHED_DEOPTIMIZE_UNLESS
+#endif  // DEBUG
   // Uncached
-  DeoptimizeParameters parameter(kind, reason, feedback, is_safety_check);
+  DeoptimizeParameters parameter(kind, reason, node_id, feedback,
+                                 is_safety_check);
   return zone()->New<Operator1<DeoptimizeParameters>>(  // --
       IrOpcode::kDeoptimizeUnless,                      // opcode
       Operator::kFoldable | Operator::kNoThrow,         // properties
