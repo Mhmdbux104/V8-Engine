@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f452fc_c07af766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-14T11:55:07Z",
+      "side": 1,
+      "message": "This is a great simplification. LGTM. We\u0027ll just have to keep an eye on perf bots to see if we need to do a follow-up.",
+      "revId": "25b386bd5efd0989c205fd1dc3bb2b01af9f888a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
