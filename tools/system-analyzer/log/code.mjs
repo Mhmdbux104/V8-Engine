@@ -1,7 +1,7 @@
 // Copyright 2020 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
-import {formatBytes} from '../helper.mjs';
+import {formatBytes, formatDurationMicros} from '../helper.mjs';
 
 import {LogEntry} from './log.mjs';
 
@@ -48,12 +48,41 @@ export class DeoptLogEntry extends LogEntry {
   }
 }
 
+class FunctionExecution {
+  constructor(startTime) {
+    this._startTime = startTime;
+    this._endTime = -1;
+  }
+
+  get hasEndTime() {
+    return this._endTime != -1;
+  }
+
+  get startTime() {
+    return this._startTime;
+  }
+
+  set endTime(endTime) {
+    this._endTime = endTime;
+  }
+
+  get duration() {
+    if (this._endTime == -1) {
+      throw new Error('Function without end time');
+    }
+    return this._endTime - this._startTime;
+  }
+};
+
 export class CodeLogEntry extends LogEntry {
   constructor(type, time, kindName, kind, entry) {
     super(type, time);
     this._kind = kind;
     this._kindName = kindName;
     this._entry = entry;
+    this._executions = [];
+    this._childDurationSum = 0;
+    this._lastDuration = -1;
     entry.logEntry = this;
   }
 
@@ -94,6 +123,10 @@ export class CodeLogEntry extends LogEntry {
     return entries.map(each => each.logEntry);
   }
 
+  get executionCount() {
+    return this._executions.length;
+  }
+
   toString() {
     return `Code(${this.type})`;
   }
@@ -101,13 +134,78 @@ export class CodeLogEntry extends LogEntry {
   get toolTipDict() {
     const dict = super.toolTipDict;
     dict.size = formatBytes(dict.size);
+    dict.durationSum = formatDurationMicros(dict.durationSum);
+    dict.selfDurationSum = formatDurationMicros(dict.selfDurationSum);
+    dict.firstExecutionStartTime =
+        formatDurationMicros(dict.firstExecutionStartTime);
     return dict;
+  }
+
+  startExecution(startTime) {
+    this._executions.push(new FunctionExecution(startTime));
+  }
+
+  endExecution(endTime) {
+    // If the function is recursive, later executions end first. Find the top-
+    // most execution which hasn't ended yet.
+    for (let i = this._executions.length - 1; i >= 0; --i) {
+      if (!this._executions[i].hasEndTime) {
+        this._executions[i].endTime = endTime;
+        this._lastDuration = this._executions[i].duration;
+        return;
+      }
+    }
+    throw new Error('Function end without matching function start');
+  }
+
+  endUnfinishedExecutions(endTime) {
+    for (let execution of this._executions) {
+      if (!execution.hasEndTime) {
+        execution.endTime = endTime;
+      }
+    }
+  }
+
+  addChildDuration(duration) {
+    this._childDurationSum += duration;
+  }
+
+  // Duration of the most recently ended execution (which might or might not be
+  // the last one in this._executions - for recursive functions, it's not).
+  get lastDuration() {
+    if (this._lastDuration == -1) {
+      throw new Error('Querying duration for a function which hasn\'t ended');
+    }
+    return this._lastDuration;
+  }
+
+  get durationSum() {
+    let sum = 0;
+    for (let e of this._executions) {
+      sum += e.duration;
+    }
+    return sum;
+  }
+
+  get selfDurationSum() {
+    if (this.durationSum < this._childDurationSum) {
+      throw new Error('Function with child duration > duration');
+    }
+    return this.durationSum - this._childDurationSum;
+  }
+
+  get firstExecutionStartTime() {
+    if (this._executions.length > 0) {
+      return this._executions[0].startTime;
+    }
+    return -1;
   }
 
   static get propertyNames() {
     return [
       'functionName', 'sourcePosition', 'kindName', 'size', 'type', 'kind',
-      'script', 'source', 'code', 'variants'
+      'script', 'source', 'code', 'variants', 'durationSum', 'selfDurationSum',
+      'firstExecutionStartTime', 'executionCount'
     ];
   }
 }
