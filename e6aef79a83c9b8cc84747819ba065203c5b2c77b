@@ -110,6 +110,30 @@
       },
       "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabc1e03_cc24b9e3",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5414,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T09:49:10Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand -- do you mean that we might grow in the middle of `emit(handle-\u003eptr())`, and will now end up emitting the wrong thing? If yes, can this be a problem for other emits on other archs that also can grow?",
+      "parentUuid": "8060cb0d_af2d1fcd",
+      "range": {
+        "startLine": 5414,
+        "startChar": 6,
+        "endLine": 5414,
+        "endChar": 16
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
