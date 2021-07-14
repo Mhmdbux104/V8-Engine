@@ -16,6 +16,52 @@
       "message": "ptal! last one (hopefully)!",
       "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c0239f_b7218eb0",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:56:41Z",
+      "side": 1,
+      "message": "this should maybe be a while loop (or make GrowBuffer take a \"min increase\" argument)",
+      "range": {
+        "startLine": 5413,
+        "startChar": 4,
+        "endLine": 5413,
+        "endChar": 6
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42308171_9064e61b",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5414,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:56:41Z",
+      "side": 1,
+      "message": "Why have this here now, given it wasn\u0027t needed before?",
+      "range": {
+        "startLine": 5414,
+        "startChar": 6,
+        "endLine": 5414,
+        "endChar": 16
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
