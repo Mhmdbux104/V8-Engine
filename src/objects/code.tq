@@ -10,9 +10,9 @@ extern class BytecodeArray extends FixedArrayBase {
   handler_table: ByteArray;
   source_position_table: Undefined|ByteArray|Exception;
   frame_size: int32;
-  parameter_size: int32;
+  parameter_count: int32;
   incoming_new_target_or_generator_register: int32;
-  osr_nesting_level: int8;
+  osr_loop_nesting_level: int8;
   bytecode_age: int8;
 }
 
