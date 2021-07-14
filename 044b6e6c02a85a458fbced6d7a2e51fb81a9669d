@@ -16,6 +16,120 @@
       "message": "Thanks again!",
       "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b97882_eeaa16a2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5010,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "Adapt what? How about AdaptFastCallTypedArrayArgument",
+      "range": {
+        "startLine": 5010,
+        "startChar": 31,
+        "endLine": 5010,
+        "endChar": 36
+      },
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02baab0e_d873f6f4",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5044,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "Only very small ones are created on-heap (\u003d externally).",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7abbe7_dd7f2a31",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5075,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "You could add a static assert that kAlign and kSize are equal to say\nalignof(FastApiTypedArray\u003cdouble\u003e) and sizeof(FastApiTypedArray\u003cdouble\u003e).",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2184dc3_df14a7d9",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "Please indent.",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7807804_801eee68",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "This would become more readable if you define ExpectFastCall as \n  optimize_and_check(_, 1, 0, _)\nso that here you can write\n\n  ExpectFastCall(add_all_sequence, add_all_result);",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59280298_08929db6",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-14T17:07:43Z",
+      "side": 1,
+      "message": "What does?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
