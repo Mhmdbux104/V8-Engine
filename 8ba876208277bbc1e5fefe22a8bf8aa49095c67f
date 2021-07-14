@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77851ff4_a1a0bf03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T09:48:32Z",
+      "side": 1,
+      "message": "Thanks! Please make sure to compile locally first, so that you can address compile errors by yourself before sending for review. Manos already commented on the main issues, just added some nits and precisions.",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e24f9c7_ffca10f0",
@@ -71,6 +88,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abb3a46c_96911741",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T09:48:32Z",
+      "side": 1,
+      "message": "That should work if this was declared outside of the \"if\" block, since the module builder also dies at the end of the function. But +1 for using the Builder class, I was not aware of it and will make things easier when we add generated structs.",
+      "parentUuid": "bf89df49_95df9a69",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448d7133_b9690ca9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T09:48:32Z",
+      "side": 1,
+      "message": "Note that this should be \"\u0026struct_fuz\". But you might need to rewrite that anyway if you follow Manos\u0027 recommendation.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 28,
+        "endLine": 1704,
+        "endChar": 44
+      },
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "adde9fd1_6324d705",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -82,6 +140,24 @@
       "writtenOn": "2021-07-14T08:30:38Z",
       "side": 1,
       "message": "This is a formatting error. Before uploading a CL, always run \"git cl format\" and those will be fixed for you. You probably even got a warning when uploading :)",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bda69985_2c6159cc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T09:48:32Z",
+      "side": 1,
+      "message": "In addition to running \"git cl format\", please also just remove the extra line (git cl format will just remove the extra spaces).",
+      "parentUuid": "adde9fd1_6324d705",
       "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
