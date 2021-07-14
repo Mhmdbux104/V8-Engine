@@ -16,6 +16,240 @@
       "message": "Any further comments?\nAndreas, can you to owners review please?",
       "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0a7897_b759fb68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "I looked more closely at what builds this might affect and at how conditionalisation is done and saw some problems...",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29b1e1af_f81a6a1a",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 4220,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "This is what I\u0027m referring to in the comment below...",
+      "range": {
+        "startLine": 4219,
+        "startChar": 10,
+        "endLine": 4220,
+        "endChar": 32
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443d4a85_458808fd",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 4277,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Rather than is_posix, I think this should list the specific OSes.\n\nFirstly that\u0027s to match the case for x64 above that adds src/trap-handler/handler-inside-posix.cc to the list.\n\nSecondly it\u0027s more correct to do this because the code in the trap handler *is* OS-specific (e.g. in how it gets and sets registers).\n\nLet\u0027s make this as narrow as possible: just is_linux, and *maybe* is_mac too if that\u0027s useful and has been tested (or is_mac could be added in a separate CL).  As a bonus, the pushsection Mac compile error would go away if we limit this to is_linux!\n\nI think it makes sense to get these conditionals as correct as possible, rather than playing whack-a-mole when build failures come up.  What do you think?\n\nI suspect that trap-handler conditionalisation is more complicated than V8\u0027s usual conditionalisations.\n\nNote that another possibility is to do as much of the conditionalisation as possible within the C++ source via #ifs (instead of in GN), which makes it easier to share the conditionalisation and ensure it is kept in sync.  The problem with doing this in GN is that the conditionals are getting duplicated in multiple locations and it\u0027s hard to keep them in sync.",
+      "range": {
+        "startLine": 4277,
+        "startChar": 35,
+        "endLine": 4277,
+        "endChar": 43
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24a8ab01_65cc5857",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Nit: add \"\" quotes to this too for consistency",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b727872c_a52088bc",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "FWIW, I don\u0027t think it\u0027s an improvement to put that code in a separate function, because it makes it harder to see the similarities and differences between the two branches of the #ifdef.\n\nNow that the code has been refactored to use \"return false\" in the no-match cases, I think having this code inline would be less distracting than in the version Andreas commented on earlier (https://chromium-review.googlesource.com/c/v8/v8/+/3011160/comment/06693469_a8360385/).  What do you think?",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b464a68_7152dd40",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Nit: should this be V8_OS_MACOSX to match other V8 code?  (I\u0027m not sure how this affects iOS.)",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafb631e_0aa370fe",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Nit: add \"\" quotes",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd89f5e2_075a1b99",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "This should really check V8_HOST_ARCH_X64 too, right?  Now that the other cases are checking the host arch, we might as well make this case more correct and consistent.",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc19b817_cdb99997",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "As with the GN conditionals, this should really be more specific than V8_OS_POSIX.",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "759d9f66_ff061c9b",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Nit: since this is checked via \"#ifdef\" this can be \"#define V8_TRAP_HANDLER_VIA_SIMULATOR\" without the \"true\".",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731dfb1a_afc8c15e",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Same as the other GN comment: avoid is_posix for this.\n\nAnother possibility for this test is to build this mostly unconditionally and use something like \"#ifdef V8_TRAP_HANDLER_VIA_SIMULATOR\" in the .cc file.",
+      "range": {
+        "startLine": 492,
+        "startChar": 59,
+        "endLine": 492,
+        "endChar": 67
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba6387d_e3ec1a97",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "Nit: it\u0027s better for the scope of setting g_thread_in_wasm_code to be as small as possible, just around code.Call().",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

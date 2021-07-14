@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "353324c9_169954d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-14T20:08:32Z",
+      "side": 1,
+      "message": "OK, but do you know whether this change passes on that builder?  That builder does not seem to be available as a try builder.  Is it not listed via \"Choose tryjobs\" on Gerrit.\n\nThere is, however, a Mac simulator builder, \"v8_mac_arm64_sim_rel_ng\".  I tried running that using \"Choose tryjobs\", and it fails:\nhttps://ci.chromium.org/p/v8/builders/try/v8_mac_arm64_sim_rel_ng/b8841708314687736864\n\n \u003cinline asm\u003e:1:48: error: unexpected token in \u0027.section\u0027 directive\n .pushsection .text\n\nMy reason for asking about this and looking into this is that I\u0027ve noticed before that V8\u0027s CQ coverage isn\u0027t great.  There are various configurations that are covered by CI but not (by default) by the CQ.  In the past, trap handler changes have tended to get reverted as a result of breaking those configurations, and I see a lot of recent reverts in the V8 history too.",
+      "parentUuid": "cb4cc037_f29f8ab7",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b65fe29_05f87c95",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 9
