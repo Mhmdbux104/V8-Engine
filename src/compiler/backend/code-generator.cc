@@ -211,6 +211,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
 
   DeoptimizeKind deopt_kind = exit->kind();
   DeoptimizeReason deoptimization_reason = exit->reason();
+  const uint32_t node_id = static_cast<uint32_t>(exit->node_id());
   Label* jump_deoptimization_entry_label;
   if (deopt_kind == DeoptimizeKind::kEagerWithResume) {
     jump_deoptimization_entry_label =
@@ -221,7 +222,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleDeoptimizerCall(
         &jump_deoptimization_entry_labels_[static_cast<int>(deopt_kind)];
   }
   if (info()->source_positions()) {
-    tasm()->RecordDeoptReason(deoptimization_reason, exit->pos(),
+    tasm()->RecordDeoptReason(deoptimization_reason, node_id, exit->pos(),
                               deoptimization_id);
   }
 
@@ -1055,6 +1056,7 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
     data->SetTranslationIndex(
         i, Smi::FromInt(deoptimization_exit->translation_id()));
     data->SetPc(i, Smi::FromInt(deoptimization_exit->pc_offset()));
+    data->SetNodeId(i, Smi::FromInt(deoptimization_exit->node_id()));
   }
 
   return data;
@@ -1242,7 +1244,7 @@ DeoptimizationExit* CodeGenerator::BuildTranslation(
 
   DeoptimizationExit* const exit = zone()->New<DeoptimizationExit>(
       current_source_position_, descriptor->bailout_id(), translation_index,
-      pc_offset, entry.kind(), entry.reason());
+      pc_offset, entry.kind(), entry.reason(), entry.node_id());
 
   if (!Deoptimizer::kSupportsFixedDeoptExitSizes) {
     exit->set_deoptimization_id(next_deoptimization_id_++);
