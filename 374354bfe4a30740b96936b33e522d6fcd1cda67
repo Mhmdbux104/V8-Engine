@@ -16,6 +16,29 @@
       "message": "Forgot to say: Leszek, please see the issue for context. Even though the CL already landed I\u0027d still appreciate your input.",
       "revId": "374354bfe4a30740b96936b33e522d6fcd1cda67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d38aa6ea_6fa7f5f4",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:47:26Z",
+      "side": 1,
+      "message": "The comment in the bug says to \"do the special handling only when it is guaranteed that the code will not be shared, namely when function context specialization is turned off\", but this seems to be the opposite, and only do it when it\u0027s turned on?",
+      "range": {
+        "startLine": 1400,
+        "startChar": 8,
+        "endLine": 1400,
+        "endChar": 47
+      },
+      "revId": "374354bfe4a30740b96936b33e522d6fcd1cda67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
