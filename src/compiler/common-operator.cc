@@ -999,6 +999,7 @@ const Operator* CommonOperatorBuilder::Branch(BranchHint hint,
 const Operator* CommonOperatorBuilder::Deoptimize(
     DeoptimizeKind kind, DeoptimizeReason reason,
     FeedbackSource const& feedback) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE(Kind, Reason)                               \
   if (kind == DeoptimizeKind::k##Kind &&                              \
       reason == DeoptimizeReason::k##Reason && !feedback.IsValid()) { \
@@ -1006,6 +1007,7 @@ const Operator* CommonOperatorBuilder::Deoptimize(
   }
   CACHED_DEOPTIMIZE_LIST(CACHED_DEOPTIMIZE)
 #undef CACHED_DEOPTIMIZE
+#endif  // DEBUG
   // Uncached
   DeoptimizeParameters parameter(kind, reason, feedback,
                                  IsSafetyCheck::kNoSafetyCheck);
@@ -1020,6 +1022,7 @@ const Operator* CommonOperatorBuilder::Deoptimize(
 const Operator* CommonOperatorBuilder::DeoptimizeIf(
     DeoptimizeKind kind, DeoptimizeReason reason,
     FeedbackSource const& feedback, IsSafetyCheck is_safety_check) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE_IF(Kind, Reason, IsCheck)                          \
   if (kind == DeoptimizeKind::k##Kind &&                                     \
       reason == DeoptimizeReason::k##Reason &&                               \
@@ -1028,6 +1031,7 @@ const Operator* CommonOperatorBuilder::DeoptimizeIf(
   }
   CACHED_DEOPTIMIZE_IF_LIST(CACHED_DEOPTIMIZE_IF)
 #undef CACHED_DEOPTIMIZE_IF
+#endif  // DEBUG
   // Uncached
   DeoptimizeParameters parameter(kind, reason, feedback, is_safety_check);
   return zone()->New<Operator1<DeoptimizeParameters>>(  // --
@@ -1041,6 +1045,7 @@ const Operator* CommonOperatorBuilder::DeoptimizeIf(
 const Operator* CommonOperatorBuilder::DeoptimizeUnless(
     DeoptimizeKind kind, DeoptimizeReason reason,
     FeedbackSource const& feedback, IsSafetyCheck is_safety_check) {
+#ifndef DEBUG
 #define CACHED_DEOPTIMIZE_UNLESS(Kind, Reason, IsCheck)                      \
   if (kind == DeoptimizeKind::k##Kind &&                                     \
       reason == DeoptimizeReason::k##Reason &&                               \
@@ -1049,6 +1054,7 @@ const Operator* CommonOperatorBuilder::DeoptimizeUnless(
   }
   CACHED_DEOPTIMIZE_UNLESS_LIST(CACHED_DEOPTIMIZE_UNLESS)
 #undef CACHED_DEOPTIMIZE_UNLESS
+#endif  // DEBUG
   // Uncached
   DeoptimizeParameters parameter(kind, reason, feedback, is_safety_check);
   return zone()->New<Operator1<DeoptimizeParameters>>(  // --
