@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fabd4598_3a153cf7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T08:30:38Z",
+      "side": 1,
+      "message": "This should be more detailed. I suggest the following:\n\n\"[fuzzer] Add struct type to fuzzed module\n\nWe add a struct type to the fuzzed module. Since the interpreter\ndoes not support wasm-gc, we only do so if liftoff is used as a \nreference implementation.\n\nBug: v8:11954\"\n\nThe \"Bug\" line will link the bug you see to this CL, so we have a\nplace where we can see all the CLs for this feature.",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd816d87_9148d4a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T08:30:38Z",
+      "side": 1,
+      "message": "Congrats on your first CL! This seems to not compile yet, and I have a few comments.",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e24f9c7_ffca10f0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T08:30:38Z",
+      "side": 1,
+      "message": "Is this parameter also added at the place where the function is called? To make sure the fuzzer compiles, run \"gm x64.debug.all\".",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf89df49_95df9a69",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T08:30:38Z",
+      "side": 1,
+      "message": "This approach will not work. You are referencing a bunch of arrays in your StructType which will die once this function returns. You should use the Builder class in struct_types.h.",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adde9fd1_6324d705",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T08:30:38Z",
+      "side": 1,
+      "message": "This is a formatting error. Before uploading a CL, always run \"git cl format\" and those will be fixed for you. You probably even got a warning when uploading :)",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
