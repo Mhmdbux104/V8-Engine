@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aeac04_2ddb8e00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-07-14T22:08:07Z",
+      "side": 1,
+      "message": "PTAL\nThanks!\n(do we have a good bug for reducing technical debt? we have an OKR)",
+      "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
