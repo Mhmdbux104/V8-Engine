@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ed5158_3c542cd6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T14:14:54Z",
+      "side": 1,
+      "message": "nit: I think it is best practice to enter line breaks yourself in the commit message so that the lines do not go over the limit.",
+      "revId": "90da5776078a5db4581cf479d06c67cc4780c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dce4c70_6b984a5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T14:14:54Z",
+      "side": 1,
+      "message": "Thanks, this looks good! I have two final nits.",
+      "revId": "90da5776078a5db4581cf479d06c67cc4780c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "655e0410_7f99ab53",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1699,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-14T14:14:54Z",
+      "side": 1,
+      "message": "nit: Preconstructed versions of all primitive types exist in value-type.h, l.574. You can replace this with kWasmI32. Same in 4 more cases below.",
+      "range": {
+        "startLine": 1699,
+        "startChar": 30,
+        "endLine": 1699,
+        "endChar": 56
+      },
+      "revId": "90da5776078a5db4581cf479d06c67cc4780c9ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
