@@ -69,6 +69,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9157d9f5_db67bf95",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T13:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e24f9c7_ffca10f0",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab96ce0_21d409e7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1636,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T13:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e24f9c7_ffca10f0",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf89df49_95df9a69",
@@ -104,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d320be04_f88252ae",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1697,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T13:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb3a46c_96911741",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "448d7133_b9690ca9",
@@ -117,6 +171,30 @@
       "writtenOn": "2021-07-14T09:48:32Z",
       "side": 1,
       "message": "Note that this should be \"\u0026struct_fuz\". But you might need to rewrite that anyway if you follow Manos\u0027 recommendation.",
+      "range": {
+        "startLine": 1704,
+        "startChar": 28,
+        "endLine": 1704,
+        "endChar": 44
+      },
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1abff928_e57d835c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1704,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T13:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "448d7133_b9690ca9",
       "range": {
         "startLine": 1704,
         "startChar": 28,
@@ -158,6 +236,24 @@
       "side": 1,
       "message": "In addition to running \"git cl format\", please also just remove the extra line (git cl format will just remove the extra spaces).",
       "parentUuid": "adde9fd1_6324d705",
+      "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "809ad706_50426473",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1710,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T13:13:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bda69985_2c6159cc",
       "revId": "8ba876208277bbc1e5fefe22a8bf8aa49095c67f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
