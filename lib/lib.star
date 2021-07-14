@@ -311,10 +311,13 @@ def _builder_is_not_supported(bucket_name, first_branch_version):
     # do we need to skip the builder in this bucket?
     if first_branch_version:
         branch_id = bucket_name.split(".")[2]
-        branch_version = versions[branch_id].replace(".", "")
-        builder_first_version = first_branch_version.replace(".", "")
-        return int(branch_version) < int(builder_first_version)
+        branch_version = _to_int_tuple(versions[branch_id])
+        builder_first_version = _to_int_tuple(first_branch_version)
+        return branch_version < builder_first_version
     return False
+
+def _to_int_tuple(version_str):
+    return [int(n) for n in version_str.split(".")]
 
 def fix_args(defaults, **kwargs):
     args = dict(kwargs)
