@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eb3547a_a2be167d",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5413,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-14T09:15:22Z",
+      "side": 1,
+      "message": "True, you\u0027re right!\n\nThe \u0027while\u0027 actually does not really matter for the correctness of this CL, since after a single GrowBuffer, we move to off-heap, see next comment.\n\nBut I will fix it! Thanks.",
+      "parentUuid": "a7c0239f_b7218eb0",
+      "range": {
+        "startLine": 5413,
+        "startChar": 4,
+        "endLine": 5413,
+        "endChar": 6
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42308171_9064e61b",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-14T08:56:41Z",
       "side": 1,
       "message": "Why have this here now, given it wasn\u0027t needed before?",
+      "range": {
+        "startLine": 5414,
+        "startChar": 6,
+        "endLine": 5414,
+        "endChar": 16
+      },
+      "revId": "e6aef79a83c9b8cc84747819ba065203c5b2c77b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8060cb0d_af2d1fcd",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5414,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-14T09:15:22Z",
+      "side": 1,
+      "message": "Before emitting the constants in the constant pool, we need to know if we can emit all the constants (and we are potentially compiling on the heap) or we will need to grow. Otherwise this can happen:\n\n1. We are compiling on the heap and we call to emit an embedded constant object.\n2. We grow the buffer, patch the buffers to continue as off-heap.\n3. Since we had already checked we\u0027re on the heap (see code in line 5453), we continue emitting a wrong constant.\n\nNote: arm64 already had this space check!",
+      "parentUuid": "42308171_9064e61b",
       "range": {
         "startLine": 5414,
         "startChar": 6,
