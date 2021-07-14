@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b031d11_25ce7e16",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-14T07:48:16Z",
+      "side": 0,
+      "message": "nit: you could have inlined this in the header file and avoid the renaming, since MicrotaskQueue::OnCompleted is quite suggestive.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 0
+      },
+      "revId": "1c2406e6110deddcd4bc32724bf456a74b5c5987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
