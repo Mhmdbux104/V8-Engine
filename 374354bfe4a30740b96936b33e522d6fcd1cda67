@@ -63,6 +63,30 @@
       },
       "revId": "374354bfe4a30740b96936b33e522d6fcd1cda67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d7bbc1_8938a890",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1400,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-14T08:57:47Z",
+      "side": 1,
+      "message": "Ok thanks for clarifying -- the version in the code made more sense to me than the version in the comment, but I wanted to make sure.",
+      "parentUuid": "1f14bf35_f7c72bfb",
+      "range": {
+        "startLine": 1400,
+        "startChar": 8,
+        "endLine": 1400,
+        "endChar": 47
+      },
+      "revId": "374354bfe4a30740b96936b33e522d6fcd1cda67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
