@@ -33,6 +33,24 @@
       "message": "If we add arrays in this change, we might as well add one for each primitive data type (kI32, kI64, kF32, kF64).",
       "revId": "af6333ee0bcfcfd6e26e556220fa6aa10e82f14e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53f51ff_3869cfee",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-14T15:05:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b092b1b8_b6a2acc8",
+      "revId": "af6333ee0bcfcfd6e26e556220fa6aa10e82f14e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
