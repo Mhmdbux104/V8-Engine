@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71bc4aa9_d0e43275",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T10:21:45Z",
+      "side": 1,
+      "message": "The benefit of the current approach is that it only adds the \"type\" getter if the tag is exported or created from JS, otherwise it\u0027s not needed.\nGoing with your suggestion also SGTM, it would be simpler and the overhead should be negligible.",
+      "parentUuid": "ac42c9ae_d0b92d34",
+      "range": {
+        "startLine": 1746,
+        "startChar": 0,
+        "endLine": 1753,
+        "endChar": 11
+      },
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87e4f891_98ad533e",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 3
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44153d54_45f7ae9f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1867,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T10:21:45Z",
+      "side": 1,
+      "message": "Currently this is next to WebAssemblyMemoryType, WebAssemblyTableType, etc. so this seems consistent to me. The equivalent of \"GetTypeForMemory\" and \"GetTypeForTable\" for exceptions is \"GetTypeForFunction\", which is already in wasm-module.cc",
+      "parentUuid": "87e4f891_98ad533e",
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d2f24ec8_0cb7f461",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 3
@@ -54,6 +96,30 @@
       "writtenOn": "2021-07-14T08:34:21Z",
       "side": 1,
       "message": "Should we consider renaming this function?",
+      "range": {
+        "startLine": 1881,
+        "startChar": 23,
+        "endLine": 1881,
+        "endChar": 41
+      },
+      "revId": "4a8ce577b73bb646207295d20251167ee18a0b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c55c1bf_2420fb8c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1881,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-14T10:21:45Z",
+      "side": 1,
+      "message": "I\u0027m open to suggestions. {GetTypeForFunctionOrException} would be too verbose IMO and I can\u0027t think of anything much better.\nIn any case we already use \"FunctionSig\" to represent exception types, and there is no distinction between the two in the binary format, so I think the name should not be surprising.",
+      "parentUuid": "d2f24ec8_0cb7f461",
       "range": {
         "startLine": 1881,
         "startChar": 23,
