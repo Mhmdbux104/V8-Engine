@@ -56,6 +56,30 @@
       },
       "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78c0982_0bb87461",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-07-15T20:24:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5bdd379_439f8e16",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
