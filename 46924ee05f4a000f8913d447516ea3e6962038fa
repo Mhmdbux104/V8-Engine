@@ -16,6 +16,46 @@
       "message": "PTAL\nThanks!\n(do we have a good bug for reducing technical debt? we have an OKR)",
       "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f773122e_8b31b324",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:58:28Z",
+      "side": 1,
+      "message": "Thanks. Naming suggestion below.\n\nSince you stumbled over this when working on the other bug, rather just associate it with it.",
+      "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5bdd379_439f8e16",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:58:28Z",
+      "side": 1,
+      "message": "Can you call this BLOCK and the other OPTIONAL?\n\nThat would make clearer what it means. cancel_stale\u003dFalse is a really internal thing in V8 that nobody dealing with the configs below should think about.",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "46924ee05f4a000f8913d447516ea3e6962038fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
