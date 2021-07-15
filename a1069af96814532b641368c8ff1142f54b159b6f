@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d30c1e_faa15fcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "LGTM, thanks! Again only a high-level review with some minor comments.",
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0c3761_e3e11bbb",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "What is this, is it 1/V? (please ignore if \"inverse\" is a well-defined mathematical term which I don\u0027t happen to know)",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f5b1ef_3d6ccce1",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "nit: could you also mark step 1?",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f312f872_76d6e005",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t this be easier to read as\n(integer_part \u003d\u003d 1 || integer_part \u003d\u003d 2)? Don\u0027t have a strong opinion though.",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455adfd7_e6b7dda3",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "Is this the case where \"in the corner case where V is minimal and the implicit top digit would have to be 2 it is one too little\" (as mentioned above)? Maybe worth a small comment here too.",
+      "range": {
+        "startLine": 178,
+        "startChar": 10,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85fe5c9c_d41db490",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T12:04:45Z",
+      "side": 1,
+      "message": "Why so, I thought that\u0027s the remainder when dividing by B?",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 26
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
