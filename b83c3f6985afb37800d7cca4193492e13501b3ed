@@ -319,6 +319,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46b920d9_50e6cc94",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Would it be an option to have a static V8 call that is allowed to be called without having anything else set up already?\n\nE.g., `InitializeGlobalVirtualMemoryCage(PageAllocator*)`\n\nThat would allow us to hide all the details.",
+      "parentUuid": "3c54c71a_ef7d7ca6",
+      "range": {
+        "startLine": 523,
+        "startChar": 45,
+        "endLine": 524,
+        "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40d29526_6752ff57",
         "filename": "include/v8-platform.h",
         "patchSetId": 7
@@ -448,6 +472,30 @@
       "side": 1,
       "message": "Unfortunately, I think we can\u0027t, and we\u0027ll continue to need two page allocators: one that always allocates inside the cage and one that always allocates outside the cage. For example, there is the Code region and maybe other sensitive memory areas that V8 creates which must not be corrupted by an attacker (which they easily could if they were inside the cage).\nI guess we\u0027ll need to make it clear that the other allocator must *not* allocate pages inside the cage though, good point. Or maybe we should even rename the other PageAllocator if the virtual memory cage is enabled, to something like \"GetUncagedPageAllocator()\".",
       "parentUuid": "a9c3a448_74261bdf",
+      "range": {
+        "startLine": 651,
+        "startChar": 25,
+        "endLine": 651,
+        "endChar": 49
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d40720ad_2cdc6f81",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "I would just add that the allocators work on disjoint areas of memory and that GetPageAllocator() returns an allocator that must not allocate in the cage.",
+      "parentUuid": "591dec90_254ee830",
       "range": {
         "startLine": 651,
         "startChar": 25,

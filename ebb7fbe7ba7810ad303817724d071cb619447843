@@ -16,6 +16,293 @@
       "message": "Just FYI. This CL will probably either add a new method (for example called DecommitPages) to the PageAllocator interface or change an existing one to guarantee zero (re-)initialization of the memory. This then needs to be implemented by partition alloc and exposed through gin/ on the Chromium side in a follow-up CL.",
       "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d963e15b_871239c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Sorry for the delay. AFAICS, this is already in pretty good shape. Most comments are related to the API surface and what we need where.",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e43ae2a_deb8444a",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: move initalizers to field decl where possible",
+      "range": {
+        "startLine": 554,
+        "startChar": 24,
+        "endLine": 554,
+        "endChar": 42
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239e6747_384bb75f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: Here and below: Add `const` to getters.",
+      "range": {
+        "startLine": 558,
+        "startChar": 16,
+        "endLine": 558,
+        "endChar": 17
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9525f7_703aff69",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: uintptr_t",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 8
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7264201a_b4a0741e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: I\u0027d move those comments up.",
+      "range": {
+        "startLine": 593,
+        "startChar": 26,
+        "endLine": 593,
+        "endChar": 42
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed2d682_238ab239",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "While I understand their intention, the constants should have (doxygen) comments.",
+      "range": {
+        "startLine": 601,
+        "startChar": 26,
+        "endLine": 601,
+        "endChar": 38
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33673707_4f7fd96d",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Pass-by-value intended? If we only need to return a reference, then maybe we should delete copy ctor?",
+      "range": {
+        "startLine": 631,
+        "startChar": 10,
+        "endLine": 631,
+        "endChar": 27
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38d2276_84ddd8c6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: const",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abb9c96a_6afb36a6",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5429,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Why do we need that parameter here? I was assuming that we could (internally) wrap the `v8::Platform::GetDataCagePageAllocator()`.\n\nI have hard time seeing why we allocate ABs before we have a proper Isolate. What would be the usage?\n\nReading this again after going through the API: I think this could even be implemented purely in the embedder since we merely wrap the `PageAllocator*` provided. In that it could also be part of the default platform to have it in d8 or cctest?",
+      "range": {
+        "startLine": 5429,
+        "startChar": 55,
+        "endLine": 5429,
+        "endChar": 69
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4476d87c_0843fa26",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "nit: here and elsewhere chromium:1218005",
+      "range": {
+        "startLine": 1075,
+        "startChar": 12,
+        "endLine": 1075,
+        "endChar": 19
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8d6b2f_7371903e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Do we really want `\u003c\u003d` here? \n\n(I am aware that the one-past-end of array is a valid C ptr but unsure whether we need the semantics here.)",
+      "range": {
+        "startLine": 1079,
+        "startChar": 17,
+        "endLine": 1079,
+        "endChar": 19
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c17918de_df479049",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "Should we add a BUILD.gn assert for `is_lsan` instead or in addition?\n\nThis comment applies for all the incompatible configs.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd368a6_ad6654dc",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-15T14:11:52Z",
+      "side": 1,
+      "message": "then this could be an #elif",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
