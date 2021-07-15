@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f72daf_4200d1c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T08:07:13Z",
+      "side": 1,
+      "message": "Before making this big change, let\u0027s make the smaller (perhaps tiny in effect) change of using BackgroundSerializedHeapObject even when concurrent-inlining is off (instead of degrading it to SerializedHeapObject, see GetOrCreateData).",
+      "revId": "6e9154e6b431479d1468c5f2688f6968ea8148a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
