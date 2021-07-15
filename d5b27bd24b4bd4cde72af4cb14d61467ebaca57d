@@ -16,6 +16,24 @@
       "message": "This caused regressions, e.g. https://chromeperf.appspot.com/group_report?keys\u003dagxzfmNocm9tZXBlcmZyFAsSB0Fub21hbHkYgIDIka_yiQoM",
       "revId": "d5b27bd24b4bd4cde72af4cb14d61467ebaca57d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44d369c5_3b4a5b61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-15T09:14:49Z",
+      "side": 1,
+      "message": "Tracking at crbug.com/v8/11988",
+      "parentUuid": "7a309180_3dc71b01",
+      "revId": "d5b27bd24b4bd4cde72af4cb14d61467ebaca57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
