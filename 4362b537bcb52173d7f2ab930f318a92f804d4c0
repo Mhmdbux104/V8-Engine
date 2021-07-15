@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839bcf27_5e3fdcf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:45:39Z",
+      "side": 1,
+      "message": "lgtm, some changes seem like formatting artifact from using a newer version of lucicfg... ",
+      "revId": "4362b537bcb52173d7f2ab930f318a92f804d4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecbf6a2_7bd24bd8",
+        "filename": "definitions.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:45:39Z",
+      "side": 1,
+      "message": "Shouldn\u0027t extended go to 9.1 then? Or only every second time? It\u0027s not officially in use yet, so it probably doesn\u0027t matter...",
+      "range": {
+        "startLine": 8,
+        "startChar": 17,
+        "endLine": 8,
+        "endChar": 20
+      },
+      "revId": "4362b537bcb52173d7f2ab930f318a92f804d4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2717bbae_987f9522",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T12:45:39Z",
+      "side": 1,
+      "message": "FYI, those builder changes are expected. All builders that are active from a certain branch on.",
+      "revId": "4362b537bcb52173d7f2ab930f318a92f804d4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
