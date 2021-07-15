@@ -207,6 +207,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "430d0f31_b6027cb0",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5150,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T14:06:51Z",
+      "side": 1,
+      "message": "How would the embedder mistakenly read it? I don\u0027t see an issue here.\n\nI don\u0027t get the question about stack structure.",
+      "parentUuid": "588496fd_d780867f",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f18faa4_c8c76407",
         "filename": "src/compiler/effect-control-linearizer.cc",
         "patchSetId": 7
