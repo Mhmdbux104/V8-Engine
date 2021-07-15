@@ -1171,7 +1171,7 @@ Hints SerializerForBackgroundCompilation::Run() {
   }
 
   feedback_vector_ref.Serialize();
-  TraverseBytecode();
+  // TraverseBytecode();
 
   if (return_value_hints().IsEmpty()) {
     TRACE_BROKER(broker(), "Return value hints: none");

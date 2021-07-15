@@ -661,7 +661,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForPropertyAccess(
 
 ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
     FeedbackSource const& source) {
-  FeedbackNexus nexus(source.vector, source.slot);
+  FeedbackNexus nexus(source.vector, source.slot, feedback_nexus_config());
   DCHECK(nexus.kind() == FeedbackSlotKind::kLoadGlobalInsideTypeof ||
          nexus.kind() == FeedbackSlotKind::kLoadGlobalNotInsideTypeof ||
          nexus.kind() == FeedbackSlotKind::kStoreGlobalSloppy ||
@@ -671,13 +671,12 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
     return *zone()->New<GlobalAccessFeedback>(nexus.kind());
   }
 
-  Handle<Object> feedback_value(nexus.GetFeedback()->GetHeapObjectOrSmi(),
-                                isolate());
+  Object feedback_value = nexus.GetFeedback()->GetHeapObjectOrSmi();
 
-  if (feedback_value->IsSmi()) {
+  if (feedback_value.IsSmi()) {
     // The wanted name belongs to a script-scope variable and the feedback
     // tells us where to find its value.
-    int number = feedback_value->Number();
+    int number = feedback_value.Number();
     int const script_context_index =
         FeedbackNexus::ContextIndexBits::decode(number);
     int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
@@ -686,12 +685,11 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
         isolate(), target_native_context().script_context_table().object(),
         script_context_index);
     {
-      ObjectRef contents =
-          MakeRef(this, handle(context->get(context_slot_index), isolate()));
+      ObjectRef contents = MakeRef(this, context->get(context_slot_index));
       CHECK(!contents.equals(
           MakeRef<Object>(this, isolate()->factory()->the_hole_value())));
     }
-    ContextRef context_ref = MakeRef(this, context);
+    ContextRef context_ref = MakeRef(this, *context);
     if (immutable) {
       context_ref.get(context_slot_index);
     }
@@ -699,13 +697,11 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
                                               immutable, nexus.kind());
   }
 
-  CHECK(feedback_value->IsPropertyCell());
+  CHECK(feedback_value.IsPropertyCell());
   // The wanted name belongs (or did belong) to a property on the global
   // object and the feedback is the cell holding its value.
-  PropertyCellRef cell =
-      MakeRef(this, Handle<PropertyCell>::cast(feedback_value));
-  MakeRef(this,
-          Handle<PropertyCell>::cast(feedback_value)->value(kAcquireLoad));
+  PropertyCellRef cell = MakeRef(this, PropertyCell::cast(feedback_value));
+  MakeRef(this, PropertyCell::cast(feedback_value).value(kAcquireLoad));
   return *zone()->New<GlobalAccessFeedback>(cell, nexus.kind());
 }
 
@@ -746,7 +742,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForInstanceOf(
     MaybeHandle<JSObject> maybe_constructor = nexus.GetConstructorFeedback();
     Handle<JSObject> constructor;
     if (maybe_constructor.ToHandle(&constructor)) {
-      optional_constructor = MakeRef(this, constructor);
+      optional_constructor = MakeRef(this, *constructor);
     }
   }
   return *zone()->New<InstanceOfFeedback>(optional_constructor, nexus.kind());
@@ -777,8 +773,8 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForRegExpLiteral(
     return NewInsufficientFeedback(nexus.kind());
   }
 
-  RegExpBoilerplateDescriptionRef boilerplate = MakeRef(
-      this, handle(RegExpBoilerplateDescription::cast(object), isolate()));
+  RegExpBoilerplateDescriptionRef boilerplate =
+      MakeRef(this, RegExpBoilerplateDescription::cast(object));
   boilerplate.Serialize();
   return *zone()->New<RegExpLiteralFeedback>(boilerplate, nexus.kind());
 }
@@ -793,7 +789,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForTemplateObject(
     return NewInsufficientFeedback(nexus.kind());
   }
 
-  JSArrayRef array = MakeRef(this, handle(JSArray::cast(object), isolate()));
+  JSArrayRef array = MakeRef(this, JSArray::cast(object));
   return *zone()->New<TemplateObjectFeedback>(array, nexus.kind());
 }
 
@@ -809,7 +805,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
     if (maybe_target->GetHeapObject(&target_object)) {
       // TryMakeRef is used because the GC predicate may fail if the
       // JSFunction was allocated too recently to be store-ordered.
-      target_ref = TryMakeRef(this, handle(target_object, isolate()));
+      target_ref = TryMakeRef(this, target_object);
     }
   }
   float frequency = nexus.ComputeCallFrequency();
