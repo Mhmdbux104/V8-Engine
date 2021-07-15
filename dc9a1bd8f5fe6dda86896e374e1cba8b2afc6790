@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d830dced_077b83de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-15T17:24:36Z",
+      "side": 1,
+      "message": "There are now test262 tests for class static blocks which have been rolled into V8 in https://chromium-review.googlesource.com/c/v8/v8/+/3031843, so we can finally ship this.",
+      "revId": "dc9a1bd8f5fe6dda86896e374e1cba8b2afc6790",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
