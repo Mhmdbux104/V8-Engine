@@ -605,7 +605,7 @@ namespace {
 
 Map SearchMigrationTarget(Isolate* isolate, Map old_map) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
+  // DisallowDeoptimization no_deoptimization(isolate);
 
   Map target = old_map;
   do {
@@ -641,7 +641,7 @@ Map SearchMigrationTarget(Isolate* isolate, Map old_map) {
 // static
 MaybeHandle<Map> Map::TryUpdate(Isolate* isolate, Handle<Map> old_map) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
+  // DisallowDeoptimization no_deoptimization(isolate);
 
   if (!old_map->is_deprecated()) return old_map;
 
@@ -717,7 +717,7 @@ IntegrityLevelTransitionInfo DetectIntegrityLevelTransitions(
 
 Map Map::TryUpdateSlow(Isolate* isolate, Map old_map) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
+  // DisallowDeoptimization no_deoptimization(isolate);
 
   // Check the state of the root map.
   Map root_map = old_map.FindRootMap(isolate);
@@ -778,7 +778,7 @@ Map Map::TryUpdateSlow(Isolate* isolate, Map old_map) {
 
 Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
+  // DisallowDeoptimization no_deoptimization(isolate);
 
   int root_nof = NumberOfOwnDescriptors();
 
@@ -955,7 +955,9 @@ static bool HasElementsKind(MapHandles const& maps,
 Map Map::FindElementsKindTransitionedMap(Isolate* isolate,
                                          MapHandles const& candidates) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
+  // TODO(mvstanton): We can't use DisallowDeoptimization here because this
+  // method is called from the background compiler thread.
+  // DisallowDeoptimization no_deoptimization(isolate);
 
   if (IsDetached(isolate)) return Map();
 
