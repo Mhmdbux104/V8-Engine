@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29f1f65_e0af792e",
+        "filename": "tools/testrunner/local/variants.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-15T16:38:05Z",
+      "side": 1,
+      "message": "This breaks the variant on the fyi bot:\nhttps://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20fyi/23130\n\nSee output:\nhttps://ci.chromium.org/swarming/task/54c3d14819a7dc10",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 50
+      },
+      "revId": "ab686080c5264baa0464e2672bdca2d4765b15f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
