@@ -3832,6 +3832,11 @@ class SlotCollectingVisitor final : public ObjectVisitor {
     }
   }
 
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    slots_.push_back(MaybeObjectSlot(slot));
+  }
+
   void VisitCodeTarget(Code host, RelocInfo* rinfo) final { UNREACHABLE(); }
 
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo) override {
@@ -4435,6 +4440,12 @@ class SlotVerifyingVisitor : public ObjectVisitor {
         CHECK_GT(untyped_->count(slot.address()), 0);
       }
     }
+  }
+
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    // TODO(ishell,code_cage_base): support external code space.
+    VisitPointers(host, MaybeObjectSlot(slot), MaybeObjectSlot(slot + 1));
   }
 
   void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
@@ -6307,6 +6318,12 @@ class UnreachableObjectsFilter : public HeapObjectsFilter {
       MarkPointers(start, end);
     }
 
+    void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+      CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+      // TODO(ishell,code_cage_base): support external code space.
+      VisitPointers(host, MaybeObjectSlot(slot), MaybeObjectSlot(slot + 1));
+    }
+
     void VisitCodeTarget(Code host, RelocInfo* rinfo) final {
       Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
       MarkHeapObject(target);
@@ -6777,6 +6794,13 @@ void VerifyPointersVisitor::VisitPointers(HeapObject host,
                                           MaybeObjectSlot start,
                                           MaybeObjectSlot end) {
   VerifyPointers(host, start, end);
+}
+
+void VerifyPointersVisitor::VisitCodePointer(HeapObject host,
+                                             CodeObjectSlot slot) {
+  CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+  // TODO(ishell,code_cage_base): support external code space.
+  VerifyPointers(host, MaybeObjectSlot(slot), MaybeObjectSlot(slot + 1));
 }
 
 void VerifyPointersVisitor::VisitRootPointers(Root root,
