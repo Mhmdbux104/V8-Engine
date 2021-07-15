@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "298b8bf8_cab78f56",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "https://en.wikipedia.org/wiki/Inverse_element :-)\n\nSo yes, it\u0027s (the fractional part of) 1/V. Reworded the comment to be clearer.",
+      "parentUuid": "be0c3761_e3e11bbb",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f5b1ef_3d6ccce1",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-15T12:04:45Z",
       "side": 1,
       "message": "nit: could you also mark step 1?",
+      "range": {
+        "startLine": 113,
+        "startChar": 5,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bcd72d_a2fbda36",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f5b1ef_3d6ccce1",
       "range": {
         "startLine": 113,
         "startChar": 5,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8402a2e0_ae4c697d",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f312f872_76d6e005",
+      "range": {
+        "startLine": 177,
+        "startChar": 6,
+        "endLine": 177,
+        "endChar": 12
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "455adfd7_e6b7dda3",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67138c6b_5333fdd2",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "455adfd7_e6b7dda3",
+      "range": {
+        "startLine": 178,
+        "startChar": 10,
+        "endLine": 178,
+        "endChar": 27
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85fe5c9c_d41db490",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-07-15T12:04:45Z",
       "side": 1,
       "message": "Why so, I thought that\u0027s the remainder when dividing by B?",
+      "range": {
+        "startLine": 254,
+        "startChar": 5,
+        "endLine": 254,
+        "endChar": 26
+      },
+      "revId": "a1069af96814532b641368c8ff1142f54b159b6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3744c63f_70382909",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Right, so we know the result will fit into B.len digits. We generally don\u0027t impose upper limits on allocated result sizes (see `DCHECK(R.len() \u003e\u003d B.len())` in line 225), so as the comment says, we zero out any unneeded extra digits. There are similar loops in every single algorithm in src/bigint/ (random example: the last line in mul-schoolbook.cc is\n\n  for (; i \u003c Z.len(); i++) Z[i] \u003d 0;\n\nand in line 283 below we have the equivalent for Q).",
+      "parentUuid": "85fe5c9c_d41db490",
       "range": {
         "startLine": 254,
         "startChar": 5,

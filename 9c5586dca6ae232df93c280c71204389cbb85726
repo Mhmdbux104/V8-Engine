@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6349b80b_4cbe21a7",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "778deb2d_2cf4c2b9",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 51
+      },
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b85ecb1e_73af98a1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e83500_570078e9",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b85ecb1e_73af98a1",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38ef8783_a0dce13a",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-07-10T14:35:19Z",
       "side": 1,
       "message": "General note about testing with random numbers: according to the GMP docs [https://gmplib.org/manual/Integer-Random-Numbers], \"integer[s] with long strings of zeros and ones in the binary representation [are] useful for testing functions and algorithms, since this kind of random numbers have proven to be more likely to trigger corner-case bugs.\" If you aren\u0027t doing that already, you may want to do so in a follow-up CL.",
+      "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f8e3106_01e49fe0",
+        "filename": "test/bigint/bigint-shell.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-15T16:23:27Z",
+      "side": 1,
+      "message": "Indeed, thanks for the tip. ClusterFuzz is agreeing with you: it already found a few bugs (in other algorithms) that were flushed out by multiplying two powers of two with each other. I\u0027ve added a TODO comment here in the test shell to generate such inputs intentionally.",
+      "parentUuid": "38ef8783_a0dce13a",
       "revId": "9c5586dca6ae232df93c280c71204389cbb85726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
