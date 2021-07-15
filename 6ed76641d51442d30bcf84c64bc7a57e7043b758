@@ -16,6 +16,74 @@
       "message": "Thanks, PTAL again.",
       "revId": "6ed76641d51442d30bcf84c64bc7a57e7043b758",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65331f9c_ffe9d944",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5052,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T10:33:16Z",
+      "side": 1,
+      "message": "I think you should just do what we already do in other places. Basically:\n\nNode* data_ptr \u003d BuildTypedArrayDataPointer(base_pointer, external_pointer);\n\nYou could also do this optimization:\n\n      // Load the base pointer for the {receiver}. This will always be Smi\n      // zero unless we allow on-heap TypedArrays, which is only the case\n      // for Chrome. Node and Electron both set this limit to 0. Setting\n      // the base to Smi zero here allows the EffectControlLinearizer to\n      // optimize away the tricky part of the access later.\n      if (JSTypedArray::kMaxSizeInHeap \u003d\u003d 0) {\n        base_pointer \u003d jsgraph()-\u003eZeroConstant();",
+      "revId": "6ed76641d51442d30bcf84c64bc7a57e7043b758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca897202_673c2c64",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 5056,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T10:33:16Z",
+      "side": 1,
+      "message": "This tests the negation of what the name suggests.",
+      "revId": "6ed76641d51442d30bcf84c64bc7a57e7043b758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99581bb9_8d98e25f",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T10:33:16Z",
+      "side": 1,
+      "message": "Please add a test for a detached off-heap array too.",
+      "revId": "6ed76641d51442d30bcf84c64bc7a57e7043b758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e49f1c_f7b9d31b",
+        "filename": "test/mjsunit/compiler/fast-api-sequences.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T10:33:16Z",
+      "side": 1,
+      "message": "Please add a test for a shared off-heap array too.",
+      "revId": "6ed76641d51442d30bcf84c64bc7a57e7043b758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
