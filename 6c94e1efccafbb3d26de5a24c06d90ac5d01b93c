@@ -16,6 +16,23 @@
       "message": "Hi Zhi, could you please take a look? Thanks!",
       "revId": "6c94e1efccafbb3d26de5a24c06d90ac5d01b93c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43e81c9a_15e13350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-07-15T01:16:47Z",
+      "side": 1,
+      "message": "LGTM, I could do with a short comment explaining why 0xe4 is special here?\nAfaict, 0xe4 is the identity shuffle for pshuflw, so we can skip pshuflw if that\u0027s the case?\nAlso a comment on DCHECK_NE would be useful. I think if both mask_lo and mask_hi are 0xe4, that is the identity shuffle, and we should should have selected a nop instruction in the instruction-selector?",
+      "revId": "6c94e1efccafbb3d26de5a24c06d90ac5d01b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
