@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122a756c_68e736b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-15T06:11:07Z",
+      "side": 1,
+      "message": "Thanks! I found another detail. Also, before you submit you should test your fuzzer.",
+      "revId": "7d95c9eb28a5910e065915a18a3f16a325a00119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59c69fad_6eb05da3",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-15T06:11:07Z",
+      "side": 1,
+      "message": "I just noticed: the addresses of these array types are used by the builder below. This might not work when you try to access them through the builder below since they are destroyed at this point. In any case, we might want to access the elements of the builder in the future, so we want these types in stable storage. Allocate them in the Zone with\n\nArrayType* array_fuzI32 \u003d zone-\u003eNew\u003cArrayType\u003e(kWasmI32, true);",
+      "revId": "7d95c9eb28a5910e065915a18a3f16a325a00119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
