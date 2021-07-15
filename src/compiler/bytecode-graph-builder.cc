@@ -1674,6 +1674,7 @@ Node* BytecodeGraphBuilder::BuildLoadGlobal(NameRef name,
                                             uint32_t feedback_slot_index,
                                             TypeofMode typeof_mode) {
   FeedbackSource feedback = CreateFeedbackSource(feedback_slot_index);
+  broker()->ProcessFeedbackForGlobalAccess(feedback);
   DCHECK(IsLoadGlobalICKind(broker()->GetFeedbackSlotKind(feedback)));
   const Operator* op =
       javascript()->LoadGlobal(name.object(), feedback, typeof_mode);
@@ -1703,6 +1704,7 @@ void BytecodeGraphBuilder::VisitStaGlobal() {
   NameRef name = MakeRefForConstantForIndexOperand<Name>(0);
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  broker()->ProcessFeedbackForGlobalAccess(feedback);
   Node* value = environment()->LookupAccumulator();
 
   LanguageMode language_mode =
@@ -1723,6 +1725,8 @@ void BytecodeGraphBuilder::VisitStaInArrayLiteral() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  broker()->ProcessFeedbackForPropertyAccess(
+      feedback, AccessMode::kStoreInLiteral, base::nullopt);
   const Operator* op = javascript()->StoreInArrayLiteral(feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -1752,6 +1756,8 @@ void BytecodeGraphBuilder::VisitStaDataPropertyInLiteral() {
   int flags = bytecode_iterator().GetFlagOperand(2);
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(3));
+  broker()->ProcessFeedbackForPropertyAccess(
+      feedback, AccessMode::kStoreInLiteral, base::nullopt);
   const Operator* op = javascript()->StoreDataPropertyInLiteral(feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -2100,6 +2106,7 @@ void BytecodeGraphBuilder::VisitLdaNamedProperty() {
   NameRef name = MakeRefForConstantForIndexOperand<Name>(1);
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  broker()->ProcessFeedbackForPropertyAccess(feedback, AccessMode::kLoad, name);
   const Operator* op = javascript()->LoadNamed(name.object(), feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -2126,6 +2133,7 @@ void BytecodeGraphBuilder::VisitLdaNamedPropertyFromSuper() {
 
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  broker()->ProcessFeedbackForPropertyAccess(feedback, AccessMode::kLoad, name);
   const Operator* op =
       javascript()->LoadNamedFromSuper(name.object(), feedback);
 
@@ -2151,6 +2159,8 @@ void BytecodeGraphBuilder::VisitLdaKeyedProperty() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  broker()->ProcessFeedbackForPropertyAccess(feedback, AccessMode::kLoad,
+                                             base::nullopt);
   const Operator* op = javascript()->LoadProperty(feedback);
 
   JSTypeHintLowering::LoweringResult lowering =
@@ -2184,10 +2194,13 @@ void BytecodeGraphBuilder::BuildNamedStore(StoreMode store_mode) {
   if (store_mode == StoreMode::kOwn) {
     DCHECK_EQ(FeedbackSlotKind::kStoreOwnNamed,
               broker()->GetFeedbackSlotKind(feedback));
-
+    broker()->ProcessFeedbackForPropertyAccess(
+        feedback, AccessMode::kStoreInLiteral, name);
     op = javascript()->StoreNamedOwn(name.object(), feedback);
   } else {
     DCHECK_EQ(StoreMode::kNormal, store_mode);
+    broker()->ProcessFeedbackForPropertyAccess(feedback, AccessMode::kStore,
+                                               name);
     LanguageMode language_mode =
         GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(feedback));
     op = javascript()->StoreNamed(language_mode, name.object(), feedback);
@@ -2225,6 +2238,8 @@ void BytecodeGraphBuilder::VisitStaKeyedProperty() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(1));
   FeedbackSource source =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  broker()->ProcessFeedbackForPropertyAccess(source, AccessMode::kStore,
+                                             base::nullopt);
   LanguageMode language_mode =
       GetLanguageModeFromSlotKind(broker()->GetFeedbackSlotKind(source));
   const Operator* op = javascript()->StoreProperty(language_mode, source);
@@ -2378,6 +2393,7 @@ void BytecodeGraphBuilder::VisitCreateArrayLiteral() {
       MakeRefForConstantForIndexOperand<ArrayBoilerplateDescription>(0);
   int const slot_id = bytecode_iterator().GetIndexOperand(1);
   FeedbackSource pair = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForArrayOrObjectLiteral(pair);
   int bytecode_flags = bytecode_iterator().GetFlagOperand(2);
   int literal_flags =
       interpreter::CreateArrayLiteralFlags::FlagsBits::decode(bytecode_flags);
@@ -2400,6 +2416,7 @@ void BytecodeGraphBuilder::VisitCreateArrayLiteral() {
 void BytecodeGraphBuilder::VisitCreateEmptyArrayLiteral() {
   int const slot_id = bytecode_iterator().GetIndexOperand(0);
   FeedbackSource pair = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForArrayOrObjectLiteral(pair);
   const Operator* op = javascript()->CreateEmptyLiteralArray(pair);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
   Node* literal = NewNode(op, feedback_vector_node());
@@ -2417,6 +2434,7 @@ void BytecodeGraphBuilder::VisitCreateObjectLiteral() {
       MakeRefForConstantForIndexOperand<ObjectBoilerplateDescription>(0);
   int const slot_id = bytecode_iterator().GetIndexOperand(1);
   FeedbackSource pair = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForArrayOrObjectLiteral(pair);
   int bytecode_flags = bytecode_iterator().GetFlagOperand(2);
   int literal_flags =
       interpreter::CreateObjectLiteralFlags::FlagsBits::decode(bytecode_flags);
@@ -2499,6 +2517,7 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
   PrepareEagerCheckpoint();
 
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForCall(feedback);
   CallFrequency frequency = ComputeCallFrequency(slot_id);
   SpeculationMode speculation_mode = GetSpeculationMode(slot_id);
   CallFeedbackRelation call_feedback_relation =
@@ -2790,6 +2809,7 @@ void BytecodeGraphBuilder::VisitConstruct() {
   size_t reg_count = bytecode_iterator().GetRegisterCountOperand(2);
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForCall(feedback);
 
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
@@ -2822,6 +2842,7 @@ void BytecodeGraphBuilder::VisitConstructWithSpread() {
   size_t reg_count = bytecode_iterator().GetRegisterCountOperand(2);
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
+  broker()->ProcessFeedbackForCall(feedback);
 
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
@@ -3094,72 +3115,84 @@ void BytecodeGraphBuilder::VisitNegate() {
 void BytecodeGraphBuilder::VisitAdd() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Add(feedback));
 }
 
 void BytecodeGraphBuilder::VisitSub() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Subtract(feedback));
 }
 
 void BytecodeGraphBuilder::VisitMul() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Multiply(feedback));
 }
 
 void BytecodeGraphBuilder::VisitDiv() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Divide(feedback));
 }
 
 void BytecodeGraphBuilder::VisitMod() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Modulus(feedback));
 }
 
 void BytecodeGraphBuilder::VisitExp() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->Exponentiate(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseOr() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->BitwiseOr(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseXor() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->BitwiseXor(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseAnd() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->BitwiseAnd(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftLeft() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->ShiftLeft(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftRight() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->ShiftRight(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightLogical() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOp(javascript()->ShiftRightLogical(feedback));
 }
 
@@ -3189,72 +3222,84 @@ void BytecodeGraphBuilder::BuildBinaryOpWithImmediate(const Operator* op) {
 void BytecodeGraphBuilder::VisitAddSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Add(feedback));
 }
 
 void BytecodeGraphBuilder::VisitSubSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Subtract(feedback));
 }
 
 void BytecodeGraphBuilder::VisitMulSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Multiply(feedback));
 }
 
 void BytecodeGraphBuilder::VisitDivSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Divide(feedback));
 }
 
 void BytecodeGraphBuilder::VisitModSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Modulus(feedback));
 }
 
 void BytecodeGraphBuilder::VisitExpSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->Exponentiate(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseOrSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->BitwiseOr(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseXorSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->BitwiseXor(feedback));
 }
 
 void BytecodeGraphBuilder::VisitBitwiseAndSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->BitwiseAnd(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftLeftSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->ShiftLeft(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->ShiftRight(feedback));
 }
 
 void BytecodeGraphBuilder::VisitShiftRightLogicalSmi() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kBinaryOperationSmiHintIndex));
+  broker()->ProcessFeedbackForBinaryOperation(feedback);
   BuildBinaryOpWithImmediate(javascript()->ShiftRightLogical(feedback));
 }
 
@@ -3328,36 +3373,42 @@ void BytecodeGraphBuilder::BuildCompareOp(const Operator* op) {
 void BytecodeGraphBuilder::VisitTestEqual() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->Equal(feedback));
 }
 
 void BytecodeGraphBuilder::VisitTestEqualStrict() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->StrictEqual(feedback));
 }
 
 void BytecodeGraphBuilder::VisitTestLessThan() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->LessThan(feedback));
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThan() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->GreaterThan(feedback));
 }
 
 void BytecodeGraphBuilder::VisitTestLessThanOrEqual() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->LessThanOrEqual(feedback));
 }
 
 void BytecodeGraphBuilder::VisitTestGreaterThanOrEqual() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForCompareOperation(feedback);
   BuildCompareOp(javascript()->GreaterThanOrEqual(feedback));
 }
 
@@ -3376,6 +3427,8 @@ void BytecodeGraphBuilder::VisitTestIn() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   FeedbackSource feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  broker()->ProcessFeedbackForPropertyAccess(feedback, AccessMode::kHas,
+                                             base::nullopt);
   STATIC_ASSERT(JSHasPropertyNode::ObjectIndex() == 0);
   STATIC_ASSERT(JSHasPropertyNode::KeyIndex() == 1);
   STATIC_ASSERT(JSHasPropertyNode::FeedbackVectorIndex() == 2);
@@ -3388,6 +3441,7 @@ void BytecodeGraphBuilder::VisitTestIn() {
 void BytecodeGraphBuilder::VisitTestInstanceOf() {
   FeedbackSource feedback = CreateFeedbackSource(
       bytecode_iterator().GetSlotOperand(kCompareOperationHintIndex));
+  broker()->ProcessFeedbackForInstanceOf(feedback);
   BuildCompareOp(javascript()->InstanceOf(feedback));
 }
 
@@ -3683,6 +3737,10 @@ void BytecodeGraphBuilder::VisitForInPrepare() {
   Node* enumerator = environment()->LookupAccumulator();
 
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(1);
+  if (!slot.IsInvalid()) {
+    FeedbackSource source(feedback_vector(), slot);
+    broker()->ProcessFeedbackForForIn(source);
+  }
   JSTypeHintLowering::LoweringResult lowering =
       TryBuildSimplifiedForInPrepare(enumerator, slot);
   if (lowering.IsExit()) return;
@@ -3723,6 +3781,10 @@ void BytecodeGraphBuilder::VisitForInNext() {
   index = NewNode(common()->TypeGuard(Type::UnsignedSmall()), index);
 
   FeedbackSlot slot = bytecode_iterator().GetSlotOperand(3);
+  if (!slot.IsInvalid()) {
+    FeedbackSource source(feedback_vector(), slot);
+    broker()->ProcessFeedbackForForIn(source);
+  }
   JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedForInNext(
       receiver, cache_array, cache_type, index, slot);
   if (lowering.IsExit()) return;
@@ -3751,8 +3813,13 @@ void BytecodeGraphBuilder::VisitGetIterator() {
       environment()->LookupRegister(bytecode_iterator().GetRegisterOperand(0));
   FeedbackSource load_feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(1));
+  NameRef name =
+      MakeRef(broker(), *broker()->isolate()->factory()->iterator_symbol());
+  broker()->ProcessFeedbackForPropertyAccess(load_feedback, AccessMode::kLoad,
+                                             name);
   FeedbackSource call_feedback =
       CreateFeedbackSource(bytecode_iterator().GetIndexOperand(2));
+  broker()->ProcessFeedbackForCall(call_feedback);
   const Operator* op = javascript()->GetIterator(load_feedback, call_feedback);
 
   JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedGetIterator(
