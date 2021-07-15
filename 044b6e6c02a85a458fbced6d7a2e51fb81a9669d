@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e2864e_f6b8618a",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5010,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b97882_eeaa16a2",
+      "range": {
+        "startLine": 5010,
+        "startChar": 31,
+        "endLine": 5010,
+        "endChar": 36
+      },
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02baab0e_d873f6f4",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-07-14T17:07:43Z",
       "side": 1,
       "message": "Only very small ones are created on-heap (\u003d externally).",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "302f408f_159cc5b8",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5044,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "But that means we need to handle both, and the elements start should be obtained differently. Let me fix this..",
+      "parentUuid": "02baab0e_d873f6f4",
       "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2458be3d_2f7dfcb1",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 5075,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea7abbe7_dd7f2a31",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2184dc3_df14a7d9",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-07-14T17:07:43Z",
       "side": 1,
       "message": "Please indent.",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "229ecb65_6e3d5ea0",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2184dc3_df14a7d9",
       "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e448b48_de5a743e",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7807804_801eee68",
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59280298_08929db6",
@@ -122,6 +218,30 @@
       "writtenOn": "2021-07-14T17:07:43Z",
       "side": 1,
       "message": "What does?",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 9
+      },
+      "revId": "044b6e6c02a85a458fbced6d7a2e51fb81a9669d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9188eaae_818fdc8e",
+        "filename": "test/mjsunit/compiler/fast-api-sequences-x64.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-15T09:46:34Z",
+      "side": 1,
+      "message": "Removed, these comments were redundant.",
+      "parentUuid": "59280298_08929db6",
       "range": {
         "startLine": 38,
         "startChar": 5,
