@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcfa2e9_fce470f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T09:48:46Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve added a check to TryGet so that we return nothing if right-trimming happened. The consequence for get() is that it will fail if right-trimming unexpectedly happened. While this seems impossible given the current uses of these methods, future uses could run into this and I want to avoid bad surprises.\n\nJakob PTAL",
+      "revId": "3a3cb7eba674ea1d4969e38e332d2a8258c15f60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
