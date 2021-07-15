@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a309180_3dc71b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-15T07:26:58Z",
+      "side": 1,
+      "message": "This caused regressions, e.g. https://chromeperf.appspot.com/group_report?keys\u003dagxzfmNocm9tZXBlcmZyFAsSB0Fub21hbHkYgIDIka_yiQoM",
+      "revId": "d5b27bd24b4bd4cde72af4cb14d61467ebaca57d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
