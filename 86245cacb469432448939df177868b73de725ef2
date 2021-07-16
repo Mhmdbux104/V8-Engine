@@ -193,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7270ba21_dd0bc520",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T19:23:03Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation, keeping it as is sgtm then.",
+      "parentUuid": "0d12f3ae_d7ec9d10",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ee967ca_c2269372",
