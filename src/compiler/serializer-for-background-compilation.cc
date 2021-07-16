@@ -1069,9 +1069,7 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
           CompilationSubject(closure, broker_->isolate(), zone()))),
       arguments_(zone()) {
   closure_hints_.AddConstant(closure, zone(), broker_);
-  JSFunctionRef closure_ref = MakeRef(broker, closure);
-  closure_ref.Serialize();
-  closure_ref.SerializeCodeAndFeedback();
+  MakeRef(broker, closure);
 
   TRACE_BROKER(broker_, "Hints for <closure>: " << closure_hints_);
   TRACE_BROKER(broker_, "Initial environment:\n" << *environment_);
@@ -1098,9 +1096,7 @@ SerializerForBackgroundCompilation::SerializerForBackgroundCompilation(
   Handle<JSFunction> closure;
   if (function.closure().ToHandle(&closure)) {
     closure_hints_.AddConstant(closure, zone(), broker);
-    JSFunctionRef closure_ref = MakeRef(broker, closure);
-    closure_ref.Serialize();
-    closure_ref.SerializeCodeAndFeedback();
+    MakeRef(broker, closure);
   } else {
     closure_hints_.AddVirtualClosure(function.virtual_closure(), zone(),
                                      broker);
@@ -1170,8 +1166,15 @@ Hints SerializerForBackgroundCompilation::Run() {
                                                        shared.object());
   }
 
-  feedback_vector_ref.Serialize();
-  TraverseBytecode();
+  if (!broker()->is_concurrent_inlining()) {
+    feedback_vector_ref.Serialize(NotConcurrentInliningTag{broker()});
+  }
+
+  // TODO(mvstanton): this may not be quite the right flag, but it's
+  // close enough for finding bugs.
+  if (!FLAG_turbo_concurrent_get_property_access_info) {
+    TraverseBytecode();
+  }
 
   if (return_value_hints().IsEmpty()) {
     TRACE_BROKER(broker(), "Return value hints: none");
@@ -1348,7 +1351,9 @@ void SerializerForBackgroundCompilation::VisitGetSuperConstructor(
     if (!constant->IsJSFunction()) continue;
     MapRef map = MakeRef(broker(), handle(HeapObject::cast(*constant).map(),
                                           broker()->isolate()));
-    map.SerializePrototype();
+    if (!broker()->is_concurrent_inlining()) {
+      map.SerializePrototype(NotConcurrentInliningTag{broker()});
+    }
     ObjectRef proto = map.prototype().value();
     if (proto.IsHeapObject() && proto.AsHeapObject().map().is_constructor()) {
       result_hints.AddConstant(proto.object(), zone(), broker());
@@ -2064,7 +2069,11 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   if (callee->IsJSBoundFunction()) {
     JSBoundFunctionRef bound_function =
         MakeRef(broker(), Handle<JSBoundFunction>::cast(callee));
-    if (!bound_function.Serialize()) return;
+    if (!broker()->is_concurrent_inlining()) {
+      if (!bound_function.Serialize(NotConcurrentInliningTag{broker()})) {
+        return;
+      }
+    }
     callee = UnrollBoundFunction(bound_function, broker(), arguments,
                                  &expanded_arguments, zone())
                  .object();
@@ -2073,7 +2082,6 @@ void SerializerForBackgroundCompilation::ProcessCalleeForCallOrConstruct(
   if (!callee->IsJSFunction()) return;
 
   JSFunctionRef function = MakeRef(broker(), Handle<JSFunction>::cast(callee));
-  function.Serialize();
   Callee new_callee(function.object());
   ProcessCalleeForCallOrConstruct(new_callee, new_target, *actual_arguments,
                                   speculation_mode, padding, result_hints);
@@ -2110,7 +2118,9 @@ void SerializerForBackgroundCompilation::ProcessCallOrConstruct(
           // Call; target is feedback cell or callee.
           if (target->IsFeedbackCell() && target->AsFeedbackCell().value()) {
             FeedbackVectorRef vector = *target->AsFeedbackCell().value();
-            vector.Serialize();
+            if (!broker()->is_concurrent_inlining()) {
+              vector.Serialize(NotConcurrentInliningTag{broker()});
+            }
             VirtualClosure virtual_closure(
                 vector.shared_function_info().object(), vector.object(),
                 Hints());
@@ -2223,7 +2233,9 @@ void SerializerForBackgroundCompilation::ProcessApiCall(
       MakeRef(broker(),
               FunctionTemplateInfo::cast(target->function_data(kAcquireLoad)));
   if (!target_template_info.has_call_code()) return;
-  target_template_info.SerializeCallCode();
+  if (!broker()->is_concurrent_inlining()) {
+    target_template_info.SerializeCallCode(NotConcurrentInliningTag{broker()});
+  }
 
   if (target_template_info.accept_any_receiver() &&
       target_template_info.is_signature_undefined()) {
@@ -2269,7 +2281,12 @@ void SerializerForBackgroundCompilation::ProcessHintsForObjectCreate(
     Hints const& prototype) {
   for (Handle<Object> constant_handle : prototype.constants()) {
     ObjectRef constant = MakeRef(broker(), constant_handle);
-    if (constant.IsJSObject()) constant.AsJSObject().SerializeObjectCreateMap();
+    if (!broker()->is_concurrent_inlining()) {
+      if (constant.IsJSObject()) {
+        constant.AsJSObject().SerializeObjectCreateMap(
+            NotConcurrentInliningTag{broker()});
+      }
+    }
   }
 }
 
@@ -2499,7 +2516,7 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
       if (arguments.size() >= 2) {
         for (auto constant : arguments[1].constants()) {
           if (constant->IsJSFunction()) {
-            MakeRef(broker(), Handle<JSFunction>::cast(constant)).Serialize();
+            MakeRef(broker(), Handle<JSFunction>::cast(constant));
           }
         }
       }
@@ -2526,14 +2543,16 @@ void SerializerForBackgroundCompilation::ProcessBuiltinCall(
             VirtualBoundFunction(bound_target, new_arguments), zone(),
             broker());
 
-        broker()
-            ->target_native_context()
-            .bound_function_with_constructor_map()
-            .SerializePrototype();
-        broker()
-            ->target_native_context()
-            .bound_function_without_constructor_map()
-            .SerializePrototype();
+        if (!broker()->is_concurrent_inlining()) {
+          broker()
+              ->target_native_context()
+              .bound_function_with_constructor_map()
+              .SerializePrototype(NotConcurrentInliningTag{broker()});
+          broker()
+              ->target_native_context()
+              .bound_function_without_constructor_map()
+              .SerializePrototype(NotConcurrentInliningTag{broker()});
+        }
       }
       break;
     case Builtin::kObjectGetPrototypeOf:
@@ -2588,7 +2607,9 @@ void SerializerForBackgroundCompilation::ProcessHintsForHasInPrototypeChain(
   auto processMap = [&](Handle<Map> map_handle) {
     MapRef map = MakeRef(broker(), map_handle);
     while (map.IsJSObjectMap()) {
-      map.SerializePrototype();
+      if (!broker()->is_concurrent_inlining()) {
+        map.SerializePrototype(NotConcurrentInliningTag{broker()});
+      }
       map = map.prototype().value().map();
     }
   };
@@ -2630,11 +2651,17 @@ void SerializerForBackgroundCompilation::ProcessMapHintsForPromises(
     if (!constant->IsJSPromise()) continue;
     Handle<Map> map(Handle<HeapObject>::cast(constant)->map(),
                     broker()->isolate());
-    MakeRef(broker(), map).SerializePrototype();
+    if (!broker()->is_concurrent_inlining()) {
+      MakeRef(broker(), map)
+          .SerializePrototype(NotConcurrentInliningTag{broker()});
+    }
   }
   for (auto map : receiver_hints.maps()) {
     if (!map->IsJSPromiseMap()) continue;
-    MakeRef(broker(), map).SerializePrototype();
+    if (!broker()->is_concurrent_inlining()) {
+      MakeRef(broker(), map)
+          .SerializePrototype(NotConcurrentInliningTag{broker()});
+    }
   }
 }
 
@@ -2681,18 +2708,24 @@ void SerializerForBackgroundCompilation::ProcessHintsForRegExpTest(
 }
 
 namespace {
-void ProcessMapForFunctionBind(MapRef map) {
-  map.SerializePrototype();
-  int min_nof_descriptors = std::max({JSFunction::kLengthDescriptorIndex,
-                                      JSFunction::kNameDescriptorIndex}) +
-                            1;
-  if (map.NumberOfOwnDescriptors() >= min_nof_descriptors) {
-    map.SerializeOwnDescriptor(
-        InternalIndex(JSFunctionOrBoundFunction::kLengthDescriptorIndex));
-    map.SerializeOwnDescriptor(
-        InternalIndex(JSFunctionOrBoundFunction::kNameDescriptorIndex));
+
+void ProcessMapForFunctionBind(JSHeapBroker* broker, MapRef map) {
+  if (!broker->is_concurrent_inlining()) {
+    NotConcurrentInliningTag tag{broker};
+    map.SerializePrototype(tag);
+    int min_nof_descriptors = std::max({JSFunction::kLengthDescriptorIndex,
+                                        JSFunction::kNameDescriptorIndex}) +
+                              1;
+    if (map.NumberOfOwnDescriptors() >= min_nof_descriptors) {
+      map.SerializeOwnDescriptor(
+          InternalIndex(JSFunctionOrBoundFunction::kLengthDescriptorIndex),
+          tag);
+      map.SerializeOwnDescriptor(
+          InternalIndex(JSFunctionOrBoundFunction::kNameDescriptorIndex), tag);
+    }
   }
 }
+
 }  // namespace
 
 void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
@@ -2701,19 +2734,18 @@ void SerializerForBackgroundCompilation::ProcessHintsForFunctionBind(
     if (constant->IsJSFunction()) {
       JSFunctionRef function =
           MakeRef(broker(), Handle<JSFunction>::cast(constant));
-      function.Serialize();
-      ProcessMapForFunctionBind(function.map());
+      ProcessMapForFunctionBind(broker(), function.map());
     } else if (constant->IsJSBoundFunction()) {
       JSBoundFunctionRef function =
           MakeRef(broker(), Handle<JSBoundFunction>::cast(constant));
-      function.Serialize();
-      ProcessMapForFunctionBind(function.map());
+      function.Serialize(NotConcurrentInliningTag{broker()});
+      ProcessMapForFunctionBind(broker(), function.map());
     }
   }
 
   for (auto map : receiver_hints.maps()) {
     if (!map->IsJSFunctionMap() && !map->IsJSBoundFunctionMap()) continue;
-    ProcessMapForFunctionBind(MakeRef(broker(), map));
+    ProcessMapForFunctionBind(broker(), MakeRef(broker(), map));
   }
 }
 
@@ -2723,11 +2755,16 @@ void SerializerForBackgroundCompilation::ProcessHintsForObjectGetPrototype(
     if (!constant->IsHeapObject()) continue;
     HeapObjectRef object =
         MakeRef(broker(), Handle<HeapObject>::cast(constant));
-    object.map().SerializePrototype();
+    if (!broker()->is_concurrent_inlining()) {
+      object.map().SerializePrototype(NotConcurrentInliningTag{broker()});
+    }
   }
 
   for (auto map : object_hints.maps()) {
-    MakeRef(broker(), map).SerializePrototype();
+    if (!broker()->is_concurrent_inlining()) {
+      MakeRef(broker(), map)
+          .SerializePrototype(NotConcurrentInliningTag{broker()});
+    }
   }
 }
 
@@ -2957,18 +2994,21 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
   DCHECK_IMPLIES(concrete_receiver.has_value(), receiver_map.has_value());
 
   {
-    Handle<Map> map;
-    if (!Map::TryUpdate(broker()->isolate(), lookup_start_object_map.object())
-             .ToHandle(&map) ||
-        map->is_abandoned_prototype_map()) {
+    base::Optional<Map> map = Map::TryUpdateRaw(
+        broker()->isolate(), lookup_start_object_map.object());
+
+    if (!map.has_value() || map->is_abandoned_prototype_map()) {
       return;
     }
-    lookup_start_object_map = MakeRef(broker(), map);
+    lookup_start_object_map = MakeRef(broker(), *map);
   }
   CHECK(!lookup_start_object_map.is_deprecated());
 
   // For JSNativeContextSpecialization::InferRootMap
-  lookup_start_object_map.SerializeRootMap();
+  if (!broker()->is_concurrent_inlining()) {
+    lookup_start_object_map.SerializeRootMap(
+        NotConcurrentInliningTag{broker()});
+  }
 
   // For JSNativeContextSpecialization::ReduceNamedAccess.
   JSGlobalProxyRef global_proxy =
@@ -3019,7 +3059,9 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
           FunctionTemplateInfoRef fti_ref =
               MakeRef(broker(), sfi->get_api_func_data());
           if (fti_ref.has_call_code()) {
-            fti_ref.SerializeCallCode();
+            if (!broker()->is_concurrent_inlining()) {
+              fti_ref.SerializeCallCode(NotConcurrentInliningTag{broker()});
+            }
             ProcessReceiverMapForApiCall(fti_ref, receiver_map->object());
           }
         }
@@ -3028,11 +3070,15 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
       // For JSCallReducer::ReduceJSCall.
       JSBoundFunctionRef function = MakeRef(
           broker(), Handle<JSBoundFunction>::cast(access_info.constant()));
-      function.Serialize();
+      function.Serialize(NotConcurrentInliningTag{broker()});
     } else {
       FunctionTemplateInfoRef fti = MakeRef(
           broker(), FunctionTemplateInfo::cast(*access_info.constant()));
-      if (fti.has_call_code()) fti.SerializeCallCode();
+      if (!broker()->is_concurrent_inlining()) {
+        if (fti.has_call_code()) {
+          fti.SerializeCallCode(NotConcurrentInliningTag{broker()});
+        }
+      }
     }
   } else if (access_info.IsModuleExport()) {
     // For JSNativeContextSpecialization::BuildPropertyLoad
@@ -3231,10 +3277,9 @@ void SerializerForBackgroundCompilation::ProcessNamedAccess(
         feedback.name().equals(MakeRef(
             broker(), broker()->isolate()->factory()->prototype_string()))) {
       JSFunctionRef function = object.AsJSFunction();
-      function.Serialize();
-      if (result_hints != nullptr && function.has_prototype()) {
-        result_hints->AddConstant(function.prototype().object(), zone(),
-                                  broker());
+      if (result_hints != nullptr && function.has_instance_prototype()) {
+        result_hints->AddConstant(function.instance_prototype().object(),
+                                  zone(), broker());
       }
     }
     // TODO(neis): Also record accumulator hint for string.length and maybe
@@ -3274,10 +3319,14 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
       switch (access_mode) {
         case AccessMode::kHas:
         case AccessMode::kLoad:
-          map.SerializePrototype();
+          if (!broker()->is_concurrent_inlining()) {
+            map.SerializePrototype(NotConcurrentInliningTag{broker()});
+          }
           break;
         case AccessMode::kStore:
-          map.SerializeForElementStore();
+          if (!broker()->is_concurrent_inlining()) {
+            map.SerializeForElementStore(NotConcurrentInliningTag{broker()});
+          }
           break;
         case AccessMode::kStoreInLiteral:
           // This operation is fairly local and simple, nothing to serialize.
@@ -3291,12 +3340,18 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
 
     // For JSNativeContextSpecialization::InferRootMap
     if (receiver_ref.IsHeapObject()) {
-      receiver_ref.AsHeapObject().map().SerializeRootMap();
+      if (!broker()->is_concurrent_inlining()) {
+        receiver_ref.AsHeapObject().map().SerializeRootMap(
+            NotConcurrentInliningTag{broker()});
+      }
     }
 
     // For JSNativeContextSpecialization::ReduceElementAccess.
     if (receiver_ref.IsJSTypedArray()) {
-      receiver_ref.AsJSTypedArray().Serialize();
+      if (!broker()->is_concurrent_inlining()) {
+        receiver_ref.AsJSTypedArray().Serialize(
+            NotConcurrentInliningTag{broker()});
+      }
     }
 
     // For JSNativeContextSpecialization::ReduceElementLoadFromHeapConstant.
@@ -3308,7 +3363,10 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
           base::Optional<ObjectRef> element;
           if (receiver_ref.IsJSObject()) {
             JSObjectRef jsobject_ref = receiver_ref.AsJSObject();
-            jsobject_ref.SerializeElements();
+            if (!broker()->is_concurrent_inlining()) {
+              jsobject_ref.SerializeElements(
+                  NotConcurrentInliningTag{broker()});
+            }
             element = receiver_ref.AsJSObject().GetOwnConstantElement(
                 jsobject_ref.elements(kRelaxedLoad).value(), key_ref.AsSmi(),
                 nullptr, SerializationPolicy::kSerializeIfNeeded);
@@ -3333,7 +3391,9 @@ void SerializerForBackgroundCompilation::ProcessElementAccess(
   // For JSNativeContextSpecialization::InferRootMap
   for (Handle<Map> map : receiver.maps()) {
     MapRef map_ref = MakeRef(broker(), map);
-    map_ref.SerializeRootMap();
+    if (!broker()->is_concurrent_inlining()) {
+      map_ref.SerializeRootMap(NotConcurrentInliningTag{broker()});
+    }
   }
 }
 
@@ -3389,16 +3449,18 @@ void SerializerForBackgroundCompilation::VisitTestIn(
 void SerializerForBackgroundCompilation::ProcessConstantForOrdinaryHasInstance(
     HeapObjectRef const& constructor, bool* walk_prototypes) {
   if (constructor.IsJSBoundFunction()) {
-    constructor.AsJSBoundFunction().Serialize();
+    if (!broker()->is_concurrent_inlining()) {
+      constructor.AsJSBoundFunction().Serialize(
+          NotConcurrentInliningTag{broker()});
+    }
     ProcessConstantForInstanceOf(
         constructor.AsJSBoundFunction().bound_target_function().value(),
         walk_prototypes);
   } else if (constructor.IsJSFunction()) {
-    constructor.AsJSFunction().Serialize();
     *walk_prototypes =
         *walk_prototypes ||
         (constructor.map().has_prototype_slot() &&
-         constructor.AsJSFunction().has_prototype() &&
+         constructor.AsJSFunction().has_instance_prototype() &&
          !constructor.AsJSFunction().PrototypeRequiresRuntimeLookup());
   }
 }
@@ -3428,7 +3490,6 @@ void SerializerForBackgroundCompilation::ProcessConstantForInstanceOf(
     CHECK(constant.has_value());
     if (constant->IsJSFunction()) {
       JSFunctionRef function = constant->AsJSFunction();
-      function.Serialize();
       if (function.shared().HasBuiltinId() &&
           function.shared().builtin_id() ==
               Builtin::kFunctionPrototypeHasInstance) {
