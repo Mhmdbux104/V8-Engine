@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d429d4b_53a09adb",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5056,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddfa0e0_bdba565c",
+      "range": {
+        "startLine": 5056,
+        "startChar": 5,
+        "endLine": 5056,
+        "endChar": 26
+      },
+      "revId": "ebe7588cb0ba106ef425e4a72564a29eea25b5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09dd1fec_02e38aca",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5056,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Oh, sorry, I saw it and then forgot to update it...",
+      "parentUuid": "81bb2df0_bfaaabef",
+      "revId": "ebe7588cb0ba106ef425e4a72564a29eea25b5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "782e23f0_eca5b568",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-07-15T14:06:51Z",
       "side": 1,
       "message": "We are already in the EffectControlLinearizer. You can write BuildTypedArrayDataPointer instead.",
+      "range": {
+        "startLine": 5059,
+        "startChar": 42,
+        "endLine": 5059,
+        "endChar": 65
+      },
+      "revId": "ebe7588cb0ba106ef425e4a72564a29eea25b5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2413e1c_618b3c36",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5059,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782e23f0_eca5b568",
       "range": {
         "startLine": 5059,
         "startChar": 42,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd960fd9_1a064536",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5078,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2a831dc_0951fe34",
+      "range": {
+        "startLine": 5078,
+        "startChar": 2,
+        "endLine": 5078,
+        "endChar": 10
+      },
+      "revId": "ebe7588cb0ba106ef425e4a72564a29eea25b5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5faf06a7_6247e9c1",
@@ -117,6 +207,30 @@
       "writtenOn": "2021-07-15T14:06:51Z",
       "side": 1,
       "message": "This may be a 64-bit value, so you should use PointerRepresentation here too. And perhaps add a static_assert that sizeof uintptr_t equals sizeof size_t.",
+      "range": {
+        "startLine": 5084,
+        "startChar": 54,
+        "endLine": 5084,
+        "endChar": 61
+      },
+      "revId": "ebe7588cb0ba106ef425e4a72564a29eea25b5f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a74d370_d7ae82d2",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 5084,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5faf06a7_6247e9c1",
       "range": {
         "startLine": 5084,
         "startChar": 54,

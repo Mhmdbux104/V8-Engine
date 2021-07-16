@@ -223,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e637fa7_2b06e4d6",
+        "filename": "src/compiler/effect-control-linearizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5150,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "I was thinking about using the same stack_slot for storing also FastApiTypedArray. Now that it\u0027s in separate function, I agree with what you\u0027re suggesting. I moved the kAlign and kSize computations to a common place, but since the stack_slot is not used in all cases of the switch (e.g. in CTypeInfo::Type::kFloat32 and in the default case), I\u0027ll allocate it only when necessary.",
+      "parentUuid": "430d0f31_b6027cb0",
+      "revId": "ac375d40637ea08506fc922192b8bbe656b93a21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f18faa4_c8c76407",

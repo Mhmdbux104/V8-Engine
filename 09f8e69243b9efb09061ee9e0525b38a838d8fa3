@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d181cd3_3723386d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T10:11:46Z",
+      "side": 1,
+      "message": "Thanks a lot for the reviews, guys! I\u0027ll wait for the trybots and submit. Please let me know if you have some comments before that.",
+      "revId": "09f8e69243b9efb09061ee9e0525b38a838d8fa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
