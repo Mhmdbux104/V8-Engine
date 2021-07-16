@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1239039_309520a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-16T12:41:13Z",
+      "side": 1,
+      "message": "Michael, PTAL @ all\nJakob, PTAL @ src/snapshot\nCamillo, PTAL @ src/profiler",
+      "revId": "3d5992bd5b17a1f6c231865eec677ece904b9e61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
