@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab7ea268_94987380",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "lgtm, comments are for small changes.",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce8b4ce_1880bfc9",
+        "filename": "src/builtins/arraybuffer.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "Upstream ecma262 no longer throws for detached here, but returns 0 [1].\n\n[1] https://tc39.es/ecma262/multipage/structured-data.html#sec-get-arraybuffer.prototype.bytelength",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8f7df2_11cfbaec",
+        "filename": "src/builtins/arraybuffer.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "Convert\u003cNumber\u003e shouldn\u0027t be needed, right?\n\nIf the confusion was the _F subscript in the spec, that\u0027s mainly to distinguish double floats (_F) from real numbers (without any subscript).",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "212862d8_715af310",
+        "filename": "src/builtins/arraybuffer.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "In our implementation, the max_byte_length slot is always present, so we don\u0027t need a branch here. When making a non-resizable AB, we should set max_byte_length \u003d byte_length. There can be assert here that !IsResizableArrayBuffer(o) implies o.max_byte_length \u003d\u003d o.byte_length instead.",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b621f6_cfef87cc",
+        "filename": "src/builtins/arraybuffer.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "Same comment as the AB version for not needing a branch here.",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d808ba2_1f38649b",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "ConstructBuffer is already calling NumberToSize, so this should be Object::ToNumber.",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee967ca_c2269372",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "Why are these changed to SKIP?",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115e3238_cbb5207d",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-16T00:28:09Z",
+      "side": 1,
+      "message": "Thanks so much for filing a thorough upstream issue.",
+      "revId": "86245cacb469432448939df177868b73de725ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
