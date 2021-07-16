@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6494e0_03c51728",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Thanks! I think all remaining open comments now depend on the discussion about who reserves the virtual memory cage: https://groups.google.com/a/google.com/g/v8-heap-sandbox/c/BAiMVrh919k",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e43ae2a_deb8444a",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "nit: move initalizers to field decl where possible",
+      "range": {
+        "startLine": 554,
+        "startChar": 24,
+        "endLine": 554,
+        "endChar": 42
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef61d25_17660cb7",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e43ae2a_deb8444a",
       "range": {
         "startLine": 554,
         "startChar": 24,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01936085_9e9ce255",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239e6747_384bb75f",
+      "range": {
+        "startLine": 558,
+        "startChar": 16,
+        "endLine": 558,
+        "endChar": 17
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f9525f7_703aff69",
@@ -94,6 +159,30 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "nit: uintptr_t",
+      "range": {
+        "startLine": 568,
+        "startChar": 2,
+        "endLine": 568,
+        "endChar": 8
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e7773a_8750c7f6",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f9525f7_703aff69",
       "range": {
         "startLine": 568,
         "startChar": 2,
@@ -213,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb8c890e_f4156647",
+        "filename": "include/v8.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 5429,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "As discussed offline, I now just turned the default ArrayBuffer allocator into a caged allocator when V8_VIRTUAL_MEMORY_CAGE is enabled. That way, most of the custom allocators in d8.cc continue to work and there is no additional allocator exposed in api.cc",
+      "parentUuid": "abb9c96a_6afb36a6",
+      "range": {
+        "startLine": 5429,
+        "startChar": 55,
+        "endLine": 5429,
+        "endChar": 69
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4476d87c_0843fa26",
@@ -226,6 +339,30 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "nit: here and elsewhere chromium:1218005",
+      "range": {
+        "startLine": 1075,
+        "startChar": 12,
+        "endLine": 1075,
+        "endChar": 19
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b4ca1c_ab3a9fc9",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1075,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4476d87c_0843fa26",
       "range": {
         "startLine": 1075,
         "startChar": 12,
@@ -259,6 +396,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ab868f_920ac21a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Yeah I guess we want `\u003c` here, fixed.",
+      "parentUuid": "ab8d6b2f_7371903e",
+      "range": {
+        "startLine": 1079,
+        "startChar": 17,
+        "endLine": 1079,
+        "endChar": 19
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17918de_df479049",
@@ -272,6 +433,30 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "Should we add a BUILD.gn assert for `is_lsan` instead or in addition?\n\nThis comment applies for all the incompatible configs.",
+      "range": {
+        "startLine": 58,
+        "startChar": 11,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c3da3a_1dd9d3e8",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Good idea, done",
+      "parentUuid": "c17918de_df479049",
       "range": {
         "startLine": 58,
         "startChar": 11,
@@ -305,6 +490,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d6eaa4_83e6b8bf",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd368a6_ad6654dc",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33e66480_d65646e4",
@@ -318,6 +527,24 @@
       "writtenOn": "2021-07-15T14:15:40Z",
       "side": 1,
       "message": "nit: \u0027When\u0027",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08f1993_9eeb81a1",
+        "filename": "test/unittests/heap/unmapper-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33e66480_d65646e4",
       "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

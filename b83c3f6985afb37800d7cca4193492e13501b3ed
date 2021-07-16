@@ -118,6 +118,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1be680_6f09ad32",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf447871_529358b6",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 65
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f298d165_a8a9c8a9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf447871_529358b6",
+      "range": {
+        "startLine": 439,
+        "startChar": 56,
+        "endLine": 439,
+        "endChar": 65
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13471eed_3d1b8835",
@@ -200,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b04c1c_84ce9b07",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Looks like PA folks are fine with adding this API: https://groups.google.com/a/google.com/g/v8-heap-sandbox/c/sxQyDtnShEg :)\n\nSo I\u0027ll remove this comment since we probably can\u0027t merge it with any of the other APIs at this point. I\u0027ll also add a comment do DiscardSystemPages to explain the differences better.",
+      "parentUuid": "3db389cc_8c966baf",
+      "range": {
+        "startLine": 445,
+        "startChar": 5,
+        "endLine": 445,
+        "endChar": 9
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74effcd5_9988a707",
@@ -213,6 +285,30 @@
       "writtenOn": "2021-07-09T11:46:56Z",
       "side": 1,
       "message": "(I realize you kicked off the discussion with PA folks. We should incorporate their feedback here.)",
+      "range": {
+        "startLine": 449,
+        "startChar": 15,
+        "endLine": 449,
+        "endChar": 28
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811a976e_116ddcaa",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "I guess the question now is whether we want to force embedders to implement this always? It probably depends on whether we want to use it for this as well: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/caged-heap.cc;l\u003d55;drc\u003d1fc240699da5a97b02824b568576ed3992cc1440 WDYT?",
+      "parentUuid": "74effcd5_9988a707",
       "range": {
         "startLine": 449,
         "startChar": 15,
@@ -343,6 +439,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1fb6029_543f6646",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Started a discussion with PA folks about this (https://groups.google.com/a/google.com/g/v8-heap-sandbox/c/BAiMVrh919k) so let\u0027s see what comes out of that. In general, I agree that the public interface would be nicer if we do it the way you suggested, at the cost of a slightly more complicated initialization procedure in Chromium.",
+      "parentUuid": "46b920d9_50e6cc94",
+      "range": {
+        "startLine": 523,
+        "startChar": 45,
+        "endLine": 524,
+        "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40d29526_6752ff57",
         "filename": "include/v8-platform.h",
         "patchSetId": 7
@@ -378,6 +498,30 @@
       "side": 1,
       "message": "Right, I think currently, a V8 embedder would just use `VirtualMemoryCage::kOptimalSize` to reserve the memory, then construct the cage instance from that and maybe query `DataCageBase()` and `DataCageSize()` to create the page- and ArrayBuffer allocators without worrying about other internals of the cage. So for that we don\u0027t need to expose the guard regions (they are just public now because they are needed for other public constants...).\nHowever, probably PartitionAlloc will need to be aware of the layout of the cage (see discussion in other comments, but basically, it\u0027ll probably need to create it\u0027s ArrayBuffer partition inside the DataCage part before V8 is initialized), and so maybe we should just expose the entire layout to the embedder?",
       "parentUuid": "40d29526_6752ff57",
+      "range": {
+        "startLine": 542,
+        "startChar": 5,
+        "endLine": 542,
+        "endChar": 10
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14981f5_a6164884",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Kicked off a discussion with PA about the public interface here: https://groups.google.com/a/google.com/g/v8-heap-sandbox/c/BAiMVrh919k if we do option 2, then we don\u0027t need to expose all these details to the embedder.",
+      "parentUuid": "5bd89347_cd7f898d",
       "range": {
         "startLine": 542,
         "startChar": 5,
@@ -506,6 +650,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7635ccf_0f268112",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d40720ad_2cdc6f81",
+      "range": {
+        "startLine": 651,
+        "startChar": 25,
+        "endLine": 651,
+        "endChar": 49
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16defba_03d2a703",
@@ -543,6 +711,30 @@
       "side": 1,
       "message": "No, it doesn\u0027t need to have the name \"Cage\" in it. I just couldn\u0027t think of a better name (as usual) that concisely expresses that this allocator will allocate its backing memory using the provided page allocator. I\u0027m fine with calling it \"ManagedAllocator\", but I think I\u0027d still have the client explicitly pass a page allocator instance to it, since there\u0027ll be at least two different ones when the virtual memory cage is enabled. I\u0027m also fine with keeping it \"CagedAllocator\" but having it automatically use the PlatformDataCagePageAllocator instead of requiring the client to pass it one.",
       "parentUuid": "b16defba_03d2a703",
+      "range": {
+        "startLine": 5429,
+        "startChar": 22,
+        "endLine": 5429,
+        "endChar": 39
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea4e7ae_17f3e813",
+        "filename": "include/v8.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 5429,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-16T14:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c794916a_52c33f20",
       "range": {
         "startLine": 5429,
         "startChar": 22,
