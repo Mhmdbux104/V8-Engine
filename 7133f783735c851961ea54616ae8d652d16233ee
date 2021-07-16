@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3af8316_044231ce",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-16T07:32:52Z",
+      "side": 1,
+      "message": "Should we also check if the rs1 is x1(ra) for the return?",
+      "revId": "7133f783735c851961ea54616ae8d652d16233ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
