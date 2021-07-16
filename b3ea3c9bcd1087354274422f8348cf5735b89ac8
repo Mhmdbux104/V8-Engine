@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63d6dfbf_faa71c51",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3349,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-16T11:51:27Z",
+      "side": 1,
+      "message": "worth adding a getter for \"total possible in-object properties\"?",
+      "range": {
+        "startLine": 3349,
+        "startChar": 23,
+        "endLine": 3349,
+        "endChar": 47
+      },
+      "revId": "b3ea3c9bcd1087354274422f8348cf5735b89ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee80d888_2492bcbf",
         "filename": "src/heap/factory.cc",
         "patchSetId": 2
