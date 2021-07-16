@@ -87,6 +87,10 @@ bool IsReadOnlyHeapObjectForCompiler(HeapObject object) {
 
 }  // namespace
 
+NotConcurrentInliningTag::NotConcurrentInliningTag(JSHeapBroker* broker) {
+  CHECK(!broker->is_concurrent_inlining());
+}
+
 class ObjectData : public ZoneObject {
  public:
   ObjectData(JSHeapBroker* broker, ObjectData** storage, Handle<Object> object,
@@ -158,31 +162,6 @@ class ObjectData : public ZoneObject {
 #endif                          // DEBUG
 };
 
-namespace {
-
-template <class T>
-constexpr bool IsSerializedRef() {
-  return ref_traits<T>::ref_serialization_kind ==
-         RefSerializationKind::kSerialized;
-}
-
-RefSerializationKind RefSerializationKindOf(ObjectData* const data) {
-  Object o = *data->object();
-  if (o.IsSmi()) {
-    return RefSerializationKind::kNeverSerialized;
-#define DEFINE_REF_SERIALIZATION_KIND(Name, Kind) \
-  }                                               \
-  /* NOLINTNEXTLINE(readability/braces) */        \
-  else if (o.Is##Name()) {                        \
-    return ref_traits<Name>::ref_serialization_kind;
-    HEAP_BROKER_OBJECT_LIST(DEFINE_REF_SERIALIZATION_KIND)
-#undef DEFINE_REF_SERIALIZATION_KIND
-  }
-  UNREACHABLE();
-}
-
-}  // namespace
-
 class HeapObjectData : public ObjectData {
  public:
   HeapObjectData(JSHeapBroker* broker, ObjectData** storage,
@@ -205,7 +184,7 @@ class PropertyCellData : public HeapObjectData {
                    Handle<PropertyCell> object,
                    ObjectDataKind kind = ObjectDataKind::kSerializedHeapObject);
 
-  bool Serialize(JSHeapBroker* broker);
+  bool Serialize(JSHeapBroker* broker, ThreadSafeTag tag);
 
   PropertyDetails property_details() const {
     CHECK(serialized());
@@ -285,7 +264,7 @@ PropertyCellData::PropertyCellData(JSHeapBroker* broker, ObjectData** storage,
                                    ObjectDataKind kind)
     : HeapObjectData(broker, storage, object, kind) {}
 
-bool PropertyCellData::Serialize(JSHeapBroker* broker) {
+bool PropertyCellData::Serialize(JSHeapBroker* broker, ThreadSafeTag tag) {
   if (serialized()) return true;
 
   TraceScope tracer(broker, this, "PropertyCellData::Serialize");
@@ -357,17 +336,18 @@ class JSObjectData : public JSReceiverData {
 
   // Recursive serialization of all reachable JSObjects.
   bool SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
+                                       NotConcurrentInliningTag,
                                        int max_depth = kMaxFastLiteralDepth);
   ObjectData* GetInobjectField(int property_index) const;
 
   // Shallow serialization of {elements}.
-  void SerializeElements(JSHeapBroker* broker);
+  void SerializeElements(JSHeapBroker* broker, NotConcurrentInliningTag);
   bool serialized_elements() const { return serialized_elements_; }
   ObjectData* elements() const;
 
   ObjectData* raw_properties_or_hash() const { return raw_properties_or_hash_; }
 
-  void SerializeObjectCreateMap(JSHeapBroker* broker);
+  void SerializeObjectCreateMap(JSHeapBroker* broker, NotConcurrentInliningTag);
 
   // Can be nullptr.
   ObjectData* object_create_map(JSHeapBroker* broker) const {
@@ -427,7 +407,8 @@ class JSObjectData : public JSReceiverData {
   ZoneUnorderedMap<int, ObjectData*> own_properties_;
 };
 
-void JSObjectData::SerializeObjectCreateMap(JSHeapBroker* broker) {
+void JSObjectData::SerializeObjectCreateMap(JSHeapBroker* broker,
+                                            NotConcurrentInliningTag) {
   if (serialized_object_create_map_) return;
   serialized_object_create_map_ = true;
 
@@ -622,7 +603,7 @@ class JSTypedArrayData : public JSObjectData {
                    Handle<JSTypedArray> object, ObjectDataKind kind)
       : JSObjectData(broker, storage, object, kind) {}
 
-  void Serialize(JSHeapBroker* broker);
+  void Serialize(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   bool serialized() const { return serialized_; }
 
   bool is_on_heap() const { return is_on_heap_; }
@@ -639,7 +620,8 @@ class JSTypedArrayData : public JSObjectData {
   ObjectData* buffer_ = nullptr;
 };
 
-void JSTypedArrayData::Serialize(JSHeapBroker* broker) {
+void JSTypedArrayData::Serialize(JSHeapBroker* broker,
+                                 NotConcurrentInliningTag) {
   if (serialized_) return;
   serialized_ = true;
 
@@ -679,7 +661,6 @@ class JSDataViewData : public JSObjectData {
       byte_length_ = object->byte_length();
     } else {
       DCHECK_EQ(kind, kBackgroundSerializedHeapObject);
-      DCHECK(broker->is_concurrent_inlining());
     }
   }
 
@@ -699,8 +680,7 @@ class JSBoundFunctionData : public JSObjectData {
                       ObjectDataKind kind = kSerializedHeapObject)
       : JSObjectData(broker, storage, object, kind) {}
 
-  // For main-thread serialization only.
-  bool Serialize(JSHeapBroker* broker);
+  bool Serialize(JSHeapBroker* broker, NotConcurrentInliningTag tag);
 
   ObjectData* bound_target_function() const {
     DCHECK(!broker()->is_concurrent_inlining());
@@ -726,38 +706,61 @@ class JSBoundFunctionData : public JSObjectData {
 class JSFunctionData : public JSObjectData {
  public:
   JSFunctionData(JSHeapBroker* broker, ObjectData** storage,
-                 Handle<JSFunction> object);
+                 Handle<JSFunction> object,
+                 ObjectDataKind kind = kSerializedHeapObject)
+      : JSObjectData(broker, storage, object, kind) {
+    Serialize(broker, ThreadSafeTag{});
+  }
 
-  bool has_feedback_vector() const { return has_feedback_vector_; }
-  bool has_initial_map() const { return has_initial_map_; }
-  bool has_prototype() const { return has_prototype_; }
+  bool IsConsistentWithHeapState(JSHeapBroker* broker) const;
+
+  bool has_feedback_vector() const {
+    CHECK(serialized_);
+    return has_feedback_vector_;
+  }
+  bool has_initial_map() const {
+    CHECK(serialized_);
+    return has_initial_map_;
+  }
+  bool has_instance_prototype() const {
+    CHECK(serialized_);
+    return has_instance_prototype_;
+  }
   bool PrototypeRequiresRuntimeLookup() const {
+    CHECK(serialized_);
     return PrototypeRequiresRuntimeLookup_;
   }
 
-  void Serialize(JSHeapBroker* broker);
-  bool serialized() const { return serialized_; }
-
-  void SerializeCodeAndFeedback(JSHeapBroker* broker);
-  bool serialized_code_and_feedback() const {
-    return serialized_code_and_feedback_;
+  ObjectData* context() const {
+    CHECK(serialized_);
+    return context_;
   }
-
-  ObjectData* context() const { return context_; }
-  ObjectData* native_context() const { return native_context_; }
-  ObjectData* initial_map() const { return initial_map_; }
-  ObjectData* prototype() const { return prototype_; }
-  ObjectData* shared() const { return shared_; }
+  ObjectData* native_context() const {
+    CHECK(serialized_);
+    return native_context_;
+  }
+  MapData* initial_map() const {
+    CHECK(serialized_);
+    return initial_map_;
+  }
+  ObjectData* instance_prototype() const {
+    CHECK(serialized_);
+    return instance_prototype_;
+  }
+  ObjectData* shared() const {
+    CHECK(serialized_);
+    return shared_;
+  }
   ObjectData* raw_feedback_cell() const {
-    DCHECK(serialized_code_and_feedback());
+    CHECK(serialized_);
     return feedback_cell_;
   }
   ObjectData* feedback_vector() const {
-    DCHECK(serialized_code_and_feedback());
+    CHECK(serialized_);
     return feedback_vector_;
   }
   ObjectData* code() const {
-    DCHECK(serialized_code_and_feedback());
+    CHECK(serialized_);
     DCHECK(!broker()->is_concurrent_inlining());
     return code_;
   }
@@ -767,23 +770,27 @@ class JSFunctionData : public JSObjectData {
   }
 
  private:
-  bool has_feedback_vector_;
-  bool has_initial_map_;
-  bool has_prototype_;
-  bool PrototypeRequiresRuntimeLookup_;
-
+  void Serialize(JSHeapBroker* broker, ThreadSafeTag);
   bool serialized_ = false;
-  bool serialized_code_and_feedback_ = false;
+
+  bool has_feedback_vector_ = false;
+  ObjectData* prototype_or_initial_map_ = nullptr;
+  bool has_initial_map_ = false;
+  bool has_instance_prototype_ = false;
+  bool PrototypeRequiresRuntimeLookup_ = false;
 
   ObjectData* context_ = nullptr;
-  ObjectData* native_context_ = nullptr;
-  ObjectData* initial_map_ = nullptr;
-  ObjectData* prototype_ = nullptr;
+  ObjectData* native_context_ = nullptr;  // Derives from context_.
+  MapData* initial_map_ = nullptr;  // Derives from prototype_or_initial_map_.
+  ObjectData* instance_prototype_ =
+      nullptr;  // Derives from prototype_or_initial_map_.
   ObjectData* shared_ = nullptr;
-  ObjectData* feedback_vector_ = nullptr;
+  ObjectData* feedback_vector_ = nullptr;  // Derives from feedback_cell.
   ObjectData* feedback_cell_ = nullptr;
   ObjectData* code_ = nullptr;
-  int initial_map_instance_size_with_min_slack_;
+  int initial_map_instance_size_with_min_slack_;  // Derives from
+                                                  // prototype_or_initial_map_.
+  ObjectData* function_data_ = nullptr;
 };
 
 class RegExpBoilerplateDescriptionData : public HeapObjectData {
@@ -898,7 +905,7 @@ class AllocationSiteData : public HeapObjectData {
  public:
   AllocationSiteData(JSHeapBroker* broker, ObjectData** storage,
                      Handle<AllocationSite> object);
-  void Serialize(JSHeapBroker* broker);
+  void Serialize(JSHeapBroker* broker, NotConcurrentInliningTag tag);
 
   bool PointsToLiteral() const { return PointsToLiteral_; }
   AllocationType GetAllocationType() const { return GetAllocationType_; }
@@ -979,40 +986,45 @@ class MapData : public HeapObjectData {
   // Serialize a single (or all) own slot(s) of the descriptor array and recurse
   // on field owner(s).
   bool TrySerializeOwnDescriptor(JSHeapBroker* broker,
-                                 InternalIndex descriptor_index);
+                                 InternalIndex descriptor_index,
+                                 NotConcurrentInliningTag tag);
   void SerializeOwnDescriptor(JSHeapBroker* broker,
-                              InternalIndex descriptor_index) {
-    CHECK(TrySerializeOwnDescriptor(broker, descriptor_index));
+                              InternalIndex descriptor_index,
+                              NotConcurrentInliningTag tag) {
+    CHECK(TrySerializeOwnDescriptor(broker, descriptor_index, tag));
   }
-  void SerializeOwnDescriptors(JSHeapBroker* broker);
+  void SerializeOwnDescriptors(JSHeapBroker* broker,
+                               NotConcurrentInliningTag tag);
   ObjectData* GetStrongValue(InternalIndex descriptor_index) const;
   ObjectData* instance_descriptors() const { return instance_descriptors_; }
 
-  void SerializeRootMap(JSHeapBroker* broker);
+  void SerializeRootMap(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   ObjectData* FindRootMap() const;
 
-  void SerializeConstructor(JSHeapBroker* broker);
+  void SerializeConstructor(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   ObjectData* GetConstructor() const {
     CHECK(serialized_constructor_);
     return constructor_;
   }
 
-  void SerializeBackPointer(JSHeapBroker* broker);
+  void SerializeBackPointer(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   ObjectData* GetBackPointer() const {
     CHECK(serialized_backpointer_);
     return backpointer_;
   }
 
-  bool TrySerializePrototype(JSHeapBroker* broker);
-  void SerializePrototype(JSHeapBroker* broker) {
-    CHECK(TrySerializePrototype(broker));
+  bool TrySerializePrototype(JSHeapBroker* broker,
+                             NotConcurrentInliningTag tag);
+  void SerializePrototype(JSHeapBroker* broker, NotConcurrentInliningTag tag) {
+    CHECK(TrySerializePrototype(broker, tag));
   }
   ObjectData* prototype() const {
     DCHECK_EQ(serialized_prototype_, prototype_ != nullptr);
     return prototype_;
   }
 
-  void SerializeForElementStore(JSHeapBroker* broker);
+  void SerializeForElementStore(JSHeapBroker* broker,
+                                NotConcurrentInliningTag tag);
 
   bool has_extra_serialized_data() const {
     return serialized_own_descriptors_ || serialized_constructor_ ||
@@ -1067,6 +1079,206 @@ class MapData : public HeapObjectData {
   bool serialized_for_element_store_ = false;
 };
 
+void JSFunctionData::Serialize(JSHeapBroker* broker, ThreadSafeTag) {
+  CHECK(!serialized_);
+
+  CHECK(!broker->ObjectMayBeUninitialized(HeapObject::cast(*object())));
+
+  TraceScope tracer(broker, this, "JSFunctionData::Serialize");
+  Handle<JSFunction> function = Handle<JSFunction>::cast(object());
+
+  // This function may run on the background thread and thus must be individual
+  // fields in a thread-safe manner. Consistency between fields is *not*
+  // guaranteed here, instead we verify it in `IsConsistentWithHeapState`,
+  // called during job finalization. Relaxed loads are thus okay: we're
+  // guaranteed to see an initialized JSFunction object, and after
+  // initialization fields remain in a valid state.
+
+  Context context = function->context(kRelaxedLoad);
+  context_ = broker->GetOrCreateData(context, kAssumeMemoryFence);
+  CHECK(context_->IsContext());
+
+  native_context_ = broker->GetOrCreateData(context.map().native_context(),
+                                            kAssumeMemoryFence);
+  CHECK(native_context_->IsNativeContext());
+
+  SharedFunctionInfo shared = function->shared(kRelaxedLoad);
+  shared_ = broker->GetOrCreateData(shared, kAssumeMemoryFence);
+
+  function_data_ = broker->GetOrCreateData(shared.function_data(kAcquireLoad),
+                                           kAssumeMemoryFence);
+
+  if (function->has_prototype_slot()) {
+    prototype_or_initial_map_ = broker->GetOrCreateData(
+        function->prototype_or_initial_map(kAcquireLoad), kAssumeMemoryFence);
+
+    has_initial_map_ = prototype_or_initial_map_->IsMap();
+    if (has_initial_map_) {
+      initial_map_ = prototype_or_initial_map_->AsMap();
+
+      MapRef initial_map_ref = TryMakeRef<Map>(broker, initial_map_).value();
+      if (initial_map_ref.IsInobjectSlackTrackingInProgress()) {
+        initial_map_instance_size_with_min_slack_ =
+            initial_map_ref.object()->InstanceSizeFromSlack(
+                initial_map_ref.object()->ComputeMinObjectSlack(
+                    broker->isolate()));
+      } else {
+        initial_map_instance_size_with_min_slack_ =
+            initial_map_ref.instance_size();
+      }
+
+      if (!initial_map_->should_access_heap() &&
+          !broker->is_concurrent_inlining()) {
+        // TODO(neis): This is currently only needed for native_context's
+        // object_function, as used by GetObjectCreateMap. If no further use
+        // sites show up, we should move this into NativeContextData::Serialize.
+        initial_map_->SerializePrototype(broker,
+                                         NotConcurrentInliningTag{broker});
+        initial_map_->SerializeConstructor(broker,
+                                           NotConcurrentInliningTag{broker});
+      }
+    }
+
+    if (has_initial_map_) {
+      has_instance_prototype_ = true;
+      instance_prototype_ = broker->GetOrCreateData(
+          Handle<Map>::cast(initial_map_->object())->prototype(),
+          kAssumeMemoryFence);
+    } else if (prototype_or_initial_map_->IsHeapObject() &&
+               !Handle<HeapObject>::cast(prototype_or_initial_map_->object())
+                    ->IsTheHole()) {
+      has_instance_prototype_ = true;
+      instance_prototype_ = prototype_or_initial_map_;
+    }
+  }
+
+  PrototypeRequiresRuntimeLookup_ = function->PrototypeRequiresRuntimeLookup();
+
+  if (!broker->is_concurrent_inlining()) {
+    // This is conditionalized because Code objects are never serialized
+    // now. We only need to represent the code object in serialized data
+    // when we're unable to perform direct heap accesses.
+    code_ = broker->GetOrCreateData(function->code(kAcquireLoad),
+                                    kAssumeMemoryFence);
+  }
+
+  FeedbackCell feedback_cell = function->raw_feedback_cell(kAcquireLoad);
+  feedback_cell_ = broker->GetOrCreateData(feedback_cell, kAssumeMemoryFence);
+
+  ObjectData* maybe_feedback_vector = broker->GetOrCreateData(
+      feedback_cell.value(kAcquireLoad), kAssumeMemoryFence);
+  if (shared.is_compiled() && maybe_feedback_vector->IsFeedbackVector()) {
+    has_feedback_vector_ = true;
+    feedback_vector_ = maybe_feedback_vector;
+  }
+
+  serialized_ = true;
+}
+
+bool JSFunctionData::IsConsistentWithHeapState(JSHeapBroker* broker) const {
+  CHECK(serialized_);
+
+  Handle<JSFunction> f = Handle<JSFunction>::cast(object());
+
+  if (*context_->object() != f->context()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::context");
+    return false;
+  }
+
+  if (*native_context_->object() != f->native_context()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::native_context");
+    return false;
+  }
+
+  if (*shared_->object() != f->shared()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::shared");
+    return false;
+  }
+
+  /* Unclear if this is problematic but it happens
+  if (*function_data_->object() !=
+      Handle<SharedFunctionInfo>::cast(shared_->object())
+          ->function_data(kAcquireLoad)) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::function_data");
+    return false;
+  }
+  */
+
+  if (f->has_prototype_slot()) {
+    /* Unclear if this is problematic but it happens
+    if (has_initial_map_ != f->has_initial_map()) {
+      TRACE_BROKER_MISSING(broker, "JSFunction::has_initial_map");
+      return false;
+    }
+    if (has_prototype_ != f->has_prototype()) {
+      TRACE_BROKER_MISSING(broker, "JSFunction::has_prototype");
+      return false;
+    }
+    */
+  } else {
+    DCHECK(!has_initial_map_);
+    DCHECK(!has_instance_prototype_);
+  }
+
+  if (has_initial_map()) {
+    if (*initial_map_->object() != f->initial_map()) {
+      TRACE_BROKER_MISSING(broker, "JSFunction::initial_map");
+      return false;
+    }
+    if (initial_map_instance_size_with_min_slack_ !=
+        f->ComputeInstanceSizeWithMinSlack(f->GetIsolate())) {
+      TRACE_BROKER_MISSING(broker,
+                           "JSFunction::ComputeInstanceSizeWithMinSlack");
+      return false;
+    }
+  } else {
+    DCHECK_NULL(initial_map_);
+  }
+
+  if (has_instance_prototype()) {
+    if (*instance_prototype_->object() != f->instance_prototype()) {
+      TRACE_BROKER_MISSING(broker, "JSFunction::instance_prototype");
+      return false;
+    }
+  } else {
+    DCHECK_NULL(instance_prototype_);
+  }
+
+  if (PrototypeRequiresRuntimeLookup_ != f->PrototypeRequiresRuntimeLookup()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::PrototypeRequiresRuntimeLookup");
+    return false;
+  }
+
+  if (*feedback_cell_->object() != f->raw_feedback_cell()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::raw_feedback_cell");
+    return false;
+  }
+
+  /* Unclear if this is problematic but it happens
+  if (has_feedback_vector_ != f->has_feedback_vector()) {
+    TRACE_BROKER_MISSING(broker, "JSFunction::has_feedback_vector");
+    return false;
+  }
+  */
+
+  if (has_feedback_vector()) {
+    if (*feedback_vector_->object() != f->feedback_vector()) {
+      TRACE_BROKER_MISSING(broker, "JSFunction::feedback_vector");
+      return false;
+    }
+  } else {
+    DCHECK_NULL(feedback_vector_);
+  }
+
+  return true;
+}
+
+bool JSFunctionRef::IsConsistentWithHeapState() const {
+  DCHECK(broker()->is_concurrent_inlining());
+  DCHECK(broker()->IsMainThread());
+  return data()->AsJSFunction()->IsConsistentWithHeapState(broker());
+}
+
 AllocationSiteData::AllocationSiteData(JSHeapBroker* broker,
                                        ObjectData** storage,
                                        Handle<AllocationSite> object)
@@ -1080,7 +1292,8 @@ AllocationSiteData::AllocationSiteData(JSHeapBroker* broker,
   }
 }
 
-void AllocationSiteData::Serialize(JSHeapBroker* broker) {
+void AllocationSiteData::Serialize(JSHeapBroker* broker,
+                                   NotConcurrentInliningTag) {
   if (serialized_) return;
   serialized_ = true;
 
@@ -1234,75 +1447,6 @@ MapData::MapData(JSHeapBroker* broker, ObjectData** storage, Handle<Map> object,
   }
 }
 
-JSFunctionData::JSFunctionData(JSHeapBroker* broker, ObjectData** storage,
-                               Handle<JSFunction> object)
-    : JSObjectData(broker, storage, object),
-      has_feedback_vector_(object->has_feedback_vector()),
-      has_initial_map_(object->has_prototype_slot() &&
-                       object->has_initial_map()),
-      has_prototype_(object->has_prototype_slot() && object->has_prototype()),
-      PrototypeRequiresRuntimeLookup_(
-          object->PrototypeRequiresRuntimeLookup()) {}
-
-void JSFunctionData::Serialize(JSHeapBroker* broker) {
-  if (serialized_) return;
-  serialized_ = true;
-
-  TraceScope tracer(broker, this, "JSFunctionData::Serialize");
-  Handle<JSFunction> function = Handle<JSFunction>::cast(object());
-
-  DCHECK_NULL(context_);
-  DCHECK_NULL(native_context_);
-  DCHECK_NULL(initial_map_);
-  DCHECK_NULL(prototype_);
-  DCHECK_NULL(shared_);
-
-  context_ = broker->GetOrCreateData(function->context());
-  native_context_ = broker->GetOrCreateData(function->native_context());
-  shared_ = broker->GetOrCreateData(function->shared());
-
-  initial_map_ = has_initial_map()
-                     ? broker->GetOrCreateData(function->initial_map())
-                     : nullptr;
-  prototype_ = has_prototype() ? broker->GetOrCreateData(function->prototype())
-                               : nullptr;
-
-  if (initial_map_ != nullptr) {
-    initial_map_instance_size_with_min_slack_ =
-        function->ComputeInstanceSizeWithMinSlack(broker->isolate());
-  }
-  if (initial_map_ != nullptr && !initial_map_->should_access_heap()) {
-    initial_map_->AsMap()->SerializeConstructor(broker);
-    // TODO(neis): This is currently only needed for native_context's
-    // object_function, as used by GetObjectCreateMap. If no further use sites
-    // show up, we should move this into NativeContextData::Serialize.
-    initial_map_->AsMap()->SerializePrototype(broker);
-  }
-}
-
-void JSFunctionData::SerializeCodeAndFeedback(JSHeapBroker* broker) {
-  DCHECK(serialized_);
-  if (serialized_code_and_feedback_) return;
-  serialized_code_and_feedback_ = true;
-
-  TraceScope tracer(broker, this, "JSFunctionData::SerializeCodeAndFeedback");
-  Handle<JSFunction> function = Handle<JSFunction>::cast(object());
-
-  DCHECK_NULL(feedback_cell_);
-  DCHECK_NULL(feedback_vector_);
-  DCHECK_NULL(code_);
-  if (!broker->is_concurrent_inlining()) {
-    // This is conditionalized because Code objects are never serialized now.
-    // We only need to represent the code object in serialized data when
-    // we're unable to perform direct heap accesses.
-    code_ = broker->GetOrCreateData(function->code(kAcquireLoad));
-  }
-  feedback_cell_ = broker->GetOrCreateData(function->raw_feedback_cell());
-  feedback_vector_ = has_feedback_vector()
-                         ? broker->GetOrCreateData(function->feedback_vector())
-                         : nullptr;
-}
-
 class DescriptorArrayData : public HeapObjectData {
  public:
   DescriptorArrayData(JSHeapBroker* broker, ObjectData** storage,
@@ -1340,7 +1484,8 @@ class DescriptorArrayData : public HeapObjectData {
   }
 
   void SerializeDescriptor(JSHeapBroker* broker, Handle<Map> map,
-                           InternalIndex descriptor_index);
+                           InternalIndex descriptor_index,
+                           NotConcurrentInliningTag tag);
 
  private:
   ZoneMap<int, PropertyDescriptor> contents_;
@@ -1348,7 +1493,8 @@ class DescriptorArrayData : public HeapObjectData {
 
 void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
                                               Handle<Map> map,
-                                              InternalIndex descriptor_index) {
+                                              InternalIndex descriptor_index,
+                                              NotConcurrentInliningTag tag) {
   CHECK_LT(descriptor_index.as_int(), map->NumberOfOwnDescriptors());
   if (contents_.find(descriptor_index.as_int()) != contents_.end()) return;
 
@@ -1375,7 +1521,8 @@ void DescriptorArrayData::SerializeDescriptor(JSHeapBroker* broker,
 
   if (d.details.location() == kField && !d.field_owner->should_access_heap()) {
     // Recurse on the owner map.
-    d.field_owner->AsMap()->SerializeOwnDescriptor(broker, descriptor_index);
+    d.field_owner->AsMap()->SerializeOwnDescriptor(broker, descriptor_index,
+                                                   tag);
   }
 
   TRACE(broker, "Copied descriptor " << descriptor_index.as_int() << " into "
@@ -1415,7 +1562,7 @@ class FeedbackVectorData : public HeapObjectData {
     return shared_function_info_;
   }
 
-  void Serialize(JSHeapBroker* broker);
+  void Serialize(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   bool serialized() const { return serialized_; }
   ObjectData* GetClosureFeedbackCell(JSHeapBroker* broker, int index) const;
 
@@ -1451,7 +1598,8 @@ ObjectData* FeedbackVectorData::GetClosureFeedbackCell(JSHeapBroker* broker,
   return closure_feedback_cell_array_[index];
 }
 
-void FeedbackVectorData::Serialize(JSHeapBroker* broker) {
+void FeedbackVectorData::Serialize(JSHeapBroker* broker,
+                                   NotConcurrentInliningTag tag) {
   if (serialized_) return;
   serialized_ = true;
 
@@ -1513,7 +1661,8 @@ class ScriptContextTableData : public FixedArrayData {
       : FixedArrayData(broker, storage, object, kind) {}
 };
 
-bool JSBoundFunctionData::Serialize(JSHeapBroker* broker) {
+bool JSBoundFunctionData::Serialize(JSHeapBroker* broker,
+                                    NotConcurrentInliningTag tag) {
   DCHECK(!broker->is_concurrent_inlining());
 
   if (serialized_) return true;
@@ -1532,9 +1681,7 @@ bool JSBoundFunctionData::Serialize(JSHeapBroker* broker) {
   if (!bound_target_function_->should_access_heap()) {
     if (bound_target_function_->IsJSBoundFunction()) {
       serialized_nested =
-          bound_target_function_->AsJSBoundFunction()->Serialize(broker);
-    } else if (bound_target_function_->IsJSFunction()) {
-      bound_target_function_->AsJSFunction()->Serialize(broker);
+          bound_target_function_->AsJSBoundFunction()->Serialize(broker, tag);
     }
   }
   if (!serialized_nested) {
@@ -1595,7 +1742,7 @@ class JSArrayData : public JSObjectData {
       : JSObjectData(broker, storage, object, kind),
         own_elements_(broker->zone()) {}
 
-  void Serialize(JSHeapBroker* broker);
+  void Serialize(JSHeapBroker* broker, NotConcurrentInliningTag tag);
   ObjectData* length() const {
     CHECK(serialized_);
     return length_;
@@ -1616,9 +1763,8 @@ class JSArrayData : public JSObjectData {
   ZoneVector<std::pair<uint32_t, ObjectData*>> own_elements_;
 };
 
-void JSArrayData::Serialize(JSHeapBroker* broker) {
-  CHECK(!broker->is_concurrent_inlining());
-
+void JSArrayData::Serialize(JSHeapBroker* broker,
+                            NotConcurrentInliningTag tag) {
   if (serialized_) return;
   serialized_ = true;
 
@@ -1768,7 +1914,7 @@ ObjectData* JSGlobalObjectData::GetPropertyCell(JSHeapBroker* broker,
   if (cell.has_value()) {
     result = cell->data();
     if (!result->should_access_heap()) {
-      result->AsPropertyCell()->Serialize(broker);
+      result->AsPropertyCell()->Serialize(broker, ThreadSafeTag{});
     }
   }
   properties_.push_back({name, result});
@@ -1850,7 +1996,8 @@ ObjectData* JSObjectData::elements() const {
   return elements_;
 }
 
-void JSObjectData::SerializeElements(JSHeapBroker* broker) {
+void JSObjectData::SerializeElements(JSHeapBroker* broker,
+                                     NotConcurrentInliningTag) {
   if (serialized_elements_) return;
   serialized_elements_ = true;
 
@@ -1863,7 +2010,8 @@ void JSObjectData::SerializeElements(JSHeapBroker* broker) {
   DCHECK(elements_->IsFixedArrayBase());
 }
 
-void MapData::SerializeConstructor(JSHeapBroker* broker) {
+void MapData::SerializeConstructor(JSHeapBroker* broker,
+                                   NotConcurrentInliningTag tag) {
   if (serialized_constructor_) return;
   serialized_constructor_ = true;
 
@@ -1874,7 +2022,8 @@ void MapData::SerializeConstructor(JSHeapBroker* broker) {
   constructor_ = broker->GetOrCreateData(map->GetConstructor());
 }
 
-void MapData::SerializeBackPointer(JSHeapBroker* broker) {
+void MapData::SerializeBackPointer(JSHeapBroker* broker,
+                                   NotConcurrentInliningTag tag) {
   if (serialized_backpointer_) return;
   serialized_backpointer_ = true;
 
@@ -1885,7 +2034,8 @@ void MapData::SerializeBackPointer(JSHeapBroker* broker) {
   backpointer_ = broker->GetOrCreateData(map->GetBackPointer());
 }
 
-bool MapData::TrySerializePrototype(JSHeapBroker* broker) {
+bool MapData::TrySerializePrototype(JSHeapBroker* broker,
+                                    NotConcurrentInliningTag tag) {
   if (serialized_prototype_) return true;
 
   TraceScope tracer(broker, this, "MapData::SerializePrototype");
@@ -1897,7 +2047,8 @@ bool MapData::TrySerializePrototype(JSHeapBroker* broker) {
   return true;
 }
 
-void MapData::SerializeOwnDescriptors(JSHeapBroker* broker) {
+void MapData::SerializeOwnDescriptors(JSHeapBroker* broker,
+                                      NotConcurrentInliningTag tag) {
   if (serialized_own_descriptors_) return;
   serialized_own_descriptors_ = true;
 
@@ -1905,12 +2056,13 @@ void MapData::SerializeOwnDescriptors(JSHeapBroker* broker) {
   Handle<Map> map = Handle<Map>::cast(object());
 
   for (InternalIndex i : map->IterateOwnDescriptors()) {
-    SerializeOwnDescriptor(broker, i);
+    SerializeOwnDescriptor(broker, i, tag);
   }
 }
 
 bool MapData::TrySerializeOwnDescriptor(JSHeapBroker* broker,
-                                        InternalIndex descriptor_index) {
+                                        InternalIndex descriptor_index,
+                                        NotConcurrentInliningTag tag) {
   TraceScope tracer(broker, this, "MapData::SerializeOwnDescriptor");
   Handle<Map> map = Handle<Map>::cast(object());
   Isolate* isolate = broker->isolate();
@@ -1934,19 +2086,20 @@ bool MapData::TrySerializeOwnDescriptor(JSHeapBroker* broker,
       if (!owner.equals(map)) {
         ObjectData* data = broker->TryGetOrCreateData(owner);
         if (data == nullptr) return false;
-        data->AsMap()->SerializeOwnDescriptor(broker, descriptor_index);
+        data->AsMap()->SerializeOwnDescriptor(broker, descriptor_index, tag);
       }
     }
   } else {
     DescriptorArrayData* descriptors =
         instance_descriptors()->AsDescriptorArray();
-    descriptors->SerializeDescriptor(broker, map, descriptor_index);
+    descriptors->SerializeDescriptor(broker, map, descriptor_index, tag);
   }
 
   return true;
 }
 
-void MapData::SerializeRootMap(JSHeapBroker* broker) {
+void MapData::SerializeRootMap(JSHeapBroker* broker,
+                               NotConcurrentInliningTag tag) {
   if (serialized_root_map_) return;
   serialized_root_map_ = true;
 
@@ -1959,6 +2112,7 @@ void MapData::SerializeRootMap(JSHeapBroker* broker) {
 ObjectData* MapData::FindRootMap() const { return root_map_; }
 
 bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
+                                                   NotConcurrentInliningTag tag,
                                                    int max_depth) {
   if (serialized_as_boilerplate_) return true;
   // If serialization succeeds, we set this to true at the end.
@@ -1972,7 +2126,8 @@ bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
 
   // Serialize the elements.
   Isolate* const isolate = broker->isolate();
-  Handle<FixedArrayBase> elements_object(boilerplate->elements(), isolate);
+  Handle<FixedArrayBase> elements_object =
+      handle(boilerplate->elements(), isolate);
 
   // Boilerplate objects should only be reachable from their allocation site,
   // so it is safe to assume that the elements have not been serialized yet.
@@ -1997,13 +2152,13 @@ bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
   }
 
   if (!map()->should_access_heap()) {
-    map()->AsMap()->SerializeOwnDescriptors(broker);
+    map()->AsMap()->SerializeOwnDescriptors(broker, tag);
   }
 
   // Check the in-object properties.
   inobject_fields_.clear();
-  Handle<DescriptorArray> descriptors(
-      boilerplate->map().instance_descriptors(isolate), isolate);
+  Handle<DescriptorArray> descriptors =
+      handle(boilerplate->map().instance_descriptors(isolate), isolate);
   for (InternalIndex i : boilerplate->map().IterateOwnDescriptors()) {
     PropertyDetails details = descriptors->GetDetails(i);
     if (details.location() != kField) continue;
@@ -2019,7 +2174,7 @@ bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
     inobject_fields_.push_back(value_data);
     if (value_data->IsJSObject() && !value_data->should_access_heap()) {
       if (!value_data->AsJSObject()->SerializeAsBoilerplateRecursive(
-              broker, max_depth - 1))
+              broker, tag, max_depth - 1))
         return false;
     }
   }
@@ -2034,12 +2189,12 @@ bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
         Handle<FixedArray>::cast(elements_object);
     int length = elements_object->length();
     for (int i = 0; i < length; i++) {
-      Handle<Object> value(fast_elements->get(i), isolate);
-      if (value->IsJSObject()) {
+      Object value = fast_elements->get(i);
+      if (value.IsJSObject()) {
         ObjectData* value_data = broker->GetOrCreateData(value);
         if (!value_data->should_access_heap()) {
           if (!value_data->AsJSObject()->SerializeAsBoilerplateRecursive(
-                  broker, max_depth - 1)) {
+                  broker, tag, max_depth - 1)) {
             return false;
           }
         }
@@ -2047,12 +2202,13 @@ bool JSObjectData::SerializeAsBoilerplateRecursive(JSHeapBroker* broker,
     }
   } else {
     if (!boilerplate->HasDoubleElements()) return false;
-    int const size = FixedDoubleArray::SizeFor(elements_object->length());
+    int const size = FixedDoubleArray::SizeFor(
+        Handle<FixedDoubleArray>::cast(elements_object)->length());
     if (size > kMaxRegularHeapObjectSize) return false;
   }
 
   if (IsJSArray() && !broker->is_concurrent_inlining()) {
-    AsJSArray()->Serialize(broker);
+    AsJSArray()->Serialize(broker, NotConcurrentInliningTag{broker});
   }
 
   serialized_as_boilerplate_ = true;
@@ -2193,30 +2349,49 @@ void JSHeapBroker::InitializeAndStartSerializing() {
 
   CollectArrayAndObjectPrototypes();
 
-  SetTargetNativeContextRef(target_native_context().object());
-  target_native_context().Serialize();
-
   Factory* const f = isolate()->factory();
+  SetTargetNativeContextRef(target_native_context().object());
   if (!is_concurrent_inlining()) {
+    target_native_context().Serialize(NotConcurrentInliningTag{this});
+
+    ThreadSafeTag tag;
     ObjectData* data;
     data = GetOrCreateData(f->array_buffer_detaching_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->array_constructor_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->array_iterator_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->array_species_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->no_elements_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->promise_hook_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->promise_species_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->promise_then_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
     data = GetOrCreateData(f->string_length_protector());
-    if (!data->should_access_heap()) data->AsPropertyCell()->Serialize(this);
+    if (!data->should_access_heap()) {
+      data->AsPropertyCell()->Serialize(this, tag);
+    }
   }
   GetOrCreateData(f->many_closures_cell());
   GetOrCreateData(CodeFactory::CEntry(isolate(), 1, SaveFPRegsMode::kIgnore,
@@ -2237,46 +2412,25 @@ struct CreateDataFunctor {
 };
 
 template <class DataT, class ObjectT>
-struct CreateDataFunctor<RefSerializationKind::kSerialized, DataT, ObjectT> {
-  bool operator()(JSHeapBroker* broker, RefsMap* refs, Handle<Object> object,
-                  RefsMap::Entry** entry_out, ObjectData** object_data_out) {
-    if (broker->mode() == JSHeapBroker::kSerializing) {
-      RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
-      *object_data_out = broker->zone()->New<DataT>(
-          broker, &entry->value, Handle<ObjectT>::cast(object));
-      *entry_out = entry;
-      return true;
-    }
-    return false;
-  }
-};
-
-template <class DataT, class ObjectT>
 struct CreateDataFunctor<RefSerializationKind::kBackgroundSerialized, DataT,
                          ObjectT> {
   bool operator()(JSHeapBroker* broker, RefsMap* refs, Handle<Object> object,
                   RefsMap::Entry** entry_out, ObjectData** object_data_out) {
-    if (broker->is_concurrent_inlining()) {
-      RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
-      *object_data_out = broker->zone()->New<DataT>(
-          broker, &entry->value, Handle<ObjectT>::cast(object),
-          kBackgroundSerializedHeapObject);
-      *entry_out = entry;
-      return true;
-    } else if (broker->mode() == JSHeapBroker::kSerializing) {
-      RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
-      *object_data_out = broker->zone()->New<DataT>(
-          broker, &entry->value, Handle<ObjectT>::cast(object),
-          ObjectDataKind::kSerializedHeapObject);
-      *entry_out = entry;
-      return true;
+    if (broker->mode() != JSHeapBroker::kSerializing &&
+        broker->mode() != JSHeapBroker::kSerialized) {
+      return false;
     }
-    return false;
+    RefsMap::Entry* entry = refs->LookupOrInsert(object.address());
+    *object_data_out = broker->zone()->New<DataT>(
+        broker, &entry->value, Handle<ObjectT>::cast(object),
+        kBackgroundSerializedHeapObject);
+    *entry_out = entry;
+    return true;
   }
 };
 
 template <class T>
-bool NeverEverSerialize() {
+constexpr bool NeverEverSerialize() {
   return false;
 }
 
@@ -2284,10 +2438,10 @@ bool NeverEverSerialize() {
 // currently still serialized if concurrent inlining is disabled) to actually
 // be never serialized. It should be removed once all types have been migrated
 // here.
-#define NEVER_EVER_SERIALIZE(Type)  \
-  template <>                       \
-  bool NeverEverSerialize<Type>() { \
-    return true;                    \
+#define NEVER_EVER_SERIALIZE(Type)            \
+  template <>                                 \
+  constexpr bool NeverEverSerialize<Type>() { \
+    return true;                              \
   }
 
 NEVER_EVER_SERIALIZE(AccessorInfo)
@@ -2308,6 +2462,8 @@ NEVER_EVER_SERIALIZE(SourceTextModule)
 NEVER_EVER_SERIALIZE(String)
 NEVER_EVER_SERIALIZE(Symbol)
 NEVER_EVER_SERIALIZE(TemplateObjectDescription)
+
+STATIC_ASSERT(!NeverEverSerialize<Code>());  // See JSFunctionData::code_.
 
 #undef NEVER_EVER_SERIALIZE
 
@@ -2344,22 +2500,16 @@ void JSHeapBroker::ClearReconstructibleData() {
     Address key = p->key;
     ObjectData* value = p->value;
     p = refs_->Next(p);
-    const auto kind = RefSerializationKindOf(value);
-    if (kind == RefSerializationKind::kNeverSerialized ||
-        kind == RefSerializationKind::kBackgroundSerialized) {
-      if (value->IsMap() &&
-          value->kind() == ObjectDataKind::kBackgroundSerializedHeapObject &&
-          value->AsMap()->has_extra_serialized_data()) {
-        continue;
-      }
-      if (value->IsJSObject() &&
-          value->kind() == ObjectDataKind::kBackgroundSerializedHeapObject &&
-          value->AsJSObject()->has_extra_serialized_data()) {
-        continue;
-      }
-      // Can be reconstructed from the background thread.
-      CHECK_NOT_NULL(refs_->Remove(key));
+    if (value->IsMap() &&
+        value->kind() == ObjectDataKind::kBackgroundSerializedHeapObject) {
+      CHECK(!value->AsMap()->has_extra_serialized_data());
     }
+    if (value->IsJSObject() &&
+        value->kind() == ObjectDataKind::kBackgroundSerializedHeapObject) {
+      CHECK(!value->AsJSObject()->has_extra_serialized_data());
+    }
+    // Can be reconstructed from the background thread.
+    CHECK_NOT_NULL(refs_->Remove(key));
   }
 }
 
@@ -2463,13 +2613,14 @@ base::Optional<MapRef> MapRef::AsElementsKind(ElementsKind kind) const {
   return native_context.GetInitialJSArrayMap(kind);
 }
 
-void MapRef::SerializeForElementStore() {
+void MapRef::SerializeForElementStore(NotConcurrentInliningTag tag) {
   if (data()->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsMap()->SerializeForElementStore(broker());
+  data()->AsMap()->SerializeForElementStore(broker(), tag);
 }
 
-void MapData::SerializeForElementStore(JSHeapBroker* broker) {
+void MapData::SerializeForElementStore(JSHeapBroker* broker,
+                                       NotConcurrentInliningTag tag) {
   if (serialized_for_element_store_) return;
   serialized_for_element_store_ = true;
 
@@ -2479,7 +2630,7 @@ void MapData::SerializeForElementStore(JSHeapBroker* broker) {
   // method should go away anyway once the compiler is fully concurrent.
   MapRef map(broker, this);
   do {
-    map.SerializePrototype();
+    map.SerializePrototype(tag);
     map = map.prototype().value().map();
   } while (map.IsJSObjectMap() && map.is_stable() &&
            IsFastElementsKind(map.elements_kind()));
@@ -2561,7 +2712,7 @@ FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
 }
 
 base::Optional<ObjectRef> JSObjectRef::raw_properties_or_hash() const {
-  if (data_->should_access_heap()) {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
     return TryMakeRef(broker(), object()->raw_properties_or_hash());
   }
   return ObjectRef(broker(), data()->AsJSObject()->raw_properties_or_hash());
@@ -2595,29 +2746,30 @@ base::Optional<ObjectRef> JSObjectRef::RawInobjectPropertyAt(
                    object_data->GetInobjectField(index.property_index()));
 }
 
-void JSObjectRef::SerializeAsBoilerplateRecursive() {
+void JSObjectRef::SerializeAsBoilerplateRecursive(
+    NotConcurrentInliningTag tag) {
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsJSObject()->SerializeAsBoilerplateRecursive(broker());
+  data()->AsJSObject()->SerializeAsBoilerplateRecursive(broker(), tag);
 }
 
-void AllocationSiteRef::SerializeRecursive() {
+void AllocationSiteRef::SerializeRecursive(NotConcurrentInliningTag tag) {
   if (!data_->should_access_heap()) {
-    data()->AsAllocationSite()->Serialize(broker());
+    data()->AsAllocationSite()->Serialize(broker(), tag);
   }
 
   if (boilerplate().has_value()) {
-    boilerplate()->SerializeAsBoilerplateRecursive();
+    boilerplate()->SerializeAsBoilerplateRecursive(tag);
   }
   if (nested_site().IsAllocationSite()) {
-    nested_site().AsAllocationSite().SerializeRecursive();
+    nested_site().AsAllocationSite().SerializeRecursive(tag);
   }
 }
 
-void JSObjectRef::SerializeElements() {
+void JSObjectRef::SerializeElements(NotConcurrentInliningTag tag) {
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsJSObject()->SerializeElements(broker());
+  data()->AsJSObject()->SerializeElements(broker(), tag);
 }
 
 bool JSObjectRef::IsElementsTenured(const FixedArrayBaseRef& elements) {
@@ -2805,7 +2957,7 @@ int BytecodeArrayRef::handler_table_size() const {
   }
 
 // Like IF_ACCESS_FROM_HEAP[_C] but we also allow direct heap access for
-// kSerialized only for methods that we identified to be safe.
+// kBackgroundSerialized only for methods that we identified to be safe.
 #define IF_ACCESS_FROM_HEAP_WITH_FLAG(result, name)                        \
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) { \
     return MakeRef(broker(), result::cast(object()->name()));              \
@@ -2816,9 +2968,9 @@ int BytecodeArrayRef::handler_table_size() const {
   }
 
 // Like BIMODAL_ACCESSOR[_C] except that we force a direct heap access if
-// broker()->is_concurrent_inlining() is true (even for kSerialized). This is
-// because we identified the method to be safe to use direct heap access, but
-// the holder##Data class still needs to be serialized.
+// broker()->is_concurrent_inlining() is true (even for kBackgroundSerialized).
+// This is because we identified the method to be safe to use direct heap
+// access, but the holder##Data class still needs to be serialized.
 #define BIMODAL_ACCESSOR_WITH_FLAG(holder, result, name)                   \
   result##Ref holder##Ref::name() const {                                  \
     IF_ACCESS_FROM_HEAP_WITH_FLAG(result, name);                           \
@@ -2908,12 +3060,11 @@ BIMODAL_ACCESSOR_WITH_FLAG_C(JSDataView, size_t, byte_length)
 
 BIMODAL_ACCESSOR_C(JSFunction, bool, has_feedback_vector)
 BIMODAL_ACCESSOR_C(JSFunction, bool, has_initial_map)
-BIMODAL_ACCESSOR_C(JSFunction, bool, has_prototype)
+BIMODAL_ACCESSOR_C(JSFunction, bool, has_instance_prototype)
 BIMODAL_ACCESSOR_C(JSFunction, bool, PrototypeRequiresRuntimeLookup)
 BIMODAL_ACCESSOR(JSFunction, Context, context)
 BIMODAL_ACCESSOR(JSFunction, NativeContext, native_context)
 BIMODAL_ACCESSOR(JSFunction, Map, initial_map)
-BIMODAL_ACCESSOR(JSFunction, Object, prototype)
 BIMODAL_ACCESSOR(JSFunction, SharedFunctionInfo, shared)
 BIMODAL_ACCESSOR(JSFunction, FeedbackCell, raw_feedback_cell)
 BIMODAL_ACCESSOR(JSFunction, FeedbackVector, feedback_vector)
@@ -3014,7 +3165,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
 
   if (!receiver_map.IsJSGlobalProxyMap()) return not_found;
   if (policy == SerializationPolicy::kSerializeIfNeeded) {
-    receiver_map.SerializePrototype();
+    receiver_map.SerializePrototype(NotConcurrentInliningTag{broker()});
   }
   base::Optional<HeapObjectRef> prototype = receiver_map.prototype();
   if (!prototype.has_value()) return not_found;
@@ -3101,10 +3252,10 @@ base::Optional<HeapObjectRef> MapRef::prototype() const {
   return HeapObjectRef(broker(), prototype_data);
 }
 
-void MapRef::SerializeRootMap() {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) return;
+void MapRef::SerializeRootMap(NotConcurrentInliningTag tag) {
+  if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsMap()->SerializeRootMap(broker());
+  data()->AsMap()->SerializeRootMap(broker(), tag);
 }
 
 // TODO(solanes, v8:7790): Remove base::Optional from the return type when
@@ -3230,7 +3381,7 @@ ZoneVector<const CFunctionInfo*> FunctionTemplateInfoRef::c_signatures() const {
 
 bool StringRef::IsSeqString() const { return object()->IsSeqString(); }
 
-void NativeContextRef::Serialize() {
+void NativeContextRef::Serialize(NotConcurrentInliningTag tag) {
   // TODO(jgruber): Disable visitation if should_access_heap() once all
   // NativeContext element refs can be created on background threads. Until
   // then, we *must* iterate them and create refs at serialization-time (even
@@ -3241,10 +3392,7 @@ void NativeContextRef::Serialize() {
     ObjectData* member_data = broker()->GetOrCreateData(object()->name());    \
     if (member_data->IsMap() && !InstanceTypeChecker::IsContext(              \
                                     member_data->AsMap()->instance_type())) { \
-      member_data->AsMap()->SerializeConstructor(broker());                   \
-    }                                                                         \
-    if (member_data->IsJSFunction()) {                                        \
-      member_data->AsJSFunction()->Serialize(broker());                       \
+      member_data->AsMap()->SerializeConstructor(broker(), tag);              \
     }                                                                         \
   }
   BROKER_NATIVE_CONTEXT_FIELDS(SERIALIZE_MEMBER)
@@ -3254,7 +3402,7 @@ void NativeContextRef::Serialize() {
        i <= Context::LAST_FUNCTION_MAP_INDEX; i++) {
     MapData* member_data = broker()->GetOrCreateData(object()->get(i))->AsMap();
     if (!InstanceTypeChecker::IsContext(member_data->instance_type())) {
-      member_data->SerializeConstructor(broker());
+      member_data->SerializeConstructor(broker(), tag);
     }
   }
 }
@@ -3684,10 +3832,10 @@ base::Optional<SharedFunctionInfoRef> FeedbackCellRef::shared_function_info()
   return base::nullopt;
 }
 
-void FeedbackVectorRef::Serialize() {
+void FeedbackVectorRef::Serialize(NotConcurrentInliningTag tag) {
   if (data_->should_access_heap()) return;
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsFeedbackVector()->Serialize(broker());
+  data()->AsFeedbackVector()->Serialize(broker(), tag);
 }
 
 bool FeedbackVectorRef::serialized() const {
@@ -3709,7 +3857,7 @@ bool NameRef::IsUniqueName() const {
   return IsInternalizedString() || IsSymbol();
 }
 
-void RegExpBoilerplateDescriptionRef::Serialize() {
+void RegExpBoilerplateDescriptionRef::Serialize(NotConcurrentInliningTag) {
   // TODO(jgruber,v8:7790): Remove once member types are also never serialized.
   // Until then, we have to call these functions once on the main thread to
   // trigger serialization.
@@ -3756,13 +3904,12 @@ ObjectData* ObjectRef::data() const {
       CHECK_NE(data_->kind(), kUnserializedHeapObject);
       return data_;
     case JSHeapBroker::kSerialized:
+    case JSHeapBroker::kRetired:
 #ifdef DEBUG
       data_->used_status = ObjectData::Usage::kDataUsed;
 #endif  // DEBUG
       CHECK_NE(data_->kind(), kUnserializedHeapObject);
       return data_;
-    case JSHeapBroker::kRetired:
-      UNREACHABLE();
   }
 }
 
@@ -3772,36 +3919,12 @@ Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
   return AdvancedReducer::NoChange();
 }
 
-void JSFunctionRef::Serialize() {
-  if (data_->should_access_heap()) return;
-  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsJSFunction()->Serialize(broker());
-}
-
-void JSFunctionRef::SerializeCodeAndFeedback() {
-  if (data_->should_access_heap()) return;
-  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  data()->AsJSFunction()->SerializeCodeAndFeedback(broker());
-}
-
-bool JSBoundFunctionRef::Serialize() {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+bool JSBoundFunctionRef::Serialize(NotConcurrentInliningTag tag) {
+  if (data_->should_access_heap()) {
     return true;
   }
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-  return data()->AsJSBoundFunction()->Serialize(broker());
-}
-
-bool JSFunctionRef::serialized() const {
-  if (data_->should_access_heap()) return true;
-  if (data_->AsJSFunction()->serialized()) return true;
-  TRACE_BROKER_MISSING(broker(), "data for JSFunction " << this);
-  return false;
-}
-
-bool JSFunctionRef::serialized_code_and_feedback() const {
-  if (data_->should_access_heap()) return true;
-  return data()->AsJSFunction()->serialized_code_and_feedback();
+  return data()->AsJSBoundFunction()->Serialize(broker(), tag);
 }
 
 CodeRef JSFunctionRef::code() const {
@@ -3810,6 +3933,15 @@ CodeRef JSFunctionRef::code() const {
   }
 
   return CodeRef(broker(), ObjectRef::data()->AsJSFunction()->code());
+}
+
+ObjectRef JSFunctionRef::instance_prototype() const {
+  if (data_->should_access_heap()) {
+    return MakeRefAssumeMemoryFence(broker(), object()->instance_prototype());
+  }
+  return TryMakeRef<Object>(broker(),
+                            data_->AsJSFunction()->instance_prototype())
+      .value();
 }
 
 base::Optional<FunctionTemplateInfoRef>
@@ -3827,13 +3959,13 @@ ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
   return MakeRef(broker(), object()->scope_info());
 }
 
-void JSObjectRef::SerializeObjectCreateMap() {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+void JSObjectRef::SerializeObjectCreateMap(NotConcurrentInliningTag tag) {
+  if (data_->should_access_heap()) {
     return;
   }
   CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
                 broker()->mode() == JSHeapBroker::kSerializing);
-  data()->AsJSObject()->SerializeObjectCreateMap(broker());
+  data()->AsJSObject()->SerializeObjectCreateMap(broker(), tag);
 }
 
 base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
@@ -3864,18 +3996,20 @@ base::Optional<MapRef> JSObjectRef::GetObjectCreateMap() const {
   return MapRef(broker(), map_data->AsMap());
 }
 
-bool MapRef::TrySerializeOwnDescriptor(InternalIndex descriptor_index) {
+bool MapRef::TrySerializeOwnDescriptor(InternalIndex descriptor_index,
+                                       NotConcurrentInliningTag tag) {
   CHECK_LT(descriptor_index.as_int(), NumberOfOwnDescriptors());
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+  if (data_->should_access_heap()) {
     return true;
   }
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
-  return data()->AsMap()->TrySerializeOwnDescriptor(broker(), descriptor_index);
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  return data()->AsMap()->TrySerializeOwnDescriptor(broker(), descriptor_index,
+                                                    tag);
 }
 
-void MapRef::SerializeOwnDescriptor(InternalIndex descriptor_index) {
-  CHECK(TrySerializeOwnDescriptor(descriptor_index));
+void MapRef::SerializeOwnDescriptor(InternalIndex descriptor_index,
+                                    NotConcurrentInliningTag tag) {
+  CHECK(TrySerializeOwnDescriptor(descriptor_index, tag));
 }
 
 bool MapRef::serialized_own_descriptor(InternalIndex descriptor_index) const {
@@ -3891,28 +4025,30 @@ bool MapRef::serialized_own_descriptor(InternalIndex descriptor_index) const {
   return desc_array_data->serialized_descriptor(descriptor_index);
 }
 
-void MapRef::SerializeBackPointer() {
-  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) return;
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
-  data()->AsMap()->SerializeBackPointer(broker());
+void MapRef::SerializeBackPointer(NotConcurrentInliningTag tag) {
+  if (data_->should_access_heap()) return;
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  data()->AsMap()->SerializeBackPointer(broker(), tag);
 }
 
-bool MapRef::TrySerializePrototype() {
-  if (data_->should_access_heap()) return true;
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
-  return data()->AsMap()->TrySerializePrototype(broker());
+bool MapRef::TrySerializePrototype(NotConcurrentInliningTag tag) {
+  if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
+    return true;
+  }
+  CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
+  return data()->AsMap()->TrySerializePrototype(broker(), tag);
 }
 
-void MapRef::SerializePrototype() { CHECK(TrySerializePrototype()); }
+void MapRef::SerializePrototype(NotConcurrentInliningTag tag) {
+  CHECK(TrySerializePrototype(tag));
+}
 
-void JSTypedArrayRef::Serialize() {
+void JSTypedArrayRef::Serialize(NotConcurrentInliningTag tag) {
   if (data_->should_access_heap() || broker()->is_concurrent_inlining()) {
     // Nothing to do.
   } else {
     CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
-    data()->AsJSTypedArray()->Serialize(broker());
+    data()->AsJSTypedArray()->Serialize(broker(), tag);
   }
 }
 
@@ -3924,14 +4060,14 @@ bool JSTypedArrayRef::serialized() const {
   return false;
 }
 
-bool PropertyCellRef::Serialize() const {
+bool PropertyCellRef::Serialize(ThreadSafeTag tag) const {
   if (data_->should_access_heap()) return true;
   CHECK(broker()->mode() == JSHeapBroker::kSerializing ||
         broker()->mode() == JSHeapBroker::kSerialized);
-  return data()->AsPropertyCell()->Serialize(broker());
+  return data()->AsPropertyCell()->Serialize(broker(), tag);
 }
 
-void FunctionTemplateInfoRef::SerializeCallCode() {
+void FunctionTemplateInfoRef::SerializeCallCode(NotConcurrentInliningTag tag) {
   CHECK_EQ(broker()->mode(), JSHeapBroker::kSerializing);
   // CallHandlerInfo::data may still hold a serialized heap object, so we
   // have to make the broker aware of it.
