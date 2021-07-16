@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d24193e_9c389aed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-16T12:09:28Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "b4afac95f8eef4bc2abdc9aad84aa9de3c5d762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ae9e7f_75546abd",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-16T08:49:37Z",
       "side": 1,
       "message": "If we were in the `len \u003d\u003d chunk_size + 1` case and then we executed the `len -\u003d chunk_size` subtraction, wouldn\u0027t then `len \u003d\u003d 1`?",
+      "range": {
+        "startLine": 520,
+        "startChar": 9,
+        "endLine": 520,
+        "endChar": 17
+      },
+      "revId": "b4afac95f8eef4bc2abdc9aad84aa9de3c5d762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0c03a2_b1b94489",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-16T12:09:28Z",
+      "side": 1,
+      "message": "No, because we would have done `chunk_size++` in line 507 :-)\n\nThe point of this DCHECK is that if we had had it before, then it would have found the bug, because it would have failed, but now it won\u0027t fail any more.",
+      "parentUuid": "f6ae9e7f_75546abd",
       "range": {
         "startLine": 520,
         "startChar": 9,
