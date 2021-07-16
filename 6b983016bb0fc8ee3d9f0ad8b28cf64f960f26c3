@@ -16,6 +16,24 @@
       "message": "Oh man, this must have been an annoying bug, thanks for fixing!",
       "revId": "6b983016bb0fc8ee3d9f0ad8b28cf64f960f26c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b89b4f_93b72d0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-16T16:09:12Z",
+      "side": 1,
+      "message": "It was strange that Turbolizer could not open a trace for a fuzzer bug, but the problem was easy to find :)",
+      "parentUuid": "dd91f7a7_4f096e85",
+      "revId": "6b983016bb0fc8ee3d9f0ad8b28cf64f960f26c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
