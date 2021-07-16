@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f812cbff_1ac2b1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-16T09:15:31Z",
+      "side": 1,
+      "message": "Oh good idea to run tryjobs. I made a quick change to only disable bytecode traversal if --turbo-concurrent-get-property-access-info is on. This way trybots have a chance! 😄",
+      "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25ffca65_1ef3ac89",
