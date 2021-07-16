@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77db9d80_34d9ecdf",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 4220,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29b1e1af_f81a6a1a",
+      "range": {
+        "startLine": 4219,
+        "startChar": 10,
+        "endLine": 4220,
+        "endChar": 32
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "443d4a85_458808fd",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-14T20:08:32Z",
       "side": 1,
       "message": "Rather than is_posix, I think this should list the specific OSes.\n\nFirstly that\u0027s to match the case for x64 above that adds src/trap-handler/handler-inside-posix.cc to the list.\n\nSecondly it\u0027s more correct to do this because the code in the trap handler *is* OS-specific (e.g. in how it gets and sets registers).\n\nLet\u0027s make this as narrow as possible: just is_linux, and *maybe* is_mac too if that\u0027s useful and has been tested (or is_mac could be added in a separate CL).  As a bonus, the pushsection Mac compile error would go away if we limit this to is_linux!\n\nI think it makes sense to get these conditionals as correct as possible, rather than playing whack-a-mole when build failures come up.  What do you think?\n\nI suspect that trap-handler conditionalisation is more complicated than V8\u0027s usual conditionalisations.\n\nNote that another possibility is to do as much of the conditionalisation as possible within the C++ source via #ifs (instead of in GN), which makes it easier to share the conditionalisation and ensure it is kept in sync.  The problem with doing this in GN is that the conditionals are getting duplicated in multiple locations and it\u0027s hard to keep them in sync.",
+      "range": {
+        "startLine": 4277,
+        "startChar": 35,
+        "endLine": 4277,
+        "endChar": 43
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35079ba_1a188bed",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 4277,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Ack, the duplicated conditions are annoying. I tried unifying them before by using is_posix in the BUILD.gn (the files are named \"*-posix.cc\" after all), but as that includes platforms we didn\u0027t include before, we would need to make changes to the code just to make it compile on unsupported platforms.\nMaybe I should try again, but only after this CL landed.\n\nFor now, I agree that we should keep it as narrow as possible, so I switched to linux-only everywhere. I think supporting Mac would also make a lot of sense, so I\u0027ll try to get that working in a follow-up.",
+      "parentUuid": "443d4a85_458808fd",
       "range": {
         "startLine": 4277,
         "startChar": 35,
@@ -98,6 +146,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe093c8_2271c550",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a8ab01_65cc5857",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b727872c_a52088bc",
@@ -111,6 +177,24 @@
       "writtenOn": "2021-07-14T20:08:32Z",
       "side": 1,
       "message": "FWIW, I don\u0027t think it\u0027s an improvement to put that code in a separate function, because it makes it harder to see the similarities and differences between the two branches of the #ifdef.\n\nNow that the code has been refactored to use \"return false\" in the no-match cases, I think having this code inline would be less distracting than in the version Andreas commented on earlier (https://chromium-review.googlesource.com/c/v8/v8/+/3011160/comment/06693469_a8360385/).  What do you think?",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60bee8c3_06fda223",
+        "filename": "src/trap-handler/handler-inside-posix.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Yes, makes sense. I also slightly prefer the inlined version.\nFor those decisions, I usually just follow the recommendation of reviewers to ensure progress, so I hope that inlining also works for Andreas.",
+      "parentUuid": "b727872c_a52088bc",
       "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd48dc79_6c2bc2f0",
+        "filename": "src/trap-handler/handler-outside-simulator.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "I copied this from existing inline assembly (in src/heap/base/asm/x64/push_registers_asm.cc). Otherwise, I agree that V8_OS_MACOSX would be nicer here (it\u0027s just defined based on \"__APPLE__\" in v8config.h).\n\nSince we limited this CL to Linux, I just removed this block for now, but will reintroduce it when porting to Mac, and will use V8_OS_MACOSX then.",
+      "parentUuid": "1b464a68_7152dd40",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 16
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dafb631e_0aa370fe",
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c59a873_f7c561c1",
+        "filename": "src/trap-handler/trap-handler-simulator.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dafb631e_0aa370fe",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd89f5e2_075a1b99",
@@ -168,6 +294,24 @@
       "writtenOn": "2021-07-14T20:08:32Z",
       "side": 1,
       "message": "This should really check V8_HOST_ARCH_X64 too, right?  Now that the other cases are checking the host arch, we might as well make this case more correct and consistent.",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb07008_6596bc4a",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "We do not have an x64 simulator, so V8_TARGET_ARCH_X64 implies V8_HOST_ARCH_X64. I made it explicit in the condition anyway.",
+      "parentUuid": "bd89f5e2_075a1b99",
       "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +339,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d0c2b7_b82429cd",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc19b817_cdb99997",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 61
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "759d9f66_ff061c9b",
@@ -208,6 +376,24 @@
       "writtenOn": "2021-07-14T20:08:32Z",
       "side": 1,
       "message": "Nit: since this is checked via \"#ifdef\" this can be \"#define V8_TRAP_HANDLER_VIA_SIMULATOR\" without the \"true\".",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "637a0219_bc7cb67f",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759d9f66_ff061c9b",
       "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +421,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71d9383_7d5aca17",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Changed to is_linux.",
+      "parentUuid": "731dfb1a_afc8c15e",
+      "range": {
+        "startLine": 492,
+        "startChar": 59,
+        "endLine": 492,
+        "endChar": 67
+      },
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba6387d_e3ec1a97",
@@ -248,6 +458,24 @@
       "writtenOn": "2021-07-14T20:08:32Z",
       "side": 1,
       "message": "Nit: it\u0027s better for the scope of setting g_thread_in_wasm_code to be as small as possible, just around code.Call().",
+      "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d7742f_87041341",
+        "filename": "test/unittests/wasm/trap-handler-simulator-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba6387d_e3ec1a97",
       "revId": "c842f49a8ec25d86b2723a914b5bdb31df099e29",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

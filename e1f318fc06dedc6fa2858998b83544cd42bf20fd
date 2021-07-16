@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "527773ea_6e40f8de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "Sorry, had other stuff to do yesterday. I limited this CL to Linux now, which would give us the wanted coverage for trap handling code on arm64, and plan to add Mac and potentially also Windows later.\n\nPTAL.",
+      "revId": "e1f318fc06dedc6fa2858998b83544cd42bf20fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

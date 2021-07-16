@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb3d5ab7_6d6cd10c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T15:07:23Z",
+      "side": 1,
+      "message": "I tested that configuration (arm64 on x64 Linux) locally, and it\u0027s looking good (also / especially after the follow-up CL that actually uses the ProbeMemory function from the arm64 simulator).",
+      "parentUuid": "353324c9_169954d8",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b65fe29_05f87c95",
