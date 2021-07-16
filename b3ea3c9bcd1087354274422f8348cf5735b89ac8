@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "255cda25_b37e469f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T10:53:16Z",
+      "side": 1,
+      "message": "lgtm, assuming Leszek reviews the actual consequences of maptree sharing :) ",
+      "revId": "b3ea3c9bcd1087354274422f8348cf5735b89ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee80d888_2492bcbf",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3350,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T10:53:16Z",
+      "side": 1,
+      "message": "Can we move the Set() operations up in a DisallowGC scope and use SKIP_WRITE_BARRIER?",
+      "range": {
+        "startLine": 3348,
+        "startChar": 4,
+        "endLine": 3350,
+        "endChar": 51
+      },
+      "revId": "b3ea3c9bcd1087354274422f8348cf5735b89ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
