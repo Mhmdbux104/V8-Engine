@@ -51,6 +51,24 @@
       "parentUuid": "25ffca65_1ef3ac89",
       "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0581754_078bd512",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-16T09:20:45Z",
+      "side": 1,
+      "message": "I wish that were the case! But each such call was added only in response to test failures...Also:\n\n1) GetFeedback() expects to find the feedback in the list. Only if concurrent inlining is off does it trigger processing. I could change GetFeedback() to operate differently, true.\n2) Early lowering wants to know if there is insufficient feedback, and through JSHeapBroker::FeedbackIsInsufficient() it makes many queries at bytecode graph time about the feedback.",
+      "parentUuid": "25ffca65_1ef3ac89",
+      "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
