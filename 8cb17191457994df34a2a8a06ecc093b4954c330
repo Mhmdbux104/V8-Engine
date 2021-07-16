@@ -39,6 +39,30 @@
       },
       "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cf2795_684a117a",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T09:54:52Z",
+      "side": 1,
+      "message": "I don\u0027t think so, I expect backward copying to be equally fast. Except if this function is called a lot, we might benefit from using the same code path more often, so the icache and branch predictors are warmed up.\nWould you prefer also checking for non-overlapping ranges here?\n\nglibc actually implements this in a single check, via unsigned comparison:\n\nif ((uintptr_t)dst - (uintptr_t)src \u003e\u003d len) { ... use memcpy ... }\n\nIt\u0027s not too hard to see that that\u0027s identical to\nif (dst \u003c src || src + len \u003c\u003d dst) { ... }\nor\nif (dst \u003c src || dst - src \u003e\u003d len) { ... }\n\nWhich version would you prefer?",
+      "parentUuid": "73515dd0_977b59a3",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 18
+      },
+      "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
