@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999aae95_48ee585b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-16T07:17:27Z",
+      "side": 1,
+      "message": "Hi Georg,\nHere is the set of changes that builds on Jakobs chain of CLs (this is patchset 1 here) which addresses shortcomings found in running the compiler without bytecode simulation.\n\nIt is a bit rough, however it touches on some areas you know well. Could you offer a hasty round of first comment, esp. on the bytecode-graph-builder.cc change? ",
+      "revId": "9af078e8119a455a516ee720edaf7fa85dc9fc7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
