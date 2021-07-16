@@ -63,6 +63,30 @@
       },
       "revId": "1022bce202b30097ad514c6e5239e5a923576c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "428d72eb_0a57783d",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-16T11:39:15Z",
+      "side": 1,
+      "message": "Currently, there is no enforcement. We have a bot in the waterfall (in experiments😊https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20bazel). And I am also CC in BUILD.gn changes (which is actually not that often). But I am planning to make this better in the future.",
+      "parentUuid": "0465efd4_0e9b0a72",
+      "range": {
+        "startLine": 2725,
+        "startChar": 4,
+        "endLine": 2725,
+        "endChar": 40
+      },
+      "revId": "1022bce202b30097ad514c6e5239e5a923576c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

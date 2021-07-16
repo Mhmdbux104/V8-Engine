@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238030aa_35a55f38",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3464,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-16T11:39:15Z",
+      "side": 0,
+      "message": "Gotcha, thanks!",
+      "parentUuid": "8afea0fc_2094a514",
+      "range": {
+        "startLine": 3464,
+        "startChar": 19,
+        "endLine": 3464,
+        "endChar": 34
+      },
+      "revId": "96930fc39bf6c68762c288a823728ef6855a2598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4159b9db_e58bac56",
@@ -85,6 +109,30 @@
       "side": 0,
       "message": "Done using `TryFreeLast()`. `UndoLastAllocationAt()` used the JIT interface which requires more manual tinkering.",
       "parentUuid": "1f416f16_ec85c189",
+      "range": {
+        "startLine": 85,
+        "startChar": 23,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "96930fc39bf6c68762c288a823728ef6855a2598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556bb497_7b9bf019",
+        "filename": "src/heap/paged-spaces-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-16T11:39:15Z",
+      "side": 0,
+      "message": "That did something... but I still get some errors:\n```\n#\n# Fatal error in ../../src/heap/paged-spaces.cc, line 231\n# Debug check failed: old_counter \u003e\u003d new_counter (2528 vs. 3712).\n#\n#\n#\n#FailureMessage Object: 0x7fff76094680\n...\n...RefineAllocatedBytesAfterSweeping(v8::internal::Page*)+0x10d) ...PagedSpace::RefillFreeList()+0x2e6) ...MarkCompactCollector::EnsureSweepingCompleted()+0x79) ...Heap::CompleteSweepingFull()+0x39b)  ...Heap::PerformGarbageCollection(v8::internal::GarbageCollector, ...Heap::CollectGarbage(v8::internal::AllocationSpace,\n...\n```",
+      "parentUuid": "062ddf4d_22bedb8a",
       "range": {
         "startLine": 85,
         "startChar": 23,
