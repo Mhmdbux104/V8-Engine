@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d2311b_38cce1fd",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T13:53:11Z",
+      "side": 1,
+      "message": "Let me skip those now as the actual idea is to get rid of this class fully in a follow up, see attached bug.",
+      "parentUuid": "e27ea81b_72469a5a",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "db7883ff2fbdb8b6499b541c70ca4e7c17065fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a1a0ebe_80cb282d",
@@ -37,6 +61,24 @@
       "writtenOn": "2021-07-16T12:47:22Z",
       "side": 1,
       "message": "Verify(); again before return.\nHere it is clear that it should hold but to make sure nobody breaks it in the future.",
+      "revId": "db7883ff2fbdb8b6499b541c70ca4e7c17065fa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6d1901_3163c1b5",
+        "filename": "src/heap/linear-allocation-area.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T13:53:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a1a0ebe_80cb282d",
       "revId": "db7883ff2fbdb8b6499b541c70ca4e7c17065fa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3a3141a_4ca7ca03",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3461,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T13:53:11Z",
+      "side": 0,
+      "message": "Agreed, I think our best way there is either a thread-affinity check similar to the Chrome scheduler (but we need to actually assign threads to do that properly) or refactoring in things like LocalHeap that make the affinity visible that way.",
+      "parentUuid": "2475dc5a_b209bab0",
+      "range": {
+        "startLine": 3461,
+        "startChar": 11,
+        "endLine": 3461,
+        "endChar": 31
+      },
+      "revId": "96930fc39bf6c68762c288a823728ef6855a2598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8afea0fc_2094a514",
