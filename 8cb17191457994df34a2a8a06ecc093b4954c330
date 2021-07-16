@@ -87,6 +87,30 @@
       },
       "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f66162_331fd596",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-16T10:14:31Z",
+      "side": 1,
+      "message": "I don\u0027t see how base::IsInRange can be used here. It gets three parameters (value, low, high) and checks \"value - low \u003c\u003d high - low\". In order to use it for our check, we would have to pass \"src + len, src, dst\" I think, which does not look natural.\n\nAnother way I see is this (with some more casts):\nif (!AddressRegion{src, len}.contains(dst)) { ... memcpy ...}\n\nBut then I think I would just prefer to put the direct check there, with a comment.",
+      "parentUuid": "6b470d4e_ec45a236",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 18
+      },
+      "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
