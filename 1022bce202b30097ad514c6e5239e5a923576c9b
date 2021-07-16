@@ -39,6 +39,30 @@
       },
       "revId": "1022bce202b30097ad514c6e5239e5a923576c9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0465efd4_0e9b0a72",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 2725,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-16T10:45:04Z",
+      "side": 1,
+      "message": "Done but how is this enforced in general?",
+      "parentUuid": "f6edacd5_e979a7fb",
+      "range": {
+        "startLine": 2725,
+        "startChar": 4,
+        "endLine": 2725,
+        "endChar": 40
+      },
+      "revId": "1022bce202b30097ad514c6e5239e5a923576c9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
