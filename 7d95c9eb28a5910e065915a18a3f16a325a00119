@@ -33,6 +33,24 @@
       "message": "I just noticed: the addresses of these array types are used by the builder below. This might not work when you try to access them through the builder below since they are destroyed at this point. In any case, we might want to access the elements of the builder in the future, so we want these types in stable storage. Allocate them in the Zone with\n\nArrayType* array_fuzI32 \u003d zone-\u003eNew\u003cArrayType\u003e(kWasmI32, true);",
       "revId": "7d95c9eb28a5910e065915a18a3f16a325a00119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fd49c4_74107a9b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-16T14:49:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59c69fad_6eb05da3",
+      "revId": "7d95c9eb28a5910e065915a18a3f16a325a00119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
