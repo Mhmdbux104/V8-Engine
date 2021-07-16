@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "b4afac95f8eef4bc2abdc9aad84aa9de3c5d762f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95a0c3d_6df50dd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T08:49:37Z",
+      "side": 1,
+      "message": "LGTM % question, thanks!",
+      "revId": "b4afac95f8eef4bc2abdc9aad84aa9de3c5d762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6ae9e7f_75546abd",
+        "filename": "src/bigint/mul-fft.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-16T08:49:37Z",
+      "side": 1,
+      "message": "If we were in the `len \u003d\u003d chunk_size + 1` case and then we executed the `len -\u003d chunk_size` subtraction, wouldn\u0027t then `len \u003d\u003d 1`?",
+      "range": {
+        "startLine": 520,
+        "startChar": 9,
+        "endLine": 520,
+        "endChar": 17
+      },
+      "revId": "b4afac95f8eef4bc2abdc9aad84aa9de3c5d762f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
