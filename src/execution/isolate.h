@@ -1069,6 +1069,18 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return isolate_allocator_->GetPtrComprCage();
   }
 
+  bool IsValidBackingStorePointer(void* ptr) {
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+    Address addr = reinterpret_cast<Address>(ptr);
+    // TODO(chromium:1218005) probably there should be a getter for the virtual
+    // memory cage which we could use here instead.
+    return kAllowBackingStoresOutsideDataCage || addr == kNullAddress ||
+           (addr >= cage_base() && addr < cage_base() + kVirtualMemoryCageSize);
+#else
+    return true;
+#endif
+  }
+
   // Generated code can embed this address to get access to the isolate-specific
   // data (for example, roots, external references, builtins, etc.).
   // The kRootRegister is set to this value.

@@ -74,7 +74,27 @@ void IsolateAllocator::FreeProcessWidePtrComprCageForTesting() {
 void IsolateAllocator::InitializeOncePerProcess() {
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   PtrComprCageReservationParams params;
-  if (!GetProcessWidePtrComprCage()->InitReservation(params)) {
+  base::AddressRegion existing_reservation;
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  Platform* platform = V8::GetCurrentPlatform();
+  // TODO(chromium:1218005) avoid the name collision with
+  // v8::internal::VirtualMemoryCage and ideally figure out a clear naming
+  // scheme for the different types of virtual memory cages.
+  v8::VirtualMemoryCage cage = platform->GetVirtualMemoryCage();
+  // For now, we allow embedders to not provide a virtual memory cage even if
+  // V8_VIRTUAL_MEMORY_CAGE is defined. This fallback will be disallowed in the
+  // future, at the latest once ArrayBuffers are referenced through an offset
+  // rather than a raw pointer.
+  if (cage.IsValid()) {
+    DCHECK_EQ(params.reservation_size, cage.PointerCageSize());
+    existing_reservation =
+        base::AddressRegion(cage.PointerCageBase(), cage.PointerCageSize());
+  } else {
+    CHECK(kAllowBackingStoresOutsideDataCage);
+  }
+#endif
+  if (!GetProcessWidePtrComprCage()->InitReservation(params,
+                                                     existing_reservation)) {
     V8::FatalProcessOutOfMemory(
         nullptr,
         "Failed to reserve virtual memory for process-wide V8 "

@@ -28,9 +28,21 @@ class PredictablePlatform final : public Platform {
   PredictablePlatform(const PredictablePlatform&) = delete;
   PredictablePlatform& operator=(const PredictablePlatform&) = delete;
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  VirtualMemoryCage GetVirtualMemoryCage() override {
+    return platform_->GetVirtualMemoryCage();
+  }
+#endif
+
   PageAllocator* GetPageAllocator() override {
     return platform_->GetPageAllocator();
   }
+
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  PageAllocator* GetDataCagePageAllocator() override {
+    return platform_->GetDataCagePageAllocator();
+  }
+#endif
 
   void OnCriticalMemoryPressure() override {
     platform_->OnCriticalMemoryPressure();
@@ -126,9 +138,21 @@ class DelayedTasksPlatform final : public Platform {
     DCHECK_EQ(0, delayed_task_runners_.size());
   }
 
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  VirtualMemoryCage GetVirtualMemoryCage() override {
+    return platform_->GetVirtualMemoryCage();
+  }
+#endif
+
   PageAllocator* GetPageAllocator() override {
     return platform_->GetPageAllocator();
   }
+
+#ifdef V8_VIRTUAL_MEMORY_CAGE
+  PageAllocator* GetDataCagePageAllocator() override {
+    return platform_->GetDataCagePageAllocator();
+  }
+#endif
 
   void OnCriticalMemoryPressure() override {
     platform_->OnCriticalMemoryPressure();

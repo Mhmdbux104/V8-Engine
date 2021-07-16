@@ -70,6 +70,7 @@ class NumberObject;
 class Object;
 class ObjectOperationDescriptor;
 class ObjectTemplate;
+class PageAllocator;
 class Platform;
 class Primitive;
 class PrimitiveArray;
@@ -5405,7 +5406,11 @@ class V8_EXPORT ArrayBuffer : public Object {
     enum class AllocationMode { kNormal, kReservation };
 
     /**
-     * malloc/free based convenience allocator.
+     * Convenience allocator.
+     *
+     * When the virtual memory cage is enabled, this allocator will allocate its
+     * backing memory inside the Data Cage through the DataCagePageAllocator
+     * provided by the platform. Otherwise, it will rely on malloc/free.
      *
      * Caller takes ownership, i.e. the returned object needs to be freed using
      * |delete allocator| once it is no longer in use.
