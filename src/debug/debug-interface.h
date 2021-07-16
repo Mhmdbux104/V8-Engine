@@ -668,6 +668,8 @@ AccessorPair* AccessorPair::Cast(v8::Value* value) {
 
 MaybeLocal<Message> GetMessageFromPromise(Local<Promise> promise);
 
+bool MayAccess(v8::Local<v8::Context> context, v8::Local<v8::Object> object);
+
 }  // namespace debug
 }  // namespace v8
 

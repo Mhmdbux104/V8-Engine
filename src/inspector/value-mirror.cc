@@ -1245,9 +1245,10 @@ bool ValueMirror::getProperties(v8::Local<v8::Context> context,
     CHECK(tryCatch.HasCaught());
     return false;
   }
+  bool may_access = v8::debug::MayAccess(context, object);
   while (!iterator->Done()) {
     bool isOwn = iterator->is_own();
-    if (!isOwn && ownProperties) break;
+    if (!isOwn && (ownProperties || !may_access)) break;
     v8::Local<v8::Name> v8Name = iterator->name();
     v8::Maybe<bool> result = set->Has(context, v8Name);
     if (result.IsNothing()) return false;
@@ -1391,10 +1392,17 @@ void ValueMirror::getInternalProperties(
       static_cast<V8InspectorImpl*>(v8::debug::GetInspector(isolate))
           ->debugger();
   v8::Local<v8::Array> properties;
+  bool may_access = v8::debug::MayAccess(context, object);
   if (debugger->internalProperties(context, object).ToLocal(&properties)) {
     for (uint32_t i = 0; i < properties->Length(); i += 2) {
       v8::Local<v8::Value> name;
       if (!properties->Get(context, i).ToLocal(&name) || !name->IsString()) {
+        tryCatch.Reset();
+        continue;
+      }
+      String16 nameAsProtocolString =
+          toProtocolStringWithTypeCheck(context->GetIsolate(), name);
+      if (!may_access && nameAsProtocolString.utf8() == "[[Prototype]]") {
         tryCatch.Reset();
         continue;
       }
@@ -1405,9 +1413,8 @@ void ValueMirror::getInternalProperties(
       }
       auto wrapper = ValueMirror::create(context, value);
       if (wrapper) {
-        mirrors->emplace_back(InternalPropertyMirror{
-            toProtocolStringWithTypeCheck(context->GetIsolate(), name),
-            std::move(wrapper)});
+        mirrors->emplace_back(
+            InternalPropertyMirror{nameAsProtocolString, std::move(wrapper)});
       }
     }
   }

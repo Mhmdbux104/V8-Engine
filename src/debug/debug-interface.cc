@@ -5,6 +5,7 @@
 #include "src/debug/debug-interface.h"
 
 #include "src/api/api-inl.h"
+#include "src/api/api.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/debug/debug-coverage.h"
 #include "src/debug/debug-evaluate.h"
@@ -1291,6 +1292,20 @@ std::unique_ptr<PropertyIterator> PropertyIterator::Create(
     call_depth_scope.Escape();
   }
   return result;
+}
+
+bool MayAccess(v8::Local<v8::Context> context, v8::Local<v8::Object> object) {
+  i::Handle<i::Object> internal_object = Utils::OpenHandle(*object);
+  if (internal_object->IsJSObject()) {
+    i::Handle<i::JSObject> js_object =
+        i::Handle<i::JSObject>::cast(internal_object);
+    internal::Isolate* isolate =
+        reinterpret_cast<i::Isolate*>(object->GetIsolate());
+    if (js_object->IsAccessCheckNeeded() &&
+        !isolate->MayAccess(Utils::OpenHandle(*context), js_object))
+      return false;
+  }
+  return true;
 }
 
 }  // namespace debug
