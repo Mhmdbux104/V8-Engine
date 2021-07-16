@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73515dd0_977b59a3",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-16T09:35:15Z",
+      "side": 1,
+      "message": "would there be any benefit to additionally checking for the no-overlap case, and also doing forwards copies when src+bytes \u003c dst?",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 18
+      },
+      "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
