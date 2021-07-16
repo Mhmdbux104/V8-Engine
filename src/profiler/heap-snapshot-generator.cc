@@ -758,6 +758,19 @@ class IndexedReferencesExtractor : public ObjectVisitor {
     }
   }
 
+  void VisitCodePointer(HeapObject host, CodeObjectSlot slot) override {
+    CHECK(V8_EXTERNAL_CODE_SPACE_BOOL);
+    int field_index = static_cast<int>(MaybeObjectSlot(slot) - parent_start_);
+    if (generator_->visited_fields_[field_index]) {
+      generator_->visited_fields_[field_index] = false;
+      return;
+    }
+    // TODO(ishell,code_cage_base): support external code space.
+    PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+    Code code = Code::cast(slot.load(code_cage_base));
+    VisitHeapObjectImpl(code, field_index);
+  }
+
   void VisitCodeTarget(Code host, RelocInfo* rinfo) override {
     Code target = Code::GetCodeFromTargetAddress(rinfo->target_address());
     VisitHeapObjectImpl(target, -1);
