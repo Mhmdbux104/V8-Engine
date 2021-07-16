@@ -63,6 +63,30 @@
       },
       "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b470d4e_ec45a236",
+        "filename": "src/base/atomicops.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-16T09:58:39Z",
+      "side": 1,
+      "message": "I like the overlap check (you could you base::IsInRange to get the same unsigned comparison in a maybe clearer way), could help PGO potentially out-of-line the backwards copy code.",
+      "parentUuid": "72cf2795_684a117a",
+      "range": {
+        "startLine": 322,
+        "startChar": 2,
+        "endLine": 322,
+        "endChar": 18
+      },
+      "revId": "8cb17191457994df34a2a8a06ecc093b4954c330",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
