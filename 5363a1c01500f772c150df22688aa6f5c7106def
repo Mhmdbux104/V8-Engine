@@ -16,6 +16,57 @@
       "message": "mythria@, could you PTAL and let me know if I\u0027m on the right track? Thanks!",
       "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118e25f0_86c24e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-16T19:04:15Z",
+      "side": 1,
+      "message": "It looks good to me. But also adding Igor to be sure.\n\nIgor,PTAL.\nGeorg, More as an FYI. I think this should be better for TurboFan too. ",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9487f4b4_e4cbfefd",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-16T19:04:15Z",
+      "side": 1,
+      "message": "Thanks a lot for looking into this. I think this would work. Maybe adding a comment here would be useful. \n\nIIUC, the reasoning here is that if we have already have a new migrated map in the FV and see another object with old deprecated map we would update the object with new migrated map. Calling UpdateState here then would set the state to RECOMPUTE_HANDLER so that we don\u0027t see the same map and same handler again and just turn megamorphic right?\n\nI guess this should work. For ex:\n1. CurrentStatus: Uninitialized + incoming map is deprecated -\u003e We record the new migrated map.\n2. CurrentStatus: deprecated map in Feedback vector + incoming map is the same deprecated map -\u003e The state is already in recompute handler and UpdateState does nothing here. So we should simply drop deprecated map and record new migrated map.\n3. CurrentStatus: New migrated map in FeedbackVector + incoming map is deprecated -\u003e Calling UpdateState here would see the object with new migrated map and sets the state to recompute handler so we don\u0027t turn megamorphic here and simply retain the new migrated map + handler in FV\n4. I can\u0027t think of cases where both deprecated + migrated map are in the FV. Even if it happens it should work.\n\n+ishell@, WDYT?",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd80ccb_384e3df6",
+        "filename": "test/mjsunit/ic-deprecated-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-16T19:04:15Z",
+      "side": 1,
+      "message": "Thanks for adding this test! IIUC, this sees a new deprecated map and tests we record it. Could you also add a test for other cases like deprecated map in FV + we see a deprecated map and migrated map in FV. Thanks!",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
