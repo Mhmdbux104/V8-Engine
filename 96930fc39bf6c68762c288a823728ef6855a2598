@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2475dc5a_b209bab0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3461,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-07-16T12:47:22Z",
+      "side": 0,
+      "message": "In general, I worry about the ambiguity about which methods can be called from main thread and helper threads. A topic for a separate discussion but we should think about a way to safeguard calls from other threads to main thread only methods.",
+      "range": {
+        "startLine": 3461,
+        "startChar": 11,
+        "endLine": 3461,
+        "endChar": 31
+      },
+      "revId": "96930fc39bf6c68762c288a823728ef6855a2598",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8afea0fc_2094a514",
         "filename": "src/heap/heap.cc",
         "patchSetId": 9
