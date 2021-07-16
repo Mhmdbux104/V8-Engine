@@ -33,6 +33,24 @@
       "message": "Hmm we shouldn\u0027t need any of these calls. In the reducers we already call GetFeedback which should trigger the processing if it hasn\u0027t happened yet.",
       "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c38f845c_7e9cded5",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-16T09:15:59Z",
+      "side": 1,
+      "message": "Correction: Not only the reducers, also the code here in the graph builder that uses feedback. E.g. the DCHECK next line: GetFeedbackSlotKind -\u003e GetFeedback.\n\nBut it seems I misremembered things a little. GetFeedback assuems the feedback has already been processed. What I remembered was GetFeedbackForFoo, which does ProcessFeedbackForFoo (in one configuration), which does ReadFeedback+Set unless that has happened before already.\n\nIdeally we would change GetFeedbackForFoo to always do what ProcessFeedbackForFoo does at the moment. And then replace GetFeedbackSlotKind with GetFeedbackSlotKindForFoo so that it can call GetFeedbackForFoo internally.\n\nBut this could be a cleanup CL later, up to you.",
+      "parentUuid": "25ffca65_1ef3ac89",
+      "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
