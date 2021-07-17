@@ -1,0 +1,24 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-plain-time.h'
+
+bitfield struct JSTemporalHourMinuteSecond extends uint31 {
+  iso_hour: int32: 5 bit;
+  iso_minute: int32: 6 bit;
+  iso_second: int32: 6 bit;
+}
+
+bitfield struct JSTemporalSecondParts extends uint31 {
+  iso_millisecond: int32: 10 bit;
+  iso_microsecond: int32: 10 bit;
+  iso_nanosecond: int32: 10 bit;
+}
+
+@generateCppClass
+extern class JSTemporalPlainTime extends JSObject {
+  flags1: SmiTagged<JSTemporalHourMinuteSecond>;
+  flags2: SmiTagged<JSTemporalSecondParts>;
+  calendar: JSReceiver;
+}
