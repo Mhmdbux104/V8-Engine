@@ -272,10 +272,11 @@ class V8_EXPORT_PRIVATE GraphAssembler {
 #undef BINOP_DECL
 
 #ifdef V8_MAP_PACKING
-  Node* PackMapWord(TNode<Map> map);
+  Node* PackMapWord(Node* map);
   TNode<Map> UnpackMapWord(Node* map_word);
 #endif
   TNode<Map> LoadMap(Node* object);
+  void StoreMap(Node* object, Node* map);
 
   Node* DebugBreak();
 

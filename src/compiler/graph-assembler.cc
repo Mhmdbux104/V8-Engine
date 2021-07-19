@@ -557,7 +557,7 @@ TNode<Map> GraphAssembler::UnpackMapWord(Node* map_word) {
   return TNode<Map>::UncheckedCast(BitcastWordToTagged(map));
 }
 
-Node* GraphAssembler::PackMapWord(TNode<Map> map) {
+Node* GraphAssembler::PackMapWord(Node* map) {
   Node* map_word = BitcastTaggedToWordForTagAndSmiBits(map);
   Node* packed = WordXor(map_word, IntPtrConstant(Internals::kMapWordXorMask));
   return BitcastWordToTaggedSigned(packed);
@@ -572,6 +572,15 @@ TNode<Map> GraphAssembler::LoadMap(Node* object) {
 #else
   return TNode<Map>::UncheckedCast(map_word);
 #endif
+}
+
+void GraphAssembler::StoreMap(Node* object, Node* map) {
+#ifdef V8_MAP_PACKING
+  map = PackMapWord(map);
+#endif
+  StoreRepresentation rep(MachineType::TaggedRepresentation(),
+                          kMapWriteBarrier);
+  Store(rep, object, HeapObject::kMapOffset - kHeapObjectTag, map);
 }
 
 Node* JSGraphAssembler::StoreElement(ElementAccess const& access, Node* object,
