@@ -523,6 +523,8 @@ Handle<SeqOneByteString> FactoryBase<Impl>::NewOneByteInternalizedString(
     const base::Vector<const uint8_t>& str, uint32_t raw_hash_field) {
   Handle<SeqOneByteString> result =
       AllocateRawOneByteInternalizedString(str.length(), raw_hash_field);
+  // No synchronization is needed since the shared string hasn't yet escaped to
+  // script.
   DisallowGarbageCollection no_gc;
   MemCopy(result->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
           str.begin(), str.length());
@@ -534,6 +536,8 @@ Handle<SeqTwoByteString> FactoryBase<Impl>::NewTwoByteInternalizedString(
     const base::Vector<const base::uc16>& str, uint32_t raw_hash_field) {
   Handle<SeqTwoByteString> result =
       AllocateRawTwoByteInternalizedString(str.length(), raw_hash_field);
+  // No synchronization is needed since the shared string hasn't yet escaped to
+  // script.
   DisallowGarbageCollection no_gc;
   MemCopy(result->GetChars(no_gc, SharedStringAccessGuardIfNeeded::NotNeeded()),
           str.begin(), str.length() * base::kUC16Size);
@@ -551,7 +555,8 @@ MaybeHandle<SeqOneByteString> FactoryBase<Impl>::NewRawOneByteString(
   DCHECK_GE(SeqOneByteString::kMaxSize, size);
 
   SeqOneByteString string = SeqOneByteString::cast(AllocateRawWithImmortalMap(
-      size, allocation, read_only_roots().one_byte_string_map()));
+      size, RefineAllocationTypeForString(allocation),
+      read_only_roots().one_byte_string_map()));
   DisallowGarbageCollection no_gc;
   string.set_length(length);
   string.set_raw_hash_field(String::kEmptyHashField);
@@ -570,7 +575,8 @@ MaybeHandle<SeqTwoByteString> FactoryBase<Impl>::NewRawTwoByteString(
   DCHECK_GE(SeqTwoByteString::kMaxSize, size);
 
   SeqTwoByteString string = SeqTwoByteString::cast(AllocateRawWithImmortalMap(
-      size, allocation, read_only_roots().string_map()));
+      size, RefineAllocationTypeForString(allocation),
+      read_only_roots().string_map()));
   DisallowGarbageCollection no_gc;
   string.set_length(length);
   string.set_raw_hash_field(String::kEmptyHashField);
@@ -665,10 +671,11 @@ Handle<String> FactoryBase<Impl>::NewConsString(Handle<String> left,
   DCHECK_LE(length, String::kMaxLength);
 
   ConsString result = ConsString::cast(
-      one_byte ? NewWithImmortalMap(
-                     read_only_roots().cons_one_byte_string_map(), allocation)
-               : NewWithImmortalMap(read_only_roots().cons_string_map(),
-                                    allocation));
+      one_byte
+          ? NewWithImmortalMap(read_only_roots().cons_one_byte_string_map(),
+                               RefineAllocationTypeForString(allocation))
+          : NewWithImmortalMap(read_only_roots().cons_string_map(),
+                               RefineAllocationTypeForString(allocation)));
 
   DisallowGarbageCollection no_gc;
   WriteBarrierMode mode = result.GetWriteBarrierMode(no_gc);
@@ -772,8 +779,9 @@ FactoryBase<Impl>::AllocateRawOneByteInternalizedString(
   int size = SeqOneByteString::SizeFor(length);
   HeapObject result = AllocateRawWithImmortalMap(
       size,
-      impl()->CanAllocateInReadOnlySpace() ? AllocationType::kReadOnly
-                                           : AllocationType::kOld,
+      impl()->CanAllocateInReadOnlySpace()
+          ? AllocationType::kReadOnly
+          : RefineAllocationTypeForString(AllocationType::kOld),
       map);
   SeqOneByteString answer = SeqOneByteString::cast(result);
   DisallowGarbageCollection no_gc;
@@ -792,8 +800,8 @@ FactoryBase<Impl>::AllocateRawTwoByteInternalizedString(
 
   Map map = read_only_roots().internalized_string_map();
   int size = SeqTwoByteString::SizeFor(length);
-  SeqTwoByteString answer = SeqTwoByteString::cast(
-      AllocateRawWithImmortalMap(size, AllocationType::kOld, map));
+  SeqTwoByteString answer = SeqTwoByteString::cast(AllocateRawWithImmortalMap(
+      size, RefineAllocationTypeForString(AllocationType::kOld), map));
   DisallowGarbageCollection no_gc;
   answer.set_length(length);
   answer.set_raw_hash_field(raw_hash_field);
@@ -909,6 +917,13 @@ FactoryBase<Impl>::NewFunctionTemplateRareData() {
   function_template_rare_data.set_c_function_overloads(
       *impl()->empty_fixed_array(), SKIP_WRITE_BARRIER);
   return handle(function_template_rare_data, isolate());
+}
+
+template <typename Impl>
+AllocationType FactoryBase<Impl>::RefineAllocationTypeForString(
+    AllocationType allocation) {
+  if (allocation != AllocationType::kOld) return allocation;
+  return impl()->AllocationTypeForOldStrings();
 }
 
 // Instantiate FactoryBase for the two variants we want.

@@ -377,9 +377,13 @@ class InternalizedStringKey final : public StringTableKey {
     // contents as long as they are not uncached.
     StringShape shape(*string_);
     if (shape.IsExternalOneByte() && !shape.IsUncachedExternal()) {
+      // TODO(syg)
+      // DCHECK_NE(in_shared_heap, InSharedHeap::kYes);
       return isolate->factory()
           ->InternalizeExternalString<ExternalOneByteString>(string_);
     } else if (shape.IsExternalTwoByte() && !shape.IsUncachedExternal()) {
+      // TODO(syg)
+      // DCHECK_NE(in_shared_heap, InSharedHeap::kYes);
       return isolate->factory()
           ->InternalizeExternalString<ExternalTwoByteString>(string_);
     } else {
@@ -393,9 +397,39 @@ class InternalizedStringKey final : public StringTableKey {
   Handle<String> string_;
 };
 
+template <typename StringTableKey, typename IsolateT>
+MaybeHandle<String> StringTable::LookupExistingKey(IsolateT* isolate,
+                                                   StringTableKey* key) const {
+  // TODO(syg): Comments.
+
+  // Load the current string table data, in case another thread updates the
+  // data while we're reading.
+  const Data* data = data_.load(std::memory_order_acquire);
+
+  // First try to find the string in the table. This is safe to do even if the
+  // table is now reallocated; we won't find a stale entry in the old table
+  // because the new table won't delete it's corresponding entry until the
+  // string is dead, in which case it will die in this table too and worst
+  // case we'll have a false miss.
+  InternalIndex entry = data->FindEntry(isolate, key, key->hash());
+  if (entry.is_found()) {
+    return handle(String::cast(data->Get(isolate, entry)), isolate);
+  }
+
+  return MaybeHandle<String>();
+}
+
+// TODO(syg): Wrong key.
+template MaybeHandle<String> StringTable::LookupExistingKey(
+    Isolate* isolate, StringTableInsertionKey* key) const;
+
 Handle<String> StringTable::LookupString(Isolate* isolate,
                                          Handle<String> string) {
-  string = String::Flatten(isolate, string);
+  if (!FLAG_shared_string_table) {
+    string = String::Flatten<InSharedHeap::kNo>(isolate, string);
+  } else {
+    string = String::Flatten<InSharedHeap::kYes>(isolate, string);
+  }
   if (string->IsInternalizedString()) return string;
 
   InternalizedStringKey key(string);

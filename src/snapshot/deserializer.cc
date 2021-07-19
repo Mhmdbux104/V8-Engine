@@ -307,7 +307,8 @@ void Deserializer::LogScriptEvents(Script script) {
 StringTableInsertionKey::StringTableInsertionKey(Handle<String> string)
     : StringTableKey(ComputeRawHashField(*string), string->length()),
       string_(string) {
-  DCHECK(string->IsInternalizedString());
+  DCHECK(
+      InstanceTypeChecker::IsInternalizedString(string->map().instance_type()));
 }
 
 bool StringTableInsertionKey::IsMatch(Isolate* isolate, String string) {
@@ -507,6 +508,21 @@ Handle<HeapObject> Deserializer::ReadObject() {
   return ret;
 }
 
+namespace {
+AllocationType SpaceToAllocation(SnapshotSpace space) {
+  switch (space) {
+    case SnapshotSpace::kCode:
+      return AllocationType::kCode;
+    case SnapshotSpace::kMap:
+      return AllocationType::kMap;
+    case SnapshotSpace::kOld:
+      return AllocationType::kOld;
+    case SnapshotSpace::kReadOnlyHeap:
+      return AllocationType::kReadOnly;
+  }
+}
+}  // namespace
+
 Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   const int size_in_tagged = source_.GetInt();
   const int size_in_bytes = size_in_tagged * kTaggedSize;
@@ -516,6 +532,24 @@ Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   // use the kNewMetaMap bytecode.
   DCHECK_NE(source()->Peek(), kRegisterPendingForwardRef);
   Handle<Map> map = Handle<Map>::cast(ReadObject());
+
+  // When sharing a string table, all old space strings except internalized
+  // strings are allocated in the shared heap. Internalized strings are
+  // allocated in the local heap because they need to be looked up in the shared
+  // string table to get the canonical copy anyway, and the shared allocation is
+  // needless synchronization on the concurrent allocator.
+  //
+  // Otherwise, the allocation is determined by the SnapshotSpace.
+  AllocationType allocation;
+  if (FLAG_shared_string_table && !isolate()->is_shared() &&
+      InstanceTypeChecker::IsString(map->instance_type()) &&
+      space == SnapshotSpace::kOld &&
+      (!InstanceTypeChecker::IsInternalizedString(map->instance_type()) ||
+       deserializing_user_code())) {
+    allocation = AllocationType::kSharedOld;
+  } else {
+    allocation = SpaceToAllocation(space);
+  }
 
   // Filling an object's fields can cause GCs and heap walks, so this object has
   // to be in a 'sufficiently initialised' state by the time the next allocation
@@ -537,7 +571,7 @@ Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   //     - We ensure this is the case by DCHECKing on object allocation that the
   //       previously allocated object has a valid size (see `Allocate`).
   HeapObject raw_obj =
-      Allocate(space, size_in_bytes, HeapObject::RequiredAlignment(*map));
+      Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
   raw_obj.set_map_after_allocation(*map);
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
@@ -596,7 +630,8 @@ Handle<HeapObject> Deserializer::ReadMetaMap() {
   const int size_in_bytes = Map::kSize;
   const int size_in_tagged = size_in_bytes / kTaggedSize;
 
-  HeapObject raw_obj = Allocate(space, size_in_bytes, kWordAligned);
+  HeapObject raw_obj =
+      Allocate(SpaceToAllocation(space), size_in_bytes, kWordAligned);
   raw_obj.set_map_after_allocation(Map::unchecked_cast(raw_obj));
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
@@ -1122,22 +1157,7 @@ Address Deserializer::ReadExternalReferenceCase() {
   return isolate()->external_reference_table()->address(reference_id);
 }
 
-namespace {
-AllocationType SpaceToType(SnapshotSpace space) {
-  switch (space) {
-    case SnapshotSpace::kCode:
-      return AllocationType::kCode;
-    case SnapshotSpace::kMap:
-      return AllocationType::kMap;
-    case SnapshotSpace::kOld:
-      return AllocationType::kOld;
-    case SnapshotSpace::kReadOnlyHeap:
-      return AllocationType::kReadOnly;
-  }
-}
-}  // namespace
-
-HeapObject Deserializer::Allocate(SnapshotSpace space, int size,
+HeapObject Deserializer::Allocate(AllocationType allocation, int size,
                                   AllocationAlignment alignment) {
 #ifdef DEBUG
   if (!previous_allocation_obj_.is_null()) {
@@ -1149,7 +1169,7 @@ HeapObject Deserializer::Allocate(SnapshotSpace space, int size,
 #endif
 
   HeapObject obj = isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(
-      size, SpaceToType(space), AllocationOrigin::kRuntime, alignment);
+      size, allocation, AllocationOrigin::kRuntime, alignment);
 
 #ifdef DEBUG
   previous_allocation_obj_ = handle(obj, isolate());

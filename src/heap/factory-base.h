@@ -263,6 +263,8 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase
 
   Handle<String> MakeOrFindTwoCharacterString(uint16_t c1, uint16_t c2);
 
+  AllocationType RefineAllocationTypeForString(AllocationType allocation);
+
  private:
   friend class WebSnapshotDeserializer;
   Impl* impl() { return static_cast<Impl*>(this); }

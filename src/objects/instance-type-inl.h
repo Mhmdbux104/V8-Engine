@@ -76,7 +76,15 @@ V8_INLINE bool IsThinString(InstanceType instance_type) {
 // TODO(v8:7786): For instance types that have a single map instance on the
 // roots, and when that map is a embedded in the binary, compare against the map
 // pointer rather than looking up the instance type.
-INSTANCE_TYPE_CHECKERS(TYPE_CHECKER)
+INSTANCE_TYPE_CHECKERS_NO_CUSTOM(TYPE_CHECKER)
+TYPE_CHECKER(ExternalString)
+
+DEF_GETTER(HeapObject, IsInternalizedString, bool) {
+  const bool result =
+      InstanceTypeChecker::IsInternalizedString(map(cage_base).instance_type());
+  DCHECK_IMPLIES(FLAG_shared_string_table && result, IsInSharedHeap());
+  return result;
+}
 
 }  // namespace internal
 }  // namespace v8

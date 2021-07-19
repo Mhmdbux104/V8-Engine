@@ -825,6 +825,8 @@ enum class AllocationType : uint8_t {
   kSharedOld,  // Regular object allocated in SHARED_OLD_SPACE or
                // SHARED_LO_SPACE
   kSharedMap,  // Map object in SHARED_MAP_SPACE
+
+  kFirstMaybeShared = kReadOnly,
 };
 
 inline size_t hash_value(AllocationType kind) {
@@ -893,6 +895,34 @@ enum class REPLMode {
 
 inline REPLMode construct_repl_mode(bool is_repl_mode) {
   return is_repl_mode ? REPLMode::kYes : REPLMode::kNo;
+}
+
+// Indicates whether an action should be performed in the shared heap, or if an
+// object is in the shared heap.
+enum class InSharedHeap { kNo, kYes };
+
+inline AllocationType AllocationTypeFromInSharedHeap(
+    InSharedHeap in_shared_heap, AllocationType local_allocation_type) {
+  if (in_shared_heap == InSharedHeap::kNo) return local_allocation_type;
+  return local_allocation_type == AllocationType::kMap
+             ? AllocationType::kSharedMap
+             : AllocationType::kSharedOld;
+}
+
+inline InSharedHeap InSharedHeapFromAllocationType(
+    AllocationType allocation_type) {
+  if (allocation_type < AllocationType::kFirstMaybeShared)
+    return InSharedHeap::kNo;
+  if (allocation_type == AllocationType::kReadOnly) {
+    // Avoid pulling in the definition of V8_SHARED_RO_HEAP_BOOL, so use the
+    // define directly.
+#ifdef V8_SHARED_RO_HEAP
+    return InSharedHeap::kYes;
+#else
+    return InSharedHeap::kNo;
+#endif
+  }
+  return InSharedHeap::kYes;
 }
 
 // Flag indicating whether code is built into the VM (one of the natives files).

@@ -196,6 +196,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   // Finds the internalized copy for string in the string table.
   // If not found, a new string is added to the table and returned.
+  // TODO(syg): Add InSharedHeap parameter to all these.
   Handle<String> InternalizeUtf8String(const base::Vector<const char>& str);
   Handle<String> InternalizeUtf8String(const char* str) {
     return InternalizeUtf8String(base::CStrVector(str));
@@ -965,6 +966,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   }
   bool CanAllocateInReadOnlySpace();
   bool EmptyStringRootIsInitialized();
+  AllocationType AllocationTypeForOldStrings();
 
   void AddToScriptList(Handle<Script> shared);
   // ------

@@ -217,9 +217,12 @@ V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
   V(ExternalString)                      \
   V(InternalizedString)
 
-#define INSTANCE_TYPE_CHECKERS(V)  \
-  INSTANCE_TYPE_CHECKERS_SINGLE(V) \
-  INSTANCE_TYPE_CHECKERS_RANGE(V)  \
+#define INSTANCE_TYPE_CHECKERS_NO_CUSTOM(V) \
+  INSTANCE_TYPE_CHECKERS_SINGLE(V)          \
+  INSTANCE_TYPE_CHECKERS_RANGE(V)
+
+#define INSTANCE_TYPE_CHECKERS(V)     \
+  INSTANCE_TYPE_CHECKERS_NO_CUSTOM(V) \
   INSTANCE_TYPE_CHECKERS_CUSTOM(V)
 
 namespace InstanceTypeChecker {

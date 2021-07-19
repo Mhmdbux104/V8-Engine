@@ -30,6 +30,8 @@ namespace internal {
 
 Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
                                    AllocationType allocation) {
+  // TODO(syg): There can't be shared cons strings yet.
+  DCHECK(!cons->IsInSharedHeap());
   DCHECK_NE(cons->second().length(), 0);
 
   // TurboFan can create cons strings with empty first parts.
@@ -40,14 +42,21 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     if (cons->second().IsConsString() && !cons->second().IsFlat()) {
       cons = handle(ConsString::cast(cons->second()), isolate);
     } else {
-      return String::Flatten(isolate, handle(cons->second(), isolate));
+      if (InSharedHeapFromAllocationType(allocation) == InSharedHeap::kNo) {
+        return String::Flatten<InSharedHeap::kNo>(
+            isolate, handle(cons->second(), isolate), allocation);
+      }
+      return String::Flatten<InSharedHeap::kYes>(
+          isolate, handle(cons->second(), isolate), allocation);
     }
   }
 
   DCHECK(AllowGarbageCollection::IsAllowed());
   int length = cons->length();
-  allocation =
-      ObjectInYoungGeneration(*cons) ? allocation : AllocationType::kOld;
+  if (allocation != AllocationType::kSharedOld) {
+    allocation =
+        ObjectInYoungGeneration(*cons) ? allocation : AllocationType::kOld;
+  }
   Handle<SeqString> result;
   if (cons->IsOneByteRepresentation()) {
     Handle<SeqOneByteString> flat =
@@ -70,6 +79,33 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
   cons->set_second(ReadOnlyRoots(isolate).empty_string());
   DCHECK(result->IsFlat());
   return result;
+}
+
+Handle<String> String::SlowCopy(Isolate* isolate, Handle<SeqString> source,
+                                AllocationType allocation) {
+  // TODO(syg): Fix locking for GetFlatContents
+  // TODO(syg): Handle already externalized strings
+  int length = source->length();
+  Handle<String> copy;
+  if (source->IsOneByteRepresentation()) {
+    copy = isolate->factory()
+               ->NewRawOneByteString(length, allocation)
+               .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    String::FlatContent content = source->GetFlatContent(no_gc);
+    CopyChars(SeqOneByteString::cast(*copy).GetChars(no_gc),
+              content.ToOneByteVector().begin(), length);
+    return copy;
+  } else {
+    copy = isolate->factory()
+               ->NewRawTwoByteString(length, allocation)
+               .ToHandleChecked();
+    DisallowGarbageCollection no_gc;
+    String::FlatContent content = source->GetFlatContent(no_gc);
+    CopyChars(SeqTwoByteString::cast(*copy).GetChars(no_gc),
+              content.ToUC16Vector().begin(), length);
+  }
+  return copy;
 }
 
 namespace {

@@ -30,6 +30,7 @@ namespace internal {
 
 class V8_NODISCARD SharedStringAccessGuardIfNeeded {
  public:
+  // TODO(syg): HERE this needs to be modified for better locking.
   // Creates no SharedMutexGuard<kShared> for the string access since it was
   // called from the main thread.
   explicit SharedStringAccessGuardIfNeeded(Isolate* isolate) {}
@@ -597,6 +598,7 @@ const Char* String::GetChars(
                                                               access_guard);
 }
 
+template <InSharedHeap in_shared_heap>
 Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
                                AllocationType allocation) {
   if (string->IsConsString()) {
@@ -604,20 +606,36 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
     if (cons->IsFlat()) {
       string = handle(cons->first(), isolate);
     } else {
-      return SlowFlatten(isolate, cons, allocation);
+      return SlowFlatten(
+          isolate, cons,
+          AllocationTypeFromInSharedHeap(in_shared_heap, allocation));
     }
   }
   if (string->IsThinString()) {
     string = handle(Handle<ThinString>::cast(string)->actual(), isolate);
     DCHECK(!string->IsConsString());
   }
+
+  if (in_shared_heap == InSharedHeap::kYes &&
+      string->InSharedHeap() != in_shared_heap) {
+    string =
+        SlowCopy(isolate, Handle<SeqString>::cast(string),
+                 AllocationTypeFromInSharedHeap(in_shared_heap, allocation));
+  }
+
+  DCHECK_IMPLIES(in_shared_heap == InSharedHeap::kYes,
+                 string->IsInSharedHeap());
   return string;
 }
 
+template <InSharedHeap in_shared_heap>
 Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
                                AllocationType allocation) {
   // We should never pass non-flat strings to String::Flatten when off-thread.
   DCHECK(string->IsFlat());
+  // TODO(syg): Is this right?
+  DCHECK_IMPLIES(in_shared_heap == InSharedHeap::kYes,
+                 string->IsInSharedHeap());
   return string;
 }
 

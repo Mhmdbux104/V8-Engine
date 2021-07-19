@@ -71,6 +71,15 @@ bool Object::IsTaggedIndex() const {
   return IsSmi() && TaggedIndex::IsValid(TaggedIndex(ptr()).value());
 }
 
+bool Object::IsInSharedHeap() const {
+  return IsHeapObject() && HeapObject::cast(*this).IsInSharedHeap();
+}
+
+InSharedHeap Object::InSharedHeap() const {
+  return IsHeapObject() ? HeapObject::cast(*this).InSharedHeap()
+                        : InSharedHeap::kNo;
+}
+
 #define IS_TYPE_FUNCTION_DEF(type_)                                        \
   bool Object::Is##type_() const {                                         \
     return IsHeapObject() && HeapObject::cast(*this).Is##type_();          \
@@ -133,6 +142,15 @@ bool Object::IsPrivateSymbol() const {
 
 bool Object::IsNoSharedNameSentinel() const {
   return *this == SharedFunctionInfo::kNoSharedNameSentinel;
+}
+
+bool HeapObject::IsInSharedHeap() const {
+  if (IsReadOnlyHeapObject(*this)) return V8_SHARED_RO_HEAP_BOOL;
+  return GetIsolateFromWritableObject(*this)->is_shared();
+}
+
+InSharedHeap HeapObject::InSharedHeap() const {
+  return IsInSharedHeap() ? InSharedHeap::kYes : InSharedHeap::kNo;
 }
 
 bool HeapObject::IsNullOrUndefined(Isolate* isolate) const {

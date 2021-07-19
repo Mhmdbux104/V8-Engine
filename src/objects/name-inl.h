@@ -61,6 +61,7 @@ DEF_GETTER(Name, IsUniqueName, bool) {
                 (kStringTag | kNotInternalizedTag);
   SLOW_DCHECK(result == HeapObject::IsUniqueName());
   DCHECK_IMPLIES(result, HasHashCode());
+  DCHECK_IMPLIES(FLAG_shared_string_table && result, IsInSharedHeap());
   return result;
 }
 

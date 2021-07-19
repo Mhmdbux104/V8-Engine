@@ -73,6 +73,10 @@ class HeapObject : public Object {
   // i::GetPtrComprCageBase(HeapObject) function which may return nullptr.
   inline ReadOnlyRoots GetReadOnlyRoots(PtrComprCageBase cage_base) const;
 
+  V8_INLINE bool IsInSharedHeap() const;
+
+  V8_INLINE enum InSharedHeap InSharedHeap() const;
+
 #define IS_TYPE_FUNCTION_DECL(Type) \
   V8_INLINE bool Is##Type() const;  \
   V8_INLINE bool Is##Type(PtrComprCageBase cage_base) const;

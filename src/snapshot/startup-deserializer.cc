@@ -88,11 +88,19 @@ void StartupDeserializer::DeserializeStringTable() {
     StringTableInsertionKey key(string);
     Handle<String> result =
         isolate()->string_table()->LookupKey(isolate(), &key);
-    USE(result);
 
-    // This is startup, so there should be no duplicate entries in the string
-    // table, and the lookup should unconditionally add the given string.
-    DCHECK_EQ(*result, *string);
+    if (!FLAG_shared_string_table || isolate()->is_shared()) {
+      // When not sharing the string table, since this is startup, there should
+      // be no duplicate entries in the string table, and the lookup should
+      // unconditionally add the given string.
+      DCHECK_EQ(*result, *string);
+      USE(result);
+    } else if (*result != *string) {
+      DCHECK(!string->IsInSharedHeap());
+      DCHECK(result->IsInSharedHeap());
+      string->MakeThin(isolate(), *result);
+      string.PatchValue(*result);
+    }
   }
 
   DCHECK_EQ(string_table_size, isolate()->string_table()->NumberOfElements());

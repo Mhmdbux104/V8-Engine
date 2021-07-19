@@ -56,6 +56,12 @@ class V8_EXPORT_PRIVATE StringTable {
   int Capacity() const;
   int NumberOfElements() const;
 
+  // Find string in the string table, using the given key. If the string is not
+  // there yet, return nullptr.
+  template <typename StringTableKey, typename IsolateT>
+  MaybeHandle<String> LookupExistingKey(IsolateT* isolate,
+                                        StringTableKey* key) const;
+
   // Find string in the string table. If it is not there yet, it is
   // added. The return value is the string found.
   Handle<String> LookupString(Isolate* isolate, Handle<String> key);

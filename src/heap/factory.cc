@@ -874,6 +874,8 @@ Handle<String> Factory::AllocateInternalizedStringImpl(T t, int chars,
   DCHECK_LE(0, chars);
   DCHECK_GE(String::kMaxLength, chars);
 
+  // Decide which heap to allocate the internalized string in.
+
   // Compute map and object size.
   int size;
   Map map;
@@ -889,7 +891,7 @@ Handle<String> Factory::AllocateInternalizedStringImpl(T t, int chars,
       AllocateRawWithImmortalMap(size,
                                  isolate()->heap()->CanAllocateInReadOnlySpace()
                                      ? AllocationType::kReadOnly
-                                     : AllocationType::kOld,
+                                     : AllocationTypeForOldStrings(),
                                  map));
   DisallowGarbageCollection no_gc;
   result.set_length(chars);
@@ -3741,6 +3743,10 @@ bool Factory::CanAllocateInReadOnlySpace() {
 
 bool Factory::EmptyStringRootIsInitialized() {
   return isolate()->roots_table()[RootIndex::kempty_string] != kNullAddress;
+}
+
+AllocationType Factory::AllocationTypeForOldStrings() {
+  return isolate()->heap()->allocation_type_for_old_strings();
 }
 
 Handle<JSFunction> Factory::NewFunctionForTesting(Handle<String> name) {

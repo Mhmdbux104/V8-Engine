@@ -192,7 +192,7 @@ class V8_EXPORT_PRIVATE Deserializer : public SerializerDeserializer {
   void PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
                             SnapshotSpace space);
 
-  HeapObject Allocate(SnapshotSpace space, int size,
+  HeapObject Allocate(AllocationType allocation, int size,
                       AllocationAlignment alignment);
 
   // Cached current isolate.
