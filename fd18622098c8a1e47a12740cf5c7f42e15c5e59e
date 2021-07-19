@@ -33,6 +33,40 @@
       "message": "heap lgtm",
       "revId": "fd18622098c8a1e47a12740cf5c7f42e15c5e59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac7008c_4f94143d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-19T15:48:15Z",
+      "side": 1,
+      "message": "Thanks for the proactive revert, sorry I missed the lack of flags protecting the various paths.",
+      "revId": "fd18622098c8a1e47a12740cf5c7f42e15c5e59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aabc1861_26d10822",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4548,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-19T15:48:15Z",
+      "side": 1,
+      "message": "Super nit: no newline here so as to group all the RAB stuff.",
+      "revId": "fd18622098c8a1e47a12740cf5c7f42e15c5e59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
