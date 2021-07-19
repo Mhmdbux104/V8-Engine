@@ -3248,7 +3248,7 @@ void JSObject::MigrateInstance(Isolate* isolate, Handle<JSObject> object) {
 
 // static
 bool JSObject::TryMigrateInstance(Isolate* isolate, Handle<JSObject> object) {
-  DisallowDeoptimization no_deoptimization(isolate);
+  // DisallowDeoptimization no_deoptimization(isolate);
   Handle<Map> original_map(object->map(), isolate);
   Handle<Map> new_map;
   if (!Map::TryUpdate(isolate, original_map).ToHandle(&new_map)) {
