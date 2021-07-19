@@ -16,6 +16,24 @@
       "message": "Should we also check if the rs1 is x1(ra) for the return?",
       "revId": "7133f783735c851961ea54616ae8d652d16233ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dee84f4b_e35c760c",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2871,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-07-19T01:12:48Z",
+      "side": 1,
+      "message": "if ((rs1_reg() !\u003d ra || imm12() !\u003d 0)) {\n\nthis \"if\" had checked it.",
+      "parentUuid": "f3af8316_044231ce",
+      "revId": "7133f783735c851961ea54616ae8d652d16233ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
