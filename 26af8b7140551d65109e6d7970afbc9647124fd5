@@ -87,6 +87,24 @@
       "parentUuid": "d0581754_078bd512",
       "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc06860_db55bb65",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1677,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-19T12:53:41Z",
+      "side": 1,
+      "message": "Most excellent...indeed, making a few changes in js-heap-broker.cc to the GetFeedback... methods was enough, thanks!",
+      "parentUuid": "cf006577_a3ddb8f6",
+      "revId": "26af8b7140551d65109e6d7970afbc9647124fd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
