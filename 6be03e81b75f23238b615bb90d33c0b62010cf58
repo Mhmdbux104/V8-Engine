@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a42c12d4_e85f0d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-19T10:28:46Z",
+      "side": 1,
+      "message": "PTAL. This is reland without any changes. The fix is landing here: https://chromium-review.googlesource.com/c/v8/v8/+/3030711",
+      "revId": "6be03e81b75f23238b615bb90d33c0b62010cf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
