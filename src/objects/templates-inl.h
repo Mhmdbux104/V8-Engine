@@ -85,10 +85,23 @@ RARE_ACCESSORS(c_function_overloads, CFunctionOverloads, FixedArray,
                GetReadOnlyRoots(cage_base).empty_fixed_array())
 #undef RARE_ACCESSORS
 
-int FunctionTemplateInfo::InstanceType() const { return instance_type(); }
+int FunctionTemplateInfo::InstanceType() const {
+  int type = instance_type();
+  DCHECK(type == kNoJSApiObjectType ||
+         (type > Internals::kFirstJSApiObjectType &&
+          type < Internals::kLastJSApiObjectType));
+  return type;
+}
 
 void FunctionTemplateInfo::SetInstanceType(int instance_type) {
-  set_instance_type(instance_type);
+  if (instance_type == 0) {
+    set_instance_type(kNoJSApiObjectType);
+  } else {
+    DCHECK_GT(instance_type, 0);
+    DCHECK_LT(Internals::kFirstJSApiObjectType + instance_type,
+              Internals::kLastJSApiObjectType);
+    set_instance_type(Internals::kFirstJSApiObjectType + instance_type);
+  }
 }
 
 bool TemplateInfo::should_cache() const {
