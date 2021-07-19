@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06235872_a1757007",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-19T21:26:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "59b6da3e2fa4ad276c6df1969d283df699d63ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d073950_bfd8221f",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-19T21:26:16Z",
+      "side": 1,
+      "message": "Is this something you will change in a later CL, then?",
+      "revId": "59b6da3e2fa4ad276c6df1969d283df699d63ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
