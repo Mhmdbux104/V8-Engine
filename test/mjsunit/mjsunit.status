@@ -1272,7 +1272,7 @@
 }],
 
 ##############################################################################
-['variant == turboprop or variant == turboprop_as_toptier', {
+['variant == turboprop or variant == turboprop_as_toptier or variant == future', {
   # Deopts differently than TurboFan.
   'compiler/native-context-specialization-hole-check': [SKIP],
   'compiler/number-comparison-truncations': [SKIP],
