@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d9bc7d_e3391429",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-19T16:55:04Z",
+      "side": 1,
+      "message": "Mythria PTAL. This adds the TP skips for \"tsan and not concurrent_marking\" bot which unconditionally passes --future.",
+      "revId": "080adb8e783f6389acecda14b48b2f72048ce841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
