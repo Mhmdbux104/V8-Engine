@@ -84,6 +84,24 @@
       "message": "What about renaming this variable as well?",
       "revId": "6be03e81b75f23238b615bb90d33c0b62010cf58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9c2691_a414157f",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-19T16:42:14Z",
+      "side": 1,
+      "message": "Thanks! missed this one. Done.",
+      "parentUuid": "23d7cb7d_ab2e8d87",
+      "revId": "6be03e81b75f23238b615bb90d33c0b62010cf58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
