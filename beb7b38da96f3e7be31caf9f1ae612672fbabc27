@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57240dc_01a97998",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-19T06:54:53Z",
+      "side": 1,
+      "message": "It would be good to mention what changed since the revert. In this case it\u0027s just that some tests got temporarily disabled.",
+      "revId": "beb7b38da96f3e7be31caf9f1ae612672fbabc27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
