@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca65ab1_0602e268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-19T14:09:53Z",
+      "side": 1,
+      "message": "Ah this doesn\u0027t actually remove kSerializedHeapObject yet. Okay!",
+      "revId": "a13cfadd5f8ae2319d962aa82ef4cf839775e209",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
