@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858e5655_15ea978a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-19T12:56:38Z",
+      "side": 1,
+      "message": "PTAL: Manos for general review and Wasm perspective, Georg for src/compiler/OWNERS.\n\nI\u0027m not _particularly_ happy with the if/else approach taken here, but it\u0027s the most straightforward solution I could think of. If we end up realizing that we need similar distinctions in other places too, we can think about a good way to generalize the infrastructure.",
+      "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
