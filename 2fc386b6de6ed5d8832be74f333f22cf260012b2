@@ -33,6 +33,24 @@
       "message": "I realize FLAG_turbo_concurrent_get_property_access_info may not be quite right.\nHow about a new flag, FLAG_turbo_simulate_bytecode, with a default value of true. If it is specified as false, then it has an implication that FLAG_turbo_concurrent_get_property_access_info be true?",
       "revId": "2fc386b6de6ed5d8832be74f333f22cf260012b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f8aa0c_28670d35",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-19T12:57:00Z",
+      "side": 1,
+      "message": "What\u0027s the flag for? I\u0027d expect we just flip this on unconditionally (when concurrent-inlining) once the CL chain has landed.",
+      "parentUuid": "a4d9b6a2_66b26eb3",
+      "revId": "2fc386b6de6ed5d8832be74f333f22cf260012b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
