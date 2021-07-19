@@ -736,7 +736,7 @@ TEST(Rewire1_deferred) {
   code.Defer();
   int j3 = code.Jump(3);
   // B3
-  code.End();
+  code.Return(0);
 
   static int forward[] = {3, 3, 3, 3};
   ApplyForwarding(&code, kBlockCount, forward);
