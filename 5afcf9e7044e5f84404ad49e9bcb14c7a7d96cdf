@@ -16,6 +16,46 @@
       "message": "PTAL: Manos for general review and Wasm perspective, Georg for src/compiler/OWNERS.\n\nI\u0027m not _particularly_ happy with the if/else approach taken here, but it\u0027s the most straightforward solution I could think of. If we end up realizing that we need similar distinctions in other places too, we can think about a good way to generalize the infrastructure.",
       "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598a02de_3480261f",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-19T13:56:54Z",
+      "side": 1,
+      "message": "nit: For consistency, this should also be wrapped in V8_ENABLE_DISASSEMBLY.",
+      "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147a0522_ccbbfc41",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-19T13:56:54Z",
+      "side": 1,
+      "message": "This should be allow_large.",
+      "range": {
+        "startLine": 258,
+        "startChar": 32,
+        "endLine": 258,
+        "endChar": 56
+      },
+      "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

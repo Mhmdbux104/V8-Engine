@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6923ee89_84151870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-19T13:56:54Z",
+      "side": 1,
+      "message": "LGTM with two comments.\nDo we have an idea about what this does to binary code size?",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
