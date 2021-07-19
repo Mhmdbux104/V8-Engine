@@ -16,6 +16,63 @@
       "message": "LGTM with two comments.\nDo we have an idea about what this does to binary code size?",
       "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "668ad9c2_c9874224",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-19T14:29:15Z",
+      "side": 1,
+      "message": "It would be nice to keep the TNode type. See next question.",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f4015c_a17b8d07",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-19T14:29:15Z",
+      "side": 1,
+      "message": "What do we store here in the Wasm case? Not a Map?",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b2be50_ecfda7b7",
+        "filename": "src/compiler/memory-lowering.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-19T14:29:15Z",
+      "side": 1,
+      "message": "Let\u0027s call this GetWasmInstanceNode / wasm_instance_node_.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
