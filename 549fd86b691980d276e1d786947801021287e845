@@ -16,6 +16,24 @@
       "message": "Note these failures on stable tester after this merge:\nhttps://ci.chromium.org/p/v8/builders/ci.br.stable/V8%20Linux%20-%20arm%20-%20sim%20-%20debug/144",
       "revId": "549fd86b691980d276e1d786947801021287e845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0524274f_59123748",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-19T08:18:44Z",
+      "side": 1,
+      "message": "Those failures are ~harmless, from a slightly overzealous DCHECK that Clemens fixed in another CL.",
+      "parentUuid": "c23da2d0_ee21b258",
+      "revId": "549fd86b691980d276e1d786947801021287e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
