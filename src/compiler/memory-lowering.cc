@@ -119,6 +119,7 @@ void MemoryLowering::EnsureAllocateOperator() {
 #if V8_ENABLE_WEBASSEMBLY
 Node* MemoryLowering::GetInstanceNode() {
   if (instance_node_.is_set()) return instance_node_.get();
+  // TODO(jkummerow): Is there a nicer way to find the instance node?
   for (Node* use : graph()->start()->uses()) {
     if (use->opcode() == IrOpcode::kParameter &&
         ParameterIndexOf(use->op()) == wasm::kWasmInstanceParameterIndex) {
