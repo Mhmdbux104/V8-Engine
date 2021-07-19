@@ -253,6 +253,22 @@ void CopySmiElementsToTypedBuffer(T* dst, uint32_t length,
 }
 
 template <typename T>
+void CopyHoleySmiElementsToTypedBuffer(i::Isolate* isolate, T* dst,
+                                       uint32_t length,
+                                       i::FixedArray elements) {
+  for (uint32_t i = 0; i < length; ++i) {
+    if (elements.is_the_hole(isolate, i)) {
+      dst[i] = 0;
+    } else {
+      double value = elements.get(static_cast<int>(i)).Number();
+      // TODO(mslekova): Avoid converting back-and-forth when possible, e.g
+      // avoid int->double->int conversions to boost performance.
+      dst[i] = i::ConvertDouble<T>(value);
+    }
+  }
+}
+
+template <typename T>
 void CopyDoubleElementsToTypedBuffer(T* dst, uint32_t length,
                                      i::FixedDoubleArray elements) {
   for (uint32_t i = 0; i < length; ++i) {
@@ -260,6 +276,22 @@ void CopyDoubleElementsToTypedBuffer(T* dst, uint32_t length,
     // TODO(mslekova): There are certain cases, e.g. double->double, in which
     // we could do a memcpy directly.
     dst[i] = i::ConvertDouble<T>(value);
+  }
+}
+
+template <typename T>
+void CopyHoleyDoubleElementsToTypedBuffer(i::Isolate* isolate, T* dst,
+                                          uint32_t length,
+                                          i::FixedDoubleArray elements) {
+  for (uint32_t i = 0; i < length; ++i) {
+    if (elements.is_the_hole(isolate, i)) {
+      dst[i] = .0;
+    } else {
+      double value = elements.get_scalar(static_cast<int>(i));
+      // TODO(mslekova): There are certain cases, e.g. double->double, in which
+      // we could do a memcpy directly.
+      dst[i] = i::ConvertDouble<T>(value);
+    }
   }
 }
 
@@ -281,15 +313,26 @@ bool CopyAndConvertArrayToCppBuffer(Local<Array> src, T* dst,
   i::JSArray obj = *reinterpret_cast<i::JSArray*>(*src);
 
   i::FixedArrayBase elements = obj.elements();
-  if (obj.HasSmiElements()) {
-    CopySmiElementsToTypedBuffer(dst, length, i::FixedArray::cast(elements));
-    return true;
-  } else if (obj.HasDoubleElements()) {
-    CopyDoubleElementsToTypedBuffer(dst, length,
-                                    i::FixedDoubleArray::cast(elements));
-    return true;
-  } else {
-    return false;
+  switch (obj.GetElementsKind()) {
+    case i::PACKED_SMI_ELEMENTS:
+      CopySmiElementsToTypedBuffer(dst, length, i::FixedArray::cast(elements));
+      return true;
+    case i::HOLEY_SMI_ELEMENTS:
+      CopyHoleySmiElementsToTypedBuffer(
+          reinterpret_cast<i::Isolate*>(src->GetIsolate()), dst, length,
+          i::FixedArray::cast(elements));
+      return true;
+    case i::PACKED_DOUBLE_ELEMENTS:
+      CopyDoubleElementsToTypedBuffer(dst, length,
+                                      i::FixedDoubleArray::cast(elements));
+      return true;
+    case i::HOLEY_DOUBLE_ELEMENTS:
+      CopyHoleyDoubleElementsToTypedBuffer(
+          reinterpret_cast<i::Isolate*>(src->GetIsolate()), dst, length,
+          i::FixedDoubleArray::cast(elements));
+      return true;
+    default:
+      return false;
   }
 }
 
