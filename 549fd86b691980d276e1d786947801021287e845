@@ -52,6 +52,24 @@
       "parentUuid": "0524274f_59123748",
       "revId": "549fd86b691980d276e1d786947801021287e845",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1075d3e5_b57b8409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-19T12:28:03Z",
+      "side": 1,
+      "message": "FYI: The other CL also got merged, first bot is green again: https://ci.chromium.org/p/v8/builders/ci.br.stable/V8%20Linux%20-%20arm%20-%20sim%20-%20debug",
+      "parentUuid": "f35323a7_b21503e9",
+      "revId": "549fd86b691980d276e1d786947801021287e845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
