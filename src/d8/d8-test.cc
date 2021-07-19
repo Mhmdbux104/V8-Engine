@@ -166,18 +166,22 @@ class FastCApiObject {
           "Invalid length of array, must be between 0 and 1024.");
       return;
     }
-    Type buffer[1024];
-    bool result =
-        CopyAndConvertArrayToCppBuffer<&type_info, Type>(seq_arg, buffer, 1024);
-    if (!result) {
-      isolate->ThrowError("Array conversion unsuccessful.");
-      return;
-    }
-    DCHECK_EQ(seq_arg->Length(), length);
 
+    i::Handle<i::JSArray> js_array = v8::Utils::OpenHandle(*seq_arg);
     Type sum = 0;
     for (uint32_t i = 0; i < length; ++i) {
-      sum += buffer[i];
+      i::LookupIterator it(reinterpret_cast<i::Isolate*>(isolate), js_array, i);
+      if (!it.IsFound()) continue;
+      i::Handle<i::Object> element_i;
+      if (i::Object::GetProperty(&it).ToHandle(&element_i)) {
+        if (element_i->IsSmi()) {
+          sum += i::Smi::ToInt(*element_i);
+        } else if (element_i->IsNumber()) {
+          sum += element_i->Number();
+        } else {
+          // Ignore this element.
+        }
+      }
     }
     args.GetReturnValue().Set(Number::New(isolate, sum));
   }
