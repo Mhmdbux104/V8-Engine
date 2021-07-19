@@ -14,10 +14,14 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/heap-write-barrier.h"
+#include "src/heap/heap.h"
+#include "src/heap/local-heap-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/interpreter/interpreter.h"
+#include "src/logging/local-logger.h"
 #include "src/logging/log.h"
 #include "src/objects/api-callbacks.h"
+#include "src/objects/backing-store.h"
 #include "src/objects/cell-inl.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/hash-table.h"
@@ -149,9 +153,10 @@ class SlotAccessorForRootSlots {
 
 // A SlotAccessor for creating a Handle, which saves a Handle allocation when
 // a Handle already exists.
+template <typename IsolateT>
 class SlotAccessorForHandle {
  public:
-  SlotAccessorForHandle(Handle<HeapObject>* handle, Isolate* isolate)
+  SlotAccessorForHandle(Handle<HeapObject>* handle, IsolateT* isolate)
       : handle_(handle), isolate_(isolate) {}
 
   MaybeObjectSlot slot() const { UNREACHABLE(); }
@@ -185,36 +190,62 @@ class SlotAccessorForHandle {
 
  private:
   Handle<HeapObject>* handle_;
-  Isolate* isolate_;
+  IsolateT* isolate_;
 };
 
+template <typename IsolateT>
 template <typename TSlot>
-int Deserializer::WriteAddress(TSlot dest, Address value) {
+int Deserializer<IsolateT>::WriteAddress(TSlot dest, Address value) {
   DCHECK(!next_reference_is_weak_);
   memcpy(dest.ToVoidPtr(), &value, kSystemPointerSize);
   STATIC_ASSERT(IsAligned(kSystemPointerSize, TSlot::kSlotDataSize));
   return (kSystemPointerSize / TSlot::kSlotDataSize);
 }
 
+template <typename IsolateT>
 template <typename TSlot>
-int Deserializer::WriteExternalPointer(TSlot dest, Address value,
-                                       ExternalPointerTag tag) {
+int Deserializer<IsolateT>::WriteExternalPointer(TSlot dest, Address value,
+                                                 ExternalPointerTag tag) {
   DCHECK(!next_reference_is_weak_);
   InitExternalPointerField(dest.address(), isolate(), value, tag);
   STATIC_ASSERT(IsAligned(kExternalPointerSize, TSlot::kSlotDataSize));
   return (kExternalPointerSize / TSlot::kSlotDataSize);
 }
 
-Deserializer::Deserializer(Isolate* isolate, base::Vector<const byte> payload,
-                           uint32_t magic_number, bool deserializing_user_code,
-                           bool can_rehash)
+namespace {
+#ifdef DEBUG
+int GetNumApiReferences(Isolate* isolate) {
+  int num_api_references = 0;
+  // The read-only deserializer is run by read-only heap set-up before the
+  // heap is fully set up. External reference table relies on a few parts of
+  // this set-up (like old-space), so it may be uninitialized at this point.
+  if (isolate->isolate_data()->external_reference_table()->is_initialized()) {
+    // Count the number of external references registered through the API.
+    if (isolate->api_external_references() != nullptr) {
+      while (isolate->api_external_references()[num_api_references] != 0) {
+        num_api_references++;
+      }
+    }
+  }
+  return num_api_references;
+}
+int GetNumApiReferences(LocalIsolate* isolate) { return 0; }
+#endif
+}  // namespace
+
+template <typename IsolateT>
+Deserializer<IsolateT>::Deserializer(IsolateT* isolate,
+                                     base::Vector<const byte> payload,
+                                     uint32_t magic_number,
+                                     bool deserializing_user_code,
+                                     bool can_rehash)
     : isolate_(isolate),
       source_(payload),
       magic_number_(magic_number),
       deserializing_user_code_(deserializing_user_code),
       can_rehash_(can_rehash) {
   DCHECK_NOT_NULL(isolate);
-  isolate_->RegisterDeserializerStarted();
+  isolate->RegisterDeserializerStarted();
 
   // We start the indices here at 1, so that we can distinguish between an
   // actual index and a nullptr (serialized as kNullRefSentinel) in a
@@ -223,30 +254,21 @@ Deserializer::Deserializer(Isolate* isolate, base::Vector<const byte> payload,
   backing_stores_.push_back({});
 
 #ifdef DEBUG
-  num_api_references_ = 0;
-  // The read-only deserializer is run by read-only heap set-up before the
-  // heap is fully set up. External reference table relies on a few parts of
-  // this set-up (like old-space), so it may be uninitialized at this point.
-  if (isolate->isolate_data()->external_reference_table()->is_initialized()) {
-    // Count the number of external references registered through the API.
-    if (isolate->api_external_references() != nullptr) {
-      while (isolate->api_external_references()[num_api_references_] != 0) {
-        num_api_references_++;
-      }
-    }
-  }
+  num_api_references_ = GetNumApiReferences(isolate);
 #endif  // DEBUG
   CHECK_EQ(magic_number_, SerializedData::kMagicNumber);
 }
 
-void Deserializer::Rehash() {
+template <typename IsolateT>
+void Deserializer<IsolateT>::Rehash() {
   DCHECK(can_rehash() || deserializing_user_code());
   for (Handle<HeapObject> item : to_rehash_) {
-    item->RehashBasedOnMap(isolate());
+    item->RehashBasedOnMap(local_isolate());
   }
 }
 
-Deserializer::~Deserializer() {
+template <typename IsolateT>
+Deserializer<IsolateT>::~Deserializer() {
 #ifdef DEBUG
   // Do not perform checks if we aborted deserialization.
   if (source_.position() == 0) return;
@@ -261,72 +283,112 @@ Deserializer::~Deserializer() {
 
 // This is called on the roots.  It is the driver of the deserialization
 // process.  It is also called on the body of each function.
-void Deserializer::VisitRootPointers(Root root, const char* description,
-                                     FullObjectSlot start, FullObjectSlot end) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::VisitRootPointers(Root root,
+                                               const char* description,
+                                               FullObjectSlot start,
+                                               FullObjectSlot end) {
   ReadData(FullMaybeObjectSlot(start), FullMaybeObjectSlot(end));
 }
 
-void Deserializer::Synchronize(VisitorSynchronization::SyncTag tag) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::Synchronize(VisitorSynchronization::SyncTag tag) {
   static const byte expected = kSynchronize;
   CHECK_EQ(expected, source_.Get());
 }
 
-void Deserializer::DeserializeDeferredObjects() {
+template <typename IsolateT>
+void Deserializer<IsolateT>::DeserializeDeferredObjects() {
   for (int code = source_.Get(); code != kSynchronize; code = source_.Get()) {
     SnapshotSpace space = NewObject::Decode(code);
     ReadObject(space);
   }
 }
 
-void Deserializer::LogNewMapEvents() {
+template <typename IsolateT>
+void Deserializer<IsolateT>::LogNewMapEvents() {
   DisallowGarbageCollection no_gc;
   for (Handle<Map> map : new_maps_) {
     DCHECK(FLAG_log_maps);
-    LOG(isolate(), MapCreate(*map));
-    LOG(isolate(), MapDetails(*map));
+    LOG(local_isolate(), MapCreate(*map));
+    LOG(local_isolate(), MapDetails(*map));
   }
 }
 
-void Deserializer::WeakenDescriptorArrays() {
+template <typename IsolateT>
+void Deserializer<IsolateT>::WeakenDescriptorArrays() {
   DisallowGarbageCollection no_gc;
   for (Handle<DescriptorArray> descriptor_array : new_descriptor_arrays_) {
     DCHECK(descriptor_array->IsStrongDescriptorArray());
-    descriptor_array->set_map(ReadOnlyRoots(isolate()).descriptor_array_map());
+    descriptor_array->set_map(
+        ReadOnlyRoots(local_isolate()).descriptor_array_map());
     WriteBarrier::Marking(*descriptor_array,
                           descriptor_array->number_of_descriptors());
   }
 }
 
-void Deserializer::LogScriptEvents(Script script) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::LogScriptEvents(Script script) {
   DisallowGarbageCollection no_gc;
-  LOG(isolate(),
+  LOG(local_isolate(),
       ScriptEvent(Logger::ScriptEventType::kDeserialize, script.id()));
-  LOG(isolate(), ScriptDetails(script));
+  LOG(local_isolate(), ScriptDetails(script));
 }
 
-StringTableInsertionKey::StringTableInsertionKey(Handle<String> string)
-    : StringTableKey(ComputeRawHashField(*string), string->length()),
+namespace {
+template <typename IsolateT>
+uint32_t ComputeRawHashField(IsolateT* isolate, String string) {
+  // Make sure raw_hash_field() is computed.
+  string.EnsureHash(SharedStringAccessGuardIfNeeded(isolate));
+  return string.raw_hash_field();
+}
+}  // namespace
+
+StringTableInsertionKey::StringTableInsertionKey(Isolate* isolate,
+                                                 Handle<String> string)
+    : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
       string_(string) {
   DCHECK(string->IsInternalizedString());
 }
 
-bool StringTableInsertionKey::IsMatch(Isolate* isolate, String string) {
+StringTableInsertionKey::StringTableInsertionKey(LocalIsolate* isolate,
+                                                 Handle<String> string)
+    : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
+      string_(string) {
+  DCHECK(string->IsInternalizedString());
+}
+
+template <typename IsolateT>
+bool StringTableInsertionKey::IsMatch(IsolateT* isolate, String string) {
   // We want to compare the content of two strings here.
-  return string_->SlowEquals(string);
+  return string_->SlowEquals(string, SharedStringAccessGuardIfNeeded(isolate));
 }
+template bool StringTableInsertionKey::IsMatch(Isolate* isolate, String string);
+template bool StringTableInsertionKey::IsMatch(LocalIsolate* isolate,
+                                               String string);
 
-Handle<String> StringTableInsertionKey::AsHandle(Isolate* isolate) {
-  return string_;
+namespace {
+void PostProcessExternalString(Handle<ExternalString> string,
+                               Isolate* isolate) {
+  uint32_t index = string->GetResourceRefForDeserialization();
+  Address address =
+      static_cast<Address>(isolate->api_external_references()[index]);
+  string->AllocateExternalPointerEntries(isolate);
+  string->set_address_as_resource(isolate, address);
+  isolate->heap()->UpdateExternalString(*string, 0,
+                                        string->ExternalPayloadSize());
+  isolate->heap()->RegisterExternalString(*string);
 }
-
-uint32_t StringTableInsertionKey::ComputeRawHashField(String string) {
-  // Make sure raw_hash_field() is computed.
-  string.EnsureHash();
-  return string.raw_hash_field();
+void PostProcessExternalString(Handle<ExternalString> string,
+                               LocalIsolate* isolate) {
+  UNREACHABLE();
 }
+}  // namespace
 
-void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
-                                        SnapshotSpace space) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
+                                                  Handle<HeapObject> obj,
+                                                  SnapshotSpace space) {
   DCHECK_EQ(*map, obj->map());
   DisallowGarbageCollection no_gc;
   InstanceType instance_type = map->instance_type();
@@ -349,15 +411,20 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
   if (deserializing_user_code()) {
     if (InstanceTypeChecker::IsInternalizedString(instance_type)) {
       // Canonicalize the internalized string. If it already exists in the
-      // string table, set it to forward to the existing one.
+      // string table, patch the deserialized string handle to point to the
+      // existing one.
+      // TODO(leszeks): This handle patching is ugly, consider adding an
+      // explicit internalized string bytecode.
       Handle<String> string = Handle<String>::cast(obj);
 
-      StringTableInsertionKey key(string);
+      StringTableInsertionKey key(local_isolate(), string);
       Handle<String> result =
-          isolate()->string_table()->LookupKey(isolate(), &key);
+          local_isolate()->string_table()->LookupKey(local_isolate(), &key);
 
       if (*result != *string) {
-        string->MakeThin(isolate(), *result);
+        // Invalidate the original string.
+        local_isolate()->heap()->CreateFillerObjectAt(
+            string->address(), string->Size(), ClearRecordedSlots::kNo);
         // Mutate the given object handle so that the backreference entry is
         // also updated.
         obj.PatchValue(*result);
@@ -406,15 +473,8 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
     call_handler_infos_.push_back(Handle<CallHandlerInfo>::cast(obj));
 #endif
   } else if (InstanceTypeChecker::IsExternalString(instance_type)) {
-    Handle<ExternalString> string = Handle<ExternalString>::cast(obj);
-    uint32_t index = string->GetResourceRefForDeserialization();
-    Address address =
-        static_cast<Address>(isolate()->api_external_references()[index]);
-    string->AllocateExternalPointerEntries(isolate());
-    string->set_address_as_resource(isolate(), address);
-    isolate()->heap()->UpdateExternalString(*string, 0,
-                                            string->ExternalPayloadSize());
-    isolate()->heap()->RegisterExternalString(*string);
+    PostProcessExternalString(Handle<ExternalString>::cast(obj),
+                              local_isolate());
   } else if (InstanceTypeChecker::IsJSDataView(instance_type)) {
     Handle<JSDataView> data_view = Handle<JSDataView>::cast(obj);
     JSArrayBuffer buffer = JSArrayBuffer::cast(data_view->buffer());
@@ -479,7 +539,8 @@ void Deserializer::PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
                                     HeapObject::RequiredAlignment(*map)));
 }
 
-HeapObjectReferenceType Deserializer::GetAndResetNextReferenceType() {
+template <typename IsolateT>
+HeapObjectReferenceType Deserializer<IsolateT>::GetAndResetNextReferenceType() {
   HeapObjectReferenceType type = next_reference_is_weak_
                                      ? HeapObjectReferenceType::WEAK
                                      : HeapObjectReferenceType::STRONG;
@@ -487,7 +548,8 @@ HeapObjectReferenceType Deserializer::GetAndResetNextReferenceType() {
   return type;
 }
 
-Handle<HeapObject> Deserializer::GetBackReferencedObject() {
+template <typename IsolateT>
+Handle<HeapObject> Deserializer<IsolateT>::GetBackReferencedObject() {
   Handle<HeapObject> obj = back_refs_[source_.GetInt()];
 
   // We don't allow ThinStrings in backreferences -- if internalization produces
@@ -499,15 +561,18 @@ Handle<HeapObject> Deserializer::GetBackReferencedObject() {
   return obj;
 }
 
-Handle<HeapObject> Deserializer::ReadObject() {
+template <typename IsolateT>
+Handle<HeapObject> Deserializer<IsolateT>::ReadObject() {
   Handle<HeapObject> ret;
-  CHECK_EQ(ReadSingleBytecodeData(source_.Get(),
-                                  SlotAccessorForHandle(&ret, isolate())),
-           1);
+  CHECK_EQ(
+      ReadSingleBytecodeData(source_.Get(), SlotAccessorForHandle<IsolateT>(
+                                                &ret, local_isolate())),
+      1);
   return ret;
 }
 
-Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
+template <typename IsolateT>
+Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   const int size_in_tagged = source_.GetInt();
   const int size_in_bytes = size_in_tagged * kTaggedSize;
 
@@ -544,7 +609,7 @@ Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
 
   // Make sure BytecodeArrays have a valid age, so that the marker doesn't
   // break when making them older.
-  if (raw_obj.IsBytecodeArray(isolate())) {
+  if (raw_obj.IsBytecodeArray(local_isolate())) {
     BytecodeArray::cast(raw_obj).set_bytecode_age(
         BytecodeArray::kFirstBytecodeAge);
   }
@@ -571,13 +636,11 @@ Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   }
 #endif
 
-  Handle<HeapObject> obj = handle(raw_obj, isolate());
+  Handle<HeapObject> obj = handle(raw_obj, local_isolate());
   back_refs_.push_back(obj);
 
   ReadData(obj, 1, size_in_tagged);
   PostProcessNewObject(map, obj, space);
-
-  DCHECK(!obj->IsThinString(isolate()));
 
 #ifdef DEBUG
   if (obj->IsCode()) {
@@ -591,7 +654,8 @@ Handle<HeapObject> Deserializer::ReadObject(SnapshotSpace space) {
   return obj;
 }
 
-Handle<HeapObject> Deserializer::ReadMetaMap() {
+template <typename IsolateT>
+Handle<HeapObject> Deserializer<IsolateT>::ReadMetaMap() {
   const SnapshotSpace space = SnapshotSpace::kReadOnlyHeap;
   const int size_in_bytes = Map::kSize;
   const int size_in_tagged = size_in_bytes / kTaggedSize;
@@ -601,7 +665,7 @@ Handle<HeapObject> Deserializer::ReadMetaMap() {
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
 
-  Handle<HeapObject> obj = handle(raw_obj, isolate());
+  Handle<HeapObject> obj = handle(raw_obj, local_isolate());
   back_refs_.push_back(obj);
 
   // Set the instance-type manually, to allow backrefs to read it.
@@ -613,12 +677,20 @@ Handle<HeapObject> Deserializer::ReadMetaMap() {
   return obj;
 }
 
-class Deserializer::RelocInfoVisitor {
+class DeserializerRelocInfoVisitor {
  public:
-  RelocInfoVisitor(Deserializer* deserializer,
-                   const std::vector<Handle<HeapObject>>* objects)
+  DeserializerRelocInfoVisitor(Deserializer<Isolate>* deserializer,
+                               const std::vector<Handle<HeapObject>>* objects)
       : deserializer_(deserializer), objects_(objects), current_object_(0) {}
-  ~RelocInfoVisitor() { DCHECK_EQ(current_object_, objects_->size()); }
+
+  DeserializerRelocInfoVisitor(Deserializer<LocalIsolate>* deserializer,
+                               const std::vector<Handle<HeapObject>>* objects) {
+    UNREACHABLE();
+  }
+
+  ~DeserializerRelocInfoVisitor() {
+    DCHECK_EQ(current_object_, objects_->size());
+  }
 
   void VisitCodeTarget(Code host, RelocInfo* rinfo);
   void VisitEmbeddedPointer(Code host, RelocInfo* rinfo);
@@ -628,37 +700,37 @@ class Deserializer::RelocInfoVisitor {
   void VisitOffHeapTarget(Code host, RelocInfo* rinfo);
 
  private:
-  Isolate* isolate() { return deserializer_->isolate(); }
+  Isolate* isolate() { return deserializer_->local_isolate(); }
   SnapshotByteSource& source() { return deserializer_->source_; }
 
-  Deserializer* deserializer_;
+  Deserializer<Isolate>* deserializer_;
   const std::vector<Handle<HeapObject>>* objects_;
   int current_object_;
 };
 
-void Deserializer::RelocInfoVisitor::VisitCodeTarget(Code host,
-                                                     RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitCodeTarget(Code host,
+                                                   RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
   rinfo->set_target_address(Code::cast(object).raw_instruction_start());
 }
 
-void Deserializer::RelocInfoVisitor::VisitEmbeddedPointer(Code host,
-                                                          RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitEmbeddedPointer(Code host,
+                                                        RelocInfo* rinfo) {
   HeapObject object = *objects_->at(current_object_++);
   // Embedded object reference must be a strong one.
   rinfo->set_target_object(isolate()->heap(), object);
 }
 
-void Deserializer::RelocInfoVisitor::VisitRuntimeEntry(Code host,
-                                                       RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitRuntimeEntry(Code host,
+                                                     RelocInfo* rinfo) {
   // We no longer serialize code that contains runtime entries.
   UNREACHABLE();
 }
 
-void Deserializer::RelocInfoVisitor::VisitExternalReference(Code host,
-                                                            RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitExternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   byte data = source().Get();
-  CHECK_EQ(data, kExternalReference);
+  CHECK_EQ(data, Deserializer<Isolate>::kExternalReference);
 
   Address address = deserializer_->ReadExternalReferenceCase();
 
@@ -671,10 +743,10 @@ void Deserializer::RelocInfoVisitor::VisitExternalReference(Code host,
   }
 }
 
-void Deserializer::RelocInfoVisitor::VisitInternalReference(Code host,
-                                                            RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitInternalReference(Code host,
+                                                          RelocInfo* rinfo) {
   byte data = source().Get();
-  CHECK_EQ(data, kInternalReference);
+  CHECK_EQ(data, Deserializer<Isolate>::kInternalReference);
 
   // Internal reference target is encoded as an offset from code entry.
   int target_offset = source().GetInt();
@@ -689,10 +761,10 @@ void Deserializer::RelocInfoVisitor::VisitInternalReference(Code host,
       rinfo->pc(), target, rinfo->rmode());
 }
 
-void Deserializer::RelocInfoVisitor::VisitOffHeapTarget(Code host,
-                                                        RelocInfo* rinfo) {
+void DeserializerRelocInfoVisitor::VisitOffHeapTarget(Code host,
+                                                      RelocInfo* rinfo) {
   byte data = source().Get();
-  CHECK_EQ(data, kOffHeapTarget);
+  CHECK_EQ(data, Deserializer<Isolate>::kOffHeapTarget);
 
   Builtin builtin = Builtins::FromInt(source().GetInt());
 
@@ -711,9 +783,10 @@ void Deserializer::RelocInfoVisitor::VisitOffHeapTarget(Code host,
   }
 }
 
+template <typename IsolateT>
 template <typename SlotAccessor>
-int Deserializer::ReadRepeatedObject(SlotAccessor slot_accessor,
-                                     int repeat_count) {
+int Deserializer<IsolateT>::ReadRepeatedObject(SlotAccessor slot_accessor,
+                                               int repeat_count) {
   CHECK_LE(2, repeat_count);
 
   Handle<HeapObject> heap_object = ReadObject();
@@ -765,8 +838,10 @@ constexpr byte VerifyBytecodeCount(byte bytecode) {
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kMap)  \
       : case SpaceEncoder<bytecode>::Encode(SnapshotSpace::kReadOnlyHeap)
 
-void Deserializer::ReadData(Handle<HeapObject> object, int start_slot_index,
-                            int end_slot_index) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::ReadData(Handle<HeapObject> object,
+                                      int start_slot_index,
+                                      int end_slot_index) {
   int current = start_slot_index;
   while (current < end_slot_index) {
     byte data = source_.Get();
@@ -776,8 +851,9 @@ void Deserializer::ReadData(Handle<HeapObject> object, int start_slot_index,
   CHECK_EQ(current, end_slot_index);
 }
 
-void Deserializer::ReadData(FullMaybeObjectSlot start,
-                            FullMaybeObjectSlot end) {
+template <typename IsolateT>
+void Deserializer<IsolateT>::ReadData(FullMaybeObjectSlot start,
+                                      FullMaybeObjectSlot end) {
   FullMaybeObjectSlot current = start;
   while (current < end) {
     byte data = source_.Get();
@@ -786,9 +862,10 @@ void Deserializer::ReadData(FullMaybeObjectSlot start,
   CHECK_EQ(current, end);
 }
 
+template <typename IsolateT>
 template <typename SlotAccessor>
-int Deserializer::ReadSingleBytecodeData(byte data,
-                                         SlotAccessor slot_accessor) {
+int Deserializer<IsolateT>::ReadSingleBytecodeData(byte data,
+                                                   SlotAccessor slot_accessor) {
   using TSlot = decltype(slot_accessor.slot());
 
   switch (data) {
@@ -812,11 +889,12 @@ int Deserializer::ReadSingleBytecodeData(byte data,
     // Reference an object in the read-only heap. This should be used when an
     // object is read-only, but is not a root.
     case kReadOnlyHeapRef: {
-      DCHECK(isolate()->heap()->deserialization_complete());
+      DCHECK(local_isolate()->heap()->deserialization_complete());
       uint32_t chunk_index = source_.GetInt();
       uint32_t chunk_offset = source_.GetInt();
 
-      ReadOnlySpace* read_only_space = isolate()->heap()->read_only_space();
+      ReadOnlySpace* read_only_space =
+          local_isolate()->heap()->read_only_space();
       ReadOnlyPage* page = read_only_space->pages()[chunk_index];
       Address address = page->OffsetToAddress(chunk_offset);
       HeapObject heap_object = HeapObject::FromAddress(address);
@@ -830,7 +908,7 @@ int Deserializer::ReadSingleBytecodeData(byte data,
       int id = source_.GetInt();
       RootIndex root_index = static_cast<RootIndex>(id);
       Handle<HeapObject> heap_object =
-          Handle<HeapObject>::cast(isolate()->root_handle(root_index));
+          Handle<HeapObject>::cast(local_isolate()->root_handle(root_index));
       hot_objects_.Add(heap_object);
       return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
     }
@@ -841,8 +919,8 @@ int Deserializer::ReadSingleBytecodeData(byte data,
       int cache_index = source_.GetInt();
       // TODO(leszeks): Could we use the address of the startup_object_cache
       // entry as a Handle backing?
-      HeapObject heap_object =
-          HeapObject::cast(isolate()->startup_object_cache()->at(cache_index));
+      HeapObject heap_object = HeapObject::cast(
+          local_isolate()->startup_object_cache()->at(cache_index));
       return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
     }
 
@@ -853,7 +931,8 @@ int Deserializer::ReadSingleBytecodeData(byte data,
       // TODO(leszeks): Could we use the address of the cached_read_only_object
       // entry as a Handle backing?
       HeapObject heap_object = HeapObject::cast(
-          isolate()->read_only_heap()->cached_read_only_object(cache_index));
+          local_isolate()->read_only_heap()->cached_read_only_object(
+              cache_index));
       return slot_accessor.Write(heap_object, GetAndResetNextReferenceType());
     }
 
@@ -989,7 +1068,7 @@ int Deserializer::ReadSingleBytecodeData(byte data,
         DisallowGarbageCollection no_gc;
 
         Code code = Code::cast(*slot_accessor.object());
-        RelocInfoVisitor visitor(this, &preserialized_objects);
+        DeserializerRelocInfoVisitor visitor(this, &preserialized_objects);
         for (RelocIterator it(code, Code::BodyDescriptor::kRelocModeMask);
              !it.done(); it.next()) {
           it.rinfo()->Visit(&visitor);
@@ -1007,7 +1086,6 @@ int Deserializer::ReadSingleBytecodeData(byte data,
     }
 
     case kOffHeapBackingStore: {
-      AlwaysAllocateScope scope(isolate()->heap());
       int byte_length = source_.GetInt();
       std::unique_ptr<BackingStore> backing_store =
           BackingStore::Allocate(isolate(), byte_length, SharedFlag::kNotShared,
@@ -1022,11 +1100,11 @@ int Deserializer::ReadSingleBytecodeData(byte data,
     case kApiReference: {
       uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
       Address address;
-      if (isolate()->api_external_references()) {
+      if (local_isolate()->api_external_references()) {
         DCHECK_WITH_MSG(reference_id < num_api_references_,
                         "too few external references provided through the API");
         address = static_cast<Address>(
-            isolate()->api_external_references()[reference_id]);
+            local_isolate()->api_external_references()[reference_id]);
       } else {
         address = reinterpret_cast<Address>(NoExternalReferencesCallback);
       }
@@ -1040,7 +1118,8 @@ int Deserializer::ReadSingleBytecodeData(byte data,
     }
 
     case kClearedWeakReference:
-      return slot_accessor.Write(HeapObjectReference::ClearedValue(isolate()));
+      return slot_accessor.Write(
+          HeapObjectReference::ClearedValue(local_isolate()));
 
     case kWeakPrefix: {
       // We shouldn't have two weak prefixes in a row.
@@ -1061,7 +1140,7 @@ int Deserializer::ReadSingleBytecodeData(byte data,
 
       RootIndex root_index = RootArrayConstant::Decode(data);
       Handle<HeapObject> heap_object =
-          Handle<HeapObject>::cast(isolate()->root_handle(root_index));
+          Handle<HeapObject>::cast(local_isolate()->root_handle(root_index));
       return slot_accessor.Write(heap_object, HeapObjectReferenceType::STRONG);
     }
 
@@ -1117,9 +1196,10 @@ int Deserializer::ReadSingleBytecodeData(byte data,
 #undef CASE_R2
 #undef CASE_R1
 
-Address Deserializer::ReadExternalReferenceCase() {
+template <typename IsolateT>
+Address Deserializer<IsolateT>::ReadExternalReferenceCase() {
   uint32_t reference_id = static_cast<uint32_t>(source_.GetInt());
-  return isolate()->external_reference_table()->address(reference_id);
+  return local_isolate()->external_reference_table()->address(reference_id);
 }
 
 namespace {
@@ -1137,8 +1217,9 @@ AllocationType SpaceToType(SnapshotSpace space) {
 }
 }  // namespace
 
-HeapObject Deserializer::Allocate(SnapshotSpace space, int size,
-                                  AllocationAlignment alignment) {
+template <typename IsolateT>
+HeapObject Deserializer<IsolateT>::Allocate(SnapshotSpace space, int size,
+                                            AllocationAlignment alignment) {
 #ifdef DEBUG
   if (!previous_allocation_obj_.is_null()) {
     // Make sure that the previous object is initialized sufficiently to
@@ -1148,16 +1229,20 @@ HeapObject Deserializer::Allocate(SnapshotSpace space, int size,
   }
 #endif
 
-  HeapObject obj = isolate()->heap()->AllocateRawWith<Heap::kRetryOrFail>(
-      size, SpaceToType(space), AllocationOrigin::kRuntime, alignment);
+  HeapObject obj =
+      HeapObject::FromAddress(local_isolate()->heap()->AllocateRawOrFail(
+          size, SpaceToType(space), AllocationOrigin::kRuntime, alignment));
 
 #ifdef DEBUG
-  previous_allocation_obj_ = handle(obj, isolate());
+  previous_allocation_obj_ = handle(obj, local_isolate());
   previous_allocation_size_ = size;
 #endif
 
   return obj;
 }
+
+template class Deserializer<Isolate>;
+template class Deserializer<LocalIsolate>;
 
 }  // namespace internal
 }  // namespace v8

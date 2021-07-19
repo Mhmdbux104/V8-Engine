@@ -48,16 +48,23 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
                                            OFFSET_OF(LocalIsolate, heap_));
   }
 
+  bool is_main_thread() { return heap()->is_main_thread(); }
+
   LocalHeap* heap() { return &heap_; }
 
   inline Address cage_base() const;
   inline ReadOnlyHeap* read_only_heap() const;
   inline Object root(RootIndex index) const;
+  inline Handle<Object> root_handle(RootIndex index) const;
 
   StringTable* string_table() const { return isolate_->string_table(); }
   base::SharedMutex* internalized_string_access() {
     return isolate_->internalized_string_access();
   }
+
+  std::vector<Object>* startup_object_cache() { UNREACHABLE(); }
+  ExternalReferenceTable* external_reference_table() const { UNREACHABLE(); }
+  const intptr_t* api_external_references() const { UNREACHABLE(); }
 
   v8::internal::LocalFactory* factory() {
     // Upcast to the privately inherited base-class using c-style casts to avoid
@@ -66,6 +73,9 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
   }
 
   bool has_pending_exception() const { return false; }
+
+  void RegisterDeserializerStarted();
+  void RegisterDeserializerFinished();
 
   template <typename T>
   Handle<T> Throw(Handle<Object> exception) {
@@ -89,6 +99,12 @@ class V8_EXPORT_PRIVATE LocalIsolate final : private HiddenLocalFactory {
 
   bool is_main_thread() const { return heap_.is_main_thread(); }
 
+  // AsIsolate is only allowed on the main-thread.
+  Isolate* AsIsolate() {
+    DCHECK(is_main_thread());
+    DCHECK_EQ(ThreadId::Current(), isolate_->thread_id());
+    return isolate_;
+  }
   LocalIsolate* AsLocalIsolate() { return this; }
 
  private:

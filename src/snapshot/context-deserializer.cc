@@ -61,7 +61,7 @@ void ContextDeserializer::SetupOffHeapArrayBufferBackingStores() {
   for (Handle<JSArrayBuffer> buffer : new_off_heap_array_buffers()) {
     uint32_t store_index = buffer->GetBackingStoreRefForDeserialization();
     auto bs = backing_store(store_index);
-    buffer->AllocateExternalPointerEntries(isolate());
+    buffer->AllocateExternalPointerEntries(local_isolate());
     // TODO(v8:11111): Support RAB / GSAB.
     CHECK(!buffer->is_resizable());
     SharedFlag shared =
@@ -74,12 +74,12 @@ void ContextDeserializer::DeserializeEmbedderFields(
     v8::DeserializeEmbedderFieldsCallback embedder_fields_deserializer) {
   if (!source()->HasMore() || source()->Get() != kEmbedderFieldsData) return;
   DisallowGarbageCollection no_gc;
-  DisallowJavascriptExecution no_js(isolate());
-  DisallowCompilation no_compile(isolate());
+  DisallowJavascriptExecution no_js(local_isolate());
+  DisallowCompilation no_compile(local_isolate());
   DCHECK_NOT_NULL(embedder_fields_deserializer.callback);
   for (int code = source()->Get(); code != kSynchronize;
        code = source()->Get()) {
-    HandleScope scope(isolate());
+    HandleScope scope(local_isolate());
     Handle<JSObject> obj = Handle<JSObject>::cast(GetBackReferencedObject());
     int index = source()->GetInt();
     int size = source()->GetInt();

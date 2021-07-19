@@ -15,23 +15,23 @@ namespace v8 {
 namespace internal {
 
 void ReadOnlyDeserializer::DeserializeIntoIsolate() {
-  HandleScope scope(isolate());
+  HandleScope scope(local_isolate());
 
-  ReadOnlyHeap* ro_heap = isolate()->read_only_heap();
+  ReadOnlyHeap* ro_heap = local_isolate()->read_only_heap();
 
   // No active threads.
-  DCHECK_NULL(isolate()->thread_manager()->FirstThreadStateInUse());
+  DCHECK_NULL(local_isolate()->thread_manager()->FirstThreadStateInUse());
   // No active handles.
-  DCHECK(isolate()->handle_scope_implementer()->blocks()->empty());
+  DCHECK(local_isolate()->handle_scope_implementer()->blocks()->empty());
   // Read-only object cache is not yet populated.
   DCHECK(!ro_heap->read_only_object_cache_is_initialized());
   // Startup object cache is not yet populated.
-  DCHECK(isolate()->startup_object_cache()->empty());
+  DCHECK(local_isolate()->startup_object_cache()->empty());
   // Builtins are not yet created.
-  DCHECK(!isolate()->builtins()->is_initialized());
+  DCHECK(!local_isolate()->builtins()->is_initialized());
 
   {
-    ReadOnlyRoots roots(isolate());
+    ReadOnlyRoots roots(local_isolate());
 
     roots.Iterate(this);
     ro_heap->read_only_space()->RepairFreeSpacesAfterDeserialization();
@@ -50,7 +50,7 @@ void ReadOnlyDeserializer::DeserializeIntoIsolate() {
   }
 
   if (FLAG_rehash_snapshot && can_rehash()) {
-    isolate()->heap()->InitializeHashSeed();
+    local_isolate()->heap()->InitializeHashSeed();
     Rehash();
   }
 }
