@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d62df05_f7cb998b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-19T14:07:11Z",
+      "side": 1,
+      "message": "cf. Chromium\u0027s DEPS file: https://chromium.googlesource.com/chromium/src/+/cb361ddf3e59d22f1414ae419b6bdc54878ef2fb/DEPS#449",
+      "revId": "e4b2135bf3944be068206c2338aeed51f965ad84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
