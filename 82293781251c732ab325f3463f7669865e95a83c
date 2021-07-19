@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c95b02_1d6d4caa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-19T12:46:50Z",
+      "side": 1,
+      "message": "PTAL. Just a small thing I noticed high up on a profile. Doesn\u0027t seem to affect the timed section of the benchmarks we currently care about, but making `ref.func` faster nevertheless seems like a good idea.\n\nWe could even consider getting rid of the old version of GetExportWrapperIndex entirely, but that would require storing the sig index in a few places where we currently don\u0027t have it, and I wasn\u0027t sure that was worth it. Happy to do a follow-up if you wish.",
+      "revId": "82293781251c732ab325f3463f7669865e95a83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
