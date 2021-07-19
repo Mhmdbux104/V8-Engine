@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fee277fd_30b747a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-19T20:03:14Z",
+      "side": 1,
+      "message": "I looked into how V8\u0027s CI and CQ builders are set up, and I found that that configuration (arm64 via the simulator on x86-64 Linux) *is* actually covered by the CQ by default via the \"v8_linux_arm64_rel_ng\" builder, even though it\u0027s not obvious from the name that that is a simulator build.  I would have assumed that build was running on ARM64 natively.  (In contrast, the Mac builder \"v8_mac_arm64_sim_rel_ng\" has \"sim\" in the name.)\n\nFor example, you can see in this build:\nhttps://ci.chromium.org/p/v8/builders/try/v8_linux_arm64_rel_ng/b8841290609763322528\nthat it uses these GN args:\n\n  target_cpu \u003d \"x64\"\n  v8_target_cpu \u003d \"arm64\"\n\n(from https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8841290609763322528/+/u/build/lookup_GN_args/gn_args)\n\nThat is configured by this file:\nhttps://chromium.googlesource.com/v8/v8/+/HEAD/infra/mb/mb_config.pyl\nwhich contains this mapping entry:\n\n  \u0027v8_linux_arm64_rel_ng\u0027: \u0027release_simulate_arm64_trybot\u0027,\n\nNot sure if you were aware of how this is set up, but this might be useful for the future?",
+      "parentUuid": "fb3d5ab7_6d6cd10c",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b65fe29_05f87c95",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 9
