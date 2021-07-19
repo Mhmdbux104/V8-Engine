@@ -16,6 +16,23 @@
       "message": "Sorry, had other stuff to do yesterday. I limited this CL to Linux now, which would give us the wanted coverage for trap handling code on arm64, and plan to add Mac and potentially also Windows later.\n\nPTAL.",
       "revId": "e1f318fc06dedc6fa2858998b83544cd42bf20fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2501a8f_f30fc566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-19T09:42:32Z",
+      "side": 1,
+      "message": "Since there are no further comments, I\u0027ll land this now. There is a non-zero chance that some combination of platform/compiler/gn args still causes issues, so I\u0027ll wait for 24 hours before landing the follow-up CL to actually use the new functionality from the arm64 simulator.\n\nMark, if you see further issues, feel free to still comment on this CL, and I can fix things in a follow-up (or reland).",
+      "revId": "e1f318fc06dedc6fa2858998b83544cd42bf20fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
