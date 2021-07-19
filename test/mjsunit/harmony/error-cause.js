@@ -19,7 +19,13 @@
 (function () {
   const err = Error('message');
   assertEquals(undefined, err.cause);
+  assertFalse(err.hasOwnProperty('cause'));
 })();
+
+// The cause property is an own property, not on Error.prototype
+(function () {
+  assertFalse('cause' in Error.prototype);
+});
 
 // Chained errors
 (function () {
