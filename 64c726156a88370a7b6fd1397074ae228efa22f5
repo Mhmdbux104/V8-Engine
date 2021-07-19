@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db880323_fed4bedc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1200319
+      },
+      "writtenOn": "2021-07-19T11:00:36Z",
+      "side": 1,
+      "message": "This CL is blocking the V8 rolls since it doesn\u0027t define all declared symbols for Mac. Most notably, the destructor:\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8841285949555484848/+/u/compile/stdout\n\n LINK ./cctest\n FAILED: cctest \n TOOL_VERSION\u003d1625493106 ../../build/toolchain/apple/linker_driver.py -Wcrl,strippath,../../build/mac_files/xcode_binaries/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/strip --deterministic ../../third_party/llvm-build/Release+Asserts/bin/clang++  -fuse-ld\u003dlld -Wl,-fatal_warnings -Wl,--color-diagnostics -stdlib\u003dlibc++ -arch arm64 -Werror -nostdlib++ -isysroot ../../build/mac_files/xcode_binaries/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX11.3.sdk -mmacosx-version-min\u003d10.11.0 -Wl,-ObjC -Wl,-rpath,@loader_path/. -Wl,-rpath,@loader_path/../../.. -Wl,-dead_strip -o \"./cctest\" -Wl,-filelist,\"./cctest.rsp\"   ./libv8_libbase.dylib ./libv8_libplatform.dylib ./libicui18n.dylib ./libicuuc.dylib ./libv8_for_testing.dylib ./libv8_debug_helper.dylib ./libc++.dylib \n ld64.lld: error: undefined symbol: v8::internal::wasm::CodeSpaceWriteScope::~CodeSpaceWriteScope()\n \u003e\u003e\u003e referenced by obj/v8/test/cctest/cctest_sources/test-icache.o\n \n \nSince I can\u0027t revert this (and I probably shouldn\u0027t since I have no idea how sheriffing V8 works properly), I\u0027ll just leave this info here and in the bug.\n\nFull compile failure:\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/mac-arm64-archive-dbg/1487/blamelist",
+      "revId": "64c726156a88370a7b6fd1397074ae228efa22f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
