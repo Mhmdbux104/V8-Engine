@@ -16,6 +16,23 @@
       "message": "I tested it multiple times and it seemed okay to me (maybe I am doing something wrong, but everything has worked).",
       "revId": "ec1f29af0ce5c08cd634c86421c4426dd4f38f65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ac9e21_9e702f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-19T09:11:24Z",
+      "side": 1,
+      "message": "Great, thanks! You can now \"Submit to CQ\".",
+      "revId": "ec1f29af0ce5c08cd634c86421c4426dd4f38f65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
