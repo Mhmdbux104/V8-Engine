@@ -281,10 +281,10 @@ bool CopyAndConvertArrayToCppBuffer(Local<Array> src, T* dst,
   i::JSArray obj = *reinterpret_cast<i::JSArray*>(*src);
 
   i::FixedArrayBase elements = obj.elements();
-  if (obj.HasSmiElements()) {
+  if (obj.GetElementsKind() == i::PACKED_SMI_ELEMENTS) {
     CopySmiElementsToTypedBuffer(dst, length, i::FixedArray::cast(elements));
     return true;
-  } else if (obj.HasDoubleElements()) {
+  } else if (obj.GetElementsKind() == i::PACKED_DOUBLE_ELEMENTS) {
     CopyDoubleElementsToTypedBuffer(dst, length,
                                     i::FixedDoubleArray::cast(elements));
     return true;
