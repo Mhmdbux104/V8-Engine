@@ -50,6 +50,24 @@
       "message": "nit: typo \u0027serializer\u0027, but is this comment really useful? :)",
       "revId": "63f135fec840745e03c76318f4400c6cfa109edc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "266c6235_d55f7a50",
+        "filename": "src/snapshot/serializer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-19T09:52:54Z",
+      "side": 1,
+      "message": "Yes, I guess I can drop it.",
+      "parentUuid": "be763b58_d6f4490b",
+      "revId": "63f135fec840745e03c76318f4400c6cfa109edc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
