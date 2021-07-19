@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e90f05e2_9465dd90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-19T14:49:01Z",
+      "side": 1,
+      "message": "This lg now and can imho go in once we have a proper decomit+zero memory API. \n\nLmk if you want to somehow land earlier and how that would work 😊",
+      "revId": "bc0e2acdae63cfab99553c2366987019d0a54229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e24d43_53d1fdb0",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-19T14:49:01Z",
+      "side": 1,
+      "message": "nit: Maybe factor out as separate CL that could go in any time.",
+      "range": {
+        "startLine": 433,
+        "startChar": 55,
+        "endLine": 435,
+        "endChar": 60
+      },
+      "revId": "bc0e2acdae63cfab99553c2366987019d0a54229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
