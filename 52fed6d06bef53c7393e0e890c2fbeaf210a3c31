@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e635013_b602392d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-07-20T08:47:10Z",
+      "side": 1,
+      "message": "I wrapped the printing and the pieces that result in increase of code size in #ifdef DEBUG, but I kept the node_id arguments in most functions and compiler internal meta data to not have the api build type dependent.\n\nWdyt?",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
