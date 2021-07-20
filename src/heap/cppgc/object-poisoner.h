@@ -29,6 +29,8 @@ class UnmarkedObjectsPoisoner : public HeapVisitor<UnmarkedObjectsPoisoner> {
   }
 };
 
+void UnpoisonCrossThreadPersistentSlots(HeapBase&);
+
 #endif  // V8_USE_ADDRESS_SANITIZER
 
 }  // namespace internal
