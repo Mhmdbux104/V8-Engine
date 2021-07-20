@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a976630_400ca72f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-20T08:43:01Z",
+      "side": 1,
+      "message": "Rather than what the change is, can you say what the problem was?",
+      "revId": "49f646def1416c10a6102bcff561fdad26834fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d67536e1_b6051679",
@@ -14,6 +31,40 @@
       "writtenOn": "2021-07-20T08:31:12Z",
       "side": 1,
       "message": "Hi Georg, PTAL at this omission I made last week when adding an early return to startsWith. Thanks!",
+      "revId": "49f646def1416c10a6102bcff561fdad26834fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "658dfd3a_0da9acb5",
+        "filename": "test/mjsunit/compiler/regress-crbug-1230260.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-20T08:43:01Z",
+      "side": 1,
+      "message": "Please use %Prepare... to avoid the bot failures.",
+      "revId": "49f646def1416c10a6102bcff561fdad26834fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8457c75_3c9834a7",
+        "filename": "test/mjsunit/compiler/regress-crbug-1230260.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-20T08:43:01Z",
+      "side": 1,
+      "message": "Nit: assertThrows(foo)",
       "revId": "49f646def1416c10a6102bcff561fdad26834fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
