@@ -6415,8 +6415,13 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
   Effect effect = n.effect();
   Control control = n.control();
 
+  receiver = effect = graph()->NewNode(simplified()->CheckString(p.feedback()),
+                                       receiver, effect, control);
+
   Node* search_string = n.ArgumentOr(0, jsgraph()->UndefinedConstant());
   Node* position = n.ArgumentOr(1, jsgraph()->ZeroConstant());
+  position = effect = graph()->NewNode(simplified()->CheckSmi(p.feedback()),
+                                       position, effect, control);
 
   HeapObjectMatcher m(search_string);
   if (m.HasResolvedValue()) {
@@ -6430,13 +6435,6 @@ Reduction JSCallReducer::ReduceStringPrototypeStartsWith(Node* node) {
           return Replace(value);
         }
         if (str.length().value() == 1) {
-          receiver = effect =
-              graph()->NewNode(simplified()->CheckString(p.feedback()),
-                               receiver, effect, control);
-
-          position = effect = graph()->NewNode(
-              simplified()->CheckSmi(p.feedback()), position, effect, control);
-
           Node* string_length =
               graph()->NewNode(simplified()->StringLength(), receiver);
           Node* unsigned_position = graph()->NewNode(
