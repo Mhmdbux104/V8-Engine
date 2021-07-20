@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123cfd5d_af10fbb7",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T14:33:37Z",
+      "side": 1,
+      "message": "This change is a drive-by optimization. All CompressedObjectSlot::load() operations compute the cage_base value on the fly from the slot address. This change hoists the cage_base computation out from the loop.",
+      "parentUuid": "4fb517be_68552769",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4723216_7925e173",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9821c944_e3653f6d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T14:33:37Z",
+      "side": 1,
+      "message": "Michael, WDYT about this idea?",
+      "parentUuid": "f4723216_7925e173",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c676eeb_cea03693",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 3
@@ -94,6 +142,30 @@
       "writtenOn": "2021-07-20T14:24:16Z",
       "side": 1,
       "message": "Here as well: What changed that we need a cage here?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 33,
+        "endLine": 1079,
+        "endChar": 52
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f083ccc1_9a0dba41",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T14:33:37Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "7c676eeb_cea03693",
       "range": {
         "startLine": 1079,
         "startChar": 33,
