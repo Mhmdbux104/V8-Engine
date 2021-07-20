@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3248ee9c_a09e8c23",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "I guess you could just always set JS_API_OBJECT_TYPE as the default not?",
+      "range": {
+        "startLine": 536,
+        "startChar": 54,
+        "endLine": 536,
+        "endChar": 66
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b039ca4_f297b465",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "I guess CanHaveInternalFields is more accurate?",
+      "range": {
+        "startLine": 3679,
+        "startChar": 8,
+        "endLine": 3679,
+        "endChar": 24
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0bdae3_7bf9d2c4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3683,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "this could be a single range check if we set kJSSpecialApiObjectType to 0x420",
+      "range": {
+        "startLine": 3680,
+        "startChar": 8,
+        "endLine": 3683,
+        "endChar": 68
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ab359a_fb56c8e4",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "This should also be a single range check with the change suggested above.\n\nIs JS_API_OBJECT_TYPE not already included in InstanceTypeChecker::IsJSApiObject?",
+      "range": {
+        "startLine": 1811,
+        "startChar": 0,
+        "endLine": 1813,
+        "endChar": 55
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce0a7ff8_ed1b83cd",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "nit: missing braces",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 37
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a6e1743_92f47e1e",
+        "filename": "src/objects/templates-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "you explicitly exclude the first and last one, is this on purpose?",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 48
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a75817b_155fbb7a",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T14:35:58Z",
+      "side": 1,
+      "message": "While we\u0027re at it, maybe add a little comment what these fields mean.\n\nAnd maybe in hindsight, receiver_range is not very descriptive, no?\nsomething something instance_type",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
