@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b3a59d_c9576905",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T09:47:39Z",
+      "side": 1,
+      "message": "Andreas, PTAL. PS2 contains the fix. gn\u0027s \"is_linux\" is not the same as V8\u0027s V8_OS_LINUX, as it does not contain chromeos. As V8 does not distinguish between them, I think it\u0027s fine to keep ChromeOS included in this CL.",
+      "revId": "e33d007286c31a247fc609574c24f7f1c7f24c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
