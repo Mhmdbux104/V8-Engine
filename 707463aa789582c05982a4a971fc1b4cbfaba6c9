@@ -16,6 +16,57 @@
       "message": "Jakob, I\u0027m reviving this old CL, could you take another look through? I changed \"main_thread_isolate\" back to \"isolate\" (and the IsolateT isolate to \"local_isolate\") to decrease the size of the diff and allow easier reverting of Deserializer back to non-templated in the future.",
       "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90824010_4407c6b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-20T11:47:10Z",
+      "side": 1,
+      "message": "Still lgtm",
+      "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73f75c5_47811497",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-20T11:47:10Z",
+      "side": 1,
+      "message": "Is this version still valid given the other one that needs a lock? Same q for other similar methods. If so, please explain in comments.",
+      "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7608b391_7e59e0e0",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-20T11:47:10Z",
+      "side": 1,
+      "message": "What are the diffs to OSerializer above? When would OTODeserializer be used?",
+      "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
