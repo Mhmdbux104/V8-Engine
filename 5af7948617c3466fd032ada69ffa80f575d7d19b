@@ -16,6 +16,24 @@
       "message": "I am curious why we need to remove those. These seem a bit unrelated to turboprop.",
       "revId": "5af7948617c3466fd032ada69ffa80f575d7d19b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3be685_55c61653",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-20T09:35:36Z",
+      "side": 0,
+      "message": "This was in the original change, it\u0027s just cleanup since these features are already enabled everywhere.",
+      "parentUuid": "9b757a4e_4893217e",
+      "revId": "5af7948617c3466fd032ada69ffa80f575d7d19b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
