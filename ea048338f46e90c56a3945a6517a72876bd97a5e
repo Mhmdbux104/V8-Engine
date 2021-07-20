@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57c7cc75_8b5e2846",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-20T15:30:20Z",
+      "side": 1,
+      "message": "Looks generally good, just a couple of comments.",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c8ed58_38b02a37",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-20T15:30:20Z",
+      "side": 1,
+      "message": "We could get rid of \"types[]\" and initialize the \"all_types\" vector already with the fixed types like this:\n\nstd::vector\u003cValueType\u003e all_types{kWasmI32, kWasmI64, ...};\n\nThen we don\u0027t have to do this copy.",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "367b4284_2d2f7b30",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-20T15:30:20Z",
+      "side": 1,
+      "message": "I suggest we remove this since this seems to always be equivalent to \"functions_.size()\".",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720036af_cc2220b5",
@@ -24,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c07d842d_aa250dc4",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-20T15:30:20Z",
+      "side": 1,
+      "message": "Thanks for pointing out the diff! LGTM.",
+      "parentUuid": "720036af_cc2220b5",
+      "range": {
+        "startLine": 1713,
+        "startChar": 23,
+        "endLine": 1713,
+        "endChar": 71
+      },
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f5633a4_fad3d26b",
@@ -37,6 +112,30 @@
       "writtenOn": "2021-07-20T14:17:19Z",
       "side": 1,
       "message": "Also edited part",
+      "range": {
+        "startLine": 1728,
+        "startChar": 24,
+        "endLine": 1729,
+        "endChar": 59
+      },
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272e02a7_e66d47cb",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-20T15:30:20Z",
+      "side": 1,
+      "message": "IIUC you still only store the function signatures in \"all_types\", and you don\u0027t need the other types for now. I suggest we revert back to calling this \"function_signatures\", and also remove the \"num_functions\" argument.",
+      "parentUuid": "6f5633a4_fad3d26b",
       "range": {
         "startLine": 1728,
         "startChar": 24,
