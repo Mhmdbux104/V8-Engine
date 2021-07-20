@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "638488bc_b94d8764",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T17:15:27Z",
+      "side": 1,
+      "message": "The VerifyHeapObjectImpl() is different in every class. I gave it a try to introduce a templated method but I think the resulting code became even worse. Let\u0027s keep it as is for now.",
+      "parentUuid": "4932dd14_cd3d352c",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c676eeb_cea03693",
@@ -230,6 +254,30 @@
       "writtenOn": "2021-07-20T08:29:48Z",
       "side": 1,
       "message": "nit: maybe a extract this into a common helper method.",
+      "range": {
+        "startLine": 763,
+        "startChar": 2,
+        "endLine": 767,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb473e58_275f8b45",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T17:15:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30115b9c_82d75cad",
       "range": {
         "startLine": 763,
         "startChar": 2,
