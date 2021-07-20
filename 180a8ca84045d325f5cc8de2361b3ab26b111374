@@ -16,6 +16,24 @@
       "message": "Did you test this with the x86-64 MSan Chrome OS build of Chromium or is this a speculative fix?",
       "revId": "180a8ca84045d325f5cc8de2361b3ab26b111374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3fb281_b9d066ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T17:23:49Z",
+      "side": 1,
+      "message": "Yes, I tested that this fixes the compile error.",
+      "parentUuid": "910bd534_85fe7dbf",
+      "revId": "180a8ca84045d325f5cc8de2361b3ab26b111374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
