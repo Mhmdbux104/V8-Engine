@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbcf553_c065dc1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T13:03:29Z",
+      "side": 1,
+      "message": "Thanks, John, but this is already fixed via https://crrev.com/c/3038526.",
+      "revId": "7de5c0a0969c14e8d607fdc0d1d73441ce556150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
