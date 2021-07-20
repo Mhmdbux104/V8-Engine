@@ -33,6 +33,24 @@
       "message": "The same issue also exists for the position argument.",
       "revId": "a72b7a09611a8f411a56252658cd29969053a1bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4672a7_9a6a1236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-20T09:49:35Z",
+      "side": 1,
+      "message": "According to the spec, we do a ToNumber on the `position` argument and I can\u0027t come up with a test case to make this one fail.",
+      "parentUuid": "f5b77c52_546c8b98",
+      "revId": "a72b7a09611a8f411a56252658cd29969053a1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
