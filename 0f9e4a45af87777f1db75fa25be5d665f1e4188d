@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08626386_6e291168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-20T17:11:21Z",
+      "side": 1,
+      "message": "Hmm, this use with MSan is new information.  This means we are enabling the trap handler on x86-64 MSan builds where it wasn\u0027t enabled before.\n\nI know ASan uses a signal handler, but does MSan too?  If so, this could easily go wrong and clash with V8\u0027s signal handler.  If this does go wrong and needs reverting again, please let\u0027s investigate this properly and test it properly before relanding again.",
+      "parentUuid": "419a8366_72ea1bda",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b65fe29_05f87c95",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 9
