@@ -33,6 +33,24 @@
       "message": "I also submitted a similar patch here https://chromium-review.googlesource.com/c/v8/v8/+/3037911. Should I keep that open?",
       "revId": "6c84d3262f83863e0b7cf87c0f7c60c084256565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d17001_4a502d3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-20T14:58:33Z",
+      "side": 1,
+      "message": "Oh I wasn\u0027t aware you had already started it. I\u0027ll abandon my CL and review that one.",
+      "parentUuid": "c9369cc0_0a056824",
+      "revId": "6c84d3262f83863e0b7cf87c0f7c60c084256565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
