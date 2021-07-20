@@ -658,6 +658,8 @@ class Map : public HeapObject {
   // is found by re-transitioning from the root of the transition tree using the
   // descriptor array of the map. Returns MaybeHandle<Map>() if no updated map
   // is found.
+  V8_EXPORT_PRIVATE static base::Optional<Map> TryUpdateRaw(
+      Isolate* isolate, Handle<Map> map) V8_WARN_UNUSED_RESULT;
   V8_EXPORT_PRIVATE static MaybeHandle<Map> TryUpdate(
       Isolate* isolate, Handle<Map> map) V8_WARN_UNUSED_RESULT;
   V8_EXPORT_PRIVATE static Map TryUpdateSlow(Isolate* isolate,

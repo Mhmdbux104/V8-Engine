@@ -1084,12 +1084,13 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
     lookup_start_object = NodeProperties::GetValueInput(node, 0);
   }
 
+  SerializationPolicy policy = (broker()->is_concurrent_inlining() &&
+                                !FLAG_turbo_concurrent_get_property_access_info)
+                                   ? SerializationPolicy::kAssumeSerialized
+                                   : SerializationPolicy::kSerializeIfNeeded;
+
   MinimorphicLoadPropertyAccessInfo access_info =
-      broker()->GetPropertyAccessInfo(
-          feedback, source,
-          broker()->is_concurrent_inlining()
-              ? SerializationPolicy::kAssumeSerialized
-              : SerializationPolicy::kSerializeIfNeeded);
+      broker()->GetPropertyAccessInfo(feedback, source, policy);
   if (access_info.IsInvalid()) return NoChange();
 
   PropertyAccessBuilder access_builder(jsgraph(), broker(), nullptr);
@@ -1164,9 +1165,10 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   // contexts' global proxy, and turn that into a direct access to the
   // corresponding global object instead.
   if (lookup_start_object_maps.size() == 1) {
-    MapRef lookup_start_object_map =
-        MakeRef(broker(), lookup_start_object_maps[0]);
-    if (lookup_start_object_map.equals(
+    base::Optional<MapRef> lookup_start_object_map =
+        TryMakeRef(broker(), lookup_start_object_maps[0]);
+    if (lookup_start_object_map.has_value() &&
+        lookup_start_object_map.value().equals(
             native_context().global_proxy_object().map())) {
       if (!native_context().GlobalIsDetached()) {
         base::Optional<PropertyCellRef> cell =
@@ -1185,10 +1187,10 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
   {
     ZoneVector<PropertyAccessInfo> access_infos_for_feedback(zone());
     for (Handle<Map> map_handle : lookup_start_object_maps) {
-      MapRef map = MakeRef(broker(), map_handle);
-      if (map.is_deprecated()) continue;
+      base::Optional<MapRef> map = TryMakeRef(broker(), map_handle);
+      if (!map.has_value() || map.value().is_deprecated()) continue;
       PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
-          map, feedback.name(), access_mode, dependencies(),
+          map.value(), feedback.name(), access_mode, dependencies(),
           broker()->is_concurrent_inlining()
               ? SerializationPolicy::kAssumeSerialized
               : SerializationPolicy::kSerializeIfNeeded);
@@ -3467,6 +3469,7 @@ bool JSNativeContextSpecialization::InferMaps(
       NodeProperties::InferMapsUnsafe(broker(), object, effect, &map_set);
   if (result == NodeProperties::kReliableMaps) {
     for (size_t i = 0; i < map_set.size(); ++i) {
+      CHECK(TryMakeRef(broker(), map_set[i]).has_value());
       maps->push_back(map_set[i]);
     }
     return true;
@@ -3478,6 +3481,7 @@ bool JSNativeContextSpecialization::InferMaps(
       if (!map.is_stable()) return false;
     }
     for (size_t i = 0; i < map_set.size(); ++i) {
+      CHECK(TryMakeRef(broker(), map_set[i]).has_value());
       maps->push_back(map_set[i]);
     }
     return true;
