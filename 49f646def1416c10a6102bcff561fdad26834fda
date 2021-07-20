@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d67536e1_b6051679",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-20T08:31:12Z",
+      "side": 1,
+      "message": "Hi Georg, PTAL at this omission I made last week when adding an early return to startsWith. Thanks!",
+      "revId": "49f646def1416c10a6102bcff561fdad26834fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
