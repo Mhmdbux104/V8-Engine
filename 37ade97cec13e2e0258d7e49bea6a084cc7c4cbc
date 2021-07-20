@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aea625_a9f07d68",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1245,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-20T13:07:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb25cd65_65094a43",
+      "range": {
+        "startLine": 1245,
+        "startChar": 28,
+        "endLine": 1245,
+        "endChar": 32
+      },
+      "revId": "37ade97cec13e2e0258d7e49bea6a084cc7c4cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d15d98f_f091deae",
