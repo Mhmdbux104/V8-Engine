@@ -1166,7 +1166,11 @@ Hints SerializerForBackgroundCompilation::Run() {
                                                        shared.object());
   }
 
-  TraverseBytecode();
+  // TODO(mvstanton): this may not be quite the right flag, but it's
+  // close enough for finding bugs.
+  if (!FLAG_turbo_concurrent_get_property_access_info) {
+    TraverseBytecode();
+  }
 
   if (return_value_hints().IsEmpty()) {
     TRACE_BROKER(broker(), "Return value hints: none");
@@ -2891,13 +2895,13 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
   DCHECK_IMPLIES(concrete_receiver.has_value(), receiver_map.has_value());
 
   {
-    Handle<Map> map;
-    if (!Map::TryUpdate(broker()->isolate(), lookup_start_object_map.object())
-             .ToHandle(&map) ||
-        map->is_abandoned_prototype_map()) {
+    base::Optional<Map> map = Map::TryUpdateRaw(
+        broker()->isolate(), lookup_start_object_map.object());
+
+    if (!map.has_value() || map->is_abandoned_prototype_map()) {
       return;
     }
-    lookup_start_object_map = MakeRef(broker(), map);
+    lookup_start_object_map = MakeRef(broker(), *map);
   }
   CHECK(!lookup_start_object_map.is_deprecated());
 
