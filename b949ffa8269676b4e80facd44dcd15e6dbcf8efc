@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "131469a7_56ec0b27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T10:34:55Z",
+      "side": 1,
+      "message": "Can you add a sentence saying why this is needed, and maybe pointing at the compile failure?\n\nAlso, please include version numbers. The new hash is version 3.18.13, the old hash was 0.0.0 (which is weird, but version numbers were only added in https://github.com/intel/ittapi/commit/d30e139f409bfcec37669d54b53e882830d12692).",
+      "revId": "b949ffa8269676b4e80facd44dcd15e6dbcf8efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4945ee4d_0adeb6fa",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-07-20T10:25:10Z",
       "side": 1,
       "message": "As discussed",
+      "revId": "b949ffa8269676b4e80facd44dcd15e6dbcf8efc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df024533_ecdd3142",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T10:34:55Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a comment.",
       "revId": "b949ffa8269676b4e80facd44dcd15e6dbcf8efc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
