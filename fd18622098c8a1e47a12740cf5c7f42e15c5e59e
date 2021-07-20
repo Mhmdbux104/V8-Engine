@@ -67,6 +67,24 @@
       "message": "Super nit: no newline here so as to group all the RAB stuff.",
       "revId": "fd18622098c8a1e47a12740cf5c7f42e15c5e59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a93ffbc_14978b58",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4548,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-20T07:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabc1861_26d10822",
+      "revId": "fd18622098c8a1e47a12740cf5c7f42e15c5e59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
