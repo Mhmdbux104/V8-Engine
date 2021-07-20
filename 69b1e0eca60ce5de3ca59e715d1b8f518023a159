@@ -16,6 +16,24 @@
       "message": "Hi Igor,\n\nGCC is throwing the following 2 compilation errors including on x64:\n```\nmemory-chunk.cc:255:79: error: duplicate explicit instantiation of \u0027v8::internal::SlotSet* v8::internal::MemoryChunk::AllocateSlotSet()\n```\nand\n```\nmemory-chunk.cc:280:56: error: duplicate explicit instantiation of \u0027void v8::internal::MemoryChunk::ReleaseSlotSet()\n```",
       "revId": "69b1e0eca60ce5de3ca59e715d1b8f518023a159",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156e671f_d1154b9b",
+        "filename": "src/heap/memory-chunk.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-07-20T19:01:55Z",
+      "side": 1,
+      "message": "Thanks for the info. The fix is on the way: https://chromium-review.googlesource.com/c/v8/v8/+/3041437\nbut it\u0027ll be landed only tomorrow.",
+      "parentUuid": "264e12ca_1a67cced",
+      "revId": "69b1e0eca60ce5de3ca59e715d1b8f518023a159",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
