@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27dbe7a0_18c37679",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-20T16:47:08Z",
+      "side": 1,
+      "message": "I just thought it would be best to not generate this vector explicitly. If liftoff_as_reference, you compute (data-\u003eget\u003cuint8_t\u003e() % (arraysize(types)+num_types)) and if it falls outside types[] range, you directly return the correct indexed type.",
+      "revId": "7185a64aec319d2352db227d1479e4c4d81dcfd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4041a842_d504ed80",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-20T16:47:08Z",
+      "side": 1,
+      "message": "nit: you need to add braces when a for-loop takes up more than one line. Same below.",
+      "revId": "7185a64aec319d2352db227d1479e4c4d81dcfd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "75eda2ae_f5f3414a",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 3

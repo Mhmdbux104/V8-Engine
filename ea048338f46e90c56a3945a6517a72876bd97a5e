@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5423bf2f_04c89a24",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-20T16:47:08Z",
+      "side": 1,
+      "message": "I think we should remove the functions_ vector instead since it does not offer anything. It just contains the indices of types in order: [0, 1, 2, ...]",
+      "parentUuid": "367b4284_2d2f7b30",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "720036af_cc2220b5",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
@@ -195,6 +213,30 @@
       "writtenOn": "2021-07-20T16:32:15Z",
       "side": 1,
       "message": "Oh, I see. I think I forgot to add struct types and array types to \"all_types\" vector. By \"all_types\" Manos advised me to add all signatures, hardcoded struct types and array types, but for now use just signatures. Because of this \"num_functions\"(maybe I should rename it) will refer to the number of signatures in \"all_types\". Please let me know if it will not work.",
+      "parentUuid": "272e02a7_e66d47cb",
+      "range": {
+        "startLine": 1728,
+        "startChar": 24,
+        "endLine": 1729,
+        "endChar": 59
+      },
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87e3328_abdc9f75",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-07-20T16:47:08Z",
+      "side": 1,
+      "message": "Actually, I think we could remove \"all_types\" instead, see above.",
       "parentUuid": "272e02a7_e66d47cb",
       "range": {
         "startLine": 1728,
