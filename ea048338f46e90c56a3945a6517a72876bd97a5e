@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c86231_3758d43e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-20T16:32:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c8ed58_38b02a37",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "367b4284_2d2f7b30",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-20T15:30:20Z",
       "side": 1,
       "message": "I suggest we remove this since this seems to always be equivalent to \"functions_.size()\".",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb44fdb0_b0f7d818",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-20T16:32:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "367b4284_2d2f7b30",
       "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -136,6 +172,30 @@
       "side": 1,
       "message": "IIUC you still only store the function signatures in \"all_types\", and you don\u0027t need the other types for now. I suggest we revert back to calling this \"function_signatures\", and also remove the \"num_functions\" argument.",
       "parentUuid": "6f5633a4_fad3d26b",
+      "range": {
+        "startLine": 1728,
+        "startChar": 24,
+        "endLine": 1729,
+        "endChar": 59
+      },
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9055d4e0_8acf48dc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-20T16:32:15Z",
+      "side": 1,
+      "message": "Oh, I see. I think I forgot to add struct types and array types to \"all_types\" vector. By \"all_types\" Manos advised me to add all signatures, hardcoded struct types and array types, but for now use just signatures. Because of this \"num_functions\"(maybe I should rename it) will refer to the number of signatures in \"all_types\". Please let me know if it will not work.",
+      "parentUuid": "272e02a7_e66d47cb",
       "range": {
         "startLine": 1728,
         "startChar": 24,

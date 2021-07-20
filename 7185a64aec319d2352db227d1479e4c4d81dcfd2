@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75eda2ae_f5f3414a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-20T16:32:15Z",
+      "side": 1,
+      "message": "Here and down below, I added struct and arraytypes to the vector",
+      "range": {
+        "startLine": 1694,
+        "startChar": 6,
+        "endLine": 1694,
+        "endChar": 25
+      },
+      "revId": "7185a64aec319d2352db227d1479e4c4d81dcfd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
