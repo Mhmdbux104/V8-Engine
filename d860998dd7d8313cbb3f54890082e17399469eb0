@@ -39,6 +39,24 @@
       "message": "ah sorry, this is still failing",
       "revId": "d860998dd7d8313cbb3f54890082e17399469eb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef5fdb6_53f85ee9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-20T11:05:06Z",
+      "side": 1,
+      "message": "Indeed, I\u0027m working on a fix (was on vacation). Will ping you when it\u0027s ready, thanks!",
+      "parentUuid": "2af97572_2c5017b4",
+      "revId": "d860998dd7d8313cbb3f54890082e17399469eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
