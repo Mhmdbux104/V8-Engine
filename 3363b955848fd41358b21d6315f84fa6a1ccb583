@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6028d3_4a04072b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-20T14:24:16Z",
+      "side": 1,
+      "message": "Looking good, only a question on the ptr compression cage.",
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb517be_68552769",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-20T14:24:16Z",
+      "side": 1,
+      "message": "Why was that not an issue so far?",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 32
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4723216_7925e173",
@@ -36,6 +76,29 @@
         "startChar": 0,
         "endLine": 245,
         "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c676eeb_cea03693",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1079,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-20T14:24:16Z",
+      "side": 1,
+      "message": "Here as well: What changed that we need a cage here?",
+      "range": {
+        "startLine": 1079,
+        "startChar": 33,
+        "endLine": 1079,
+        "endChar": 52
       },
       "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
