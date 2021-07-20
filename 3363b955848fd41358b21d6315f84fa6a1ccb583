@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69c98c78_7f0b1178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T08:29:48Z",
+      "side": 1,
+      "message": "profiler LGTM",
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4723216_7925e173",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T08:29:48Z",
+      "side": 1,
+      "message": "irrelevant nit: this could be factored out into a common verifier base class it seems.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30115b9c_82d75cad",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-20T08:29:48Z",
+      "side": 1,
+      "message": "nit: maybe a extract this into a common helper method.",
+      "range": {
+        "startLine": 763,
+        "startChar": 2,
+        "endLine": 767,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
