@@ -32,9 +32,25 @@ class V8_EXPORT_PRIVATE HeapRegistry final {
 
   static HeapBase* TryFromManagedPointer(const void* needle);
 
-  static const Storage& GetRegisteredHeapsForTesting();
+  // Does not take the registry mutex and is thus only useful for testing.
+  // Production code may iterate the currently registered heaps with
+  // `ForEachHeap`.
+  static const Storage& GetRegisteredHeapsForTesting() {
+    return GetRegisteredHeaps();
+  }
+
+  template <typename Callback>
+  static void ForEachHeap(Callback callback) {
+    v8::base::MutexGuard guard(GetMutex());
+    for (auto& heap : GetRegisteredHeaps()) {
+      callback(heap);
+    }
+  }
 
  private:
+  static v8::base::Mutex* GetMutex();
+  static const Storage& GetRegisteredHeaps();
+
   static void RegisterHeap(HeapBase&);
   static void UnregisterHeap(HeapBase&);
 };

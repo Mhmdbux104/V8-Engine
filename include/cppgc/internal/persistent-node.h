@@ -113,6 +113,15 @@ class V8_EXPORT PersistentRegion final {
 
   void ClearAllUsedNodes();
 
+  template <typename Callback>
+  void ForEachNode(Callback callback) {
+    for (auto& slots : nodes_) {
+      for (auto& node : *slots) {
+        callback(node);
+      }
+    }
+  }
+
  private:
   void EnsureNodeSlots();
 
@@ -160,6 +169,12 @@ class V8_EXPORT CrossThreadPersistentRegion final {
   size_t NodesInUse() const;
 
   void ClearAllUsedNodes();
+
+  template <typename Callback>
+  void ForEachNode(Callback callback) {
+    PersistentRegionLock::AssertLocked();
+    persistent_region_.ForEachNode(callback);
+  }
 
  private:
   PersistentRegion persistent_region_;

@@ -66,8 +66,13 @@ HeapBase* HeapRegistry::TryFromManagedPointer(const void* needle) {
 }
 
 // static
-const HeapRegistry::Storage& HeapRegistry::GetRegisteredHeapsForTesting() {
+const HeapRegistry::Storage& HeapRegistry::GetRegisteredHeaps() {
   return GetHeapRegistryStorage();
+}
+
+// static
+v8::base::Mutex* HeapRegistry::GetMutex() {
+  return g_heap_registry_mutex.Pointer();
 }
 
 }  // namespace internal

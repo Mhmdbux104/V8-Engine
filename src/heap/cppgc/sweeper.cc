@@ -597,8 +597,11 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
 // This visitor:
 // - clears free lists for all spaces;
 // - moves all Heap pages to local Sweeper's state (SpaceStates).
+// - ASAN: Poisons all unmarked object payloads.
+// - ASAN: Unpoisons Persistent (and related) handle slots.
 class PrepareForSweepVisitor final
-    : public HeapVisitor<PrepareForSweepVisitor> {
+    : protected HeapVisitor<PrepareForSweepVisitor> {
+  friend class HeapVisitor<PrepareForSweepVisitor>;
   using CompactableSpaceHandling =
       Sweeper::SweepingConfig::CompactableSpaceHandling;
 
@@ -608,6 +611,20 @@ class PrepareForSweepVisitor final
       : states_(states),
         compactable_space_handling_(compactable_space_handling) {}
 
+  void Run(RawHeap& raw_heap) {
+    Traverse(raw_heap);
+#ifdef V8_USE_ADDRESS_SANITIZER
+    // Unpoison cross-thread persistent regions. Cross-thread handles may be
+    // cleared from the heap that is owning the value, e.g. for weak handles
+    // or strong handles on heap termination. In such cases there exist a race
+    // between the sweeper that runs a finalizer and the heap that clears out
+    // handles that are in use. The race happens under the region lock which
+    // makes this safe.
+    UnpoisonCrossThreadPersistentSlots(*raw_heap.heap());
+#endif  // V8_USE_ADDRESS_SANITIZER
+  }
+
+ protected:
   bool VisitNormalPageSpace(NormalPageSpace& space) {
     if ((compactable_space_handling_ == CompactableSpaceHandling::kIgnore) &&
         space.is_compactable())
@@ -677,7 +694,7 @@ class Sweeper::SweeperImpl final {
     }
 
     PrepareForSweepVisitor(&space_states_, config.compactable_space_handling)
-        .Traverse(heap_);
+        .Run(heap_);
 
     if (config.sweeping_type == SweepingConfig::SweepingType::kAtomic) {
       Finish();

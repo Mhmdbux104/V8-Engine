@@ -16,19 +16,17 @@ namespace internal {
 PersistentRegion::~PersistentRegion() { ClearAllUsedNodes(); }
 
 void PersistentRegion::ClearAllUsedNodes() {
-  for (auto& slots : nodes_) {
-    for (auto& node : *slots) {
-      if (node.IsUsed()) {
-        static_cast<PersistentBase*>(node.owner())->ClearFromGC();
-        // Add nodes back to the free list to allow reusing for subsequent
-        // creation calls.
-        node.InitializeAsFreeNode(free_list_head_);
-        free_list_head_ = &node;
-        CPPGC_DCHECK(nodes_in_use_ > 0);
-        nodes_in_use_--;
-      }
-    }
-  }
+  ForEachNode([this](PersistentNode& node) {
+    if (!node.IsUsed()) return;
+
+    static_cast<PersistentBase*>(node.owner())->ClearFromGC();
+    // Add nodes back to the free list to allow reusing for subsequent
+    // creation calls.
+    node.InitializeAsFreeNode(free_list_head_);
+    free_list_head_ = &node;
+    CPPGC_DCHECK(nodes_in_use_ > 0);
+    nodes_in_use_--;
+  });
   CPPGC_DCHECK(0u == nodes_in_use_);
 }
 
