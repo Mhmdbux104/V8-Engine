@@ -13,6 +13,7 @@
 #include "src/debug/debug.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/objects/js-generator-inl.h"
+#include "src/objects/shared-function-info.h"
 #include "src/objects/stack-frame-info-inl.h"
 #include "src/profiler/heap-profiler.h"
 #include "src/regexp/regexp-stack.h"
@@ -52,10 +53,11 @@ Local<String> GetFunctionDebugName(Local<StackFrame> frame) {
   auto info = Utils::OpenHandle(*frame);
   if (info->IsWasm()) {
     auto isolate = info->GetIsolate();
-    auto instance = handle(info->GetWasmInstance(), isolate);
+    auto native_module =
+        info->GetWasmInstance().module_object().native_module();
     auto func_index = info->GetWasmFunctionIndex();
     return Utils::ToLocal(
-        i::GetWasmFunctionDebugName(isolate, instance, func_index));
+        i::GetWasmFunctionDebugName(isolate, native_module, func_index));
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
   return frame->GetFunctionName();
@@ -74,13 +76,16 @@ Local<String> GetFunctionDescription(Local<Function> function) {
       auto isolate = function->GetIsolate();
       auto func_index =
           function->shared().wasm_exported_function_data().function_index();
-      auto instance = i::handle(
-          function->shared().wasm_exported_function_data().instance(), isolate);
-      if (instance->module()->origin == i::wasm::kWasmOrigin) {
+      auto native_module = function->shared()
+                               .wasm_exported_function_data()
+                               .instance()
+                               .module_object()
+                               .native_module();
+      if (native_module->module()->origin == i::wasm::kWasmOrigin) {
         // For asm.js functions, we can still print the source
         // code (hopefully), so don't bother with them here.
         auto debug_name =
-            i::GetWasmFunctionDebugName(isolate, instance, func_index);
+            i::GetWasmFunctionDebugName(isolate, native_module, func_index);
         i::IncrementalStringBuilder builder(isolate);
         builder.AppendCString("function ");
         builder.AppendString(debug_name);
@@ -475,11 +480,12 @@ bool Script::GetPossibleBreakpoints(
     if (current_line_end_index > 0) {
       line_offset = GetSmiValue(line_ends, current_line_end_index - 1) + 1;
     }
+    auto function_name = i::SharedFunctionInfo::DebugName(v8_location.shared());
     locations->emplace_back(
         current_line_end_index + script->line_offset(),
         offset - line_offset +
             (current_line_end_index == 0 ? script->column_offset() : 0),
-        v8_location.type());
+        v8_location.type(), Utils::ToLocal(function_name));
   }
   return true;
 }
@@ -527,17 +533,38 @@ bool Script::SetScriptSource(Local<String> newSource, bool preview,
       script, Utils::OpenHandle(*newSource), preview, result);
 }
 
-bool Script::SetBreakpoint(Local<String> condition, Location* location,
-                           BreakpointId* id) const {
-  i::Handle<i::Script> script = Utils::OpenHandle(this);
-  i::Isolate* isolate = script->GetIsolate();
-  int offset = GetSourceOffset(*location);
-  if (!isolate->debug()->SetBreakPointForScript(
-          script, Utils::OpenHandle(*condition), &offset, id)) {
-    return false;
+Maybe<debug::BreakLocation> Script::SetBreakpoint(Local<String> condition,
+                                                  const Location& location,
+                                                  BreakpointId* id) const {
+  auto script = Utils::OpenHandle(this);
+  auto isolate = script->GetIsolate();
+  auto offset = GetSourceOffset(location);
+#if V8_ENABLE_WEBASSEMBLY
+  if (script->type() == i::Script::TYPE_WASM) {
+    uint32_t func_index;
+    if (!isolate->debug()
+             ->SetBreakpointForWasmScript(script, Utils::OpenHandle(*condition),
+                                          &offset, id)
+             .To(&func_index)) {
+      return Nothing<debug::BreakLocation>();
+    }
+    auto function_name = i::GetWasmFunctionDebugName(
+        isolate, script->wasm_native_module(), func_index);
+    return Just(debug::BreakLocation{0, offset, debug::kCommonBreakLocation,
+                                     Utils::ToLocal(function_name)});
   }
-  *location = GetSourceLocation(offset);
-  return true;
+#endif  // V8_ENABLE_WEBASSEMBLY
+  auto break_location = isolate->debug()->SetBreakpointForScript(
+      script, Utils::OpenHandle(*condition), offset, id);
+  if (!break_location.IsValid()) {
+    return Nothing<debug::BreakLocation>();
+  }
+  auto source_location = GetSourceLocation(break_location.position());
+  auto function_name =
+      i::SharedFunctionInfo::DebugName(break_location.shared());
+  return Just(debug::BreakLocation{
+      source_location.GetLineNumber(), source_location.GetColumnNumber(),
+      break_location.type(), Utils::ToLocal(function_name)});
 }
 
 bool Script::SetBreakpointOnScriptEntry(BreakpointId* id) const {

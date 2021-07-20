@@ -5,6 +5,7 @@ Setting up global instance variable
 Got wasm script: wasm://wasm/befe41aa
 {
     columnNumber : 46
+    functionName : $wasm_B
     lineNumber : 0
     scriptId : <scriptId>
 }

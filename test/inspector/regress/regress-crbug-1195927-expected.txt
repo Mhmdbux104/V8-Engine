@@ -5,6 +5,7 @@ Debugger.setBreakpoint result:
 {
     actualLocation : {
         columnNumber : 2
+        functionName : foo
         lineNumber : 2
         scriptId : <scriptId>
     }

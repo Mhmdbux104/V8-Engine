@@ -9,6 +9,7 @@ Set breakpoint
 {
     actualLocation : {
         columnNumber : 0
+        functionName : foo
         lineNumber : 3
         scriptId : <scriptId>
     }

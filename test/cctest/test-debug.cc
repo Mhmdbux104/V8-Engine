@@ -84,9 +84,10 @@ static i::Handle<i::BreakPoint> SetBreakPoint(v8::Local<v8::Function> fun,
                                               const char* condition = nullptr) {
   i::Handle<i::JSFunction> function =
       i::Handle<i::JSFunction>::cast(v8::Utils::OpenHandle(*fun));
+  i::Isolate* isolate = function->GetIsolate();
+  i::HandleScope scope(isolate);
   position += function->shared().StartPosition();
   static int break_point_index = 0;
-  i::Isolate* isolate = function->GetIsolate();
   i::Handle<i::String> condition_string =
       condition ? isolate->factory()->NewStringFromAsciiChecked(condition)
                 : isolate->factory()->empty_string();
@@ -95,8 +96,8 @@ static i::Handle<i::BreakPoint> SetBreakPoint(v8::Local<v8::Function> fun,
       isolate->factory()->NewBreakPoint(++break_point_index, condition_string);
 
   debug->SetBreakpoint(handle(function->shared(), isolate), break_point,
-                       &position);
-  return break_point;
+                       position);
+  return scope.CloseAndEscape(break_point);
 }
 
 
@@ -2899,14 +2900,18 @@ TEST(PauseInScript) {
           .ToLocalChecked();
 
   // Set breakpoint in the script.
-  i::Handle<i::Script> i_script(
-      i::Script::cast(v8::Utils::OpenHandle(*script)->shared().script()),
-      isolate);
-  i::Handle<i::String> condition = isolate->factory()->empty_string();
-  int position = 0;
-  int id;
-  isolate->debug()->SetBreakPointForScript(i_script, condition, &position, &id);
-  break_point_hit_count = 0;
+  {
+    i::HandleScope scope(isolate);
+    i::Handle<i::Script> i_script(
+        i::Script::cast(v8::Utils::OpenHandle(*script)->shared().script()),
+        isolate);
+    i::Handle<i::String> condition = isolate->factory()->empty_string();
+    int position = 0;
+    int id;
+    isolate->debug()->SetBreakpointForScript(i_script, condition, position,
+                                             &id);
+    break_point_hit_count = 0;
+  }
 
   v8::Local<v8::Value> r = script->Run(context).ToLocalChecked();
 
@@ -4767,8 +4772,9 @@ class SetBreakpointOnScriptCompiled : public v8::debug::DebugDelegate {
     v8::Local<v8::Context> context = CcTest::isolate()->GetCurrentContext();
     if (!name->Equals(context, v8_str("test")).FromJust()) return;
     CHECK(!has_compile_error);
-    v8::debug::Location loc(1, 2);
-    CHECK(script->SetBreakpoint(v8_str(""), &loc, &id_));
+    v8::debug::BreakLocation loc;
+    CHECK(script->SetBreakpoint(v8_str(""), v8::debug::Location{1, 2}, &id_)
+              .To(&loc));
     CHECK_EQ(loc.GetLineNumber(), 1);
     CHECK_EQ(loc.GetColumnNumber(), 10);
   }

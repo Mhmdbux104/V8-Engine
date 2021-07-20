@@ -4,6 +4,7 @@ Checks if we correctly handle exceptions thrown on setBreakpointByUrl if script 
 [
     [0] : {
         columnNumber : 22
+        functionName : testFunc
         lineNumber : 0
         scriptId : <scriptId>
     }

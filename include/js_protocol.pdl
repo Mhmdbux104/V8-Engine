@@ -157,6 +157,8 @@ domain Debugger
         debuggerStatement
         call
         return
+      # Function name.
+      experimental optional string functionName
 
   # Continues execution until specific location is reached.
   command continueToLocation
@@ -341,7 +343,7 @@ domain Debugger
       # Id of the created breakpoint for further reference.
       BreakpointId breakpointId
       # Location this breakpoint resolved into.
-      Location actualLocation
+      BreakLocation actualLocation
 
   # Sets instrumentation breakpoint.
   command setInstrumentationBreakpoint
@@ -378,7 +380,7 @@ domain Debugger
       # Id of the created breakpoint for further reference.
       BreakpointId breakpointId
       # List of the locations this breakpoint resolved into upon addition.
-      array of Location locations
+      array of BreakLocation locations
 
   # Sets JavaScript breakpoint before each call to the given function.
   # If another function was created from the same source as a given one,
@@ -482,7 +484,7 @@ domain Debugger
       # Breakpoint unique identifier.
       BreakpointId breakpointId
       # Actual breakpoint location.
-      Location location
+      BreakLocation location
 
   # Fired when the virtual machine stopped on breakpoint or exception or any other stop criteria.
   event paused

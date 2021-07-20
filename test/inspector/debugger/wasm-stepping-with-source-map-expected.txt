@@ -8,6 +8,7 @@ Source retrieved without error: true
 Setting breakpoint on offset 54 (on the setlocal before the call), url wasm://wasm/9b4bf87e
 {
     columnNumber : 54
+    functionName : $wasm_B
     lineNumber : 0
     scriptId : <scriptId>
 }

@@ -197,7 +197,6 @@ class ActualScript : public V8DebuggerScript {
       const v8::debug::Location& start, const v8::debug::Location& end,
       bool restrictToFunction,
       std::vector<v8::debug::BreakLocation>* locations) override {
-    v8::HandleScope scope(m_isolate);
     v8::Local<v8::debug::Script> script = m_script.Get(m_isolate);
     std::vector<v8::debug::BreakLocation> allLocations;
     if (!script->GetPossibleBreakpoints(start, end, restrictToFunction,
@@ -248,9 +247,9 @@ class ActualScript : public V8DebuggerScript {
     return m_script.Get(m_isolate)->GetSourceLocation(offset);
   }
 
-  bool setBreakpoint(const String16& condition, v8::debug::Location* location,
-                     int* id) const override {
-    v8::HandleScope scope(m_isolate);
+  v8::Maybe<v8::debug::BreakLocation> setBreakpoint(
+      const String16& condition, const v8::debug::Location& location,
+      int* id) const override {
     return script()->SetBreakpoint(toV8String(m_isolate, condition), location,
                                    id);
   }

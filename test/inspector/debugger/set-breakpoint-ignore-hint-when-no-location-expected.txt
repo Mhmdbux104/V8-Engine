@@ -4,6 +4,7 @@ Tests breakpoint when two scripts have the same url.
     locations : [
         [0] : {
             columnNumber : 2
+            functionName : boo
             lineNumber : 2
             scriptId : <scriptId>
         }

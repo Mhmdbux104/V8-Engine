@@ -4,6 +4,7 @@ Tests breakpoint at last line.
     locations : [
         [0] : {
             columnNumber : 0
+            functionName : 
             lineNumber : 4
             scriptId : <scriptId>
         }
@@ -14,6 +15,7 @@ Tests breakpoint at last line.
     locations : [
         [0] : {
             columnNumber : 0
+            functionName : 
             lineNumber : 4
             scriptId : <scriptId>
         }

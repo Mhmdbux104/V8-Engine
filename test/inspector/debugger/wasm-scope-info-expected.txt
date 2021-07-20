@@ -7,6 +7,7 @@ Got wasm script!
 Setting breakpoint on line 2 (first instruction) of third function
 {
     columnNumber : 169
+    functionName : $C (interpreted)
     lineNumber : 0
     scriptId : <scriptId>
 }

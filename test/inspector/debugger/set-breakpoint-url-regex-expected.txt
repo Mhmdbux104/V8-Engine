@@ -4,6 +4,7 @@ Running test: testSetBreakpointByUrlRegex
 [
     [0] : {
         columnNumber : 2
+        functionName : test
         lineNumber : 2
         scriptId : <scriptId>
     }
@@ -15,6 +16,7 @@ Running test: testSetBreakpointByUrlWithConditions
 [
     [0] : {
         columnNumber : 2
+        functionName : test
         lineNumber : 2
         scriptId : <scriptId>
     }
@@ -23,6 +25,7 @@ Successfully completed eval of: 'test()'
 [
     [0] : {
         columnNumber : 2
+        functionName : test
         lineNumber : 2
         scriptId : <scriptId>
     }

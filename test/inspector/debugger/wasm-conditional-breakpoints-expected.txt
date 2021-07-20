@@ -10,6 +10,7 @@ Setting breakpoint at offset 34, condition "false"
     result : {
         actualLocation : {
             columnNumber : 34
+            functionName : $fib
             lineNumber : 0
             scriptId : <scriptId>
         }
@@ -22,6 +23,7 @@ Setting breakpoint at offset 41, condition "true"
     result : {
         actualLocation : {
             columnNumber : 41
+            functionName : $fib
             lineNumber : 0
             scriptId : <scriptId>
         }
@@ -34,6 +36,7 @@ Setting breakpoint at offset 46, condition "$var0.value==3"
     result : {
         actualLocation : {
             columnNumber : 46
+            functionName : $fib
             lineNumber : 0
             scriptId : <scriptId>
         }

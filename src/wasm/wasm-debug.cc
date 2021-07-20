@@ -900,24 +900,27 @@ int FindNextBreakablePosition(wasm::NativeModule* native_module, int func_index,
 }  // namespace
 
 // static
-bool WasmScript::SetBreakPoint(Handle<Script> script, int* position,
-                               Handle<BreakPoint> break_point) {
+Maybe<uint32_t> WasmScript::SetBreakPoint(Handle<Script> script, int* position,
+                                          Handle<BreakPoint> break_point) {
   DCHECK_NE(kOnEntryBreakpointPosition, *position);
 
   // Find the function for this breakpoint.
   const wasm::WasmModule* module = script->wasm_native_module()->module();
   int func_index = GetContainingWasmFunction(module, *position);
-  if (func_index < 0) return false;
+  if (func_index < 0) return Nothing<uint32_t>();
   const wasm::WasmFunction& func = module->functions[func_index];
   int offset_in_func = *position - func.code.offset();
 
   int breakable_offset = FindNextBreakablePosition(script->wasm_native_module(),
                                                    func_index, offset_in_func);
-  if (breakable_offset == 0) return false;
+  if (breakable_offset == 0) return Nothing<uint32_t>();
   *position = func.code.offset() + breakable_offset;
 
-  return WasmScript::SetBreakPointForFunction(script, func_index,
-                                              breakable_offset, break_point);
+  if (!WasmScript::SetBreakPointForFunction(script, func_index,
+                                            breakable_offset, break_point)) {
+    return Nothing<uint32_t>();
+  }
+  return Just<uint32_t>(func_index);
 }
 
 // static
@@ -1197,7 +1200,9 @@ bool WasmScript::GetPossibleBreakpoints(
       }
       if (total_offset < start_offset) continue;
       if (!wasm::WasmOpcodes::IsBreakable(iterator.current())) continue;
-      locations->emplace_back(0, total_offset, debug::kCommonBreakLocation);
+      // TODO(bmeurer): This highlights a layering violation!
+      locations->emplace_back(0, total_offset, debug::kCommonBreakLocation,
+                              Local<v8::String>());
     }
   }
   return true;

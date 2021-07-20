@@ -351,10 +351,12 @@ Response V8Debugger::continueToLocation(
   DCHECK(isPaused());
   DCHECK(targetContextGroupId);
   m_targetContextGroupId = targetContextGroupId;
-  v8::debug::Location v8Location(location->getLineNumber(),
-                                 location->getColumnNumber(0));
-  if (script->setBreakpoint(String16(), &v8Location,
-                            &m_continueToLocationBreakpointId)) {
+  if (script
+          ->setBreakpoint(String16(),
+                          v8::debug::Location{location->getLineNumber(),
+                                              location->getColumnNumber(0)},
+                          &m_continueToLocationBreakpointId)
+          .IsJust()) {
     m_continueToLocationTargetCallFrames = targetCallFrames;
     if (m_continueToLocationTargetCallFrames !=
         protocol::Debugger::ContinueToLocation::TargetCallFramesEnum::Any) {

@@ -54,12 +54,12 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
       Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
       Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
       String16*,
-      std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations)
-      override;
-  Response setBreakpoint(
-      std::unique_ptr<protocol::Debugger::Location>,
-      Maybe<String16> optionalCondition, String16*,
-      std::unique_ptr<protocol::Debugger::Location>* actualLocation) override;
+      std::unique_ptr<protocol::Array<protocol::Debugger::BreakLocation>>*
+          locations) override;
+  Response setBreakpoint(std::unique_ptr<protocol::Debugger::Location>,
+                         Maybe<String16> optionalCondition, String16*,
+                         std::unique_ptr<protocol::Debugger::BreakLocation>*
+                             actualLocation) override;
   Response setBreakpointOnFunctionCall(const String16& functionObjectId,
                                        Maybe<String16> optionalCondition,
                                        String16* outBreakpointId) override;
@@ -182,7 +182,7 @@ class V8DebuggerAgentImpl : public protocol::Debugger::Backend {
 
   void setPauseOnExceptionsImpl(int);
 
-  std::unique_ptr<protocol::Debugger::Location> setBreakpointImpl(
+  std::unique_ptr<protocol::Debugger::BreakLocation> setBreakpointImpl(
       const String16& breakpointId, const String16& scriptId,
       const String16& condition, int lineNumber, int columnNumber);
   void setBreakpointImpl(const String16& breakpointId,

@@ -85,13 +85,20 @@ enum class TypeProfileMode {
 
 class V8_EXPORT_PRIVATE BreakLocation : public Location {
  public:
-  BreakLocation(int line_number, int column_number, BreakLocationType type)
-      : Location(line_number, column_number), type_(type) {}
+  BreakLocation() : type_(kCommonBreakLocation) {}
+
+  BreakLocation(int line_number, int column_number, BreakLocationType type,
+                Local<String> function_name)
+      : Location(line_number, column_number),
+        type_(type),
+        function_name_(function_name) {}
 
   BreakLocationType type() const { return type_; }
+  Local<String> GetFunctionName() const { return function_name_; }
 
  private:
   BreakLocationType type_;
+  Local<String> function_name_;
 };
 
 class ConsoleCallArguments : private v8::FunctionCallbackInfo<v8::Value> {

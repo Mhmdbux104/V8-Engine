@@ -110,10 +110,19 @@ Debug::Debug(Isolate* isolate)
 
 Debug::~Debug() { DCHECK_NULL(debug_delegate_); }
 
+BreakLocation::BreakLocation() : type_(NOT_DEBUG_BREAK), position_(-1) {}
+
+BreakLocation::BreakLocation(Handle<SharedFunctionInfo> shared)
+    : shared_(shared),
+      type_(DEBUG_BREAK_AT_ENTRY),
+      position_(Debug::kBreakAtEntryPosition) {}
+
+// static
 BreakLocation BreakLocation::FromFrame(Handle<DebugInfo> debug_info,
                                        JavaScriptFrame* frame) {
   if (debug_info->CanBreakAtEntry()) {
-    return BreakLocation(Debug::kBreakAtEntryPosition, DEBUG_BREAK_AT_ENTRY);
+    return BreakLocation(
+        handle(debug_info->shared(), debug_info->GetIsolate()));
   }
   auto summary = FrameSummary::GetTop(frame).AsJavaScript();
   int offset = summary.code_offset();
@@ -123,6 +132,21 @@ BreakLocation BreakLocation::FromFrame(Handle<DebugInfo> debug_info,
   return it.GetBreakLocation();
 }
 
+// static
+BreakLocation BreakLocation::FromSourcePosition(Handle<DebugInfo> debug_info,
+                                                int source_position) {
+  if (debug_info->CanBreakAtEntry()) {
+    DCHECK_EQ(Debug::kBreakAtEntryPosition, source_position);
+    return BreakLocation(
+        handle(debug_info->shared(), debug_info->GetIsolate()));
+  }
+  DCHECK(debug_info->HasInstrumentedBytecodeArray());
+  BreakIterator it(debug_info);
+  it.SkipToPosition(source_position);
+  return it.GetBreakLocation();
+}
+
+// static
 void BreakLocation::AllAtCurrentStatement(
     Handle<DebugInfo> debug_info, JavaScriptFrame* frame,
     std::vector<BreakLocation>* result_out) {
@@ -306,8 +330,9 @@ void BreakIterator::ClearDebugBreak() {
 }
 
 BreakLocation BreakIterator::GetBreakLocation() {
-  Handle<AbstractCode> code(
-      AbstractCode::cast(debug_info_->DebugBytecodeArray()), isolate());
+  auto shared = handle(debug_info_->shared(), isolate());
+  auto code =
+      handle(AbstractCode::cast(debug_info_->DebugBytecodeArray()), isolate());
   DebugBreakType type = GetDebugBreakType();
   int generator_object_reg_index = -1;
   int generator_suspend_id = -1;
@@ -330,7 +355,7 @@ BreakLocation BreakIterator::GetBreakLocation() {
     // we are paused on the implicit initial yield later.
     generator_suspend_id = iterator.GetUnsignedImmediateOperand(3);
   }
-  return BreakLocation(code, type, code_offset(), position_,
+  return BreakLocation(shared, code, type, code_offset(), position_,
                        generator_object_reg_index, generator_suspend_id);
 }
 
@@ -625,23 +650,24 @@ bool Debug::CheckBreakPoint(Handle<BreakPoint> break_point,
   return result->BooleanValue(isolate_);
 }
 
-bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
-                          Handle<BreakPoint> break_point,
-                          int* source_position) {
+BreakLocation Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
+                                   Handle<BreakPoint> break_point,
+                                   int source_position) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
-  HandleScope scope(isolate_);
 
   // Make sure the function is compiled and has set up the debug info.
-  if (!EnsureBreakInfo(shared)) return false;
+  if (!EnsureBreakInfo(shared)) return BreakLocation::Invalid();
   PrepareFunctionForDebugExecution(shared);
 
   Handle<DebugInfo> debug_info(shared->GetDebugInfo(), isolate_);
   // Source positions starts with zero.
-  DCHECK_LE(0, *source_position);
+  DCHECK_LE(0, source_position);
 
   // Find the break point and change it.
-  *source_position = FindBreakablePosition(debug_info, *source_position);
-  DebugInfo::SetBreakPoint(isolate_, debug_info, *source_position, break_point);
+  auto location =
+      BreakLocation::FromSourcePosition(debug_info, source_position);
+  DebugInfo::SetBreakPoint(isolate_, debug_info, location.position(),
+                           break_point);
   // At least one active break point now.
   DCHECK_LT(0, debug_info->GetBreakPointCount(isolate_));
 
@@ -649,55 +675,35 @@ bool Debug::SetBreakpoint(Handle<SharedFunctionInfo> shared,
   ApplyBreakPoints(debug_info);
 
   feature_tracker()->Track(DebugFeatureTracker::kBreakPoint);
-  return true;
+  return location;
 }
 
-bool Debug::SetBreakPointForScript(Handle<Script> script,
-                                   Handle<String> condition,
-                                   int* source_position, int* id) {
+BreakLocation Debug::SetBreakpointForScript(Handle<Script> script,
+                                            Handle<String> condition,
+                                            int source_position, int* id) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
+  DCHECK_NE(Script::TYPE_WASM, script->type());
   *id = ++thread_local_.last_breakpoint_id_;
   Handle<BreakPoint> break_point =
       isolate_->factory()->NewBreakPoint(*id, condition);
-#if V8_ENABLE_WEBASSEMBLY
-  if (script->type() == Script::TYPE_WASM) {
-    RecordWasmScriptWithBreakpoints(script);
-    return WasmScript::SetBreakPoint(script, source_position, break_point);
-  }
-#endif  //  V8_ENABLE_WEBASSEMBLY
-
-  HandleScope scope(isolate_);
 
   // Obtain shared function info for the innermost function containing this
   // position.
   Handle<Object> result =
-      FindInnermostContainingFunctionInfo(script, *source_position);
-  if (result->IsUndefined(isolate_)) return false;
+      FindInnermostContainingFunctionInfo(script, source_position);
+  if (result->IsUndefined(isolate_)) return BreakLocation::Invalid();
 
   auto shared = Handle<SharedFunctionInfo>::cast(result);
-  if (!EnsureBreakInfo(shared)) return false;
+  if (!EnsureBreakInfo(shared)) return BreakLocation::Invalid();
   PrepareFunctionForDebugExecution(shared);
 
   // Find the nested shared function info that is closest to the position within
   // the containing function.
-  shared = FindClosestSharedFunctionInfoFromPosition(*source_position, script,
+  shared = FindClosestSharedFunctionInfoFromPosition(source_position, script,
                                                      shared);
 
   // Set the breakpoint in the function.
   return SetBreakpoint(shared, break_point, source_position);
-}
-
-int Debug::FindBreakablePosition(Handle<DebugInfo> debug_info,
-                                 int source_position) {
-  RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
-  if (debug_info->CanBreakAtEntry()) {
-    return kBreakAtEntryPosition;
-  } else {
-    DCHECK(debug_info->HasInstrumentedBytecodeArray());
-    BreakIterator it(debug_info);
-    it.SkipToPosition(source_position);
-    return it.position();
-  }
 }
 
 void Debug::ApplyBreakPoints(Handle<DebugInfo> debug_info) {
@@ -794,7 +800,7 @@ bool Debug::SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
         script, func_index, breakpoint);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
-  return SetBreakpoint(shared, breakpoint, &source_position);
+  return SetBreakpoint(shared, breakpoint, source_position).IsValid();
 }
 
 void Debug::RemoveBreakpoint(int id) {
@@ -805,14 +811,29 @@ void Debug::RemoveBreakpoint(int id) {
 }
 
 #if V8_ENABLE_WEBASSEMBLY
+Maybe<uint32_t> Debug::SetBreakpointForWasmScript(Handle<Script> script,
+                                                  Handle<String> condition,
+                                                  int* offset, int* id) {
+  RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
+  if (script->type() == Script::TYPE_WASM) {
+    *id = ++thread_local_.last_breakpoint_id_;
+    Handle<BreakPoint> break_point =
+        isolate_->factory()->NewBreakPoint(*id, condition);
+    RecordWasmScriptWithBreakpoints(script);
+    return WasmScript::SetBreakPoint(script, offset, break_point);
+  }
+  return Nothing<uint32_t>();
+}
+
 void Debug::SetOnEntryBreakpointForWasmScript(Handle<Script> script, int* id) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
-  DCHECK_EQ(Script::TYPE_WASM, script->type());
-  *id = ++thread_local_.last_breakpoint_id_;
-  Handle<BreakPoint> break_point = isolate_->factory()->NewBreakPoint(
-      *id, isolate_->factory()->empty_string());
-  RecordWasmScriptWithBreakpoints(script);
-  WasmScript::SetBreakPointOnEntry(script, break_point);
+  if (script->type() == Script::TYPE_WASM) {
+    *id = ++thread_local_.last_breakpoint_id_;
+    Handle<BreakPoint> break_point = isolate_->factory()->NewBreakPoint(
+        *id, isolate_->factory()->empty_string());
+    RecordWasmScriptWithBreakpoints(script);
+    WasmScript::SetBreakPointOnEntry(script, break_point);
+  }
 }
 
 void Debug::RemoveBreakpointForWasmScript(Handle<Script> script, int id) {
@@ -1540,7 +1561,6 @@ bool Debug::GetPossibleBreakpoints(Handle<Script> script, int start_position,
     return true;
   }
 
-  HandleScope scope(isolate_);
   std::vector<Handle<SharedFunctionInfo>> candidates;
   if (!FindSharedFunctionInfosIntersectingRange(script, start_position,
                                                 end_position, &candidates)) {
@@ -1622,8 +1642,10 @@ Handle<SharedFunctionInfo> Debug::FindClosestSharedFunctionInfoFromPosition(
     Handle<SharedFunctionInfo> outer_shared) {
   RCS_SCOPE(isolate_, RuntimeCallCounterId::kDebugger);
   CHECK(outer_shared->HasBreakInfo());
-  int closest_position = FindBreakablePosition(
-      Handle<DebugInfo>(outer_shared->GetDebugInfo(), isolate_), position);
+  int closest_position =
+      BreakLocation::FromSourcePosition(
+          Handle<DebugInfo>(outer_shared->GetDebugInfo(), isolate_), position)
+          .position();
   Handle<SharedFunctionInfo> closest_candidate = outer_shared;
   if (closest_position == position) return outer_shared;
 
@@ -1643,7 +1665,8 @@ Handle<SharedFunctionInfo> Debug::FindClosestSharedFunctionInfoFromPosition(
   for (auto candidate : candidates) {
     CHECK(candidate->HasBreakInfo());
     Handle<DebugInfo> debug_info(candidate->GetDebugInfo(), isolate_);
-    const int candidate_position = FindBreakablePosition(debug_info, position);
+    const int candidate_position =
+        BreakLocation::FromSourcePosition(debug_info, position).position();
     if (candidate_position >= position &&
         candidate_position < closest_position) {
       closest_position = candidate_position;

@@ -61,14 +61,18 @@ enum IgnoreBreakMode {
 
 class BreakLocation {
  public:
-  static BreakLocation Invalid() { return BreakLocation(-1, NOT_DEBUG_BREAK); }
+  static BreakLocation Invalid() { return BreakLocation(); }
   static BreakLocation FromFrame(Handle<DebugInfo> debug_info,
                                  JavaScriptFrame* frame);
+  // Find the closest source position for a break point for a given position.
+  static BreakLocation FromSourcePosition(Handle<DebugInfo> debug_info,
+                                          int source_position);
 
   static void AllAtCurrentStatement(Handle<DebugInfo> debug_info,
                                     JavaScriptFrame* frame,
                                     std::vector<BreakLocation>* result_out);
 
+  bool IsValid() const { return type_ != NOT_DEBUG_BREAK; }
   bool IsSuspend() const { return type_ == DEBUG_BREAK_SLOT_AT_SUSPEND; }
   bool IsReturn() const { return type_ == DEBUG_BREAK_SLOT_AT_RETURN; }
   bool IsReturnOrSuspend() const { return type_ >= DEBUG_BREAK_SLOT_AT_RETURN; }
@@ -79,6 +83,7 @@ class BreakLocation {
 
   bool HasBreakPoint(Isolate* isolate, Handle<DebugInfo> debug_info) const;
 
+  Handle<SharedFunctionInfo> shared() const { return shared_; }
   int generator_suspend_id() { return generator_suspend_id_; }
   int position() const { return position_; }
 
@@ -88,10 +93,14 @@ class BreakLocation {
       JavaScriptFrame* frame) const;
 
  private:
-  BreakLocation(Handle<AbstractCode> abstract_code, DebugBreakType type,
+  BreakLocation();
+  explicit BreakLocation(Handle<SharedFunctionInfo> shared);
+  BreakLocation(Handle<SharedFunctionInfo> shared,
+                Handle<AbstractCode> abstract_code, DebugBreakType type,
                 int code_offset, int position, int generator_obj_reg_index,
                 int generator_suspend_id)
-      : abstract_code_(abstract_code),
+      : shared_(shared),
+        abstract_code_(abstract_code),
         code_offset_(code_offset),
         type_(type),
         position_(position),
@@ -100,13 +109,6 @@ class BreakLocation {
     DCHECK_NE(NOT_DEBUG_BREAK, type_);
   }
 
-  BreakLocation(int position, DebugBreakType type)
-      : code_offset_(0),
-        type_(type),
-        position_(position),
-        generator_obj_reg_index_(0),
-        generator_suspend_id_(-1) {}
-
   static int BreakIndexFromCodeOffset(Handle<DebugInfo> debug_info,
                                       Handle<AbstractCode> abstract_code,
                                       int offset);
@@ -114,12 +116,13 @@ class BreakLocation {
   void SetDebugBreak();
   void ClearDebugBreak();
 
+  Handle<SharedFunctionInfo> shared_;
   Handle<AbstractCode> abstract_code_;
-  int code_offset_;
+  int code_offset_ = 0;
   DebugBreakType type_;
   int position_;
-  int generator_obj_reg_index_;
-  int generator_suspend_id_;
+  int generator_obj_reg_index_ = 0;
+  int generator_suspend_id_ = -1;
 
   friend class BreakIterator;
 };
@@ -233,20 +236,25 @@ class V8_EXPORT_PRIVATE Debug {
   Handle<FixedArray> GetLoadedScripts();
 
   // Break point handling.
-  bool SetBreakpoint(Handle<SharedFunctionInfo> shared,
-                     Handle<BreakPoint> break_point, int* source_position);
+  BreakLocation SetBreakpoint(Handle<SharedFunctionInfo> shared,
+                              Handle<BreakPoint> break_point,
+                              int source_position);
   void ClearBreakPoint(Handle<BreakPoint> break_point);
   void ChangeBreakOnException(ExceptionBreakType type, bool enable);
   bool IsBreakOnException(ExceptionBreakType type);
 
   void SetTerminateOnResume();
 
-  bool SetBreakPointForScript(Handle<Script> script, Handle<String> condition,
-                              int* source_position, int* id);
+  BreakLocation SetBreakpointForScript(Handle<Script> script,
+                                       Handle<String> condition,
+                                       int source_position, int* id);
   bool SetBreakpointForFunction(Handle<SharedFunctionInfo> shared,
                                 Handle<String> condition, int* id);
   void RemoveBreakpoint(int id);
 #if V8_ENABLE_WEBASSEMBLY
+  Maybe<uint32_t> SetBreakpointForWasmScript(Handle<Script> script,
+                                             Handle<String> condition,
+                                             int* offset, int* id);
   void SetOnEntryBreakpointForWasmScript(Handle<Script> script, int* id);
   void RemoveBreakpointForWasmScript(Handle<Script> script, int id);
 
@@ -428,8 +436,6 @@ class V8_EXPORT_PRIVATE Debug {
 
   void ProcessCompileEvent(bool has_compile_error, Handle<Script> script);
 
-  // Find the closest source position for a break point for a given position.
-  int FindBreakablePosition(Handle<DebugInfo> debug_info, int source_position);
   // Instrument code to break at break points.
   void ApplyBreakPoints(Handle<DebugInfo> debug_info);
   // Clear code from instrumentation.

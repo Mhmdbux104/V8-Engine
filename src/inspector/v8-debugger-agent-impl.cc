@@ -508,10 +508,11 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
     Maybe<String16> optionalURLRegex, Maybe<String16> optionalScriptHash,
     Maybe<int> optionalColumnNumber, Maybe<String16> optionalCondition,
     String16* outBreakpointId,
-    std::unique_ptr<protocol::Array<protocol::Debugger::Location>>* locations) {
+    std::unique_ptr<protocol::Array<protocol::Debugger::BreakLocation>>*
+        locations) {
   if (!enabled()) return Response::ServerError(kDebuggerNotEnabled);
 
-  *locations = std::make_unique<Array<protocol::Debugger::Location>>();
+  *locations = std::make_unique<Array<protocol::Debugger::BreakLocation>>();
 
   int specified = (optionalURL.isJust() ? 1 : 0) +
                   (optionalURLRegex.isJust() ? 1 : 0) +
@@ -575,8 +576,8 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
       adjustBreakpointLocation(*script.second, hint, &lineNumber,
                                &columnNumber);
     }
-    std::unique_ptr<protocol::Debugger::Location> location = setBreakpointImpl(
-        breakpointId, script.first, condition, lineNumber, columnNumber);
+    auto location = setBreakpointImpl(breakpointId, script.first, condition,
+                                      lineNumber, columnNumber);
     if (location && type != BreakpointType::kByUrlRegex) {
       hint = breakpointHint(*script.second, location->getLineNumber(),
                             location->getColumnNumber(columnNumber));
@@ -596,7 +597,7 @@ Response V8DebuggerAgentImpl::setBreakpointByUrl(
 Response V8DebuggerAgentImpl::setBreakpoint(
     std::unique_ptr<protocol::Debugger::Location> location,
     Maybe<String16> optionalCondition, String16* outBreakpointId,
-    std::unique_ptr<protocol::Debugger::Location>* actualLocation) {
+    std::unique_ptr<protocol::Debugger::BreakLocation>* actualLocation) {
   String16 breakpointId = generateBreakpointId(
       BreakpointType::kByScriptId, location->getScriptId(),
       location->getLineNumber(), location->getColumnNumber(0));
@@ -762,20 +763,15 @@ Response V8DebuggerAgentImpl::getPossibleBreakpoints(
   auto it = m_scripts.find(scriptId);
   if (it == m_scripts.end()) return Response::ServerError("Script not found");
   std::vector<v8::debug::BreakLocation> v8Locations;
-  {
-    v8::HandleScope handleScope(m_isolate);
-    int contextId = it->second->executionContextId();
-    InspectedContext* inspected = m_inspector->getContext(contextId);
-    if (!inspected) {
-      return Response::ServerError("Cannot retrive script context");
-    }
-    v8::Context::Scope contextScope(inspected->context());
-    v8::MicrotasksScope microtasks(m_isolate,
-                                   v8::MicrotasksScope::kDoNotRunMicrotasks);
-    v8::TryCatch tryCatch(m_isolate);
-    it->second->getPossibleBreakpoints(
-        v8Start, v8End, restrictToFunction.fromMaybe(false), &v8Locations);
+  v8::HandleScope handleScope(m_isolate);
+  int contextId = it->second->executionContextId();
+  InspectedContext* inspected = m_inspector->getContext(contextId);
+  if (!inspected) {
+    return Response::ServerError("Cannot retrive script context");
   }
+  v8::Context::Scope contextScope(inspected->context());
+  it->second->getPossibleBreakpoints(
+      v8Start, v8End, restrictToFunction.fromMaybe(false), &v8Locations);
 
   *locations =
       std::make_unique<protocol::Array<protocol::Debugger::BreakLocation>>();
@@ -790,6 +786,8 @@ Response V8DebuggerAgentImpl::getPossibleBreakpoints(
             .setScriptId(scriptId)
             .setLineNumber(v8Locations[i].GetLineNumber())
             .setColumnNumber(v8Locations[i].GetColumnNumber())
+            .setFunctionName(
+                toProtocolString(m_isolate, v8Locations[i].GetFunctionName()))
             .build();
     if (v8Locations[i].type() != v8::debug::kCommonBreakLocation) {
       breakLocation->setType(breakLocationType(v8Locations[i].type()));
@@ -915,7 +913,7 @@ bool V8DebuggerAgentImpl::acceptsPause(bool isOOMBreak) const {
   return enabled() && (isOOMBreak || !m_skipAllPauses);
 }
 
-std::unique_ptr<protocol::Debugger::Location>
+std::unique_ptr<protocol::Debugger::BreakLocation>
 V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
                                        const String16& scriptId,
                                        const String16& condition,
@@ -938,14 +936,18 @@ V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
   }
 
   v8::debug::BreakpointId debuggerBreakpointId;
-  v8::debug::Location location(lineNumber, columnNumber);
+  v8::debug::BreakLocation location;
   int contextId = script->executionContextId();
   InspectedContext* inspected = m_inspector->getContext(contextId);
   if (!inspected) return nullptr;
 
   {
     v8::Context::Scope contextScope(inspected->context());
-    if (!script->setBreakpoint(condition, &location, &debuggerBreakpointId)) {
+    if (!script
+             ->setBreakpoint(condition,
+                             v8::debug::Location(lineNumber, columnNumber),
+                             &debuggerBreakpointId)
+             .To(&location)) {
       return nullptr;
     }
   }
@@ -954,10 +956,11 @@ V8DebuggerAgentImpl::setBreakpointImpl(const String16& breakpointId,
   m_breakpointIdToDebuggerBreakpointIds[breakpointId].push_back(
       debuggerBreakpointId);
 
-  return protocol::Debugger::Location::create()
+  return protocol::Debugger::BreakLocation::create()
       .setScriptId(scriptId)
       .setLineNumber(location.GetLineNumber())
       .setColumnNumber(location.GetColumnNumber())
+      .setFunctionName(toProtocolString(m_isolate, location.GetFunctionName()))
       .build();
 }
 
@@ -1693,9 +1696,8 @@ void V8DebuggerAgentImpl::didParseSource(
       if (hasHint) {
         adjustBreakpointLocation(*scriptRef, hint, &lineNumber, &columnNumber);
       }
-      std::unique_ptr<protocol::Debugger::Location> location =
-          setBreakpointImpl(breakpointId, scriptId, condition, lineNumber,
-                            columnNumber);
+      auto location = setBreakpointImpl(breakpointId, scriptId, condition,
+                                        lineNumber, columnNumber);
       if (location)
         m_frontend.breakpointResolved(breakpointId, std::move(location));
     }

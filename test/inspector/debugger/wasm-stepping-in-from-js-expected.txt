@@ -8,6 +8,7 @@ Got wasm script: wasm://wasm/7d022e0e
 Setting breakpoint on i32.const
 {
     columnNumber : 37
+    functionName : $wasm_A
     lineNumber : 0
     scriptId : <scriptId>
 }

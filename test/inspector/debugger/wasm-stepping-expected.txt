@@ -6,6 +6,7 @@ Got wasm script: wasm://wasm/42af3c82
 Setting breakpoint on offset 72 (should be propagated to 73, the offset of the call), url wasm://wasm/42af3c82
 {
     columnNumber : 73
+    functionName : $wasm_B
     lineNumber : 0
     scriptId : <scriptId>
 }
@@ -60,6 +61,7 @@ Test stepping over a recursive call
 Setting breakpoint on the recursive call instruction @+93, url wasm://wasm/42af3c82
 {
     columnNumber : 93
+    functionName : $fact
     lineNumber : 0
     scriptId : <scriptId>
 }

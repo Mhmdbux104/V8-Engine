@@ -5,16 +5,19 @@ Tests possible breakpoints in array literal
         locations : [
             [0] : {
                 columnNumber : 0
+                functionName : 
                 lineNumber : 0
                 scriptId : <scriptId>
             }
             [1] : {
                 columnNumber : 6
+                functionName : 
                 lineNumber : 0
                 scriptId : <scriptId>
             }
             [2] : {
                 columnNumber : 8
+                functionName : 
                 lineNumber : 0
                 scriptId : <scriptId>
                 type : return
