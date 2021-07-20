@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "419a8366_72ea1bda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-20T09:45:02Z",
+      "side": 1,
+      "message": "Yeah, I also realized that all msan bots run in the arm64 simulator, in order to make memory reads and writes transparent to the sanitizer. This is configured here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:build/config/v8_target_cpu.gni;l\u003d48;drc\u003d96dfe4d804e9823fe6d021a1e068c4d768d9093c\n\nSo there is quite a bit of bot coverage actually.\nThe chrome-side bot that lead to the revert was the \"Linux ChromiumOS MSan Builder\", which also does not explicitly say that it runs v8 code in the arm64 simulator.",
+      "parentUuid": "fee277fd_30b747a3",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b65fe29_05f87c95",
         "filename": "src/trap-handler/handler-inside-posix.cc",
         "patchSetId": 9
