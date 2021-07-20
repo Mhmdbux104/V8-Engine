@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d09dcef_c2bcaf0f",
+        "filename": "src/compiler/memory-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598a02de_3480261f",
+      "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147a0522_ccbbfc41",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-07-19T13:56:54Z",
       "side": 1,
       "message": "This should be allow_large.",
+      "range": {
+        "startLine": 258,
+        "startChar": 32,
+        "endLine": 258,
+        "endChar": 56
+      },
+      "revId": "5afcf9e7044e5f84404ad49e9bcb14c7a7d96cdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f211c9_cc3cf163",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "Done. Good catch.",
+      "parentUuid": "147a0522_ccbbfc41",
       "range": {
         "startLine": 258,
         "startChar": 32,

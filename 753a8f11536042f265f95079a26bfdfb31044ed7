@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b317f373_37daf050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "In the J2Wasm benchmark, I\u0027m seeing a significant increase in compile time, but surprisingly a reduction in generated code size. We can dig deeper after this lands (and revert if needed). At any rate it only affects struct.new, so Wasm-MVP modules should see no changes.",
+      "parentUuid": "6923ee89_84151870",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "668ad9c2_c9874224",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-19T14:29:15Z",
       "side": 1,
       "message": "It would be nice to keep the TNode type. See next question.",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d64121d_5c2ed20d",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "668ad9c2_c9874224",
       "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3fbee8_fb344c1c",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "We store a `Node*` that contains a Map. Changing the type here avoided an unsightly `TNode\u003cMap\u003e::UncheckedCast(...)` at the caller, and seemed more consistent with the surrounding code here (which is all Node* based), but if you want to gradually move towards TNode in the GraphAssembler, I\u0027m happy to support that.",
+      "parentUuid": "e4f4015c_a17b8d07",
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b2be50_ecfda7b7",
@@ -65,6 +119,30 @@
       "writtenOn": "2021-07-19T14:29:15Z",
       "side": 1,
       "message": "Let\u0027s call this GetWasmInstanceNode / wasm_instance_node_.",
+      "range": {
+        "startLine": 117,
+        "startChar": 8,
+        "endLine": 117,
+        "endChar": 23
+      },
+      "revId": "753a8f11536042f265f95079a26bfdfb31044ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92268af2_c0389d1e",
+        "filename": "src/compiler/memory-lowering.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-20T16:28:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45b2be50_ecfda7b7",
       "range": {
         "startLine": 117,
         "startChar": 8,
