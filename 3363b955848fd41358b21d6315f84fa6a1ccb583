@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ded2df3_b1d7775e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-20T15:06:48Z",
+      "side": 1,
+      "message": "lgtm, thanks for the clarifications",
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb517be_68552769",
@@ -119,6 +136,30 @@
       "side": 1,
       "message": "Michael, WDYT about this idea?",
       "parentUuid": "f4723216_7925e173",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 5
+      },
+      "revId": "3363b955848fd41358b21d6315f84fa6a1ccb583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4932dd14_cd3d352c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-20T15:06:48Z",
+      "side": 1,
+      "message": "Sure, please use best judgement when trying it out.",
+      "parentUuid": "9821c944_e3653f6d",
       "range": {
         "startLine": 239,
         "startChar": 0,
