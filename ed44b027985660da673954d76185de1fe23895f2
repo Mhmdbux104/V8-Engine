@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30ad7dad_f1d1e612",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-20T15:24:59Z",
+      "side": 1,
+      "message": "It seems like src/builtins doesn\u0027t have OWNERs defined. No idea about who to request for review. Just requesting shu\u0027s review as he opened v8:11990.",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
