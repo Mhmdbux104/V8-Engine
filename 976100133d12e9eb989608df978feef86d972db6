@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a79318_6eee84e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-20T09:19:46Z",
+      "side": 1,
+      "message": "Thanks lgtm with a question on flag-definitions. I guess we may have to skip more tests with future variant.",
+      "revId": "976100133d12e9eb989608df978feef86d972db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
