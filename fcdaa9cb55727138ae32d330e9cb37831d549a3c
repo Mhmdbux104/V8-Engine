@@ -16,6 +16,46 @@
       "message": "Patrick, PTAL. I missed this in my initial implementation.",
       "revId": "fcdaa9cb55727138ae32d330e9cb37831d549a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f8cc20_cf9875a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-20T14:20:14Z",
+      "side": 1,
+      "message": "Thanks Mythri! LGTM with a nit",
+      "revId": "fcdaa9cb55727138ae32d330e9cb37831d549a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01161aef_c0fe0acc",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4261,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-07-20T14:20:14Z",
+      "side": 1,
+      "message": "nit: kContextRegister instead of esi",
+      "range": {
+        "startLine": 4261,
+        "startChar": 11,
+        "endLine": 4261,
+        "endChar": 14
+      },
+      "revId": "fcdaa9cb55727138ae32d330e9cb37831d549a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
