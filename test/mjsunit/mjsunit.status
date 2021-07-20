@@ -1272,7 +1272,7 @@
 }],
 
 ##############################################################################
-['variant == turboprop or variant == turboprop_as_toptier', {
+['variant == turboprop or variant == turboprop_as_toptier or variant == future or (tsan and not concurrent_marking)', {
   # Deopts differently than TurboFan.
   'compiler/native-context-specialization-hole-check': [SKIP],
   'compiler/number-comparison-truncations': [SKIP],
@@ -1320,17 +1320,17 @@
   'field-type-tracking': [SKIP],
 
   # Tests failing for the lack of function context specialization in Turboprop.
-  'compiler/abstract-equal-receiver': [FAIL],
-  'compiler/constant-fold-cow-array': [FAIL],
-  'compiler/promise-resolve-stable-maps': [FAIL],
+  'compiler/abstract-equal-receiver': [SKIP],
+  'compiler/constant-fold-cow-array': [SKIP],
+  'compiler/promise-resolve-stable-maps': [SKIP],
 
   # Tests failing due to reduced constant propagation in Turboprop.
-  'compiler/js-create-arguments': [FAIL],
-  'compiler/catch-block-load': [FAIL],
-  'compiler/construct-bound-function': [FAIL],
-  'compiler/construct-object': [FAIL],
-  'compiler/construct-receiver': [FAIL],
-  'compiler/js-create': [FAIL],
+  'compiler/js-create-arguments': [SKIP],
+  'compiler/catch-block-load': [SKIP],
+  'compiler/construct-bound-function': [SKIP],
+  'compiler/construct-object': [SKIP],
+  'compiler/construct-receiver': [SKIP],
+  'compiler/js-create': [SKIP],
 }],  # variant == turboprop or variant = turboprop_as_toptier
 
 ##############################################################################
