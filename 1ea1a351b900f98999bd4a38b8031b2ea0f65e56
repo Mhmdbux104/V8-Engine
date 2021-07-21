@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b9f76b_0b0fc312",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-21T18:32:33Z",
+      "side": 1,
+      "message": "Ack. I forgot that we go through the owner for tracing.",
+      "parentUuid": "e3cdbb4d_24948c0e",
+      "range": {
+        "startLine": 339,
+        "startChar": 18,
+        "endLine": 339,
+        "endChar": 27
+      },
+      "revId": "1ea1a351b900f98999bd4a38b8031b2ea0f65e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370a5039_7e09fd49",
