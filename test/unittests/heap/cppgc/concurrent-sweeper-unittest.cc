@@ -282,6 +282,26 @@ TEST_F(ConcurrentSweeperTest, DeferredFinalizationOfLargePage) {
   CheckPageRemoved(page);
 }
 
+TEST_F(ConcurrentSweeperTest, DestroyLargePageOnMainThread) {
+  using GCedType = LargeNonFinalizable;
+
+  auto* object = MakeGarbageCollected<GCedType>(GetAllocationHandle());
+  auto* page = BasePage::FromPayload(object);
+
+  StartSweeping();
+
+  // Allocating another large object should not race here.
+  MakeGarbageCollected<GCedType>(GetAllocationHandle());
+
+  // Wait for concurrent sweeping to finish.
+  WaitForConcurrentSweeping();
+
+  FinishSweeping();
+
+  // Check that page was unmapped.
+  CheckPageRemoved(page);
+}
+
 TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   testing::TestPlatform::DisableBackgroundTasksScope disable_concurrent_sweeper(
       &GetPlatform());
