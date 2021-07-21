@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8f1255_47f3d5ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-21T11:39:49Z",
+      "side": 1,
+      "message": "PTAL. This can land after https://crrev.com/c/3043611 has landed on build side.",
+      "revId": "6fa30e4590431e3c55302bec89df92f02aa68b22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
