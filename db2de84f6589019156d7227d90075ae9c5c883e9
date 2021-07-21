@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c819d653_6050ee08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-21T14:00:42Z",
+      "side": 1,
+      "message": "PTAL.\n\nManos: for general review.\nMichael: for src/heap/OWNERS. Thanks for your help with validating the plan!\n\nIgor: FYI.",
+      "revId": "db2de84f6589019156d7227d90075ae9c5c883e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
