@@ -16,6 +16,24 @@
       "message": "This changes the semantics from always doing a stack check on every loop iteration, to only doing it if we hit the interrupt budget. Is this intended? I\u0027m wondering if it will cause latency regressions in things like installing tiered-up code or invoking the atomic pause for GC.",
       "revId": "c710a98329183348ba84bf3d6e13d2d34315c315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c355616_38611960",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T12:19:22Z",
+      "side": 1,
+      "message": "This is intended; it\u0027s technically a difference but I don\u0027t expect this will have a big effect in practice. We still have interrupt checks on function entry, so installing tiered-up code shouldn\u0027t have a visible effect, and the GC atomic pause tends to be on tasks rather than V8 stacks anyway. My expectation (unmeasured but assumed) is that either we have a tight loop and end up hitting the interrupt budget quickly, or we have a less-tight loop that at some point does a function call (which can then interrupt).",
+      "parentUuid": "c9472a02_a091e593",
+      "revId": "c710a98329183348ba84bf3d6e13d2d34315c315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
