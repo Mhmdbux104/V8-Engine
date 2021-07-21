@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7d80fe_90f21fad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-21T09:16:04Z",
+      "side": 1,
+      "message": "lgtm.\n\nI am sorry, I just updated description. I wasn\u0027t thinking when I did that. It was just removing an extra new line. ",
+      "revId": "536387004cbda740696cf3fb66f40bda2ae7681f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
