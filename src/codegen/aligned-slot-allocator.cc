@@ -115,7 +115,9 @@ int AlignedSlotAllocator::Align(int n) {
   DCHECK_LE(n, 4);
   int mask = n - 1;
   int misalignment = size_ & mask;
+  printf("misalignment: %d\n", misalignment);
   int padding = (n - misalignment) & mask;
+  printf("padding: %d\n", padding);
   AllocateUnaligned(padding);
   return padding;
 }
