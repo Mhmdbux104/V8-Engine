@@ -650,21 +650,6 @@
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
   'built-ins/Temporal/Calendar/prototype/fields/long-input': [FAIL],
-  'built-ins/Temporal/now/instant/extensible': [FAIL],
-  'built-ins/Temporal/now/instant/length': [FAIL],
-  'built-ins/Temporal/now/instant/name': [FAIL],
-  'built-ins/Temporal/now/instant/not-a-constructor': [FAIL],
-  'built-ins/Temporal/now/instant/prop-desc': [FAIL],
-  'built-ins/Temporal/now/instant/return-value-distinct': [FAIL],
-  'built-ins/Temporal/now/instant/return-value-prototype': [FAIL],
-  'built-ins/Temporal/now/instant/return-value-value': [FAIL],
-  'built-ins/Temporal/now/timeZone/extensible': [FAIL],
-  'built-ins/Temporal/now/timeZone/length': [FAIL],
-  'built-ins/Temporal/now/timeZone/name': [FAIL],
-  'built-ins/Temporal/now/timeZone/new-object': [FAIL],
-  'built-ins/Temporal/now/timeZone/not-a-constructor': [FAIL],
-  'built-ins/Temporal/now/timeZone/prop-desc': [FAIL],
-  'built-ins/Temporal/now/timeZone/return-value': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11934
   'language/expressions/delete/super-property-null-base': [FAIL],
