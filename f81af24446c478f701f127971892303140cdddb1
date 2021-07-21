@@ -33,6 +33,24 @@
       "message": "I don\u0027t think that\u0027s good enoug. We shouldn\u0027t pass unaligned data to the callback and pretend it can be accessed directly.",
       "revId": "f81af24446c478f701f127971892303140cdddb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfdcbb6_fd74e4ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-21T11:22:57Z",
+      "side": 1,
+      "message": "How can we guard the embedder from accessing it? Should I define some struct encapsulating the raw data?",
+      "parentUuid": "d96a533f_93ef66f0",
+      "revId": "f81af24446c478f701f127971892303140cdddb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
