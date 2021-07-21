@@ -16,6 +16,24 @@
       "message": "Could you please add a comment here stating that the stack-check is done in the interrupt check, and a comment in bytecode-graph-builder that that it is required there due to lack of an interrupt check. Could you also have bytecode-graph builder not do the stack-check either if it is going to build an interrupt check (e.g., for TurboProp).",
       "revId": "07acca09912927325c157c1e8ca1e9dc46de9d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9629bae_2fa17050",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T12:30:10Z",
+      "side": 0,
+      "message": "TP calls a different interrupt path, \"FromCode\" instead of \"FromBytecode\", I can make that path do the interrupt check too if you want though I\u0027ll have to make sure it\u0027s correct for all TP configurations.",
+      "parentUuid": "7f978a09_b48c19dd",
+      "revId": "07acca09912927325c157c1e8ca1e9dc46de9d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
