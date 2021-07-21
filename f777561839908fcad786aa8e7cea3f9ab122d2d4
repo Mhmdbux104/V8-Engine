@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c627fbc1_2f3df500",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-21T10:53:42Z",
+      "side": 0,
+      "message": "We may call this on deprecated maps e.g. from the FieldRepresentationDependency ctor. Note `is_deprecated` may change concurrently so we can\u0027t really protect against it. I also don\u0027t see how deprecation could cause issues - if you still think so, let\u0027s chat offline.",
+      "revId": "f777561839908fcad786aa8e7cea3f9ab122d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
