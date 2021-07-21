@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0f18c3_a13f34f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-21T08:14:53Z",
+      "side": 1,
+      "message": "Thanks for the CL. I\u0027m not familiar at all with this code but I\u0027m interested in taking a look. Please give me some time, this week I\u0027m probably still busy with other things. ",
+      "revId": "dc7510d046aab5e871b6c9b63d9a2f46d9f7b71a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
