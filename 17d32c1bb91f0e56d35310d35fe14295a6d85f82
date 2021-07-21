@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c31aab_244ea1c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T11:43:39Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ll land as is to unblock further work.",
+      "revId": "17d32c1bb91f0e56d35310d35fe14295a6d85f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
