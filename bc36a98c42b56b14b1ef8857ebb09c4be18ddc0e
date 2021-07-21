@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad24aa92_f8769e76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T08:02:37Z",
+      "side": 1,
+      "message": "Ping, ptal\n\nWill add a unit test for the weak handling in a bit.",
+      "revId": "bc36a98c42b56b14b1ef8857ebb09c4be18ddc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
