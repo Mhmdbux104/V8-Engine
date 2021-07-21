@@ -20,10 +20,13 @@ std::unique_ptr<DebugPropertyIterator> DebugPropertyIterator::Create(
   auto iterator = std::unique_ptr<DebugPropertyIterator>(
       new DebugPropertyIterator(isolate, receiver));
 
+  std::cerr << iterator->prototype_iterator_.IsAtEnd() << std::endl;
   if (receiver->IsJSProxy()) {
+    std::cerr << 1 << std::endl;
     iterator->is_own_ = false;
     iterator->prototype_iterator_.AdvanceIgnoringProxies();
   }
+  std::cerr << iterator->prototype_iterator_.IsAtEnd() << std::endl;
   if (iterator->prototype_iterator_.IsAtEnd()) return iterator;
 
   if (!iterator->FillKeysForCurrentPrototypeAndStage()) return nullptr;
@@ -44,6 +47,20 @@ bool DebugPropertyIterator::Done() const {
   return prototype_iterator_.IsAtEnd();
 }
 
+bool DebugPropertyIterator::MayAccessPrototype() const {
+  Handle<JSReceiver> receiver =
+      PrototypeIterator::GetCurrent<JSReceiver>(prototype_iterator_);
+  if (receiver->IsJSObject()) {
+    Handle<JSObject> js_object = Handle<JSObject>::cast(receiver);
+    if (js_object->IsAccessCheckNeeded() &&
+        !isolate_->MayAccess(handle(isolate_->context(), isolate_),
+                             js_object)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 bool DebugPropertyIterator::AdvanceInternal() {
   ++current_key_index_;
   calculated_native_accessor_flags_ = false;
@@ -58,7 +75,14 @@ bool DebugPropertyIterator::AdvanceInternal() {
       case Stage::kAllProperties:
         stage_ = kExoticIndices;
         is_own_ = false;
-        prototype_iterator_.AdvanceIgnoringProxies();
+        if (!MayAccessPrototype()) {
+          while (!prototype_iterator_.IsAtEnd()) {
+            std::cerr << "my evil code" << std::endl;
+            prototype_iterator_.AdvanceIgnoringProxies();
+          }
+        } else {
+          prototype_iterator_.AdvanceIgnoringProxies();
+        }
         break;
     }
     if (!FillKeysForCurrentPrototypeAndStage()) return false;
