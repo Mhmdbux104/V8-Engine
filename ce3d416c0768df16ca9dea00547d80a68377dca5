@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55283801_0c0c0839",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-21T13:16:09Z",
+      "side": 1,
+      "message": "Temporarily enabled for CQ Dry Run.",
+      "range": {
+        "startLine": 861,
+        "startChar": 34,
+        "endLine": 861,
+        "endChar": 38
+      },
+      "revId": "ce3d416c0768df16ca9dea00547d80a68377dca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
