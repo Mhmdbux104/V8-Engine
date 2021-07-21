@@ -51,6 +51,24 @@
       "parentUuid": "d96a533f_93ef66f0",
       "revId": "f81af24446c478f701f127971892303140cdddb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a4fd78_dd2c9e4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-21T11:31:37Z",
+      "side": 1,
+      "message": "Yeah that\u0027s what I\u0027m thinking.\n\nFastApiTypedArray\u003cT\u003e could provide a get(i) method and hide the data pointer (maybe also need to type it as void* or char* or so). Of course this would somewhat restrict the callback\u0027s flexibility. But before doing that, please find out why we don\u0027t currently enforce alignment.\n\nFor this CL I think we could disable support for the 8-byte types.",
+      "parentUuid": "8dfdcbb6_fd74e4ac",
+      "revId": "f81af24446c478f701f127971892303140cdddb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
