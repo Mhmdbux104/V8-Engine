@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0c933b_eed0e581",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-21T05:23:44Z",
+      "side": 1,
+      "message": "JSRegExpResultWithIndices::kSize",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a2602e_2eb84ea0",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-21T05:23:44Z",
+      "side": 1,
+      "message": "We no longer need the map copy, please remove this block, remove the JSRegExpResult class, and rename JSRegExpResultWithIndices to JSRegExpResult.",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4f5dcc_8a5d8f42",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-21T05:23:44Z",
+      "side": 1,
+      "message": "This context field seems no longer needed(?)",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
