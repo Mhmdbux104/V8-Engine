@@ -283,7 +283,7 @@ Reduction BranchElimination::ReduceMerge(Node* node) {
 }
 
 Reduction BranchElimination::ReduceStart(Node* node) {
-  return UpdateConditions(node, {});
+  return UpdateConditions(node, ControlPathConditions(zone_));
 }
 
 Reduction BranchElimination::ReduceOtherControl(Node* node) {
@@ -315,7 +315,7 @@ Reduction BranchElimination::UpdateConditions(
   // The control path for the node is the path obtained by appending the
   // current_condition to the prev_conditions. Use the original control path as
   // a hint to avoid allocations.
-  if (in_new_block || prev_conditions.Size() == 0) {
+  if (in_new_block || prev_conditions.blocks_.Size() == 0) {
     prev_conditions.AddConditionInNewBlock(zone_, current_condition,
                                            current_branch, is_true_branch);
   } else {
@@ -330,48 +330,60 @@ void BranchElimination::ControlPathConditions::AddCondition(
     Zone* zone, Node* condition, Node* branch, bool is_true,
     ControlPathConditions hint) {
   if (!LookupCondition(condition)) {
-    FunctionalList<BranchCondition> prev_front = Front();
-    if (hint.Size() > 0) {
-      prev_front.PushFront({condition, branch, is_true}, zone, hint.Front());
+    FunctionalList<Node*> prev_front = blocks_.Front();
+    if (hint.blocks_.Size() > 0) {
+      prev_front.PushFront(condition, zone, hint.blocks_.Front());
     } else {
-      prev_front.PushFront({condition, branch, is_true}, zone);
+      prev_front.PushFront(condition, zone);
     }
-    DropFront();
-    PushFront(prev_front, zone);
+    blocks_.DropFront();
+    blocks_.PushFront(prev_front, zone);
+    conditions_.Set(condition, {branch, is_true});
   }
 }
 
 void BranchElimination::ControlPathConditions::AddConditionInNewBlock(
     Zone* zone, Node* condition, Node* branch, bool is_true) {
-  FunctionalList<BranchCondition> new_block;
+  FunctionalList<Node*> new_block;
   if (!LookupCondition(condition)) {
-    new_block.PushFront({condition, branch, is_true}, zone);
+    new_block.PushFront(condition, zone);
+    conditions_.Set(condition, {branch, is_true});
   }
-  PushFront(new_block, zone);
+  blocks_.PushFront(new_block, zone);
 }
 
 bool BranchElimination::ControlPathConditions::LookupCondition(
     Node* condition) const {
-  for (auto block : *this) {
-    for (BranchCondition element : block) {
-      if (element.condition == condition) return true;
-    }
-  }
-  return false;
+  return conditions_.Get(condition).IsSet();
 }
 
 bool BranchElimination::ControlPathConditions::LookupCondition(
     Node* condition, Node** branch, bool* is_true) const {
-  for (auto block : *this) {
-    for (BranchCondition element : block) {
-      if (element.condition == condition) {
-        *is_true = element.is_true;
-        *branch = element.branch;
-        return true;
-      }
-    }
+  const BranchCondition& element = conditions_.Get(condition);
+  if (element.IsSet()) {
+    *is_true = element.is_true;
+    *branch = element.branch;
+    return true;
   }
   return false;
+}
+
+void BranchElimination::ControlPathConditions::ResetToCommonAncestor(
+    ControlPathConditions other) {
+  while (other.blocks_.Size() > blocks_.Size()) other.blocks_.DropFront();
+  while (blocks_.Size() > other.blocks_.Size()) {
+    for (Node* condition : blocks_.Front()) {
+      conditions_.Set(condition, {});
+    }
+    blocks_.DropFront();
+  }
+  while (blocks_ != other.blocks_) {
+    for (Node* condition : blocks_.Front()) {
+      conditions_.Set(condition, {});
+    }
+    blocks_.DropFront();
+    other.blocks_.DropFront();
+  }
 }
 
 void BranchElimination::MarkAsSafetyCheckIfNeeded(Node* branch, Node* node) {
