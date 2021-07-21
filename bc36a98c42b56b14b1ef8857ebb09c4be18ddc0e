@@ -39,6 +39,30 @@
       },
       "revId": "bc36a98c42b56b14b1ef8857ebb09c4be18ddc0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471f7052_ad90453f",
+        "filename": "src/heap/cppgc/persistent-node.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T11:48:58Z",
+      "side": 1,
+      "message": "No it\u0027s not intentional, fixed.\n\nIn practice it doesn\u0027t matter as we explicitly call `CTPR::ClearAllUsedNodes()` during `Terminate()`.",
+      "parentUuid": "30b37f9a_7f32a2e4",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 39
+      },
+      "revId": "bc36a98c42b56b14b1ef8857ebb09c4be18ddc0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

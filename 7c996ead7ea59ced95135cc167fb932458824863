@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b37155c_f494d53c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T11:48:58Z",
+      "side": 1,
+      "message": "Sorry, had to rework again as it\u0027s more complicated for weakness handling where in addition to a safe Clear() we also need a Get() call.\n\nThe solution I implemented now is one where we allow CTP to reach into ASAN poisoned memory for GC calls. This preserves the poisoning while allowing us to handle the cases we need.",
+      "revId": "7c996ead7ea59ced95135cc167fb932458824863",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
