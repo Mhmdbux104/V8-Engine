@@ -59,7 +59,7 @@ def jco(debugger, param, *args):
   """Print the code object at the given pc (default: current pc)"""
   if not param:
     param = str(current_frame(debugger).FindRegister("pc").value)
-  ptr_arg_cmd(debugger, 'jco', param, "_v8_internal_Print_Code({})")
+  ptr_arg_cmd(debugger, 'jco', param, "(void) _v8_internal_Print_Code({})")
 
 def jtt(debugger, param, *args):
   """Print the transition tree of a v8 Map"""
@@ -132,3 +132,5 @@ def __lldb_init_module(debugger, dict):
   for cmd in ('job', 'jlh', 'jco', 'jld', 'jtt', 'jst', 'jss', 'bta'):
     debugger.HandleCommand(
       'command script add -f lldb_commands.{} {}'.format(cmd, cmd))
+  debugger.HandleCommand(
+    'settings set target.env-vars V8_LLDBINIT_SOURCED=1')

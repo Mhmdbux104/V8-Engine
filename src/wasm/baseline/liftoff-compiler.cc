@@ -1139,10 +1139,12 @@ class LiftoffCompiler {
     LiftoffAssembler::VarState tag_symbol(kPointerKind, tag_symbol_reg, 0);
     LiftoffAssembler::VarState context(kPointerKind, context_reg, 0);
 
+    __ PushRegisters(LiftoffRegList::ForRegs(tag_symbol_reg));
     CallRuntimeStub(WasmCode::kWasmGetOwnProperty,
                     MakeSig::Returns(kPointerKind)
                         .Params(kPointerKind, kPointerKind, kPointerKind),
                     {exception, tag_symbol, context}, kNoSourcePosition);
+    __ PopRegisters(LiftoffRegList::ForRegs(tag_symbol_reg));
 
     return LiftoffRegister(kReturnRegister0);
   }
@@ -5354,16 +5356,16 @@ class LiftoffCompiler {
       __ emit_cond_jump(kUnequal, no_match, rtt.type.kind(), tmp1.gp(),
                         rtt_reg.gp());
     } else {
-      // Preserve {obj_reg} across the call.
-      LiftoffRegList saved_regs = LiftoffRegList::ForRegs(obj_reg);
+      // Preserve {obj_reg} across the call. rtt_reg for alignment.
+      LiftoffRegList saved_regs = LiftoffRegList::ForRegs(obj_reg, rtt_reg);
       __ PushRegisters(saved_regs);
       LiftoffAssembler::VarState rtt_state(kPointerKind, rtt_reg, 0);
       LiftoffAssembler::VarState tmp1_state(kPointerKind, tmp1, 0);
       CallRuntimeStub(WasmCode::kWasmSubtypeCheck,
                       MakeSig::Returns(kI32).Params(kOptRef, rtt.type.kind()),
                       {tmp1_state, rtt_state}, decoder->position());
-      __ PopRegisters(saved_regs);
       __ Move(tmp1.gp(), kReturnRegister0, kI32);
+      __ PopRegisters(saved_regs);
       __ emit_i32_cond_jumpi(kEqual, no_match, tmp1.gp(), 0);
     }
 

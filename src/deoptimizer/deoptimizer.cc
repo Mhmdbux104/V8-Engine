@@ -2051,6 +2051,11 @@ unsigned Deoptimizer::ComputeInputFrameSize() const {
   DCHECK(CodeKindCanDeoptimize(compiled_code_.kind()));
   unsigned stack_slots = compiled_code_.stack_slots();
   unsigned outgoing_size = 0;
+  printf("result %d, expected %d (fixed_size_above_fp: %d, stack_slots: %d)\n",
+         result,
+         fixed_size_above_fp + (stack_slots * kSystemPointerSize) -
+             CommonFrameConstants::kFixedFrameSizeAboveFp + outgoing_size,
+         fixed_size_above_fp, stack_slots);
   CHECK_EQ(fixed_size_above_fp + (stack_slots * kSystemPointerSize) -
                CommonFrameConstants::kFixedFrameSizeAboveFp + outgoing_size,
            result);
