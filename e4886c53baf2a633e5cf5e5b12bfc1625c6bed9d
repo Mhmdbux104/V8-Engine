@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1243ccd2_aa2f4009",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-21T11:16:31Z",
+      "side": 1,
+      "message": "jgruber PTAL, rubberstamper complained.",
+      "revId": "e4886c53baf2a633e5cf5e5b12bfc1625c6bed9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
