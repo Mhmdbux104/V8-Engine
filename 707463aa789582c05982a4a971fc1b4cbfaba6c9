@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae0162d7_c3a80f76",
+        "filename": "src/objects/name-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T11:43:15Z",
+      "side": 1,
+      "message": "It is, it\u0027s just forced to be main-thread-only. I unfortunately can\u0027t make it call its overload directly, because we don\u0027t necessarily know that this is a String, so don\u0027t necessarily know that this is safe. I\u0027ve added a comment to the header file.",
+      "parentUuid": "f73f75c5_47811497",
+      "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7608b391_7e59e0e0",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-20T11:47:10Z",
       "side": 1,
       "message": "What are the diffs to OSerializer above? When would OTODeserializer be used?",
+      "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9716c9a6_92f4c24d",
+        "filename": "src/snapshot/object-deserializer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T11:43:15Z",
+      "side": 1,
+      "message": "It would, given a LocalIsolate, be used on a background thread, to do a background deserialization. The diff is effectively just a) using a LocalIsolate instead of an Isolate, b) skipping not-yet-supported objects (allocation sites and off-head array buffers) that I need to double check whether they need implementation, c) exposing deserialized scripts so that they can be added to the main-thread-only script list on finalization, rather than as part of CommitPostProcessedObjects",
+      "parentUuid": "7608b391_7e59e0e0",
       "revId": "707463aa789582c05982a4a971fc1b4cbfaba6c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
