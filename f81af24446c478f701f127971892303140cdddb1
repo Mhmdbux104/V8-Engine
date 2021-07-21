@@ -16,6 +16,23 @@
       "message": "Hi folks, PTAL at the reland, the fix is in https://chromium-review.googlesource.com/c/v8/v8/+/3035090/1..2 (some debug printing removed already).",
       "revId": "f81af24446c478f701f127971892303140cdddb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d96a533f_93ef66f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-21T10:10:55Z",
+      "side": 1,
+      "message": "I don\u0027t think that\u0027s good enoug. We shouldn\u0027t pass unaligned data to the callback and pretend it can be accessed directly.",
+      "revId": "f81af24446c478f701f127971892303140cdddb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
