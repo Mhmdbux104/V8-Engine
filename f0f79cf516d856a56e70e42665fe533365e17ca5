@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "f0f79cf516d856a56e70e42665fe533365e17ca5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54192042_f410c67d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-21T02:22:43Z",
+      "side": 1,
+      "message": "Hi Jakob, \nThe presubmit check for this cl was failed for the reason of \"Missing LGTM from an OWNER for modified files:\". Although both Brice and I had given LGTM and CQ+2, it\u0027s still failed. Would you pls help to check or give LGTM? Thanks!\n ",
+      "revId": "f0f79cf516d856a56e70e42665fe533365e17ca5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
