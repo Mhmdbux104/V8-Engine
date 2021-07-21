@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24eb6bb0_03bff3af",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-21T16:03:18Z",
+      "side": 1,
+      "message": "Ah wait, maybe I misunderstood. This suggested change is contingent on keeping just \none map, right?",
+      "parentUuid": "e3b6ff21_2e57641b",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5a2602e_2eb84ea0",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 1
