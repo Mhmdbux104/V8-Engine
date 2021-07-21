@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3cdbb4d_24948c0e",
+        "filename": "include/cppgc/visitor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T18:03:18Z",
+      "side": 1,
+      "message": "By the time we do roots processing, the memory that holds a (W)CTP may already have been poisoned. So even for tracing we may already need to reach into poisoned memory as the (W)CTP is not yet cleared.",
+      "parentUuid": "1dd05eeb_92a1fdb2",
+      "range": {
+        "startLine": 339,
+        "startChar": 18,
+        "endLine": 339,
+        "endChar": 27
+      },
+      "revId": "1ea1a351b900f98999bd4a38b8031b2ea0f65e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370a5039_7e09fd49",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-21T17:11:12Z",
       "side": 1,
       "message": "I assume this test doesn\u0027t terminate the heap simply because it should clear on regular GC as well, right?\nIf this was a call to Terminate the test would still work.",
+      "range": {
+        "startLine": 479,
+        "startChar": 8,
+        "endLine": 479,
+        "endChar": 22
+      },
+      "revId": "1ea1a351b900f98999bd4a38b8031b2ea0f65e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaf9971_a6f8bb51",
+        "filename": "test/unittests/heap/cppgc/sweeper-unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T18:03:18Z",
+      "side": 1,
+      "message": "Yeah, Terminate() works for both CTP and WCTP. \n\nThe regular GC can only clear WCTP.\n\nI adjusted the other test to also handle the WCTP in the Terminate() case.",
+      "parentUuid": "370a5039_7e09fd49",
       "range": {
         "startLine": 479,
         "startChar": 8,
