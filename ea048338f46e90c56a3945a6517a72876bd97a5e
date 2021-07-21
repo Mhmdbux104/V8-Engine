@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710a7450_6c8e1a98",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 804,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-21T11:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e01bc6d3_a7654c73",
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "720036af_cc2220b5",
@@ -280,6 +298,30 @@
       "side": 1,
       "message": "It may work, but what I meant is that you don\u0027t use these extra types in WasmGenerator (yet). So we should defer such change until we actually need it.",
       "parentUuid": "f87e3328_abdc9f75",
+      "range": {
+        "startLine": 1728,
+        "startChar": 24,
+        "endLine": 1729,
+        "endChar": 59
+      },
+      "revId": "ea048338f46e90c56a3945a6517a72876bd97a5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0365588_5afcd7bc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1729,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-21T11:51:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cf8758db_855c66de",
       "range": {
         "startLine": 1728,
         "startChar": 24,
