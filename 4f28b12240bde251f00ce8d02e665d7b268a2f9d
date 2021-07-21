@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d921ce1d_0dd334a7",
+        "filename": "test/unittests/debug/debug-property-iterator-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T12:56:15Z",
+      "side": 1,
+      "message": "here and throughout, you can just use Object::New",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 63
+      },
+      "revId": "4f28b12240bde251f00ce8d02e665d7b268a2f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799118fb_62ccb2e3",
+        "filename": "test/unittests/runtime/runtime-debug-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-21T12:56:15Z",
+      "side": 1,
+      "message": "use v8::internal since you\u0027re testing internals anyway.",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 13,
+        "endChar": 17
+      },
+      "revId": "4f28b12240bde251f00ce8d02e665d7b268a2f9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
