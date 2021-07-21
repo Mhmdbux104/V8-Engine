@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3b6ff21_2e57641b",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-21T15:05:33Z",
+      "side": 1,
+      "message": "Good eye.",
+      "parentUuid": "6f0c933b_eed0e581",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c5a2602e_2eb84ea0",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "739efe43_1847eea5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4866,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-21T15:05:33Z",
+      "side": 1,
+      "message": "While the flag is removed, we still need the two maps depending on whether the RegExp is made with the /d flag. The idea was to not make result objects with an unused slot when /d isn\u0027t passed. I don\u0027t think think keeping two maps is too much complexity.",
+      "parentUuid": "c5a2602e_2eb84ea0",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc4f5dcc_8a5d8f42",
         "filename": "src/init/bootstrapper.cc",
         "patchSetId": 1
@@ -48,6 +84,24 @@
       "writtenOn": "2021-07-21T05:23:44Z",
       "side": 1,
       "message": "This context field seems no longer needed(?)",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc18127_e3d7a788",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-21T15:05:33Z",
+      "side": 1,
+      "message": "It is used in this block: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-regexp-gen.cc;l\u003d118-128",
+      "parentUuid": "dc4f5dcc_8a5d8f42",
       "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
