@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nManos: for general review.\nMichael: for src/heap/OWNERS. Thanks for your help with validating the plan!\n\nIgor: FYI.",
       "revId": "db2de84f6589019156d7227d90075ae9c5c883e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f453a59c_3fb04a44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T14:29:00Z",
+      "side": 1,
+      "message": "lgtm, thanks for explaining",
+      "revId": "db2de84f6589019156d7227d90075ae9c5c883e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23072be0_481d5f22",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-21T14:29:00Z",
+      "side": 1,
+      "message": "nit: Do we need to add a comment into WasmStruct::BodyDescriptor as well there saying why the type is still okay?",
+      "range": {
+        "startLine": 141,
+        "startChar": 13,
+        "endLine": 141,
+        "endChar": 25
+      },
+      "revId": "db2de84f6589019156d7227d90075ae9c5c883e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
