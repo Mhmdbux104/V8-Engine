@@ -126,6 +126,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e7da46e_7e64f071",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-21T14:38:33Z",
+      "side": 1,
+      "message": "We already use wasm trap handling on ASan and MSan on other platforms, so that should work.",
+      "parentUuid": "08626386_6e291168",
+      "revId": "0f9e4a45af87777f1db75fa25be5d665f1e4188d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b65fe29_05f87c95",
