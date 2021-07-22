@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "95bf4264_3a532d8e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-22T13:51:10Z",
+      "side": 1,
+      "message": "ok, could you maybe update the commit message.",
+      "parentUuid": "a6ecaa39_caf62f57",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 40
+      },
+      "revId": "ec3756ab8b44a59408f188a536c3968f3f0aef24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1a058d28_17be9b12",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 7
