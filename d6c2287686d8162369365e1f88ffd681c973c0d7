@@ -16,6 +16,23 @@
       "message": "PTAL. This should disable the test on arm hardware but not on the arm simulator. However, when I tried to run the test locally with this, I could not run it. I see the same condition for other tests. Is this correct?",
       "revId": "d6c2287686d8162369365e1f88ffd681c973c0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6926de_349d178a",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-22T13:10:57Z",
+      "side": 1,
+      "message": "I think the logic isn\u0027t right. Also not in the item above. Here it should be:\n  \u0027wasm/atomics\u0027: [PASS, [\u0027arch \u003d\u003d arm and not simulator_run\u0027, SKIP]],\n  \nWithout the PASS, I think it will just get an overall SKIP state...",
+      "revId": "d6c2287686d8162369365e1f88ffd681c973c0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
