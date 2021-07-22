@@ -16,6 +16,23 @@
       "message": "hey @shu, what\u0027s the next step to get this patch submitted to commit queue?",
       "revId": "6768ee2fc65f8d8fd466fdc1f2a890f78c6b3dae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56a959a_e6fc2222",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-22T13:57:51Z",
+      "side": 1,
+      "message": "Ah, are you not able to click the \"Submit to CQ\" button up top? I can submit it for you.",
+      "revId": "6768ee2fc65f8d8fd466fdc1f2a890f78c6b3dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
