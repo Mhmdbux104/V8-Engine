@@ -292,6 +292,7 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
   void F64x2Max(XMMRegister dst, XMMRegister lhs, XMMRegister rhs,
                 XMMRegister scratch);
   void F32x4Splat(XMMRegister dst, DoubleRegister src);
+  void F32x4Splat(XMMRegister dst, Operand src);
   void F32x4ExtractLane(FloatRegister dst, XMMRegister src, uint8_t lane);
   void S128Store32Lane(Operand dst, XMMRegister src, uint8_t laneidx);
   void I16x8ExtMulLow(XMMRegister dst, XMMRegister src1, XMMRegister src2,
@@ -322,8 +323,25 @@ class V8_EXPORT_PRIVATE SharedTurboAssembler : public TurboAssemblerBase {
                               XMMRegister scratch);
   void S128Not(XMMRegister dst, XMMRegister src, XMMRegister scratch);
   // Requires dst == mask when AVX is not supported.
-  void S128Select(XMMRegister dst, XMMRegister mask, XMMRegister src1,
-                  XMMRegister src2, XMMRegister scratch);
+  template <typename Src1, typename Src2>
+  void S128Select(XMMRegister dst, XMMRegister mask, Src1 src1, Src2 src2,
+                  XMMRegister scratch) {
+    // v128.select = v128.or(v128.and(v1, c), v128.andnot(v2, c)).
+    // pandn(x, y) = !x & y, so we have to flip the mask and input.
+    if (CpuFeatures::IsSupported(AVX)) {
+      CpuFeatureScope avx_scope(this, AVX);
+      vpandn(scratch, mask, src2);
+      vpand(dst, mask, src1);
+      vpor(dst, dst, scratch);
+    } else {
+      DCHECK_EQ(dst, mask);
+      // Use float ops as they are 1 byte shorter than int ops.
+      movaps(scratch, mask);
+      andnps(scratch, src2);
+      andps(dst, src1);
+      orps(dst, scratch);
+    }
+  }
 };
 }  // namespace internal
 }  // namespace v8

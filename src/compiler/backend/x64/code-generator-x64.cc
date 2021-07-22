@@ -4,6 +4,7 @@
 
 #include <limits>
 
+#include "src/base/bits.h"
 #include "src/base/overflowing-math.h"
 #include "src/codegen/assembler.h"
 #include "src/codegen/cpu-features.h"
@@ -17,6 +18,7 @@
 #include "src/compiler/backend/code-generator.h"
 #include "src/compiler/backend/gap-resolver.h"
 #include "src/compiler/backend/instruction-codes.h"
+#include "src/compiler/frame.h"
 #include "src/compiler/node-matchers.h"
 #include "src/compiler/osr.h"
 #include "src/heap/memory-chunk.h"
@@ -220,9 +222,9 @@ class OutOfLineTruncateDoubleToI final : public OutOfLineCode {
   }
 
   void Generate() final {
-    __ AllocateStackSpace(kDoubleSize);
+    __ AllocateStackSpace(kSimd128Size);
     unwinding_info_writer_->MaybeIncreaseBaseOffsetAt(__ pc_offset(),
-                                                      kDoubleSize);
+                                                      kSimd128Size);
     __ Movsd(MemOperand(rsp, 0), input_);
 #if V8_ENABLE_WEBASSEMBLY
     if (stub_mode_ == StubCallMode::kCallWasmRuntimeStub) {
@@ -242,9 +244,9 @@ class OutOfLineTruncateDoubleToI final : public OutOfLineCode {
       __ Call(BUILTIN_CODE(isolate_, DoubleToI), RelocInfo::CODE_TARGET);
     }
     __ movl(result_, MemOperand(rsp, 0));
-    __ addq(rsp, Immediate(kDoubleSize));
+    __ addq(rsp, Immediate(kSimd128Size));
     unwinding_info_writer_->MaybeIncreaseBaseOffsetAt(__ pc_offset(),
-                                                      -kDoubleSize);
+                                                      -kSimd128Size);
   }
 
  private:
@@ -768,7 +770,7 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
 // Handles both SSE and AVX codegen. For SSE we use DefineSameAsFirst, so the
 // dst and first src will be the same. For AVX we don't restrict it that way, so
 // we will omit unnecessary moves.
-#define ASSEMBLE_SIMD_BINOP(opcode)                                      \
+#define ASSEMBLE_SIMD_BINOP_OLD(opcode)                                  \
   do {                                                                   \
     if (CpuFeatures::IsSupported(AVX)) {                                 \
       CpuFeatureScope avx_scope(tasm(), AVX);                            \
@@ -778,6 +780,26 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));   \
       __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1));   \
     }                                                                    \
+  } while (false)
+
+#define ASSEMBLE_SIMD_BINOP(opcode)                                    \
+  do {                                                                     \
+    if (CpuFeatures::IsSupported(AVX)) {                                   \
+      CpuFeatureScope avx_scope(tasm(), AVX);                              \
+      if (instr->InputAt(1)->IsSimd128Register()) {                        \
+        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
+                     i.InputSimd128Register(1));                           \
+      } else {                                                             \
+        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
+                     i.InputOperand(1));                                   \
+      }                                                                    \
+    } else {                                                               \
+      if (instr->InputAt(1)->IsSimd128Register()) {                        \
+        __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1));   \
+      } else {                                                             \
+        __ opcode(i.OutputSimd128Register(), i.InputOperand(1));           \
+      }                                                                    \
+    }                                                                      \
   } while (false)
 
 #define ASSEMBLE_SIMD_INSTR(opcode, dst_operand, index)      \
@@ -892,13 +914,19 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
   } while (false)
 
 void CodeGenerator::AssembleDeconstructFrame() {
+  ASM_CODE_COMMENT(tasm());
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
+
   __ movq(rsp, rbp);
+  if (FLAG_debug_code) {
+    __ CheckStackAlignment();
+  }
   __ popq(rbp);
 }
 
 void CodeGenerator::AssemblePrepareTailCall() {
   if (frame_access_state()->has_frame()) {
+    ASM_CODE_COMMENT(tasm());
     __ movq(rbp, MemOperand(rbp, 0));
   }
   frame_access_state()->SetFrameAccessToSP();
@@ -912,6 +940,7 @@ void AdjustStackPointerForTailCall(Instruction* instr,
                                    FrameAccessState* state,
                                    int new_slot_above_sp,
                                    bool allow_shrinkage = true) {
+  // depends if has frame or not?
   int stack_slot_delta;
   if (instr->HasCallDescriptorFlag(CallDescriptor::kIsTailCallForTierUp)) {
     // For this special tail-call mode, the callee has the same arguments and
@@ -933,11 +962,16 @@ void AdjustStackPointerForTailCall(Instruction* instr,
     stack_slot_delta = new_slot_above_sp - current_sp_offset;
   }
 
+  /* DCHECK_EQ(stack_slot_delta % 2, 0); */
   if (stack_slot_delta > 0) {
     assembler->AllocateStackSpace(stack_slot_delta * kSystemPointerSize);
     state->IncreaseSPDelta(stack_slot_delta);
   } else if (allow_shrinkage && stack_slot_delta < 0) {
     assembler->addq(rsp, Immediate(-stack_slot_delta * kSystemPointerSize));
+    // sp now points to the return address slot of tail caller.
+    // should be odd we want even number of slots to keep align, and + 1 for the
+    // return address slot.
+    /* DCHECK_EQ(-stack_slot_delta % 2, 1); */
     state->IncreaseSPDelta(stack_slot_delta);
   }
 }
@@ -952,6 +986,8 @@ void SetupSimdImmediateInRegister(TurboAssembler* assembler, uint32_t* imms,
 
 void CodeGenerator::AssembleTailCallBeforeGap(Instruction* instr,
                                               int first_unused_slot_offset) {
+  ASM_CODE_COMMENT(tasm());
+  /* __ RecordComment("Assemble tail call before gap"); */
   CodeGenerator::PushTypeFlags flags(kImmediatePush | kScalarPush);
   ZoneVector<MoveOperands*> pushes(zone());
   GetPushCompatibleMoves(instr, flags, &pushes);
@@ -991,8 +1027,20 @@ void CodeGenerator::AssembleTailCallBeforeGap(Instruction* instr,
 
 void CodeGenerator::AssembleTailCallAfterGap(Instruction* instr,
                                              int first_unused_slot_offset) {
+  ASM_CODE_COMMENT(tasm());
+  /* DCHECK_EQ(first_unused_slot_offset % 2, 0); */
   AdjustStackPointerForTailCall(instr, tasm(), linkage(), info(),
                                 frame_access_state(), first_unused_slot_offset);
+  InstructionOperandConverter g(this, instr);
+  int optional_padding_offset = g.InputInt32(instr->InputCount() - 2);
+  // without > 1, breaks FuzzAssembleMove
+  // with > 1, breaks C2JSFrames
+  if (optional_padding_offset % 2) {
+    int off = optional_padding_offset + 1; // for RA on stack
+    // overwrite 1 more slot above?
+    __ movq(Operand(rsp, off * kSystemPointerSize), Immediate(0));
+    /* __ Poke(padreg, optional_padding_offset * kSystemPointerSize); */
+  }
 }
 
 // Check that {kJavaScriptCallCodeStartRegister} is correct.
@@ -1043,6 +1091,10 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
   ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
   switch (arch_opcode) {
     case kArchCallCodeObject: {
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
+      ASM_CODE_COMMENT_STRING(tasm(), "call code object");
       if (HasImmediateInput(instr, 0)) {
         Handle<Code> code = i.InputCode(0);
         __ Call(code, RelocInfo::CODE_TARGET);
@@ -1059,19 +1111,30 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         }
       }
       RecordCallPosition(instr);
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
     case kArchCallBuiltinPointer: {
+      ASM_CODE_COMMENT_STRING(tasm(), "call builtin pointer");
       DCHECK(!HasImmediateInput(instr, 0));
       Register builtin_index = i.InputRegister(0);
       __ CallBuiltinByIndex(builtin_index);
       RecordCallPosition(instr);
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
 #if V8_ENABLE_WEBASSEMBLY
     case kArchCallWasmFunction: {
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
+
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
         Address wasm_code = static_cast<Address>(constant.ToInt64());
@@ -1093,6 +1156,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         }
       }
       RecordCallPosition(instr);
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       frame_access_state()->ClearSPDelta();
       break;
     }
@@ -1170,6 +1236,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       __ CallCodeTObject(rcx);
       frame_access_state()->ClearSPDelta();
       RecordCallPosition(instr);
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       break;
     }
     case kArchPrepareCallCFunction: {
@@ -1210,6 +1279,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       AssemblePrepareTailCall();
       break;
     case kArchCallCFunction: {
+      ASM_CODE_COMMENT_STRING(tasm(), "call c");
       int const num_parameters = MiscField::decode(instr->opcode());
       Label return_location;
 #if V8_ENABLE_WEBASSEMBLY
@@ -1250,6 +1320,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             __ RequiredStackSizeForCallerSaved(fp_mode_, kReturnRegister0);
         frame_access_state()->IncreaseSPDelta(bytes / kSystemPointerSize);
       }
+      __ CheckStackAlignment();
       // TODO(turbofan): Do we need an lfence here?
       break;
     }
@@ -2718,7 +2789,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Splat: {
-      __ F32x4Splat(i.OutputSimd128Register(), i.InputDoubleRegister(0));
+      if (instr->InputAt(0)->IsFloatRegister()) {
+        __ F32x4Splat(i.OutputSimd128Register(), i.InputDoubleRegister(0));
+      } else {
+        __ F32x4Splat(i.OutputSimd128Register(), i.InputOperand(0));
+      }
       break;
     }
     case kX64F32x4ExtractLane: {
@@ -3827,9 +3902,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64S128Select: {
-      __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
-                    i.InputSimd128Register(1), i.InputSimd128Register(2),
-                    kScratchDoubleReg);
+      if (instr->InputAt(1)->IsSimd128Register()) {
+        if (instr->InputAt(2)->IsSimd128Register()) {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputSimd128Register(1), i.InputSimd128Register(2),
+                        kScratchDoubleReg);
+        } else {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputSimd128Register(1), i.InputOperand(2),
+                        kScratchDoubleReg);
+        }
+      } else {
+        if (instr->InputAt(2)->IsSimd128Register()) {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputOperand(1), i.InputSimd128Register(2),
+                        kScratchDoubleReg);
+        } else {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputOperand(1), i.InputOperand(2),
+                        kScratchDoubleReg);
+        }
+      }
       break;
     }
     case kX64S128AndNot: {
@@ -4662,15 +4755,28 @@ void CodeGenerator::FinishFrame(Frame* frame) {
     }
     frame->AllocateSavedCalleeRegisterSlots(count);
   }
+
+  frame->AlignFrame(kSimd128Size);
+  /* if (call_descriptor->IsWasmFunctionCall() || */
+  /*     call_descriptor->IsWasmImportWrapper()) { */
+  /*   frame->AlignFrame(kSimd128Size); */
+  /* } */
 }
 
 void CodeGenerator::AssembleConstructFrame() {
   auto call_descriptor = linkage()->GetIncomingDescriptor();
+  DCHECK_EQ(frame()->GetTotalFrameSlotCount() % 2, 0);
+  DCHECK_EQ(frame()->GetReturnSlotCount() % 2, 0);
+  int required_slots =
+      frame()->GetTotalFrameSlotCount() - frame()->GetFixedSlotCount();
   if (frame_access_state()->has_frame()) {
     int pc_base = __ pc_offset();
 
     if (call_descriptor->IsCFunctionCall()) {
       __ pushq(rbp);
+      if (FLAG_debug_code) {
+        __ CheckStackAlignment();
+      }
       __ movq(rbp, rsp);
 #if V8_ENABLE_WEBASSEMBLY
       if (info()->GetOutputStackFrameType() == StackFrame::C_WASM_ENTRY) {
@@ -4680,9 +4786,23 @@ void CodeGenerator::AssembleConstructFrame() {
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
     } else if (call_descriptor->IsJSFunctionCall()) {
+      STATIC_ASSERT(InterpreterFrameConstants::kFixedFrameSize % 16 == 8);
+      static_assert(InterpreterFrameConstants::kFixedFrameSize == 56,
+                    "hi");  // 7
+      // return, rbp, context, jsfunction, arg, bytecode array, offset/fbv
+      DCHECK_EQ(required_slots % 2, 1);
       __ Prologue();
+      // Update required_slots count since we have just claimed one extra slot.
+      STATIC_ASSERT(TurboAssembler::kExtraSlotClaimedByPrologue == 1);
+      required_slots -= TurboAssembler::kExtraSlotClaimedByPrologue;
     } else {
       __ StubPrologue(info()->GetOutputStackFrameType());
+      /* if (call_descriptor->kind() == CallDescriptor::kCallCodeObject) { */
+      /*   // push padding */
+      /*   __ Push(Immediate(0)); */
+      /*   DCHECK_GE(required_slots, 1); */
+      /*   required_slots -= 1; */
+      /* } */
 #if V8_ENABLE_WEBASSEMBLY
       if (call_descriptor->IsWasmFunctionCall()) {
         __ pushq(kWasmInstanceRegister);
@@ -4699,6 +4819,7 @@ void CodeGenerator::AssembleConstructFrame() {
             kWasmInstanceRegister,
             FieldOperand(kWasmInstanceRegister, Tuple2::kValue1Offset));
         __ pushq(kWasmInstanceRegister);
+        // TODO(zhin): check alignment?
         if (call_descriptor->IsWasmCapiFunction()) {
           // Reserve space for saving the PC later.
           __ AllocateStackSpace(kSystemPointerSize);
@@ -4709,9 +4830,6 @@ void CodeGenerator::AssembleConstructFrame() {
 
     unwinding_info_writer_.MarkFrameConstructed(pc_base);
   }
-  int required_slots =
-      frame()->GetTotalFrameSlotCount() - frame()->GetFixedSlotCount();
-
   if (info()->is_osr()) {
     // TurboFan OSR-compiled functions cannot be entered directly.
     __ Abort(AbortReason::kShouldNotDirectlyEnterOsrFunction);
@@ -4722,7 +4840,10 @@ void CodeGenerator::AssembleConstructFrame() {
     // remaining stack slots.
     __ RecordComment("-- OSR entrypoint --");
     osr_pc_offset_ = __ pc_offset();
-    required_slots -= static_cast<int>(osr_helper()->UnoptimizedFrameSlots());
+    size_t unoptimized_frame_slots = osr_helper()->UnoptimizedFrameSlots();
+    DCHECK_EQ(unoptimized_frame_slots % 2, 1);
+    required_slots -=
+        unoptimized_frame_slots - TurboAssembler::kExtraSlotClaimedByPrologue;
     ResetSpeculationPoison();
   }
 
@@ -4769,6 +4890,24 @@ void CodeGenerator::AssembleConstructFrame() {
     required_slots -= frame()->GetReturnSlotCount();
     if (required_slots > 0) {
       __ AllocateStackSpace(required_slots * kSystemPointerSize);
+    }
+  }
+
+  if (call_descriptor->IsCFunctionCall()) {
+    // pushed rbp, pushed marker, and saved 1 slot for c_entry_fp
+    // if saves is odd, we want to allocate odd slots so we get aligned
+    // we don't need to allocate any new slots, but we will push all the
+    // callee saved, which is odd, so push 1 more slot
+    DCHECK_EQ(5, base::bits::CountPopulation(saves));
+    if (((required_slots > 0) && (required_slots % 2 == 0)) ||
+        (required_slots <= 0)) {
+      /* if (FLAG_debug_code) { */
+      /*   __ CheckStackAlignment(); */
+      /* } */
+      ASM_CODE_COMMENT_STRING(tasm(), "Push padding");
+      __ AllocateStackSpace(kSystemPointerSize);
+      // TODO(zhin): correct?
+      /* frame_access_state()->IncreaseSPDelta(1); */
     }
   }
 
@@ -4889,11 +5028,15 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & argc_reg.bit());
     __ cmpq(argc_reg, Immediate(parameter_slots_without_receiver));
     __ j(greater, &mismatch_return, Label::kNear);
-    __ Ret(parameter_slots * kSystemPointerSize, scratch_reg);
+    __ Ret(RoundUp(parameter_slots, 2) * kSystemPointerSize, scratch_reg);
     __ bind(&mismatch_return);
     __ PopReturnAddressTo(scratch_reg);
     __ leaq(rsp, Operand(rsp, argc_reg, times_system_pointer_size,
                          kSystemPointerSize));  // Also pop the receiver.
+    // Account for padding.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
+    __ CheckStackAlignment();
     // We use a return instead of a jump for better return address prediction.
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
@@ -4901,20 +5044,31 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     Register scratch_reg = r10;
     DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & scratch_reg.bit());
     int additional_count = g.ToConstant(additional_pop_count).ToInt32();
-    size_t pop_size = (parameter_slots + additional_count) * kSystemPointerSize;
+    size_t pop_size =
+        RoundUp(parameter_slots + additional_count, 2) * kSystemPointerSize;
     CHECK_LE(pop_size, static_cast<size_t>(std::numeric_limits<int>::max()));
     __ Ret(static_cast<int>(pop_size), scratch_reg);
-  } else {
-    Register pop_reg = g.ToRegister(additional_pop_count);
-    Register scratch_reg = pop_reg == r10 ? rcx : r10;
+  } else if (parameter_slots == 0) {
+    Register scratch_reg = r10;
     DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & scratch_reg.bit());
-    DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & pop_reg.bit());
-    int pop_size = static_cast<int>(parameter_slots * kSystemPointerSize);
+    Register pop_reg = g.ToRegister(additional_pop_count);
+    // add padding
+    __ addq(pop_reg, Immediate(1));
+    __ andq(pop_reg, Immediate(-2));
     __ PopReturnAddressTo(scratch_reg);
-    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size,
-                         static_cast<int>(pop_size)));
+    __ leaq(rsp, Operand(rsp, pop_reg, times_system_pointer_size, 0));
+    // Account for padding.
+    // TODO do we need this? we already account for it above.
+    __ addq(rsp, Immediate(kSystemPointerSize));
+    __ andq(rsp, Immediate(-16));
+    __ CheckStackAlignment();
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
+  } else {
+    Register scratch_reg = r10;
+    DCHECK_EQ(0u, call_descriptor->CalleeSavedRegisters() & scratch_reg.bit());
+    size_t pop_size = RoundUp(parameter_slots, 2) * kSystemPointerSize;
+    __ Ret(static_cast<int>(pop_size), scratch_reg);
   }
 }
 
