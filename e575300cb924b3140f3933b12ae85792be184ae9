@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a1b4ea7_a3b8a882",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-22T15:26:49Z",
+      "side": 1,
+      "message": "Good call, I moved this code to a shared helper.",
+      "parentUuid": "ab22d2c9_9eefa2ca",
+      "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9f4e1c3_36e324d8",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-22T09:34:21Z",
       "side": 1,
       "message": "IIUC, the reason we call CompileOptimized directly here is because we want to go from Bytecode-\u003eTurboFan directly by passing turboprop and we don\u0027t have a mechanism to do that currently right? Not for this CL, but I was wondering if we should merge OptimizeFunctionOnNextCall and OptimizeFunctionForTopTier by either calling Compiler::CompileOptimized in OptimizeFunctionOnNextCall too or by adding a mechanism to tier up to TurboFan directly. If we want to do that should we leave a TODO here?",
+      "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b126711_4384226e",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002763
+      },
+      "writtenOn": "2021-07-22T15:26:49Z",
+      "side": 1,
+      "message": "Yes that\u0027s the reason. My first approach was actually what you mention of calling Compiler::CompileOptimized(kMidTier) in the OptimizeFunctionOnNextCall (so that it tiers up to top-tier on the next function call), however this doesn\u0027t work as the static analyser tests fail when we are compiling the code with TurboProp so we want to skip the mid tier entirely. Agree that we should eventually merge this with OptimizeFunctionOnNextCall, but to do so we need a mechanism to specify the tier to optimize to when marking the function for optimization. I\u0027ll add a TODO here.",
+      "parentUuid": "b9f4e1c3_36e324d8",
       "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
