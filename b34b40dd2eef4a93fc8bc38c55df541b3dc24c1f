@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910b843e_9334435b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "LGTM with comment from my side. Please have someone from V8 also sign-off on this.",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114329b4_50f5386e",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "Nit: Remove log message.",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d55e38_adb51688",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "Nit: Remove log message.",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabf3faf_05e1cd85",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "Nit: Remove log message.",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d809803_2ef7ed2a",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "This looks a bit strange. Can you add a comment stating that we walk up til `null` because Done() is implemented based on the `prototype_iterator_` being at the end?",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48920d0_be53138e",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-22T06:48:32Z",
+      "side": 1,
+      "message": "Nit: Remove log message.",
+      "revId": "b34b40dd2eef4a93fc8bc38c55df541b3dc24c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
