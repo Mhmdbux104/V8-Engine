@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5532c0_1148399f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-22T15:45:44Z",
+      "side": 1,
+      "message": "Thanks for the review! Updated, PTAL again.",
+      "parentUuid": "895d2f42_af9fc537",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae3ac7a3_56c4619d",
