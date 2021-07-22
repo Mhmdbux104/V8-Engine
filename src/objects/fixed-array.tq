@@ -26,7 +26,7 @@ extern class FixedDoubleArray extends FixedArrayBase {
 @generateCppClass
 extern class WeakFixedArray extends HeapObject {
   const length: Smi;
-  @cppRelaxedLoad objects[length]: MaybeObject;
+  objects[length]: MaybeObject;
 }
 
 @generateCppClass

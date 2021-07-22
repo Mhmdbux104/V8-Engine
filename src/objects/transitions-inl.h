@@ -37,15 +37,23 @@ WeakFixedArray TransitionArray::GetPrototypeTransitions() {
   return WeakFixedArray::cast(prototype_transitions);
 }
 
+WeakFixedArray TransitionArray::GetPrototypeTransitions(AcquireLoadTag tag) {
+  DCHECK(HasPrototypeTransitions());  // Callers must check first.
+  Object prototype_transitions =
+      get(kPrototypeTransitionsIndex, tag)->GetHeapObjectAssumeStrong();
+  return WeakFixedArray::cast(prototype_transitions);
+}
+
 HeapObjectSlot TransitionArray::GetKeySlot(int transition_number) {
   DCHECK(transition_number < number_of_transitions());
   return HeapObjectSlot(RawFieldOfElementAt(ToKeyIndex(transition_number)));
 }
 
-void TransitionArray::SetPrototypeTransitions(WeakFixedArray transitions) {
+void TransitionArray::SetPrototypeTransitions(WeakFixedArray transitions,
+                                              ReleaseStoreTag tag) {
   DCHECK(transitions.IsWeakFixedArray());
-  WeakFixedArray::Set(kPrototypeTransitionsIndex,
-                      HeapObjectReference::Strong(transitions));
+  WeakFixedArray::set(kPrototypeTransitionsIndex,
+                      HeapObjectReference::Strong(transitions), tag);
 }
 
 int TransitionArray::NumberOfPrototypeTransitions(

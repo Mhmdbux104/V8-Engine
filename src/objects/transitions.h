@@ -194,7 +194,8 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   inline Map GetTargetMapFromWeakRef();
 
   void EnsureHasFullTransitionArray();
-  void SetPrototypeTransitions(Handle<WeakFixedArray> proto_transitions);
+  void SetPrototypeTransitions(Handle<WeakFixedArray> prototype_transitions,
+                               ReleaseStoreTag);
   WeakFixedArray GetPrototypeTransitions();
 
   void TraverseTransitionTreeInternal(TraverseCallback callback,
@@ -230,6 +231,7 @@ class TransitionArray : public WeakFixedArray {
   DECL_CAST(TransitionArray)
 
   inline WeakFixedArray GetPrototypeTransitions();
+  inline WeakFixedArray GetPrototypeTransitions(AcquireLoadTag);
   inline bool HasPrototypeTransitions();
 
   // Accessors for fetching instance transition at transition number.
@@ -304,7 +306,8 @@ class TransitionArray : public WeakFixedArray {
   static const int kProtoTransitionHeaderSize = 1;
   static const int kMaxCachedPrototypeTransitions = 256;
 
-  inline void SetPrototypeTransitions(WeakFixedArray prototype_transitions);
+  inline void SetPrototypeTransitions(WeakFixedArray proto_transitions,
+                                      ReleaseStoreTag);
 
   static inline int NumberOfPrototypeTransitions(
       WeakFixedArray proto_transitions);

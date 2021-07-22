@@ -430,6 +430,60 @@ void FixedDoubleArray::FillWithHoles(int from, int to) {
   }
 }
 
+MaybeObject WeakFixedArray::get(int index) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return get(cage_base, index);
+}
+
+MaybeObject WeakFixedArray::get(PtrComprCageBase cage_base, int index) const {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  return TaggedField<MaybeObject>::load(*this, OffsetOfElementAt(index));
+}
+
+void WeakFixedArray::set(int index, MaybeObject value, WriteBarrierMode mode) {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  TaggedField<MaybeObject>::store(*this, OffsetOfElementAt(index), value);
+  CONDITIONAL_WEAK_WRITE_BARRIER(*this, OffsetOfElementAt(index), value, mode);
+}
+
+MaybeObject WeakFixedArray::get(int index, RelaxedLoadTag tag) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return get(cage_base, index, tag);
+}
+
+MaybeObject WeakFixedArray::get(PtrComprCageBase cage_base, int index,
+                                RelaxedLoadTag) const {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  return RELAXED_READ_WEAK_FIELD(*this, OffsetOfElementAt(index));
+}
+
+void WeakFixedArray::set(int index, MaybeObject value, RelaxedStoreTag,
+                         WriteBarrierMode mode) {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  RELAXED_WRITE_WEAK_FIELD(*this, OffsetOfElementAt(index), value);
+  CONDITIONAL_WEAK_WRITE_BARRIER(*this, OffsetOfElementAt(index), value, mode);
+}
+
+MaybeObject WeakFixedArray::get(int index, AcquireLoadTag) const {
+  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  return get(cage_base, index);
+}
+
+MaybeObject WeakFixedArray::get(PtrComprCageBase cage_base, int index,
+                                AcquireLoadTag) const {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  return TaggedField<MaybeObject>::Acquire_Load(*this,
+                                                OffsetOfElementAt(index));
+}
+
+void WeakFixedArray::set(int index, MaybeObject value, ReleaseStoreTag,
+                         WriteBarrierMode mode) {
+  DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
+  TaggedField<MaybeObject>::Release_Store(*this, OffsetOfElementAt(index),
+                                          value);
+  CONDITIONAL_WEAK_WRITE_BARRIER(*this, OffsetOfElementAt(index), value, mode);
+}
+
 MaybeObject WeakFixedArray::Get(int index) const {
   PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
   return Get(cage_base, index);
@@ -437,7 +491,7 @@ MaybeObject WeakFixedArray::Get(int index) const {
 
 MaybeObject WeakFixedArray::Get(PtrComprCageBase cage_base, int index) const {
   DCHECK_LT(static_cast<unsigned>(index), static_cast<unsigned>(length()));
-  return objects(cage_base, index, kRelaxedLoad);
+  return get(cage_base, index, kRelaxedLoad);
 }
 
 void WeakFixedArray::Set(int index, MaybeObject value, WriteBarrierMode mode) {

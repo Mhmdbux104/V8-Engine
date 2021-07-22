@@ -200,7 +200,8 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
   }
 
   if (array.HasPrototypeTransitions()) {
-    result->SetPrototypeTransitions(array.GetPrototypeTransitions());
+    result->SetPrototypeTransitions(array.GetPrototypeTransitions(),
+                                    kReleaseStore);
   }
 
   DCHECK_NE(kNotFound, insertion_index);
@@ -389,7 +390,7 @@ void TransitionsAccessor::PutPrototypeTransition(Handle<Object> prototype,
       cache = TransitionArray::GrowPrototypeTransitionArray(
           cache, 2 * transitions, isolate_);
       Reload();
-      SetPrototypeTransitions(cache);
+      SetPrototypeTransitions(cache, kReleaseStore);
     }
   }
 
@@ -482,9 +483,9 @@ void TransitionsAccessor::ReplaceTransitions(MaybeObject new_transitions) {
 }
 
 void TransitionsAccessor::SetPrototypeTransitions(
-    Handle<WeakFixedArray> proto_transitions) {
+    Handle<WeakFixedArray> proto_transitions, ReleaseStoreTag tag) {
   EnsureHasFullTransitionArray();
-  transitions().SetPrototypeTransitions(*proto_transitions);
+  transitions().SetPrototypeTransitions(*proto_transitions, tag);
 }
 
 void TransitionsAccessor::EnsureHasFullTransitionArray() {
@@ -524,7 +525,8 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
     }
     case kFullTransitionArray: {
       if (transitions().HasPrototypeTransitions()) {
-        WeakFixedArray proto_trans = transitions().GetPrototypeTransitions();
+        WeakFixedArray proto_trans =
+            transitions().GetPrototypeTransitions(kAcquireLoad);
         int length = TransitionArray::NumberOfPrototypeTransitions(proto_trans);
         for (int i = 0; i < length; ++i) {
           int index = TransitionArray::kProtoTransitionHeaderSize + i;
