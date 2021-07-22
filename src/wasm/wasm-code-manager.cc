@@ -823,7 +823,10 @@ BoundsCheckStrategy GetBoundsChecks(const WasmModule* module) {
   if (FLAG_wasm_enforce_bounds_checks) return kExplicitBoundsChecks;
   // We do not have trap handler support for memory64 yet.
   if (module->is_memory64) return kExplicitBoundsChecks;
+    // TODO(clemensb): Try reenabling trap handling in MSan.
+#ifndef MEMORY_SANITIZER
   if (trap_handler::IsTrapHandlerEnabled()) return kTrapHandler;
+#endif
   return kExplicitBoundsChecks;
 }
 }  // namespace
