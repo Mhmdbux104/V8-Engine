@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc8557a_083a2696",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2161,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T07:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfe5de7e_d44adda9",
+      "revId": "c710a98329183348ba84bf3d6e13d2d34315c315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "963bbbc6_7099b022",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-21T15:58:06Z",
       "side": 1,
       "message": "I think this might not be necessary since on each call the stack for the JS function was the same as it was when we entered the function; and it seems like we don\u0027t do additional checks for runtime calls?",
+      "revId": "c710a98329183348ba84bf3d6e13d2d34315c315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9630c048_78a8af8b",
+        "filename": "src/runtime/runtime-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T07:31:31Z",
+      "side": 1,
+      "message": "I\u0027ll add a TODO, I agree that this sounds right but I don\u0027t want to risk it being wrong (since this is blocking SP launch)",
+      "parentUuid": "963bbbc6_7099b022",
       "revId": "c710a98329183348ba84bf3d6e13d2d34315c315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
