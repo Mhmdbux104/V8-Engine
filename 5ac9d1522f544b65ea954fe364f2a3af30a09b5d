@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34b5ba3_a0349037",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T14:29:44Z",
+      "side": 1,
+      "message": "Thanks, I think the larger diff is worth the increase in readability",
+      "parentUuid": "51765440_2c5c6ed9",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "5ac9d1522f544b65ea954fe364f2a3af30a09b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72b802e0_f55215c2",
