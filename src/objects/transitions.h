@@ -6,6 +6,7 @@
 #define V8_OBJECTS_TRANSITIONS_H_
 
 #include "src/common/checks.h"
+#include "src/execution/isolate.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/map.h"
@@ -110,7 +111,17 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   void TraverseTransitionTree(TraverseCallback callback) {
     // Make sure that we do not allocate in the callback.
     DisallowGarbageCollection no_gc;
-    TraverseTransitionTreeInternal(callback, &no_gc);
+    TraverseTransitionTreeInternal(isolate_, callback, &no_gc);
+  }
+
+  void TraverseTransitionTree(LocalIsolate* isolate,
+                              TraverseCallback callback) {
+    // Make sure that we do not allocate in the callback.
+    DisallowGarbageCollection no_gc;
+    DCHECK(concurrent_access_);
+    base::SharedMutexGuardIf<base::kShared> scope(
+        isolate_->full_transition_array_access(), concurrent_access_);
+    TraverseTransitionTreeInternal(isolate, callback, &no_gc);
   }
 
   // ===== PROTOTYPE TRANSITIONS =====
@@ -197,7 +208,9 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   void SetPrototypeTransitions(Handle<WeakFixedArray> proto_transitions);
   WeakFixedArray GetPrototypeTransitions();
 
-  void TraverseTransitionTreeInternal(TraverseCallback callback,
+  template <class IsolateT>
+  void TraverseTransitionTreeInternal(IsolateT* isolate,
+                                      TraverseCallback callback,
                                       DisallowGarbageCollection* no_gc);
 
   Isolate* isolate_;

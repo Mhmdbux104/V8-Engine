@@ -386,6 +386,8 @@ void TransitionsAccessor::PutPrototypeTransition(Handle<Object> prototype,
     // Grow the array if compacting it doesn't free space.
     if (!TransitionArray::CompactPrototypeTransitionArray(isolate_, *cache)) {
       if (capacity == TransitionArray::kMaxCachedPrototypeTransitions) return;
+      base::SharedMutexGuard<base::kExclusive> scope(
+          isolate_->full_transition_array_access());
       cache = TransitionArray::GrowPrototypeTransitionArray(
           cache, 2 * transitions, isolate_);
       Reload();
@@ -508,18 +510,20 @@ void TransitionsAccessor::EnsureHasFullTransitionArray() {
   Reload();  // Reload after replacing transitions.
 }
 
+template <class IsolateT>
 void TransitionsAccessor::TraverseTransitionTreeInternal(
-    TraverseCallback callback, DisallowGarbageCollection* no_gc) {
+    IsolateT* isolate, TraverseCallback callback,
+    DisallowGarbageCollection* no_gc) {
   switch (encoding()) {
     case kPrototypeInfo:
     case kUninitialized:
     case kMigrationTarget:
       break;
     case kWeakRef: {
-      Map simple_target =
-          Map::cast(raw_transitions_->GetHeapObjectAssumeWeak());
-      TransitionsAccessor(isolate_, simple_target, no_gc)
-          .TraverseTransitionTreeInternal(callback, no_gc);
+      Handle<Map> simple_target(
+          Map::cast(raw_transitions_->GetHeapObjectAssumeWeak()), isolate_);
+      TransitionsAccessor(isolate_, simple_target, concurrent_access_)
+          .TraverseTransitionTreeInternal(isolate, callback, no_gc);
       break;
     }
     case kFullTransitionArray: {
@@ -531,22 +535,29 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
           MaybeObject target = proto_trans.Get(index);
           HeapObject heap_object;
           if (target->GetHeapObjectIfWeak(&heap_object)) {
-            TransitionsAccessor(isolate_, Map::cast(heap_object), no_gc)
-                .TraverseTransitionTreeInternal(callback, no_gc);
+            Handle<Map> target_handle(Map::cast(heap_object), isolate);
+            TransitionsAccessor(isolate_, target_handle, concurrent_access_)
+                .TraverseTransitionTreeInternal(isolate, callback, no_gc);
           } else {
             DCHECK(target->IsCleared());
           }
         }
       }
       for (int i = 0; i < transitions().number_of_transitions(); ++i) {
-        TransitionsAccessor(isolate_, transitions().GetTarget(i), no_gc)
-            .TraverseTransitionTreeInternal(callback, no_gc);
+        Handle<Map> target(transitions().GetTarget(i), isolate);
+        TransitionsAccessor(isolate_, target, concurrent_access_)
+            .TraverseTransitionTreeInternal(isolate, callback, no_gc);
       }
       break;
     }
   }
   callback(map_);
 }
+
+template void TransitionsAccessor::TraverseTransitionTreeInternal(
+    Isolate*, TraverseCallback, DisallowGarbageCollection*);
+template void TransitionsAccessor::TraverseTransitionTreeInternal(
+    LocalIsolate*, TraverseCallback, DisallowGarbageCollection*);
 
 #ifdef DEBUG
 void TransitionsAccessor::CheckNewTransitionsAreConsistent(
