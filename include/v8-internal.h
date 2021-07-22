@@ -21,6 +21,9 @@ class Isolate;
 
 namespace internal {
 
+// Called when a ToLocalChecked is called on an empty Local.
+V8_EXPORT void ToLocalEmpty();
+
 class Isolate;
 
 typedef uintptr_t Address;

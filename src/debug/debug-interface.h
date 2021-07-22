@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-handles.h"
 #include "include/v8-util.h"
 #include "include/v8.h"
 #include "src/base/platform/time.h"

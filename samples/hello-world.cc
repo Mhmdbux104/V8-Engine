@@ -7,6 +7,7 @@
 #include <string.h>
 
 #include "include/libplatform/libplatform.h"
+#include "include/v8-handles.h"
 #include "include/v8.h"
 
 int main(int argc, char* argv[]) {
