@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e2df30_bfc0cfbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-07-22T15:01:37Z",
+      "side": 1,
+      "message": "Hello Jakob, could you please add LGTM on this due to CQ issue on https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1231999",
+      "revId": "08684ed9c1f27afb8f3709ded74f26a128fec861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
