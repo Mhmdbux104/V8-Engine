@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3e6d2d_56965e55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-22T09:34:21Z",
+      "side": 1,
+      "message": "Thanks Ross! lgtm.",
+      "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab22d2c9_9eefa2ca",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-22T09:34:21Z",
+      "side": 1,
+      "message": "I was thinking we could share this code with OptimizeFunctionOnNextCall but if we want to merge OptimizeFunctionOnNextCall and OptimizeFunctionForTopTier in future ( as I said in a later comment) I guess we can leave this as is.",
+      "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f4e1c3_36e324d8",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-22T09:34:21Z",
+      "side": 1,
+      "message": "IIUC, the reason we call CompileOptimized directly here is because we want to go from Bytecode-\u003eTurboFan directly by passing turboprop and we don\u0027t have a mechanism to do that currently right? Not for this CL, but I was wondering if we should merge OptimizeFunctionOnNextCall and OptimizeFunctionForTopTier by either calling Compiler::CompileOptimized in OptimizeFunctionOnNextCall too or by adding a mechanism to tier up to TurboFan directly. If we want to do that should we leave a TODO here?",
+      "revId": "e575300cb924b3140f3933b12ae85792be184ae9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
