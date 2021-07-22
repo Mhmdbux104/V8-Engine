@@ -46,6 +46,8 @@
 ['system == macos', {
   # Bug(v8:11399): Deadlock on Mac.
   'cpu-profiler/console-profile-wasm': [SKIP],
+  # https://crbug.com/1231890
+  'runtime/remote-object': [SKIP],
 }],
 
 ##############################################################################
