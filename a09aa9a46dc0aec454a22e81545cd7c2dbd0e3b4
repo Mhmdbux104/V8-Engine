@@ -16,6 +16,40 @@
       "message": "https://chromium-review.googlesource.com/c/v8/v8/+/3045345 took you over... I had no time due to meetings. Generally, please find V8 reviewers for quick turn around time of this, ideally the current build sheriff.",
       "revId": "a09aa9a46dc0aec454a22e81545cd7c2dbd0e3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e972b49a_1ea944d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-22T16:42:25Z",
+      "side": 1,
+      "message": "s ",
+      "revId": "a09aa9a46dc0aec454a22e81545cd7c2dbd0e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f968f241_e7293eec",
+        "filename": "test/inspector/inspector.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-22T16:42:25Z",
+      "side": 1,
+      "message": "As discussed elsewhere: Please skip on mac asan only. Not on all mac and all asan.\n\nYou can also refine an additional condition like e.g. in line 12.",
+      "revId": "a09aa9a46dc0aec454a22e81545cd7c2dbd0e3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
