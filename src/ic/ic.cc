@@ -2867,6 +2867,7 @@ RUNTIME_FUNCTION(Runtime_ElementsTransitionAndStoreIC_Miss) {
   }
 }
 
+/*
 static bool CanFastCloneObject(Handle<Map> map) {
   DisallowGarbageCollection no_gc;
   if (map->IsNullOrUndefinedMap()) return true;
@@ -2940,6 +2941,7 @@ static Handle<Map> FastCloneObjectMap(Isolate* isolate, Handle<Map> source_map,
 
   return map;
 }
+*/
 
 static MaybeHandle<JSObject> CloneObjectSlowPath(Isolate* isolate,
                                                  Handle<Object> source,
@@ -2947,6 +2949,13 @@ static MaybeHandle<JSObject> CloneObjectSlowPath(Isolate* isolate,
   Handle<JSObject> new_object;
   if (flags & ObjectLiteral::kHasNullPrototype) {
     new_object = isolate->factory()->NewJSObjectWithNullProto();
+  } else if (source->IsJSObject()) {
+    Map source_map = JSObject::cast(*source).map();
+    int properties = source_map.GetInObjectProperties() -
+                     source_map.UnusedInObjectProperties();
+    Handle<Map> map = isolate->factory()->ObjectLiteralMapFromCache(
+        isolate->native_context(), properties);
+    new_object = isolate->factory()->NewJSObjectFromMap(map);
   } else {
     Handle<JSFunction> constructor(isolate->native_context()->object_function(),
                                    isolate);
@@ -2965,32 +2974,50 @@ static MaybeHandle<JSObject> CloneObjectSlowPath(Isolate* isolate,
   return new_object;
 }
 
+RUNTIME_FUNCTION(Runtime_CloneObjectIC_Slow) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+  Handle<Object> source = args.at<Object>(0);
+  CONVERT_SMI_ARG_CHECKED(flags, 1);
+  RETURN_RESULT_OR_FAILURE(isolate,
+                           CloneObjectSlowPath(isolate, source, flags));
+}
+
 RUNTIME_FUNCTION(Runtime_CloneObjectIC_Miss) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
   Handle<Object> source = args.at<Object>(0);
   CONVERT_SMI_ARG_CHECKED(flags, 1);
 
-  if (!MigrateDeprecated(isolate, source)) {
+  Handle<HeapObject> maybe_vector = args.at<HeapObject>(3);
+  if (maybe_vector->IsFeedbackVector()) {
     CONVERT_TAGGED_INDEX_ARG_CHECKED(index, 2);
     FeedbackSlot slot = FeedbackVector::ToSlot(index);
-    Handle<HeapObject> maybe_vector = args.at<HeapObject>(3);
-    if (maybe_vector->IsFeedbackVector()) {
-      FeedbackNexus nexus(Handle<FeedbackVector>::cast(maybe_vector), slot);
-      if (!source->IsSmi() && !nexus.IsMegamorphic()) {
-        Handle<Map> source_map(Handle<HeapObject>::cast(source)->map(),
-                               isolate);
-        if (CanFastCloneObject(source_map)) {
-          Handle<Map> target_map =
-              FastCloneObjectMap(isolate, source_map, flags);
-          nexus.ConfigureCloneObject(source_map, target_map);
-          return *target_map;
-        }
+    FeedbackNexus nexus(Handle<FeedbackVector>::cast(maybe_vector), slot);
+    nexus.ConfigureMegamorphic();
+  }
 
-        nexus.ConfigureMegamorphic();
+  /*
+    if (false && !MigrateDeprecated(isolate, source)) {
+      if (maybe_vector->IsFeedbackVector()) {
+        CONVERT_TAGGED_INDEX_ARG_CHECKED(index, 2);
+        FeedbackSlot slot = FeedbackVector::ToSlot(index);
+        FeedbackNexus nexus(Handle<FeedbackVector>::cast(maybe_vector), slot);
+        if (!source->IsSmi() && !nexus.IsMegamorphic()) {
+          Handle<Map> source_map(Handle<HeapObject>::cast(source)->map(),
+                                 isolate);
+          if (CanFastCloneObject(source_map)) {
+            Handle<Map> target_map =
+                FastCloneObjectMap(isolate, source_map, flags);
+            nexus.ConfigureCloneObject(source_map, target_map);
+            return *target_map;
+          }
+
+          nexus.ConfigureMegamorphic();
+        }
       }
     }
-  }
+    */
 
   RETURN_RESULT_OR_FAILURE(isolate,
                            CloneObjectSlowPath(isolate, source, flags));
