@@ -37,6 +37,29 @@
   assertFalse(sum_js_got_interpreted);
 })();
 
+// Test using receiver
+(function () {
+  "use strict";
+  var sum_js_got_interpreted = true;
+  function sum_js(a, b, c, d) {
+    sum_js_got_interpreted = %IsBeingInterpreted();
+    return a + b + c + d + this.value;
+  }
+  function foo(x, y, z) {
+    let a = { value: "foo" };
+    return sum_js.apply(a, ["", x, y, z]);
+  }
+
+  %PrepareFunctionForOptimization(sum_js);
+  %PrepareFunctionForOptimization(foo);
+  assertEquals('abcfoo', foo('a', 'b', 'c'));
+  %OptimizeFunctionOnNextCall(foo);
+  assertTrue(sum_js_got_interpreted);
+  assertEquals('abcfoo', foo('a', 'b', 'c'));
+  assertOptimized(foo);
+  assertFalse(sum_js_got_interpreted);
+})();
+
 // Test with holey array.
 (function () {
   "use strict";
