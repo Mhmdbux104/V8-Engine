@@ -33,6 +33,24 @@
       "message": "Drive-by comment: Could this be done as part of platform initialization (potentially with a bool IsVirtualMemoryCageEnabled() exposed by the platform implementation to specify whether or not to initialize the virtual cage if we want that to be embedder controlled).",
       "revId": "10ae9638186e7d22b782a455922eef5cbac13921",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "350f24c8_02c46bfe",
+        "filename": "include/v8.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 9937,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-22T09:53:39Z",
+      "side": 1,
+      "message": "Yes, that\u0027s an option! I currently have it as a separate function mostly for the initial rollout (where the cage can still be disabled at runtime), so that the cage can easily be disabled (well, not initialized) if the feature isn\u0027t enabled and because we\u0027ll probably need the return value of this call for statistics (to determine how frequently the cage reservation fails), although I guess we could also log that in V8 directly.\n\nUltimately, the option to disable the cage at runtime will most likely be removed, at which point we could probably remove this function without requiring a `IsVirtualMemoryCageEnabled()` or similar from the embedder at all. That\u0027s why, for now, I just left a comment that the API is not yet stable.",
+      "parentUuid": "30036ef0_6012992d",
+      "revId": "10ae9638186e7d22b782a455922eef5cbac13921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
