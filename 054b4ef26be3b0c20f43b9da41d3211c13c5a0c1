@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fa7c194_cff91066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-22T05:38:40Z",
+      "side": 1,
+      "message": "Just saw this is still WIP - resetting CQ, still lgtm.",
+      "revId": "054b4ef26be3b0c20f43b9da41d3211c13c5a0c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
