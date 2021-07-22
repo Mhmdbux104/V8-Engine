@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547b98c1_9772a805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-22T10:29:16Z",
+      "side": 1,
+      "message": "lgtm thanks!",
+      "revId": "f777561839908fcad786aa8e7cea3f9ab122d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2371848e_02a6328d",
+        "filename": "src/compiler/access-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-07-22T10:29:16Z",
+      "side": 1,
+      "message": "Hey this is really great, because this-\u003econstant_ is really opaque and it\u0027s easy to imagine that it\u0027s many thinigs.",
+      "revId": "f777561839908fcad786aa8e7cea3f9ab122d2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
