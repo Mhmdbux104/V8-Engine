@@ -16,6 +16,24 @@
       "message": "Please add tests for this.\n\nI don\u0027t think the issue is specific to API calls. So please also add tests where the JS function (such as sum_js3 in the existing tests) uses \"this\".",
       "revId": "02ce08299cb7437409032eab93a6003182fb077c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cb7edd_05e688f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-07-22T15:15:01Z",
+      "side": 1,
+      "message": "Done. Added a cctest that fails without the fix. There were already mjsunit tests that were using \u0027this\u0027 but they worked already; maybe the code that checks for ConvertReceiverMode and use global_proxy as receiver if kNullOrUndefined is only in JSCallReducer::ReduceCallApiFunction?",
+      "parentUuid": "4a32e6db_ab5e2758",
+      "revId": "02ce08299cb7437409032eab93a6003182fb077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
