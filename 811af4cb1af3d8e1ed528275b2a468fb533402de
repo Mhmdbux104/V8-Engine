@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca041e3_2a6b5499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-22T08:52:42Z",
+      "side": 1,
+      "message": "Actually, I think this is the better fix (in src/wasm instead of src/trap-handler): https://crrev.com/c/3045340\n\nI still hope that this is only a temporary fix. In particular since it seems to work in V8, but not in Chrome. Hopefully we can also make it work in Chrome.",
+      "revId": "811af4cb1af3d8e1ed528275b2a468fb533402de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
