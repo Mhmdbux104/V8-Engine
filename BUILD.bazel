@@ -403,6 +403,7 @@ filegroup(
         ":v8_version_files",
         "include/v8-cppgc.h",
         "include/v8-fast-api-calls.h",
+        "include/v8-handles.h",
         "include/v8-internal.h",
         "include/v8-profiler.h",
         "include/v8-util.h",

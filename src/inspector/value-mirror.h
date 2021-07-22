@@ -7,8 +7,8 @@
 
 #include <memory>
 
+#include "include/v8-handles.h"
 #include "include/v8-inspector.h"
-#include "include/v8.h"
 #include "src/base/macros.h"
 #include "src/inspector/protocol/Protocol.h"
 #include "src/inspector/protocol/Runtime.h"

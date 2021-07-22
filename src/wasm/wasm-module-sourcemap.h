@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-#include "include/v8.h"
+#include "include/v8-handles.h"
 #include "src/base/macros.h"
 
 namespace v8 {
