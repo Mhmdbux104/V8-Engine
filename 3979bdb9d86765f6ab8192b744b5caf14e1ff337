@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0094930_93babf34",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4807,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-22T01:48:03Z",
+      "side": 1,
+      "message": "Indeed, I realized my mistake just now - your change is good as-is, we\u0027re still keeping both shapes since the /d flag determines which kind of regexp result will be created. Thanks :)",
+      "parentUuid": "24eb6bb0_03bff3af",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a2602e_2eb84ea0",
@@ -89,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a514781_b4739d9d",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4866,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-22T01:48:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "739efe43_1847eea5",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc4f5dcc_8a5d8f42",
@@ -120,6 +156,24 @@
       "side": 1,
       "message": "It is used in this block: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-regexp-gen.cc;l\u003d118-128",
       "parentUuid": "dc4f5dcc_8a5d8f42",
+      "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20766568_fdaf08c5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4884,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-22T01:48:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "dbc18127_e3d7a788",
       "revId": "3979bdb9d86765f6ab8192b744b5caf14e1ff337",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
