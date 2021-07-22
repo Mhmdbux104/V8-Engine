@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9098a1d5_f8aaff4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-22T09:19:08Z",
+      "side": 1,
+      "message": "With the latest patchset, I\u0027ve changed the way the cage is created. Now, v8 does the cage initialization as that clearly seemed to be the preferred option (see https://groups.google.com/a/google.com/g/v8-heap-sandbox/c/BAiMVrh919k). This *significantly* simplifies the public interface: now, v8 exposes only a `InitializeVirtualMemoryCage` and a `GetVirtualMemoryCageDataPageAllocator` function to the embedder. The embedder can then use the latter to allocate backing memory for its ArrayBufferAllocators. Everything else is now internal, and in particular, the VirtualMemoryCage class is now AllStatic to (hopefully) simplify things further a bit.\n\nLet me know what you think of this!",
+      "revId": "10ae9638186e7d22b782a455922eef5cbac13921",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
