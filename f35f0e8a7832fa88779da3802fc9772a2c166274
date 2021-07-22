@@ -16,6 +16,23 @@
       "message": "Thanks, PTAL again.",
       "revId": "f35f0e8a7832fa88779da3802fc9772a2c166274",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e910ffd_231d667d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-22T08:57:20Z",
+      "side": 1,
+      "message": "Instead of excluding these types in the test function, please exclude them either in the API or in JSCallReducer (eg in CanOptimizeFastCall).",
+      "revId": "f35f0e8a7832fa88779da3802fc9772a2c166274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
