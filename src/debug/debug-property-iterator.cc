@@ -44,6 +44,20 @@ bool DebugPropertyIterator::Done() const {
   return prototype_iterator_.IsAtEnd();
 }
 
+bool DebugPropertyIterator::MayAccessPrototype() const {
+  Handle<JSReceiver> receiver =
+      PrototypeIterator::GetCurrent<JSReceiver>(prototype_iterator_);
+  if (receiver->IsJSObject()) {
+    Handle<JSObject> js_object = Handle<JSObject>::cast(receiver);
+    if (js_object->IsAccessCheckNeeded() &&
+        !isolate_->MayAccess(handle(isolate_->context(), isolate_),
+                             js_object)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 bool DebugPropertyIterator::AdvanceInternal() {
   ++current_key_index_;
   calculated_native_accessor_flags_ = false;
@@ -58,7 +72,15 @@ bool DebugPropertyIterator::AdvanceInternal() {
       case Stage::kAllProperties:
         stage_ = kExoticIndices;
         is_own_ = false;
-        prototype_iterator_.AdvanceIgnoringProxies();
+        if (!MayAccessPrototype()) {
+          // Walk up til `null` because Done() is implemented based on the
+          // `prototype_iterator_` being at the end`
+          while (!prototype_iterator_.IsAtEnd()) {
+            prototype_iterator_.AdvanceIgnoringProxies();
+          }
+        } else {
+          prototype_iterator_.AdvanceIgnoringProxies();
+        }
         break;
     }
     if (!FillKeysForCurrentPrototypeAndStage()) return false;

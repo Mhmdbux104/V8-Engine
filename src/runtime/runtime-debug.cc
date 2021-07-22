@@ -187,6 +187,17 @@ static Handle<ArrayList> AddIteratorInternalProperties(
   return result;
 }
 
+bool MayAccessPrototype(Isolate* isolate, Handle<Object> object) {
+  if (object->IsJSObject()) {
+    Handle<JSObject> js_object = Handle<JSObject>::cast(object);
+    if (js_object->IsAccessCheckNeeded() &&
+        !isolate->MayAccess(handle(isolate->context(), isolate), js_object)) {
+      return false;
+    }
+  }
+  return true;
+}
+
 }  // namespace
 
 MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
@@ -195,7 +206,7 @@ MaybeHandle<JSArray> Runtime::GetInternalProperties(Isolate* isolate,
   if (object->IsJSObject()) {
     PrototypeIterator iter(isolate, Handle<JSObject>::cast(object));
     Handle<Object> prototype = PrototypeIterator::GetCurrent(iter);
-    if (!prototype->IsNull(isolate)) {
+    if (!prototype->IsNull(isolate) && MayAccessPrototype(isolate, object)) {
       result = ArrayList::Add(
           isolate, result,
           isolate->factory()->NewStringFromStaticChars("[[Prototype]]"),
