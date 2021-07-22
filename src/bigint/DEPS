@@ -10,4 +10,8 @@ specific_include_rules = {
   "bigint.h": [
     "-src/bigint",
   ],
+  "bigint-parsing.h": [
+    "-src/bigint",
+    "+src/bigint/bigint.h",
+  ]
 }

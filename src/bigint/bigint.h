@@ -233,6 +233,8 @@ bool SubtractSigned(RWDigits Z, Digits X, bool x_negative, Digits Y,
 
 enum class Status { kOk, kInterrupted };
 
+class FromStringAccumulator;
+
 class Processor {
  public:
   // Takes ownership of {platform}.
@@ -256,6 +258,8 @@ class Processor {
   // {out_length} initially contains the allocated capacity of {out}, and
   // upon return will be set to the actual length of the result string.
   Status ToString(char* out, int* out_length, Digits X, int radix, bool sign);
+
+  Status FromString(RWDigits Z, FromStringAccumulator* accumulator);
 };
 
 inline int AddResultLength(int x_length, int y_length) {
