@@ -108,8 +108,8 @@ Object ConstructBuffer(Isolate* isolate, Handle<JSFunction> target,
     }
     constexpr bool kIsWasmMemory = false;
     backing_store = BackingStore::TryAllocateAndPartiallyCommitMemory(
-        isolate, byte_length, page_size, initial_pages, max_pages,
-        kIsWasmMemory, shared);
+        isolate, byte_length, max_byte_length, page_size, initial_pages,
+        max_pages, kIsWasmMemory, shared);
   }
   if (!backing_store) {
     // Allocation of backing store failed.
@@ -485,6 +485,9 @@ BUILTIN(SharedArrayBufferPrototypeGetByteLength) {
     byte_length =
         array_buffer->GetBackingStore()->byte_length(std::memory_order_seq_cst);
   } else {
+    DCHECK_EQ(array_buffer->byte_length(),
+              array_buffer->GetBackingStore()->byte_length(
+                  std::memory_order_seq_cst));
     byte_length = array_buffer->byte_length();
   }
   // 5. Return F(length).
