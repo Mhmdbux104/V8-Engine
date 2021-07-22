@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5cacbdf_4e5337e4",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T10:59:33Z",
+      "side": 1,
+      "message": "why use this and not prototype_iterator_.HasAccess()?",
+      "range": {
+        "startLine": 47,
+        "startChar": 28,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "5ac9d1522f544b65ea954fe364f2a3af30a09b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b043d694_2ea87d31",
+        "filename": "src/debug/debug-property-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T10:59:33Z",
+      "side": 1,
+      "message": "would it make sense to instead track a is_done_ here, which is set to true if !MayAccess() or if prototype_iterator_.IsAtEnd() after prototype_iterator_.AdvanceIgnoringProxies()?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 52
+      },
+      "revId": "5ac9d1522f544b65ea954fe364f2a3af30a09b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b802e0_f55215c2",
+        "filename": "src/runtime/runtime-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-22T10:59:33Z",
+      "side": 1,
+      "message": "similar to above, why not do kStartAtReceiver and check iter.HasAccess()?",
+      "range": {
+        "startLine": 209,
+        "startChar": 39,
+        "endLine": 209,
+        "endChar": 74
+      },
+      "revId": "5ac9d1522f544b65ea954fe364f2a3af30a09b5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
