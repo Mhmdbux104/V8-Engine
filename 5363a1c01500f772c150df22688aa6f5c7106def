@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aef9438f_4b8d11c1",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2021-07-22T23:43:51Z",
+      "side": 1,
+      "message": "Added a comment to the code.",
+      "parentUuid": "9487f4b4_e4cbfefd",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cd80ccb_384e3df6",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-16T19:04:15Z",
       "side": 1,
       "message": "Thanks for adding this test! IIUC, this sees a new deprecated map and tests we record it. Could you also add a test for other cases like deprecated map in FV + we see a deprecated map and migrated map in FV. Thanks!",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d051bb_969926c4",
+        "filename": "test/mjsunit/ic-deprecated-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2021-07-22T23:43:51Z",
+      "side": 1,
+      "message": "I added a couple more tests, but I\u0027m not sure I got all the interesting cases. In particular I wasn\u0027t sure how to construct the \"migrated map in FV\" case - I tried the following, but it deopts on load(oldB) even with the change. Any suggestions?\n\n function B() { this.x \u003d 1 }\n function load(o) { return o.x }\n %PrepareFunctionForOptimization(load);\n\n const oldB \u003d new B();\n const newB \u003d new B();\n newB.x \u003d 1.5; // deprecates map for oldB\n\n // Initialize the load IC with the map of an already-migrated B.\n load(newB);\n\n // Should retain the already migrated map.\n %OptimizeFunctionOnNextCall(load);\n load(oldB);\n assertOptimized(load);",
+      "parentUuid": "6cd80ccb_384e3df6",
       "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
