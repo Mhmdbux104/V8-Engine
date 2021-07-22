@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a738e14f_a1263a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-22T02:50:41Z",
+      "side": 1,
+      "message": "hey @shu, what\u0027s the next step to get this patch submitted to commit queue?",
+      "revId": "6768ee2fc65f8d8fd466fdc1f2a890f78c6b3dae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
