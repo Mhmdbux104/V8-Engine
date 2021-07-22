@@ -51,6 +51,24 @@
       "parentUuid": "1f6926de_349d178a",
       "revId": "d6c2287686d8162369365e1f88ffd681c973c0d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b303b1c6_f2e0a418",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-22T14:19:45Z",
+      "side": 1,
+      "message": "Thanks, it seems to work now.",
+      "parentUuid": "c48664fe_d167ef08",
+      "revId": "d6c2287686d8162369365e1f88ffd681c973c0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
