@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17883cd_4649588e",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T17:47:48Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Done",
+      "parentUuid": "466e7de1_75f09ac2",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f235e908_2a337b2c",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T17:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4333d66f_c487f9ff",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "776267f9_e13fc942",
@@ -100,6 +148,54 @@
       "writtenOn": "2021-07-23T16:36:16Z",
       "side": 1,
       "message": "Nit: ditto on DetachedContinuation name.",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ae12f6_63d1d9ff",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T17:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "776267f9_e13fc942",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "036606e9_6dc3136c",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T17:47:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cba1a220_86b1c6f2",
       "range": {
         "startLine": 14,
         "startChar": 20,
