@@ -110,6 +110,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "06598573_5336c486",
+        "filename": "src/execution/local-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-23T13:59:14Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to caching this on LocalIsolate, but I wonder if it would be worth installing it lazily? I suspect most LocalIsolates won\u0027t need BigInt processing.",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b9162bfc_bcb125a2",
