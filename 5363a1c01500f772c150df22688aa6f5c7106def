@@ -121,6 +121,24 @@
       "parentUuid": "30d051bb_969926c4",
       "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a2f9828_70e150c3",
+        "filename": "test/mjsunit/ic-deprecated-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2021-07-23T16:48:58Z",
+      "side": 1,
+      "message": "Sounds good, thanks!",
+      "parentUuid": "9ea6d703_46b03fe3",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
