@@ -33,6 +33,23 @@
       "message": "Does the latest patch set address all comments from syg@? If yes, could you mark them as \u0027done\u0027? Thanks! (Also thanks for sending in this CL.)",
       "revId": "89a8473ef15e9259a373bfc57d396cc11b791930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4805ad_5dd79600",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-23T06:50:09Z",
+      "side": 1,
+      "message": "src/init lgtm, I\u0027ll let syg@ do the actual review since he\u0027s already on it.",
+      "revId": "89a8473ef15e9259a373bfc57d396cc11b791930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
