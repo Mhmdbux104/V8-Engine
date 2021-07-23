@@ -469,6 +469,9 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
     : retain_bytecode_(shared.HasBytecodeArray()
                            ? handle(shared.GetBytecodeArray(isolate), isolate)
                            : MaybeHandle<BytecodeArray>()),
+      retain_baseline_data_(shared.HasBaselineData()
+                                ? handle(shared.baseline_data(), isolate)
+                                : MaybeHandle<BaselineData>()),
       is_compiled_(shared.is_compiled()) {
   DCHECK_IMPLIES(!retain_bytecode_.is_null(), is_compiled());
 }
@@ -479,6 +482,10 @@ IsCompiledScope::IsCompiledScope(const SharedFunctionInfo shared,
                            ? isolate->heap()->NewPersistentHandle(
                                  shared.GetBytecodeArray(isolate))
                            : MaybeHandle<BytecodeArray>()),
+      retain_baseline_data_(
+          shared.HasBaselineData()
+              ? isolate->heap()->NewPersistentHandle(shared.baseline_data())
+              : MaybeHandle<BaselineData>()),
       is_compiled_(shared.is_compiled()) {
   DCHECK_IMPLIES(!retain_bytecode_.is_null(), is_compiled());
 }
