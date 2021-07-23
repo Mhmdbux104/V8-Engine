@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39b63a86_78e47ef7",
+        "filename": "include/v8-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T12:48:31Z",
+      "side": 1,
+      "message": "\u003e I do understand the concern with putting these here (and potentially others).\n\u003e \n\u003e I think it make sense to put a lot of the most common ones here as they will frequently be used with Locals and this saves boilerplate.\n\u003e \n\u003e What do you think v8-fwd.h would look like?\n\nForward declaring all types that can be found in v8.h and related.\n\u003e \n\u003e Perhaps it would forward declare most of the Object classes and also include v8-handles.h? If it just declared the classes then I could imagine a case where nearly everyone included v8-handles.h and v8-fwd.h which seems a bit odd.\n\nI would not include anything other than forward decls in v8-fwd.h which was what the request was about.\n\nIf you need more, e.g. handles, then you also need v8-handles.h as well.",
+      "parentUuid": "1e5f023e_1558e842",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed917b6a_428823ce",
         "filename": "include/v8.h",
         "patchSetId": 2
