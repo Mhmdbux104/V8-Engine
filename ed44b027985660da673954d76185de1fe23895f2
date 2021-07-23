@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57302672_8bc13984",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae3ac7a3_56c4619d",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ab1ee9_32889fcb",
@@ -89,6 +113,30 @@
       "writtenOn": "2021-07-20T19:54:05Z",
       "side": 1,
       "message": "I see that this is also present and unused in ArrayFindLoopContinuation. Does this work without this parameter?",
+      "range": {
+        "startLine": 8,
+        "startChar": 4,
+        "endLine": 8,
+        "endChar": 25
+      },
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e870ee_777c56e2",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Yes, removed.",
+      "parentUuid": "03ab1ee9_32889fcb",
       "range": {
         "startLine": 8,
         "startChar": 4,
@@ -116,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "284e21ba_8a24c68d",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f17f941a_84a9874b",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5358581_b303dd61",
@@ -129,6 +195,24 @@
       "writtenOn": "2021-07-20T19:54:05Z",
       "side": 1,
       "message": "Nit: the spec draft has this step as \"Set k to k - 1\"",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f55d230_2d22a3d5",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5358581_b303dd61",
       "revId": "ed44b027985660da673954d76185de1fe23895f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebc009e_f9809045",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6af0962_24716ed3",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022a71d1_44bf0c98",
@@ -163,6 +265,24 @@
       "writtenOn": "2021-07-20T19:54:05Z",
       "side": 1,
       "message": "Nit: spec draft names callbackfn predicate.",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7302ef2_9e765b4a",
+        "filename": "src/builtins/array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022a71d1_44bf0c98",
       "revId": "ed44b027985660da673954d76185de1fe23895f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -184,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38edcb4f_c463efaf",
+        "filename": "src/builtins/array-findlastindex.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c76d1e2a_93359ead",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282f9f9c_d50d37c1",
@@ -197,6 +335,24 @@
       "writtenOn": "2021-07-20T19:54:05Z",
       "side": 1,
       "message": "It\u0027d be good to add spec step comments here.",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8329ceab_48ddd4c7",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "282f9f9c_d50d37c1",
       "revId": "ed44b027985660da673954d76185de1fe23895f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -235,6 +391,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb16284_b35da59b",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09dcbd40_529f711f",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f98abd8d_e76ee000",
@@ -248,6 +422,24 @@
       "writtenOn": "2021-07-20T19:54:05Z",
       "side": 1,
       "message": "See similar comment for TypedArray#findLast.",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc91645_0d8f2456",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f98abd8d_e76ee000",
       "revId": "ed44b027985660da673954d76185de1fe23895f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
