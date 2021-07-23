@@ -1,0 +1,274 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c497b4_d0a6208d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "PTAL:\n\n- Maya for general review.\n\n- Leszek for src/execution/local-isolate.*. A bigint::Processor is a very lightweight object (and its default implementation doesn\u0027t really do anything), but I felt that it\u0027s still worth it to have one long-lived instance as opposed to allocating and discarding one for every single BigInt that\u0027s parsed. Happy to explore other options if you have any concerns. On the plus side, this CL should provide the foundation for allowing us to fix crbug.com/v8/10600.\n\nReviewer\u0027s guidance:\n\nThis looks bigger than it really is because it shuffles a lot of code around, to untangle the integration of BigInt parsing into conversions.cc.\nThe overall class structure is unchanged: we have a shared superclass StringToIntHelper, with subclasses NumberParseIntHelper and StringToBigIntHelper.\n\nThe core idea is to move StringToIntHelper::ParseChunkInternal into the subclasses, and specialize each subclass\u0027s copy. It\u0027s also renamed to ParseInternal because it no longer works on chunks. (We\u0027re undoing the conversions.cc changes of https://chromium-review.googlesource.com/c/v8/v8/+/2392629 here, while maintaining the ability to interrupt that that CL introduced.) As a consequence, its caller StringToIntHelper::ParseInt can be simplified a lot.\n\nWhile this CL doesn\u0027t change the general BigInt parsing algorithm, it does change the order of its operations: the old code allocated an on-heap BigInt early on, and performed a multiply-and-add step every time a new register-sized chunk was ready. The new code first collects all register-sized chunks in an off-heap std::vector, and only in the end allocates an on-heap BigInt and performs all the multiply-and-add operations in one go.\n\nSee comments in the code below for more detailed callouts of the individual refactoring changes.\n\nThis CL allows us to drop a bunch of now-dead code from bigint.cc that had to be temporarily duplicated with src/bigint/. Frankly, I\u0027m disappointed that it didn\u0027t turn out to be line-count negative; but then it does include a lot of comments -- and it causes an unexpectedly large performance improvement :-)\n\nIn patch set 1, I had the new bigint.h code in a separate header, in an effort to keep header files as lean as possible. I then realized that both headers are only ever included together in both compilation units (bigint.cc and conversions.cc) that need them, so I merged them, as the split didn\u0027t provide any benefits.",
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476055c1_7fd585c4",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This is the essence of the old loop (conversions.cc:528-old / 592-new), tuned for generating optimal machine code.\n\n(We could backport the micro-optimization tricks to there as a follow-up, but it only affects radixes that are neither 10 nor a power of two there, so not super important.)",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 20
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31653756_96dcc7f6",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "A kind of \"destructive toLowerCase\" (because \u0027A\u0027 | 32 \u003d\u003d \u0027a\u0027), which is just meaning-preserving enough for the (unsigned!) comparison on this line and the subtraction on the next line to do what they should.",
+      "range": {
+        "startLine": 346,
+        "startChar": 15,
+        "endLine": 346,
+        "endChar": 24
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4632a421_1645afd0",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "I couldn\u0027t get the linter to accept non-matching numbers of \u0027{\u0027 and \u0027}\u0027 (due to the #if/#else), even with NOLINT, so these two lines are duplicated now, and we need the NOLINT in line 363 since the \u0027}\u0027 isn\u0027t there.",
+      "range": {
+        "startLine": 360,
+        "startChar": 6,
+        "endLine": 361,
+        "endChar": 5
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8db73cad_6e400002",
+        "filename": "src/execution/local-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "By using the default {bigint::Platform}, this answers all checks for termination requests with {false}, just like StringToBigIntHelper\u003cIsolateT\u003e::CheckTermination in conversions.cc used to (see comment there).",
+      "range": {
+        "startLine": 27,
+        "startChar": 47,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9162bfc_bcb125a2",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "I would have liked to have a single templated method here, but templated methods can\u0027t be virtual.",
+      "range": {
+        "startLine": 315,
+        "startChar": 15,
+        "endLine": 315,
+        "endChar": 27
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b830f9af_a8789ab9",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "Providing a `final` implementation for a pure virtual method allows the compiler to eliminate the virtual dispatch.",
+      "range": {
+        "startLine": 486,
+        "startChar": 42,
+        "endLine": 486,
+        "endChar": 47
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a95fd8b_88e393ce",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This is unchanged, just moved around.",
+      "range": {
+        "startLine": 491,
+        "startChar": 9,
+        "endLine": 491,
+        "endChar": 18
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "affec172_010eb20d",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This is unchanged (except for taking current/end from the caller instead of recomputing them), just moved around.",
+      "range": {
+        "startLine": 513,
+        "startChar": 9,
+        "endLine": 513,
+        "endChar": 29
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9f7261_7ebcf00f",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This is unchanged (except for taking current/end from the caller instead of recomputing them), just moved around.",
+      "range": {
+        "startLine": 541,
+        "startChar": 7,
+        "endLine": 541,
+        "endChar": 24
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ec04465_365cbc25",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 974,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This is a *very* trimmed-down copy of the old StringToIntHelper::ParseChunkInternal, just looping over the string and delegating all interesting work to the bigint:: interface.",
+      "range": {
+        "startLine": 974,
+        "startChar": 7,
+        "endLine": 974,
+        "endChar": 20
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143f9141_85ed1fad",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 1,
+      "message": "This test should have been added as part of https://chromium-review.googlesource.com/c/v8/v8/+/2392629. Adding it now to ensure that the feature still works.",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 30
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

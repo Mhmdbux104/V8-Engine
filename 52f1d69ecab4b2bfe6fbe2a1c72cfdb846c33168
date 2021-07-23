@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8d34959_c328e2eb",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This was dangerous: if we\u0027re going to hand out a pointer to the flat content, we should take a DisallowGC witness from the caller.",
+      "range": {
+        "startLine": 339,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 36
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66052bb_1d8d9953",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This has been folded into StringToBigIntHelper\u0027s {ParseInternal}; it never did anything for NumberToStringHelper.\nNot performing any heap allocations in the middle here allows simplifying the rest of the control flow.",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 19
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1c29c3_1f382d9b",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This has been folded into NumberToStringHelper\u0027s {ParseInternal}; it never did anything for StringToBigIntHelper.",
+      "range": {
+        "startLine": 390,
+        "startChar": 2,
+        "endLine": 390,
+        "endChar": 23
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f9cf9f1_1dd68968",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "Since this is a virtual call now, it can\u0027t be a template any more, so it\u0027s called ParseOneByte now. Similar below (line 404).",
+      "range": {
+        "startLine": 398,
+        "startChar": 12,
+        "endLine": 398,
+        "endChar": 30
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b998f518_eb4eed47",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This has been moved to src/bigint/fromstring.cc for the BigInt case; the Number case doesn\u0027t need it.",
+      "range": {
+        "startLine": 412,
+        "startChar": 4,
+        "endLine": 412,
+        "endChar": 29
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bb83830_0d3c070f",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This method, being on the common superclass, used to be shared between the Number and the BigInt case. Moved and renamed to NumberParseIntHelper::HandleGenericCase, it is now specific to Numbers. Since Number strings are never very long, {kChunkSize} and {break_pos} are no longer needed.\n(The BigInt version has been split out into its own copy, see below.)",
+      "range": {
+        "startLine": 502,
+        "startChar": 34,
+        "endLine": 502,
+        "endChar": 52
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b0935c_b4f29714",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This is now handled by the bigint::Processor instance in LocalIsolate.",
+      "range": {
+        "startLine": 1055,
+        "startChar": 37,
+        "endLine": 1055,
+        "endChar": 53
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5b29d6_a63ab708",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1060,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "This is now handled in src/bigint/fromstring.cc (in conjunction with the main Isolate\u0027s BigIntPlatform).",
+      "range": {
+        "startLine": 1060,
+        "startChar": 36,
+        "endLine": 1060,
+        "endChar": 52
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9458a320_eca8648b",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-23T13:50:01Z",
+      "side": 0,
+      "message": "\\o/",
+      "range": {
+        "startLine": 129,
+        "startChar": 14,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "52f1d69ecab4b2bfe6fbe2a1c72cfdb846c33168",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
