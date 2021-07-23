@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1198cff_be29651a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c0dfd32_4c44277d",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-07-23T14:22:03Z",
       "side": 1,
       "message": "To double-check: That does bring it back with zeroed memory? (Not a Windows expert.)",
+      "range": {
+        "startLine": 912,
+        "startChar": 9,
+        "endLine": 912,
+        "endChar": 20
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28158153_88928f63",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Yes, you need to `VirtualAlloc(MEM_COMMIT)` to bring it back, in which case the pages will be zeroed. I\u0027ll add a link to some appropriate documentation though!",
+      "parentUuid": "c1111061_514364ce",
       "range": {
         "startLine": 912,
         "startChar": 9,
@@ -94,6 +135,30 @@
       "writtenOn": "2021-07-23T14:22:03Z",
       "side": 1,
       "message": "Now that I see this here. Can we:\na. Use DI and pass the page allocator that is used to set up the cage.\nb. Create some unittests that with a default page allocator.\nc. Make it an instance instead of static (performance?)\n\na./b. should be possible, right?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa00e44b_b89b621d",
+        "filename": "src/init/vm-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Yes, a./b. should be possible, I\u0027ll do that next week. I\u0027m also fine with making all of these instance fields and having a global instance of this class somewhere. I guess that would then be pretty similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/isolate-allocator.cc;l\u003d60;drc\u003d0b5ec843cc9b883cfe9b295fdb812f3393f5453f then?",
+      "parentUuid": "44e9a907_45d4d878",
       "range": {
         "startLine": 59,
         "startChar": 14,

@@ -216,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c113d205_de7a4b2e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7264201a_b4a0741e",
+      "range": {
+        "startLine": 593,
+        "startChar": 26,
+        "endLine": 593,
+        "endChar": 42
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed2d682_238ab239",
@@ -229,6 +253,30 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "While I understand their intention, the constants should have (doxygen) comments.",
+      "range": {
+        "startLine": 601,
+        "startChar": 26,
+        "endLine": 601,
+        "endChar": 38
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98d5f6e_8c9e514b",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed2d682_238ab239",
       "range": {
         "startLine": 601,
         "startChar": 26,

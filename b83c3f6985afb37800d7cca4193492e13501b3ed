@@ -319,6 +319,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3d9fe93_7585b3b9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811a976e_116ddcaa",
+      "range": {
+        "startLine": 449,
+        "startChar": 15,
+        "endLine": 449,
+        "endChar": 28
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75610506_f2ab42f4",
@@ -461,6 +485,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97848021_397704d9",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1fb6029_543f6646",
+      "range": {
+        "startLine": 523,
+        "startChar": 45,
+        "endLine": 524,
+        "endChar": 21
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d29526_6752ff57",
@@ -532,6 +580,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e734b68_8b566913",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a14981f5_a6164884",
+      "range": {
+        "startLine": 542,
+        "startChar": 5,
+        "endLine": 542,
+        "endChar": 10
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83c41211_c0cfde38",
@@ -569,6 +641,30 @@
       "side": 1,
       "message": "Ack\n\nI guess this is part of the overall TODO of \"figure out how to properly name these things\". I\u0027m fine with doing s/PointerCage/HeapCage/.",
       "parentUuid": "83c41211_c0cfde38",
+      "range": {
+        "startLine": 590,
+        "startChar": 26,
+        "endLine": 590,
+        "endChar": 42
+      },
+      "revId": "b83c3f6985afb37800d7cca4193492e13501b3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be51332_2793e830",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-23T14:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfecee2d_0a2113c6",
       "range": {
         "startLine": 590,
         "startChar": 26,
