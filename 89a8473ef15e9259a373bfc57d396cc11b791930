@@ -16,6 +16,23 @@
       "message": "Hi, Marja, can you take a look on this patch as you are one of the owners of src/init/bootstapper.cc?",
       "revId": "89a8473ef15e9259a373bfc57d396cc11b791930",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a180849e_b5d049e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-23T06:38:57Z",
+      "side": 1,
+      "message": "Does the latest patch set address all comments from syg@? If yes, could you mark them as \u0027done\u0027? Thanks! (Also thanks for sending in this CL.)",
+      "revId": "89a8473ef15e9259a373bfc57d396cc11b791930",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
