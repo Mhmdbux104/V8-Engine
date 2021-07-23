@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b7e4f9e_4f9b3bb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-23T18:27:18Z",
+      "side": 1,
+      "message": "Nit: could put \"Fix test link errors on some MSan/ASan builds\" to be a little more informative for anyone skimming the short descriptions",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2946ecaf_a29e5ea0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-23T18:27:18Z",
+      "side": 1,
+      "message": "Do you mean cannot (i.e. some toolchains or OSes don\u0027t allow it) or should not (i.e. it\u0027s not a good idea)?\n\nIt should be exportable on Linux, but I suspect there might be problems on Windows, and I don\u0027t know about Mac OS X.",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ec193f06_33d617fe",
@@ -14,6 +48,40 @@
       "writtenOn": "2021-07-23T18:08:56Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3c9417_07185451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-23T18:27:18Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15fef97a_b2900b97",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2021-07-23T18:27:18Z",
+      "side": 1,
+      "message": "I suppose you can\u0027t use these in the test because they would be inlined and g_thread_in_wasm_code is not exported?",
       "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
