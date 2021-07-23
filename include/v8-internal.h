@@ -18,12 +18,14 @@ namespace v8 {
 class Context;
 class Data;
 class Isolate;
+class Value;
 
 namespace internal {
 
+typedef uintptr_t Address;
+
 class Isolate;
 
-typedef uintptr_t Address;
 static const Address kNullAddress = 0;
 
 /**

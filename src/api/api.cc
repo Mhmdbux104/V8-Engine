@@ -743,17 +743,6 @@ void ResourceConstraints::ConfigureDefaults(uint64_t physical_memory,
   }
 }
 
-i::Address* V8::GlobalizeReference(i::Isolate* isolate, i::Address* obj) {
-  LOG_API(isolate, Persistent, New);
-  i::Handle<i::Object> result = isolate->global_handles()->Create(*obj);
-#ifdef VERIFY_HEAP
-  if (i::FLAG_verify_heap) {
-    i::Object(*obj).ObjectVerify(isolate);
-  }
-#endif  // VERIFY_HEAP
-  return result.location();
-}
-
 i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
                                          internal::Address* slot,
                                          bool has_destructor) {
@@ -772,14 +761,58 @@ i::Address* V8::GlobalizeTracedReference(i::Isolate* isolate, i::Address* obj,
   return result.location();
 }
 
-i::Address* V8::CopyGlobalReference(i::Address* from) {
+namespace api_internal {
+i::Address* GlobalizeReference(i::Isolate* isolate, i::Address* obj) {
+  LOG_API(isolate, Persistent, New);
+  i::Handle<i::Object> result = isolate->global_handles()->Create(*obj);
+#ifdef VERIFY_HEAP
+  if (i::FLAG_verify_heap) {
+    i::Object(*obj).ObjectVerify(isolate);
+  }
+#endif  // VERIFY_HEAP
+  return result.location();
+}
+
+i::Address* CopyGlobalReference(i::Address* from) {
   i::Handle<i::Object> result = i::GlobalHandles::CopyGlobal(from);
   return result.location();
 }
 
-void V8::MoveGlobalReference(internal::Address** from, internal::Address** to) {
+void MoveGlobalReference(internal::Address** from, internal::Address** to) {
   i::GlobalHandles::MoveGlobal(from, to);
 }
+
+void MakeWeak(i::Address* location, void* parameter,
+              WeakCallbackInfo<void>::Callback weak_callback,
+              WeakCallbackType type) {
+  i::GlobalHandles::MakeWeak(location, parameter, weak_callback, type);
+}
+
+void MakeWeak(i::Address** location_addr) {
+  i::GlobalHandles::MakeWeak(location_addr);
+}
+
+void* ClearWeak(i::Address* location) {
+  return i::GlobalHandles::ClearWeakness(location);
+}
+
+void AnnotateStrongRetainer(i::Address* location, const char* label) {
+  i::GlobalHandles::AnnotateStrongRetainer(location, label);
+}
+
+void DisposeGlobal(i::Address* location) {
+  i::GlobalHandles::Destroy(location);
+}
+
+Value* Eternalize(Isolate* v8_isolate, Value* value) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  i::Object object = *Utils::OpenHandle(value);
+  int index = -1;
+  isolate->eternal_handles()->Create(isolate, object, &index);
+  return reinterpret_cast<Value*>(
+      isolate->eternal_handles()->Get(index).location());
+}
+}  // namespace api_internal
 
 void V8::MoveTracedGlobalReference(internal::Address** from,
                                    internal::Address** to) {
@@ -789,28 +822,6 @@ void V8::MoveTracedGlobalReference(internal::Address** from,
 void V8::CopyTracedGlobalReference(const internal::Address* const* from,
                                    internal::Address** to) {
   i::GlobalHandles::CopyTracedGlobal(from, to);
-}
-
-void V8::MakeWeak(i::Address* location, void* parameter,
-                  WeakCallbackInfo<void>::Callback weak_callback,
-                  WeakCallbackType type) {
-  i::GlobalHandles::MakeWeak(location, parameter, weak_callback, type);
-}
-
-void V8::MakeWeak(i::Address** location_addr) {
-  i::GlobalHandles::MakeWeak(location_addr);
-}
-
-void* V8::ClearWeak(i::Address* location) {
-  return i::GlobalHandles::ClearWeakness(location);
-}
-
-void V8::AnnotateStrongRetainer(i::Address* location, const char* label) {
-  i::GlobalHandles::AnnotateStrongRetainer(location, label);
-}
-
-void V8::DisposeGlobal(i::Address* location) {
-  i::GlobalHandles::Destroy(location);
 }
 
 void V8::DisposeTracedGlobal(internal::Address* location) {
@@ -824,28 +835,23 @@ void V8::SetFinalizationCallbackTraced(
                                                      callback);
 }
 
-Value* V8::Eternalize(Isolate* v8_isolate, Value* value) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
-  i::Object object = *Utils::OpenHandle(value);
-  int index = -1;
-  isolate->eternal_handles()->Create(isolate, object, &index);
-  return reinterpret_cast<Value*>(
-      isolate->eternal_handles()->Get(index).location());
-}
+namespace api_internal {
 
-void V8::FromJustIsNothing() {
+void FromJustIsNothing() {
   Utils::ApiCheck(false, "v8::FromJust", "Maybe value is Nothing.");
 }
 
-void V8::ToLocalEmpty() {
+void ToLocalEmpty() {
   Utils::ApiCheck(false, "v8::ToLocalChecked", "Empty MaybeLocal.");
 }
 
-void V8::InternalFieldOutOfBounds(int index) {
+void InternalFieldOutOfBounds(int index) {
   Utils::ApiCheck(0 <= index && index < kInternalFieldsInWeakCallback,
                   "WeakCallbackInfo::GetInternalField",
                   "Internal field out of bounds.");
 }
+
+}  // namespace api_internal
 
 // --- H a n d l e s ---
 
