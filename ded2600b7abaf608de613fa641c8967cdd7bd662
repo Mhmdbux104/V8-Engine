@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6782b5d6_a1dfb290",
+        "filename": "src/codegen/riscv64/register-riscv64.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-23T02:56:57Z",
+      "side": 1,
+      "message": "“are public” —\u003e\"are shared\"",
+      "revId": "ded2600b7abaf608de613fa641c8967cdd7bd662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
