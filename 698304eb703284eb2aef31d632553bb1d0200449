@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdad0cfe_a81160a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "Thanks, all comments addressed. Do you want to take another look?",
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3597e8_c4790e66",
@@ -58,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "447f33fe_7aa18318",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "I don\u0027t think that helps a lot here. In fact, it\u0027s important to differentiate between the two Assemblers at play here, so explicitly using patching_assembler makes it clear that this is the one we are using to patch the previously reserved space in the prologue.",
+      "parentUuid": "bc3597e8_c4790e66",
+      "range": {
+        "startLine": 495,
+        "startChar": 4,
+        "endLine": 495,
+        "endChar": 22
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a0e0c3_b69b3e11",
@@ -71,6 +112,24 @@
       "writtenOn": "2021-07-23T12:52:57Z",
       "side": 1,
       "message": "// The frame size is bigger than 4KB, so we cannot guarantee that we can do a proper stack check after we allocated the stack frame. That\u0027s why we have to do a stack check already before we allocate the stack frame. to do this we replace the {__ sub(sp, sp, framesize)} with a jump to OOL code that does a stack check before we allocate the stack frame.\n\n// The OOL code can simply be generated here with the normal assembler, because all other code generation, including OOL code, has already finished when {PatchPrepareStackFrame} is called. This means that to jump to the OOL code for the additional stack check we just have to jump to the current pc_offset().\n\n// Below we can then generated the code for the additional stack check with the normal assembler.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nThe setup for the code in this function is quite special, it took me some time to understand it. I think a precise comment would be helpful.",
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabd05c2_cf64e628",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "Ack, I copied your comment and adapted it a bit.",
+      "parentUuid": "e5a0e0c3_b69b3e11",
       "revId": "698304eb703284eb2aef31d632553bb1d0200449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +180,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "569433dd_e57fe8cb",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "Yes, the branch is a single instruction (see {Assembler::b} in assembler-arm.cc).",
+      "parentUuid": "f6a64bb6_34a0e5e6",
+      "range": {
+        "startLine": 505,
+        "startChar": 21,
+        "endLine": 505,
+        "endChar": 22
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3bfecb_6e13236a",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "That does not work, since {pc_offset()} is relative to the buffer start of the assembler. It would be 0 when called here.",
+      "parentUuid": "d8e16ab3_abe4738d",
+      "range": {
+        "startLine": 505,
+        "startChar": 37,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaabd623_29f4f2ab",
@@ -134,6 +241,30 @@
       "writtenOn": "2021-07-23T12:52:57Z",
       "side": 1,
       "message": "You could call this register {stack_limit}, which would make the code below easier to read.",
+      "range": {
+        "startLine": 514,
+        "startChar": 13,
+        "endLine": 514,
+        "endChar": 21
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "812196ae_af172e87",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T15:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaabd623_29f4f2ab",
       "range": {
         "startLine": 514,
         "startChar": 13,
