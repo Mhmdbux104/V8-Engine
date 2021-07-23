@@ -697,6 +697,7 @@ class V8_NODISCARD IsCompiledScope {
 
  private:
   MaybeHandle<BytecodeArray> retain_bytecode_;
+  MaybeHandle<BaselineData> retain_baseline_data_;
   bool is_compiled_;
 };
 
