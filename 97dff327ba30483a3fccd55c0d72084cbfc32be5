@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1605789a_9ec1ec12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Thanks for the fixes and the new comments!\n\nEverything else lgtm except the comments below.",
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "466e7de1_75f09ac2",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Continuations should be builtins instead of macros. Torque macros get inlined into their callsites, while builtins are separate functions that get called. Since this is a slow-path bailout continuation, we shouldn\u0027t be inlining it into the fast path callsite.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4333d66f_c487f9ff",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Nit: Maybe rename this FindLastAllElementsDetachedContinuation, since this can\u0027t be used as a general continuation.",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "776267f9_e13fc942",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Ditto on making this a builtin.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba1a220_86b1c6f2",
+        "filename": "src/builtins/typed-array-findlastindex.tq",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Nit: ditto on DetachedContinuation name.",
+      "range": {
+        "startLine": 14,
+        "startChar": 20,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc212fe0_900f180a",
+        "filename": "test/mjsunit/harmony/typedarray-findlast.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T16:36:16Z",
+      "side": 1,
+      "message": "Thanks for adding the new tests!",
+      "revId": "97dff327ba30483a3fccd55c0d72084cbfc32be5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
