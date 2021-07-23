@@ -63,6 +63,30 @@
       },
       "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30558a1_09e7c9e0",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-23T14:10:44Z",
+      "side": 1,
+      "message": "Will do, I was just preparing this fast before leaving the office. I still hope for a solution that truly makes the subprojects independent of the dcheck_always_on default.",
+      "parentUuid": "f0fe4de8_4e785940",
+      "range": {
+        "startLine": 668,
+        "startChar": 43,
+        "endLine": 668,
+        "endChar": 64
+      },
+      "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
