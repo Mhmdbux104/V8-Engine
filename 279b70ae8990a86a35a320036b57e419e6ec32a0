@@ -16,6 +16,69 @@
       "message": "Adding multiple reviewers here as you all responded to the chat thread on splitting v8.h and I want to make sure this is something that\u0027s broadly supported.",
       "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eded614a_f2a416d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T12:19:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b056f7c9_382ed3da",
+        "filename": "include/v8-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T12:19:36Z",
+      "side": 1,
+      "message": "Do we really want this? Shouldn\u0027t they go somewhere else then?\n\nI remember people have been asking for a `v8-fwd.h` header.",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed917b6a_428823ce",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T12:19:36Z",
+      "side": 1,
+      "message": "One round of nitpick: Is `v8-local-handles.h` a better name given that we also have other \"handles\": Global, Persistent, TracedReference?\n\nPresumably they could also be split off to some extend to make v8.h lighter and we need a name for them then.",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
