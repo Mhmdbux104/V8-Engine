@@ -16,6 +16,24 @@
       "message": "LGTM!",
       "revId": "6d16cfac234c14b523ff1c6d83390f273925465d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f5315a1_8234b638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T19:15:46Z",
+      "side": 1,
+      "message": "Thanks, landing!\nJakob, feel free to still leave comments if you have any.",
+      "parentUuid": "099f5d78_f632ada4",
+      "revId": "6d16cfac234c14b523ff1c6d83390f273925465d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
