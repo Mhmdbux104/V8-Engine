@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c062b8_a5c1e4e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-23T06:15:50Z",
+      "side": 1,
+      "message": "Please also associate the bugs  with this CL, so that git watcher updates the bugs.",
+      "revId": "6b2fec02cd20108dc6f606f7e5efc0b83c6c3a99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
