@@ -4960,6 +4960,10 @@ v8_component("v8_libplatform") {
       sources += [ "src/libplatform/tracing/recorder-win.cc" ]
     }
   }
+  
+  if (v8_current_cpu == "riscv64") {
+    libs = [ "atomic" ]
+  }
 }
 
 v8_source_set("fuzzer_support") {
