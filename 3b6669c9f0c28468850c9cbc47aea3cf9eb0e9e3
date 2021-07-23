@@ -16,6 +16,24 @@
       "message": "PTAL. After this, also cctests and friends are linked on the builder in CI and could catch link errors early. One had blocked a recent roll.",
       "revId": "3b6669c9f0c28468850c9cbc47aea3cf9eb0e9e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd638cf_0e8f1e1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T18:06:22Z",
+      "side": 1,
+      "message": "Ah, nice. LGTM if this change does what you say :)",
+      "parentUuid": "408012c5_e366f7d4",
+      "revId": "3b6669c9f0c28468850c9cbc47aea3cf9eb0e9e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
