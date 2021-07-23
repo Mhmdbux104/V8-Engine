@@ -103,6 +103,24 @@
       "parentUuid": "6cd80ccb_384e3df6",
       "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea6d703_46b03fe3",
+        "filename": "test/mjsunit/ic-deprecated-map.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-23T16:07:22Z",
+      "side": 1,
+      "message": "Thanks for adding tests! I guess that covers most cases and if we find new ones we can always add them later. I think for these tests it would be nice to have a way to check that feedback vector slot is in the state we want (i.e. monomorphic) but we don\u0027t have a way to do that from tests.\n\nIn this test, it deopts because oldB still have migrated maps and TF will only add code to migrate them if it sees atleast one map that was a migration target. So if we do something like oldB.x \u003d 10 or load(oldB) after load(newB) it will mark the newB\u0027s map as a migration target. So TF will add code to migrate deprecated maps and stays optimized. As you say the behaviour with or without this patch would remain the same. So feel free to drop this test.",
+      "parentUuid": "30d051bb_969926c4",
+      "revId": "5363a1c01500f772c150df22688aa6f5c7106def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
