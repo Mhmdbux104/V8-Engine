@@ -39,6 +39,30 @@
       },
       "revId": "d82755505b6a27ab6d803a5217e471aac2e909af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2cb9728_b9de7cf0",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-23T15:51:19Z",
+      "side": 1,
+      "message": "Good point. Updated it to HeapObject which will either hold bytecode or baseline code.",
+      "parentUuid": "3fde5455_20e697fd",
+      "range": {
+        "startLine": 700,
+        "startChar": 28,
+        "endLine": 700,
+        "endChar": 49
+      },
+      "revId": "d82755505b6a27ab6d803a5217e471aac2e909af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
