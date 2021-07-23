@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38498a06_27ae268d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-07-23T01:04:26Z",
+      "side": 1,
+      "message": "I\u0027ve been bitten a few times where I can\u0027t +1 a language feature CL because I lack some OWNER bits. Thoughts on adding me to init/?\n\n(Feels weird requesting review from everyone, but AFAIU the process is to request review from all other owners.)",
+      "revId": "d19c2642a420b14140a722e8adc3f364db28aaaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
