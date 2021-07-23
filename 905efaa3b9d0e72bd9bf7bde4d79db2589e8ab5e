@@ -167,6 +167,30 @@
       },
       "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65f0e59_94b20cdf",
+        "filename": "src/init/vm-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:40:58Z",
+      "side": 1,
+      "message": "\u003e Yes, a./b. should be possible, I\u0027ll do that next week. I\u0027m also fine with making all of these instance fields and having a global instance of this class somewhere. I guess that would then be pretty similar to https://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/isolate-allocator.cc;l\u003d60;drc\u003d0b5ec843cc9b883cfe9b295fdb812f3393f5453f then?\n\nYip\n\n(It would be amazing if all the cage-based allocators could be somehow unified but I don\u0027t immediately see an easy way and it\u0027s also not strictly required)",
+      "parentUuid": "fa00e44b_b89b621d",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
