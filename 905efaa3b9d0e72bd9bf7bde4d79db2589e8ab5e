@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5621da22_7647d42a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:22:03Z",
+      "side": 1,
+      "message": "lgtm % open comments. I will be out for the next two weeks.\n\nIgor, could you review this as well, or find somebody else to from your team to have another look?",
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c0dfd32_4c44277d",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:22:03Z",
+      "side": 1,
+      "message": "nit: Maybe state the consequences of this being zeroed memory as well.",
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1111061_514364ce",
+        "filename": "src/base/platform/platform-win32.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:22:03Z",
+      "side": 1,
+      "message": "To double-check: That does bring it back with zeroed memory? (Not a Windows expert.)",
+      "range": {
+        "startLine": 912,
+        "startChar": 9,
+        "endLine": 912,
+        "endChar": 20
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dce277f_d582f739",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:22:03Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 8
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e9a907_45d4d878",
+        "filename": "src/init/vm-cage.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-07-23T14:22:03Z",
+      "side": 1,
+      "message": "Now that I see this here. Can we:\na. Use DI and pass the page allocator that is used to set up the cage.\nb. Create some unittests that with a default page allocator.\nc. Make it an instance instead of static (performance?)\n\na./b. should be possible, right?",
+      "range": {
+        "startLine": 59,
+        "startChar": 14,
+        "endLine": 59,
+        "endChar": 24
+      },
+      "revId": "905efaa3b9d0e72bd9bf7bde4d79db2589e8ab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
