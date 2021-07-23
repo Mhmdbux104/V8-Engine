@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e5f023e_1558e842",
+        "filename": "include/v8-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-23T12:42:09Z",
+      "side": 1,
+      "message": "I do understand the concern with putting these here (and potentially others).\n\nI think it make sense to put a lot of the most common ones here as they will frequently be used with Locals and this saves boilerplate.\n\nWhat do you think v8-fwd.h would look like?\n\nPerhaps it would forward declare most of the Object classes and also include v8-handles.h? If it just declared the classes then I could imagine a case where nearly everyone included v8-handles.h and v8-fwd.h which seems a bit odd.",
+      "parentUuid": "b056f7c9_382ed3da",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed917b6a_428823ce",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-23T12:19:36Z",
       "side": 1,
       "message": "One round of nitpick: Is `v8-local-handles.h` a better name given that we also have other \"handles\": Global, Persistent, TracedReference?\n\nPresumably they could also be split off to some extend to make v8.h lighter and we need a name for them then.",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da71741f_24c95adb",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-23T12:42:09Z",
+      "side": 1,
+      "message": "That makes sense.\n\nI\u0027ve already started on v8-persistent.h, which has a lot of the ones you mentioned, but could be called v8-persistent-handles.h.",
+      "parentUuid": "ed917b6a_428823ce",
       "range": {
         "startLine": 30,
         "startChar": 13,
