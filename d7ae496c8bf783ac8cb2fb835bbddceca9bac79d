@@ -63,6 +63,30 @@
       },
       "revId": "d7ae496c8bf783ac8cb2fb835bbddceca9bac79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb967ea6_ce4bfd27",
+        "filename": "OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-23T08:04:16Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/plugins/code-owners/Documentation/path-expressions.html#simplePathExpressions",
+      "parentUuid": "57370e09_2d06cc54",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 12
+      },
+      "revId": "d7ae496c8bf783ac8cb2fb835bbddceca9bac79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
