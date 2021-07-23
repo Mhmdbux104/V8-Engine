@@ -39,6 +39,30 @@
       },
       "revId": "6d4cd95db38b8c07d627e6a869e409bedbe08d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af59f9b_33b40379",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T18:12:54Z",
+      "side": 1,
+      "message": "Ack, I removed the link and just said that this might do more than just decrementing the stack pointer. Arm also has the \"touch each page\" loop for Windows, so it seems like at least at some point we supported arm on Windows.",
+      "parentUuid": "c3518272_33c09801",
+      "range": {
+        "startLine": 544,
+        "startChar": 35,
+        "endLine": 546,
+        "endChar": 105
+      },
+      "revId": "6d4cd95db38b8c07d627e6a869e409bedbe08d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
