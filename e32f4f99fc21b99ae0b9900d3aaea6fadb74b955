@@ -33,6 +33,24 @@
       "message": "Thanks for fixing this!",
       "revId": "e32f4f99fc21b99ae0b9900d3aaea6fadb74b955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b95df94_55a29451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-23T18:23:07Z",
+      "side": 1,
+      "message": "Feel free to LGTM so we can already get some Canary coverage over the weekend. This probably needs to be merged. The latest patch set should skip the test for real in configurations that enable --turbo-instruction-scheduling (https://crbug.com/v8/12018).",
+      "parentUuid": "ea8f2ed0_f6ba7e7f",
+      "revId": "e32f4f99fc21b99ae0b9900d3aaea6fadb74b955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
