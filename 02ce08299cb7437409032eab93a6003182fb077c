@@ -34,6 +34,24 @@
       "parentUuid": "4a32e6db_ab5e2758",
       "revId": "02ce08299cb7437409032eab93a6003182fb077c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8288b659_728d857a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-23T09:45:11Z",
+      "side": 1,
+      "message": "JSTypedLowering has code that infers the ConvertReceiverMode from the receiver type, thus overwriting the previous mode. Here\u0027s a test that bypasses that code and demonstrates the bug is more general:\n\nfunction () {                                                                                                                                               \n  function bar() {                                                                                                                                   \n    return this.gaga;                                                                  \n  }                                                                                                                                                              \n  function foo(receiver) {                                                                                                               \n    return bar.apply(receiver, [\"\"]);                                                                                                                    \n  }                                                                                                                                  \n                                                                                                                         \n  %PrepareFunctionForOptimization(bar);                                                                                                   \n  %PrepareFunctionForOptimization(foo);                                                                                                                                      \n  var receiver \u003d {gaga: 42};                                                                                     \n  assertEquals(42, foo(receiver));                                                            \n  %OptimizeFunctionOnNextCall(foo);                                                                                                   \n  assertEquals(42, foo(receiver));                                                                                                                               \n  assertOptimized(foo);                                                                                         \n})();\n\nPlease add this test and update the CL description.",
+      "parentUuid": "93cb7edd_05e688f8",
+      "revId": "02ce08299cb7437409032eab93a6003182fb077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
