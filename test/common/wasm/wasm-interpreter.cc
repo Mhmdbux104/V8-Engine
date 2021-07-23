@@ -3140,14 +3140,6 @@ class WasmInterpreterInternals {
           EncodeI64ExceptionValue(encoded_values, &encoded_index, f64);
           break;
         }
-        case kS128: {
-          int4 s128 = value.to_s128().to_i32x4();
-          EncodeI32ExceptionValue(encoded_values, &encoded_index, s128.val[0]);
-          EncodeI32ExceptionValue(encoded_values, &encoded_index, s128.val[1]);
-          EncodeI32ExceptionValue(encoded_values, &encoded_index, s128.val[2]);
-          EncodeI32ExceptionValue(encoded_values, &encoded_index, s128.val[3]);
-          break;
-        }
         case kRef:
         case kOptRef: {
           switch (sig->GetParam(i).heap_representation()) {
