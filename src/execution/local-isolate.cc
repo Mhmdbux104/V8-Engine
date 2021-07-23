@@ -4,6 +4,7 @@
 
 #include "src/execution/local-isolate.h"
 
+#include "src/bigint/bigint.h"
 #include "src/execution/isolate.h"
 #include "src/execution/thread-id.h"
 #include "src/handles/handles-inl.h"
@@ -22,9 +23,10 @@ LocalIsolate::LocalIsolate(Isolate* isolate, ThreadKind kind,
       stack_limit_(kind == ThreadKind::kMain
                        ? isolate->stack_guard()->real_climit()
                        : GetCurrentStackPosition() - FLAG_stack_size * KB),
-      runtime_call_stats_(runtime_call_stats) {}
+      runtime_call_stats_(runtime_call_stats),
+      bigint_processor_(bigint::Processor::New(new bigint::Platform())) {}
 
-LocalIsolate::~LocalIsolate() = default;
+LocalIsolate::~LocalIsolate() { bigint_processor_->Destroy(); }
 
 int LocalIsolate::GetNextScriptId() { return isolate_->GetNextScriptId(); }
 
