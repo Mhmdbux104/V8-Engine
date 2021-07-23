@@ -16,6 +16,29 @@
       "message": "PTAL. Thanks!",
       "revId": "d82755505b6a27ab6d803a5217e471aac2e909af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fde5455_20e697fd",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-23T14:59:59Z",
+      "side": 1,
+      "message": "optional: is it worth holding on to both of these? Would the scope still work if you just made it a MaybeHandle\u003cHeapObject\u003e that holds on to either the bytecode array OR the baseline data?",
+      "range": {
+        "startLine": 700,
+        "startChar": 28,
+        "endLine": 700,
+        "endChar": 49
+      },
+      "revId": "d82755505b6a27ab6d803a5217e471aac2e909af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
