@@ -16,6 +16,24 @@
       "message": "Andreas, I think 4k (1 page) should be OK, or was there a specific reason for choosing 512 bytes (128 slots) in the code generator?",
       "revId": "1b7d58e329db216e8a00ed63abaf27164c62b1e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996a7415_e50eedfb",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "I think 4k should still be fine. What we have to make sure is that when we build the stack frame here, we do not write beyond the stack limit of the process. The stack limit of the process seems to be 1MB, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/globals.h;l\u003d84;drc\u003d23ee32391a2364af6e4ed7573f4b2d2e380e441b. The stack limit is calculated as the current stack pointer - 984KB, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/stack-guard.cc;l\u003d218;drc\u003d23ee32391a2364af6e4ed7573f4b2d2e380e441b.\nThis means that current_stack_size + 984KB + 4KB has to be less than 1MB, so initialization of V8 should happen with a stack, so that stack size at initialization time of V8 should be less than 36KB. I think that\u0027s a reasonable assumption.",
+      "parentUuid": "84fa3bb6_9853404d",
+      "revId": "1b7d58e329db216e8a00ed63abaf27164c62b1e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

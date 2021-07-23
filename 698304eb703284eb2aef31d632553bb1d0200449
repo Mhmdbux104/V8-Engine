@@ -16,6 +16,132 @@
       "message": "PTAL",
       "revId": "698304eb703284eb2aef31d632553bb1d0200449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90aa851b_f454effe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "LGTM with suggestions.",
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3597e8_c4790e66",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "would you want to define an \"__\" for \"patching_assembler.\"?",
+      "range": {
+        "startLine": 495,
+        "startChar": 4,
+        "endLine": 495,
+        "endChar": 22
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a0e0c3_b69b3e11",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "// The frame size is bigger than 4KB, so we cannot guarantee that we can do a proper stack check after we allocated the stack frame. That\u0027s why we have to do a stack check already before we allocate the stack frame. to do this we replace the {__ sub(sp, sp, framesize)} with a jump to OOL code that does a stack check before we allocate the stack frame.\n\n// The OOL code can simply be generated here with the normal assembler, because all other code generation, including OOL code, has already finished when {PatchPrepareStackFrame} is called. This means that to jump to the OOL code for the additional stack check we just have to jump to the current pc_offset().\n\n// Below we can then generated the code for the additional stack check with the normal assembler.\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nThe setup for the code in this function is quite special, it took me some time to understand it. I think a precise comment would be helpful.",
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8e16ab3_abe4738d",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "I think if you used patching_assembler.pc_offset() here instead of {offset}, the code would be more readable.",
+      "range": {
+        "startLine": 505,
+        "startChar": 37,
+        "endLine": 505,
+        "endChar": 44
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a64bb6_34a0e5e6",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "Is the branch guaranteed to fix into the sub instruction?",
+      "range": {
+        "startLine": 505,
+        "startChar": 21,
+        "endLine": 505,
+        "endChar": 22
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaabd623_29f4f2ab",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-23T12:52:57Z",
+      "side": 1,
+      "message": "You could call this register {stack_limit}, which would make the code below easier to read.",
+      "range": {
+        "startLine": 514,
+        "startChar": 13,
+        "endLine": 514,
+        "endChar": 21
+      },
+      "revId": "698304eb703284eb2aef31d632553bb1d0200449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
