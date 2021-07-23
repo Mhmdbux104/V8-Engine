@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de129db_16524929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-23T12:29:58Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6beb4e6e_54e7ce49",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-23T12:29:58Z",
+      "side": 1,
+      "message": "We add this explicitly so that MB overwrites the dcheck_always_on\u003dfalse from the release mixin.\n\nCompare output from a trybot that is supposed to set dchecks:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8840915451476850880/+/u/build/lookup_GN_args/gn_args\n\nto one that should not:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket.appspot.com/8840915451476850688/+/u/build/lookup_GN_args/gn_args",
+      "range": {
+        "startLine": 668,
+        "startChar": 43,
+        "endLine": 668,
+        "endChar": 64
+      },
+      "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
