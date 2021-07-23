@@ -39,6 +39,30 @@
       },
       "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fe4de8_4e785940",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1178490
+      },
+      "writtenOn": "2021-07-23T14:07:35Z",
+      "side": 1,
+      "message": "I think adding a comment here is something we should do since this is not easy to spot e.g. 5 months from now.",
+      "parentUuid": "6beb4e6e_54e7ce49",
+      "range": {
+        "startLine": 668,
+        "startChar": 43,
+        "endLine": 668,
+        "endChar": 64
+      },
+      "revId": "0f50db5face13aec15ed15fba9200da7069144e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
