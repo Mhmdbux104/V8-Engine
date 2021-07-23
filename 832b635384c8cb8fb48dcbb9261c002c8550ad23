@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d15cd891_47317be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-23T14:12:02Z",
+      "side": 1,
+      "message": "lgtm for LocalIsolate other than the lazy init thing",
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "476055c1_7fd585c4",
         "filename": "src/bigint/bigint.h",
         "patchSetId": 4
@@ -128,6 +145,29 @@
         "startChar": 24,
         "endLine": 27,
         "endChar": 70
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b34f5a_2641d53e",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-23T14:12:02Z",
+      "side": 1,
+      "message": "could this be a std::unique_ptr with some extra forward declaring? I vaguely recall being able to make logger_ above a std::unique_ptr thanks to the LocalIsolate destructor being in the .cc file. Dunno if this still works with a custom destructor.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 20
       },
       "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
