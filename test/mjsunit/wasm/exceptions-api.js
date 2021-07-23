@@ -87,3 +87,69 @@ load("test/mjsunit/wasm/wasm-module-builder.js");
     assertTrue(e instanceof WebAssembly.Exception);
   }
 })();
+
+(function TestCatchJSException() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  let js_tag = new WebAssembly.Tag({parameters: []});
+  let js_func_index = builder.addImport('m', 'js_func', kSig_v_v);
+  let js_tag_index = builder.addImportedException("m", "js_tag", kSig_v_v);
+  let tag_index = builder.addException(kSig_v_v);
+  builder.addExportOfKind("wasm_tag", kExternalException, tag_index);
+  builder.addFunction("catch", kSig_i_v)
+      .addBody([
+        kExprTry, kWasmI32,
+        kExprCallFunction, js_func_index,
+        kExprI32Const, 0,
+        kExprCatch, js_tag_index,
+        kExprI32Const, 1,
+        kExprCatch, tag_index,
+        kExprI32Const, 2,
+        kExprEnd
+      ]).exportFunc();
+  let tag;
+  function js_func() {
+    throw new WebAssembly.Exception(tag);
+  }
+  let instance = builder.instantiate({m: {js_func, js_tag}});
+  tag = js_tag;
+  assertEquals(1, instance.exports.catch());
+  tag = instance.exports.wasm_tag;
+  assertEquals(2, instance.exports.catch());
+})();
+
+function TestCatchJS(type_str, sig1, sig2, type, value) {
+  let builder = new WasmModuleBuilder();
+  let js_tag = new WebAssembly.Tag({parameters: [type_str]});
+  let js_func_index = builder.addImport('m', 'js_func', kSig_v_v);
+  let js_tag_index = builder.addImportedException("m", "js_tag", sig1);
+  let tag_index = builder.addException(sig1);
+  builder.addExportOfKind("wasm_tag", kExternalException, tag_index);
+  builder.addFunction("catch", sig2)
+      .addBody([
+        kExprTry, type,
+        kExprCallFunction, js_func_index,
+        kExprUnreachable,
+        kExprCatch, js_tag_index,
+        kExprCatch, tag_index,
+        kExprEnd
+      ]).exportFunc();
+  let exception;
+  function js_func() {
+    throw exception;
+  }
+  let instance = builder.instantiate({m: {js_func, js_tag}});
+  exception = new WebAssembly.Exception(js_tag, value);
+  assertEquals(value, instance.exports.catch());
+  exception = new WebAssembly.Exception(instance.exports.wasm_tag, value);
+  assertEquals(value, instance.exports.catch());
+}
+
+(function TestCatchJSExceptionWithPayload() {
+  print(arguments.callee.name);
+  TestCatchJS('i32', kSig_v_i, kSig_i_v, kWasmI32, 42);
+  TestCatchJS('i64', kSig_v_l, kSig_l_v, kWasmI64, BigInt(42));
+  TestCatchJS('f32', kSig_v_f, kSig_f_v, kWasmF32, 42);
+  TestCatchJS('f64', kSig_v_d, kSig_d_v, kWasmF64, 42);
+  TestCatchJS('externref', kSig_v_r, kSig_r_v, kWasmExternRef, {value: 42});
+})();
