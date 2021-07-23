@@ -374,6 +374,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c88e9c2_c92c6780",
+        "filename": "src/builtins/typed-array-findlast.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-07-23T13:14:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a4c031_9e5bfb4d",
+      "revId": "ed44b027985660da673954d76185de1fe23895f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09dcbd40_529f711f",
