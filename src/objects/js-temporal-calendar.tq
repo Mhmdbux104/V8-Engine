@@ -1,0 +1,13 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-calendar.h'
+
+bitfield struct JSTemporalCalendarFlags extends uint31 {
+  calendar_index: int32: 5 bit;
+}
+
+extern class JSTemporalCalendar extends JSObject {
+  flags: SmiTagged<JSTemporalCalendarFlags>;
+}
