@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b3f458_872bc799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T10:59:23Z",
+      "side": 1,
+      "message": "ptal, Leszek for objects/, Georg the rest.",
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
