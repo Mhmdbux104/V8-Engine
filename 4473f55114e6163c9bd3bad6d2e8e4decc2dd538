@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a0310e_58aa1538",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3248ee9c_a09e8c23",
+      "range": {
+        "startLine": 536,
+        "startChar": 54,
+        "endLine": 536,
+        "endChar": 66
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b039ca4_f297b465",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-20T14:35:58Z",
       "side": 1,
       "message": "I guess CanHaveInternalFields is more accurate?",
+      "range": {
+        "startLine": 3679,
+        "startChar": 8,
+        "endLine": 3679,
+        "endChar": 24
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273eb94f_9fc8ae75",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b039ca4_f297b465",
       "range": {
         "startLine": 3679,
         "startChar": 8,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6303ac9e_267c63d0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3683,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "We still have the JSObject check no? Something like \n  instance_type \u003d\u003d kJSObjectType ||\n  v8::base::IsInRange(instance_type, \n                      kJSSpecialApiObjectType,\n                      kLastJSApiObjectType);\n                      \nfeels more brittle than explicitly checking the different conditions here:\n(a) is it jsobject\n(b) is it special js api object\n(c) is it js api object\n\nWDYT? I understand the a single range check is faster but is it worth it?",
+      "parentUuid": "0b0bdae3_7bf9d2c4",
+      "range": {
+        "startLine": 3680,
+        "startChar": 8,
+        "endLine": 3683,
+        "endChar": 68
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1ab359a_fb56c8e4",
         "filename": "src/heap/factory.cc",
         "patchSetId": 9
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67f7b195_9d98c762",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "\u003e This should also be a single range check with the change suggested above.\n\nAs mentioned above, not sure if it\u0027s worth combining normal and special api objects.\n\n\u003e Is JS_API_OBJECT_TYPE not already included in InstanceTypeChecker::IsJSApiObject?\n\nIt is. Updated.",
+      "parentUuid": "b1ab359a_fb56c8e4",
+      "range": {
+        "startLine": 1811,
+        "startChar": 0,
+        "endLine": 1813,
+        "endChar": 55
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce0a7ff8_ed1b83cd",
         "filename": "src/objects/js-objects.cc",
         "patchSetId": 9
@@ -106,6 +202,30 @@
       "writtenOn": "2021-07-20T14:35:58Z",
       "side": 1,
       "message": "nit: missing braces",
+      "range": {
+        "startLine": 2337,
+        "startChar": 0,
+        "endLine": 2337,
+        "endChar": 37
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69699466_d956a343",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0a7ff8_ed1b83cd",
       "range": {
         "startLine": 2337,
         "startChar": 0,
@@ -152,6 +272,30 @@
       "writtenOn": "2021-07-20T14:35:58Z",
       "side": 1,
       "message": "While we\u0027re at it, maybe add a little comment what these fields mean.\n\nAnd maybe in hindsight, receiver_range is not very descriptive, no?\nsomething something instance_type",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 52
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7aa3495_d03371e6",
+        "filename": "src/objects/templates.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-07-26T08:36:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a75817b_155fbb7a",
       "range": {
         "startLine": 126,
         "startChar": 0,
