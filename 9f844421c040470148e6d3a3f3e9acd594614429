@@ -16,6 +16,23 @@
       "message": "Hi\nPlease add your name and email into AUTHOR\nAnd sign Google ICLA in https://cla.developers.google.com/about/google-individual",
       "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d693ecf_e83ff34e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-07-26T13:39:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
