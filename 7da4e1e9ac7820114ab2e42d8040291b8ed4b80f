@@ -50,6 +50,24 @@
       "message": "I would propose dropping this macro, as the same functionality can easily be implemented without it. Just set a single bit in each condition below, and afterwards transfer to the lower bits:\n\nif (supported_ \u0026 (1u \u003c\u003c PPC_10_PLUS)) supported_ |\u003d (1u \u003c\u003c PPC_9_PLUS);\nif (supported_ \u0026 (1u \u003c\u003c PPC_9_PLUS)) supported_ |\u003d (1u \u003c\u003c PPC_8_PLUS);\n...",
       "revId": "7da4e1e9ac7820114ab2e42d8040291b8ed4b80f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d85e36b_9f65b0b5",
+        "filename": "src/codegen/ppc/assembler-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-07-26T13:26:03Z",
+      "side": 1,
+      "message": "Thank you for reviewing. I\u0027ve made changes according to your suggestion.",
+      "parentUuid": "e5244cf3_497d6fe4",
+      "revId": "7da4e1e9ac7820114ab2e42d8040291b8ed4b80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
