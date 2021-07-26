@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e012a31_b19eda0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T09:20:01Z",
+      "side": 1,
+      "message": "ptal. Note DependOnStableMap only creates a dep if map.CanTransition(), which is implemented as IsJSObject underneath.",
+      "revId": "30530bb2256b62b4c90bf11a23be60521822cafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
