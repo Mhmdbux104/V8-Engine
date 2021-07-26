@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e328480c_ac8394ea",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1301,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 0,
+      "message": "While in this particular case AFAICT by sheer luck the remaining code is safe to execute even when there\u0027s a pending exception due to a failed conversion attempt, it\u0027d be good to maintain the early return in that case:\n\n  if (!ToI32(value, context, \u0026i32_value)) return;",
+      "range": {
+        "startLine": 1301,
+        "startChar": 60,
+        "endLine": 1301,
+        "endChar": 66
+      },
+      "revId": "638e2c4f959e50b3882445b4366a0bf88fc0334d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

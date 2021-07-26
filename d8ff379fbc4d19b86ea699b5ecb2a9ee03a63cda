@@ -16,6 +16,161 @@
       "message": "PTAL",
       "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4341daf6_f0f6696c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834a3c46_373b6d30",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "I think you\u0027ll have to indicate failure here with `return false` (and changing the return type from `void` to `bool`), so that callers can bail out when needed. Same for the other three helpers below.",
+      "range": {
+        "startLine": 1240,
+        "startChar": 56,
+        "endLine": 1240,
+        "endChar": 62
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab4802a_8a7afc85",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "In a loop, this is a bug: when converting the first value caused a pending exception, then attempting to convert the second value will DCHECK. You\u0027ll need an early return if the conversion failed. (And consider adding a test that would catch this.)",
+      "range": {
+        "startLine": 1525,
+        "startChar": 8,
+        "endLine": 1525,
+        "endChar": 36
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0159fa_e074147e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "You can drop these two lines and use `bit_cast\u003cin32_t\u003e(f32)` in the line below.\n\nSame in 1546-1548.",
+      "range": {
+        "startLine": 1538,
+        "startChar": 8,
+        "endLine": 1539,
+        "endChar": 40
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00edf02b_3835857a",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "Since i31ref and dataref are subtypes of eqref, I think this should either handle all three of them, or none.\nAlso, please add a `TODO(7748): Add support for custom struct/array types`, assuming such types will eventually need to be supported here.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 34,
+        "endLine": 1557,
+        "endChar": 37
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f5aa2fd_01927bba",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "GetExceptionValues() can return a FixedArray or `undefined`. Why is it guaranteed that it\u0027ll always be the former here? Please add a comment, or a dynamic check if it\u0027s not guaranteed.",
+      "range": {
+        "startLine": 1607,
+        "startChar": 31,
+        "endLine": 1607,
+        "endChar": 49
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a16f59c_ac8aa523",
+        "filename": "test/mjsunit/wasm/exceptions-api.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T11:54:24Z",
+      "side": 1,
+      "message": "nit: shorter: `2n`. (Same below for `7n`.)",
+      "range": {
+        "startLine": 156,
+        "startChar": 36,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
