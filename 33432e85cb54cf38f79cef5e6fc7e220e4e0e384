@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d45477_d9d91c8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-26T09:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b7e4f9e_4f9b3bb6",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2946ecaf_a29e5ea0",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-23T18:27:18Z",
       "side": 1,
       "message": "Do you mean cannot (i.e. some toolchains or OSes don\u0027t allow it) or should not (i.e. it\u0027s not a good idea)?\n\nIt should be exportable on Linux, but I suspect there might be problems on Windows, and I don\u0027t know about Mac OS X.",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2793051a_96b719f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-26T09:47:28Z",
+      "side": 1,
+      "message": "Yes, windows does not like it (see https://crrev.com/c/3053575):\n../..\\src/trap-handler/trap-handler.h(126,43): error: \u0027v8::internal::trap_handler::g_thread_in_wasm_code\u0027 cannot be thread local when declared \u0027dllimport\u0027",
+      "parentUuid": "2946ecaf_a29e5ea0",
       "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2021-07-23T18:27:18Z",
       "side": 1,
       "message": "I suppose you can\u0027t use these in the test because they would be inlined and g_thread_in_wasm_code is not exported?",
+      "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3385c61_3a450305",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-26T09:47:28Z",
+      "side": 1,
+      "message": "Exactly.",
+      "parentUuid": "15fef97a_b2900b97",
       "revId": "33432e85cb54cf38f79cef5e6fc7e220e4e0e384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
