@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "564a425d_38b22c11",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1240,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "834a3c46_373b6d30",
+      "range": {
+        "startLine": 1240,
+        "startChar": 56,
+        "endLine": 1240,
+        "endChar": 62
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ab4802a_8a7afc85",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-07-26T11:54:24Z",
       "side": 1,
       "message": "In a loop, this is a bug: when converting the first value caused a pending exception, then attempting to convert the second value will DCHECK. You\u0027ll need an early return if the conversion failed. (And consider adding a test that would catch this.)",
+      "range": {
+        "startLine": 1525,
+        "startChar": 8,
+        "endLine": 1525,
+        "endChar": 36
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3413c871_6b8b601c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "Done. I also added a test as suggested, but note that it not hit any DCHECK before the fixes.",
+      "parentUuid": "9ab4802a_8a7afc85",
       "range": {
         "startLine": 1525,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea61c48_68ef7714",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1539,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db0159fa_e074147e",
+      "range": {
+        "startLine": 1538,
+        "startChar": 8,
+        "endLine": 1539,
+        "endChar": 40
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00edf02b_3835857a",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-07-26T11:54:24Z",
       "side": 1,
       "message": "Since i31ref and dataref are subtypes of eqref, I think this should either handle all three of them, or none.\nAlso, please add a `TODO(7748): Add support for custom struct/array types`, assuming such types will eventually need to be supported here.",
+      "range": {
+        "startLine": 1557,
+        "startChar": 34,
+        "endLine": 1557,
+        "endChar": 37
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e0dbfbd_c27a4fea",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1557,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "Indeed, looks like this is handled the same way for all ref types in other places. Done.",
+      "parentUuid": "00edf02b_3835857a",
       "range": {
         "startLine": 1557,
         "startChar": 34,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b65ac5_6233286f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1607,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "The \"WasmExceptionPackage::New\" constructor above sets the \"wasm_exception_values\" property to a fixed array of the requested size, so the cast should succeed. Added a short comment.",
+      "parentUuid": "6f5aa2fd_01927bba",
+      "range": {
+        "startLine": 1607,
+        "startChar": 31,
+        "endLine": 1607,
+        "endChar": 49
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a16f59c_ac8aa523",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-07-26T11:54:24Z",
       "side": 1,
       "message": "nit: shorter: `2n`. (Same below for `7n`.)",
+      "range": {
+        "startLine": 156,
+        "startChar": 36,
+        "endLine": 156,
+        "endChar": 45
+      },
+      "revId": "d8ff379fbc4d19b86ea699b5ecb2a9ee03a63cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b1d94c_ddfe8e72",
+        "filename": "test/mjsunit/wasm/exceptions-api.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-26T13:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a16f59c_ac8aa523",
       "range": {
         "startLine": 156,
         "startChar": 36,
