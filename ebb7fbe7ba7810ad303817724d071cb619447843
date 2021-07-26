@@ -310,6 +310,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a591e23_db844256",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-26T14:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33673707_4f7fd96d",
+      "range": {
+        "startLine": 631,
+        "startChar": 10,
+        "endLine": 631,
+        "endChar": 27
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38d2276_84ddd8c6",
@@ -323,6 +347,24 @@
       "writtenOn": "2021-07-15T14:11:52Z",
       "side": 1,
       "message": "nit: const",
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "381c546e_ab4aad8e",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-26T14:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38d2276_84ddd8c6",
       "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -610,6 +652,30 @@
       "writtenOn": "2021-07-15T14:15:40Z",
       "side": 1,
       "message": "We could pass in a new platform that wraps the old one where the tracking page allocator just wraps the existing platform\u0027s page allocator. wdyt?",
+      "range": {
+        "startLine": 227,
+        "startChar": 42,
+        "endLine": 228,
+        "endChar": 26
+      },
+      "revId": "ebb7fbe7ba7810ad303817724d071cb619447843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "171777e4_2e2245e3",
+        "filename": "test/unittests/heap/unmapper-unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-07-26T14:26:42Z",
+      "side": 1,
+      "message": "I (think I) fixed the test now. It\u0027s now tearing down and re-initializing the virtual memory cage with the tracking page allocator for those tests, and that seems to work.",
+      "parentUuid": "ead58249_6e0e7b47",
       "range": {
         "startLine": 227,
         "startChar": 42,
