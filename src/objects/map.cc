@@ -2200,6 +2200,22 @@ int Map::ComputeMinObjectSlack(Isolate* isolate) {
   return slack;
 }
 
+// static
+int Map::ComputeMinObjectSlack(Isolate* isolate, LocalIsolate* local_isolate,
+                               Handle<Map> map) {
+  // Has to be an initial map.
+  DCHECK(map->GetBackPointer().IsUndefined(isolate));
+
+  static bool kConcurrentAccess = true;
+  int slack = map->UnusedPropertyFields();
+  TransitionsAccessor transitions(isolate, map, kConcurrentAccess);
+  TransitionsAccessor::TraverseCallback callback = [&](Map map) {
+    slack = std::min(slack, map.UnusedPropertyFields());
+  };
+  transitions.TraverseTransitionTree(local_isolate, callback);
+  return slack;
+}
+
 void Map::CompleteInobjectSlackTracking(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   // Has to be an initial map.

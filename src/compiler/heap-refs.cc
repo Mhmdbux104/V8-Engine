@@ -1114,12 +1114,14 @@ void JSFunctionData::Cache(JSHeapBroker* broker) {
       if (initial_map_ref.IsInobjectSlackTrackingInProgress()) {
         initial_map_instance_size_with_min_slack_ =
             initial_map_ref.object()->InstanceSizeFromSlack(
-                initial_map_ref.object()->ComputeMinObjectSlack(
-                    broker->isolate()));
+                Map::ComputeMinObjectSlack(broker->isolate(),
+                                           broker->local_isolate_or_isolate(),
+                                           initial_map_ref.object()));
       } else {
         initial_map_instance_size_with_min_slack_ =
             initial_map_ref.instance_size();
       }
+      CHECK_GT(initial_map_instance_size_with_min_slack_, 0);
 
       if (!initial_map_->should_access_heap() &&
           !broker->is_concurrent_inlining()) {
