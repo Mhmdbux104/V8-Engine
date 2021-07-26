@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ca5b3b_b59fedd7",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-26T07:34:46Z",
+      "side": 1,
+      "message": "In the else case we should give up (return Invalid()). Not sure if this can still happen.",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75bccf13_2bf80439",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-26T07:34:46Z",
+      "side": 1,
+      "message": "Here we should CHECK that there is no else.",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd485bde_87f5901e",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-26T07:34:46Z",
+      "side": 1,
+      "message": "Hmm, isn\u0027t this a bug fix? Did you try to create a regression test?",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
