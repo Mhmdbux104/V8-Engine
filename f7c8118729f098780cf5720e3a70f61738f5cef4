@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37807da8_80399a7d",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T08:29:40Z",
+      "side": 1,
+      "message": "The else case happens e.g. for null/undefined. Added the else branch.",
+      "parentUuid": "81ca5b3b_b59fedd7",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75bccf13_2bf80439",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daea3711_b6604a77",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T08:29:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75bccf13_2bf80439",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd485bde_87f5901e",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-07-26T07:34:46Z",
       "side": 1,
       "message": "Hmm, isn\u0027t this a bug fix? Did you try to create a regression test?",
+      "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08bf47c_026c296a",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 898,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T08:29:40Z",
+      "side": 1,
+      "message": "I tried, but couldn\u0027t get the map-stability-dep to trigger on the receiver_map. I\u0027ll revert this change, since it isn\u0027t part of the other refactoring work.",
+      "parentUuid": "dd485bde_87f5901e",
       "revId": "f7c8118729f098780cf5720e3a70f61738f5cef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
