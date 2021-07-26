@@ -115,6 +115,24 @@
       "parentUuid": "22de9d40_7cdff557",
       "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7bf704_3a1720b9",
+        "filename": "test/mjsunit/regress/regress-1231901.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-26T12:05:07Z",
+      "side": 1,
+      "message": "Might be more readable with some fewer try-catch blocks (unless required to repro). E.g. the one in line 61...\n\nI just wanted to make sure that there\u0027s no time waster lurking in the code somewhere. The test cases that are copied from CF often have some additional useless nonsense in them... and the larger and less readable they are, the less people will actually review them and look for such stuff.",
+      "parentUuid": "1c6abcf6_e71ad2be",
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
