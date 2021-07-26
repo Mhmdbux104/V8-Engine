@@ -350,6 +350,10 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Computes inobject slack for the transition tree starting at this initial
   // map.
   int ComputeMinObjectSlack(Isolate* isolate);
+  // As above but thread-safe.
+  static int ComputeMinObjectSlack(Isolate* isolate,
+                                   LocalIsolate* local_isolate,
+                                   Handle<Map> map);
   inline int InstanceSizeFromSlack(int slack) const;
 
   // Completes inobject slack tracking for the transition tree starting at this
