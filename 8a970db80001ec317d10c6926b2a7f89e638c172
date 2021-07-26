@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f56977_216df13b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T21:43:17Z",
+      "side": 1,
+      "message": "Five separate bugs! Each of them fixed by a one-liner (plus comments). One of them only affected DCHECKs. Please prioritize this review over the other BigInt CL(s).\n\nRegression test coverage will be provided by https://chromium-review.googlesource.com/c/v8/v8/+/3055292; testing that CL locally flushed out these bugs. I wanted to get these fixed ASAP so I split out this patch.",
+      "revId": "8a970db80001ec317d10c6926b2a7f89e638c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb75d7a_f526fc14",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T21:43:17Z",
+      "side": 1,
+      "message": "It turns out there is a meaningful difference between \"at least 2k+3\" (line 120) and \"at least 2k+1\" (here).",
+      "range": {
+        "startLine": 125,
+        "startChar": 42,
+        "endLine": 125,
+        "endChar": 55
+      },
+      "revId": "8a970db80001ec317d10c6926b2a7f89e638c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "840be612_4073f934",
+        "filename": "src/bigint/div-barrett.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T21:43:17Z",
+      "side": 1,
+      "message": "Callers expect that the top digit of Z is only used for temporary data and is unused when this function returns, so they DCHECK that it is zero before cutting it off. This special case forgot to maintain that invariant. (Cf. line 201 which is the equivalent in another special case.)",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 206,
+        "endChar": 16
+      },
+      "revId": "8a970db80001ec317d10c6926b2a7f89e638c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6f5cf1_3bdb7892",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-26T21:43:17Z",
+      "side": 1,
+      "message": "The old condition was too permissive: we must not use inplace modification when {chunk} is the original input. That\u0027s always the case on the top level, but if the early return in line 464 is taken, can also be the case on the next level. The new condition captures that.",
+      "range": {
+        "startLine": 452,
+        "startChar": 36,
+        "endLine": 452,
+        "endChar": 70
+      },
+      "revId": "8a970db80001ec317d10c6926b2a7f89e638c172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
