@@ -970,17 +970,11 @@ class StringToBigIntHelper : public StringToIntHelper<IsolateT> {
   }
 
  private:
-  template <class Char>
-  void ParseInternal(Char start) {
-    accumulator_.reset(
-        new bigint::FromStringAccumulator(this->radix(), BigInt::kMaxLength));
-
-    Char current = start + this->cursor();
-    Char end = start + this->length();
-
+  template <class Char, class Accumulator>
+  Char DoParse(Char current, Char end, Accumulator* accumulator) {
+    using Result = bigint::FromStringAccumulator::Result;
     do {
-      using Result = bigint::FromStringAccumulator::Result;
-      Result result = accumulator_->ConsumeChar(*current);
+      Result result = accumulator->ConsumeChar(*current);
       if (result != Result::kOk) {
         if (result == Result::kMaxSizeExceeded) {
           this->set_state(State::kError);
@@ -991,6 +985,26 @@ class StringToBigIntHelper : public StringToIntHelper<IsolateT> {
       }
       ++current;
     } while (current < end);
+    return current;
+  }
+
+  template <class Char>
+  void ParseInternal(Char start) {
+    Char current = start + this->cursor();
+    Char end = start + this->length();
+
+    int radix = this->radix();
+    if (base::bits::IsPowerOfTwo(radix)) {
+      bigint::FromStringAccumulatorBase2* accumulator =
+          new bigint::FromStringAccumulatorBase2(radix, BigInt::kMaxLength);
+      current = DoParse(current, end, accumulator);
+      accumulator_.reset(accumulator);
+    } else {
+      bigint::FromStringAccumulator* accumulator =
+          new bigint::FromStringAccumulator(radix, BigInt::kMaxLength);
+      current = DoParse(current, end, accumulator);
+      accumulator_.reset(accumulator);
+    }
 
     if (!this->allow_trailing_junk() && AdvanceToNonspace(&current, end)) {
       return this->set_state(State::kJunk);

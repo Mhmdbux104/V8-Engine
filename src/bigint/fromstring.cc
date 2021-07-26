@@ -139,10 +139,97 @@ void ProcessorImpl::FromStringLarge(RWDigits Z,
   }
 }
 
+void ProcessorImpl::FromStringBasePowerOfTwo(
+    RWDigits Z, FromStringAccumulator* accumulator) {
+  DCHECK(accumulator->parts_);
+  const int num_parts = accumulator->parts_size();
+  DCHECK(Z.len() >= num_parts);
+  Digits parts(accumulator->parts_->data(), num_parts);
+  // {parts} already is a list of correct bit sequences, we just have
+  // to put them together in the right way:
+  // - The parts are currently in reversed order. The highest-index parts[i]
+  //   will go into Z[0].
+  // - All parts, possibly except for the last, are maximally populated.
+  // - A maximally populated part stores a whole number of characters, i.e.
+  //   the largest fitting multiple of {char_bits} of it is populated.
+  // - The populated bits in a part are at the high end.
+  // - The number of unused bits in the last part is, somewhat surprisingly,
+  //   stored in {accumulator->multiplier_}.
+  //
+  // Example: Given the following parts vector, where letters are used to
+  // label bits, bit order is big endian (i.e. [00000101] encodes "5"),
+  // 'x' means "unpopulated", kDigitBits == 8, radix == 8, and char_bits == 3:
+  //
+  //     parts[0] -> [ABCDEFxx][GHIJKLxx][MNOPQRxx][STUxxxxx] <- parts[3]
+  //
+  // We have to assemble the following result:
+  //
+  //         Z[0] -> [NOPQRSTU][FGHIJKLM][xxxABCDE] <- Z[2]
+
+  const int char_bits = BitLength(static_cast<int>(accumulator->radix_) - 1);
+  const int unused_last_part_bits = static_cast<int>(accumulator->multiplier_);
+  const int unused_part_bits = kDigitBits % char_bits;
+  const int max_part_bits = kDigitBits - unused_part_bits;
+  int z_index = 0;
+  int part_index = num_parts - 1;
+
+  // If the last part is fully populated, then all parts must be, and we can
+  // simply copy them (in reversed order).
+  if (unused_last_part_bits == 0) {
+    DCHECK(kDigitBits % char_bits == 0);  // NOLINT(readability/check)
+    while (part_index >= 0) {
+      Z[z_index++] = parts[part_index--];
+    }
+    for (; z_index < Z.len(); z_index++) Z[z_index] = 0;
+    return;
+  }
+
+  // Otherwise we have to shift parts contents around as needed.
+  // Holds the next Z digit that we want to store...
+  digit_t digit = parts[part_index--] >> unused_last_part_bits;
+  // ...and the number of bits (at the right end) we already know.
+  int digit_bits = kDigitBits - unused_last_part_bits;
+  // Holds the last part that we read from {parts}...
+  digit_t part;
+  // ...and the number of bits (at the right end) that we haven't used yet.
+  int part_bits;
+  while (part_index >= 0) {
+    while (digit_bits < kDigitBits) {
+      part = parts[part_index--] >> unused_part_bits;
+      part_bits = max_part_bits;
+      digit |= part << digit_bits;
+      int part_shift = kDigitBits - digit_bits;
+      if (part_shift > part_bits) {
+        digit_bits += part_bits;
+        part = 0;
+        part_bits = 0;
+        if (part_index < 0) break;
+      } else {
+        digit_bits = kDigitBits;
+        part >>= part_shift;
+        part_bits -= part_shift;
+      }
+    }
+    Z[z_index++] = digit;
+    digit = part;
+    digit_bits = part_bits;
+  }
+  if (digit_bits > 0) {
+    Z[z_index++] = digit;
+  }
+  for (; z_index < Z.len(); z_index++) Z[z_index] = 0;
+}
+
 void ProcessorImpl::FromString(RWDigits Z, FromStringAccumulator* accumulator) {
   if (!accumulator->parts_) {
     if (Z.len() > 0) Z[0] = accumulator->part_;
     for (int i = 1; i < Z.len(); i++) Z[i] = 0;
+  } else if (IsPowerOfTwo(static_cast<int>(accumulator->radix_)) &&
+             !accumulator->multipliers_) {
+    // The {!accumulator->multipliers_} condition indicates that the
+    // {FromStringAccumulatorBase2} implementation has been used, which stores
+    // its {parts_} data in a different format.
+    FromStringBasePowerOfTwo(Z, accumulator);
   } else if (accumulator->parts_size() < kFromStringLargeThreshold) {
     FromStringClassic(Z, accumulator);
   } else {

@@ -331,6 +331,7 @@ class FromStringAccumulator {
         max_digits_(max_digits),
         limit_digit_(radix < 10 ? radix : 10),
         limit_alpha_(radix > 10 ? radix - 10 : 0) {
+    BIGINT_H_DCHECK(2 <= radix && radix <= 36);
   }
 
   ~FromStringAccumulator() {
@@ -363,7 +364,7 @@ class FromStringAccumulator {
     }
 #endif
     else {  // NOLINT(readability/braces)
-      if (!AddPart(multiplier_, part_)) return Result::kMaxSizeExceeded;
+      if (!AddPart()) return Result::kMaxSizeExceeded;
       multiplier_ = radix_;
       part_ = d;
     }
@@ -386,19 +387,19 @@ class FromStringAccumulator {
   // Step 3: Use BigIntProcessor::FromString() to retrieve the result into an
   // {RWDigits} struct allocated for the size returned by step 2.
 
- private:
+ protected:
   friend class ProcessorImpl;
   int parts_size() { return static_cast<int>(parts_->size()); }
 
-  bool AddPart(digit_t multiplier, digit_t part) {
+  bool AddPart() {
     if (!parts_) {
       parts_ = new std::vector<digit_t>;
       multipliers_ = new std::vector<digit_t>;
     } else if (parts_size() == max_digits_) {
       return false;
     }
-    multipliers_->push_back(multiplier);
-    parts_->push_back(part);
+    multipliers_->push_back(multiplier_);
+    parts_->push_back(part_);
     return true;
   }
 
@@ -415,6 +416,75 @@ class FromStringAccumulator {
   // Avoid allocating these unless we actually need them.
   std::vector<digit_t>* parts_{nullptr};
   std::vector<digit_t>* multipliers_{nullptr};
+};
+
+// An alternative implementation, providing better efficiency when the
+// {radix} is known to be a power of two (i.e. 2, 4, 8, 16, or 32).
+class FromStringAccumulatorBase2 : public FromStringAccumulator {
+ public:
+  FromStringAccumulatorBase2(int radix, int max_digits)
+      : FromStringAccumulator(radix, max_digits),
+        char_bits_(kCharBits[radix >> 2]) {
+    // Must only be used when {radix} is a power of two.
+    BIGINT_H_DCHECK((radix & (radix - 1)) == 0);
+    // Check that {char_bits_} have been computed correctly.
+    BIGINT_H_DCHECK((1 << char_bits_) == radix);
+  }
+
+  Result ConsumeChar(uint32_t c) {
+    digit_t d;
+    if (c - '0' < limit_digit_) {
+      d = c - '0';
+    } else if ((c | 32u) - 'a' < limit_alpha_) {
+      d = (c | 32u) - 'a' + 10;
+    } else {
+      return Result::kInvalidChar;
+    }
+    if (bits_left_ >= char_bits_) {
+      bits_left_ -= char_bits_;
+      part_ |= d << bits_left_;
+    } else {
+      if (!AddPart()) return Result::kMaxSizeExceeded;
+      bits_left_ = kDigitBits - char_bits_;
+      part_ = d << bits_left_;
+    }
+    return Result::kOk;
+  }
+
+  int ResultLength() {
+    if (!parts_) {
+      part_ >>= bits_left_;
+      bits_left_ = 0;
+      return part_ > 0 ? 1 : 0;
+    }
+    if (bits_left_ < kDigitBits) {
+      parts_->push_back(part_);
+      // Hack: we use the inherited-but-unused {multiplier_} field to
+      // communicate how many bits are unused in the last part.
+      multiplier_ = bits_left_;
+      // {ResultLength} should be idempotent.
+      bits_left_ = kDigitBits;
+      part_ = 0;
+    }
+    return parts_size();
+  }
+
+ private:
+  // A space- and time-efficient way to map {2,4,8,16,32} to {1,2,3,4,5}.
+  static constexpr uint8_t kCharBits[] = {1, 2, 3, 0, 4, 0, 0, 0, 5};
+
+  bool AddPart() {
+    if (!parts_) {
+      parts_ = new std::vector<digit_t>;
+    } else if (parts_size() == max_digits_) {
+      return false;
+    }
+    parts_->push_back(part_);
+    return true;
+  }
+
+  const int char_bits_;
+  int bits_left_{kDigitBits};
 };
 
 }  // namespace bigint

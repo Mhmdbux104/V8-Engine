@@ -29,13 +29,14 @@ int PrintHelp(char** argv) {
   return 1;
 }
 
-#define TESTS(V)               \
-  V(kBarrett, "barrett")       \
-  V(kBurnikel, "burnikel")     \
-  V(kFFT, "fft")               \
-  V(kFromString, "fromstring") \
-  V(kKaratsuba, "karatsuba")   \
-  V(kToom, "toom")             \
+#define TESTS(V)                     \
+  V(kBarrett, "barrett")             \
+  V(kBurnikel, "burnikel")           \
+  V(kFFT, "fft")                     \
+  V(kFromString, "fromstring")       \
+  V(kFromStringBase2, "fromstring2") \
+  V(kKaratsuba, "karatsuba")         \
+  V(kToom, "toom")                   \
   V(kToString, "tostring")
 
 enum Operation { kNoOp, kList, kTest };
@@ -214,6 +215,10 @@ class Runner {
     } else if (test_ == kFromString) {
       for (int i = 0; i < runs_; i++) {
         TestFromString(&count);
+      }
+    } else if (test_ == kFromStringBase2) {
+      for (int i = 0; i < runs_; i++) {
+        TestFromStringBaseTwo(&count);
       }
     } else {
       DCHECK(false);  // Unreachable.
@@ -432,6 +437,34 @@ class Runner {
       AssertEquals(src_chars, num_chars, radix, result, reference);
       if (error_) return;
       (*count)++;
+    }
+  }
+
+  void TestFromStringBaseTwo(int* count) {
+    constexpr int kMaxDigits = 1 << 20;  // Any large-enough value will do.
+    constexpr int kMin = 2;
+    constexpr int kMax = 100;
+    for (int size = kMin; size < kMax; size++) {
+      for (int bits = 1; bits <= 5; bits++) {
+        int radix = 1 << bits;
+        int num_chars = size * kDigitBits / bits;
+        std::unique_ptr<char[]> chars(new char[num_chars]);
+        GenerateRandomString(chars.get(), num_chars, radix);
+        FromStringAccumulatorBase2 accumulator(radix, kMaxDigits);
+        FromStringAccumulator ref_accumulator(radix, kMaxDigits);
+        const char* src_chars = chars.get();
+        for (int i = 0; i < num_chars; i++) {
+          accumulator.ConsumeChar(*(src_chars + i));
+          ref_accumulator.ConsumeChar(*(src_chars + i));
+        }
+        ScratchDigits result(accumulator.ResultLength());
+        ScratchDigits reference(ref_accumulator.ResultLength());
+        processor()->FromStringBasePowerOfTwo(result, &accumulator);
+        processor()->FromStringClassic(reference, &ref_accumulator);
+        AssertEquals(src_chars, num_chars, radix, result, reference);
+        if (error_) return;
+        (*count)++;
+      }
     }
   }
 
