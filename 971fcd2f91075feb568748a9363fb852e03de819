@@ -33,6 +33,23 @@
       "message": "LGTM.\n\nI was under the impression that we shouldn\u0027t need this, but it doesn\u0027t hurt to be explicit.\n\nNote that this doesn\u0027t affect existing out/ directories, as gm.py intentionally doesn\u0027t touch args.gn files that are already there.",
       "revId": "971fcd2f91075feb568748a9363fb852e03de819",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68d6051_c172e6a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-26T10:22:48Z",
+      "side": 1,
+      "message": "It is not clear to me if it is needed right now or not. There are emails back and forth saying the one or the other. With this we are on the safe side. I know that this will only have an effect on new builds.",
+      "revId": "971fcd2f91075feb568748a9363fb852e03de819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
