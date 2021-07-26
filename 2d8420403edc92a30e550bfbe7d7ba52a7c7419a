@@ -50,6 +50,24 @@
       "message": "+rest of team, to know where the new emails come from ;)",
       "revId": "2d8420403edc92a30e550bfbe7d7ba52a7c7419a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "811772ce_dceba3d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-07-26T07:57:26Z",
+      "side": 1,
+      "message": "I will chain a new CL to add infra notification on all builders. We can land it later after we see the effects of this one.",
+      "parentUuid": "4e8faa54_14143b5e",
+      "revId": "2d8420403edc92a30e550bfbe7d7ba52a7c7419a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
