@@ -247,6 +247,24 @@
       "parentUuid": "ea7bf704_3a1720b9",
       "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a60794b_d61b361b",
+        "filename": "test/mjsunit/regress/regress-1231901.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-26T13:11:19Z",
+      "side": 1,
+      "message": "Awesome, thanks!",
+      "parentUuid": "59e95351_70362309",
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
