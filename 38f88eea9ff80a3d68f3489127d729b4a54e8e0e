@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c5a5043_c7e678d3",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-26T12:46:01Z",
+      "side": 1,
+      "message": "Maybe a compromise would be to add a debug-only IsHeld to SharedMutex, keep  MapUpdaterGuardIfNeeded here, call CMOS\u003cLocalIsolate\u003e, and DCHECK that the map_updater is locked in there?",
+      "parentUuid": "e5e3ee78_8212e08d",
+      "range": {
+        "startLine": 1078,
+        "startChar": 4,
+        "endLine": 1078,
+        "endChar": 30
+      },
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b4d438_5e036ce6",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 11
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "The concurrent TransitionsAccessor ctor takes handles :{",
       "parentUuid": "d1b4d438_5e036ce6",
+      "range": {
+        "startLine": 523,
+        "startChar": 6,
+        "endLine": 523,
+        "endChar": 17
+      },
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf0047b_e4bf179c",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-26T12:46:01Z",
+      "side": 1,
+      "message": "I think it would be ok to create a concurrent version of the non-handle constructor though",
+      "parentUuid": "f24b3927_024d3810",
       "range": {
         "startLine": 523,
         "startChar": 6,
