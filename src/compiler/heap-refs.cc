@@ -1073,6 +1073,29 @@ class MapData : public HeapObjectData {
   bool serialized_for_element_store_ = false;
 };
 
+namespace {
+
+int ComputeMinObjectSlack(JSHeapBroker* broker, MapRef map) {
+  // The lock is needed for UnusedPropertyFields.
+  JSHeapBroker::MapUpdaterGuardIfNeeded mumd_scope(broker);
+
+  // Has to be an initial map.
+  DCHECK(map.object()->GetBackPointer().IsUndefined(broker->isolate()));
+
+  static bool kConcurrentAccess = true;
+  int slack = map.object()->UnusedPropertyFields();
+  TransitionsAccessor transitions(broker->isolate(), map.object(),
+                                  kConcurrentAccess);
+  TransitionsAccessor::TraverseCallback callback = [&](Map map) {
+    slack = std::min(slack, map.UnusedPropertyFields());
+  };
+  transitions.TraverseTransitionTree(broker->local_isolate_or_isolate(),
+                                     callback);
+  return slack;
+}
+
+}  // namespace
+
 // IMPORTANT: Keep this sync'd with JSFunctionData::IsConsistentWithHeapState.
 void JSFunctionData::Cache(JSHeapBroker* broker) {
   CHECK(!serialized_);
@@ -1112,14 +1135,14 @@ void JSFunctionData::Cache(JSHeapBroker* broker) {
 
       MapRef initial_map_ref = TryMakeRef<Map>(broker, initial_map_).value();
       if (initial_map_ref.IsInobjectSlackTrackingInProgress()) {
+        int min_object_slack = ComputeMinObjectSlack(broker, initial_map_ref);
         initial_map_instance_size_with_min_slack_ =
-            initial_map_ref.object()->InstanceSizeFromSlack(
-                initial_map_ref.object()->ComputeMinObjectSlack(
-                    broker->isolate()));
+            initial_map_ref.object()->InstanceSizeFromSlack(min_object_slack);
       } else {
         initial_map_instance_size_with_min_slack_ =
             initial_map_ref.instance_size();
       }
+      CHECK_GT(initial_map_instance_size_with_min_slack_, 0);
 
       if (!initial_map_->should_access_heap() &&
           !broker->is_concurrent_inlining()) {
