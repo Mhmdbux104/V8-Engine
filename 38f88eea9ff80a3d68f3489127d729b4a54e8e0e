@@ -229,6 +229,24 @@
       "parentUuid": "1c6abcf6_e71ad2be",
       "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e95351_70362309",
+        "filename": "test/mjsunit/regress/regress-1231901.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-26T12:59:03Z",
+      "side": 1,
+      "message": "Done - it minimized quite a bit further with some work, most code was only required for higher --interrupt-budget values.",
+      "parentUuid": "ea7bf704_3a1720b9",
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
