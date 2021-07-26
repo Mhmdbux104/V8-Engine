@@ -224,7 +224,6 @@ def v8_builder(defaults = None, **kwargs):
     if kwargs.pop("close_tree", False):
         notifies = kwargs.pop("notifies", [])
         notifies.append("v8 tree closer")
-        notifies.append("infra-failure")
         kwargs["notifies"] = notifies
     parent_builder = kwargs.pop("parent_builder", None)
     if parent_builder:
@@ -249,6 +248,9 @@ def v8_builder(defaults = None, **kwargs):
     return kwargs["name"]
 
 def v8_basic_builder(defaults, **kwargs):
+    notifies = kwargs.pop("notifies", [])
+    notifies.append("infra-failure")
+    kwargs["notifies"] = notifies
     cq_properties = kwargs.pop("cq_properties", None)
     if cq_properties:
         luci.cq_tryjob_verifier(

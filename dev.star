@@ -13,6 +13,7 @@ lucicfg.config(
     tracked_files = [
         "cr-buildbucket-dev.cfg",
         "luci-milo-dev.cfg",
+        "luci-notify-dev.cfg",
         "luci-logdog-dev.cfg",
         "luci-scheduler-dev.cfg",
     ],
@@ -24,6 +25,7 @@ luci.project(
     buildbucket = "cr-buildbucket-dev.appspot.com",
     logdog = "luci-logdog-dev.appspot.com",
     milo = "luci-milo-dev.appspot.com",
+    notify = "luci-notify-dev.appspot.com",
     scheduler = "luci-scheduler-dev.appspot.com",
     swarming = "chromium-swarm-dev.appspot.com",
     acls = [
@@ -82,6 +84,11 @@ luci.builder(
     build_numbers = True,
     service_account = "v8-ci-builder-dev@chops-service-accounts.iam.gserviceaccount.com",
     triggered_by = ["v8-trigger"],
+    notifies = [luci.notifier(
+        name = "infra-failure",
+        on_occurrence = ["INFRA_FAILURE"],
+        notify_emails = ["v8-infra@google.com",],
+    )]
 )
 
 luci.console_view(
