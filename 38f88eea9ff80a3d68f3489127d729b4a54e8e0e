@@ -16,6 +16,52 @@
       "message": "ptal, Leszek for objects/, Georg the rest.",
       "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a3190aa_de712699",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-26T11:15:06Z",
+      "side": 1,
+      "message": "could we instead IsolateT template Map::ComputeMinObjectSlack, and have the map_updater locking there?",
+      "range": {
+        "startLine": 1078,
+        "startChar": 4,
+        "endLine": 1078,
+        "endChar": 30
+      },
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b4d438_5e036ce6",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-26T11:15:06Z",
+      "side": 1,
+      "message": "why use handles here when this is in a no-gc scope?",
+      "range": {
+        "startLine": 523,
+        "startChar": 6,
+        "endLine": 523,
+        "endChar": 17
+      },
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
