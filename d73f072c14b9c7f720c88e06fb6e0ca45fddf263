@@ -22,6 +22,30 @@
       },
       "revId": "d73f072c14b9c7f720c88e06fb6e0ca45fddf263",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6640eb67_64368804",
+        "filename": "flakes/flakes.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-07-26T09:23:52Z",
+      "side": 0,
+      "message": "Done, changed the purpose of the CL",
+      "parentUuid": "71526328_09d50a39",
+      "range": {
+        "startLine": 78,
+        "startChar": 17,
+        "endLine": 78,
+        "endChar": 41
+      },
+      "revId": "d73f072c14b9c7f720c88e06fb6e0ca45fddf263",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
