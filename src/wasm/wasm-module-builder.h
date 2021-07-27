@@ -293,6 +293,14 @@ class V8_EXPORT_PRIVATE WasmModuleBuilder : public ZoneObject {
     return types_[index].sig;
   }
 
+  bool CheckStructType(uint32_t index) {
+    return types_[index].kind == Type::kStructType;
+  }
+
+  bool CheckArrayType(uint32_t index) {
+    return types_[index].kind == Type::kArrayType;
+  }
+
   int NumExceptions() { return static_cast<int>(exceptions_.size()); }
 
   int NumTypes() { return static_cast<int>(types_.size()); }
