@@ -16,6 +16,29 @@
       "message": "ptal.\nThis was a flake on the bot for a long time.\nRecent changes to GC timing made it fail more consistently so I was finally able to reproduce and diagnose it.",
       "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b11fcea4_46850815",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-27T17:28:54Z",
+      "side": 1,
+      "message": "This is the actual fix for the crash.\nThe rest is merging the reporting from CppHeap to v8 with the reporting from cppgc to CppHeap.",
+      "range": {
+        "startLine": 527,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 32
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
