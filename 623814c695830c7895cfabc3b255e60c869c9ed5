@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0349777c_dd7481bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-27T14:29:11Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "623814c695830c7895cfabc3b255e60c869c9ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9661261_43f5c3ac",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1092,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-27T14:29:11Z",
+      "side": 1,
+      "message": "nit: why static and not const/constexpr?",
+      "range": {
+        "startLine": 1092,
+        "startChar": 4,
+        "endLine": 1092,
+        "endChar": 10
+      },
+      "revId": "623814c695830c7895cfabc3b255e60c869c9ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
