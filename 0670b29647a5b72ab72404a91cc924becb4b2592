@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05452a89_beac0fc2",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-27T08:45:40Z",
+      "side": 0,
+      "message": "This one should also be renamed but \"WasmTag\" is already taken... leaving it for later, let me know if you have any suggestions.",
+      "range": {
+        "startLine": 827,
+        "startChar": 6,
+        "endLine": 827,
+        "endChar": 22
+      },
+      "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
