@@ -16,6 +16,24 @@
       "message": "Why did you have to remove this?",
       "revId": "d70ee61c2ca89c00b09c31ad8fe3594fc71393e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38680dfa_b2b5ee54",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-27T07:37:24Z",
+      "side": 0,
+      "message": "See https://chromium-review.googlesource.com/c/v8/v8/+/3041666/2/src/compiler/heap-refs.cc#2799",
+      "parentUuid": "7c4b73ad_7c41faa7",
+      "revId": "d70ee61c2ca89c00b09c31ad8fe3594fc71393e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
