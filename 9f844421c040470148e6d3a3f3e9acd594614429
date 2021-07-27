@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddbf3827_237c0bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-27T08:30:54Z",
+      "side": 1,
+      "message": "LGTM\nBut it seems none of your three cls had added your name and email to the AUTHOR file. So the presubmit check would always fail. \nPls add it. Thanks!\n",
+      "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
