@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bf3bab_af7522f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-27T17:27:33Z",
+      "side": 1,
+      "message": "ptal.\nThis was a flake on the bot for a long time.\nRecent changes to GC timing made it fail more consistently so I was finally able to reproduce and diagnose it.",
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
