@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec04e175_238f2045",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-27T16:17:29Z",
+      "side": 1,
+      "message": "I guess it is the length of array, so I just put a const value for now",
+      "range": {
+        "startLine": 773,
+        "startChar": 33,
+        "endLine": 773,
+        "endChar": 36
+      },
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
