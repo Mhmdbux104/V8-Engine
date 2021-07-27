@@ -16,6 +16,23 @@
       "message": "PTAL. The problem was that {wasm::SimdSwizzle} is not available in a no-wasm build.",
       "revId": "bbe59d3bcd67ae93bb7d3bd5558323a66dc2a361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcccbb7_6e0c7606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-07-27T16:15:07Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "bbe59d3bcd67ae93bb7d3bd5558323a66dc2a361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
