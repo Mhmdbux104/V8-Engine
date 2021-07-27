@@ -16,6 +16,46 @@
       "message": "Thanks for the review! Comments addressed.",
       "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ce9aba_d212eb6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-27T11:45:21Z",
+      "side": 1,
+      "message": "LGTM with nit, thanks!",
+      "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc3ef03_50892037",
+        "filename": "test/mjsunit/wasm/exceptions-api.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-27T11:45:21Z",
+      "side": 1,
+      "message": "nit: 80col, again below.",
+      "range": {
+        "startLine": 93,
+        "startChar": 80,
+        "endLine": 93,
+        "endChar": 89
+      },
+      "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
