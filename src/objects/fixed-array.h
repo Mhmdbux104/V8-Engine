@@ -281,6 +281,26 @@ class WeakFixedArray
   inline MaybeObject Get(int index) const;
   inline MaybeObject Get(PtrComprCageBase cage_base, int index) const;
 
+  // Non-atomic accessors.
+  inline MaybeObject get(int index) const;
+  inline MaybeObject get(PtrComprCageBase cage_base, int index) const;
+  inline void set(int index, MaybeObject value,
+                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  // Relaxed accessors.
+  inline MaybeObject get(int index, RelaxedLoadTag) const;
+  inline MaybeObject get(PtrComprCageBase cage_base, int index,
+                         RelaxedLoadTag) const;
+  inline void set(int index, MaybeObject value, RelaxedStoreTag,
+                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
+  // Acquire/release accessors.
+  inline MaybeObject get(int index, AcquireLoadTag) const;
+  inline MaybeObject get(PtrComprCageBase cage_base, int index,
+                         AcquireLoadTag) const;
+  inline void set(int index, MaybeObject value, ReleaseStoreTag,
+                  WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
+
   inline void Set(
       int index, MaybeObject value,
       WriteBarrierMode mode = WriteBarrierMode::UPDATE_WRITE_BARRIER);

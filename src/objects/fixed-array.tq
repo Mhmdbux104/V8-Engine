@@ -22,7 +22,7 @@ extern class FixedDoubleArray extends FixedArrayBase {
 @generateBodyDescriptor
 extern class WeakFixedArray extends HeapObject {
   const length: Smi;
-  @cppRelaxedLoad objects[length]: MaybeObject;
+  objects[length]: MaybeObject;
 }
 
 extern class ByteArray extends FixedArrayBase { bytes[length]: uint8; }
