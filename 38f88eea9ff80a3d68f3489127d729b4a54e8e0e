@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80fb742f_fd951391",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1078,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-27T09:45:51Z",
+      "side": 1,
+      "message": "The latest PS splits this into 2 phases, first we collect the maps, then we compute min slack and instance size. This way we can avoid having to take both locks at once. (I tried going with acq-rel instead of the transitions lock, but that leads to more modifications of TransitionsAccessor than I want to make.)",
+      "parentUuid": "3d4d8a47_9ac79b29",
+      "range": {
+        "startLine": 1078,
+        "startChar": 4,
+        "endLine": 1078,
+        "endChar": 30
+      },
+      "revId": "38f88eea9ff80a3d68f3489127d729b4a54e8e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b4d438_5e036ce6",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 11
