@@ -33,6 +33,24 @@
       "message": "I don\u0027t think this will happen anytime soon; but DA can also become ne-serialized if bg-serialization is enabled for the default config. Perhaps add that to the comment.",
       "revId": "3a74badada7af5c608ff58dc714fac7d1a84c3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d970f30_e973bc25",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-27T10:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43217f95_1050af43",
+      "revId": "3a74badada7af5c608ff58dc714fac7d1a84c3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
