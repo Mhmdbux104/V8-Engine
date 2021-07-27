@@ -67,6 +67,24 @@
       "message": "\u003e Patch Set 1:\n\u003e \n\u003e I have received a mail that have been added to Canon Google CLA on July 13th 2021. Would you add everybody changing a single line to AUTHORS? Don\u0027t you use the git log for keeping track?\n\u003e \n\u003e Best regards\n\u003e \n\u003e Heinrich\n\nYes, Google needs the submitter to add his own mailbox to the AUTHORS file.\nSo you can add your email into file in this CL.",
       "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd02ec45_0a6affd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-07-27T08:49:16Z",
+      "side": 1,
+      "message": "And run \u0027git cl upload\u0027 again.",
+      "parentUuid": "f2521900_4957f11c",
+      "revId": "9f844421c040470148e6d3a3f3e9acd594614429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
