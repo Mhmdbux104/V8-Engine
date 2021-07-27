@@ -199,8 +199,11 @@ void TransitionsAccessor::Insert(Handle<Name> name, Handle<Map> target,
     result->SetNumberOfTransitions(new_nof);
   }
 
-  if (array.HasPrototypeTransitions()) {
-    result->SetPrototypeTransitions(array.GetPrototypeTransitions());
+  base::Optional<WeakFixedArray> maybe_proto_transitions =
+      array.GetPrototypeTransitions(kAcquireLoad);
+  if (maybe_proto_transitions.has_value()) {
+    result->SetPrototypeTransitions(maybe_proto_transitions.value(),
+                                    kReleaseStore);
   }
 
   DCHECK_NE(kNotFound, insertion_index);
@@ -378,7 +381,7 @@ void TransitionsAccessor::PutPrototypeTransition(Handle<Object> prototype,
 
   const int header = TransitionArray::kProtoTransitionHeaderSize;
 
-  Handle<WeakFixedArray> cache(GetPrototypeTransitions(), isolate_);
+  Handle<WeakFixedArray> cache(GetPrototypeTransitions(kAcquireLoad), isolate_);
   int capacity = cache->length() - header;
   int transitions = TransitionArray::NumberOfPrototypeTransitions(*cache) + 1;
 
@@ -389,7 +392,7 @@ void TransitionsAccessor::PutPrototypeTransition(Handle<Object> prototype,
       cache = TransitionArray::GrowPrototypeTransitionArray(
           cache, 2 * transitions, isolate_);
       Reload();
-      SetPrototypeTransitions(cache);
+      SetPrototypeTransitions(cache, kReleaseStore);
     }
   }
 
@@ -404,7 +407,7 @@ void TransitionsAccessor::PutPrototypeTransition(Handle<Object> prototype,
 Handle<Map> TransitionsAccessor::GetPrototypeTransition(
     Handle<Object> prototype) {
   DisallowGarbageCollection no_gc;
-  WeakFixedArray cache = GetPrototypeTransitions();
+  WeakFixedArray cache = GetPrototypeTransitions(kAcquireLoad);
   int length = TransitionArray::NumberOfPrototypeTransitions(cache);
   for (int i = 0; i < length; i++) {
     MaybeObject target =
@@ -421,20 +424,26 @@ Handle<Map> TransitionsAccessor::GetPrototypeTransition(
   return Handle<Map>();
 }
 
-WeakFixedArray TransitionsAccessor::GetPrototypeTransitions() {
-  if (encoding() != kFullTransitionArray ||
-      !transitions().HasPrototypeTransitions()) {
+WeakFixedArray TransitionsAccessor::GetPrototypeTransitions(
+    AcquireLoadTag tag) {
+  if (encoding() != kFullTransitionArray) {
     return ReadOnlyRoots(isolate_).empty_weak_fixed_array();
   }
-  return transitions().GetPrototypeTransitions();
+  base::Optional<WeakFixedArray> maybe_proto_transitions =
+      transitions().GetPrototypeTransitions(tag);
+  if (!maybe_proto_transitions.has_value()) {
+    return ReadOnlyRoots(isolate_).empty_weak_fixed_array();
+  }
+  return maybe_proto_transitions.value();
 }
 
 // static
 void TransitionArray::SetNumberOfPrototypeTransitions(
     WeakFixedArray proto_transitions, int value) {
   DCHECK_NE(proto_transitions.length(), 0);
-  proto_transitions.Set(kProtoTransitionNumberOfEntriesOffset,
-                        MaybeObject::FromSmi(Smi::FromInt(value)));
+  proto_transitions.set(kProtoTransitionNumberOfEntriesOffset,
+                        MaybeObject::FromSmi(Smi::FromInt(value)),
+                        kReleaseStore);
 }
 
 int TransitionsAccessor::NumberOfTransitions() {
@@ -482,9 +491,9 @@ void TransitionsAccessor::ReplaceTransitions(MaybeObject new_transitions) {
 }
 
 void TransitionsAccessor::SetPrototypeTransitions(
-    Handle<WeakFixedArray> proto_transitions) {
+    Handle<WeakFixedArray> proto_transitions, ReleaseStoreTag tag) {
   EnsureHasFullTransitionArray();
-  transitions().SetPrototypeTransitions(*proto_transitions);
+  transitions().SetPrototypeTransitions(*proto_transitions, tag);
 }
 
 void TransitionsAccessor::EnsureHasFullTransitionArray() {
@@ -518,28 +527,32 @@ void TransitionsAccessor::TraverseTransitionTreeInternal(
     case kWeakRef: {
       Map simple_target =
           Map::cast(raw_transitions_->GetHeapObjectAssumeWeak());
-      TransitionsAccessor(isolate_, simple_target, no_gc)
+      TransitionsAccessor(isolate_, simple_target, no_gc, concurrent_access_)
           .TraverseTransitionTreeInternal(callback, no_gc);
       break;
     }
     case kFullTransitionArray: {
-      if (transitions().HasPrototypeTransitions()) {
-        WeakFixedArray proto_trans = transitions().GetPrototypeTransitions();
+      base::Optional<WeakFixedArray> maybe_proto_transitions =
+          transitions().GetPrototypeTransitions(kAcquireLoad);
+      if (maybe_proto_transitions.has_value()) {
+        WeakFixedArray proto_trans = maybe_proto_transitions.value();
         int length = TransitionArray::NumberOfPrototypeTransitions(proto_trans);
         for (int i = 0; i < length; ++i) {
           int index = TransitionArray::kProtoTransitionHeaderSize + i;
-          MaybeObject target = proto_trans.Get(index);
-          HeapObject heap_object;
-          if (target->GetHeapObjectIfWeak(&heap_object)) {
-            TransitionsAccessor(isolate_, Map::cast(heap_object), no_gc)
+          MaybeObject maybe_target = proto_trans.get(index);
+          HeapObject target;
+          if (maybe_target->GetHeapObjectIfWeak(&target)) {
+            TransitionsAccessor(isolate_, Map::cast(target), no_gc,
+                                concurrent_access_)
                 .TraverseTransitionTreeInternal(callback, no_gc);
           } else {
-            DCHECK(target->IsCleared());
+            DCHECK(maybe_target->IsCleared());
           }
         }
       }
       for (int i = 0; i < transitions().number_of_transitions(); ++i) {
-        TransitionsAccessor(isolate_, transitions().GetTarget(i), no_gc)
+        TransitionsAccessor(isolate_, transitions().GetTarget(i), no_gc,
+                            concurrent_access_)
             .TraverseTransitionTreeInternal(callback, no_gc);
       }
       break;
