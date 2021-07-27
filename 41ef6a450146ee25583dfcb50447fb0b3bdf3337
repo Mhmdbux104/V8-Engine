@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92b9575b_13479f01",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-27T11:33:31Z",
+      "side": 1,
+      "message": "After the block ending at L397 we definitely have kFullTransitionArray (due to SetPrototypeTransitions). Unfortunately we need the lock before already, to guard the change to kFullTransitionArray.",
+      "parentUuid": "82982a88_b98dbab9",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 48
+      },
+      "revId": "41ef6a450146ee25583dfcb50447fb0b3bdf3337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ada3fafa_f2212a1e",
         "filename": "src/objects/transitions.cc",
         "patchSetId": 17
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-27T11:07:08Z",
       "side": 1,
       "message": "I\u0027m noting that we are calling Reload() here, which should only be called with the TransitionsAccessor with the Handle\u003cMap\u003e. If so, this method is not called with the TransitionsAccessor with the raw map (which is the one that we use in the new InitialMapSizeWithMinSlack).\n\nIn any case, it looks that adding the lock to PutPrototypeTransition was already needed but we just missed it (since we are modifying the transition tree)",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 394,
+        "endChar": 15
+      },
+      "revId": "41ef6a450146ee25583dfcb50447fb0b3bdf3337",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e0618f_30c0e01f",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-27T11:33:31Z",
+      "side": 1,
+      "message": "Note this method is only called from the main thread, I didn\u0027t add any new callsites. It was the main-thread side of the data race racing with TraverseTransitionTree. So assuming the Reload call here has been fine so far, I think we\u0027re okay.",
+      "parentUuid": "ada3fafa_f2212a1e",
       "range": {
         "startLine": 394,
         "startChar": 0,
