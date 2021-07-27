@@ -33,6 +33,23 @@
       "message": "Patrick is OOO, Mathias ptal",
       "revId": "b7882ca4af2a3a3a84e6c8ef347fcbae08d76676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a146f365_e6ef1ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-07-27T08:23:32Z",
+      "side": 1,
+      "message": "LGTM\n\nPerhaps one day…",
+      "revId": "b7882ca4af2a3a3a84e6c8ef347fcbae08d76676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
