@@ -16,6 +16,40 @@
       "message": "Victor, PTAL",
       "revId": "9809d723d8eab3f556f1eb0af3664a5f1f437ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2bea202_75f0f507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-28T19:29:35Z",
+      "side": 1,
+      "message": "Thanks! lgtm with a comment.",
+      "revId": "9809d723d8eab3f556f1eb0af3664a5f1f437ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e94ad09_777c0254",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4382,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-28T19:29:35Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this anymore?",
+      "revId": "9809d723d8eab3f556f1eb0af3664a5f1f437ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
