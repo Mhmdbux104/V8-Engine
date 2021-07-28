@@ -300,8 +300,18 @@ class CTypeInfo {
 
 template <typename T>
 struct FastApiTypedArray {
-  T* data;        // should include the typed array offset applied
-  size_t length;  // length in number of elements
+ public:
+  T get(unsigned index) const {
+    T tmp;
+    if (index >= length_) return T();
+    memcpy(&tmp, data_ + index, sizeof(T));
+    return tmp;
+  }
+  size_t length() const { return length_; }
+
+ private:
+  T* data_;        // should include the typed array offset applied
+  size_t length_;  // length in number of elements
 };
 
 // Any TypedArray. It uses kTypedArrayBit with base type void
