@@ -46,6 +46,30 @@
       },
       "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac2ea13_c592cb03",
+        "filename": "test/inspector/regress/regress-crbug-1233401.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-28T12:30:10Z",
+      "side": 1,
+      "message": "Sg, thanks.",
+      "parentUuid": "ec2488a8_a4d30788",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
