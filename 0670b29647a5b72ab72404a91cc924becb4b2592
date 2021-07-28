@@ -22,6 +22,30 @@
       },
       "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53da6ab4_8048b575",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-28T12:17:41Z",
+      "side": 0,
+      "message": "Puh, difficult. \"WasmTagObject\" would imply that it\u0027s a JS object, so that\u0027s wrong. I don\u0027t have any better idea. So leaving as is is fine for now I think.",
+      "parentUuid": "05452a89_beac0fc2",
+      "range": {
+        "startLine": 827,
+        "startChar": 6,
+        "endLine": 827,
+        "endChar": 22
+      },
+      "revId": "0670b29647a5b72ab72404a91cc924becb4b2592",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
