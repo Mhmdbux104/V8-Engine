@@ -770,7 +770,7 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
 // Handles both SSE and AVX codegen. For SSE we use DefineSameAsFirst, so the
 // dst and first src will be the same. For AVX we don't restrict it that way, so
 // we will omit unnecessary moves.
-#define ASSEMBLE_SIMD_BINOP(opcode)                                      \
+#define ASSEMBLE_SIMD_BINOP_OLD(opcode)                                  \
   do {                                                                   \
     if (CpuFeatures::IsSupported(AVX)) {                                 \
       CpuFeatureScope avx_scope(tasm(), AVX);                            \
@@ -780,6 +780,26 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
       DCHECK_EQ(i.OutputSimd128Register(), i.InputSimd128Register(0));   \
       __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1));   \
     }                                                                    \
+  } while (false)
+
+#define ASSEMBLE_SIMD_BINOP(opcode)                                    \
+  do {                                                                     \
+    if (CpuFeatures::IsSupported(AVX)) {                                   \
+      CpuFeatureScope avx_scope(tasm(), AVX);                              \
+      if (instr->InputAt(1)->IsSimd128Register()) {                        \
+        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
+                     i.InputSimd128Register(1));                           \
+      } else {                                                             \
+        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
+                     i.InputOperand(1));                                   \
+      }                                                                    \
+    } else {                                                               \
+      if (instr->InputAt(1)->IsSimd128Register()) {                        \
+        __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1));   \
+      } else {                                                             \
+        __ opcode(i.OutputSimd128Register(), i.InputOperand(1));           \
+      }                                                                    \
+    }                                                                      \
   } while (false)
 
 #define ASSEMBLE_SIMD_INSTR(opcode, dst_operand, index)      \
@@ -898,9 +918,6 @@ void CodeGenerator::AssembleDeconstructFrame() {
   unwinding_info_writer_.MarkFrameDeconstructed(__ pc_offset());
 
   __ movq(rsp, rbp);
-  if (FLAG_debug_code) {
-    __ CheckStackAlignment();
-  }
   __ popq(rbp);
 }
 
@@ -1071,8 +1088,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
   ArchOpcode arch_opcode = ArchOpcodeField::decode(opcode);
   switch (arch_opcode) {
     case kArchCallCodeObject: {
-      __ CheckStackAlignment();
-      ASM_CODE_COMMENT_STRING(tasm(), "call code object");
       if (HasImmediateInput(instr, 0)) {
         Handle<Code> code = i.InputCode(0);
         __ Call(code, RelocInfo::CODE_TARGET);
@@ -1089,9 +1104,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         }
       }
       RecordCallPosition(instr);
-      if (FLAG_debug_code) {
-        __ CheckStackAlignment();
-      }
       frame_access_state()->ClearSPDelta();
       break;
     }
@@ -1101,13 +1113,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       Register builtin_index = i.InputRegister(0);
       __ CallBuiltinByIndex(builtin_index);
       RecordCallPosition(instr);
-      __ CheckStackAlignment();
       frame_access_state()->ClearSPDelta();
       break;
     }
 #if V8_ENABLE_WEBASSEMBLY
     case kArchCallWasmFunction: {
-      __ CheckStackAlignment();
 
       if (HasImmediateInput(instr, 0)) {
         Constant constant = i.ToConstant(instr->InputAt(0));
@@ -1288,7 +1298,6 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
             __ RequiredStackSizeForCallerSaved(fp_mode_, kReturnRegister0);
         frame_access_state()->IncreaseSPDelta(bytes / kSystemPointerSize);
       }
-      __ CheckStackAlignment();
       // TODO(turbofan): Do we need an lfence here?
       break;
     }
@@ -2757,7 +2766,11 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Splat: {
-      __ F32x4Splat(i.OutputSimd128Register(), i.InputDoubleRegister(0));
+      if (instr->InputAt(0)->IsFloatRegister()) {
+        __ F32x4Splat(i.OutputSimd128Register(), i.InputDoubleRegister(0));
+      } else {
+        __ F32x4Splat(i.OutputSimd128Register(), i.InputOperand(0));
+      }
       break;
     }
     case kX64F32x4ExtractLane: {
@@ -3866,9 +3879,27 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64S128Select: {
-      __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
-                    i.InputSimd128Register(1), i.InputSimd128Register(2),
-                    kScratchDoubleReg);
+      if (instr->InputAt(1)->IsSimd128Register()) {
+        if (instr->InputAt(2)->IsSimd128Register()) {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputSimd128Register(1), i.InputSimd128Register(2),
+                        kScratchDoubleReg);
+        } else {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputSimd128Register(1), i.InputOperand(2),
+                        kScratchDoubleReg);
+        }
+      } else {
+        if (instr->InputAt(2)->IsSimd128Register()) {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputOperand(1), i.InputSimd128Register(2),
+                        kScratchDoubleReg);
+        } else {
+          __ S128Select(i.OutputSimd128Register(), i.InputSimd128Register(0),
+                        i.InputOperand(1), i.InputOperand(2),
+                        kScratchDoubleReg);
+        }
+      }
       break;
     }
     case kX64S128AndNot: {
@@ -4720,9 +4751,6 @@ void CodeGenerator::AssembleConstructFrame() {
 
     if (call_descriptor->IsCFunctionCall()) {
       __ pushq(rbp);
-      if (FLAG_debug_code) {
-        __ CheckStackAlignment();
-      }
       __ movq(rbp, rsp);
 #if V8_ENABLE_WEBASSEMBLY
       if (info()->GetOutputStackFrameType() == StackFrame::C_WASM_ENTRY) {
@@ -4847,9 +4875,6 @@ void CodeGenerator::AssembleConstructFrame() {
     DCHECK_EQ(5, base::bits::CountPopulation(saves));
     if (((required_slots > 0) && (required_slots % 2 == 0)) ||
         (required_slots <= 0)) {
-      /* if (FLAG_debug_code) { */
-      /*   __ CheckStackAlignment(); */
-      /* } */
       ASM_CODE_COMMENT_STRING(tasm(), "Push padding");
       __ AllocateStackSpace(kSystemPointerSize);
       // TODO(zhin): correct?
@@ -5000,7 +5025,6 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     // TODO do we need this? we already account for it above.
     __ addq(rsp, Immediate(kSystemPointerSize));
     __ andq(rsp, Immediate(-16));
-    __ CheckStackAlignment();
     __ PushReturnAddressFrom(scratch_reg);
     __ Ret();
   } else {

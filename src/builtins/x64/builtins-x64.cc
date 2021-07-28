@@ -276,7 +276,6 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // correct position (including any undefined), instead of delaying this to
   // InvokeFunction.
 
-  __ CheckStackAlignment();
   // make sure rax is odd, so that we push odd number of args, + receivere, to
   // keep alignment.
   __ movq(r9, rax);
@@ -290,7 +289,6 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Push implicit receiver.
   __ Push(r8);
 
-  __ CheckStackAlignment();
 
   // Call the function.
   __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall);
@@ -785,7 +783,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
   // Pop return address.
   __ PopReturnAddressTo(rax);
 
-  __ CheckStackAlignment();
 
   // ----------- S t a t e -------------
   //  -- rax    : return address
@@ -827,7 +824,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
         FieldOperand(rdx, JSGeneratorObject::kReceiverOffset),
         decompr_scratch1);
 
-    __ CheckStackAlignment();
   }
 
   // Underlying function needs to have bytecode available.
@@ -873,7 +869,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     __ Push(rdi);
     // Push hole as receiver since we do not use it for stepping.
     __ PushRoot(RootIndex::kTheHoleValue);
-    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kDebugOnFunctionCall);
     /* __ addq(rsp, Immediate(kSystemPointerSize));  // Drop padding. */
     __ Pop(rdx);
@@ -887,7 +882,6 @@ void Builtins::Generate_ResumeGeneratorTrampoline(MacroAssembler* masm) {
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(rdx);
     /* __ pushq(Immediate(0));  // Padding. */
-    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kDebugPrepareStepInSuspendedGenerator);
     /* __ addq(rsp, Immediate(kSystemPointerSize));  // Drop padding. */
     __ Pop(rdx);
@@ -1282,7 +1276,6 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ LoadRoot(kInterpreterAccumulatorRegister, RootIndex::kUndefinedValue);
   __ Push(kInterpreterAccumulatorRegister);
 
-  __ CheckStackAlignment();
 
   // Allocate the local and temporary register file on the stack.
   Label stack_overflow;
@@ -1314,7 +1307,6 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
     __ j(greater_equal, &loop_header, Label::kNear);
   }
 
-  __ CheckStackAlignment();
 
   // If the bytecode array has a valid incoming new target or generator object
   // register, initialize it with incoming value which was passed in rdx.
@@ -1350,7 +1342,6 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
   __ movq(kJavaScriptCallCodeStartRegister,
           Operand(kInterpreterDispatchTableRegister, kScratchRegister,
                   times_system_pointer_size, 0));
-  __ CheckStackAlignment();
   __ call(kJavaScriptCallCodeStartRegister);
   masm->isolate()->heap()->SetInterpreterEntryReturnPCOffset(masm->pc_offset());
 
@@ -1527,7 +1518,6 @@ void Builtins::Generate_InterpreterPushArgsThenCallImpl(
     __ PushRoot(RootIndex::kUndefinedValue);
   }
 
-  __ CheckStackAlignment();
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     // Pass the spread in the register rbx.
@@ -1594,7 +1584,6 @@ void Builtins::Generate_InterpreterPushArgsThenConstructImpl(
   // Push slot for the receiver to be constructed.
   __ Push(Immediate(0));
 
-  __ CheckStackAlignment();
 
   if (mode == InterpreterPushArgsMode::kWithFinalSpread) {
     // Pass the spread in the register rbx.
@@ -1668,7 +1657,6 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
 
   __ bind(&trampoline_loaded);
   __ addq(rbx, Immediate(interpreter_entry_return_pc_offset.value()));
-  __ CheckStackAlignment();
   __ Push(rbx);
 
   // Initialize dispatch table register.
@@ -2081,7 +2069,6 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
 
   // 2. Save the return address and drop the callable.
   __ PopReturnAddressTo(rbx);
-  __ CheckStackAlignment();
   __ Pop(kScratchRegister);
 
   // 3. Make sure we have at least one argument.
@@ -2092,7 +2079,6 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     // If we have 0 arguments, we have a padding slot on top right now.
     // Simply push undefined to keep stack alignment.
     __ PushRoot(RootIndex::kUndefinedValue);
-    __ CheckStackAlignment();
     /// Call function, argc is already 0, no need to change it.
     __ PushReturnAddressFrom(rbx);
     __ Jump(masm->isolate()->builtins()->Call(), RelocInfo::CODE_TARGET);
@@ -2160,7 +2146,6 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
 
   // 4. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
-  __ CheckStackAlignment();
   __ PushReturnAddressFrom(rbx);
   __ decq(rax);  // One fewer argument (first argument is new receiver).
 
@@ -2713,7 +2698,6 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 
     // Save Return Address and Receiver into registers.
     __ Pop(r8);
-    __ CheckStackAlignment();
     __ Pop(r10);
 
     // Push [[BoundArguments]] to the stack.
@@ -2747,7 +2731,6 @@ void Generate_PushBoundArguments(MacroAssembler* masm) {
 
     // Recover Receiver and Return Address.
     __ Push(r10);
-    __ CheckStackAlignment();
     __ Push(r8);
   }
   __ bind(&no_bound_arguments);
@@ -3037,7 +3020,6 @@ void Builtins::Generate_WasmCompileLazy(MacroAssembler* masm) {
     // Initialize the JavaScript context with 0. CEntry will use it to
     // set the current context on the isolate.
     __ Move(kContextRegister, Smi::zero());
-    __ CheckStackAlignment();
     __ CallRuntime(Runtime::kWasmCompileLazy, 2);
     // The entrypoint address is the return value.
     __ movq(r15, kReturnRegister0);
@@ -3180,7 +3162,6 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // 6 because EnterFrame above already pushed frame marker. (7 - 1) + 1 padding.
   constexpr int kNumSpillSlots = 7;
   __ subq(rsp, Immediate(kNumSpillSlots * kSystemPointerSize));
-  __ CheckStackAlignment();
   // Put the in_parameter count on the stack, we only  need it at the very end
   // when we pop the parameters off the stack.
   Register in_param_count = rax;
@@ -3617,7 +3598,6 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   __ bind(&params_done);
 
   // After all the params are pushed, we should have an aligned sp.
-  __ CheckStackAlignment();
 
   // Restore function_data after we are done with parameter placement.
   function_data = rdi;
@@ -3660,7 +3640,6 @@ void Builtins::Generate_GenericJSToWasmWrapper(MacroAssembler* masm) {
   // -------------------------------------------
   // Call the Wasm function.
   // -------------------------------------------
-  __ CheckStackAlignment();
   __ call(function_entry);
   function_entry = no_reg;
 
@@ -3977,7 +3956,6 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
   // r15: argv pointer (C callee-saved).
 
   // Check stack alignment.
-  __ CheckStackAlignment();
 
   // Call C function. The arguments object will be created by stubs declared by
   // DECLARE_RUNTIME_FUNCTION().
@@ -3996,9 +3974,7 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
     __ movq(kCCallArg2, r15);  // argv.
     __ Move(kCCallArg3, ExternalReference::isolate_address(masm->isolate()));
   }
-  __ CheckStackAlignment();
   __ call(rbx);
-  __ CheckStackAlignment();
 
   if (result_size > kMaxRegisterResultSize) {
     // Read result values stored on stack. Result is stored
@@ -4225,7 +4201,6 @@ void CallApiFunctionAndReturn(MacroAssembler* masm, Register function_address,
   __ bind(&end_profiler_check);
 
   // Call the api function!
-  __ CheckStackAlignment();
   __ call(rax);
 
   // Load the value from ReturnValue
@@ -4651,7 +4626,6 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
 
   // Remove the return address from the stack.
   __ addq(rsp, Immediate(kPCOnStackSize));
-  __ CheckStackAlignment();
 
   // Compute a pointer to the unwinding limit in register rcx; that is
   // the first stack slot not part of the input frame.
@@ -4974,7 +4948,6 @@ void Builtins::Generate_DynamicCheckMapsTrampoline(
     __ pushq(Immediate(0));
   }
   __ MaybeSaveRegisters(registers);
-  __ CheckStackAlignment();
   // save scratch
 
   // Load the immediate arguments from the deopt exit to pass to the builtin.
