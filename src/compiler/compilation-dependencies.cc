@@ -420,6 +420,7 @@ class FieldRepresentationDependency final : public CompilationDependency {
 
   bool IsValid() const override {
     DisallowGarbageCollection no_heap_allocation;
+    if (owner_.is_deprecated()) return false;
     return representation_.Equals(owner_.object()
                                       ->instance_descriptors(owner_.isolate())
                                       .GetDetails(descriptor_)
@@ -456,6 +457,7 @@ class FieldTypeDependency final : public CompilationDependency {
 
   bool IsValid() const override {
     DisallowGarbageCollection no_heap_allocation;
+    if (owner_.is_deprecated()) return false;
     return *type_.object() == owner_.object()
                                   ->instance_descriptors(owner_.isolate())
                                   .GetFieldType(descriptor_);
@@ -483,6 +485,7 @@ class FieldConstnessDependency final : public CompilationDependency {
 
   bool IsValid() const override {
     DisallowGarbageCollection no_heap_allocation;
+    if (owner_.is_deprecated()) return false;
     return PropertyConstness::kConst ==
            owner_.object()
                ->instance_descriptors(owner_.isolate())
