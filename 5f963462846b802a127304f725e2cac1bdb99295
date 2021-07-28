@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6f24cbb_fbe3d816",
+        "filename": ".ycm_extra_conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-28T21:21:02Z",
+      "side": 1,
+      "message": "Did you ensure this works with both P2/3?",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e35d2464_3dd68b85",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-07-28T16:50:48Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f432b6_c8398c5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-28T21:21:02Z",
+      "side": 1,
+      "message": "I\u0027ve never seen this script before ;)\n\nIncluding zhin because of the dependent change.",
       "revId": "5f963462846b802a127304f725e2cac1bdb99295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
