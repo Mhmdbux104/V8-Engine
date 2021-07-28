@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9546b80c_e3637c7d",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e1eb4d4_f051382a",
+      "range": {
+        "startLine": 296,
+        "startChar": 7,
+        "endLine": 296,
+        "endChar": 22
+      },
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75c69847_c41a70cd",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c2f6c1_fd020f47",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75c69847_c41a70cd",
+      "range": {
+        "startLine": 755,
+        "startChar": 11,
+        "endLine": 755,
+        "endChar": 16
+      },
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1138c374_8325ef81",
@@ -77,6 +125,24 @@
       "writtenOn": "2021-07-28T10:09:11Z",
       "side": 1,
       "message": "As discussed offline, we should emit the initial values of the fields here.",
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08970c3e_6a7fd501",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1138c374_8325ef81",
       "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +187,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4eadcd_7458716d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ec04e175_238f2045",
+      "range": {
+        "startLine": 773,
+        "startChar": 33,
+        "endLine": 773,
+        "endChar": 36
+      },
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e7a348_d20cb0a9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 773,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fd4d85_60da10c6",
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2281d3fa_17ff75e7",
@@ -134,6 +242,24 @@
       "writtenOn": "2021-07-28T10:09:11Z",
       "side": 1,
       "message": "Same here, array.new_with_rtt expects a value to initialize the elements of the array. Let\u0027s also use the Generate function to do that here.",
+      "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3b31b1_c25ec066",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2281d3fa_17ff75e7",
       "revId": "011d5dc32fd37c09b6611a55b74df5148dc9ad46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

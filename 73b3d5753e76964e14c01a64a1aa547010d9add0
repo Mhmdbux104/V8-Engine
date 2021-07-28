@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2c74947_20132102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-07-28T14:11:50Z",
+      "side": 1,
+      "message": "Hey, I changed the code a bit according to comments, also added Generator.",
+      "revId": "73b3d5753e76964e14c01a64a1aa547010d9add0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
