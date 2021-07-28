@@ -15,6 +15,7 @@
 #include "src/common/assert-scope.h"
 #include "src/handles/handles.h"
 #include "src/heap/factory.h"
+#include "src/numbers/fast_float/fast_float.h"
 #include "src/objects/bigint.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
@@ -716,6 +717,28 @@ double InternalStringToDouble(Iterator current, EndMark end, int flags,
   const int kBufferSize = kMaxSignificantDigits + 10;
   char buffer[kBufferSize];
   int buffer_pos = 0;
+
+  // Use fast_float to convert string to double only for
+  // Runtime_StringParseFloat using hack: flags == ALLOW_TRAILING_JUNK.
+  if (flags == ALLOW_TRAILING_JUNK) {
+    const int kMaxCommonDigits = 19;
+    char fast_float_buffer[kMaxCommonDigits];
+    int fast_float_buffer_pos = 0;
+    Iterator temp{current};
+    while (temp != end && fast_float_buffer_pos < kMaxCommonDigits) {
+      fast_float_buffer[fast_float_buffer_pos++] = static_cast<char>(*temp);
+      ++temp;
+    }
+    // Valid common string only.
+    if (temp == end) {
+      double result;
+      auto answer = fast_float::from_chars(
+          fast_float_buffer, fast_float_buffer + fast_float_buffer_pos, result);
+      if (answer.ec == std::errc()) {
+        return result;
+      }
+    }
+  }
 
   // Exponent will be adjusted if insignificant digits of the integer part
   // or insignificant leading zeros of the fractional part are dropped.
