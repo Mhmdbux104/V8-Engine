@@ -508,6 +508,8 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
 
   // Generates function and stub prologue code.
   void StubPrologue(StackFrame::Type type);
+  // Prologue claims an extra slot to align to 16 bytes for calls into Wasm.
+  static constexpr int kExtraSlotClaimedByPrologue = 1;
   void Prologue();
 
   // Helpers for argument handling
