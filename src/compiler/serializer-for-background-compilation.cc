@@ -2891,13 +2891,13 @@ void SerializerForBackgroundCompilation::ProcessMapForNamedPropertyAccess(
   DCHECK_IMPLIES(concrete_receiver.has_value(), receiver_map.has_value());
 
   {
-    Handle<Map> map;
-    if (!Map::TryUpdate(broker()->isolate(), lookup_start_object_map.object())
-             .ToHandle(&map) ||
-        map->is_abandoned_prototype_map()) {
+    base::Optional<Map> map = Map::TryUpdateRaw(
+        broker()->isolate(), lookup_start_object_map.object());
+
+    if (!map.has_value() || map->is_abandoned_prototype_map()) {
       return;
     }
-    lookup_start_object_map = MakeRef(broker(), map);
+    lookup_start_object_map = MakeRef(broker(), *map);
   }
   CHECK(!lookup_start_object_map.is_deprecated());
 

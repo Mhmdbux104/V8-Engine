@@ -4,6 +4,8 @@
 
 // Flags: --allow-natives-syntax --turboprop --turbo-dynamic-map-checks
 // Flags: --opt --no-always-opt --deopt-every-n-times=0
+// TODO(jgruber): Implement concurrent minimorphic GetPropertyAccessInfo and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 function b(a) { return a; }
 

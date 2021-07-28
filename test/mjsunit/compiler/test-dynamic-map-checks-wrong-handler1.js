@@ -4,6 +4,8 @@
 
 // Flags: --allow-natives-syntax --turboprop --turbo-dynamic-map-checks --opt
 // Flags: --no-always-opt
+// TODO(jgruber): Implement concurrent minimorphic GetPropertyAccessInfo and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 function load(obj){
   return obj.x;
