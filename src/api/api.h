@@ -24,6 +24,8 @@
 
 namespace v8 {
 
+class Extension;
+
 namespace internal {
 class JSArrayBufferView;
 class JSFinalizationRegistry;

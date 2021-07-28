@@ -27,6 +27,7 @@
 
 #include <stdlib.h>
 
+#include "include/v8-extension.h"
 #include "src/api/api-inl.h"
 #include "src/base/strings.h"
 #include "src/codegen/compilation-cache.h"

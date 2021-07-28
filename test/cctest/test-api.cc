@@ -37,6 +37,7 @@
 #include <unistd.h>
 #endif
 
+#include "include/v8-extension.h"
 #include "include/v8-fast-api-calls.h"
 #include "include/v8-util.h"
 #include "src/api/api-inl.h"
