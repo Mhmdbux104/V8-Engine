@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4715ae3_5bf43ab6",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T09:08:39Z",
+      "side": 1,
+      "message": "We encode the RefSerializationKind in BG_SERIALIZED or NEVER_SERIALIZED and so we only have to name the class e.g. JSArray. See REF_TRAITS_BG/REF_TRAITS_NEVER below for an example.",
+      "revId": "f8b694fc3d1e8292045670c2ad5e92ef5b62bab4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
