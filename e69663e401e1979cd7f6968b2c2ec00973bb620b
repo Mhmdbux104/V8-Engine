@@ -16,6 +16,23 @@
       "message": "Maya PTAL.\nWe have been seeing some flaky timeout on TSAN so we should mark it SLOW",
       "revId": "e69663e401e1979cd7f6968b2c2ec00973bb620b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44685909_77bf3363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-28T13:41:13Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "e69663e401e1979cd7f6968b2c2ec00973bb620b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
