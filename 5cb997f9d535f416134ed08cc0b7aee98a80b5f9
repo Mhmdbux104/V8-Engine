@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c275c79_3f913215",
+        "filename": "test/js-perf-test/ClassFields.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-28T18:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8ed1e7_bbea756c",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2e7df98_20e463d1",
@@ -153,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "038c8885_a4b85491",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-28T18:57:35Z",
+      "side": 1,
+      "message": "I took the example in the SuperIC benchmarks and made it 10000 :)",
+      "parentUuid": "5c3de72f_c20ee4b9",
+      "range": {
+        "startLine": 36,
+        "startChar": 23,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcab7c3_22620ef6",
@@ -190,6 +238,30 @@
       "side": 1,
       "message": "the goal was to check after each run of the benchmark code without the check being included in the elapsed time 😅 But as long as turbofan isn\u0027t deciding to eliminate any of the constructor calls, I think it\u0027s fine.",
       "parentUuid": "abcab7c3_22620ef6",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "5cb997f9d535f416134ed08cc0b7aee98a80b5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147ea9ef_e0e39cb0",
+        "filename": "test/js-perf-test/ClassFields/define-public-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-07-28T18:57:35Z",
+      "side": 1,
+      "message": "I updated the benchmark a bit so that the instances get pushed into an array",
+      "parentUuid": "32126b25_b5fe8f6f",
       "range": {
         "startLine": 24,
         "startChar": 7,
