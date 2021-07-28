@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de4e197_17b6b9fc",
+        "filename": "test/inspector/regress/regress-crbug-1233401.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-28T11:53:24Z",
+      "side": 1,
+      "message": "as we discussed offline, I feel like this test could be made simpler, as something like\n\n    var exec_count \u003d 0;\n    function increment() {\n      return ++exec_count;\n    }\n\ncombined with %CompileBaseline calls like:\n\n    await Protocol.Runtime.evaluate({\n      expression: \u0027%CompileBaseline(increment)\u0027,\n      replMode: true,\n    })",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
