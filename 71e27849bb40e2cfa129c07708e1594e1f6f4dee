@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca2398a_85f03555",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-28T20:29:17Z",
+      "side": 1,
+      "message": "FYI, for tests we never plan to fix there\u0027s this area... but these status files are in a hopeless state anyways and require an overhaul.\n\nBut maybe someone might improve this particular test...",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 15
+      },
+      "revId": "71e27849bb40e2cfa129c07708e1594e1f6f4dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
