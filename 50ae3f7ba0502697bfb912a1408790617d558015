@@ -16,6 +16,24 @@
       "message": "The CL has no infra/config counterparts yet right?",
       "revId": "50ae3f7ba0502697bfb912a1408790617d558015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "628fbf1d_b84362df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002224
+      },
+      "writtenOn": "2021-07-28T05:52:25Z",
+      "side": 1,
+      "message": "I am working on infra/config change now.  Please stay tuned.",
+      "parentUuid": "99d257cb_045c12e4",
+      "revId": "50ae3f7ba0502697bfb912a1408790617d558015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
