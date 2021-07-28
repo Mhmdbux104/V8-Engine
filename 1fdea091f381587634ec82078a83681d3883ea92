@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "235d7007_86845a45",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T13:57:13Z",
+      "side": 1,
+      "message": "Name##Data would transform into StringData or similar, which doesn\u0027t exist. We want the never serialized to be ObjectData, but the BG serialized ones Name##Data.\nI added a data_type to ref_traits in the .h to reflect this so we can have only one CREATE_DATA macro here.",
+      "parentUuid": "a64880f3_b5f6ee01",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe7a6c6_7d27cb8a",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-28T10:42:47Z",
       "side": 1,
       "message": "nit: please spell out BACKGROUND_SERIALIZED here",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85ddde18_908c649b",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T13:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfe7a6c6_7d27cb8a",
       "revId": "1fdea091f381587634ec82078a83681d3883ea92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9777537e_8b128ed5",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T13:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c737344_6f1639ce",
+      "range": {
+        "startLine": 142,
+        "startChar": 37,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3f5071_8637d111",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-07-28T10:42:47Z",
       "side": 1,
       "message": "nit: consider a consistent naming (BACKGROUND_SERIALIZED_REF_TRAITS) here and elsewhere too (optional).",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c01bb7b_19f831b7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T13:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b3f5071_8637d111",
       "revId": "1fdea091f381587634ec82078a83681d3883ea92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

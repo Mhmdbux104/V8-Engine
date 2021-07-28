@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef427d7_3d61f657",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-07-28T13:57:13Z",
+      "side": 1,
+      "message": "Moved the forward declarations here since we need them for line 162.",
+      "revId": "a3bbf496d74eb03d804f5674c65da92288cf4583",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
