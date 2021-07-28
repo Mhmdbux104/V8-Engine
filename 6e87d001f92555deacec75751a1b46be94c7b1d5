@@ -16,6 +16,40 @@
       "message": "Looks like good progress. Thanks.",
       "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "179d8deb_0e067d68",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-28T08:50:24Z",
+      "side": 1,
+      "message": "When FLAG_riscv_c_extension is enabled, this check is skipped? Why?",
+      "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddaf79b_7d07e591",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-28T08:50:24Z",
+      "side": 1,
+      "message": "When FLAG_riscv_c_extension is enabled, this check is skipped? Why?",
+      "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
