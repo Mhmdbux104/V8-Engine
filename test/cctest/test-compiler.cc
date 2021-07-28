@@ -27,10 +27,10 @@
 
 #include <stdlib.h>
 #include <wchar.h>
+
 #include <memory>
 
-#include "src/init/v8.h"
-
+#include "include/v8-function.h"
 #include "include/v8-profiler.h"
 #include "include/v8.h"
 #include "src/api/api-inl.h"
@@ -39,6 +39,7 @@
 #include "src/diagnostics/disasm.h"
 #include "src/heap/factory.h"
 #include "src/heap/spaces.h"
+#include "src/init/v8.h"
 #include "src/interpreter/interpreter.h"
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/objects-inl.h"

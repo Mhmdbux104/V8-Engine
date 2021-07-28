@@ -7,6 +7,7 @@
 
 #include <memory>
 
+#include "include/v8-containers.h"
 #include "src/execution/isolate.h"
 #include "src/heap/factory.h"
 #include "src/objects/bigint.h"
@@ -18,11 +19,12 @@
 #include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/source-text-module.h"
+#include "src/objects/templates.h"
 #include "src/utils/detachable-vector.h"
 
-#include "src/objects/templates.h"
-
 namespace v8 {
+
+class Extension;
 
 namespace internal {
 class JSArrayBufferView;

@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/v8-profiler.h"
+#include "include/v8.h"
 #include "src/base/hashmap.h"
 #include "src/base/vector.h"
 #include "src/handles/handles.h"

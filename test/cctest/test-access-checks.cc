@@ -4,6 +4,8 @@
 
 #include <stdlib.h>
 
+#include "include/v8-containers.h"
+#include "include/v8-function.h"
 #include "test/cctest/cctest.h"
 
 namespace {
