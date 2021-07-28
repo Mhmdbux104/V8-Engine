@@ -264,6 +264,7 @@ class BuiltinContinuationFrameConstants : public TypedFrameConstants {
 class ExitFrameConstants : public TypedFrameConstants {
  public:
   static constexpr int kSPOffset = TYPED_FRAME_PUSHED_VALUE_OFFSET(0);
+  static_assert(kSPOffset == -16, "kSpOffset");
   static constexpr int kLastExitFrameField = kSPOffset;
   DEFINE_TYPED_FRAME_SIZES(1);
 

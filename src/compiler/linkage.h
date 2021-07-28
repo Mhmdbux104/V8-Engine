@@ -418,6 +418,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     return allocatable_registers_ != 0;
   }
 
+  void Print() const;
+
  private:
   friend class Linkage;
 

@@ -10,6 +10,7 @@
 #include "src/codegen/cpu-features.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/x64/register-x64.h"
+#include "src/common/globals.h"
 #include "src/heap/memory-chunk.h"
 #include "src/wasm/baseline/liftoff-assembler.h"
 #include "src/wasm/simd-shuffle.h"
@@ -203,7 +204,7 @@ void LiftoffAssembler::PrepareTailCall(int num_callee_stack_params,
 }
 
 void LiftoffAssembler::AlignFrameSize() {
-  max_used_spill_offset_ = RoundUp(max_used_spill_offset_, kSystemPointerSize);
+  max_used_spill_offset_ = RoundUp(max_used_spill_offset_, kSimd128Size);
 }
 
 void LiftoffAssembler::PatchPrepareStackFrame(int offset,
@@ -4200,6 +4201,10 @@ void LiftoffAssembler::AssertUnreachable(AbortReason reason) {
 
 void LiftoffAssembler::PushRegisters(LiftoffRegList regs) {
   LiftoffRegList gp_regs = regs & kGpCacheRegList;
+  int count = gp_regs.GetNumRegsSet();
+  if (count & 1) {
+    pushq(Immediate(0));
+  }
   while (!gp_regs.is_empty()) {
     LiftoffRegister reg = gp_regs.GetFirstRegSet();
     pushq(reg.gp());
@@ -4231,10 +4236,14 @@ void LiftoffAssembler::PopRegisters(LiftoffRegList regs) {
   }
   if (fp_offset) addq(rsp, Immediate(fp_offset));
   LiftoffRegList gp_regs = regs & kGpCacheRegList;
+  int count = gp_regs.GetNumRegsSet();
   while (!gp_regs.is_empty()) {
     LiftoffRegister reg = gp_regs.GetLastRegSet();
     popq(reg.gp());
     gp_regs.clear(reg);
+  }
+  if (count & 1) {
+    addq(rsp, Immediate(kSystemPointerSize));
   }
 }
 

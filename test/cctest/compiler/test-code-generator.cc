@@ -1140,7 +1140,8 @@ class CodeGeneratorTester {
 
     // We use either zero or one slots.
     static constexpr int first_unused_stack_slot = kReturnAddressStackSlotCount;
-    int optional_padding_slot = first_unused_stack_slot;
+    // Tail calling with the same descriptor, no need for padding slots.
+    int optional_padding_slot = 0;
     InstructionOperand callee[] = {
         AllocatedOperand(LocationOperand::REGISTER,
                          MachineRepresentation::kTagged,

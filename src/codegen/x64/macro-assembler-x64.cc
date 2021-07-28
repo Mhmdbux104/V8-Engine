@@ -393,6 +393,7 @@ void TurboAssembler::LoadExternalPointerField(
 }
 
 void TurboAssembler::MaybeSaveRegisters(RegList registers) {
+  int count = NumRegs(registers);
   if (registers == 0) return;
   DCHECK_GT(NumRegs(registers), 0);
   for (int i = 0; i < Register::kNumRegisters; ++i) {
@@ -400,10 +401,18 @@ void TurboAssembler::MaybeSaveRegisters(RegList registers) {
       pushq(Register::from_code(i));
     }
   }
+  // choose a fixed register to save
+  if (count & 1) {
+    pushq(kScratchRegister);
+  }
 }
 
 void TurboAssembler::MaybeRestoreRegisters(RegList registers) {
   if (registers == 0) return;
+  int count = NumRegs(registers);
+  if (count & 1) {
+    popq(kScratchRegister);
+  }
   DCHECK_GT(NumRegs(registers), 0);
   for (int i = Register::kNumRegisters - 1; i >= 0; --i) {
     if ((registers >> i) & 1u) {
@@ -440,6 +449,15 @@ void TurboAssembler::CallRecordWriteStubSaveRegisters(
   DCHECK(!AreAliased(object, slot_address));
   RegList registers =
       WriteBarrierDescriptor::ComputeSavedRegisters(object, slot_address);
+
+  // Depending on whether there is a frame, we might be aligned or not. So make
+  // sure we align before CallRecordWriteStub. We can potentially do this by
+  // assembling a simple frame (push rbp) even if no frame is required.
+  movq(kScratchRegister, rsp);
+  AllocateStackSpace(kSystemPointerSize);
+  andq(rsp, Immediate(-16));
+  movq(Operand(rsp, 0), kScratchRegister);
+
   MaybeSaveRegisters(registers);
   Register object_parameter = WriteBarrierDescriptor::ObjectRegister();
   Register slot_address_parameter =
@@ -449,6 +467,8 @@ void TurboAssembler::CallRecordWriteStubSaveRegisters(
   CallRecordWriteStub(object_parameter, slot_address_parameter,
                       remembered_set_action, fp_mode, mode);
   MaybeRestoreRegisters(registers);
+
+  popq(rsp);
 }
 
 void TurboAssembler::CallRecordWriteStub(
@@ -611,7 +631,9 @@ void MacroAssembler::RecordWrite(Register object, Register slot_address,
                 MemoryChunk::kPointersFromHereAreInterestingMask, zero, &done,
                 Label::kNear);
 
+  pushq(Immediate(0));
   CallRecordWriteStub(object, slot_address, remembered_set_action, fp_mode);
+  addq(rsp, Immediate(kSystemPointerSize));
 
   bind(&done);
 
@@ -709,6 +731,7 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f, int num_arguments,
   LoadAddress(rbx, ExternalReference::Create(f));
   Handle<Code> code =
       CodeFactory::CEntry(isolate(), f->result_size, save_doubles);
+  CheckStackAlignment();
   Call(code, RelocInfo::CODE_TARGET);
 }
 
@@ -750,6 +773,7 @@ int TurboAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion1,
                                                     Register exclusion2,
                                                     Register exclusion3) const {
+  // TODO alignment
   int bytes = 0;
   for (int i = 0; i < kNumberOfSavedRegs; i++) {
     Register reg = saved_regs[i];
@@ -1692,6 +1716,9 @@ void TurboAssembler::DropArguments(Register count, ArgumentsCountType type,
       }
     }
   }
+  // Account for padding.
+  addq(rsp, Immediate(kSystemPointerSize));
+  andq(rsp, Immediate(-16));
 }
 
 void TurboAssembler::DropArguments(Register count, Register scratch,
@@ -1699,6 +1726,7 @@ void TurboAssembler::DropArguments(Register count, Register scratch,
                                    ArgumentsCountMode mode) {
   DCHECK(!AreAliased(count, scratch));
   PopReturnAddressTo(scratch);
+  CheckStackAlignment();
   DropArguments(count, type, mode);
   PushReturnAddressFrom(scratch);
 }
@@ -1710,7 +1738,9 @@ void TurboAssembler::DropArgumentsAndPushNewReceiver(Register argc,
                                                      ArgumentsCountMode mode) {
   DCHECK(!AreAliased(argc, receiver, scratch));
   PopReturnAddressTo(scratch);
+  CheckStackAlignment();
   DropArguments(argc, type, mode);
+  Push(Immediate(0));  // Padding.
   Push(receiver);
   PushReturnAddressFrom(scratch);
 }
@@ -1723,7 +1753,9 @@ void TurboAssembler::DropArgumentsAndPushNewReceiver(Register argc,
   DCHECK(!AreAliased(argc, scratch));
   DCHECK(!receiver.AddressUsesRegister(scratch));
   PopReturnAddressTo(scratch);
+  CheckStackAlignment();
   DropArguments(argc, type, mode);
+  Push(Immediate(0));  // Padding.
   Push(receiver);
   PushReturnAddressFrom(scratch);
 }
@@ -1783,11 +1815,13 @@ void MacroAssembler::JumpToInstructionStream(Address entry) {
 }
 
 void TurboAssembler::Call(ExternalReference ext) {
+  CheckStackAlignment();
   LoadAddress(kScratchRegister, ext);
   call(kScratchRegister);
 }
 
 void TurboAssembler::Call(Operand op) {
+  CheckStackAlignment();
   if (!CpuFeatures::IsSupported(ATOM)) {
     call(op);
   } else {
@@ -1797,6 +1831,7 @@ void TurboAssembler::Call(Operand op) {
 }
 
 void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
+  CheckStackAlignment();
   Move(kScratchRegister, destination, rmode);
   call(kScratchRegister);
 }
@@ -1813,6 +1848,7 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
     }
   }
   DCHECK(RelocInfo::IsCodeTarget(rmode));
+  CheckStackAlignment();
   call(code_object, rmode);
 }
 
@@ -1845,6 +1881,7 @@ void TurboAssembler::CallBuiltinByIndex(Register builtin_index) {
 
 void TurboAssembler::CallBuiltin(Builtin builtin) {
   ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
+  CheckStackAlignment();
   if (options().short_builtin_calls) {
     call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   } else {
@@ -1909,6 +1946,7 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
 
 void TurboAssembler::CallCodeObject(Register code_object) {
   LoadCodeObjectEntry(code_object, code_object);
+  CheckStackAlignment();
   call(code_object);
 }
 
@@ -1948,6 +1986,7 @@ void TurboAssembler::CallCodeDataContainerObject(
     Register code_data_container_object) {
   LoadCodeDataContainerEntry(code_data_container_object,
                              code_data_container_object);
+  CheckStackAlignment();
   call(code_data_container_object);
 }
 
@@ -2979,6 +3018,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   LoadTaggedPointerField(rcx, FieldOperand(function, JSFunction::kCodeOffset));
   switch (type) {
     case InvokeType::kCall:
+      CheckStackAlignment();
       CallCodeTObject(rcx);
       break;
     case InvokeType::kJump:
@@ -3038,10 +3078,10 @@ void MacroAssembler::StackOverflowCheck(
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
                                     Label* done, InvokeType type) {
-    ASM_CODE_COMMENT(this);
-    if (expected_parameter_count == actual_parameter_count) {
-      Move(rax, actual_parameter_count);
-      return;
+  ASM_CODE_COMMENT(this);
+  if (expected_parameter_count == actual_parameter_count) {
+    Move(rax, actual_parameter_count);
+    return;
     }
     Label regular_invoke;
     // If the expected parameter count is equal to the adaptor sentinel, no need
@@ -3055,19 +3095,42 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     j(less_equal, &regular_invoke, Label::kFar);
 
     Label stack_overflow;
+    // +1 for receiver?
     StackOverflowCheck(expected_parameter_count, rcx, &stack_overflow);
 
     // Underapplication. Move the arguments already in the stack, including the
     // receiver and the return address.
     {
+      // If InvokeType::kJump, we have a ra on the stack already.
       Label copy, check;
       Register src = r8, dest = rsp, num = r9, current = r11;
       movq(src, rsp);
+
       leaq(kScratchRegister,
            Operand(expected_parameter_count, times_system_pointer_size, 0));
+
+      Register extra_count = expected_parameter_count;
+      Label even_extra;
+      testq(extra_count, Immediate(1));
+      // Claiming an even number of extra slots keeps the sp aligned, no extra work necessary.
+      j(zero, &even_extra);
+
+      // Claim an odd number of extra slots.
+      Label even_actual_parameter_count;
+      testq(actual_parameter_count, Immediate(1));
+      j(zero, &even_actual_parameter_count);
+      // If we had an odd actual_parameter_count, there is no padding slot, claim 1 more slot
+      addq(kScratchRegister, Immediate(kSystemPointerSize));
+      jmp(&even_extra);
+      bind(&even_actual_parameter_count);
+      // If we had an even actual_parameter_count, there exists a padding slot, so reuse it, and claim 1 less slot.
+      subq(kScratchRegister, Immediate(kSystemPointerSize));
+
+      bind(&even_extra);
       AllocateStackSpace(kScratchRegister);
       // Extra words are the receiver and the return address (if a jump).
       int extra_words = type == InvokeType::kCall ? 1 : 2;
+      DCHECK_EQ(rax, actual_parameter_count);
       leaq(num, Operand(rax, extra_words));  // Number of words to copy.
       Move(current, 0);
       // Fall-through to the loop body because there are non-zero words to copy.
@@ -3098,6 +3161,10 @@ void MacroAssembler::InvokePrologue(Register expected_parameter_count,
     {
       FrameScope frame(this,
                        has_frame() ? StackFrame::NONE : StackFrame::INTERNAL);
+      // if internal push 1 more slot
+      if (has_frame()) {
+        pushq(Immediate(0)); // padding.
+      }
       CallRuntime(Runtime::kThrowStackOverflow);
       int3();  // This should be unreachable.
     }
@@ -3139,6 +3206,7 @@ void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,
 void TurboAssembler::StubPrologue(StackFrame::Type type) {
   ASM_CODE_COMMENT(this);
   pushq(rbp);  // Caller's frame pointer.
+  CheckStackAlignment();
   movq(rbp, rsp);
   Push(Immediate(StackFrame::TypeToMarker(type)));
 }
@@ -3146,15 +3214,18 @@ void TurboAssembler::StubPrologue(StackFrame::Type type) {
 void TurboAssembler::Prologue() {
   ASM_CODE_COMMENT(this);
   pushq(rbp);  // Caller's frame pointer.
+  CheckStackAlignment();
   movq(rbp, rsp);
   Push(kContextRegister);                 // Callee's context.
   Push(kJSFunctionRegister);              // Callee's JS function.
   Push(kJavaScriptCallArgCountRegister);  // Actual argument count.
+  Push(Immediate(0));                     // Padding
 }
 
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
   ASM_CODE_COMMENT(this);
   pushq(rbp);
+  CheckStackAlignment();
   movq(rbp, rsp);
   if (!StackFrame::IsJavaScript(type)) {
     Push(Immediate(StackFrame::TypeToMarker(type)));
@@ -3174,7 +3245,13 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
          Immediate(StackFrame::TypeToMarker(type)));
     Check(equal, AbortReason::kStackFrameTypesMustMatch);
   }
+
   movq(rsp, rbp);
+
+  if (FLAG_debug_code) {
+    CheckStackAlignment();
+  }
+
   popq(rbp);
 }
 
@@ -3229,6 +3306,8 @@ void MacroAssembler::EnterExitFramePrologue(Register saved_rax_reg,
   pushq(rbp);
   movq(rbp, rsp);
 
+  CheckStackAlignment();
+
   // Reserve room for entry stack pointer.
   Push(Immediate(StackFrame::TypeToMarker(frame_type)));
   DCHECK_EQ(-2 * kSystemPointerSize, ExitFrameConstants::kSPOffset);
@@ -3263,6 +3342,7 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
 #endif
   // Optionally save all XMM registers.
   if (save_doubles) {
+    // TODO round this?
     int space = XMMRegister::kNumRegisters * kDoubleSize +
                 arg_stack_space * kSystemPointerSize;
     AllocateStackSpace(space);
@@ -3274,12 +3354,13 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
       Movsd(Operand(rbp, offset - ((i + 1) * kDoubleSize)), reg);
     }
   } else if (arg_stack_space > 0) {
-    AllocateStackSpace(arg_stack_space * kSystemPointerSize);
+    AllocateStackSpace(RoundUp(arg_stack_space, 2) * kSystemPointerSize);
   }
 
   // Get the required frame alignment for the OS.
   const int kFrameAlignment = base::OS::ActivationFrameAlignment();
   if (kFrameAlignment > 0) {
+    CheckStackAlignment();
     DCHECK(base::bits::IsPowerOfTwo(kFrameAlignment));
     DCHECK(is_int8(kFrameAlignment));
     andq(rsp, Immediate(-kFrameAlignment));
@@ -3330,7 +3411,13 @@ void MacroAssembler::LeaveExitFrame(bool save_doubles, bool pop_arguments) {
 
     // Drop everything up to and including the arguments and the receiver
     // from the caller stack.
-    leaq(rsp, Operand(r15, 1 * kSystemPointerSize));
+    // drop includes padding also
+    leaq(kScratchRegister, Operand(r15, 2 * kSystemPointerSize));
+    andq(kScratchRegister, Immediate(-16));
+    movq(rsp, kScratchRegister);
+    // need to account for padding too, save original argv inside some
+    // callee-saved register?
+    CheckStackAlignment();
 
     PushReturnAddressFrom(rcx);
   } else {
@@ -3398,6 +3485,8 @@ int TurboAssembler::ArgumentStackSlotsForCFunctionCall(int num_arguments) {
 
 void TurboAssembler::PrepareCallCFunction(int num_arguments) {
   ASM_CODE_COMMENT(this);
+  // TODO(zhin): with my current work here, stack should always be aligned
+  /* CheckStackAlignment(); */
   int frame_alignment = base::OS::ActivationFrameAlignment();
   DCHECK_NE(frame_alignment, 0);
   DCHECK_GE(num_arguments, 0);
