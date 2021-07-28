@@ -22,6 +22,30 @@
       },
       "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec2488a8_a4d30788",
+        "filename": "test/inspector/regress/regress-crbug-1233401.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-28T12:13:01Z",
+      "side": 1,
+      "message": "As followed up offline, the test did not simplify and I also haven\u0027t had any luck with %CompileBasline. I can investigate a bit further but I\u0027d like to land this fix soon before going on vacation :)",
+      "parentUuid": "4de4e197_17b6b9fc",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 13
+      },
+      "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
