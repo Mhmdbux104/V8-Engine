@@ -16,6 +16,97 @@
       "message": "Jakob PTAL",
       "revId": "1fdea091f381587634ec82078a83681d3883ea92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc58c47_8b28df8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-28T10:42:47Z",
+      "side": 1,
+      "message": "Nice! Just naming nits and one request regarding functor use.",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a64880f3_b5f6ee01",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-28T10:42:47Z",
+      "side": 1,
+      "message": "You can keep these as one block of code by using RefTraits for the serialization kind and keeping DataT as it was. I\u0027d prefer that over this duplication.",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfe7a6c6_7d27cb8a",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-28T10:42:47Z",
+      "side": 1,
+      "message": "nit: please spell out BACKGROUND_SERIALIZED here",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c737344_6f1639ce",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-28T10:42:47Z",
+      "side": 1,
+      "message": "wdyt about HEAP_BROKER_BACKGROUND_SERIALIZED_OBJECT_LIST",
+      "range": {
+        "startLine": 142,
+        "startChar": 37,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3f5071_8637d111",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-28T10:42:47Z",
+      "side": 1,
+      "message": "nit: consider a consistent naming (BACKGROUND_SERIALIZED_REF_TRAITS) here and elsewhere too (optional).",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
