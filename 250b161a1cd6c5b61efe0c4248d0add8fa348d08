@@ -33,6 +33,23 @@
       "message": "Thanks Kevin! lgtm from my side. Please also wait for Igor\u0027s review.",
       "revId": "250b161a1cd6c5b61efe0c4248d0add8fa348d08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d32808_a65a690e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317674
+      },
+      "writtenOn": "2021-07-28T16:33:57Z",
+      "side": 1,
+      "message": "ishell@, friendly ping for review on this. Thanks!",
+      "revId": "250b161a1cd6c5b61efe0c4248d0add8fa348d08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
