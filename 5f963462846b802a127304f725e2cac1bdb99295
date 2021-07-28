@@ -56,6 +56,23 @@
       "message": "I\u0027ve never seen this script before ;)\n\nIncluding zhin because of the dependent change.",
       "revId": "5f963462846b802a127304f725e2cac1bdb99295",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a98191_f75f7ff8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-07-28T21:53:28Z",
+      "side": 1,
+      "message": "LGTM on the path change!",
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
