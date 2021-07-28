@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0b4227_bb338c74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-28T15:01:34Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027ll figure out whether I can simplify the test if I have some more spare time :)",
+      "revId": "bde0fad0951351a81b57b3ce567ac26e5f9d019f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de4e197_17b6b9fc",
