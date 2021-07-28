@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a72c301_039d71d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-28T14:12:10Z",
+      "side": 1,
+      "message": "PTAL, this came up in slack as a perf problem and this seems like an easy (partial) fix",
+      "revId": "b7b57971ee8e843249f05311f422442e75673351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
