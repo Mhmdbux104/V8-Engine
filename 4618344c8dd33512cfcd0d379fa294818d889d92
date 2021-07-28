@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec788b48_c70b2b5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1305811
+      },
+      "writtenOn": "2021-07-28T18:56:42Z",
+      "side": 1,
+      "message": "Hi Camillo, PTAL -- this makes context filtered samples consistent with unfiltered samples. Thanks!",
+      "revId": "4618344c8dd33512cfcd0d379fa294818d889d92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
