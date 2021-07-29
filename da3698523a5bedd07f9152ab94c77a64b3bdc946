@@ -46,6 +46,30 @@
       },
       "revId": "da3698523a5bedd07f9152ab94c77a64b3bdc946",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b74291_c67bedbb",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-29T10:20:03Z",
+      "side": 0,
+      "message": "What would you put? Not every change in BUILD..gn will entail a change in BUILD.bazel.",
+      "parentUuid": "3be2d479_e7b20bfe",
+      "range": {
+        "startLine": 2602,
+        "startChar": 0,
+        "endLine": 2603,
+        "endChar": 38
+      },
+      "revId": "da3698523a5bedd07f9152ab94c77a64b3bdc946",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
