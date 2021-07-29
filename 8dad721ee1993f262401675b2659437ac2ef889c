@@ -51,6 +51,24 @@
       "parentUuid": "199b71be_5cc06d0c",
       "revId": "8dad721ee1993f262401675b2659437ac2ef889c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04621d39_4dd42725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-29T14:01:43Z",
+      "side": 1,
+      "message": "I planned to add a test, but then the original CL got reverted.",
+      "parentUuid": "ad9f0f9e_b5ec94a6",
+      "revId": "8dad721ee1993f262401675b2659437ac2ef889c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
