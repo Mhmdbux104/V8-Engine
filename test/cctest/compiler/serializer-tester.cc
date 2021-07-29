@@ -8,6 +8,7 @@
 
 #include "test/cctest/compiler/serializer-tester.h"
 
+#include "include/v8-function.h"
 #include "src/api/api-inl.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/serializer-for-background-compilation.h"

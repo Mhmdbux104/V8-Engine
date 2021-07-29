@@ -7,6 +7,10 @@
 #include <algorithm>
 #include <cmath>
 
+#include "include/v8-containers.h"
+#include "include/v8-function.h"
+#include "include/v8-primitive-objects.h"
+#include "include/v8-wasm.h"
 #include "src/base/optional.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/v8-debugger.h"

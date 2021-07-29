@@ -4,6 +4,7 @@
 
 #include <memory>
 
+#include "include/v8-wasm.h"
 #include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/handles/global-handles.h"

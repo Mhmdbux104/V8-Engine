@@ -4,7 +4,9 @@
 
 #include "src/inspector/v8-console-message.h"
 
+#include "include/v8-containers.h"
 #include "include/v8-inspector.h"
+#include "include/v8-primitive-objects.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/inspected-context.h"
 #include "src/inspector/protocol/Protocol.h"

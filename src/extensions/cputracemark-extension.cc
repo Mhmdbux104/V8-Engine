@@ -4,6 +4,9 @@
 
 #include "src/extensions/cputracemark-extension.h"
 
+#include "include/v8-templates.h"
+#include "include/v8.h"
+
 namespace v8 {
 namespace internal {
 
