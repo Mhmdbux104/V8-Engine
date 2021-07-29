@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f85248e_a2aa7d37",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T12:39:09Z",
+      "side": 1,
+      "message": "No, this check is here to avoid overshooting the stack limit by too much (see PS3 that didn\u0027t have this).\nI also added a comment to this stack check now.",
+      "parentUuid": "a6cc8b65_e9d57d2d",
+      "revId": "3bffbd1accd1fd85a0f290ac99393249c2e47b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "637c2747_ae9e53fa",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-07-29T10:38:39Z",
       "side": 1,
       "message": "In this comment, could you also add what someone should do when they trigger this DCHECK, e.g. add a missing stack check, or check the stack before growing it?",
+      "revId": "3bffbd1accd1fd85a0f290ac99393249c2e47b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e00ecada_49cc7740",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T12:39:09Z",
+      "side": 1,
+      "message": "Ack, extended the comment to mention that.",
+      "parentUuid": "637c2747_ae9e53fa",
       "revId": "3bffbd1accd1fd85a0f290ac99393249c2e47b4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

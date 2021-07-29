@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9217fe1_bc628708",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T12:39:09Z",
+      "side": 1,
+      "message": "Jakob, PTAL as src/execution owner.\n\nWith the change to d8.cc this DCHECK passes all tests (haha, that sounds inverted), but I would not be surprised if fuzzers find more places that need more stack checks. Let\u0027s see if this DCHECK turns out to be useful or not.",
+      "revId": "00cd5aad35ae4723668b2a10075aab46c9c542d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
