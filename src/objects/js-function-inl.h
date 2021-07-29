@@ -294,7 +294,7 @@ bool JSFunction::is_compiled() const {
 }
 
 bool JSFunction::ShouldFlushBaselineCode(CodeFlushMode mode) {
-  if (mode == CodeFlushMode::kDoNotFlushCode) return false;
+  if (!IsBaselineCodeFlushingEnabled(mode)) return false;
   // Do a raw read for shared and code fields here since this function may be
   // called on a concurrent thread. JSFunction itself should be fully
   // initialized here but the SharedFunctionInfo, Code objects may not be
@@ -346,6 +346,7 @@ void JSFunction::ResetIfCodeFlushed(
     set_code(*BUILTIN_CODE(GetIsolate(), CompileLazy));
     raw_feedback_cell().reset_feedback_vector(gc_notify_updated_slot);
   } else if (NeedsResetDueToFlushedBaselineCode()) {
+    DCHECK(FLAG_flush_baseline_code);
     // Flush baseline code from the closure if required
     set_code(*BUILTIN_CODE(GetIsolate(), InterpreterEntryTrampoline));
   }

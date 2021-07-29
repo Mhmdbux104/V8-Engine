@@ -152,6 +152,7 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitJSFunction(
     Map map, JSFunction js_function) {
   int size = concrete_visitor()->VisitJSObjectSubclass(map, js_function);
   if (js_function.ShouldFlushBaselineCode(bytecode_flush_mode_)) {
+    DCHECK(IsBaselineCodeFlushingEnabled(bytecode_flush_mode_));
     weak_objects_->baseline_flushing_candidates.Push(task_id_, js_function);
   } else {
     VisitPointer(js_function, js_function.RawField(JSFunction::kCodeOffset));

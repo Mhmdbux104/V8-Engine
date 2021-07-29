@@ -2367,6 +2367,7 @@ void MarkCompactCollector::ProcessOldCodeCandidates() {
     bool is_bytecode_live = non_atomic_marking_state()->IsBlackOrGrey(
         flushing_candidate.GetBytecodeArray(isolate()));
     if (flushing_candidate.HasBaselineData()) {
+      DCHECK(FLAG_flush_baseline_code);
       BaselineData baseline_data = flushing_candidate.baseline_data();
       if (non_atomic_marking_state()->IsBlackOrGrey(
               baseline_data.baseline_code())) {
@@ -2414,7 +2415,7 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
 }
 
 void MarkCompactCollector::ProcessFlushedBaselineCandidates() {
-  DCHECK(FLAG_flush_bytecode ||
+  DCHECK(FLAG_flush_baseline_code ||
          weak_objects_.baseline_flushing_candidates.IsEmpty());
   JSFunction flushed_js_function;
   while (weak_objects_.baseline_flushing_candidates.Pop(kMainThreadTask,

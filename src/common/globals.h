@@ -881,9 +881,25 @@ enum Executability { NOT_EXECUTABLE, EXECUTABLE };
 
 enum class CodeFlushMode {
   kDoNotFlushCode,
+  kFlushByteCode,
   kFlushCode,
+  kStressFlushByteCode,
   kStressFlushCode,
 };
+
+bool inline IsBaselineCodeFlushingEnabled(CodeFlushMode mode) {
+  return mode == CodeFlushMode::kFlushCode ||
+         mode == CodeFlushMode::kStressFlushCode;
+}
+
+bool inline IsByteCodeFlushingEnabled(CodeFlushMode mode) {
+  return mode != CodeFlushMode::kDoNotFlushCode;
+}
+
+bool inline IsStressFlushingEnabled(CodeFlushMode mode) {
+  return mode == CodeFlushMode::kStressFlushByteCode ||
+         mode == CodeFlushMode::kStressFlushCode;
+}
 
 // Indicates whether a script should be parsed and compiled in REPL mode.
 enum class REPLMode {

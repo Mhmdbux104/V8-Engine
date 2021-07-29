@@ -89,9 +89,12 @@ CodeFlushMode Heap::GetCodeFlushMode(Isolate* isolate) {
     return CodeFlushMode::kDoNotFlushCode;
   }
   if (FLAG_stress_flush_bytecode) {
-    return CodeFlushMode::kStressFlushCode;
-  } else if (FLAG_flush_bytecode) {
+    return FLAG_flush_baseline_code ? CodeFlushMode::kStressFlushCode
+                                    : CodeFlushMode::kStressFlushByteCode;
+  } else if (FLAG_flush_baseline_code) {
     return CodeFlushMode::kFlushCode;
+  } else if (FLAG_flush_bytecode) {
+    return CodeFlushMode::kFlushByteCode;
   }
   return CodeFlushMode::kDoNotFlushCode;
 }

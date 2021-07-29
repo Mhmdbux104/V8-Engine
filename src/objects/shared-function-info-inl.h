@@ -596,12 +596,13 @@ bool SharedFunctionInfo::ShouldFlushBytecode(CodeFlushMode mode) {
   // called by the concurrent marker.
   Object data = function_data(kAcquireLoad);
   if (data.IsBaselineData()) {
+    if (!IsBaselineCodeFlushingEnabled(mode)) return false;
     data =
         ACQUIRE_READ_FIELD(BaselineData::cast(data), BaselineData::kDataOffset);
   }
   if (!data.IsBytecodeArray()) return false;
 
-  if (mode == CodeFlushMode::kStressFlushCode) return true;
+  if (IsStressFlushingEnabled(mode)) return true;
 
   BytecodeArray bytecode = BytecodeArray::cast(data);
 
