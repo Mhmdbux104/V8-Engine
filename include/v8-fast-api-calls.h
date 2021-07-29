@@ -300,9 +300,42 @@ class CTypeInfo {
 
 template <typename T>
 struct FastApiTypedArray {
-  T* data;        // should include the typed array offset applied
-  size_t length;  // length in number of elements
+ public:
+  T get(size_t index) const {
+    T tmp;
+    if (index >= length_) return T();
+    memcpy(&tmp, data_ + index, sizeof(T));
+    return tmp;
+  }
+  // Returns the length in number of elements.
+  size_t length() const { return length_; }
+
+ private:
+  // This pointer should include the typed array offset applied.
+  // It's not guaranteed that it's aligned to sizeof(T), so we need to
+  // provide a special implementation for reading from it, which hides
+  // the possibly unaligned read in the `get` method.
+  T* data_;
+  size_t length_;
 };
+
+template <>
+inline int32_t FastApiTypedArray<int32_t>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
+
+template <>
+inline uint32_t FastApiTypedArray<uint32_t>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
+
+template <>
+inline float FastApiTypedArray<float>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
 
 // Any TypedArray. It uses kTypedArrayBit with base type void
 // Overloaded args of ArrayBufferView and TypedArray are not supported
