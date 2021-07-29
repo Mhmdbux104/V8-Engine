@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b3a914_3c779869",
+        "filename": ".ycm_extra_conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-29T09:44:25Z",
+      "side": 1,
+      "message": "Ack. That\u0027s fine then. I don\u0027t use this, so in this sense I mostly rubber stamp. I assume someone will holler if it doesn\u0027t work.",
+      "parentUuid": "6b310cd6_e4283e45",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e35d2464_3dd68b85",
