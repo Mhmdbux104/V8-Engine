@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f956d66_26e91549",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1944,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-29T04:51:09Z",
+      "side": 1,
+      "message": "Right this was previously solved by ignoring the DataT arg in the ne-serialize functor above (L2228). Anyways, having data_type in ref_traits is fine by me too.",
+      "parentUuid": "235d7007_86845a45",
+      "revId": "1fdea091f381587634ec82078a83681d3883ea92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bfe7a6c6_7d27cb8a",
