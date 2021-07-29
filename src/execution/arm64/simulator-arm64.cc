@@ -14,7 +14,7 @@
 #include <cstdarg>
 #include <type_traits>
 
-#include "src/base/lazy-instance.h"
+#include "include/v8-fast-api-calls.h"
 #include "src/base/overflowing-math.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/wrappers.h"
@@ -495,6 +495,228 @@ void UnsafeDirectGetterCall(int64_t function, int64_t arg0, int64_t arg1) {
   target(arg0, arg1);
 }
 
+bool Simulator::CallMixedTypesBuiltin(int64_t external,
+                                      EncodedCSignature signature) {
+  TraceSim("Type: mixed types BUILTIN_CALL\n");
+
+  int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
+  double* double_stack_pointer = reinterpret_cast<double*>(sp());
+
+  if (signature.parameter_count == 3) {
+    CHECK(!signature.IsFloat(0));
+    CHECK(signature.IsFloat(1));
+    CHECK(!signature.IsFloat(2));
+
+    using SimulatorRuntimeCall_ReturnPtr =
+        int64_t (*)(int64_t arg0, double arg1, int64_t arg2);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    int64_t result = target(xreg(0), dreg(0), xreg(1));
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  } else if (signature.parameter_count == 10 && signature.IsFloat(0)) {
+    for (int i = 0; i < 10; ++i) {
+      CHECK(signature.IsFloat(i));
+    }
+    using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+        double darg0, double darg1, double darg2, double darg3, double darg4,
+        double darg5, double darg6, double darg7, double darg8, double darg9);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    int64_t result =
+        target(dreg(0), dreg(1), dreg(2), dreg(3), dreg(4), dreg(5), dreg(6),
+               dreg(7), double_stack_pointer[0], double_stack_pointer[1]);
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  } else if (signature.parameter_count == 10 && !signature.IsFloat(0)) {
+    for (int i = 0; i < 10; ++i) {
+      CHECK(!signature.IsFloat(i));
+    }
+    using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+        int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+        int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    double result =
+        target(xreg(0), xreg(1), xreg(2), xreg(3), xreg(4), xreg(5), xreg(6),
+               xreg(7), stack_pointer[0], stack_pointer[1]);
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  } else if (signature.parameter_count == 11) {
+    CHECK(!signature.IsFloat(0));
+    CHECK(signature.IsFloat(1));
+    CHECK(!signature.IsFloat(2));
+    CHECK(signature.IsFloat(3));
+    CHECK(!signature.IsFloat(4));
+    CHECK(signature.IsFloat(5));
+    CHECK(!signature.IsFloat(6));
+    CHECK(signature.IsFloat(7));
+    CHECK(!signature.IsFloat(8));
+    CHECK(signature.IsFloat(9));
+    CHECK(!signature.IsFloat(10));
+
+    using SimulatorRuntimeCall_ReturnPtr =
+        int64_t (*)(int64_t arg0, double arg1, int64_t arg2, double arg3,
+                    int64_t arg4, double arg5, int64_t arg6, double arg7,
+                    int64_t arg8, double arg9, int64_t arg10);
+    SimulatorRuntimeCall_ReturnPtr target =
+        reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+    int64_t result =
+        target(xreg(0), dreg(0), xreg(1), dreg(1), xreg(2), dreg(2), xreg(3),
+               dreg(3), xreg(4), dreg(4), xreg(5));
+#ifdef DEBUG
+    CorruptAllCallerSavedCPURegisters();
+#endif
+    set_xreg(0, result);
+  } else if (signature.parameter_count == 20) {
+    if (signature.IsFloat(0) && signature.IsFloat(1) &&
+        !signature.IsFloat(10)) {
+      for (int i = 0; i < 10; ++i) {
+        CHECK(signature.IsFloat(i));
+      }
+      for (int i = 10; i < 20; ++i) {
+        CHECK(!signature.IsFloat(i));
+      }
+
+      using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+          double darg0, double darg1, double darg2, double darg3, double darg4,
+          double darg5, double darg6, double darg7, double darg8, double darg9,
+          int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+          int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9);
+      SimulatorRuntimeCall_ReturnPtr target =
+          reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+      int64_t result =
+          target(dreg(0), dreg(1), dreg(2), dreg(3), dreg(4), dreg(5), dreg(6),
+                 dreg(7), double_stack_pointer[0], double_stack_pointer[1],
+                 xreg(0), xreg(1), xreg(2), xreg(3), xreg(4), xreg(5), xreg(6),
+                 xreg(7), stack_pointer[2], stack_pointer[3]);
+#ifdef DEBUG
+      CorruptAllCallerSavedCPURegisters();
+#endif
+      set_xreg(0, result);
+    } else if (!signature.IsFloat(0) && !signature.IsFloat(1) &&
+               signature.IsFloat(10)) {
+      for (int i = 0; i < 10; ++i) {
+        CHECK(!signature.IsFloat(i));
+      }
+      for (int i = 10; i < 20; ++i) {
+        CHECK(signature.IsFloat(i));
+      }
+
+      using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+          int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+          int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9,
+          double darg0, double darg1, double darg2, double darg3, double darg4,
+          double darg5, double darg6, double darg7, double darg8, double darg9);
+      SimulatorRuntimeCall_ReturnPtr target =
+          reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+      int64_t result =
+          target(xreg(0), xreg(1), xreg(2), xreg(3), xreg(4), xreg(5), xreg(6),
+                 xreg(7), stack_pointer[0], stack_pointer[1], dreg(0), dreg(1),
+                 dreg(2), dreg(3), dreg(4), dreg(5), dreg(6), dreg(7),
+                 double_stack_pointer[2], double_stack_pointer[3]);
+#ifdef DEBUG
+      CorruptAllCallerSavedCPURegisters();
+#endif
+      set_xreg(0, result);
+    } else if (!signature.IsFloat(0) && signature.IsFloat(1) &&
+               !signature.IsFloat(10)) {
+      for (int i = 0; i < 20; i += 2) {
+        CHECK(!signature.IsFloat(i));
+      }
+      for (int i = 1; i < 20; i += 2) {
+        CHECK(signature.IsFloat(i));
+      }
+
+      using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+          int64_t arg0, double darg0, int64_t arg1, double darg1, int64_t arg2,
+          double darg2, int64_t arg3, double darg3, int64_t arg4, double darg4,
+          int64_t arg5, double darg5, int64_t arg6, double darg6, int64_t arg7,
+          double darg7, int64_t arg8, double darg8, int64_t arg9, double darg9);
+      SimulatorRuntimeCall_ReturnPtr target =
+          reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+      int64_t result =
+          target(xreg(0), dreg(0), xreg(1), dreg(1), xreg(2), dreg(2), xreg(3),
+                 dreg(3), xreg(4), dreg(4), xreg(5), dreg(5), xreg(6), dreg(6),
+                 xreg(7), dreg(7), stack_pointer[0], double_stack_pointer[1],
+                 stack_pointer[2], double_stack_pointer[3]);
+#ifdef DEBUG
+      CorruptAllCallerSavedCPURegisters();
+#endif
+      set_xreg(0, result);
+    } else if (!signature.IsFloat(0) && !signature.IsFloat(1) &&
+               !signature.IsFloat(10)) {
+      for (int i = 0; i < 20; ++i) {
+        CHECK(!signature.IsFloat(i));
+      }
+
+      using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+          int64_t arg0, int64_t arg1, int64_t arg2, int64_t arg3, int64_t arg4,
+          int64_t arg5, int64_t arg6, int64_t arg7, int64_t arg8, int64_t arg9,
+          int64_t arg10, int64_t arg11, int64_t arg12, int64_t arg13,
+          int64_t arg14, int64_t arg15, int64_t arg16, int64_t arg17,
+          int64_t arg18, int64_t arg19);
+      SimulatorRuntimeCall_ReturnPtr target =
+          reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+      int64_t result =
+          target(xreg(0), xreg(1), xreg(2), xreg(3), xreg(4), xreg(5), xreg(6),
+                 xreg(7), stack_pointer[0], stack_pointer[1], stack_pointer[2],
+                 stack_pointer[3], stack_pointer[4], stack_pointer[5],
+                 stack_pointer[6], stack_pointer[7], stack_pointer[8],
+                 stack_pointer[9], stack_pointer[10], stack_pointer[11]);
+#ifdef DEBUG
+      CorruptAllCallerSavedCPURegisters();
+#endif
+      set_xreg(0, result);
+    } else if (signature.IsFloat(0) && signature.IsFloat(1) &&
+               signature.IsFloat(10)) {
+      for (int i = 0; i < 20; ++i) {
+        CHECK(signature.IsFloat(i));
+      }
+
+      using SimulatorRuntimeCall_ReturnPtr = int64_t (*)(
+          double darg0, double darg1, double darg2, double darg3, double darg4,
+          double darg5, double darg6, double darg7, double darg8, double darg9,
+          double darg10, double darg11, double darg12, double darg13,
+          double darg14, double darg15, double darg16, double darg17,
+          double darg18, double darg19);
+      SimulatorRuntimeCall_ReturnPtr target =
+          reinterpret_cast<SimulatorRuntimeCall_ReturnPtr>(external);
+
+      int64_t result =
+          target(dreg(0), dreg(1), dreg(2), dreg(3), dreg(4), dreg(5), dreg(6),
+                 dreg(7), double_stack_pointer[0], double_stack_pointer[1],
+                 double_stack_pointer[2], double_stack_pointer[3],
+                 double_stack_pointer[4], double_stack_pointer[5],
+                 double_stack_pointer[6], double_stack_pointer[7],
+                 double_stack_pointer[8], double_stack_pointer[9],
+                 double_stack_pointer[10], double_stack_pointer[11]);
+#ifdef DEBUG
+      CorruptAllCallerSavedCPURegisters();
+#endif
+      set_xreg(0, result);
+    }
+  } else {
+    // else simply continue with the regular call in DoRuntimeCall
+    return false;
+  }
+  return true;
+}
+
 void Simulator::DoRuntimeCall(Instruction* instr) {
   Redirection* redirection = Redirection::FromInstruction(instr);
 
@@ -515,6 +737,19 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
     FATAL("ALIGNMENT EXCEPTION");
   }
 
+  Address func_addr =
+      reinterpret_cast<Address>(redirection->external_function());
+  EncodedCSignature signature = GetSignatureForTarget(func_addr);
+  if (signature.IsValid()) {
+    CHECK(redirection->type() == ExternalReference::BUILTIN_CALL);
+    if (CallMixedTypesBuiltin(external, signature)) {
+      set_lr(return_address);
+      set_pc(return_address);
+      return;
+    }
+    // if CallMixedTypesBuiltin didn't handle the call, just continue
+  }
+
   int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
 
   const int64_t arg0 = xreg(0);
@@ -527,7 +762,7 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
   const int64_t arg7 = xreg(7);
   const int64_t arg8 = stack_pointer[0];
   const int64_t arg9 = stack_pointer[1];
-  STATIC_ASSERT(kMaxCParameters == 10);
+  STATIC_ASSERT(kMaxCParameters == 20);
 
   switch (redirection->type()) {
     default:
@@ -6169,6 +6404,41 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
   }
   processor->prev_ = nullptr;
   processor->next_ = nullptr;
+}
+
+Simulator::EncodedCSignature Simulator::EncodedCSignature::kInvalid = {0, 255};
+
+bool Simulator::EncodedCSignature::IsFloat(int index) const {
+  return (bitfield & (static_cast<uint32_t>(1) << index)) != 0;
+}
+
+void Simulator::EncodedCSignature::SetFloat(int index) {
+  bitfield |= (static_cast<uint32_t>(1) << index);
+}
+
+Simulator::EncodedCSignature Simulator::EncodeSignature(
+    const CFunctionInfo* sig) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(sig->ParameterCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (desc->ArgumentInfo(i).IsFloatingPointType()) {
+      ret.SetFloat(i);
+    }
+  }
+  return ret;
+}
+
+void Simulator::AddSignatureForTarget(Address target,
+                                      EncodedCSignature signature) {
+  target_to_signature_table_[target] = signature;
+}
+
+Simulator::EncodedCSignature Simulator::GetSignatureForTarget(Address target) {
+  auto entry = target_to_signature_table_.find(target);
+  if (entry != target_to_signature_table_.end()) {
+    return entry->second;
+  }
+  return EncodedCSignature::kInvalid;
 }
 
 #undef SScanF
