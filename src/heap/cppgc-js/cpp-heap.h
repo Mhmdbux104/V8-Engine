@@ -11,7 +11,8 @@ static_assert(
 #endif
 
 #include "include/v8-cppgc.h"
-#include "include/v8.h"
+#include "include/v8-isolate.h"
+#include "include/v8-metrics.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/stats-collector.h"

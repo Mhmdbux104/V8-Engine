@@ -5,6 +5,9 @@
 #include "test/inspector/task-runner.h"
 
 #include "include/libplatform/libplatform.h"
+#include "include/v8-exception.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-primitives.h"
 #include "src/flags/flags.h"
 
 #if !defined(_WIN32) && !defined(_WIN64)

@@ -10,6 +10,7 @@
 #include <set>
 #include <string>
 
+#include "include/v8-isolate.h"
 #include "include/v8-profiler.h"
 #include "src/base/platform/elapsed-timer.h"
 #include "src/logging/code-events.h"
