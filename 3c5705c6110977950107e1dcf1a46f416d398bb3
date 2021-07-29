@@ -16,6 +16,24 @@
       "message": "Why did we have this code and why don\u0027t we need it anymore?",
       "revId": "3c5705c6110977950107e1dcf1a46f416d398bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab90b98_5e456470",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T10:35:53Z",
+      "side": 0,
+      "message": "This was a sanity check that I used during developing the TypedArray support, just to make sure TurboFan is not passing random garbage. In reality, the `data` pointer should never be nullptr.",
+      "parentUuid": "13ad4fc9_3e68675a",
+      "revId": "3c5705c6110977950107e1dcf1a46f416d398bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c60043ac_8b50c820",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T10:35:53Z",
+      "side": 1,
+      "message": "Yes, it doesn\u0027t. I mean that mutations are not needed. AFAICT, reading chunks of data is also not necessary.",
+      "parentUuid": "cc60761d_cecc679f",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2158fb49_c3c73abc",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 1

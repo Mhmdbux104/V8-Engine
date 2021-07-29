@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81a7da5a_5a2c3a0c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T10:35:53Z",
+      "side": 1,
+      "message": "We can\u0027t use CHECK/DCHECK in the public include/ headers. I don\u0027t know how to signal failure (except with an output param).",
+      "parentUuid": "36d5b7c2_3682589a",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76717ac5_2cd58ab1",
         "filename": "src/api/api.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2021-07-29T09:34:29Z",
       "side": 1,
       "message": "Since these provide the fast paths (over the default impl) it might make sense to move them into the header file and mark them \u0027inline\u0027.",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4af3e51_82a37994",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10338,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T10:35:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76717ac5_2cd58ab1",
       "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
