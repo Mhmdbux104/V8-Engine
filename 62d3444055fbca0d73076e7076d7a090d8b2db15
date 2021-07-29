@@ -16,6 +16,24 @@
       "message": "Hi Milad.\nThis only makes sense if PPC and s390 supports Sparkplug on GC heap compilation.\nPlease check out the bug: v8:11872",
       "revId": "62d3444055fbca0d73076e7076d7a090d8b2db15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ccae33a_190d8366",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-07-29T14:45:55Z",
+      "side": 1,
+      "message": "Hi Victor, \n\nThanks for reviewing. We don\u0027t support Sparkplug at the moment however the port was done to fix a compilation error:\n```\nerror: no member named \u0027FixOnHeapReferences\u0027 in \u0027v8::internal::Assembler\u0027\n```\n\nI\u0027m guessing the function may not get used right now on ppc/s390?\nShould we leave the function body empty?",
+      "parentUuid": "5ec2073d_0dac0a3e",
+      "revId": "62d3444055fbca0d73076e7076d7a090d8b2db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
