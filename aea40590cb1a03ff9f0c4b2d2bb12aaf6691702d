@@ -46,6 +46,30 @@
       },
       "revId": "aea40590cb1a03ff9f0c4b2d2bb12aaf6691702d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96296525_17f16ee3",
+        "filename": "test/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-29T07:58:18Z",
+      "side": 1,
+      "message": "Great, I checked the test runner stdout now, and now e.g. print-method-not-found is run.",
+      "parentUuid": "9bb26fdc_b6e55e74",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "aea40590cb1a03ff9f0c4b2d2bb12aaf6691702d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
