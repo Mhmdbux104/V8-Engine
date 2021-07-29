@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd95f7ae_448df457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T07:05:02Z",
+      "side": 1,
+      "message": "Hi Georg, could you PTAL? I\u0027m adding back the 64-bit elements support for typed arrays in the fast API, along with hiding the unaligned memory access. UBSan is happy (I ran it on the CL).",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
