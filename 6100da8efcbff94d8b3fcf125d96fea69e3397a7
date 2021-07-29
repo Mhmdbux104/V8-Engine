@@ -172,6 +172,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc60761d_cecc679f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T09:25:02Z",
+      "side": 1,
+      "message": "Before this change, the fast call back could directly work with the pointer, e.g. use it to copy a chunck of the data. That\u0027s no longer possible now. But perhaps that\u0027s okay.\n\nWhat do you mean with writable? Your new interface doesn\u0027t allow any mutation, does it?",
+      "parentUuid": "ea57786b_ce544de0",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2158fb49_c3c73abc",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 1

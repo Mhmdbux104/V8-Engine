@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ad4fc9_3e68675a",
+        "filename": "src/d8/d8-test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T09:25:02Z",
+      "side": 0,
+      "message": "Why did we have this code and why don\u0027t we need it anymore?",
+      "revId": "3c5705c6110977950107e1dcf1a46f416d398bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
