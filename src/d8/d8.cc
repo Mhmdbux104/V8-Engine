@@ -681,6 +681,11 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
   TryCatch try_catch(isolate);
   try_catch.SetVerbose(report_exceptions == kReportExceptions);
 
+  if (StackLimitCheck{isolate}.HasOverflowed()) {
+    isolate->StackOverflow();
+    return false;
+  }
+
   MaybeLocal<Value> maybe_result;
   bool success = true;
   {
