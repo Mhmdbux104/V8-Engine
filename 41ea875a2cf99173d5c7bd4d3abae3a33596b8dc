@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "519d19ad_01a9be8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-29T05:23:39Z",
+      "side": 1,
+      "message": "I have also updated the code to follow the update in https://chromium-review.googlesource.com/c/chromium/tools/build/+/3057973",
+      "revId": "41ea875a2cf99173d5c7bd4d3abae3a33596b8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33a16808_5f0145a7",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-07-28T10:46:05Z",
       "side": 1,
       "message": "nit: don\u0027t use tabs, also below.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "41ea875a2cf99173d5c7bd4d3abae3a33596b8dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b77886_7b15d033",
+        "filename": "builders/experiments.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-29T05:23:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33a16808_5f0145a7",
       "range": {
         "startLine": 15,
         "startChar": 0,
