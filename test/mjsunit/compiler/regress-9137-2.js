@@ -4,6 +4,7 @@
 
 // Flags: --allow-natives-syntax --opt
 // Flags: --no-flush-bytecode --no-stress-flush-bytecode
+// Flags: --no-flush-baseline-code
 
 function changeMap(obj) {
   obj.blub = 42;
