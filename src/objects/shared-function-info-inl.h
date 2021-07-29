@@ -583,7 +583,7 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray bytecode) {
   set_function_data(bytecode, kReleaseStore);
 }
 
-bool SharedFunctionInfo::ShouldFlushBytecode(uint8_t code_flush_mode) {
+bool SharedFunctionInfo::ShouldFlushCode(uint8_t code_flush_mode) {
   if (IsFlushingDisabled(code_flush_mode)) return false;
 
   // TODO(rmcilroy): Enable bytecode flushing for resumable functions.

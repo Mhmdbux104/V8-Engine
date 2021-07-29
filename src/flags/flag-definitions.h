@@ -647,7 +647,7 @@ DEFINE_INT(interrupt_budget_scale_factor_for_top_tier, 20,
 #else
 #define FLAG FLAG_READONLY
 #endif
-DEFINE_BOOL(sparkplug, false, "enable experimental Sparkplug baseline compiler")
+DEFINE_BOOL(sparkplug, true, "enable experimental Sparkplug baseline compiler")
 DEFINE_BOOL(always_sparkplug, false, "directly tier up to Sparkplug code")
 DEFINE_BOOL(sparkplug_on_heap, false, "compile Sparkplug code directly on heap")
 #if ENABLE_SPARKPLUG
@@ -1236,10 +1236,9 @@ DEFINE_BOOL(always_compact, false, "Perform compaction on every full GC")
 DEFINE_BOOL(never_compact, false,
             "Never perform compaction on full GC - testing only")
 DEFINE_BOOL(compact_code_space, true, "Compact code space on full collections")
-DEFINE_BOOL(flush_baseline_code, false,
+DEFINE_BOOL(flush_baseline_code, true,
             "flush of baseline code when it has not been executed recently")
-DEFINE_IMPLICATION(flush_baseline_code, flush_bytecode)
-DEFINE_BOOL(flush_bytecode, true,
+DEFINE_BOOL(flush_bytecode, false,
             "flush of bytecode when it has not been executed recently")
 DEFINE_BOOL(stress_flush_bytecode, false, "stress bytecode flushing")
 DEFINE_BOOL(trace_flush_bytecode, false, "trace bytecode flushing")
