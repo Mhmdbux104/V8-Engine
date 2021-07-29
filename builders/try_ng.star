@@ -441,6 +441,34 @@ try_ng_pair(
     use_goma = GOMA.DEFAULT,
 )
 
+
+try_ng_pair(
+    name = "v8_numfuzz",
+    cq_properties = CQ.OPTIONAL,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8"}},
+    execution_timeout = 3600,
+    use_goma = GOMA.DEFAULT,
+)
+
+try_ng_pair(
+    name = "v8_numfuzz_debug",
+    cq_properties = CQ.OPTIONAL,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"clusterfuzz_archive": {"bucket": "v8-asan", "name": "d8"}},
+    execution_timeout = 3600,
+    use_goma = GOMA.DEFAULT,
+)
+
+try_ng_pair(
+    name = "v8_numfuzz_tsan",
+    cq_properties = CQ.OPTIONAL,
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"clusterfuzz_archive": {"bucket": "v8-tsan", "name": "d8-tsan"}},
+    execution_timeout = 3600,
+    use_goma = GOMA.DEFAULT,
+)
+
 try_ng_pair(
     name = "v8_odroid_arm_rel",
     cq_properties = CQ.OPTIONAL,
