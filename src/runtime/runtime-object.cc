@@ -1230,17 +1230,10 @@ RUNTIME_FUNCTION(Runtime_CopyDataPropertiesWithExcludedProperties) {
   base::ScopedVector<Handle<Object>> excluded_properties(args.length() - 1);
   for (int i = 1; i < args.length(); i++) {
     Handle<Object> property = args.at(i);
-    uint32_t property_num;
-    // We convert string to number if possible, in cases of computed
-    // properties resolving to numbers, which would've been strings
-    // instead because of our call to %ToName() in the desugaring for
-    // computed properties.
-    if (property->IsString() &&
-        String::cast(*property).AsArrayIndex(&property_num)) {
-      property = isolate->factory()->NewNumberFromUint(property_num);
-    }
-
-    excluded_properties[i - 1] = property;
+    // The property might be a smi. Convert them to name first so that later
+    // comparison can same assume the property key is a valid name.
+    excluded_properties[i - 1] =
+        Object::ToName(isolate, property).ToHandleChecked();
   }
 
   Handle<JSObject> target =
