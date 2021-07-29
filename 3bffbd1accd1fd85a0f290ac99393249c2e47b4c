@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6cc8b65_e9d57d2d",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-29T10:38:39Z",
+      "side": 1,
+      "message": "Did you add this code here to trigger a crash in the test for the second stack check?",
+      "revId": "3bffbd1accd1fd85a0f290ac99393249c2e47b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "637c2747_ae9e53fa",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-29T10:38:39Z",
+      "side": 1,
+      "message": "In this comment, could you also add what someone should do when they trigger this DCHECK, e.g. add a missing stack check, or check the stack before growing it?",
+      "revId": "3bffbd1accd1fd85a0f290ac99393249c2e47b4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
