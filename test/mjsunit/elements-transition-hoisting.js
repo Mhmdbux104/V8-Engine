@@ -27,6 +27,8 @@
 
 // Flags: --allow-natives-syntax
 // Flags: --nostress-opt --opt
+// TODO(jgruber): Investigate and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 // Ensure that ElementsKind transitions in various situations are hoisted (or
 // not hoisted) correctly, don't change the semantics programs and don't trigger

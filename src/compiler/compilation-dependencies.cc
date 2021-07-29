@@ -365,9 +365,7 @@ class ConsistentJSFunctionViewDependency final : public CompilationDependency {
 
 class TransitionDependency final : public CompilationDependency {
  public:
-  explicit TransitionDependency(const MapRef& map) : map_(map) {
-    DCHECK(!map_.is_deprecated());
-  }
+  explicit TransitionDependency(const MapRef& map) : map_(map) {}
 
   bool IsValid() const override { return !map_.object()->is_deprecated(); }
 
