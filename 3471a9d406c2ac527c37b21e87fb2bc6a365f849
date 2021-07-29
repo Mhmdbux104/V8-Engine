@@ -33,6 +33,23 @@
       "message": "This is odd. I\u0027d either do a CHECK or a DCHECK. Why do you want to allow OOB indices?",
       "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76717ac5_2cd58ab1",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T09:34:29Z",
+      "side": 1,
+      "message": "Since these provide the fast paths (over the default impl) it might make sense to move them into the header file and mark them \u0027inline\u0027.",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
