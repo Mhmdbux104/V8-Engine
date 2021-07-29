@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec2073d_0dac0a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-29T14:41:08Z",
+      "side": 1,
+      "message": "Hi Milad.\nThis only makes sense if PPC and s390 supports Sparkplug on GC heap compilation.\nPlease check out the bug: v8:11872",
+      "revId": "62d3444055fbca0d73076e7076d7a090d8b2db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
