@@ -95,9 +95,6 @@ uint8_t Heap::GetCodeFlushMode(Isolate* isolate) {
   }
 
   if (FLAG_flush_baseline_code) {
-    // TODO(mythria): Add support to be able to flush baseline code without
-    // flushing bytecode.
-    DCHECK(FLAG_flush_bytecode);
     code_flush_mode |= CodeFlushMode::kFlushBaselineCodeFlag;
   }
 
