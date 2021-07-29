@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e6ffa7d_2e723494",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T14:37:59Z",
+      "side": 1,
+      "message": "I think having a check is better than the previous version. Otherwise this API can be easily exploited.\nThis being said, the only way I know of reporting a runtime failure from the API is moving the implementation to api.cc and using Utils::ReportApiFailure. Otherwise only static_assert is available here (assuming we don\u0027t want to use tricks like `__asm__(\"int3\")` here). Do you think I should do that? I agree that returning a default value could be too binding.",
+      "parentUuid": "5f61624d_7a8a954b",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76717ac5_2cd58ab1",
         "filename": "src/api/api.cc",
         "patchSetId": 3
