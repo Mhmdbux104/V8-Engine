@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2c1ac41e_f73201e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-29T09:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6400cd89_af0c8ae7",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "45bf3bab_af7522f6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -118,6 +142,30 @@
       "writtenOn": "2021-07-29T09:27:14Z",
       "side": 1,
       "message": "nit: maybe wrap this in #if DEBUG. Otherwise, a smarter version of the compiler can start warning about unused class.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c217bd4c_1915dff9",
+        "filename": "test/unittests/heap/unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-07-29T09:34:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7f0256_622adb16",
       "range": {
         "startLine": 138,
         "startChar": 0,
