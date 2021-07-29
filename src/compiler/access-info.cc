@@ -936,7 +936,6 @@ PropertyAccessInfo AccessInfoFactory::ComputePropertyAccessInfo(
 
     holder = prototype->AsJSObject();
     map = map_prototype_map;
-    CHECK(!map.is_deprecated());
 
     if (!CanInlinePropertyAccess(map, access_mode)) {
       return Invalid();

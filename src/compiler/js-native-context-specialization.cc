@@ -1075,12 +1075,12 @@ Reduction JSNativeContextSpecialization::ReduceMinimorphicPropertyAccess(
     lookup_start_object = NodeProperties::GetValueInput(node, 0);
   }
 
+  SerializationPolicy policy = broker()->is_concurrent_inlining()
+                                   ? SerializationPolicy::kAssumeSerialized
+                                   : SerializationPolicy::kSerializeIfNeeded;
+
   MinimorphicLoadPropertyAccessInfo access_info =
-      broker()->GetPropertyAccessInfo(
-          feedback, source,
-          broker()->is_concurrent_inlining()
-              ? SerializationPolicy::kAssumeSerialized
-              : SerializationPolicy::kSerializeIfNeeded);
+      broker()->GetPropertyAccessInfo(feedback, source, policy);
   if (access_info.IsInvalid()) return NoChange();
 
   PropertyAccessBuilder access_builder(jsgraph(), broker(), nullptr);
