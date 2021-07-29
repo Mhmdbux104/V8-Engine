@@ -10315,6 +10315,7 @@ bool ConvertDouble(double d) {
 #undef CALLBACK_SETTER
 
 }  // namespace internal
+
 }  // namespace v8
 
 #undef TRACE_BS
