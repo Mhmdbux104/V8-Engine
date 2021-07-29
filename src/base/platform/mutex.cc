@@ -218,6 +218,30 @@ bool RecursiveMutex::TryLock() {
   return true;
 }
 
+#if V8_OS_MACOSX
+
+SharedMutex::SharedMutex() { InitializeNativeHandle(&native_handle_); }
+
+SharedMutex::~SharedMutex() { DestroyNativeHandle(&native_handle_); }
+
+void SharedMutex::LockShared() { LockNativeHandle(&native_handle_); }
+
+void SharedMutex::LockExclusive() { LockNativeHandle(&native_handle_); }
+
+void SharedMutex::UnlockShared() { UnlockNativeHandle(&native_handle_); }
+
+void SharedMutex::UnlockExclusive() { UnlockNativeHandle(&native_handle_); }
+
+bool SharedMutex::TryLockShared() {
+  return TryLockNativeHandle(&native_handle_);
+}
+
+bool SharedMutex::TryLockExclusive() {
+  return TryLockNativeHandle(&native_handle_);
+}
+
+#else  // !V8_OS_MACOSX
+
 SharedMutex::SharedMutex() { pthread_rwlock_init(&native_handle_, nullptr); }
 
 SharedMutex::~SharedMutex() {
@@ -265,6 +289,8 @@ bool SharedMutex::TryLockExclusive() {
   if (result) DCHECK(TryHoldSharedMutex(this));
   return result;
 }
+
+#endif  // V8_OS_MACOSX
 
 #elif V8_OS_WIN
 
