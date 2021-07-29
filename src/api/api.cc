@@ -10315,6 +10315,28 @@ bool ConvertDouble(double d) {
 #undef CALLBACK_SETTER
 
 }  // namespace internal
+
+template <>
+EXPORT_TEMPLATE_DEFINE(V8_EXPORT)
+int32_t FastApiTypedArray<int32_t>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
+
+template <>
+EXPORT_TEMPLATE_DEFINE(V8_EXPORT)
+uint32_t FastApiTypedArray<uint32_t>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
+
+template <>
+EXPORT_TEMPLATE_DEFINE(V8_EXPORT)
+float FastApiTypedArray<float>::get(size_t index) const {
+  if (index >= length_) return 0;
+  return data_[index];
+}
+
 }  // namespace v8
 
 #undef TRACE_BS
