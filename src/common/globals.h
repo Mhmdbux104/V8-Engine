@@ -879,11 +879,29 @@ enum class CompactionSpaceKind {
 
 enum Executability { NOT_EXECUTABLE, EXECUTABLE };
 
-enum class CodeFlushMode {
-  kDoNotFlushCode,
-  kFlushCode,
-  kStressFlushCode,
+class CodeFlushMode {
+ public:
+  static constexpr uint8_t kFlushBytecodeFlag = 1 << 0;
+  static constexpr uint8_t kFlushBaselineCodeFlag = 1 << 1;
+  static constexpr uint8_t kStressFlushFlag = 1 << 2;
+  static constexpr uint8_t kAnyMask = 0x7;
 };
+
+bool inline IsBaselineCodeFlushingEnabled(uint8_t mode) {
+  return mode & CodeFlushMode::kFlushBaselineCodeFlag;
+}
+
+bool inline IsByteCodeFlushingEnabled(uint8_t mode) {
+  return mode & CodeFlushMode::kFlushBytecodeFlag;
+}
+
+bool inline IsStressFlushingEnabled(uint8_t mode) {
+  return mode & CodeFlushMode::kStressFlushFlag;
+}
+
+bool inline IsFlushingDisabled(uint8_t mode) {
+  return !(mode & CodeFlushMode::kAnyMask);
+}
 
 // Indicates whether a script should be parsed and compiled in REPL mode.
 enum class REPLMode {

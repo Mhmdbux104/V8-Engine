@@ -84,16 +84,28 @@ Address AllocationResult::ToAddress() {
 }
 
 // static
-CodeFlushMode Heap::GetCodeFlushMode(Isolate* isolate) {
+uint8_t Heap::GetCodeFlushMode(Isolate* isolate) {
   if (isolate->disable_bytecode_flushing()) {
-    return CodeFlushMode::kDoNotFlushCode;
+    return 0;
   }
+
+  uint8_t code_flush_mode = 0;
+  if (FLAG_flush_bytecode) {
+    code_flush_mode |= CodeFlushMode::kFlushBytecodeFlag;
+  }
+
+  if (FLAG_flush_baseline_code) {
+    // TODO(mythria): Add support to be able to flush baseline code without
+    // flushing bytecode.
+    DCHECK(FLAG_flush_bytecode);
+    code_flush_mode |= CodeFlushMode::kFlushBaselineCodeFlag;
+  }
+
   if (FLAG_stress_flush_bytecode) {
-    return CodeFlushMode::kStressFlushCode;
-  } else if (FLAG_flush_bytecode) {
-    return CodeFlushMode::kFlushCode;
+    code_flush_mode |= CodeFlushMode::kStressFlushFlag;
   }
-  return CodeFlushMode::kDoNotFlushCode;
+
+  return code_flush_mode;
 }
 
 Isolate* Heap::isolate() {
