@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ec0d7de6_eca7a782",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T12:35:49Z",
+      "side": 1,
+      "message": "Extended the comment, but when I tried adding an `alignas(4)` keyword, on x64 I get \"error: requested alignment is less than minimum alignment of 8 for type \u0027void *\u0027\".\n\nRe: non-aligned T pointer - the standard doesn\u0027t forbid it, AFAICT, but for arrays it says: \"When\nalignof is applied to an array type, the result shall be the alignment of the element type.\" Regarding references (and I\u0027m extrapolating also - pointers), it says: \"When alignof is applied to a reference type, the result shall be the alignment of the referenced type.\" [1]\n\nI\u0027ll turn this into a void* just in case it\u0027s an issue on some platform.\n\n[1] http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2013/n3690.pdf",
+      "parentUuid": "010c3631_e7c9b19b",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0afc59f_77a9738b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-29T11:24:01Z",
       "side": 1,
       "message": "did you see a codegen difference from adding these specializations? I\u0027d have hoped that the memcpy gets optimised away.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 1
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6ee246f_114483e6",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T12:35:49Z",
+      "side": 1,
+      "message": "Indeed the memcpy gets optimised away AFAICT, even with -O1 (see https://godbolt.org/z/77d6WGEdo), with -O2 the `get` functions get inlined. I\u0027ll remove the specialisations.",
+      "parentUuid": "c0afc59f_77a9738b",
       "range": {
         "startLine": 322,
         "startChar": 0,
