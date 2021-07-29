@@ -2682,7 +2682,7 @@ void PipelineImpl::Serialize() {
   data->broker()->SetTargetNativeContextRef(data->native_context());
   if (data->broker()->is_concurrent_inlining()) {
     Run<HeapBrokerInitializationPhase>();
-    Run<SerializationPhase>();
+    // TODO(jgruber): Remove this entire phase.
     data->broker()->StopSerializing();
   }
   data->EndPhaseKind();

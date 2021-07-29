@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --block-concurrent-recompilation --noalways-opt
+// TODO(jgruber): Investigate and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 global = 1;
 
