@@ -34,6 +34,24 @@
       "parentUuid": "5ec2073d_0dac0a3e",
       "revId": "62d3444055fbca0d73076e7076d7a090d8b2db15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1a73ff_c46e82a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-29T14:51:13Z",
+      "side": 1,
+      "message": "I see... yes, I would let it empty (or maybe add `UNREACHABLE()`) with a comment pointing to the bug issue. This function should never be called if sparkplug on heap compilation is not supported.",
+      "parentUuid": "5ccae33a_190d8366",
+      "revId": "62d3444055fbca0d73076e7076d7a090d8b2db15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
