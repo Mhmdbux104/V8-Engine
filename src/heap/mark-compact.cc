@@ -2359,7 +2359,7 @@ void MarkCompactCollector::MarkBaselineDataAsLive(BaselineData baseline_data) {
 }
 
 void MarkCompactCollector::ProcessOldCodeCandidates() {
-  DCHECK(FLAG_flush_bytecode ||
+  DCHECK(FLAG_flush_bytecode || FLAG_flush_baseline_code ||
          weak_objects_.bytecode_flushing_candidates.IsEmpty());
   SharedFunctionInfo flushing_candidate;
   while (weak_objects_.bytecode_flushing_candidates.Pop(kMainThreadTask,
