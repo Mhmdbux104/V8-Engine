@@ -67,6 +67,24 @@
       "message": "I guess we don\u0027t need this anymore?",
       "revId": "9809d723d8eab3f556f1eb0af3664a5f1f437ffe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27537462_2f66b987",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4382,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T07:21:16Z",
+      "side": 1,
+      "message": "Good catch, thanks!",
+      "parentUuid": "5e94ad09_777c0254",
+      "revId": "9809d723d8eab3f556f1eb0af3664a5f1f437ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
