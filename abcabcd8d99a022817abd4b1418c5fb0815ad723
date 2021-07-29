@@ -139,6 +139,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8817f17b_15c6d37f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T14:23:38Z",
+      "side": 1,
+      "message": "Forget about it, I was misinterpreting \"alignas\". I thought it might help the compiler know that \u003c\u003d4 byte data is known to be aligned and can optimise away unaligned accesses.",
+      "parentUuid": "148825ff_8710717b",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0afc59f_77a9738b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 4
