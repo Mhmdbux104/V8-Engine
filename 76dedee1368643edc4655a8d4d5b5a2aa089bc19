@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1094eb09_a6a2a5e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-29T09:07:05Z",
+      "side": 1,
+      "message": "Getting closer.. Remaining TODOs are:\n\n- Elements kinds transitions in ProcessFeedbackMapsForElementAccess.\n- Skipped tests: investigate and unskip.\n\nBut it should be close enough to already start the review.",
+      "revId": "76dedee1368643edc4655a8d4d5b5a2aa089bc19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
