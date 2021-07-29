@@ -86,6 +86,24 @@
       "message": "Why not remove the call to SerializerForBackgroundSerialization::Run() instead? Are other parts of this method still needed?",
       "revId": "2fc386b6de6ed5d8832be74f333f22cf260012b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f74129d0_c336c3e3",
+        "filename": "src/compiler/serializer-for-background-compilation.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-07-29T06:51:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e58f7d99_cb525a7d",
+      "revId": "2fc386b6de6ed5d8832be74f333f22cf260012b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
