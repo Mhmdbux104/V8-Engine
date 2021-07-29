@@ -216,6 +216,30 @@
       },
       "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8695bbc_2bde3196",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-07-29T08:52:13Z",
+      "side": 1,
+      "message": "I decided that perhaps we needed to see where we were going on this rather than just making small changes with no clear idea of the end result:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3049080\n\n(It\u0027s not quite done yet. Still have TypedArrays, Microtasks, Date, RegExp, Proxy, DataView and SharedArrayBuffer stuff in v8.h, but down to just over 1k lines.\n\nI\u0027ve made a little effort to fix up the includes used elsewhere in v8 but that\u0027s not finished yet either).\n\nI\u0027ll create a doc listing the new files with their contents and put it up for review. I\u0027m hoping to get that mostly done by today before I go on holiday.",
+      "parentUuid": "becdf613_411d04ef",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
