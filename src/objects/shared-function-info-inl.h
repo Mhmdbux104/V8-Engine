@@ -583,7 +583,7 @@ void SharedFunctionInfo::set_bytecode_array(BytecodeArray bytecode) {
   set_function_data(bytecode, kReleaseStore);
 }
 
-bool SharedFunctionInfo::ShouldFlushBytecode(
+bool SharedFunctionInfo::ShouldFlushCode(
     base::EnumSet<CodeFlushMode> code_flush_mode) {
   if (IsFlushingDisabled(code_flush_mode)) return false;
 
