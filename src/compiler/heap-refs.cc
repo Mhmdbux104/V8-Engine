@@ -2582,9 +2582,8 @@ OddballType MapRef::oddball_type() const {
 }
 
 FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
-  // These should all be available because we request the cell for each
-  // CreateClosure bytecode.
-  return MakeRef(broker(), object()->closure_feedback_cell(index));
+  return MakeRefAssumeMemoryFence(broker(),
+                                  object()->closure_feedback_cell(index));
 }
 
 base::Optional<ObjectRef> JSObjectRef::raw_properties_or_hash() const {
@@ -3823,11 +3822,7 @@ ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
 }
 
 void JSObjectRef::SerializeObjectCreateMap(NotConcurrentInliningTag tag) {
-  if (data_->should_access_heap()) {
-    return;
-  }
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
+  if (data_->should_access_heap()) return;
   data()->AsJSObject()->SerializeObjectCreateMap(broker(), tag);
 }
 

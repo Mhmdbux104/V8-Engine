@@ -3122,11 +3122,10 @@ void SerializerForBackgroundCompilation::ProcessNamedSuperPropertyAccess(
 void SerializerForBackgroundCompilation::ProcessNamedAccess(
     Hints* receiver, NamedAccessFeedback const& feedback,
     AccessMode access_mode, Hints* result_hints) {
-  for (Handle<Map> map : feedback.maps()) {
-    MapRef map_ref = MakeRef(broker(), map);
-    TRACE_BROKER(broker(), "Propagating feedback map "
-                               << map_ref << " to receiver hints.");
-    receiver->AddMap(map, zone(), broker_, false);
+  for (const MapRef& map : feedback.maps()) {
+    TRACE_BROKER(broker(),
+                 "Propagating feedback map " << map << " to receiver hints.");
+    receiver->AddMap(map.object(), zone(), broker_, false);
   }
 
   for (Handle<Map> map : receiver->maps()) {
@@ -3167,19 +3166,17 @@ void SerializerForBackgroundCompilation::ProcessNamedSuperAccess(
   MapsSet receiver_maps = receiver->maps();
   for (Handle<Map> receiver_map : receiver_maps) {
     MapRef receiver_map_ref = MakeRef(broker(), receiver_map);
-    for (Handle<Map> feedback_map : feedback.maps()) {
-      MapRef feedback_map_ref = MakeRef(broker(), feedback_map);
-      ProcessMapForNamedPropertyAccess(
-          receiver, receiver_map_ref, feedback_map_ref, feedback.name(),
-          access_mode, base::nullopt, result_hints);
+    for (const MapRef& feedback_map : feedback.maps()) {
+      ProcessMapForNamedPropertyAccess(receiver, receiver_map_ref, feedback_map,
+                                       feedback.name(), access_mode,
+                                       base::nullopt, result_hints);
     }
   }
   if (receiver_maps.IsEmpty()) {
-    for (Handle<Map> feedback_map : feedback.maps()) {
-      MapRef feedback_map_ref = MakeRef(broker(), feedback_map);
-      ProcessMapForNamedPropertyAccess(
-          receiver, base::nullopt, feedback_map_ref, feedback.name(),
-          access_mode, base::nullopt, result_hints);
+    for (const MapRef& feedback_map : feedback.maps()) {
+      ProcessMapForNamedPropertyAccess(receiver, base::nullopt, feedback_map,
+                                       feedback.name(), access_mode,
+                                       base::nullopt, result_hints);
     }
   }
 }
