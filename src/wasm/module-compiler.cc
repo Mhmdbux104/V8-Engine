@@ -3047,7 +3047,11 @@ void CompilationStateImpl::InitializeCompilationProgressAfterDeserialization(
     finished_events_.Add(CompilationEvent::kFinishedTopTierCompilation);
     compilation_progress_.assign(module->num_declared_functions,
                                  kProgressAfterDeserialization);
+    uint32_t num_imported_functions = module->num_imported_functions;
     for (auto func_index : missing_functions) {
+      if (FLAG_wasm_lazy_compilation) {
+        native_module_->UseLazyStub(num_imported_functions + func_index);
+      }
       compilation_progress_[func_index] = SetupCompilationProgressForFunction(
           lazy_module, module, enabled_features, func_index);
     }
