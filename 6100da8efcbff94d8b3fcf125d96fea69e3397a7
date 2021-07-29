@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09c4caf_65262041",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T07:26:54Z",
+      "side": 1,
+      "message": "Adding tests is more like a secondary change. The primary change is supporting these types.",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bd95f7ae_448df457",
@@ -14,6 +31,80 @@
       "writtenOn": "2021-07-29T07:05:02Z",
       "side": 1,
       "message": "Hi Georg, could you PTAL? I\u0027m adding back the 64-bit elements support for typed arrays in the fast API, along with hiding the unaligned memory access. UBSan is happy (I ran it on the CL).",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99f0b8e_5e4d8dd9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T07:26:54Z",
+      "side": 1,
+      "message": "size_t",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 16
+      },
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50720d4_0285b0eb",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T07:26:54Z",
+      "side": 1,
+      "message": "We want to do this only when necessary. Please provide a direct implementation for the smaller types and then a special one for the 8-byte types.",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040f8f65_aaec6f28",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T07:26:54Z",
+      "side": 1,
+      "message": "Please add a comment that this isn\u0027t guaranteed to be aligned for 8-byte types and therefore we can\u0027t provide direct access.\n\nDid you check if the new interface is flexible enough for the fast callback use cases?",
+      "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2158fb49_c3c73abc",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T07:26:54Z",
+      "side": 1,
+      "message": "Please move this comment to the method.",
       "revId": "6100da8efcbff94d8b3fcf125d96fea69e3397a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
