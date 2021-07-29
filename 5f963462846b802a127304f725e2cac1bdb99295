@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6e569f18_b865d20e",
+        "filename": ".ycm_extra_conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T09:46:35Z",
+      "side": 1,
+      "message": "Ack, I guess there are not too many users anyway. Landing with only python3 support then.",
+      "parentUuid": "d8b3a914_3c779869",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e35d2464_3dd68b85",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
