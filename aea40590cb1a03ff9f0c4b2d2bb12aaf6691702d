@@ -22,6 +22,30 @@
       },
       "revId": "aea40590cb1a03ff9f0c4b2d2bb12aaf6691702d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb26fdc_b6e55e74",
+        "filename": "test/inspector/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2021-07-29T06:16:05Z",
+      "side": 1,
+      "message": "Done. mjsunit/BUILD.gn also uses \"./\".",
+      "parentUuid": "ef809532_9b389776",
+      "range": {
+        "startLine": 47,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 29
+      },
+      "revId": "aea40590cb1a03ff9f0c4b2d2bb12aaf6691702d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
