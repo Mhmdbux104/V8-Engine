@@ -421,6 +421,8 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     GetCode(isolate, desc, kNoSafepointTable, kNoHandlerTable);
   }
 
+  void FixOnHeapReferences() override;
+
   void FinalizeJumpOptimizationInfo();
 
   // Unused on this architecture.

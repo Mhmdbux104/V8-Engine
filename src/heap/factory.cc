@@ -297,6 +297,14 @@ void Factory::CodeBuilder::FinalizeOnHeapCode(Handle<Code> code,
 
   code->CopyRelocInfoToByteArray(reloc_info, code_desc_);
 
+  if (code_desc_.origin->OnHeapGCCount() != heap->gc_count()) {
+    // If a GC happens between Code object allocation and now, we might have
+    // invalid embedded object references. We need to fix them back to handles,
+    // then unbox and relocate them.
+    code_desc_.origin->FixOnHeapReferences();
+    code->RelocateFromDesc(reloc_info, heap, code_desc_);
+  }
+
 #ifdef VERIFY_HEAP
   code->VerifyRelocInfo(isolate_, reloc_info);
 #endif
