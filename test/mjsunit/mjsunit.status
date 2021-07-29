@@ -208,6 +208,9 @@
   # dispatcher *without* aborting existing jobs.
   'interrupt-budget-override': [PASS,FAIL],
   'never-optimize': [PASS,FAIL],
+
+  # TODO(turboprop): Support concurrent minimorphic property access.
+  'compiler/test-dynamic-map-check*': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
