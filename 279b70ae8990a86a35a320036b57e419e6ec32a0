@@ -125,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a529fb2_25e83de8",
+        "filename": "include/v8-handles.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-29T07:53:00Z",
+      "side": 1,
+      "message": "I\u0027m also fine with copy-pasting these forward declares (or we have an v8-internal-forward.h with a few common ones)",
+      "parentUuid": "39b63a86_78e47ef7",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 6
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed917b6a_428823ce",
         "filename": "include/v8.h",
         "patchSetId": 2
@@ -160,6 +184,30 @@
       "side": 1,
       "message": "That makes sense.\n\nI\u0027ve already started on v8-persistent.h, which has a lot of the ones you mentioned, but could be called v8-persistent-handles.h.",
       "parentUuid": "ed917b6a_428823ce",
+      "range": {
+        "startLine": 30,
+        "startChar": 13,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "279b70ae8990a86a35a320036b57e419e6ec32a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becdf613_411d04ef",
+        "filename": "include/v8.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-29T07:53:00Z",
+      "side": 1,
+      "message": "+1 having distinctly named files in the API",
+      "parentUuid": "da71741f_24c95adb",
       "range": {
         "startLine": 30,
         "startChar": 13,
