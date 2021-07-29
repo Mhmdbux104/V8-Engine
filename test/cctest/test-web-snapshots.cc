@@ -509,6 +509,7 @@ TEST(SFIDeduplicationAfterBytecodeFlushing) {
 
 TEST(SFIDeduplicationAfterBytecodeFlushingClasses) {
   FLAG_stress_flush_bytecode = true;
+  FLAG_flush_bytecode = true;
   CcTest::InitializeVM();
   v8::Isolate* isolate = CcTest::isolate();
 
