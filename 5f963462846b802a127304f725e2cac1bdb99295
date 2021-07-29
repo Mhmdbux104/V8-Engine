@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b310cd6_e4283e45",
+        "filename": ".ycm_extra_conf.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T09:24:41Z",
+      "side": 1,
+      "message": "I think we actually do not need to support python2 any more, since youcompleteme dropped python2 support more than a year ago (https://github.com/ycm-core/YouCompleteMe/commit/154cfb2f0745b8323813a7137911cdd702349b5f). I did not update my YCM installation for a long time, so I only hit this issue now.\n\nIn order to test python2 support, I would have to downgrade my YCM installation again and recompile the YCM server with python2 support. Do you think that\u0027s necessary, or can we just assume python3 support for YCM (which should be the only user of this file)?",
+      "parentUuid": "f6f24cbb_fbe3d816",
+      "range": {
+        "startLine": 136,
+        "startChar": 23,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "5f963462846b802a127304f725e2cac1bdb99295",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "e35d2464_3dd68b85",
