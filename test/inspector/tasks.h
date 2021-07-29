@@ -7,6 +7,7 @@
 
 #include <vector>
 
+#include "include/v8-function.h"
 #include "include/v8-inspector.h"
 #include "include/v8.h"
 #include "src/base/platform/semaphore.h"

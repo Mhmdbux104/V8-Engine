@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 
+#include "include/v8-local-handles.h"
 #include "include/v8.h"
 #include "src/common/globals.h"
 
