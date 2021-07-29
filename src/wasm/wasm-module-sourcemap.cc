@@ -6,7 +6,11 @@
 
 #include <algorithm>
 
-#include "include/v8.h"
+#include "include/v8-context.h"
+#include "include/v8-json.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-object.h"
+#include "include/v8-primitives.h"
 #include "src/api/api.h"
 #include "src/base/vlq-base64.h"
 

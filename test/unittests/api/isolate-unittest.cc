@@ -6,7 +6,6 @@
 
 #include "include/libplatform/libplatform.h"
 #include "include/v8-platform.h"
-#include "include/v8.h"
 #include "src/base/macros.h"
 #include "src/base/platform/semaphore.h"
 #include "src/execution/execution.h"
