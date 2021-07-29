@@ -22,6 +22,30 @@
       },
       "revId": "495ff48fa91d90100bc9418e18bdfec09ba6ac93",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7b5f14_7c554453",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T12:57:56Z",
+      "side": 1,
+      "message": "I am already looking forward to all the bugs that bisect to this CL :/",
+      "parentUuid": "19051031_f89c6d61",
+      "range": {
+        "startLine": 1400,
+        "startChar": 2,
+        "endLine": 1401,
+        "endChar": 31
+      },
+      "revId": "495ff48fa91d90100bc9418e18bdfec09ba6ac93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
