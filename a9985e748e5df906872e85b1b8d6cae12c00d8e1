@@ -16,6 +16,24 @@
       "message": "nit: The spacing is a bit odd now. Instead of keeping it aligned with the line below, I think we should just remove the spaces before the colon.",
       "revId": "a9985e748e5df906872e85b1b8d6cae12c00d8e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f9923d_b15ba6af",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T11:31:03Z",
+      "side": 1,
+      "message": "I went ahead and just fixed it via Gerrit, so we don\u0027t need a follow-up fix.",
+      "parentUuid": "b9e6b172_b04f310c",
+      "revId": "a9985e748e5df906872e85b1b8d6cae12c00d8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
