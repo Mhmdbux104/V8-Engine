@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f61624d_7a8a954b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-07-29T13:38:34Z",
+      "side": 1,
+      "message": "Okay, but there must be some way of aborting the program. I think you should first make a conscious decision on which behavior you want.\nDo you want to verify the index in release builds? In the old version we provided the raw pointer, so there was no verification at all. If you want to verify it, should failure abort the program or return a default value? In the latter case, be aware that embedders may eventually depend on that default value so it might be impossible to ever change that or go back to an unchecked version.",
+      "parentUuid": "81a7da5a_5a2c3a0c",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76717ac5_2cd58ab1",
         "filename": "src/api/api.cc",
         "patchSetId": 3
