@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9883db39_fc2a237e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-29T17:22:18Z",
+      "side": 1,
+      "message": "PTAL PS1 is the original CL, PS2 adds the fixes.",
+      "revId": "fd83e1cf193e39ad4243d846c3379042024d58af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
