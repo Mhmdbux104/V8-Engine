@@ -211,6 +211,17 @@
   # dispatcher *without* aborting existing jobs.
   'interrupt-budget-override': [PASS,FAIL],
   'never-optimize': [PASS,FAIL],
+
+  # TODO(turboprop): Support concurrent minimorphic property access.
+  'compiler/test-dynamic-map-check*': [SKIP],
+
+  # TODO(jgruber,v8:7790): Investigate these and unskip again.
+  'elements-transition-hoisting': [SKIP],
+  'elements-kind': [SKIP],
+  'compiler/call-with-arraylike-or-spread-4': [SKIP],
+  'regress/regress-1220974': [SKIP],
+  'regress/regress-7254': [SKIP],
+  'regress/regress-7510': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
