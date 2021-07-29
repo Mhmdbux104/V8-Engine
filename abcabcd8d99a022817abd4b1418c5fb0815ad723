@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a80b4d4_7d43177d",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-29T12:55:15Z",
+      "side": 1,
+      "message": "I get the same error, I think the pointer is somehow expected to be aligned to the machine word.",
+      "parentUuid": "8b2f1ee8_478dc7af",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0afc59f_77a9738b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 4
