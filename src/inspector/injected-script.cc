@@ -34,6 +34,8 @@
 #include <unordered_set>
 
 #include "../../third_party/inspector_protocol/crdtp/json.h"
+#include "include/v8-containers.h"
+#include "include/v8-function.h"
 #include "include/v8-inspector.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/custom-preview.h"

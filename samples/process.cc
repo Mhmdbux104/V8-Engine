@@ -25,10 +25,9 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 // OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-#include <include/v8.h>
-
 #include <include/libplatform/libplatform.h>
-
+#include <include/v8-function.h>
+#include <include/v8.h>
 #include <stdlib.h>
 #include <string.h>
 

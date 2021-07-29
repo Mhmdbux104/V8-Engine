@@ -5,6 +5,7 @@
 #include <unordered_map>
 #include <vector>
 
+#include "include/v8-function.h"
 #include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/heap/embedder-tracing.h"
