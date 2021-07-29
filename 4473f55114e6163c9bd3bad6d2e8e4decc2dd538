@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d982d21e_42ad57b7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3683,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-07-29T08:02:12Z",
+      "side": 1,
+      "message": "We do so much magic already with instance types that it seems worth it to drop a branch here. Just making sure we have the proper STATIC_ASSERTs in place.",
+      "parentUuid": "6303ac9e_267c63d0",
+      "range": {
+        "startLine": 3680,
+        "startChar": 8,
+        "endLine": 3683,
+        "endChar": 68
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1ab359a_fb56c8e4",
         "filename": "src/heap/factory.cc",
         "patchSetId": 9
