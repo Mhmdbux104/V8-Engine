@@ -15,7 +15,6 @@
 #include "src/compiler/heap-refs.h"
 #include "src/compiler/processed-feedback.h"
 #include "src/compiler/refs-map.h"
-#include "src/compiler/serializer-hints.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
 #include "src/handles/persistent-handles.h"
@@ -132,10 +131,9 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   bool is_turboprop() const { return code_kind_ == CodeKind::TURBOPROP; }
 
   NexusConfig feedback_nexus_config() const {
-    // TODO(mvstanton): when the broker gathers feedback on the background
-    // thread, this should return a local NexusConfig object which points
-    // to the associated LocalHeap.
-    return NexusConfig::FromMainThread(isolate());
+    return IsMainThread() ? NexusConfig::FromMainThread(isolate())
+                          : NexusConfig::FromBackgroundThread(
+                                isolate(), local_isolate()->heap());
   }
 
   enum BrokerMode { kDisabled, kSerializing, kSerialized, kRetired };
@@ -183,12 +181,11 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   bool HasFeedback(FeedbackSource const& source) const;
   void SetFeedback(FeedbackSource const& source,
                    ProcessedFeedback const* feedback);
-  ProcessedFeedback const& GetFeedback(FeedbackSource const& source) const;
   FeedbackSlotKind GetFeedbackSlotKind(FeedbackSource const& source) const;
 
   // TODO(neis): Move these into serializer when we're always in the background.
   ElementAccessFeedback const& ProcessFeedbackMapsForElementAccess(
-      MapHandles const& maps, KeyedAccessMode const& keyed_mode,
+      ZoneVector<MapRef>& maps, KeyedAccessMode const& keyed_mode,
       FeedbackSlotKind slot_kind);
 
   // Binary, comparison and for-in hints can be fully expressed via
@@ -271,15 +268,6 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   void ClearReconstructibleData();
 
   StringRef GetTypedArrayStringTag(ElementsKind kind);
-
-  bool ShouldBeSerializedForCompilation(const SharedFunctionInfoRef& shared,
-                                        const FeedbackVectorRef& feedback,
-                                        const HintsVector& arguments) const;
-  void SetSerializedForCompilation(const SharedFunctionInfoRef& shared,
-                                   const FeedbackVectorRef& feedback,
-                                   const HintsVector& arguments);
-  bool IsSerializedForCompilation(const SharedFunctionInfoRef& shared,
-                                  const FeedbackVectorRef& feedback) const;
 
   bool IsMainThread() const {
     return local_isolate() == nullptr || local_isolate()->is_main_thread();
@@ -420,6 +408,7 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
   friend class ObjectData;
   friend class PropertyCellData;
 
+  ProcessedFeedback const& GetFeedback(FeedbackSource const& source) const;
   bool CanUseFeedback(const FeedbackNexus& nexus) const;
   const ProcessedFeedback& NewInsufficientFeedback(FeedbackSlotKind kind) const;
 
@@ -506,22 +495,6 @@ class V8_EXPORT_PRIVATE JSHeapBroker {
       minimorphic_property_access_infos_;
 
   ZoneVector<ObjectData*> typed_array_string_tags_;
-
-  struct SerializedFunction {
-    SharedFunctionInfoRef shared;
-    FeedbackVectorRef feedback;
-
-    bool operator<(const SerializedFunction& other) const {
-      if (shared.object().address() < other.shared.object().address()) {
-        return true;
-      }
-      if (shared.object().address() == other.shared.object().address()) {
-        return feedback.object().address() < other.feedback.object().address();
-      }
-      return false;
-    }
-  };
-  ZoneMultimap<SerializedFunction, HintsVector> serialized_functions_;
 
   CompilationDependencies* dependencies_ = nullptr;
 
