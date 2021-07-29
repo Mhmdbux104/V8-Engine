@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6400cd89_af0c8ae7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-29T09:27:14Z",
+      "side": 1,
+      "message": "nit: resets",
+      "range": {
+        "startLine": 12,
+        "startChar": 28,
+        "endLine": 12,
+        "endChar": 33
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "45bf3bab_af7522f6",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-07-27T17:27:33Z",
       "side": 1,
       "message": "ptal.\nThis was a flake on the bot for a long time.\nRecent changes to GC timing made it fail more consistently so I was finally able to reproduce and diagnose it.",
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7535b70f_572e5805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-29T09:27:14Z",
+      "side": 1,
+      "message": "lgtm, thanks",
       "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +76,53 @@
         "startChar": 2,
         "endLine": 527,
         "endChar": 32
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8cf90fe_2cd83100",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-29T09:27:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b11fcea4_46850815",
+      "range": {
+        "startLine": 527,
+        "startChar": 2,
+        "endLine": 527,
+        "endChar": 32
+      },
+      "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7f0256_622adb16",
+        "filename": "test/unittests/heap/unified-heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-07-29T09:27:14Z",
+      "side": 1,
+      "message": "nit: maybe wrap this in #if DEBUG. Otherwise, a smarter version of the compiler can start warning about unused class.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 15
       },
       "revId": "fa6a89bfd0528c601e9da28baf3b66ed7920a850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
