@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cae38d_b97ecfcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-29T10:52:08Z",
+      "side": 1,
+      "message": "Jakob, PTAL. This needed minor adjustments, because memory64 is not supported on the 9.2 branch (hence we do not have the \"i64_offset\" parameter), and https://crrev.com/c/2917612 was not merged back to 9.2.",
+      "revId": "ecb66c2e199ff12134ffab2d3403d539e18e805d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
