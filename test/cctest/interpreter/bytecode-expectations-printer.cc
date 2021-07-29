@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "include/libplatform/libplatform.h"
+#include "include/v8-function.h"
 #include "include/v8.h"
 #include "src/api/api-inl.h"
 #include "src/base/logging.h"

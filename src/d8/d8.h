@@ -24,6 +24,7 @@
 
 namespace v8 {
 
+class CompiledWasmModule;
 class D8Console;
 
 enum class ModuleType { kJavaScript, kJSON, kInvalid };
