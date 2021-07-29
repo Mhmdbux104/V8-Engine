@@ -16,6 +16,52 @@
       "message": "Thanks, Georg! PTAL again.\n\n@Leszek PTAL at include/ and d8/, thanks!",
       "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "010c3631_e7c9b19b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T11:24:01Z",
+      "side": 1,
+      "message": "seems like it\u0027s guaranteed to be aligned to 4-bytes? Is this something we could hint to the compiler with an alignment keyword? Is it valid in C++ to have a non-aligned T pointer? Could it be that this has to be void*?",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0afc59f_77a9738b",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T11:24:01Z",
+      "side": 1,
+      "message": "did you see a codegen difference from adding these specializations? I\u0027d have hoped that the memcpy gets optimised away.",
+      "range": {
+        "startLine": 322,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 1
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
