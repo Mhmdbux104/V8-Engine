@@ -4019,6 +4019,8 @@ UNINITIALIZED_TEST(DetailedSourcePositionAPI) {
 }
 
 UNINITIALIZED_TEST(DetailedSourcePositionAPI_Inlining) {
+  // TODO(jgruber): Investigate and reenable concurrent-inlining.
+  i::FLAG_concurrent_inlining = false;
   i::FLAG_detailed_line_info = false;
   i::FLAG_turbo_inlining = true;
   i::FLAG_stress_inline = true;
