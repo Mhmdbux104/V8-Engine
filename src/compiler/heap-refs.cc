@@ -2229,11 +2229,11 @@ void JSHeapBroker::InitializeAndStartSerializing() {
 
   CollectArrayAndObjectPrototypes();
 
-  Factory* const f = isolate()->factory();
   SetTargetNativeContextRef(target_native_context().object());
   if (!is_concurrent_inlining()) {
     target_native_context().Serialize(NotConcurrentInliningTag{this});
 
+    Factory* const f = isolate()->factory();
     ObjectData* data;
     data = GetOrCreateData(f->array_buffer_detaching_protector());
     if (!data->should_access_heap()) {
@@ -2271,12 +2271,11 @@ void JSHeapBroker::InitializeAndStartSerializing() {
     if (!data->should_access_heap()) {
       data->AsPropertyCell()->Cache(this);
     }
+    GetOrCreateData(f->many_closures_cell());
+    GetOrCreateData(CodeFactory::CEntry(isolate(), 1, SaveFPRegsMode::kIgnore,
+                                        ArgvMode::kStack, true));
+    TRACE(this, "Finished serializing standard objects");
   }
-  GetOrCreateData(f->many_closures_cell());
-  GetOrCreateData(CodeFactory::CEntry(isolate(), 1, SaveFPRegsMode::kIgnore,
-                                      ArgvMode::kStack, true));
-
-  TRACE(this, "Finished serializing standard objects");
 }
 
 namespace {
@@ -2582,9 +2581,8 @@ OddballType MapRef::oddball_type() const {
 }
 
 FeedbackCellRef FeedbackVectorRef::GetClosureFeedbackCell(int index) const {
-  // These should all be available because we request the cell for each
-  // CreateClosure bytecode.
-  return MakeRef(broker(), object()->closure_feedback_cell(index));
+  return MakeRefAssumeMemoryFence(broker(),
+                                  object()->closure_feedback_cell(index));
 }
 
 base::Optional<ObjectRef> JSObjectRef::raw_properties_or_hash() const {
@@ -3823,11 +3821,7 @@ ScopeInfoRef SharedFunctionInfoRef::scope_info() const {
 }
 
 void JSObjectRef::SerializeObjectCreateMap(NotConcurrentInliningTag tag) {
-  if (data_->should_access_heap()) {
-    return;
-  }
-  CHECK_IMPLIES(!FLAG_turbo_concurrent_get_property_access_info,
-                broker()->mode() == JSHeapBroker::kSerializing);
+  if (data_->should_access_heap()) return;
   data()->AsJSObject()->SerializeObjectCreateMap(broker(), tag);
 }
 

@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --opt
+// TODO(jgruber): Investigate and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 function foo(a) {
   a[0];

@@ -27,6 +27,8 @@
 
 // Flags: --allow-natives-syntax --expose-gc --nostress-opt
 // Flags: --deopt-every-n-times=0
+// TODO(jgruber): Investigate and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 var elements_kind = {
   fast_smi_only             :  'fast smi only elements',

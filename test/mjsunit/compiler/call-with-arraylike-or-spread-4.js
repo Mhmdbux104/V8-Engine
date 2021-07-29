@@ -12,6 +12,8 @@
 // The test relies on optimizing/deoptimizing at predictable moments, so
 // this is not suitable for deoptimization fuzzing.
 // Flags: --deopt-every-n-times=0 --interrupt-budget=1024
+// TODO(jgruber): Investigate and reenable concurrent-inlining.
+// Flags: --no-concurrent-inlining
 
 // Tests for optimization of CallWithSpread and CallWithArrayLike.
 
