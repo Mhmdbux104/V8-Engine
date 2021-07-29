@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f7147b_f778c33b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-29T11:17:15Z",
+      "side": 1,
+      "message": "The rationale was that this may be used for things other than exceptions in the future, e.g. this was discussed for stack switching events.",
+      "parentUuid": "c49152f1_71b77c14",
+      "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5032d3c2_787d5de1",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-07-28T12:17:41Z",
       "side": 1,
       "message": "We might want to rename this to \"GetWasmExceptionTagId\", because it gives you the tag id of an exception, right?",
+      "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5d17b8_2be1881e",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-29T11:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5032d3c2_787d5de1",
       "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfa84752_7966b904",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-29T11:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "017817ab_5910f962",
+      "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa448f8d_198f8219",
@@ -99,6 +153,24 @@
       "writtenOn": "2021-07-28T12:17:41Z",
       "side": 1,
       "message": "Please move this down to keep the list sorted.",
+      "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5376c4_1b5de497",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-07-29T11:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa448f8d_198f8219",
       "revId": "54c1fa7ea4da21484d8c3245242b22351b791671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
