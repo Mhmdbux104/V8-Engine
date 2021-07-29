@@ -303,8 +303,12 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
           descriptors.PatchValue(map->instance_descriptors(isolate));
         }
       } else {
+        // Keys in excluded_properties list are names. Convert next_key to a
+        // name first to cast SameValue operation.
+        Handle<Name> next_key_name;
         if (excluded_properties != nullptr &&
-            HasExcludedProperty(excluded_properties, next_key)) {
+            Object::ToName(isolate, next_key).ToHandle(&next_key_name) &&
+            HasExcludedProperty(excluded_properties, next_key_name)) {
           continue;
         }
 
@@ -381,6 +385,15 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
   // 4. Repeat for each element nextKey of keys in List order,
   for (int i = 0; i < keys->length(); ++i) {
     Handle<Object> next_key(keys->get(i), isolate);
+    // Keys in excluded_properties list are names. Convert next_key to a
+    // name first to cast SameValue operation.
+    Handle<Name> next_key_name;
+    if (excluded_properties != nullptr &&
+        Object::ToName(isolate, next_key).ToHandle(&next_key_name) &&
+        HasExcludedProperty(excluded_properties, next_key_name)) {
+      continue;
+    }
+
     // 4a i. Let desc be ? from.[[GetOwnProperty]](nextKey).
     PropertyDescriptor desc;
     Maybe<bool> found =
@@ -404,11 +417,6 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
                                        Just(ShouldThrow::kThrowOnError)),
             Nothing<bool>());
       } else {
-        if (excluded_properties != nullptr &&
-            HasExcludedProperty(excluded_properties, next_key)) {
-          continue;
-        }
-
         // 4a ii 2. Perform ! CreateDataProperty(target, nextKey, propValue).
         PropertyKey key(isolate, next_key);
         LookupIterator it(isolate, target, key, LookupIterator::OWN);
