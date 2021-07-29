@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b2f1ee8_478dc7af",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T12:42:47Z",
+      "side": 1,
+      "message": "you could make it a char* if you want the alignas keyword, I believe reinterpret_cast-ing to/from char* is still allowed: https://en.cppreference.com/w/cpp/language/reinterpret_cast#:~:text\u003daliasedtype%20is%20std%3A%3Abyte%20(since%20c%2B%2B17)%2C%20char%2C%20or%20unsigned%20char",
+      "parentUuid": "ec0d7de6_eca7a782",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 11
+      },
+      "revId": "abcabcd8d99a022817abd4b1418c5fb0815ad723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c0afc59f_77a9738b",
         "filename": "include/v8-fast-api-calls.h",
         "patchSetId": 4

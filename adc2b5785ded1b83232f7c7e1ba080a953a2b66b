@@ -16,6 +16,23 @@
       "message": "Thanks, Leszek! PTAL again.",
       "revId": "adc2b5785ded1b83232f7c7e1ba080a953a2b66b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e598f0_4dd4f765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-29T12:42:47Z",
+      "side": 1,
+      "message": "lgtm with optional suggestion to use char*",
+      "revId": "adc2b5785ded1b83232f7c7e1ba080a953a2b66b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
