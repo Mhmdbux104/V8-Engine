@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19051031_f89c6d61",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-29T12:56:16Z",
+      "side": 1,
+      "message": "I like having \"what to do if this fails\" instructions on DCHECKs! 👍",
+      "range": {
+        "startLine": 1400,
+        "startChar": 2,
+        "endLine": 1401,
+        "endChar": 31
+      },
+      "revId": "495ff48fa91d90100bc9418e18bdfec09ba6ac93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
