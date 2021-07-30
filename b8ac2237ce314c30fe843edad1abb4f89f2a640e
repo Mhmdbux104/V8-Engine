@@ -22,6 +22,30 @@
       },
       "revId": "b8ac2237ce314c30fe843edad1abb4f89f2a640e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a358d73_7a5c852f",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-30T09:28:59Z",
+      "side": 1,
+      "message": "These are different flags and I believe it natural to be handled differently.\n\nDefinitions of them are followings:\ngoma_cache_silo is bool:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/chromium/properties.proto;l\u003d16?q\u003dgoma_cache_silo\u0026sq\u003d\u0026ss\u003dchromium\nThis is a flag consumed by chromium recipe module.\n\nrewrapper_env is string to string map:\nhttps://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/reclient/properties.proto?q\u003drewrapper_env\u0026ss\u003dchromium\nThis is environment variables pass-through to rewrapper.\n\nThen, I think this is just different mechanisms is used for different things.\nWhat do you think?",
+      "parentUuid": "9da3e241_8375bda3",
+      "range": {
+        "startLine": 188,
+        "startChar": 35,
+        "endLine": 188,
+        "endChar": 39
+      },
+      "revId": "b8ac2237ce314c30fe843edad1abb4f89f2a640e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
