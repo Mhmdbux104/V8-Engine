@@ -1851,6 +1851,7 @@ void InstructionSelector::EmitPrepareArguments(
 
   // Prepare for C function call.
   if (call_descriptor->IsCFunctionCall()) {
+    // round num argumetns to 2?
     Emit(kArchPrepareCallCFunction | MiscField::encode(static_cast<int>(
                                          call_descriptor->ParameterCount())),
          0, nullptr, 0, nullptr);
@@ -1868,6 +1869,18 @@ void InstructionSelector::EmitPrepareArguments(
     }
   } else {
     // Push any stack arguments.
+
+    /* if (call_descriptor->IsWasmFunctionCall() || */
+    /*     call_descriptor->IsWasmImportWrapper()) { */
+
+    // Make sure we push an even number of slots to keep frame aligned.
+    const int param_slots = static_cast<int>(arguments->size());
+    if (param_slots % 2 != 0) {
+      Emit(kX64Push, g.NoOutput(), g.UseImmediate(kSystemPointerSize),
+           g.UseImmediate(0));
+    }
+    /* } */
+
     int effect_level = GetEffectLevel(node);
     int stack_decrement = 0;
     for (PushParameter input : base::Reversed(*arguments)) {

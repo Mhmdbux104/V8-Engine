@@ -256,6 +256,25 @@ inline void PushSingle(MacroAssembler* masm, interpreter::Register source) {
   return PushSingle(masm, BaselineAssembler::RegisterFrameOperand(source));
 }
 
+template <typename... Args>
+struct CountPushHelper;
+template <>
+struct CountPushHelper<> {
+  static int Count() { return 0; }
+};
+template <typename Arg, typename... Args>
+struct CountPushHelper<Arg, Args...> {
+  static int Count(Arg arg, Args... args) {
+    return 1 + CountPushHelper<Args...>::Count(args...);
+  }
+};
+template <typename... Args>
+struct CountPushHelper<interpreter::RegisterList, Args...> {
+  static int Count(interpreter::RegisterList list, Args... args) {
+    return list.register_count() + CountPushHelper<Args...>::Count(args...);
+  }
+};
+
 template <typename Arg>
 struct PushHelper {
   static int Push(BaselineAssembler* basm, Arg arg) {
@@ -266,6 +285,17 @@ struct PushHelper {
     return Push(basm, arg);
   }
 };
+
+template <typename... Args>
+struct PushAllHelper;
+template <typename... Args>
+inline int PushAll(BaselineAssembler* basm, Args... args) {
+  return PushAllHelper<Args...>::Push(basm, args...);
+}
+template <typename... Args>
+inline int PushAllReverse(BaselineAssembler* basm, Args... args) {
+  return PushAllHelper<Args...>::PushReverse(basm, args...);
+}
 
 template <>
 struct PushHelper<interpreter::RegisterList> {
@@ -292,15 +322,88 @@ struct PushAllHelper<> {
   static int Push(BaselineAssembler* masm) { return 0; }
   static int PushReverse(BaselineAssembler* masm) { return 0; }
 };
-template <typename Arg, typename... Args>
-struct PushAllHelper<Arg, Args...> {
-  static int Push(BaselineAssembler* masm, Arg arg, Args... args) {
-    int nargs = PushHelper<Arg>::Push(masm, arg);
+template <typename Arg>
+struct PushAllHelper<Arg> {
+  static int Push(BaselineAssembler* basm, Arg) { FATAL("Unaligned push"); }
+  static int PushReverse(BaselineAssembler* basm, Arg arg) {
+    // Push the padding register to round up the amount of values pushed.
+    return PushAllHelper<Arg, int>::PushReverse(basm, arg, 0);
+  }
+};
+template <typename Arg1, typename Arg2, typename... Args>
+struct PushAllHelper<Arg1, Arg2, Args...> {
+  static int Push(BaselineAssembler* masm, Arg1 arg1, Arg2 arg2, Args... args) {
+    int nargs = PushHelper<Arg1>::Push(masm, arg1);
+    nargs += PushHelper<Arg2>::Push(masm, arg2);
     return nargs + PushAllHelper<Args...>::Push(masm, args...);
   }
-  static int PushReverse(BaselineAssembler* masm, Arg arg, Args... args) {
+  static int PushReverse(BaselineAssembler* masm, Arg1 arg1, Arg2 arg2, Args... args) {
     int nargs = PushAllHelper<Args...>::PushReverse(masm, args...);
-    return nargs + PushHelper<Arg>::PushReverse(masm, arg);
+    nargs += PushHelper<Arg2>::PushReverse(masm, arg2);
+    nargs += PushHelper<Arg1>::PushReverse(masm, arg1);
+    return nargs;
+  }
+};
+template <typename Arg>
+struct PushAllHelper<Arg, interpreter::RegisterList> {
+  static int Push(BaselineAssembler* basm, Arg arg,
+                   interpreter::RegisterList list) {
+    DCHECK_EQ(list.register_count() % 2, 1);
+    return PushAll(basm, arg, list[0], list.PopLeft());
+  }
+  static int PushReverse(BaselineAssembler* basm, Arg arg,
+                          interpreter::RegisterList list) {
+    if (list.register_count() == 0) {
+      return PushAllReverse(basm, arg);
+    } else {
+      return PushAllReverse(basm, arg, list[0], list.PopLeft());
+    }
+  }
+};
+template <>
+struct PushAllHelper<interpreter::RegisterList> {
+  static int Push(BaselineAssembler* basm, interpreter::RegisterList list) {
+    DCHECK_EQ(list.register_count() % 2, 0);
+    for (int reg_index = 0; reg_index < list.register_count(); reg_index += 2) {
+      PushAll(basm, list[reg_index], list[reg_index + 1]);
+    }
+    return list.register_count();
+  }
+  static int PushReverse(BaselineAssembler* basm,
+                          interpreter::RegisterList list) {
+    int reg_index = list.register_count() - 1;
+    if (reg_index % 2 == 0) {
+      // Push the padding register to round up the amount of values pushed.
+      PushAllReverse(basm, list[reg_index], 0);
+      reg_index--;
+    }
+    for (; reg_index >= 1; reg_index -= 2) {
+      PushAllReverse(basm, list[reg_index - 1], list[reg_index]);
+    }
+    return list.register_count();
+  }
+};
+
+template <typename... T>
+struct PopAllHelper;
+template <>
+struct PopAllHelper<> {
+  static void Pop(BaselineAssembler* basm) {}
+};
+template <>
+struct PopAllHelper<Register> {
+  static void Pop(BaselineAssembler* basm, Register reg) {
+    basm->masm()->Pop(reg);
+    basm->masm()->Pop(kScratchRegister);
+  }
+};
+template <typename... T>
+struct PopAllHelper<Register, Register, T...> {
+  static void Pop(BaselineAssembler* basm, Register reg1, Register reg2,
+                  T... tail) {
+    basm->masm()->Pop(reg1);
+    basm->masm()->Pop(reg2);
+    PopAllHelper<T...>::Pop(basm, tail...);
   }
 };
 
@@ -308,7 +411,13 @@ struct PushAllHelper<Arg, Args...> {
 
 template <typename... T>
 int BaselineAssembler::Push(T... vals) {
-  return detail::PushAllHelper<T...>::Push(this, vals...);
+  int push_count = detail::CountPushHelper<T...>::Count(vals...);
+  if (push_count % 2 == 0) {
+    detail::PushAllHelper<T...>::Push(this, vals...);
+  } else {
+    detail::PushAllHelper<int, T...>::Push(this, 0, vals...);
+  }
+  return push_count;
 }
 
 template <typename... T>
@@ -318,7 +427,7 @@ void BaselineAssembler::PushReverse(T... vals) {
 
 template <typename... T>
 void BaselineAssembler::Pop(T... registers) {
-  ITERATE_PACK(__ Pop(registers));
+  detail::PopAllHelper<T...>::Pop(this, registers...);
 }
 
 void BaselineAssembler::LoadTaggedPointerField(Register output, Register source,
@@ -472,6 +581,10 @@ void BaselineAssembler::EmitReturn(MacroAssembler* masm) {
   __ masm()->PopReturnAddressTo(return_pc);
   __ masm()->leaq(rsp, MemOperand(rsp, params_size, times_system_pointer_size,
                                   kSystemPointerSize));
+  // Drop padding too.
+  __ masm()->addq(rsp, Immediate(kSystemPointerSize));
+  __ masm()->andq(rsp, Immediate(-16));
+
   __ masm()->PushReturnAddressFrom(return_pc);
   __ masm()->Ret();
 }
