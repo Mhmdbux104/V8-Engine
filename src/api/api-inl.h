@@ -306,6 +306,15 @@ inline bool V8_EXPORT TryCopyAndConvertArrayToCppBuffer(Local<Array> src,
   return CopyAndConvertArrayToCppBuffer<type_info, T>(src, dst, max_length);
 }
 
+template <typename T>
+EXPORT_TEMPLATE_DEFINE(V8_EXPORT)
+T FastApiTypedArray<T>::get(size_t index) const {
+  DCHECK_LT(index, length_);
+  T tmp;
+  memcpy(&tmp, reinterpret_cast<T*>(data_) + index, sizeof(T));
+  return tmp;
+}
+
 namespace internal {
 
 Handle<Context> HandleScopeImplementer::LastEnteredContext() {
