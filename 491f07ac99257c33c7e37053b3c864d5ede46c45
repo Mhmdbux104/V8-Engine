@@ -33,6 +33,29 @@
       "message": "Does anyone know how to fix MSVC? I\u0027d normally use EXPORT_TEMPLATE_DECLARE, but it\u0027s not available in include/.",
       "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254f834b_33340f02",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T15:47:42Z",
+      "side": 1,
+      "message": "Is api-inl.h the right place for this? This means that someone using include/v8-fast-api-calls.h has to also include src/api/api-inl.h ...",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 19
+      },
+      "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
