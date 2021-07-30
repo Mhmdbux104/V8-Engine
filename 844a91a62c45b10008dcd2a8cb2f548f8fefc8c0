@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "895c0d9f_a8354e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-30T12:44:53Z",
+      "side": 1,
+      "message": "Deferring this review to leszeks@ since he\u0027s already on it, and I\u0027ll be on vacation... B-)",
+      "revId": "844a91a62c45b10008dcd2a8cb2f548f8fefc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62674bae_6821fdf6",
