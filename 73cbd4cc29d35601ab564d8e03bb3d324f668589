@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952252ed_9997c44c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-07-30T09:31:32Z",
+      "side": 1,
+      "message": "PTAL.\n\nMichael, this flag is used on gc_stress bots. I updated tools/testrunner/standard_runner.py. There are no variants using this flag (tools/testrunner/local/variants.py). Let me know if I missed anything else.",
+      "revId": "73cbd4cc29d35601ab564d8e03bb3d324f668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
