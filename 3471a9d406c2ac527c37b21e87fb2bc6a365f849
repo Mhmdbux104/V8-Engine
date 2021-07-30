@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a880938d_be58691f",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T11:46:37Z",
+      "side": 1,
+      "message": "You can\u0027t move this implementation to api.cc, since it\u0027s a template. Best you can do is add a non-templated FastApiTypedArrayBase and have a ValidateIndex (or similar) method in that.",
+      "parentUuid": "b6d9b659_e25d6957",
+      "revId": "3471a9d406c2ac527c37b21e87fb2bc6a365f849",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76717ac5_2cd58ab1",
         "filename": "src/api/api.cc",
         "patchSetId": 3
