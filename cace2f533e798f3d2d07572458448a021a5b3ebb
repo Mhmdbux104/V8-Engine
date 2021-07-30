@@ -16,6 +16,24 @@
       "message": "Hi Andreas, \n\n`test-partial-serialization.js` is failing on PPC with this message;\n```\nFailure (function 1): expected \u003ctrue\u003e found \u003cfalse\u003e\n```\n\nIs it related to it not having liftoff enabled yet and if so should we skip it on PPC?",
       "revId": "cace2f533e798f3d2d07572458448a021a5b3ebb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d941a09_672bf3c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-07-30T13:33:55Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nAbsolutely, yes. Please just skip the test on PPC.\n\nSorry for the inconvenience!",
+      "parentUuid": "f076af05_a0bfcefa",
+      "revId": "cace2f533e798f3d2d07572458448a021a5b3ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
