@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf381b12_1fbed41e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-30T10:02:58Z",
+      "side": 1,
+      "message": "LGTM with a question on the test.",
+      "revId": "632e9ababf1c00c1499a894d4df11197bfb682d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08dab2c8_9505229e",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-30T10:02:58Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this throw even without {evil}, because the first attempt already resized the ArrayBuffer? I\u0027d think you\u0027d have to {rab.resize(4 * ctor.BYTES_PER_ELEMENT)} between tests.",
+      "range": {
+        "startLine": 1153,
+        "startChar": 4,
+        "endLine": 1153,
+        "endChar": 76
+      },
+      "revId": "632e9ababf1c00c1499a894d4df11197bfb682d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
