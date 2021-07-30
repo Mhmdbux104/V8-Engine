@@ -16,6 +16,23 @@
       "message": "Thanks, guys! I moved the impl to api-inl.h, PTAL again.",
       "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcb08bb7_a78df987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-07-30T15:24:23Z",
+      "side": 1,
+      "message": "Does anyone know how to fix MSVC? I\u0027d normally use EXPORT_TEMPLATE_DECLARE, but it\u0027s not available in include/.",
+      "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
