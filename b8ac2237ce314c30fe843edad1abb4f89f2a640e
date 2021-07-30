@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27e017d_90b97a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1107806
+      },
+      "writtenOn": "2021-07-30T10:05:36Z",
+      "side": 1,
+      "message": "anyway, let me submit the CL to make the builder work and continue the discussion.",
+      "revId": "b8ac2237ce314c30fe843edad1abb4f89f2a640e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9da3e241_8375bda3",
