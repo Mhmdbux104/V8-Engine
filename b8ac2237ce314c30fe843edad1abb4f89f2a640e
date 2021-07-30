@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9da3e241_8375bda3",
+        "filename": "lib/lib.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-07-30T06:58:26Z",
+      "side": 1,
+      "message": "Whatever works... it is a bit strange though that this works like this. Maybe rather update the recipe side? It\u0027s confusing to have these different mechanisms...",
+      "range": {
+        "startLine": 188,
+        "startChar": 35,
+        "endLine": 188,
+        "endChar": 39
+      },
+      "revId": "b8ac2237ce314c30fe843edad1abb4f89f2a640e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
