@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a784411_96e8d3ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-07-30T09:14:06Z",
+      "side": 1,
+      "message": "Note: It\u0027s just a temporary work around to fix build error. We still need to port https://chromium-review.googlesource.com/c/v8/v8/+/3024146 and https://chromium-review.googlesource.com/c/v8/v8/+/3059689. And keep track of https://chromium-review.googlesource.com/c/v8/v8/+/3030561.\n\n\nLGTM",
+      "revId": "035bc52ed21a54bf11e82b0f05c957bc9ea305c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
