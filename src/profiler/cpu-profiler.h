@@ -319,11 +319,13 @@ class V8_EXPORT_PRIVATE ProfilerCodeObserver : public CodeEventObserver {
 class V8_EXPORT_PRIVATE CpuProfiler {
  public:
   explicit CpuProfiler(Isolate* isolate, CpuProfilingNamingMode = kDebugNaming,
-                       CpuProfilingLoggingMode = kLazyLogging);
+                       CpuProfilingLoggingMode = kLazyLogging,
+                       CpuProfilingWasmMode = kEnableWasm);
 
   CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
               CpuProfilingLoggingMode logging_mode,
-              CpuProfilesCollection* profiles, Symbolizer* test_symbolizer,
+              CpuProfilingWasmMode wasm_mode, CpuProfilesCollection* profiles,
+              Symbolizer* test_symbolizer,
               ProfilerEventsProcessor* test_processor,
               ProfilerCodeObserver* test_code_observer);
 
@@ -336,6 +338,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   using ProfilingMode = v8::CpuProfilingMode;
   using NamingMode = v8::CpuProfilingNamingMode;
   using LoggingMode = v8::CpuProfilingLoggingMode;
+  using WasmMode = v8::CpuProfilingWasmMode;
   using StartProfilingStatus = CpuProfilingStatus;
 
   base::TimeDelta sampling_interval() const { return base_sampling_interval_; }
@@ -385,6 +388,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   Isolate* const isolate_;
   const NamingMode naming_mode_;
   const LoggingMode logging_mode_;
+  const WasmMode wasm_mode_;
   bool use_precise_sampling_ = true;
   // Sampling interval to which per-profile sampling intervals will be clamped
   // to a multiple of, or used as the default if unspecified.

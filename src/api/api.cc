@@ -9546,9 +9546,11 @@ int CpuProfile::GetSamplesCount() const {
 
 CpuProfiler* CpuProfiler::New(Isolate* isolate,
                               CpuProfilingNamingMode naming_mode,
-                              CpuProfilingLoggingMode logging_mode) {
-  return reinterpret_cast<CpuProfiler*>(new i::CpuProfiler(
-      reinterpret_cast<i::Isolate*>(isolate), naming_mode, logging_mode));
+                              CpuProfilingLoggingMode logging_mode,
+                              CpuProfilingWasmMode wasm_mode) {
+  return reinterpret_cast<CpuProfiler*>(
+      new i::CpuProfiler(reinterpret_cast<i::Isolate*>(isolate), naming_mode,
+                         logging_mode, wasm_mode));
 }
 
 CpuProfilingOptions::CpuProfilingOptions(CpuProfilingMode mode,

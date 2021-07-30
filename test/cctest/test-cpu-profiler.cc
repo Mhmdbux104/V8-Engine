@@ -245,8 +245,8 @@ TEST(TickEvents) {
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
       CcTest::i_isolate(), symbolizer, code_observer, profiles,
       v8::base::TimeDelta::FromMicroseconds(100), true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
   profiles->StartProfiling("");
   CHECK(processor->Start());
   ProfilerListener profiler_listener(isolate, processor,
@@ -300,7 +300,7 @@ TEST(CodeMapClearedBetweenProfilesWithLazyLogging) {
   // This gets logged when the profiler starts up and scans the heap.
   i::Handle<i::AbstractCode> code1(CreateCode(isolate, &env), isolate);
 
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm);
   profiler.StartProfiling("");
 
   CpuProfile* profile = profiler.StopProfiling("");
@@ -327,7 +327,7 @@ TEST(CodeMapNotClearedBetweenProfilesWithEagerLogging) {
   // This gets logged when the profiler starts up and scans the heap.
   i::Handle<i::AbstractCode> code1(CreateCode(isolate, &env), isolate);
 
-  CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging);
+  CpuProfiler profiler(isolate, kDebugNaming, kEagerLogging, kEnableWasm);
   profiler.StartProfiling("");
 
   CpuProfile* profile = profiler.StopProfiling("");
@@ -404,8 +404,8 @@ TEST(Issue1398) {
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
       CcTest::i_isolate(), symbolizer, code_observer, profiles,
       v8::base::TimeDelta::FromMicroseconds(100), true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
   profiles->StartProfiling("");
   CHECK(processor->Start());
   ProfilerListener profiler_listener(isolate, processor,
@@ -1275,8 +1275,8 @@ static void TickLines(bool optimize) {
   ProfilerEventsProcessor* processor = new SamplingEventsProcessor(
       CcTest::i_isolate(), symbolizer, code_observer, profiles,
       v8::base::TimeDelta::FromMicroseconds(100), true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
   profiles->StartProfiling("");
   // TODO(delphick): Stop using the CpuProfiler internals here: This forces
   // LogCompiledFunctions so that source positions are collected everywhere.
@@ -3617,8 +3617,8 @@ TEST(ProflilerSubsampling) {
       new SamplingEventsProcessor(isolate, symbolizer, code_observer, profiles,
                                   v8::base::TimeDelta::FromMicroseconds(1),
                                   /* use_precise_sampling */ true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
 
   // Create a new CpuProfile that wants samples at 8us.
   CpuProfile profile(&profiler, "",
@@ -3663,8 +3663,8 @@ TEST(DynamicResampling) {
       new SamplingEventsProcessor(isolate, symbolizer, code_observer, profiles,
                                   v8::base::TimeDelta::FromMicroseconds(1),
                                   /* use_precise_sampling */ true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
 
   // Set a 1us base sampling rate, dividing all possible intervals.
   profiler.set_sampling_interval(base::TimeDelta::FromMicroseconds(1));
@@ -3726,8 +3726,8 @@ TEST(DynamicResamplingWithBaseInterval) {
       new SamplingEventsProcessor(isolate, symbolizer, code_observer, profiles,
                                   v8::base::TimeDelta::FromMicroseconds(1),
                                   /* use_precise_sampling */ true);
-  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, profiles,
-                       symbolizer, processor, code_observer);
+  CpuProfiler profiler(isolate, kDebugNaming, kLazyLogging, kEnableWasm,
+                       profiles, symbolizer, processor, code_observer);
 
   profiler.set_sampling_interval(base::TimeDelta::FromMicroseconds(7));
 

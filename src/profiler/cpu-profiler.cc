@@ -76,7 +76,8 @@ ProfilingScope::ProfilingScope(Isolate* isolate, ProfilerListener* listener)
   isolate_->set_num_cpu_profilers(profiler_count);
   isolate_->set_is_profiling(true);
 #if V8_ENABLE_WEBASSEMBLY
-  wasm::GetWasmEngine()->EnableCodeLogging(isolate_);
+  if (listener->enable_wasm())
+    wasm::GetWasmEngine()->EnableCodeLogging(isolate_);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   Logger* logger = isolate_->logger();
@@ -469,13 +470,15 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(CpuProfilersManager, GetProfilersManager)
 }  // namespace
 
 CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
-                         CpuProfilingLoggingMode logging_mode)
-    : CpuProfiler(isolate, naming_mode, logging_mode,
+                         CpuProfilingLoggingMode logging_mode,
+                         CpuProfilingWasmMode wasm_mode)
+    : CpuProfiler(isolate, naming_mode, logging_mode, wasm_mode,
                   new CpuProfilesCollection(isolate), nullptr, nullptr,
                   new ProfilerCodeObserver(isolate, code_entries_)) {}
 
 CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
                          CpuProfilingLoggingMode logging_mode,
+                         CpuProfilingWasmMode wasm_mode,
                          CpuProfilesCollection* test_profiles,
                          Symbolizer* test_symbolizer,
                          ProfilerEventsProcessor* test_processor,
@@ -483,6 +486,7 @@ CpuProfiler::CpuProfiler(Isolate* isolate, CpuProfilingNamingMode naming_mode,
     : isolate_(isolate),
       naming_mode_(naming_mode),
       logging_mode_(logging_mode),
+      wasm_mode_(wasm_mode),
       base_sampling_interval_(base::TimeDelta::FromMicroseconds(
           FLAG_cpu_profiler_sampling_interval)),
       code_observer_(test_code_observer),
@@ -529,7 +533,7 @@ void CpuProfiler::EnableLogging() {
   if (!profiler_listener_) {
     profiler_listener_.reset(new ProfilerListener(
         isolate_, code_observer_.get(), *code_observer_->code_entries(),
-        *code_observer_->weak_code_registry(), naming_mode_));
+        *code_observer_->weak_code_registry(), naming_mode_, wasm_mode_));
   }
   profiling_scope_.reset(
       new ProfilingScope(isolate_, profiler_listener_.get()));

@@ -31,12 +31,14 @@ ProfilerListener::ProfilerListener(Isolate* isolate,
                                    CodeEventObserver* observer,
                                    CodeEntryStorage& code_entry_storage,
                                    WeakCodeRegistry& weak_code_registry,
-                                   CpuProfilingNamingMode naming_mode)
+                                   CpuProfilingNamingMode naming_mode,
+                                   CpuProfilingWasmMode wasm_mode)
     : isolate_(isolate),
       observer_(observer),
       code_entries_(code_entry_storage),
       weak_code_registry_(weak_code_registry),
-      naming_mode_(naming_mode) {}
+      naming_mode_(naming_mode),
+      wasm_mode_(wasm_mode) {}
 
 ProfilerListener::~ProfilerListener() = default;
 
@@ -235,6 +237,7 @@ void ProfilerListener::CodeCreateEvent(LogEventsAndTags tag,
                                        wasm::WasmName name,
                                        const char* source_url, int code_offset,
                                        int script_id) {
+  if (!enable_wasm()) return;
   CodeEventsContainer evt_rec(CodeEventRecord::CODE_CREATION);
   CodeCreateEventRecord* rec = &evt_rec.CodeCreateEventRecord_;
   rec->instruction_start = code->instruction_start();

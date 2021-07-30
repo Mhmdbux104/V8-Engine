@@ -31,7 +31,8 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener,
   ProfilerListener(Isolate*, CodeEventObserver*,
                    CodeEntryStorage& code_entry_storage,
                    WeakCodeRegistry& weak_code_registry,
-                   CpuProfilingNamingMode mode = kDebugNaming);
+                   CpuProfilingNamingMode naming_mode = kDebugNaming,
+                   CpuProfilingWasmMode wasm_mode = kEnableWasm);
   ~ProfilerListener() override;
   ProfilerListener(const ProfilerListener&) = delete;
   ProfilerListener& operator=(const ProfilerListener&) = delete;
@@ -89,6 +90,8 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener,
     return code_entries_.strings().GetConsName(prefix, name);
   }
 
+  bool enable_wasm() const { return wasm_mode_ == kEnableWasm; }
+
   void set_observer(CodeEventObserver* observer) { observer_ = observer; }
 
  private:
@@ -105,6 +108,7 @@ class V8_EXPORT_PRIVATE ProfilerListener : public CodeEventListener,
   CodeEntryStorage& code_entries_;
   WeakCodeRegistry& weak_code_registry_;
   const CpuProfilingNamingMode naming_mode_;
+  const CpuProfilingWasmMode wasm_mode_;
 };
 
 }  // namespace internal

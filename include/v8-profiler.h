@@ -249,6 +249,12 @@ enum CpuProfilingLoggingMode {
   kEagerLogging,
 };
 
+// Controls whether or not the CPU profiler logs WASM execution.
+enum CpuProfilingWasmMode {
+  kEnableWasm,
+  kDisableWasm,
+};
+
 // Enum for returning profiling status. Once StartProfiling is called,
 // we want to return to clients whether the profiling was able to start
 // correctly, or return a descriptive error.
@@ -326,7 +332,8 @@ class V8_EXPORT CpuProfiler {
    */
   static CpuProfiler* New(Isolate* isolate,
                           CpuProfilingNamingMode = kDebugNaming,
-                          CpuProfilingLoggingMode = kLazyLogging);
+                          CpuProfilingLoggingMode = kLazyLogging,
+                          CpuProfilingWasmMode = kEnableWasm);
 
   /**
    * Synchronously collect current stack sample in all profilers attached to
