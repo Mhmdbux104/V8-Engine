@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cbbd760_ef9b647d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-07-30T11:10:56Z",
+      "side": 1,
+      "message": "Interestingly I came across http://go/fast/41#comparing-rcu-vs-mutex-synchronization today (in a completely different context), which also talks about how it\u0027s better to use exclusive mutexes unless you are holding the shared lock for longer periods of time. That might be related to why there\u0027s no measurable performance impact.",
+      "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
