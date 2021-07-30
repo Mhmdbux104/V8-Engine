@@ -16,6 +16,24 @@
       "message": "Interestingly I came across http://go/fast/41#comparing-rcu-vs-mutex-synchronization today (in a completely different context), which also talks about how it\u0027s better to use exclusive mutexes unless you are holding the shared lock for longer periods of time. That might be related to why there\u0027s no measurable performance impact.",
       "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55c0ddaf_10651535",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-07-30T11:18:51Z",
+      "side": 1,
+      "message": "Interesting, I was not aware that they are *expected* to be slower if they only protect short regions. Good to keep that in mind.\nAnd in fact the best alternative (performance-wise) is of course using non-locking synchronization, but that\u0027s often difficult to do if more than a single data field is involved.",
+      "parentUuid": "9cbbd760_ef9b647d",
+      "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
