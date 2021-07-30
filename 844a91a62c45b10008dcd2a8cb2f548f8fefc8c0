@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed166e2_26e2f650",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T09:48:29Z",
+      "side": 1,
+      "message": "Thanks for looking at this. I think the right solution, however, would be to keep normalizing excluded_properties (maybe introduce a ToPropertyKey builtin instead of ToName, which does the AsArrayIndex check directly), and fix KeyAccumulator::GetKeys",
+      "revId": "844a91a62c45b10008dcd2a8cb2f548f8fefc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62674bae_6821fdf6",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4200,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T09:48:29Z",
+      "side": 1,
+      "message": "this is \"y\"",
+      "range": {
+        "startLine": 4200,
+        "startChar": 30,
+        "endLine": 4200,
+        "endChar": 31
+      },
+      "revId": "844a91a62c45b10008dcd2a8cb2f548f8fefc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5deb80c_3d0fe832",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T09:48:29Z",
+      "side": 1,
+      "message": "next_key should already be a Name, it\u0027s defined as `Handle\u003cName\u003e next_key` above",
+      "range": {
+        "startLine": 310,
+        "startChar": 12,
+        "endLine": 310,
+        "endChar": 45
+      },
+      "revId": "844a91a62c45b10008dcd2a8cb2f548f8fefc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b49db20_be555c9d",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-07-30T09:48:29Z",
+      "side": 1,
+      "message": "this is the _real_ problem: KeyAccumulator::GetKeys with GetKeysConversion::kKeepNumbers does _not_ \"keep\" (or rather, convert) numbers that are returned by a Proxy handler\u0027s ownKeys method. It probably should.",
+      "range": {
+        "startLine": 356,
+        "startChar": 22,
+        "endLine": 356,
+        "endChar": 29
+      },
+      "revId": "844a91a62c45b10008dcd2a8cb2f548f8fefc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
