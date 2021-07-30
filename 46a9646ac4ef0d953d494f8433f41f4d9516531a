@@ -80,6 +80,30 @@
       },
       "revId": "46a9646ac4ef0d953d494f8433f41f4d9516531a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74a3e3a3_abaa9d56",
+        "filename": "test/cctest/libsampler/signals-and-mutexes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-30T10:47:59Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "0fe7091d_cb4ccfbd",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "46a9646ac4ef0d953d494f8433f41f4d9516531a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
