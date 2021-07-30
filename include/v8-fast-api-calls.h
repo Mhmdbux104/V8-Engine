@@ -301,8 +301,24 @@ class CTypeInfo {
 
 template <typename T>
 struct FastApiTypedArray {
-  T* data;        // should include the typed array offset applied
-  size_t length;  // length in number of elements
+ public:
+  T get(size_t index) const {
+    T tmp;
+    if (index >= length_) return T();
+    memcpy(&tmp, reinterpret_cast<T*>(data_) + index, sizeof(T));
+    return tmp;
+  }
+  // Returns the length in number of elements.
+  size_t length() const { return length_; }
+
+ private:
+  // This pointer should include the typed array offset applied.
+  // It's not guaranteed that it's aligned to sizeof(T), it's only
+  // guaranteed that it's 4-byte aligned, so for 8-byte types we need to
+  // provide a special implementation for reading from it, which hides
+  // the possibly unaligned read in the `get` method.
+  void* data_;
+  size_t length_;
 };
 
 // Any TypedArray. It uses kTypedArrayBit with base type void
