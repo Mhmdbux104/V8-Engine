@@ -16,6 +16,46 @@
       "message": "Michael is OOO. Victor, can you take a look please (as another base/platform owner)?",
       "revId": "46a9646ac4ef0d953d494f8433f41f4d9516531a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1b01df_1db89e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-30T10:33:10Z",
+      "side": 1,
+      "message": "Nice! Thanks Clemens!",
+      "revId": "46a9646ac4ef0d953d494f8433f41f4d9516531a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32a2a33a_33a7d6df",
+        "filename": "test/cctest/libsampler/signals-and-mutexes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-07-30T10:33:10Z",
+      "side": 1,
+      "message": "Nit/suggestion: I am wondering if we could run this only test somehow with pthread_rwlock_t, so we can know when this problem is fixed in future Mac.\nMaybe we can define a V8_OS_MACOSX_USE_RWLOCK?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "46a9646ac4ef0d953d494f8433f41f4d9516531a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
