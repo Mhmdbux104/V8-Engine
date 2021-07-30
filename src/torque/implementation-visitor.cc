@@ -4361,6 +4361,11 @@ void CppClassGenerator::GenerateFieldAccessors(
     if (indexed) {
       setter.InsertParameter(0, "int", "i");
     }
+    if (class_field.pass_key_kind == PassKeyKind::kRequired) {
+      // Either it is indexed, or the first parameter is a PassKey.
+      DCHECK(!indexed);
+      setter.InsertParameter(0, "base::PassKey<Factory>", "passkey");
+    }
     switch (class_field.write_synchronization) {
       case FieldSynchronization::kNone:
         break;

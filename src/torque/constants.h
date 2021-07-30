@@ -117,6 +117,9 @@ static const char* const ANNOTATION_CPP_RELAXED_LOAD = "@cppRelaxedLoad";
 static const char* const ANNOTATION_CPP_RELEASE_STORE = "@cppReleaseStore";
 // Generate C++ accessors with acquire load semantics.
 static const char* const ANNOTATION_CPP_ACQUIRE_LOAD = "@cppAcquireLoad";
+// Generate C++ setter with a passkey parameter.
+// TODO(solanes): Any way to templatize this?
+static const char* const ANNOTATION_REQUIRE_PASSKEY = "@requirePassKey";
 
 inline bool IsConstexprName(const std::string& name) {
   return name.substr(0, std::strlen(CONSTEXPR_TYPE_PREFIX)) ==
@@ -170,6 +173,8 @@ enum class FieldSynchronization {
   kRelaxed,
   kAcquireRelease,
 };
+
+enum class PassKeyKind { kNotRequired, kRequired };
 
 }  // namespace torque
 }  // namespace internal

@@ -1966,7 +1966,7 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
       child_results,
       {ANNOTATION_NO_VERIFIER, ANNOTATION_CPP_RELAXED_STORE,
        ANNOTATION_CPP_RELAXED_LOAD, ANNOTATION_CPP_RELEASE_STORE,
-       ANNOTATION_CPP_ACQUIRE_LOAD},
+       ANNOTATION_CPP_ACQUIRE_LOAD, ANNOTATION_REQUIRE_PASSKEY},
       {ANNOTATION_IF, ANNOTATION_IFNOT});
   bool generate_verify = !annotations.Contains(ANNOTATION_NO_VERIFIER);
   FieldSynchronization write_synchronization = FieldSynchronization::kNone;
@@ -1981,6 +1981,9 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
   } else if (annotations.Contains(ANNOTATION_CPP_RELAXED_LOAD)) {
     read_synchronization = FieldSynchronization::kRelaxed;
   }
+  PassKeyKind pass_key_kind = annotations.Contains(ANNOTATION_REQUIRE_PASSKEY)
+                                  ? PassKeyKind::kRequired
+                                  : PassKeyKind::kNotRequired;
   std::vector<ConditionalAnnotation> conditions;
   base::Optional<std::string> if_condition =
       annotations.GetStringParam(ANNOTATION_IF);
@@ -2022,7 +2025,8 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
                                           const_qualified,
                                           generate_verify,
                                           read_synchronization,
-                                          write_synchronization}};
+                                          write_synchronization,
+                                          pass_key_kind}};
 }
 
 base::Optional<ParseResult> MakeStructField(

@@ -942,6 +942,7 @@ struct ClassFieldExpression {
   bool generate_verify;
   FieldSynchronization read_synchronization;
   FieldSynchronization write_synchronization;
+  PassKeyKind pass_key_kind;
 };
 
 struct LabelAndTypes {
