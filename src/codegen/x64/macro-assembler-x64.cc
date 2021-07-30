@@ -731,7 +731,6 @@ void MacroAssembler::CallRuntime(const Runtime::Function* f, int num_arguments,
   LoadAddress(rbx, ExternalReference::Create(f));
   Handle<Code> code =
       CodeFactory::CEntry(isolate(), f->result_size, save_doubles);
-  CheckStackAlignment();
   Call(code, RelocInfo::CODE_TARGET);
 }
 
@@ -1726,7 +1725,6 @@ void TurboAssembler::DropArguments(Register count, Register scratch,
                                    ArgumentsCountMode mode) {
   DCHECK(!AreAliased(count, scratch));
   PopReturnAddressTo(scratch);
-  CheckStackAlignment();
   DropArguments(count, type, mode);
   PushReturnAddressFrom(scratch);
 }
@@ -1738,7 +1736,6 @@ void TurboAssembler::DropArgumentsAndPushNewReceiver(Register argc,
                                                      ArgumentsCountMode mode) {
   DCHECK(!AreAliased(argc, receiver, scratch));
   PopReturnAddressTo(scratch);
-  CheckStackAlignment();
   DropArguments(argc, type, mode);
   Push(Immediate(0));  // Padding.
   Push(receiver);
@@ -1753,7 +1750,6 @@ void TurboAssembler::DropArgumentsAndPushNewReceiver(Register argc,
   DCHECK(!AreAliased(argc, scratch));
   DCHECK(!receiver.AddressUsesRegister(scratch));
   PopReturnAddressTo(scratch);
-  CheckStackAlignment();
   DropArguments(argc, type, mode);
   Push(Immediate(0));  // Padding.
   Push(receiver);
@@ -1815,13 +1811,11 @@ void MacroAssembler::JumpToInstructionStream(Address entry) {
 }
 
 void TurboAssembler::Call(ExternalReference ext) {
-  CheckStackAlignment();
   LoadAddress(kScratchRegister, ext);
   call(kScratchRegister);
 }
 
 void TurboAssembler::Call(Operand op) {
-  CheckStackAlignment();
   if (!CpuFeatures::IsSupported(ATOM)) {
     call(op);
   } else {
@@ -1831,7 +1825,6 @@ void TurboAssembler::Call(Operand op) {
 }
 
 void TurboAssembler::Call(Address destination, RelocInfo::Mode rmode) {
-  CheckStackAlignment();
   Move(kScratchRegister, destination, rmode);
   call(kScratchRegister);
 }
@@ -1848,7 +1841,6 @@ void TurboAssembler::Call(Handle<Code> code_object, RelocInfo::Mode rmode) {
     }
   }
   DCHECK(RelocInfo::IsCodeTarget(rmode));
-  CheckStackAlignment();
   call(code_object, rmode);
 }
 
@@ -1881,7 +1873,6 @@ void TurboAssembler::CallBuiltinByIndex(Register builtin_index) {
 
 void TurboAssembler::CallBuiltin(Builtin builtin) {
   ASM_CODE_COMMENT_STRING(this, CommentForOffHeapTrampoline("call", builtin));
-  CheckStackAlignment();
   if (options().short_builtin_calls) {
     call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   } else {
@@ -1946,7 +1937,6 @@ void TurboAssembler::LoadCodeObjectEntry(Register destination,
 
 void TurboAssembler::CallCodeObject(Register code_object) {
   LoadCodeObjectEntry(code_object, code_object);
-  CheckStackAlignment();
   call(code_object);
 }
 
@@ -1986,7 +1976,6 @@ void TurboAssembler::CallCodeDataContainerObject(
     Register code_data_container_object) {
   LoadCodeDataContainerEntry(code_data_container_object,
                              code_data_container_object);
-  CheckStackAlignment();
   call(code_data_container_object);
 }
 
@@ -3018,7 +3007,6 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
   LoadTaggedPointerField(rcx, FieldOperand(function, JSFunction::kCodeOffset));
   switch (type) {
     case InvokeType::kCall:
-      CheckStackAlignment();
       CallCodeTObject(rcx);
       break;
     case InvokeType::kJump:
@@ -3206,7 +3194,6 @@ void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,
 void TurboAssembler::StubPrologue(StackFrame::Type type) {
   ASM_CODE_COMMENT(this);
   pushq(rbp);  // Caller's frame pointer.
-  CheckStackAlignment();
   movq(rbp, rsp);
   Push(Immediate(StackFrame::TypeToMarker(type)));
 }
@@ -3214,7 +3201,6 @@ void TurboAssembler::StubPrologue(StackFrame::Type type) {
 void TurboAssembler::Prologue() {
   ASM_CODE_COMMENT(this);
   pushq(rbp);  // Caller's frame pointer.
-  CheckStackAlignment();
   movq(rbp, rsp);
   Push(kContextRegister);                 // Callee's context.
   Push(kJSFunctionRegister);              // Callee's JS function.
@@ -3225,7 +3211,6 @@ void TurboAssembler::Prologue() {
 void TurboAssembler::EnterFrame(StackFrame::Type type) {
   ASM_CODE_COMMENT(this);
   pushq(rbp);
-  CheckStackAlignment();
   movq(rbp, rsp);
   if (!StackFrame::IsJavaScript(type)) {
     Push(Immediate(StackFrame::TypeToMarker(type)));
@@ -3247,10 +3232,6 @@ void TurboAssembler::LeaveFrame(StackFrame::Type type) {
   }
 
   movq(rsp, rbp);
-
-  if (FLAG_debug_code) {
-    CheckStackAlignment();
-  }
 
   popq(rbp);
 }
@@ -3306,7 +3287,6 @@ void MacroAssembler::EnterExitFramePrologue(Register saved_rax_reg,
   pushq(rbp);
   movq(rbp, rsp);
 
-  CheckStackAlignment();
 
   // Reserve room for entry stack pointer.
   Push(Immediate(StackFrame::TypeToMarker(frame_type)));
@@ -3360,7 +3340,6 @@ void MacroAssembler::EnterExitFrameEpilogue(int arg_stack_space,
   // Get the required frame alignment for the OS.
   const int kFrameAlignment = base::OS::ActivationFrameAlignment();
   if (kFrameAlignment > 0) {
-    CheckStackAlignment();
     DCHECK(base::bits::IsPowerOfTwo(kFrameAlignment));
     DCHECK(is_int8(kFrameAlignment));
     andq(rsp, Immediate(-kFrameAlignment));
@@ -3417,7 +3396,6 @@ void MacroAssembler::LeaveExitFrame(bool save_doubles, bool pop_arguments) {
     movq(rsp, kScratchRegister);
     // need to account for padding too, save original argv inside some
     // callee-saved register?
-    CheckStackAlignment();
 
     PushReturnAddressFrom(rcx);
   } else {
