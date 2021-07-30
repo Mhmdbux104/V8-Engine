@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ffa820_62cb564c",
+        "filename": "src/execution/local-isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-30T13:38:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06598573_5336c486",
+      "range": {
+        "startLine": 27,
+        "startChar": 24,
+        "endLine": 27,
+        "endChar": 70
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64b34f5a_2641d53e",
@@ -180,6 +204,30 @@
       "writtenOn": "2021-07-23T14:12:02Z",
       "side": 1,
       "message": "could this be a std::unique_ptr with some extra forward declaring? I vaguely recall being able to make logger_ above a std::unique_ptr thanks to the LocalIsolate destructor being in the .cc file. Dunno if this still works with a custom destructor.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 20
+      },
+      "revId": "832b635384c8cb8fb48dcbb9261c002c8550ad23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3443a788_2ad1f759",
+        "filename": "src/execution/local-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-07-30T13:38:56Z",
+      "side": 1,
+      "message": "As discussed, we\u0027d have to define (or #include) a custom deleter here in the header, and at that point doing the cleanup manually in the ~LocalIsolate dtor is quite a bit simpler.",
+      "parentUuid": "64b34f5a_2641d53e",
       "range": {
         "startLine": 114,
         "startChar": 2,
