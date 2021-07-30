@@ -39,6 +39,30 @@
       },
       "revId": "632e9ababf1c00c1499a894d4df11197bfb682d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413c71d7_7d6cab00",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1153,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-07-30T10:58:58Z",
+      "side": 1,
+      "message": "Yes; fixed!",
+      "parentUuid": "08dab2c8_9505229e",
+      "range": {
+        "startLine": 1153,
+        "startChar": 4,
+        "endLine": 1153,
+        "endChar": 76
+      },
+      "revId": "632e9ababf1c00c1499a894d4df11197bfb682d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
