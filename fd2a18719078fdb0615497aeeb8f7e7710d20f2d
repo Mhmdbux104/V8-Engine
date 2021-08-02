@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea39bcce_877ead3a",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd65a612_ef4c39af",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eae08de0_f2e622a8",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723b86db_0e59e606",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eae08de0_f2e622a8",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e9b3201_1af7171b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fb811c_587cdace",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeff20dc_5926e7f7",
@@ -153,6 +207,30 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "AssumeMemoryFence like above?\nAlso below in some places.",
+      "range": {
+        "startLine": 726,
+        "startChar": 6,
+        "endLine": 726,
+        "endChar": 13
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ad3127_91175a99",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeff20dc_5926e7f7",
       "range": {
         "startLine": 726,
         "startChar": 6,
@@ -180,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fcbb44_613eb057",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed7b2aad_bcd4bfca",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "773f2397_0a5b90c5",
@@ -197,6 +293,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c013283_5c00ad78",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done, removed the policy arg and the branch.",
+      "parentUuid": "773f2397_0a5b90c5",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe26396_4ba9499f",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "773f2397_0a5b90c5",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6401504c_4f787dfc",
@@ -210,6 +342,24 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "Dito.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1f312f9_e4f1ce56",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6401504c_4f787dfc",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +424,24 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "Hmm can\u0027t we avoid this?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c992968_ad972bd8",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T13:29:58Z",
+      "side": 1,
+      "message": "I\u0027d like to make a pass through compiler/ and replace handles with refs. This is just one more step in that direction (the handle overload above should be removed asap).",
+      "parentUuid": "2448b248_afe167d9",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
