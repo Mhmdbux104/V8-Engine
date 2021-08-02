@@ -33,6 +33,57 @@
       "message": "Can you add a comment explaining that this case would be very rare?",
       "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de139b3_0dfc41ce",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:09:12Z",
+      "side": 1,
+      "message": "Are these actually static? V8 Api provides SetFlagsFromString or so.\n\nIn any case, shouldn\u0027t we add flag implication from these to no-lazy-source-positions?",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce89ac7_1eeb457f",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:09:12Z",
+      "side": 1,
+      "message": "Please use CamelCase since it\u0027s no longer a simple setter.",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d24667_42bab5a8",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:09:12Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
