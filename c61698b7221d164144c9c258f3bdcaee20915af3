@@ -33,6 +33,47 @@
       "message": "Most of the changes in this CL are trivial apart from just this one. I tested basic functionality and also ran tests (including gc_stress bots) with bytecode flushing disabled and baseline_flusing enabled. They seem to work but I don\u0027t know how much coverage we have there.",
       "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b960435_1adc690a",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-02T09:44:15Z",
+      "side": 1,
+      "message": "Can we add unittests that check this case?",
+      "parentUuid": "15ab204a_0c7f7670",
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4a1d28_dff10ce5",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-02T09:44:15Z",
+      "side": 1,
+      "message": "Previously you could only enter one of the branches. Now you can enter both. Is that intended?\nIt seems to me that the second call to set_code would override the first one which isn\u0027t necessarily the intended result. You could simply return in the above if to maintain the current semantics.",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 4
+      },
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
