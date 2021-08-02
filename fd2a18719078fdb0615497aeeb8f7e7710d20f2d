@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ec39d83_b40c6fd0",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "We can pull it into a separate CL if you like, but it does fit here (since ClearReconstructibleData is removed and thus data is again canonicalized). Let me know.",
+      "parentUuid": "2c0e4081_cf0e8d6c",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd65a612_ef4c39af",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 17
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22efc7ce_063dc403",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "There was a choice between 1) explicitly converting plain handles to CanonicalPersistentHandles and 2) simply using refs. Since refs are where the compiler is ultimately moving, I just went with 2).",
+      "parentUuid": "2d661144_506ba52c",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "45630bcc_af78ab91",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 17
@@ -82,6 +118,24 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "Can this really happen?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fb811c_587cdace",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure, that\u0027s why I went with TryMakeRef. If maps continue to be collected in the fb vector, then I imagine they could be newer than our fence.",
+      "parentUuid": "45630bcc_af78ab91",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -185,6 +239,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf8c1b52_eb8f84f1",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "Not possible, the map.SerializeRootMap call inside the function is not const.",
+      "parentUuid": "8586ca40_c5559f5f",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2448b248_afe167d9",
         "filename": "src/compiler/js-native-context-specialization.cc",
         "patchSetId": 17
@@ -223,6 +301,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bb5ab78_89449bd5",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 17
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ae13a3_e5b3d32e",
+      "range": {
+        "startLine": 812,
+        "startChar": 13,
+        "endLine": 812,
+        "endChar": 37
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd1cd91e_2f373c47",
@@ -240,6 +342,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebd8662e_7e4eb103",
+        "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd1cd91e_2f373c47",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2c91d19_bee30eb5",
@@ -253,6 +373,24 @@
       "writtenOn": "2021-08-02T12:12:46Z",
       "side": 1,
       "message": "Is this still needed?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1316e297_aff67462",
+        "filename": "test/mjsunit/concurrent-initial-prototype-change-1.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2c91d19_bee30eb5",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
