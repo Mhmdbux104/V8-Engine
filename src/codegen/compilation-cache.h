@@ -81,13 +81,13 @@ class CompilationCacheScript : public CompilationSubCache {
  public:
   explicit CompilationCacheScript(Isolate* isolate);
 
-  MaybeHandle<SharedFunctionInfo> Lookup(Handle<String> source,
-                                         MaybeHandle<Object> name,
-                                         int line_offset, int column_offset,
-                                         ScriptOriginOptions resource_options,
-                                         LanguageMode language_mode);
+  MaybeHandle<SharedFunctionInfo> Lookup(
+      Handle<String> source, MaybeHandle<FixedArray> host_defined_options,
+      MaybeHandle<Object> name, int line_offset, int column_offset,
+      ScriptOriginOptions resource_options, LanguageMode language_mode);
 
-  void Put(Handle<String> source, LanguageMode language_mode,
+  void Put(Handle<String> source, MaybeHandle<FixedArray> host_defined_options,
+           LanguageMode language_mode,
            Handle<SharedFunctionInfo> function_info);
 
   void Age() override;
@@ -163,9 +163,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
   // string. Returns an empty handle if the cache doesn't contain a
   // script for the given source string with the right origin.
   MaybeHandle<SharedFunctionInfo> LookupScript(
-      Handle<String> source, MaybeHandle<Object> name, int line_offset,
-      int column_offset, ScriptOriginOptions resource_options,
-      LanguageMode language_mode);
+      Handle<String> source, MaybeHandle<FixedArray> host_defined_options,
+      MaybeHandle<Object> name, int line_offset, int column_offset,
+      ScriptOriginOptions resource_options, LanguageMode language_mode);
 
   // Finds the shared function info for a source string for eval in a
   // given context.  Returns an empty handle if the cache doesn't
@@ -182,7 +182,9 @@ class V8_EXPORT_PRIVATE CompilationCache {
 
   // Associate the (source, kind) pair to the shared function
   // info. This may overwrite an existing mapping.
-  void PutScript(Handle<String> source, LanguageMode language_mode,
+  void PutScript(Handle<String> source,
+                 MaybeHandle<FixedArray> host_defined_options,
+                 LanguageMode language_mode,
                  Handle<SharedFunctionInfo> function_info);
 
   // Associate the (source, context->closure()->shared(), kind) triple

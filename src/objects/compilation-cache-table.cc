@@ -152,10 +152,13 @@ class StringSharedKey : public HashTableKey {
         position_(position) {}
 
   // This tuple unambiguously identifies script compilation.
-  StringSharedKey(Handle<String> source, LanguageMode language_mode)
+  StringSharedKey(Handle<String> source,
+                  MaybeHandle<FixedArray> host_defined_options,
+                  LanguageMode language_mode)
       : HashTableKey(
             CompilationCacheShape::StringSharedHash(*source, language_mode)),
         source_(source),
+        host_defined_options_(host_defined_options),
         language_mode_(language_mode),
         position_(kNoSourcePosition) {}
 
@@ -167,11 +170,17 @@ class StringSharedKey : public HashTableKey {
       return Hash() == other_hash;
     }
     FixedArray other_array = FixedArray::cast(other);
+
     DCHECK(other_array.get(0).IsSharedFunctionInfo() ||
+           other_array.get(0).IsFixedArray() ||
            other_array.get(0) == Smi::zero());
+
     Handle<SharedFunctionInfo> shared;
+    Handle<FixedArray> host_defined_options;
     if (shared_.ToHandle(&shared)) {
       if (*shared != other_array.get(0)) return false;
+    } else if (host_defined_options_.ToHandle(&host_defined_options)) {
+      if (*host_defined_options != other_array.get(0)) return false;
     } else {
       if (Smi::zero() != other_array.get(0)) return false;
     }
@@ -188,8 +197,11 @@ class StringSharedKey : public HashTableKey {
   Handle<Object> AsHandle(Isolate* isolate) {
     Handle<FixedArray> array = isolate->factory()->NewFixedArray(4);
     Handle<SharedFunctionInfo> shared;
+    Handle<FixedArray> host_defined_options;
     if (shared_.ToHandle(&shared)) {
       array->set(0, *shared);
+    } else if (host_defined_options_.ToHandle(&host_defined_options)) {
+      array->set(0, *host_defined_options);
     } else {
       array->set(0, Smi::zero());
     }
@@ -203,6 +215,7 @@ class StringSharedKey : public HashTableKey {
  private:
   Handle<String> source_;
   MaybeHandle<SharedFunctionInfo> shared_;
+  MaybeHandle<FixedArray> host_defined_options_;
   LanguageMode language_mode_;
   int position_;
 };
@@ -246,9 +259,10 @@ class CodeKey : public HashTableKey {
 
 MaybeHandle<SharedFunctionInfo> CompilationCacheTable::LookupScript(
     Handle<CompilationCacheTable> table, Handle<String> src,
-    LanguageMode language_mode, Isolate* isolate) {
+    MaybeHandle<FixedArray> host_defined_options, LanguageMode language_mode,
+    Isolate* isolate) {
   src = String::Flatten(isolate, src);
-  StringSharedKey key(src, language_mode);
+  StringSharedKey key(src, host_defined_options, language_mode);
   InternalIndex entry = table->FindEntry(isolate, &key);
   if (entry.is_not_found()) return MaybeHandle<SharedFunctionInfo>();
   int index = EntryToIndex(entry);
@@ -297,10 +311,10 @@ Handle<Object> CompilationCacheTable::LookupRegExp(Handle<String> src,
 
 Handle<CompilationCacheTable> CompilationCacheTable::PutScript(
     Handle<CompilationCacheTable> cache, Handle<String> src,
-    LanguageMode language_mode, Handle<SharedFunctionInfo> value,
-    Isolate* isolate) {
+    MaybeHandle<FixedArray> host_defined_options, LanguageMode language_mode,
+    Handle<SharedFunctionInfo> value, Isolate* isolate) {
   src = String::Flatten(isolate, src);
-  StringSharedKey key(src, language_mode);
+  StringSharedKey key(src, host_defined_options, language_mode);
   Handle<Object> k = key.AsHandle(isolate);
   cache = EnsureCapacity(isolate, cache);
   InternalIndex entry = cache->FindInsertionEntry(isolate, key.Hash());

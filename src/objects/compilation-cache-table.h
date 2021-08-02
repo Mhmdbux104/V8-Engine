@@ -89,11 +89,12 @@ class CompilationCacheTable
   // The 'script' cache contains SharedFunctionInfos.
   static MaybeHandle<SharedFunctionInfo> LookupScript(
       Handle<CompilationCacheTable> table, Handle<String> src,
-      LanguageMode language_mode, Isolate* isolate);
+      MaybeHandle<FixedArray> host_defined_options, LanguageMode language_mode,
+      Isolate* isolate);
   static Handle<CompilationCacheTable> PutScript(
       Handle<CompilationCacheTable> cache, Handle<String> src,
-      LanguageMode language_mode, Handle<SharedFunctionInfo> value,
-      Isolate* isolate);
+      MaybeHandle<FixedArray> host_defined_options, LanguageMode language_mode,
+      Handle<SharedFunctionInfo> value, Isolate* isolate);
 
   // Eval code only gets cached after a second probe for the
   // code object. To do so, on first "put" only a hash identifying the

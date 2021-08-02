@@ -138,9 +138,9 @@ bool CompilationCacheScript::HasOrigin(Handle<SharedFunctionInfo> function_info,
 // will be cached, but subsequent code from different source / line
 // won't.
 MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
-    Handle<String> source, MaybeHandle<Object> name, int line_offset,
-    int column_offset, ScriptOriginOptions resource_options,
-    LanguageMode language_mode) {
+    Handle<String> source, MaybeHandle<FixedArray> host_defined_options,
+    MaybeHandle<Object> name, int line_offset, int column_offset,
+    ScriptOriginOptions resource_options, LanguageMode language_mode) {
   MaybeHandle<SharedFunctionInfo> result;
 
   // Probe the script generation tables. Make sure not to leak handles
@@ -151,7 +151,7 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
     DCHECK_EQ(generations(), 1);
     Handle<CompilationCacheTable> table = GetTable(generation);
     MaybeHandle<SharedFunctionInfo> probe = CompilationCacheTable::LookupScript(
-        table, source, language_mode, isolate());
+        table, source, host_defined_options, language_mode, isolate());
     Handle<SharedFunctionInfo> function_info;
     if (probe.ToHandle(&function_info)) {
       // Break when we've found a suitable shared function info that
@@ -183,12 +183,14 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
 }
 
 void CompilationCacheScript::Put(Handle<String> source,
+                                 MaybeHandle<FixedArray> host_defined_options,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info) {
   HandleScope scope(isolate());
   Handle<CompilationCacheTable> table = GetFirstTable();
-  SetFirstTable(CompilationCacheTable::PutScript(table, source, language_mode,
-                                                 function_info, isolate()));
+  SetFirstTable(CompilationCacheTable::PutScript(
+      table, source, host_defined_options, language_mode, function_info,
+      isolate()));
 }
 
 InfoCellPair CompilationCacheEval::Lookup(Handle<String> source,
@@ -271,13 +273,13 @@ void CompilationCache::Remove(Handle<SharedFunctionInfo> function_info) {
 }
 
 MaybeHandle<SharedFunctionInfo> CompilationCache::LookupScript(
-    Handle<String> source, MaybeHandle<Object> name, int line_offset,
-    int column_offset, ScriptOriginOptions resource_options,
-    LanguageMode language_mode) {
+    Handle<String> source, MaybeHandle<FixedArray> host_defined_options,
+    MaybeHandle<Object> name, int line_offset, int column_offset,
+    ScriptOriginOptions resource_options, LanguageMode language_mode) {
   if (!IsEnabledScriptAndEval()) return MaybeHandle<SharedFunctionInfo>();
 
-  return script_.Lookup(source, name, line_offset, column_offset,
-                        resource_options, language_mode);
+  return script_.Lookup(source, host_defined_options, name, line_offset,
+                        column_offset, resource_options, language_mode);
 }
 
 InfoCellPair CompilationCache::LookupEval(Handle<String> source,
@@ -316,12 +318,13 @@ MaybeHandle<FixedArray> CompilationCache::LookupRegExp(Handle<String> source,
 }
 
 void CompilationCache::PutScript(Handle<String> source,
+                                 MaybeHandle<FixedArray> host_defined_options,
                                  LanguageMode language_mode,
                                  Handle<SharedFunctionInfo> function_info) {
   if (!IsEnabledScriptAndEval()) return;
   LOG(isolate(), CompilationCacheEvent("put", "script", *function_info));
 
-  script_.Put(source, language_mode, function_info);
+  script_.Put(source, host_defined_options, language_mode, function_info);
 }
 
 void CompilationCache::PutEval(Handle<String> source,
