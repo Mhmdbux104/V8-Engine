@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37859ac9_479ccfe7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:05:57Z",
+      "side": 1,
+      "message": "Cool!",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc81cb1_68210fe8",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:05:57Z",
+      "side": 1,
+      "message": "Can you add a comment explaining that this case would be very rare?",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
