@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa2f8823_2cab7006",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:28:27Z",
+      "side": 1,
+      "message": "I think we need this implication in the CL, otherwise something won\u0027t work as before in e.g. Turbolizer (with concurrent inlining).",
+      "parentUuid": "154d8991_2f5a84fc",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
