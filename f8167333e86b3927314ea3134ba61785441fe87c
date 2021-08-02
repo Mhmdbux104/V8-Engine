@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4881fff2_9c2294f1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:34:21Z",
+      "side": 1,
+      "message": "Oh, and don\u0027t we also need to turn off lazy-source-positions in UseDetailedSourcePositionsForProfiling (or elsewhere) such that we are guaranteed to have source positions in future compiles of new functions (as long as still profiling)?",
+      "parentUuid": "fa2f8823_2cab7006",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
