@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "154d8991_2f5a84fc",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:20:19Z",
+      "side": 1,
+      "message": "They\u0027re not actually static (SetFlagsFromString, also cctests set flags manually) but in general we treat them as such and expect users to behave that way.\n\nA flag implication would make sense, didn\u0027t want to change much in this CL though. Not sure if it\u0027d work out of the box exactly because cctests manually set flags (and these aren\u0027t handled by our flag implications system).",
+      "parentUuid": "8de139b3_0dfc41ce",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2021-08-02T12:09:12Z",
       "side": 1,
       "message": "Please use CamelCase since it\u0027s no longer a simple setter.",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea662bf9_41aecc95",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1008,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce89ac7_1eeb457f",
       "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2021-08-02T12:09:12Z",
       "side": 1,
       "message": "Dito.",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db742931_e28cdd2c",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1229,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-02T12:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95d24667_42bab5a8",
       "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
