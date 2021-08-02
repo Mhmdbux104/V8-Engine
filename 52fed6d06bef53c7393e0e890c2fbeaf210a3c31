@@ -16,6 +16,131 @@
       "message": "I wrapped the printing and the pieces that result in increase of code size in #ifdef DEBUG, but I kept the node_id arguments in most functions and compiler internal meta data to not have the api build type dependent.\n\nWdyt?",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa21f93d_bd433fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd556d9_3ba08779",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "Please add that this information is only recorded in DEBUG builds.",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c92fb25_9a024201",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "const",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c988f1_6c9deebd",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "NodeId is already uint32_t. Just inline it below.",
+      "range": {
+        "startLine": 214,
+        "startChar": 27,
+        "endLine": 214,
+        "endChar": 48
+      },
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bd0325_82b7dde7",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "DEBUG_BOOL ? entry.node_id() : 0",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810b90a6_f1308208",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "While you\u0027re here, please delete the default constructor, the inline initializations, and make the members const where possible.",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba841475_70a1a1d8",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T07:22:08Z",
+      "side": 1,
+      "message": "If possible, switch the order of the two so that you don\u0027t need an #else.",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
