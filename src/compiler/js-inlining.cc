@@ -522,9 +522,18 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // always hold true.
   CHECK(shared_info->is_compiled());
 
-  if (!broker()->is_concurrent_inlining() && info_->source_positions()) {
-    SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate(),
-                                                       shared_info->object());
+  if (info_->source_positions()) {
+    if (broker()->is_concurrent_inlining()) {
+      if (!shared_info->object()->AreSourcePositionsAvailable(
+              broker()->local_isolate_or_isolate())) {
+        TRACE("Not inlining " << *shared_info << " into " << outer_shared_info
+                              << " because source positions are missing.");
+        return NoChange();
+      }
+    } else {
+      SharedFunctionInfo::EnsureSourcePositionsAvailable(isolate(),
+                                                         shared_info->object());
+    }
   }
 
   // Determine the target's feedback vector and its context.
