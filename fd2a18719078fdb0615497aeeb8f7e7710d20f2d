@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a94eb9e_57179a1d",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T19:32:27Z",
+      "side": 1,
+      "message": "Ah I had missed that.\n\nIn general I\u0027m worried about conflicts if (or when?) we need to revert and later reland this CL. It\u0027s up to you but it might make sense to make the CL smaller.",
+      "parentUuid": "4ec39d83_b40c6fd0",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd65a612_ef4c39af",
         "filename": "src/compiler/js-heap-broker.cc",
         "patchSetId": 17
@@ -411,6 +429,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74de687b_b02fde6e",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T19:32:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bf8c1b52_eb8f84f1",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2448b248_afe167d9",
@@ -442,6 +484,24 @@
       "side": 1,
       "message": "I\u0027d like to make a pass through compiler/ and replace handles with refs. This is just one more step in that direction (the handle overload above should be removed asap).",
       "parentUuid": "2448b248_afe167d9",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b451ce_65c0f458",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T19:32:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1c992968_ad972bd8",
       "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
