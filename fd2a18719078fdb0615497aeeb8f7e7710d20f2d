@@ -1,0 +1,260 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c0e4081_cf0e8d6c",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Does this change belong into this CL?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd65a612_ef4c39af",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "For consistency with GetFeedback etc, please add back the lookup of cached ProcessedFeedback.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae08de0_f2e622a8",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d661144_506ba52c",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Why the switch to Refs here and in other places?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45630bcc_af78ab91",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Can this really happen?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aeff20dc_5926e7f7",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "AssumeMemoryFence like above?\nAlso below in some places.",
+      "range": {
+        "startLine": 726,
+        "startChar": 6,
+        "endLine": 726,
+        "endChar": 13
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7b2aad_bcd4bfca",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "I\u0027d prefer renaming the Process* to Get*.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "773f2397_0a5b90c5",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Can this happen? Call sites pass\n        broker()-\u003eis_concurrent_inlining()\n              ? SerializationPolicy::kAssumeSerialized\n              : SerializationPolicy::kSerializeIfNeeded);",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6401504c_4f787dfc",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1016,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Dito.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8586ca40_c5559f5f",
+        "filename": "src/compiler/js-heap-broker.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "const\u0026",
+      "range": {
+        "startLine": 188,
+        "startChar": 24,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2448b248_afe167d9",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Hmm can\u0027t we avoid this?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ae13a3_e5b3d32e",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 17
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "I think you can remove this part now.",
+      "range": {
+        "startLine": 812,
+        "startChar": 13,
+        "endLine": 812,
+        "endChar": 37
+      },
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd1cd91e_2f373c47",
+        "filename": "test/mjsunit/compiler/concurrent-invalidate-transition-map.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Is this needed given the mjsunit.status entry? Dito in the other tests.",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c91d19_bee30eb5",
+        "filename": "test/mjsunit/concurrent-initial-prototype-change-1.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-02T12:12:46Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
