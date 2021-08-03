@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc85cc55_4d715c95",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1972,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-03T05:58:20Z",
+      "side": 1,
+      "message": "Ack, I\u0027m feeling optimistic this morning so landing as-is. 🙏",
+      "parentUuid": "5a94eb9e_57179a1d",
+      "revId": "fd2a18719078fdb0615497aeeb8f7e7710d20f2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd65a612_ef4c39af",
