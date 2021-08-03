@@ -1665,7 +1665,7 @@ bool ObjectRef::equals(const ObjectRef& other) const {
 
 Isolate* ObjectRef::isolate() const { return broker()->isolate(); }
 
-ContextRef ContextRef::previous(size_t* depth) const {
+base::Optional<ContextRef> ContextRef::previous(size_t* depth) const {
   DCHECK_NOT_NULL(depth);
 
   Context current = *object();
@@ -1673,7 +1673,7 @@ ContextRef ContextRef::previous(size_t* depth) const {
     current = Context::cast(current.unchecked_previous());
     (*depth)--;
   }
-  return MakeRef(broker(), current);
+  return TryMakeRef(broker(), current);
 }
 
 base::Optional<ObjectRef> ContextRef::get(int index) const {
