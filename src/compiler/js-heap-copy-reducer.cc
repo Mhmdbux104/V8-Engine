@@ -35,12 +35,6 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       }
       break;
     }
-    case IrOpcode::kJSCreateArray: {
-      CreateArrayParameters const& p = CreateArrayParametersOf(node->op());
-      Handle<AllocationSite> site;
-      if (p.site().ToHandle(&site)) MakeRef(broker(), site);
-      break;
-    }
     case IrOpcode::kJSCreateArguments: {
       Node* const frame_state = NodeProperties::GetFrameStateInput(node);
       FrameStateInfo state_info = FrameStateInfoOf(frame_state->op());
