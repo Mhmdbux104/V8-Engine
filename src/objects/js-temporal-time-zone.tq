@@ -1,0 +1,14 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-time-zone.h'
+
+bitfield struct JSTemporalTimeZoneFlags extends uint31 {
+  is_offset: bool: 1 bit;
+  offset_milliseconds_or_time_zone_index: int32: 28 bit;
+}
+
+extern class JSTemporalTimeZone extends JSObject {
+  flags: SmiTagged<JSTemporalTimeZoneFlags>;
+}
