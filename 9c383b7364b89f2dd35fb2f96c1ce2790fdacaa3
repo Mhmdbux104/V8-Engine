@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dca6b2c_2b39f28f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398886
+      },
+      "writtenOn": "2021-08-03T10:02:45Z",
+      "side": 1,
+      "message": "Is this one and https://chromium-review.googlesource.com/c/v8/v8/+/3067224 really needed, i.e. are they actually security fixes? \n\nI see that they are referenced in https://crbug.com/v8/11837, but they haven\u0027t been backported to 9.1 and 9.2 branches like the first CL in the chain, so I don\u0027t see any rationale to backport them to 9.0. ",
+      "revId": "9c383b7364b89f2dd35fb2f96c1ce2790fdacaa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
