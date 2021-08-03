@@ -25,9 +25,7 @@ void BaselineCompiler::Prologue() {
       kContextRegister, kJSFunctionRegister, kJavaScriptCallArgCountRegister,
       max_frame_size, kJavaScriptCallNewTargetRegister, bytecode_);
 
-  __ masm()->CheckStackAlignment();
   PrologueFillFrame();
-  __ masm()->CheckStackAlignment();
 }
 
 void BaselineCompiler::PrologueFillFrame() {

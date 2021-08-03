@@ -3121,8 +3121,12 @@ void InstructionSelector::VisitF64x2Splat(Node* node) {
 
 void InstructionSelector::VisitF32x4Splat(Node* node) {
   X64OperandGenerator g(this);
-  Emit(kX64F32x4Splat, g.DefineAsRegister(node),
-       g.UseRegister(node->InputAt(0)));
+  if (IsSupported(AVX2)) {
+    Emit(kX64F32x4Splat, g.DefineAsRegister(node), g.Use(node->InputAt(0)));
+  } else {
+    Emit(kX64F32x4Splat, g.DefineAsRegister(node),
+         g.UseRegister(node->InputAt(0)));
+  }
 }
 
 #define SIMD_VISIT_EXTRACT_LANE(Type, Sign, Op)                               \
@@ -3244,9 +3248,23 @@ SIMD_BINOP_LIST(VISIT_SIMD_BINOP)
            g.UseRegister(node->InputAt(0)), g.UseRegister(node->InputAt(1))); \
     }                                                                         \
   }
-SIMD_BINOP_SSE_AVX_LIST(VISIT_SIMD_BINOP)
+
+#define VISIT_SIMD_BINOP_MEM(Opcode)                                     \
+  void InstructionSelector::Visit##Opcode(Node* node) {                  \
+    X64OperandGenerator g(this);                                         \
+    if (IsSupported(AVX)) {                                              \
+      Emit(kX64##Opcode, g.DefineAsRegister(node),                       \
+           g.UseRegister(node->InputAt(0)), g.Use(node->InputAt(1))); \
+    } else {                                                             \
+      Emit(kX64##Opcode, g.DefineSameAsFirst(node),                      \
+           g.UseRegister(node->InputAt(0)), g.Use(node->InputAt(1))); \
+    }                                                                    \
+  }
+
+SIMD_BINOP_SSE_AVX_LIST(VISIT_SIMD_BINOP_MEM)
 #undef VISIT_SIMD_BINOP
 #undef SIMD_BINOP_SSE_AVX_LIST
+#undef VISIT_SIMD_BINOP_MEM
 
 void InstructionSelector::VisitV128AnyTrue(Node* node) {
   X64OperandGenerator g(this);
@@ -3259,7 +3277,7 @@ void InstructionSelector::VisitS128Select(Node* node) {
   InstructionOperand dst =
       IsSupported(AVX) ? g.DefineAsRegister(node) : g.DefineSameAsFirst(node);
   Emit(kX64S128Select, dst, g.UseRegister(node->InputAt(0)),
-       g.UseRegister(node->InputAt(1)), g.UseRegister(node->InputAt(2)));
+       g.Use(node->InputAt(1)), g.Use(node->InputAt(2)));
 }
 
 void InstructionSelector::VisitS128AndNot(Node* node) {
@@ -3703,7 +3721,7 @@ void VisitPminOrPmax(InstructionSelector* selector, Node* node,
                                ? g.DefineAsRegister(node)
                                : g.DefineSameAsFirst(node);
   selector->Emit(opcode, dst, g.UseRegister(node->InputAt(1)),
-                 g.UseRegister(node->InputAt(0)));
+                 g.Use(node->InputAt(0)));
 }
 }  // namespace
 
