@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cdc42081_e113016a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-03T11:18:49Z",
+      "side": 1,
+      "message": "Maybe I am missing something, but isn\u0027t NeedsSourcePositionsForProfiling used to force eager collection of source positions (during finalization of unoptimized compilations). If that\u0027s the case we don\u0027t need to turn off lazy-source-positions right? \n\nI agree flag_implication to turn off lazy source positions will be nice but it is strictly not necessary right? Also, we will still need this function anyway for other conditions like profiler and debugger being enabled.",
+      "parentUuid": "4881fff2_9c2294f1",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
