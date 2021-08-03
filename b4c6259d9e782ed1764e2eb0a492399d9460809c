@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aed6349_4f168b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-03T18:05:34Z",
+      "side": 1,
+      "message": "ptal. This is the fix for the issue we discussed earlier today.",
+      "revId": "b4c6259d9e782ed1764e2eb0a492399d9460809c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
