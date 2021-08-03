@@ -93,6 +93,30 @@
       },
       "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb303386_0d3f956b",
+        "filename": "src/objects/string.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-03T09:36:38Z",
+      "side": 1,
+      "message": "Follow-up on this: I added some extra methods on String::set_length to make sure we either: A) have a SlicedString and we are initializing it through Factory, or B) We do not have a sliced string.\n\nRemoved raw_hash_field since we sometimes compute it lazily, so we can\u0027t guarantee its immutability.",
+      "parentUuid": "4b7ca6be_53b79bbd",
+      "range": {
+        "startLine": 806,
+        "startChar": 0,
+        "endLine": 809,
+        "endChar": 72
+      },
+      "revId": "9697bdbc2ecaa10c1543520a279e053260086724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
