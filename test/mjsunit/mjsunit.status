@@ -1496,6 +1496,11 @@
   'compiler/test-literal-map-migration': [SKIP],
   'compiler/deopt-pretenure': [SKIP],
   'compiler/fast-api-sequences-x64': [SKIP],
+
+  # TODO(v8:12031): Reimplement elements kinds transitions when concurrent
+  # inlining.
+  'es6/collections-constructor-with-modified-protoype': [SKIP],
+  'es6/map-constructor-entry-side-effect*': [SKIP],
 }], # single_generation
 
 ################################################################################
