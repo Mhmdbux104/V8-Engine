@@ -231,6 +231,7 @@ struct Field {
   bool generate_verify;
   FieldSynchronization read_synchronization;
   FieldSynchronization write_synchronization;
+  base::Optional<std::string> passkey_param;
 };
 
 std::ostream& operator<<(std::ostream& os, const Field& name_and_type);

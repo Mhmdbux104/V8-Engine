@@ -5,6 +5,7 @@
 #ifndef V8_OBJECTS_STRING_INL_H_
 #define V8_OBJECTS_STRING_INL_H_
 
+#include "src/base/pass-key.h"
 #include "src/common/assert-scope.h"
 #include "src/common/external-pointer-inl.h"
 #include "src/common/external-pointer.h"
@@ -99,6 +100,16 @@ int String::length(AcquireLoadTag) const {
 void String::set_length(int value, ReleaseStoreTag) {
   base::AsAtomic32::Release_Store(
       reinterpret_cast<int32_t*>(field_address(kLengthOffset)), value);
+}
+
+void String::set_length(int32_t length) {
+  // See SlicedString::set_length which uses a PassKey.
+  DCHECK(!IsSlicedString());
+  TorqueGeneratedString<String, Super>::set_length(length);
+}
+
+void String::set_length(base::PassKey<SlicedString> passkey, int32_t length) {
+  TorqueGeneratedString<String, Super>::set_length(length);
 }
 
 TQ_OBJECT_CONSTRUCTORS_IMPL(String)
@@ -845,9 +856,16 @@ inline int SeqTwoByteString::AllocatedSize() {
   return SizeFor(length(kAcquireLoad));
 }
 
-void SlicedString::set_parent(String parent, WriteBarrierMode mode) {
+void SlicedString::set_parent(base::PassKey<Factory> passkey, String parent,
+                              WriteBarrierMode mode) {
   DCHECK(parent.IsSeqString() || parent.IsExternalString());
-  TorqueGeneratedSlicedString<SlicedString, Super>::set_parent(parent, mode);
+  TorqueGeneratedSlicedString<SlicedString, Super>::set_parent(passkey, parent,
+                                                               mode);
+}
+
+void SlicedString::set_length(base::PassKey<Factory> passkey, int32_t length) {
+  base::PassKey<SlicedString> sliced_passkey;
+  String::set_length(sliced_passkey, length);
 }
 
 Object ConsString::unchecked_first() {
