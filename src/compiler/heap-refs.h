@@ -494,7 +494,7 @@ class ContextRef : public HeapObjectRef {
   // {previous} decrements {depth} by 1 for each previous link successfully
   // followed. If {depth} != 0 on function return, then it only got partway to
   // the desired depth.
-  ContextRef previous(size_t* depth) const;
+  base::Optional<ContextRef> previous(size_t* depth) const;
 
   // Only returns a value if the index is valid for this ContextRef.
   base::Optional<ObjectRef> get(int index) const;

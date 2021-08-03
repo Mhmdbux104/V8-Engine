@@ -142,8 +142,13 @@ Reduction JSContextSpecialization::ReduceJSLoadContext(Node* node) {
   }
 
   // Now walk up the concrete context chain for the remaining depth.
+  maybe_concrete = maybe_concrete->previous(&depth);
+  if (!maybe_concrete.has_value()) {
+    return SimplifyJSLoadContext(node, context, depth);
+  }
+
   ContextRef concrete = maybe_concrete.value();
-  concrete = concrete.previous(&depth);
+
   if (depth > 0) {
     TRACE_BROKER_MISSING(broker(), "previous value for context " << concrete);
     return SimplifyJSLoadContext(node, jsgraph()->Constant(concrete), depth);
@@ -205,8 +210,13 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
   }
 
   // Now walk up the concrete context chain for the remaining depth.
+  maybe_concrete = maybe_concrete->previous(&depth);
+  if (!maybe_concrete.has_value()) {
+    return SimplifyJSStoreContext(node, context, depth);
+  }
+
   ContextRef concrete = maybe_concrete.value();
-  concrete = concrete.previous(&depth);
+
   if (depth > 0) {
     TRACE_BROKER_MISSING(broker(), "previous value for context " << concrete);
     return SimplifyJSStoreContext(node, jsgraph()->Constant(concrete), depth);
@@ -215,32 +225,38 @@ Reduction JSContextSpecialization::ReduceJSStoreContext(Node* node) {
   return SimplifyJSStoreContext(node, jsgraph()->Constant(concrete), depth);
 }
 
+namespace {
+
+base::Optional<ContextRef> FindContext(const ContextRef& context) {
+  base::Optional<ContextRef> c = context;
+  while (c->map().instance_type() != MODULE_CONTEXT_TYPE) {
+    size_t depth = 1;
+    c = c->previous(&depth);
+    if (!c.has_value()) return {};
+    CHECK_EQ(depth, 0);
+  }
+  return c;
+}
+
+}  // namespace
+
 base::Optional<ContextRef> GetModuleContext(JSHeapBroker* broker, Node* node,
                                             Maybe<OuterContext> maybe_context) {
   size_t depth = std::numeric_limits<size_t>::max();
   Node* context = NodeProperties::GetOuterContext(node, &depth);
 
-  auto find_context = [](ContextRef c) {
-    while (c.map().instance_type() != MODULE_CONTEXT_TYPE) {
-      size_t depth = 1;
-      c = c.previous(&depth);
-      CHECK_EQ(depth, 0);
-    }
-    return c;
-  };
-
   switch (context->opcode()) {
     case IrOpcode::kHeapConstant: {
       HeapObjectRef object = MakeRef(broker, HeapConstantOf(context->op()));
       if (object.IsContext()) {
-        return find_context(object.AsContext());
+        return FindContext(object.AsContext());
       }
       break;
     }
     case IrOpcode::kParameter: {
       OuterContext outer;
       if (maybe_context.To(&outer) && IsContextParameter(context)) {
-        return find_context(MakeRef(broker, outer.context));
+        return FindContext(MakeRef(broker, outer.context));
       }
       break;
     }
