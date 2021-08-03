@@ -64,6 +64,23 @@ class X64OperandGenerator final : public OperandGenerator {
     return static_cast<int32_t>(OpParameter<int64_t>(node->op()));
   }
 
+  bool CanBeSimdMemoryOperand(InstructionCode opcode, Node* node, Node* input,
+                              int effect_level) {
+    if (input->opcode() != IrOpcode::kProtectedLoad) {
+      return false;
+    }
+
+    if (!selector()->CanCover(node, input)) {
+      return false;
+    }
+
+    if (effect_level != selector()->GetEffectLevel(input)) {
+      return false;
+    }
+
+    return true;
+  }
+
   bool CanBeMemoryOperand(InstructionCode opcode, Node* node, Node* input,
                           int effect_level) {
     if ((input->opcode() != IrOpcode::kLoad &&
@@ -3237,6 +3254,69 @@ SIMD_BINOP_LIST(VISIT_SIMD_BINOP)
 #undef VISIT_SIMD_BINOP
 #undef SIMD_BINOP_LIST
 
+static void VisitSimdBinop(InstructionSelector* selector, Node* node,
+                           InstructionCode opcode, FlagsContinuation* cont) {
+  X64OperandGenerator g(selector);
+  Node* left = node->InputAt(0);
+  Node* right = node->InputAt(1);
+  InstructionOperand inputs[8];
+  size_t input_count = 0;
+  InstructionOperand outputs[1];
+  size_t output_count = 0;
+  if (left == right) {
+    // If both inputs refer to the same operand, enforce allocating a register
+    // for both of them to ensure that we don't end up generating code like
+    // this:
+    //
+    //   mov rax, [rbp-0x10]
+    //   add rax, [rbp-0x10]
+    //   jo label
+    InstructionOperand const input = g.UseRegister(left);
+    inputs[input_count++] = input;
+    inputs[input_count++] = input;
+  } else if (g.CanBeImmediate(right)) {
+    inputs[input_count++] = g.UseRegister(left);
+    inputs[input_count++] = g.UseImmediate(right);
+  } else {
+    int effect_level = selector->GetEffectLevel(node, cont);
+    if (node->op()->HasProperty(Operator::kCommutative) &&
+        g.CanBeBetterLeftOperand(right) &&
+        (!g.CanBeBetterLeftOperand(left) ||
+         !g.CanBeSimdMemoryOperand(opcode, node, right, effect_level))) {
+      std::swap(left, right);
+    }
+    if (g.CanBeSimdMemoryOperand(opcode, node, right, effect_level)) {
+      inputs[input_count++] = g.UseRegister(left);
+      AddressingMode addressing_mode =
+          g.GetEffectiveAddressMemoryOperand(right, inputs, &input_count);
+      opcode |= AddressingModeField::encode(addressing_mode);
+      opcode |= AccessModeField::encode(kMemoryAccessProtected);
+    } else {
+      inputs[input_count++] = g.UseRegister(left);
+      inputs[input_count++] = g.Use(right);
+    }
+  }
+
+  if (cont->IsBranch()) {
+    inputs[input_count++] = g.Label(cont->true_block());
+    inputs[input_count++] = g.Label(cont->false_block());
+  }
+
+  if (selector->IsSupported(AVX)) {
+    outputs[output_count++] = g.DefineAsRegister(node);
+  } else {
+    outputs[output_count++] = g.DefineSameAsFirst(node);
+  }
+
+  DCHECK_NE(0u, input_count);
+  DCHECK_EQ(1u, output_count);
+  DCHECK_GE(arraysize(inputs), input_count);
+  DCHECK_GE(arraysize(outputs), output_count);
+
+  selector->EmitWithContinuation(opcode, output_count, outputs, input_count,
+                                 inputs, cont);
+}
+
 #define VISIT_SIMD_BINOP(Opcode)                                              \
   void InstructionSelector::Visit##Opcode(Node* node) {                       \
     X64OperandGenerator g(this);                                              \
@@ -3249,17 +3329,11 @@ SIMD_BINOP_LIST(VISIT_SIMD_BINOP)
     }                                                                         \
   }
 
-#define VISIT_SIMD_BINOP_MEM(Opcode)                                     \
-  void InstructionSelector::Visit##Opcode(Node* node) {                  \
-    X64OperandGenerator g(this);                                         \
-    if (IsSupported(AVX)) {                                              \
-      Emit(kX64##Opcode, g.DefineAsRegister(node),                       \
-           g.UseRegister(node->InputAt(0)), g.Use(node->InputAt(1))); \
-    } else {                                                             \
-      Emit(kX64##Opcode, g.DefineSameAsFirst(node),                      \
-           g.UseRegister(node->InputAt(0)), g.Use(node->InputAt(1))); \
-    }                                                                    \
-  }
+#define VISIT_SIMD_BINOP_MEM(Opcode)                    \
+  void InstructionSelector::Visit##Opcode(Node* node) { \
+    FlagsContinuation cont;                             \
+    VisitSimdBinop(this, node, kX64##Opcode, &cont);    \
+  }                                                     \
 
 SIMD_BINOP_SSE_AVX_LIST(VISIT_SIMD_BINOP_MEM)
 #undef VISIT_SIMD_BINOP

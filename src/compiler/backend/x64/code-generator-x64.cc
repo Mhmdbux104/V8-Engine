@@ -782,24 +782,34 @@ void EmitWordLoadPoisoningIfNeeded(CodeGenerator* codegen,
     }                                                                    \
   } while (false)
 
-#define ASSEMBLE_SIMD_BINOP(opcode)                                    \
-  do {                                                                     \
-    if (CpuFeatures::IsSupported(AVX)) {                                   \
-      CpuFeatureScope avx_scope(tasm(), AVX);                              \
-      if (instr->InputAt(1)->IsSimd128Register()) {                        \
-        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
-                     i.InputSimd128Register(1));                           \
-      } else {                                                             \
-        __ v##opcode(i.OutputSimd128Register(), i.InputSimd128Register(0), \
-                     i.InputOperand(1));                                   \
-      }                                                                    \
-    } else {                                                               \
-      if (instr->InputAt(1)->IsSimd128Register()) {                        \
-        __ opcode(i.OutputSimd128Register(), i.InputSimd128Register(1));   \
-      } else {                                                             \
-        __ opcode(i.OutputSimd128Register(), i.InputOperand(1));           \
-      }                                                                    \
-    }                                                                      \
+#define ASSEMBLE_SIMD_BINOP(OP)                                           \
+  do {                                                                    \
+    if (CpuFeatures::IsSupported(AVX)) {                                  \
+      CpuFeatureScope avx_scope(tasm(), AVX);                             \
+      if (HasAddressingMode(instr)) {                                     \
+        EmitOOLTrapIfNeeded(zone(), this, opcode, instr, __ pc_offset()); \
+        __ v##OP(i.OutputSimd128Register(), i.InputSimd128Register(0),    \
+                 i.MemoryOperand(1));                                     \
+        break;                                                            \
+      }                                                                   \
+      if (instr->InputAt(1)->IsSimd128Register()) {                       \
+        __ v##OP(i.OutputSimd128Register(), i.InputSimd128Register(0),    \
+                 i.InputSimd128Register(1));                              \
+      } else {                                                            \
+        __ v##OP(i.OutputSimd128Register(), i.InputSimd128Register(0),    \
+                 i.InputOperand(1));                                      \
+      }                                                                   \
+    } else {                                                              \
+      if (HasAddressingMode(instr)) {                                     \
+        __ OP(i.OutputSimd128Register(), i.MemoryOperand(1));             \
+        break;                                                            \
+      }                                                                   \
+      if (instr->InputAt(1)->IsSimd128Register()) {                       \
+        __ OP(i.OutputSimd128Register(), i.InputSimd128Register(1));      \
+      } else {                                                            \
+        __ OP(i.OutputSimd128Register(), i.InputOperand(1));              \
+      }                                                                   \
+    }                                                                     \
   } while (false)
 
 #define ASSEMBLE_SIMD_INSTR(opcode, dst_operand, index)      \
@@ -2766,7 +2776,13 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       break;
     }
     case kX64F32x4Splat: {
-      if (instr->InputAt(0)->IsFloatRegister()) {
+      EmitOOLTrapIfNeeded(zone(), this, opcode, instr, __ pc_offset());
+      if (HasAddressingMode(instr)) {
+        __ F32x4Splat(i.OutputSimd128Register(), i.MemoryOperand(1));
+        break;
+      }
+      if (instr->InputAt(0)->IsFloatRegister() ||
+          instr->InputAt(0)->IsDoubleRegister()) {
         __ F32x4Splat(i.OutputSimd128Register(), i.InputDoubleRegister(0));
       } else {
         __ F32x4Splat(i.OutputSimd128Register(), i.InputOperand(0));
