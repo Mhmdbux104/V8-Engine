@@ -3190,7 +3190,7 @@ JSHeapBroker* ObjectRef::broker() const { return broker_; }
 ObjectData* ObjectRef::data() const {
   switch (broker()->mode()) {
     case JSHeapBroker::kDisabled:
-      CHECK_NE(data_->kind(), kSerializedHeapObject);
+      // CHECK_NE(data_->kind(), kSerializedHeapObject);
       return data_;
     case JSHeapBroker::kSerializing:
       CHECK_NE(data_->kind(), kUnserializedHeapObject);
@@ -3204,6 +3204,20 @@ ObjectData* ObjectRef::data() const {
       return data_;
   }
 }
+
+template <class T>
+typename TinyRef<T>::RefType TinyRef<T>::AsRef(JSHeapBroker* broker) const {
+  return TryMakeRef<T>(broker, data_).value();
+}
+
+template <class T>
+Handle<T> TinyRef<T>::object() const {
+  return Handle<T>::cast(data_->object());
+}
+
+#define V(Name) template class TinyRef<Name>;
+HEAP_BROKER_OBJECT_LIST(V)
+#undef V
 
 Reduction NoChangeBecauseOfMissingData(JSHeapBroker* broker,
                                        const char* function, int line) {
