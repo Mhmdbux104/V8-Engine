@@ -10,6 +10,7 @@
 #include <stdexcept>
 #include <unordered_map>
 
+#include "src/base/logging.h"
 #include "src/flags/flags.h"
 #include "src/torque/ast.h"
 #include "src/torque/constants.h"
@@ -1967,7 +1968,7 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
       {ANNOTATION_NO_VERIFIER, ANNOTATION_CPP_RELAXED_STORE,
        ANNOTATION_CPP_RELAXED_LOAD, ANNOTATION_CPP_RELEASE_STORE,
        ANNOTATION_CPP_ACQUIRE_LOAD},
-      {ANNOTATION_IF, ANNOTATION_IFNOT});
+      {ANNOTATION_IF, ANNOTATION_IFNOT, ANNOTATION_REQUIRE_PASSKEY});
   bool generate_verify = !annotations.Contains(ANNOTATION_NO_VERIFIER);
   FieldSynchronization write_synchronization = FieldSynchronization::kNone;
   if (annotations.Contains(ANNOTATION_CPP_RELEASE_STORE)) {
@@ -1981,6 +1982,8 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
   } else if (annotations.Contains(ANNOTATION_CPP_RELAXED_LOAD)) {
     read_synchronization = FieldSynchronization::kRelaxed;
   }
+  base::Optional<std::string> pass_key_param =
+      annotations.GetStringParam(ANNOTATION_REQUIRE_PASSKEY);
   std::vector<ConditionalAnnotation> conditions;
   base::Optional<std::string> if_condition =
       annotations.GetStringParam(ANNOTATION_IF);
@@ -2022,7 +2025,8 @@ base::Optional<ParseResult> MakeClassField(ParseResultIterator* child_results) {
                                           const_qualified,
                                           generate_verify,
                                           read_synchronization,
-                                          write_synchronization}};
+                                          write_synchronization,
+                                          pass_key_param}};
 }
 
 base::Optional<ParseResult> MakeStructField(

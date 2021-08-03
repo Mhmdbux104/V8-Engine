@@ -942,6 +942,7 @@ struct ClassFieldExpression {
   bool generate_verify;
   FieldSynchronization read_synchronization;
   FieldSynchronization write_synchronization;
+  base::Optional<std::string> pass_key_param;
 };
 
 struct LabelAndTypes {

@@ -5,6 +5,7 @@
 #include "src/torque/type-visitor.h"
 
 #include "src/common/globals.h"
+#include "src/torque/constants.h"
 #include "src/torque/declarable.h"
 #include "src/torque/global-context.h"
 #include "src/torque/server-data.h"
@@ -209,7 +210,8 @@ const StructType* TypeVisitor::ComputeType(
             field.const_qualified,
             false,
             FieldSynchronization::kNone,
-            FieldSynchronization::kNone};
+            FieldSynchronization::kNone,
+            {}};
     auto optional_size = SizeOf(f.name_and_type.type);
     struct_type->RegisterField(f);
     // Offsets are assigned based on an assumption of no space between members.
@@ -431,7 +433,8 @@ void TypeVisitor::VisitClassFieldsAndMethods(
          field_expression.const_qualified,
          field_expression.generate_verify,
          field_expression.read_synchronization,
-         field_expression.write_synchronization});
+         field_expression.write_synchronization,
+         field_expression.pass_key_param});
     ResidueClass field_size = std::get<0>(field.GetFieldSizeInformation());
     if (field.index) {
       // Validate that a value at any index in a packed array is aligned

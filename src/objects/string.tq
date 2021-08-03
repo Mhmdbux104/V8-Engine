@@ -112,8 +112,8 @@ extern class SeqTwoByteString extends SeqString {
 @generateBodyDescriptor
 @doNotGenerateCast
 extern class SlicedString extends String {
-  parent: String;
-  offset: Smi;
+  @requirePassKey(Factory) parent: String;
+  @requirePassKey(Factory) offset: Smi;
 }
 
 @generateBodyDescriptor
