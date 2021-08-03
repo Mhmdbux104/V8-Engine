@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46caa09f_4a026928",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T11:24:21Z",
+      "side": 1,
+      "message": "Looks like you\u0027re right!\n\n\u003e Also, we will still need this function anyway for other conditions like profiler and debugger being enabled.\n\nI don\u0027t get this comment though. I\u0027m not suggesting to remove the function.",
+      "parentUuid": "cdc42081_e113016a",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
