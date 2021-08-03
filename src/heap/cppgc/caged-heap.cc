@@ -72,6 +72,7 @@ CagedHeap::CagedHeap(HeapBase* heap_base, PageAllocator* platform_allocator)
     : reserved_area_(ReserveCagedHeap(platform_allocator)) {
   using CagedAddress = CagedHeap::AllocatorType::Address;
 
+  DCHECK_NOT_NULL(reserved_area_.address());
   DCHECK_NOT_NULL(heap_base);
 
   CHECK(platform_allocator->SetPermissions(
