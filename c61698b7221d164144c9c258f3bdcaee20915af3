@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d136496_34c0da6f",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-03T11:35:23Z",
+      "side": 1,
+      "message": "Thanks! Done",
+      "parentUuid": "1b960435_1adc690a",
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4a1d28_dff10ce5",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-08-02T09:44:15Z",
       "side": 1,
       "message": "Previously you could only enter one of the branches. Now you can enter both. Is that intended?\nIt seems to me that the second call to set_code would override the first one which isn\u0027t necessarily the intended result. You could simply return in the above if to maintain the current semantics.",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 4
+      },
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5584b7_639da491",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-03T11:35:23Z",
+      "side": 1,
+      "message": "Good point. Added a return in the earlier if. Once we set the code to compileLazy we no longer need to do this. NeedsResetDueToFlushedBaselineCode would return false, we won\u0027t enter if but adding a return in if makes it clear that once we set to compilelazy no further action is needed.",
+      "parentUuid": "fc4a1d28_dff10ce5",
       "range": {
         "startLine": 354,
         "startChar": 2,
