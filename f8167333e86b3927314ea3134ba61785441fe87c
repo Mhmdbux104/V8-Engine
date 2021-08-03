@@ -162,6 +162,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d89f64d9_371406b8",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-03T11:46:59Z",
+      "side": 1,
+      "message": "Right. I was just thinking since we need this function anyway having these FLAGs here is probably OK too.",
+      "parentUuid": "46caa09f_4a026928",
+      "revId": "f8167333e86b3927314ea3134ba61785441fe87c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dce89ac7_1eeb457f",
         "filename": "src/execution/isolate.h",
         "patchSetId": 2
