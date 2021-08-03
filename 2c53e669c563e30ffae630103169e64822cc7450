@@ -16,6 +16,103 @@
       "message": "Marking this active for an initial look. Alternatively to TinyRefs we could just store Refs in the graph and take the (maybe smallish?) memory hit.",
       "revId": "2c53e669c563e30ffae630103169e64822cc7450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61ee006_1f803e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T14:13:57Z",
+      "side": 1,
+      "message": "As mentioned in the meeting, approach lgtm.",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db5e8b82_e803c037",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T14:13:57Z",
+      "side": 1,
+      "message": "I don\u0027t see where these are needed, can you give an example?",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ba4a2ad_337522d1",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T14:13:57Z",
+      "side": 1,
+      "message": "kCrashOnError for better error messages",
+      "range": {
+        "startLine": 3210,
+        "startChar": 36,
+        "endLine": 3210,
+        "endChar": 37
+      },
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61bed827_9a89acb7",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T14:13:57Z",
+      "side": 1,
+      "message": "I\u0027d prefer Name##TinyRef.",
+      "range": {
+        "startLine": 215,
+        "startChar": 22,
+        "endLine": 215,
+        "endChar": 37
+      },
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64623315_a037f900",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-03T14:13:57Z",
+      "side": 1,
+      "message": "Would be nice if we can make this private or even remove it (perhaps in favor of friend\u0027ing operator\u003d\u003d etc. if needed)",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
