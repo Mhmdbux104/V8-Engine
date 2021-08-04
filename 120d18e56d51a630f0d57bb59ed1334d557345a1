@@ -69,6 +69,24 @@
       "parentUuid": "d1a3c9fa_3a46ecaf",
       "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de6f2be5_9f8a45b5",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-04T15:57:27Z",
+      "side": 1,
+      "message": "If we have to use \"decltype\" it\u0027s not such a simplification, I thought it would still be deduced automatically. Feel free to use the other version if you prefer then.\nThanks for adding the comment. I don\u0027t think it would be too much trouble to debug such a small macro TBH but at least now the purpose is clear, still LGTM.",
+      "parentUuid": "a060ecfe_ebb15b90",
+      "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
