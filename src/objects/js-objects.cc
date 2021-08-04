@@ -303,9 +303,18 @@ V8_WARN_UNUSED_RESULT Maybe<bool> FastAssign(
           descriptors.PatchValue(map->instance_descriptors(isolate));
         }
       } else {
-        if (excluded_properties != nullptr &&
-            HasExcludedProperty(excluded_properties, next_key)) {
-          continue;
+        // We convert string to number if possible as the key would've been
+        // strings instead.
+        if (excluded_properties != nullptr) {
+          uint32_t property_num;
+          Handle<Object> property_key = next_key;
+          if (property_key->IsString() &&
+              String::cast(*next_key).AsArrayIndex(&property_num)) {
+            property_key = isolate->factory()->NewNumberFromUint(property_num);
+          }
+          if (HasExcludedProperty(excluded_properties, property_key)) {
+            continue;
+          }
         }
 
         // 4a ii 2. Perform ? CreateDataProperty(target, nextKey, propValue).
@@ -381,6 +390,11 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
   // 4. Repeat for each element nextKey of keys in List order,
   for (int i = 0; i < keys->length(); ++i) {
     Handle<Object> next_key(keys->get(i), isolate);
+    if (excluded_properties != nullptr &&
+        HasExcludedProperty(excluded_properties, next_key)) {
+      continue;
+    }
+
     // 4a i. Let desc be ? from.[[GetOwnProperty]](nextKey).
     PropertyDescriptor desc;
     Maybe<bool> found =
@@ -404,11 +418,6 @@ Maybe<bool> JSReceiver::SetOrCopyDataProperties(
                                        Just(ShouldThrow::kThrowOnError)),
             Nothing<bool>());
       } else {
-        if (excluded_properties != nullptr &&
-            HasExcludedProperty(excluded_properties, next_key)) {
-          continue;
-        }
-
         // 4a ii 2. Perform ! CreateDataProperty(target, nextKey, propValue).
         PropertyKey key(isolate, next_key);
         LookupIterator it(isolate, target, key, LookupIterator::OWN);
