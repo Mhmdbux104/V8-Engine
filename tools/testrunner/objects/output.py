@@ -70,6 +70,9 @@ class Output(object):
   def exit_code_string(self):
     return "%d [%02X]" % (self.exit_code, self.exit_code & 0xffffffff)
 
+  def HasFailed(self):
+    return self.exit_code not in [0, 1]
+
 
 class _NullOutput(Output):
   """Useful to signal that the binary has not been run."""
