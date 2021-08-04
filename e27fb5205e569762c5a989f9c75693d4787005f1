@@ -16,6 +16,23 @@
       "message": "Hey Simon,\n\nHere\u0027s a fix to report source positions in terms of the \"known entity\" instead of the \"unknown source\". Please take a look.\n\nthanks,\nBenedikt",
       "revId": "e27fb5205e569762c5a989f9c75693d4787005f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2accd74_53b24902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2021-08-04T11:53:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e27fb5205e569762c5a989f9c75693d4787005f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
