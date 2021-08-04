@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eae99a5b_d6502866",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-04T08:07:10Z",
+      "side": 1,
+      "message": "Just to check, visiting the baseline data field here means that when the baseline code is flushed away, it\u0027s replaced by the (still live) bytecode?",
+      "parentUuid": "15ab204a_0c7f7670",
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc4a1d28_dff10ce5",
         "filename": "src/objects/js-function-inl.h",
         "patchSetId": 11
