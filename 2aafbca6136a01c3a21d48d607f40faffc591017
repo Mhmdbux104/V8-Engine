@@ -33,6 +33,46 @@
       "message": "src/wasm LGTM",
       "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "250addb0_654c73ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-04T11:24:14Z",
+      "side": 1,
+      "message": "src/base lgtm with a nit/suggestion.",
+      "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e805436_a522aa97",
+        "filename": "src/base/platform/elapsed-timer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-04T11:24:14Z",
+      "side": 1,
+      "message": "nit/suggestion: since start_ticks_ and pause_elapsed_ are in union type, maybe we should be more defensive and write setters and getters with DCHECKs, to avoid misunderstanding in the future. Like:\nTimeTicks start_tick() {\n  DCHECK(IsStarted());\n  DCHECK(!is_paused_);\n  return start_tick_;\n}\nvoid set_start_tick(TimeTicks start_tick) {\n  DCHECK(!is_paused_);\n  start_tick_ \u003d start_tick;\n}\nand the equivalent for pause_elapsed with DCHECK(is_paused_).\nYou can then remove the other DCHECKs around the class.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
