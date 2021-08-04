@@ -73,6 +73,30 @@
       },
       "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2013918d_e31a3cc0",
+        "filename": "src/base/platform/elapsed-timer.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-04T13:02:38Z",
+      "side": 1,
+      "message": "You\u0027re right, having the setters is cleaner and safer",
+      "parentUuid": "0e805436_a522aa97",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 23
+      },
+      "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
