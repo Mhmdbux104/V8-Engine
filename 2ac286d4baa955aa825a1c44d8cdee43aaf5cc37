@@ -33,6 +33,24 @@
       "message": "nit: const if possible, especially since it\u0027s public",
       "revId": "2ac286d4baa955aa825a1c44d8cdee43aaf5cc37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4181af99_cfe0b214",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-04T07:34:23Z",
+      "side": 1,
+      "message": "Ah right, this works here. \nI should convert the whole struct to a class later.",
+      "parentUuid": "8e69d8b6_6e779afe",
+      "revId": "2ac286d4baa955aa825a1c44d8cdee43aaf5cc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
