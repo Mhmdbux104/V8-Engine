@@ -5,25 +5,26 @@
 #include "include/v8config.h"
 #include "src/trap-handler/trap-handler-simulator.h"
 
-#if V8_OS_MACOSX
-#define SYMBOL(name) "_" #name
-#else  // !V8_OS_MACOSX
-#define SYMBOL(name) #name
-#endif  // !V8_OS_MACOSX
+#if !V8_OS_LINUX
+#error "The inline assembly only works on Linux so far."
+#endif
 
-// Define the ProbeMemory function declared in trap-handler-simulators.h.
 asm(
-    ".globl " SYMBOL(ProbeMemory) "                 \n"
-    ".globl " SYMBOL(v8_probe_memory_address) "     \n"
-    ".globl " SYMBOL(v8_probe_memory_continuation) "\n"
-    SYMBOL(ProbeMemory) ":                          \n"
+    // Define the ProbeMemory function declared in trap-handler-simulators.h.
+    ".pushsection .text                             \n"
+    ".globl ProbeMemory                             \n"
+    ".type ProbeMemory, %function                   \n"
+    ".globl v8_probe_memory_address                 \n"
+    ".globl v8_probe_memory_continuation            \n"
+    "ProbeMemory:                                   \n"
     // First parameter (address) passed in %rdi.
     // The second parameter (pc) is unused here. It is read by the trap handler
     // instead.
-    SYMBOL(v8_probe_memory_address) ":              \n"
+    "v8_probe_memory_address:                       \n"
     "  movb (%rdi), %al                             \n"
     // Return 0 on success.
     "  xorl %eax, %eax                              \n"
-    SYMBOL(v8_probe_memory_continuation) ":         \n"
+    "v8_probe_memory_continuation:                  \n"
     // If the trap handler continues here, it wrote the landing pad in %rax.
-    "  ret                                          \n");
+    "  ret                                          \n"
+    ".popsection                                    \n");
