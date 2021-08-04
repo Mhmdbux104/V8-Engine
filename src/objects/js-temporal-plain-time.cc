@@ -1,0 +1,361 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/objects/js-temporal-plain-time.h"
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-temporal-calendar.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal.h"
+#include "src/objects/objects-inl.h"
+
+namespace v8 {
+namespace internal {
+
+using temporal::AddTime;
+using temporal::CompareTemporalTime;
+using temporal::DurationRecord;
+using temporal::IsValidTime;
+using temporal::converter::SystemDateTime;
+using temporal::converter::ToTemporalDate;
+using temporal::converter::ToTemporalDateTime;
+using temporal::converter::ToTemporalTime;
+using temporal::creator::CreateTemporalDateTime;
+using temporal::creator::CreateTemporalTime;
+using temporal::fields::ToLimitedTemporalDuration;
+using temporal::options::Precision;
+using temporal::options::ShowOverflow;
+using temporal::options::Unit;
+using temporal::writer::TemporalTimeToString;
+
+// #sec-temporal.now.plaintimeiso
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             JSTemporalCalendar::GetISO8601Calendar(isolate),
+                             JSTemporalPlainTime);
+  // 2. Let dateTime be ? SystemDateTime(temporalTimeZoneLike, calendar).
+  Handle<JSTemporalPlainDateTime> date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, date_time,
+      SystemDateTime(isolate, temporal_time_zone_like, calendar),
+      JSTemporalPlainTime);
+  // 3. Return ! CreateTemporalTime(dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]]).
+  return CreateTemporalTime(
+      isolate, date_time->iso_hour(), date_time->iso_minute(),
+      date_time->iso_second(), date_time->iso_millisecond(),
+      date_time->iso_microsecond(), date_time->iso_nanosecond());
+}
+
+// #sec-temporal-plaintime-constructor
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Constructor(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<Object> hour_obj, Handle<Object> minute_obj,
+    Handle<Object> second_obj, Handle<Object> millisecond_obj,
+    Handle<Object> microsecond_obj, Handle<Object> nanosecond_obj) {
+  // 1. If NewTarget is undefined, then
+  // a. Throw a TypeError exception.
+  if (new_target->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                                 isolate->factory()->NewStringFromStaticChars(
+                                     "Temporal.PlainTime")),
+                    JSTemporalPlainTime);
+  }
+
+#define CHECK_FIELD(name)                                              \
+  Handle<Object> number_##name;                                        \
+  /* x. Let hour be ? ToIntegerOrInfinity(hour). */                    \
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_##name,                   \
+                             Object::ToInteger(isolate, name##_obj),   \
+                             JSTemporalPlainTime);                     \
+  int32_t name = NumberToInt32(*number_##name);                        \
+  /* x+1. If hour is +∞ or -∞, throw a RangeError exception. */    \
+  if (!std::isfinite(number_##name->Number())) {                       \
+    THROW_NEW_ERROR(isolate,                                           \
+                    NewRangeError(MessageTemplate::kInvalidTimeValue), \
+                    JSTemporalPlainTime);                              \
+  }
+
+  CHECK_FIELD(hour);
+  CHECK_FIELD(minute);
+  CHECK_FIELD(second);
+  CHECK_FIELD(millisecond);
+  CHECK_FIELD(microsecond);
+  CHECK_FIELD(nanosecond);
+#undef CHECK_FIELD
+
+  // 14. Return ? CreateTemporalTime(hour, minute, second, millisecond,
+  // microsecond, nanosecond, NewTarget).
+  return CreateTemporalTime(isolate, target, new_target, hour, minute, second,
+                            millisecond, microsecond, nanosecond);
+}
+
+// #sec-temporal.plaintime.from
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::From(
+    Isolate* isolate, Handle<Object> item,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainTime)}
+
+// #sec-temporal.plaintime.compare
+MaybeHandle<Smi> JSTemporalPlainTime::Compare(Isolate* isolate,
+                                              Handle<Object> one_obj,
+                                              Handle<Object> two_obj) {
+  // 1. Set one to ? ToTemporalTime(one).
+  Handle<JSTemporalPlainTime> one;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, one, ToTemporalTime(isolate, one_obj, ShowOverflow::kConstrain),
+      Smi);
+  // 2. Set two to ? ToTemporalTime(two).
+  Handle<JSTemporalPlainTime> two;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, two, ToTemporalTime(isolate, two_obj, ShowOverflow::kConstrain),
+      Smi);
+  // 3. Return 𝔽(! CompareTemporalTime(one.[[ISOHour]], one.[[ISOMinute]],
+  // one.[[ISOSecond]], one.[[ISOMillisecond]], one.[[ISOMicrosecond]],
+  // one.[[ISONanosecond]], two.[[ISOHour]], two.[[ISOMinute]],
+  // two.[[ISOSecond]], two.[[ISOMillisecond]], two.[[ISOMicrosecond]],
+  // two.[[ISONanosecond]])).
+  return Handle<Smi>(
+      Smi::FromInt(CompareTemporalTime(
+          one->iso_hour(), one->iso_minute(), one->iso_second(),
+          one->iso_millisecond(), one->iso_microsecond(), one->iso_nanosecond(),
+          two->iso_hour(), two->iso_minute(), two->iso_second(),
+          two->iso_millisecond(), two->iso_microsecond(),
+          two->iso_nanosecond())),
+      isolate);
+}
+
+namespace {
+// #sec-temporal.plaintime.prototype.add
+// #sec-temporal.plaintime.prototype.subtract
+MaybeHandle<JSTemporalPlainTime> AddOrSubtract(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> temporal_duration_like, int factor) {
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Let duration be ? ToLimitedTemporalDuration(temporalDurationLike, « »).
+  Maybe<DurationRecord> maybe_duration = ToLimitedTemporalDuration(
+      isolate, temporal_duration_like, std::set<Unit>({}));
+  MAYBE_RETURN(maybe_duration, Handle<JSTemporalPlainTime>());
+  DurationRecord duration = maybe_duration.FromJust();
+  // 4. Let result be ! AddTime(temporalTime.[[ISOHour]],
+  // temporalTime.[[ISOMinute]], temporalTime.[[ISOSecond]],
+  // temporalTime.[[ISOMillisecond]], temporalTime.[[ISOMicrosecond]],
+  // temporalTime.[[ISONanosecond]], −duration.[[Hours]], −duration.[[Minutes]],
+  // −duration.[[Seconds]], −duration.[[Milliseconds]],
+  // −duration.[[Microseconds]], −duration.[[Nanoseconds]]).
+  DurationRecord result =
+      AddTime(handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+              handle->iso_millisecond(), handle->iso_microsecond(),
+              handle->iso_nanosecond(), factor * duration.hours,
+              factor * duration.minutes, factor * duration.seconds,
+              factor * duration.milliseconds, factor * duration.microseconds,
+              factor * duration.nanoseconds);
+  // 5. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  CHECK(IsValidTime(isolate, result.hours, result.minutes, result.seconds,
+                    result.milliseconds, result.microseconds,
+                    result.nanoseconds));
+  // 6. Return ? CreateTemporalTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]).
+  return CreateTemporalTime(isolate, result.hours, result.minutes,
+                            result.seconds, result.milliseconds,
+                            result.microseconds, result.nanoseconds);
+}
+}  // namespace
+
+// #sec-temporal.plaintime.prototype.add
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Add(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> temporal_duration_like) {
+  return AddOrSubtract(isolate, handle, temporal_duration_like, 1);
+}
+
+// #sec-temporal.plaintime.prototype.subtract
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Subtract(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> temporal_duration_like) {
+  return AddOrSubtract(isolate, handle, temporal_duration_like, -1);
+}
+
+// #sec-temporal.plaintime.prototype.with
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::With(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> temporal_time_like,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainTime)}
+
+// #sec-temporal.plaintime.prototype.until
+MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Until(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle, Handle<Object> other,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalDuration)}
+
+// #sec-temporal.plaintime.prototype.since
+MaybeHandle<JSTemporalDuration> JSTemporalPlainTime::Since(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle, Handle<Object> other,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalDuration)}
+
+// #sec-temporal.plaintime.prototype.round
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainTime::Round(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainTime)}
+
+// #sec-temporal.plaintime.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainTime::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> other_obj) {
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Set other to ? ToTemporalTime(other).
+  Handle<JSTemporalPlainTime> other;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, other,
+      ToTemporalTime(isolate, other_obj, ShowOverflow::kConstrain), Oddball);
+  // 4. If temporalTime.[[ISOHour]] ≠ other.[[ISOHour]], return false.
+  if (handle->iso_hour() != other->iso_hour())
+    return isolate->factory()->false_value();
+  // 5. If temporalTime.[[ISOMinute]] ≠ other.[[ISOMinute]], return false.
+  if (handle->iso_minute() != other->iso_minute())
+    return isolate->factory()->false_value();
+  // 6. If temporalTime.[[ISOSecond]] ≠ other.[[ISOSecond]], return false.
+  if (handle->iso_second() != other->iso_second())
+    return isolate->factory()->false_value();
+  // 7. If temporalTime.[[ISOMillisecond]] ≠ other.[[ISOMillisecond]], return
+  // false.
+  if (handle->iso_millisecond() != other->iso_millisecond())
+    return isolate->factory()->false_value();
+  // 8. If temporalTime.[[ISOMicrosecond]] ≠ other.[[ISOMicrosecond]], return
+  // false.
+  if (handle->iso_microsecond() != other->iso_microsecond())
+    return isolate->factory()->false_value();
+  // 9. If temporalTime.[[ISONanosecond]] ≠ other.[[ISONanosecond]], return
+  // false.
+  if (handle->iso_nanosecond() != other->iso_nanosecond())
+    return isolate->factory()->false_value();
+  // 10. Return true.
+  return isolate->factory()->true_value();
+}
+
+// #sec-temporal.plaintime.prototype.toplaindatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainTime::ToPlainDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> temporal_date_like) {
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Set temporalDate to ? ToTemporalDate(temporalDate).
+  Handle<JSTemporalPlainDate> temporal_date;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, temporal_date,
+                             ToTemporalDate(isolate, temporal_date_like),
+                             JSTemporalPlainDateTime);
+  // 4. Return ? CreateTemporalDateTime(temporalDate.[[ISOYear]],
+  // temporalDate.[[ISOMonth]], temporalDate.[[ISODay]],
+  // temporalTime.[[ISOHour]], temporalTime.[[ISOMinute]],
+  // temporalTime.[[ISOSecond]], temporalTime.[[ISOMillisecond]],
+  // temporalTime.[[ISOMicrosecond]], temporalTime.[[ISONanosecond]],
+  // temporalDate.[[Calendar]]).
+  return CreateTemporalDateTime(
+      isolate, temporal_date->iso_year(), temporal_date->iso_month(),
+      temporal_date->iso_day(), handle->iso_hour(), handle->iso_minute(),
+      handle->iso_second(), handle->iso_millisecond(),
+      handle->iso_microsecond(), handle->iso_nanosecond(),
+      Handle<JSReceiver>(temporal_date->calendar(), isolate));
+}
+
+// #sec-temporal.plaintime.prototype.tozoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainTime::ToZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle, Handle<Object> item) {
+  TEMPORAL_UNIMPLEMENTED(JSTemporalZonedDateTime)
+}
+
+#define ADD_INT_FIELD(obj, str, field)                                       \
+  JSObject::AddProperty(isolate, obj, factory->str##_string(),               \
+                        Handle<Smi>(Smi::FromInt(handle->field()), isolate), \
+                        NONE);
+
+// #sec-temporal.plaintime.prototype.getisofields
+MaybeHandle<JSReceiver> JSTemporalPlainTime::GetISOFields(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle) {
+  Factory* factory = isolate->factory();
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalTime,
+  // [[InitializedTemporalTime]]).
+  // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
+  Handle<JSObject> fields =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
+  // temporalTime.[[Calendar]]).
+  Handle<JSTemporalCalendar> iso8601_calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, iso8601_calendar,
+                             JSTemporalCalendar::GetISO8601Calendar(isolate),
+                             JSTemporalPlainTime);
+  JSObject::AddProperty(isolate, fields, factory->calendar_string(),
+                        iso8601_calendar, NONE);
+
+  // 5. Perform ! CreateDataPropertyOrThrow(fields, "isoHour",
+  // 𝔽(temporalTime.[[ISOHour]])).
+  // 6. Perform ! CreateDataPropertyOrThrow(fields, "isoMicrosecond",
+  // 𝔽(temporalTime.[[ISOMicrosecond]])).
+  // 7. Perform ! CreateDataPropertyOrThrow(fields, "isoMillisecond",
+  // 𝔽(temporalTime.[[ISOMillisecond]])).
+  // 8. Perform ! CreateDataPropertyOrThrow(fields, "isoMinute",
+  // 𝔽(temporalTime.[[ISOMinute]])).
+  // 9. Perform ! CreateDataPropertyOrThrow(fields, "isoNanosecond",
+  // 𝔽(temporalTime.[[ISONanosecond]])).
+  // 10. Perform ! CreateDataPropertyOrThrow(fields, "isoSecond",
+  // 𝔽(temporalTime.[[ISOSecond]])).
+  ADD_INT_FIELD(fields, isoHour, iso_hour)
+  ADD_INT_FIELD(fields, isoMicrosecond, iso_microsecond)
+  ADD_INT_FIELD(fields, isoMillisecond, iso_millisecond)
+  ADD_INT_FIELD(fields, isoMinute, iso_minute)
+  ADD_INT_FIELD(fields, isoNanosecond, iso_nanosecond)
+  ADD_INT_FIELD(fields, isoSecond, iso_second)
+  // 11. Return fields.
+  return fields;
+}
+
+// #sec-temporal.plaintime.prototype.tostring
+MaybeHandle<String> JSTemporalPlainTime::ToString(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> options) {
+  // TODO(ftang) - add the right code here . For now do the same as toJSON
+  return TemporalTimeToString(isolate, handle->iso_hour(), handle->iso_minute(),
+                              handle->iso_second(), handle->iso_millisecond(),
+                              handle->iso_microsecond(),
+                              handle->iso_nanosecond(), Precision::kAuto);
+}
+
+// #sec-temporal.plaintime.prototype.tolocalestring
+MaybeHandle<String> JSTemporalPlainTime::ToLocaleString(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle,
+    Handle<Object> locales, Handle<Object> options) {
+  return TemporalTimeToString(isolate, handle->iso_hour(), handle->iso_minute(),
+                              handle->iso_second(), handle->iso_millisecond(),
+                              handle->iso_microsecond(),
+                              handle->iso_nanosecond(), Precision::kAuto);
+}
+
+// #sec-temporal.plaintime.prototype.tojson
+MaybeHandle<String> JSTemporalPlainTime::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainTime> handle) {
+  return TemporalTimeToString(isolate, handle->iso_hour(), handle->iso_minute(),
+                              handle->iso_second(), handle->iso_millisecond(),
+                              handle->iso_microsecond(),
+                              handle->iso_nanosecond(), Precision::kAuto);
+}
+
+}  // namespace internal
+}  // namespace v8
