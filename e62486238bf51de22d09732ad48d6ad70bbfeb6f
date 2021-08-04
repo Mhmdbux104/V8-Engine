@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "e62486238bf51de22d09732ad48d6ad70bbfeb6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c428b6_ddff8a51",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-04T08:23:29Z",
+      "side": 1,
+      "message": "A comment seems helpful here why non-empty options lead to a bailout.",
+      "revId": "e62486238bf51de22d09732ad48d6ad70bbfeb6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
