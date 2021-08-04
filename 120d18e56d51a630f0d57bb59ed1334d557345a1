@@ -51,6 +51,24 @@
       "message": "Can we just inline this function in {set_#field}? I think it would be just as readable, if not more.\nI also don\u0027t understand why we need the second template parameter, shouldn\u0027t {new_value} be a {T} too, or at least be implicitly convertible to a {T}?\nWe also never use a non-default value for the third argument, couldn\u0027t we just remove it and change the DCHECK to:\n\n  DCHECK_EQ(*ptr, T{});\n  \n?",
       "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a060ecfe_ebb15b90",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-04T15:16:53Z",
+      "side": 1,
+      "message": "Ack, I removed the \"default_value\" parameter, and replaced the \"V\" type parameter by a \"decltype(field)\" in the macro.\nThe reason for not inlining the method is that code in macros is difficult to debug (step through), so I\u0027d like to keep the macro as small as possible. I added a comment now to explain this. Let me know if you think this does not make sense :)",
+      "parentUuid": "d1a3c9fa_3a46ecaf",
+      "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
