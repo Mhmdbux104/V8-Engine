@@ -1848,8 +1848,8 @@ void TurboAssembler::CallBuiltin(Builtin builtin) {
   if (options().short_builtin_calls) {
     call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   } else {
-    Move(kScratchRegister, BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET);
-    call(kScratchRegister);
+    // need to change Update RelocInfo type?
+    call(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   }
 }
 
@@ -1859,7 +1859,8 @@ void TurboAssembler::TailCallBuiltin(Builtin builtin) {
   if (options().short_builtin_calls) {
     jmp(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   } else {
-    Jump(BuiltinEntry(builtin), RelocInfo::OFF_HEAP_TARGET);
+    // need to change Update RelocInfo type?
+    jmp(BuiltinEntry(builtin), RelocInfo::RUNTIME_ENTRY);
   }
 }
 

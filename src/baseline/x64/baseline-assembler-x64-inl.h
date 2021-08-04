@@ -124,7 +124,8 @@ void BaselineAssembler::CallBuiltin(Builtin builtin) {
   } else {
     ASM_CODE_COMMENT_STRING(masm_,
                             __ CommentForOffHeapTrampoline("call", builtin));
-    __ Call(__ EntryFromBuiltinAsOperand(builtin));
+    // Generate pc-relative call.
+    __ CallBuiltin(builtin);
   }
 }
 
@@ -135,7 +136,8 @@ void BaselineAssembler::TailCallBuiltin(Builtin builtin) {
   } else {
     ASM_CODE_COMMENT_STRING(
         masm_, __ CommentForOffHeapTrampoline("tail call", builtin));
-    __ Jump(__ EntryFromBuiltinAsOperand(builtin));
+    // Generate pc-relative jump.
+    __ TailCallBuiltin(builtin);
   }
 }
 
