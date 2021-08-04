@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b59f0c_22f00397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-04T11:29:06Z",
+      "side": 1,
+      "message": "Let\u0027s continue with the removal, as discussed, we have full pprof support which yields equally valuable data.",
+      "revId": "d2675509418fb9d473acbce13bb303a227fcfe74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
