@@ -87,6 +87,24 @@
       "parentUuid": "a060ecfe_ebb15b90",
       "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28331a3a_163939e6",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-04T16:10:35Z",
+      "side": 1,
+      "message": "Without explicitly specifying it, the compiler would not know how to deduce the type if e.g. assigning a \"Vector\u003cint\u003e\" to a \"Vector\u003cconst int\u003e\".\nI have no strong preference between an additional template parameter and the decltype, so I\u0027ll just leave it as it is now.",
+      "parentUuid": "de6f2be5_9f8a45b5",
+      "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
