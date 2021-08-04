@@ -16,6 +16,29 @@
       "message": "Leszek PTAL at this small fix. I didn\u0027t add the CF test case since it already doesn\u0027t reproduce anymore in today\u0027s V8.",
       "revId": "f4f98b43bd710dc67c98fdc795437634971da685",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663640a0_92d79973",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-04T09:02:58Z",
+      "side": 1,
+      "message": "maybe worth transforming this to push the negation inside the parentheses? \n\n    return ref_count_ !\u003d 0 || ...",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 8
+      },
+      "revId": "f4f98b43bd710dc67c98fdc795437634971da685",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
