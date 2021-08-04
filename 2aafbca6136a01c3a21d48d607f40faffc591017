@@ -16,6 +16,23 @@
       "message": "victorgomes@ owner PTAL src/base* \nthibaudm@ PTAL function-compiler.cc\nthibaudm@ PTAL safepoint.cc",
       "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cb45b8_a2e7dfda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-04T09:46:44Z",
+      "side": 1,
+      "message": "src/wasm LGTM",
+      "revId": "2aafbca6136a01c3a21d48d607f40faffc591017",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
