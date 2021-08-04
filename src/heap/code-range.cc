@@ -9,6 +9,8 @@
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
 
+extern char __executable_start;
+
 namespace v8 {
 namespace internal {
 
@@ -26,14 +28,15 @@ base::LazyInstance<std::weak_ptr<CodeRange>>::type process_wide_code_range_ =
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodeRangeAddressHint, GetCodeRangeAddressHint)
 
-void FunctionInStaticBinaryForAddressHint() {}
 }  // anonymous namespace
 
 Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
   auto it = recently_freed_.find(code_range_size);
   if (it == recently_freed_.end() || it->second.empty()) {
-    return FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
+    // might need to add random offset to avoid security issue
+    size_t random_offset = 0;
+    return (size_t)&__executable_start - code_range_size * 2 - random_offset;
   }
   Address result = it->second.back();
   it->second.pop_back();
