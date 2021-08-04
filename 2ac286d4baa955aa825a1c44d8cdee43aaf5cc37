@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "2ac286d4baa955aa825a1c44d8cdee43aaf5cc37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e69d8b6_6e779afe",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-04T06:19:24Z",
+      "side": 1,
+      "message": "nit: const if possible, especially since it\u0027s public",
+      "revId": "2ac286d4baa955aa825a1c44d8cdee43aaf5cc37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
