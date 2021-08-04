@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455f0746_3ddc9b2e",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-04T08:09:53Z",
+      "side": 1,
+      "message": "Yes, That\u0027s right. That\u0027s why we store it in code_flushing_candidates which will be visited during the atomic pause. If baseline code is not reachable from anywhere else we store bytecode_array which should be live since we are visiting it here.",
+      "parentUuid": "eae99a5b_d6502866",
+      "revId": "c61698b7221d164144c9c258f3bdcaee20915af3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc4a1d28_dff10ce5",
