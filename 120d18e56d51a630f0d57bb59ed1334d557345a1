@@ -16,6 +16,41 @@
       "message": "PTAL. Let me know if you think this is not helpful.",
       "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c43be9_c5eacc24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-04T14:25:32Z",
+      "side": 1,
+      "message": "I think the change makes sense. Just some questions about the design of the setters, LGTM otherwise.",
+      "parentUuid": "0147eff0_974d655a",
+      "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a3c9fa_3a46ecaf",
+        "filename": "src/wasm/baseline/liftoff-compiler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-04T14:25:32Z",
+      "side": 1,
+      "message": "Can we just inline this function in {set_#field}? I think it would be just as readable, if not more.\nI also don\u0027t understand why we need the second template parameter, shouldn\u0027t {new_value} be a {T} too, or at least be implicitly convertible to a {T}?\nWe also never use a non-default value for the third argument, couldn\u0027t we just remove it and change the DCHECK to:\n\n  DCHECK_EQ(*ptr, T{});\n  \n?",
+      "revId": "120d18e56d51a630f0d57bb59ed1334d557345a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
