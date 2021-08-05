@@ -31,6 +31,10 @@
 #include "src/trap-handler/trap-handler-simulator.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#if defined(V8_OS_WIN)
+#include <windows.h>  // MemoryBarrier()
+#endif
+
 namespace v8 {
 namespace internal {
 
