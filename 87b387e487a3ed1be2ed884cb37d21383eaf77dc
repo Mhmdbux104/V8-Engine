@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d11f757_614f43f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Thanks for fixing this long-standing bug. Mostly lgtm, with the main TODO being making a continuation for filter as well.\n\nAFAICT Firefox and Safari already has this behavior, but there is still a non-zero risk that we might break something because the old behavior has shipped for so long in Chrome. We should keep an eye out for breakages.",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90430d3c_0a146ccc",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Nit: Capitalize \u0027there\u0027",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afdc87f1_bfeec258",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Nit: Please name this IsDetached instead of the more generic Bailout",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b65936_4b8dccaa",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Ditto on IsDetached",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39c3f8a_a189e809",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "I think it\u0027s worth having a continuation here to accumulate into `kept`, like the other built-ins, instead of having a bailout branch per iteration through the filter.",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b486abd_884633fc",
+        "filename": "src/builtins/typed-array-filter.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Ditto on IsDetached",
+      "range": {
+        "startLine": 63,
+        "startChar": 12,
+        "endLine": 63,
+        "endChar": 19
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9068ffa_d531d215",
+        "filename": "src/builtins/typed-array-find.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Nit: s/was/is",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75196f7_e2d0bc3b",
+        "filename": "src/builtins/typed-array-find.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Ditto on IsDetached",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6230788_bb7338df",
+        "filename": "src/builtins/typed-array-find.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Ditto on IsDetached",
+      "range": {
+        "startLine": 77,
+        "startChar": 12,
+        "endLine": 77,
+        "endChar": 19
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da4ad2d_d8f494c6",
+        "filename": "src/builtins/typed-array-findindex.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "This is \"return 𝔽(k)\"",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 47
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b4fb098_f30f6542",
+        "filename": "src/builtins/typed-array-foreach.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T16:38:02Z",
+      "side": 1,
+      "message": "Ditto on IsDetached",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
