@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5ff0243_86bd192e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-05T07:42:54Z",
+      "side": 1,
+      "message": "Also, the line should start with \"Bug: \".",
+      "parentUuid": "daaf77d2_1b5cc957",
+      "revId": "87b98b09b42abfc6422620cc40ce5114acbdd22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0fc2715e_9c4a7698",
