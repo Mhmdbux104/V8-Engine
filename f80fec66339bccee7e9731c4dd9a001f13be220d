@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08dec20d_1c0a96a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283828
+      },
+      "writtenOn": "2021-08-05T16:35:03Z",
+      "side": 1,
+      "message": "Hi Bruce, Leszek, Clemens,\n\nCould you take a look at this CL please?\n\nThanks,\nAdam",
+      "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
