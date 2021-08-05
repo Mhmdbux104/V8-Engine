@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "b99590900eb52ee9c5d76580c75468b94ed8c2eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee484f1_51a685c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:31:58Z",
+      "side": 1,
+      "message": "cbruni@ explained offline why this change is needed: PrintStatusTransition prints out the module name, which accesses other fields of the module depending on what the status is. So, the status needs to be set _before_ the call to PrintStatusTransition.",
+      "revId": "b99590900eb52ee9c5d76580c75468b94ed8c2eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
