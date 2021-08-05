@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aea661bc_6e7158ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-08-05T16:42:27Z",
+      "side": 1,
+      "message": "Hi, thanks for the review! I tried to split the continuation part to a separate builtin for filter. Yet the problem is that I didn\u0027t figure out how to pass the torque struct growable_fixed_array::GrowableFixedArray to another builtin and in that builtin to perform Push on it. Torque compiler just complaining that the struct is const or a temporary parameter. Can I have any hint on this to get that work? Thanks!",
+      "parentUuid": "9d11f757_614f43f9",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90430d3c_0a146ccc",
         "filename": "src/builtins/typed-array-every.tq",
         "patchSetId": 4
