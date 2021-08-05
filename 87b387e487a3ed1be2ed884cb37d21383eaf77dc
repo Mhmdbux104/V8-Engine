@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "240911bf_5d896d98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T17:33:31Z",
+      "side": 1,
+      "message": "Ah yeah, it\u0027s a struct which is just splatted out, so you can\u0027t pass it as an argument to or return it from a builtin\n\nWhat you can do to work around is to pass the individual fields of `kept`, and remaking a GrowableFixedArray in the continuation, e.g.\n\n  builtin Continuation(a: FixedArray, c: intptr, l: intptr) {\n    let kept \u003d growable_fixed_array::GrowableFixedArray{array: a, capacity: c, length: l };\n  }\n  \n  ...\n     Continuation(kept.array, kept.capacity, kept.length);\n  ...\n\nThe easiest thing here is probably to copy/paste the lines that make the result TA into the continuation instead of trying to append two fixed arrays into the result.  That is, make the call to the continuation a tail call like in the other built-ins.",
+      "parentUuid": "aea661bc_6e7158ea",
+      "revId": "87b387e487a3ed1be2ed884cb37d21383eaf77dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90430d3c_0a146ccc",
         "filename": "src/builtins/typed-array-every.tq",
         "patchSetId": 4
