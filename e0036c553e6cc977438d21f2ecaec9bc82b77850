@@ -22,6 +22,30 @@
       },
       "revId": "e0036c553e6cc977438d21f2ecaec9bc82b77850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7114c0a2_91b95d9b",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-08-05T16:54:42Z",
+      "side": 0,
+      "message": "I checked out the use cases on the assumption that the keys_ is a fixed_array. The only use case is when KeyCollectionMode::kOwnOnly and the target is a proxy. And this behavior is not exposed to the public API of KeyAccumulator (even KeyAccumulator::key() returns an OrderedHashSet).",
+      "parentUuid": "5003eb69_eb588232",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "e0036c553e6cc977438d21f2ecaec9bc82b77850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
