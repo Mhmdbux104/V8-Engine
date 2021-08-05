@@ -16,6 +16,23 @@
       "message": "Thanks a lot for the review, I really appreciate it.\n\nIf all is good, I\u0027m adding it to the CQ.\n",
       "revId": "ac6ccee5c3a328c0871fb2e546d0628fb169077c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca7dc52_1aca7e45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145695
+      },
+      "writtenOn": "2021-08-05T17:33:48Z",
+      "side": 1,
+      "message": "Humm... I don\u0027t see an option to add to the CQ even with my chromium.org account (I guess committership in V8 is a different flag from commiter status in Chromium/Blink?).\n\nCould someone with the proper permissions please add the patch in the CQ?",
+      "revId": "ac6ccee5c3a328c0871fb2e546d0628fb169077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
