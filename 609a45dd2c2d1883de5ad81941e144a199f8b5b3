@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e506cd1a_9f7d20e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-05T11:55:28Z",
+      "side": 1,
+      "message": "lgtm except for JSHeapCopyReducer (same as in the previous CL).",
+      "revId": "609a45dd2c2d1883de5ad81941e144a199f8b5b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
