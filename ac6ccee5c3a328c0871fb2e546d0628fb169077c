@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d80549_e6e63003",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1210809
+      },
+      "writtenOn": "2021-08-05T17:30:25Z",
+      "side": 1,
+      "message": "Thanks a lot for the review, I really appreciate it.\n\nIf all is good, I\u0027m adding it to the CQ.\n",
+      "revId": "ac6ccee5c3a328c0871fb2e546d0628fb169077c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
