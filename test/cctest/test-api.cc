@@ -23731,7 +23731,7 @@ void RunStreamingTest(const char** chunks, v8::ScriptType type,
           module
               ->InstantiateModule(env.local(), UnexpectedModuleResolveCallback)
               .FromJust());
-      CHECK_EQ(Module::kInstantiated, module->GetStatus());
+      CHECK_EQ(Module::kLinked, module->GetStatus());
       v8::Local<Value> result = module->Evaluate(env.local()).ToLocalChecked();
       CHECK_EQ(Module::kEvaluated, module->GetStatus());
       if (i::FLAG_harmony_top_level_await) {
@@ -24421,7 +24421,7 @@ TEST(CreateSyntheticModule) {
             .IsUndefined());
   CHECK_EQ(i_module->export_names().length(), 1);
   CHECK(i::String::cast(i_module->export_names().get(0)).Equals(*default_name));
-  CHECK_EQ(i_module->status(), i::Module::kInstantiated);
+  CHECK_EQ(i_module->status(), i::Module::kLinked);
   CHECK(module->IsSyntheticModule());
   CHECK(!module->IsSourceTextModule());
   CHECK_EQ(module->GetModuleRequests()->Length(), 0);
@@ -24681,7 +24681,7 @@ TEST(ImportFromSyntheticModuleThrow) {
           context, SyntheticModuleThatThrowsDuringEvaluateResolveCallback)
       .ToChecked();
 
-  CHECK_EQ(module->GetStatus(), Module::kInstantiated);
+  CHECK_EQ(module->GetStatus(), Module::kLinked);
   TryCatch try_catch(isolate);
   v8::MaybeLocal<Value> completion_value = module->Evaluate(context);
   if (i::FLAG_harmony_top_level_await) {

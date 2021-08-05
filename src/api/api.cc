@@ -2106,13 +2106,13 @@ Local<FixedArray> ModuleRequest::GetImportAssertions() const {
 Module::Status Module::GetStatus() const {
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   switch (self->status()) {
-    case i::Module::kUninstantiated:
-    case i::Module::kPreInstantiating:
-      return kUninstantiated;
-    case i::Module::kInstantiating:
-      return kInstantiating;
-    case i::Module::kInstantiated:
-      return kInstantiated;
+    case i::Module::kUnlinked:
+    case i::Module::kPreLinking:
+      return kUnlinked;
+    case i::Module::kLinking:
+      return kLinking;
+    case i::Module::kLinked:
+      return kLinked;
     case i::Module::kEvaluating:
       return kEvaluating;
     case i::Module::kEvaluated:
@@ -2215,7 +2215,7 @@ Location Module::SourceOffsetToLocation(int offset) const {
 
 Local<Value> Module::GetModuleNamespace() {
   Utils::ApiCheck(
-      GetStatus() >= kInstantiated, "v8::Module::GetModuleNamespace",
+      GetStatus() >= kLinked, "v8::Module::GetModuleNamespace",
       "v8::Module::GetModuleNamespace must be used on an instantiated module");
   i::Handle<i::Module> self = Utils::OpenHandle(this);
   auto isolate = self->GetIsolate();
@@ -2247,7 +2247,7 @@ int Module::ScriptId() const {
 
 bool Module::IsGraphAsync() const {
   Utils::ApiCheck(
-      GetStatus() >= kInstantiated, "v8::Module::IsGraphAsync",
+      GetStatus() >= kLinked, "v8::Module::IsGraphAsync",
       "v8::Module::IsGraphAsync must be used on an instantiated module");
   i::Module self = *Utils::OpenHandle(this);
   auto isolate = self.GetIsolate();
@@ -2300,8 +2300,8 @@ MaybeLocal<Value> Module::Evaluate(Local<Context> context) {
   i::AggregatingHistogramTimerScope timer(isolate->counters()->compile_lazy());
 
   i::Handle<i::Module> self = Utils::OpenHandle(this);
-  Utils::ApiCheck(self->status() >= i::Module::kInstantiated,
-                  "Module::Evaluate", "Expected instantiated module");
+  Utils::ApiCheck(self->status() >= i::Module::kLinked, "Module::Evaluate",
+                  "Expected instantiated module");
 
   Local<Value> result;
   has_pending_exception = !ToLocal(i::Module::Evaluate(isolate, self), &result);

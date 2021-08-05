@@ -1605,9 +1605,9 @@ class V8_EXPORT Module : public Data {
    * respectively.
    */
   enum Status {
-    kUninstantiated,
-    kInstantiating,
-    kInstantiated,
+    kUnlinked,
+    kLinking,
+    kLinked,
     kEvaluating,
     kEvaluated,
     kErrored
@@ -1687,7 +1687,7 @@ class V8_EXPORT Module : public Data {
   /**
    * Evaluates the module and its dependencies.
    *
-   * If status is kInstantiated, run the module's code and return a Promise
+   * If status is kLinked, run the module's code and return a Promise
    * object. On success, set status to kEvaluated and resolve the Promise with
    * the completion value; on failure, set status to kErrored and reject the
    * Promise with the error.
@@ -1699,7 +1699,7 @@ class V8_EXPORT Module : public Data {
   /**
    * Returns the namespace object of this module.
    *
-   * The module's status must be at least kInstantiated.
+   * The module's status must be at least kLinked.
    */
   Local<Value> GetModuleNamespace();
 
@@ -1722,7 +1722,7 @@ class V8_EXPORT Module : public Data {
    * Returns whether this module or any of its requested modules is async,
    * i.e. contains top-level await.
    *
-   * The module's status must be at least kInstantiated.
+   * The module's status must be at least kLinked.
    */
   bool IsGraphAsync() const;
 

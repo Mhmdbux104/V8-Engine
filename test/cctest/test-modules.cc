@@ -66,7 +66,7 @@ TEST(ModuleInstantiationFailures1) {
       ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
       ScriptCompiler::Source source(source_text, origin);
       module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
       Local<FixedArray> module_requests = module->GetModuleRequests();
       CHECK_EQ(2, module_requests->Length());
       Local<ModuleRequest> module_request_0 =
@@ -97,7 +97,7 @@ TEST(ModuleInstantiationFailures1) {
           module->InstantiateModule(env.local(), ResolveCallback).IsNothing());
       CHECK(inner_try_catch.HasCaught());
       CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
     }
 
     // Start over again...
@@ -125,7 +125,7 @@ TEST(ModuleInstantiationFailures1) {
           module->InstantiateModule(env.local(), ResolveCallback).IsNothing());
       CHECK(inner_try_catch.HasCaught());
       CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
     }
 
     CHECK(!try_catch.HasCaught());
@@ -191,7 +191,7 @@ TEST(ModuleInstantiationWithImportAssertions) {
       ScriptOrigin origin = ModuleOrigin(v8_str("file.js"), CcTest::isolate());
       ScriptCompiler::Source source(source_text, origin);
       module = ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
       Local<FixedArray> module_requests = module->GetModuleRequests();
       CHECK_EQ(2, module_requests->Length());
       Local<ModuleRequest> module_request_0 =
@@ -252,7 +252,7 @@ TEST(ModuleInstantiationWithImportAssertions) {
               ->InstantiateModule(env.local(),
                                   ResolveCallbackWithImportAssertions)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
 
     MaybeLocal<Value> result = module->Evaluate(env.local());
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
@@ -311,9 +311,9 @@ TEST(ModuleInstantiationFailures2) {
       CHECK(root->InstantiateModule(env.local(), ResolveCallback).IsNothing());
       CHECK(inner_try_catch.HasCaught());
       CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, root->GetStatus());
-      CHECK_EQ(Module::kUninstantiated, dep1->GetStatus());
-      CHECK_EQ(Module::kUninstantiated, dep2->GetStatus());
+      CHECK_EQ(Module::kUnlinked, root->GetStatus());
+      CHECK_EQ(Module::kUnlinked, dep1->GetStatus());
+      CHECK_EQ(Module::kUnlinked, dep2->GetStatus());
     }
 
     // Change dep2.js
@@ -329,9 +329,9 @@ TEST(ModuleInstantiationFailures2) {
       CHECK(root->InstantiateModule(env.local(), ResolveCallback).IsNothing());
       CHECK(inner_try_catch.HasCaught());
       CHECK(!inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, root->GetStatus());
-      CHECK_EQ(Module::kInstantiated, dep1->GetStatus());
-      CHECK_EQ(Module::kUninstantiated, dep2->GetStatus());
+      CHECK_EQ(Module::kUnlinked, root->GetStatus());
+      CHECK_EQ(Module::kLinked, dep1->GetStatus());
+      CHECK_EQ(Module::kUnlinked, dep2->GetStatus());
     }
 
     // Change dep2.js again
@@ -347,9 +347,9 @@ TEST(ModuleInstantiationFailures2) {
       CHECK(root->InstantiateModule(env.local(), ResolveCallback).IsNothing());
       CHECK(inner_try_catch.HasCaught());
       CHECK(inner_try_catch.Exception()->StrictEquals(v8_str("boom")));
-      CHECK_EQ(Module::kUninstantiated, root->GetStatus());
-      CHECK_EQ(Module::kInstantiated, dep1->GetStatus());
-      CHECK_EQ(Module::kUninstantiated, dep2->GetStatus());
+      CHECK_EQ(Module::kUnlinked, root->GetStatus());
+      CHECK_EQ(Module::kLinked, dep1->GetStatus());
+      CHECK_EQ(Module::kUnlinked, dep2->GetStatus());
     }
   }
   i::FLAG_harmony_top_level_await = prev_top_level_await;
@@ -382,12 +382,12 @@ TEST(ModuleEvaluation) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
 
     MaybeLocal<Value> result = module->Evaluate(env.local());
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
@@ -420,12 +420,12 @@ TEST(ModuleEvaluationError1) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
 
     {
       v8::TryCatch inner_try_catch(isolate);
@@ -506,12 +506,12 @@ TEST(ModuleEvaluationError2) {
     ScriptCompiler::Source failure_source(failure_text, failure_origin);
     failure_module = ScriptCompiler::CompileModule(isolate, &failure_source)
                          .ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, failure_module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, failure_module->GetStatus());
     CHECK(failure_module
               ->InstantiateModule(env.local(),
                                   ResolveCallbackForModuleEvaluationError2)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, failure_module->GetStatus());
+    CHECK_EQ(Module::kLinked, failure_module->GetStatus());
 
     {
       v8::TryCatch inner_try_catch(isolate);
@@ -541,12 +541,12 @@ TEST(ModuleEvaluationError2) {
     ScriptCompiler::Source dependent_source(dependent_text, dependent_origin);
     dependent_module = ScriptCompiler::CompileModule(isolate, &dependent_source)
                            .ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, dependent_module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, dependent_module->GetStatus());
     CHECK(dependent_module
               ->InstantiateModule(env.local(),
                                   ResolveCallbackForModuleEvaluationError2)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, dependent_module->GetStatus());
+    CHECK_EQ(Module::kLinked, dependent_module->GetStatus());
 
     {
       v8::TryCatch inner_try_catch(isolate);
@@ -611,12 +611,12 @@ TEST(ModuleEvaluationCompletion1) {
       ScriptCompiler::Source source(source_text, origin);
       Local<Module> module =
           ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
       CHECK(module
                 ->InstantiateModule(env.local(),
                                     CompileSpecifierAsModuleResolveCallback)
                 .FromJust());
-      CHECK_EQ(Module::kInstantiated, module->GetStatus());
+      CHECK_EQ(Module::kLinked, module->GetStatus());
 
       // Evaluate twice.
       Local<Value> result_1 = module->Evaluate(env.local()).ToLocalChecked();
@@ -679,12 +679,12 @@ TEST(ModuleEvaluationCompletion2) {
       ScriptCompiler::Source source(source_text, origin);
       Local<Module> module =
           ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-      CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+      CHECK_EQ(Module::kUnlinked, module->GetStatus());
       CHECK(module
                 ->InstantiateModule(env.local(),
                                     CompileSpecifierAsModuleResolveCallback)
                 .FromJust());
-      CHECK_EQ(Module::kInstantiated, module->GetStatus());
+      CHECK_EQ(Module::kLinked, module->GetStatus());
 
       Local<Value> result_1 = module->Evaluate(env.local()).ToLocalChecked();
       CHECK_EQ(Module::kEvaluated, module->GetStatus());
@@ -734,14 +734,14 @@ TEST(ModuleNamespace) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
     Local<Value> ns = module->GetModuleNamespace();
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
     Local<v8::Object> nsobj = ns->ToObject(env.local()).ToLocalChecked();
     CHECK_EQ(nsobj->GetCreationContext().ToLocalChecked(), env.local());
 
@@ -792,7 +792,7 @@ TEST(ModuleNamespace) {
     }
 
     CHECK(!try_catch.HasCaught());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
     module->Evaluate(env.local()).ToLocalChecked();
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
 
@@ -849,12 +849,12 @@ TEST(ModuleEvaluationTopLevelAwait) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
     Local<Promise> promise =
         Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
     CHECK_EQ(Module::kEvaluated, module->GetStatus());
@@ -884,12 +884,12 @@ TEST(ModuleEvaluationTopLevelAwaitError) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
     Local<Promise> promise =
         Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
     CHECK_EQ(Module::kErrored, module->GetStatus());
@@ -986,12 +986,12 @@ TEST(ModuleEvaluationTopLevelAwaitDynamicImport) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
 
     Local<Promise> promise =
         Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
@@ -1027,12 +1027,12 @@ TEST(ModuleEvaluationTopLevelAwaitDynamicImportError) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> module =
         ScriptCompiler::CompileModule(isolate, &source).ToLocalChecked();
-    CHECK_EQ(Module::kUninstantiated, module->GetStatus());
+    CHECK_EQ(Module::kUnlinked, module->GetStatus());
     CHECK(module
               ->InstantiateModule(env.local(),
                                   CompileSpecifierAsModuleResolveCallback)
               .FromJust());
-    CHECK_EQ(Module::kInstantiated, module->GetStatus());
+    CHECK_EQ(Module::kLinked, module->GetStatus());
 
     Local<Promise> promise =
         Local<Promise>::Cast(module->Evaluate(env.local()).ToLocalChecked());
