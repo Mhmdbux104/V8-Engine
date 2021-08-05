@@ -16,6 +16,23 @@
       "message": "Hi Bruce, Leszek, Clemens,\n\nCould you take a look at this CL please?\n\nThanks,\nAdam",
       "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226a22e9_b7619bc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128439
+      },
+      "writtenOn": "2021-08-05T16:36:31Z",
+      "side": 1,
+      "message": "Thanks. lgtm,",
+      "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
