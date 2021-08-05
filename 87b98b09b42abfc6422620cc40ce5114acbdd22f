@@ -38,6 +38,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ef1765eb_c9e7df7b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1210809
+      },
+      "writtenOn": "2021-08-05T17:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5ff0243_86bd192e",
+      "revId": "87b98b09b42abfc6422620cc40ce5114acbdd22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7013ddbd_56b63934",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1210809
+      },
+      "writtenOn": "2021-08-05T17:28:20Z",
+      "side": 1,
+      "message": "I was wondering *why* the link to the issue wasn\u0027t automagically working...\n\nFixed.",
+      "parentUuid": "a5ff0243_86bd192e",
+      "revId": "87b98b09b42abfc6422620cc40ce5114acbdd22f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0fc2715e_9c4a7698",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
