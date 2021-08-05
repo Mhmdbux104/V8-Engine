@@ -41,26 +41,6 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       MakeRef(broker(), state_info.shared_info().ToHandleChecked());
       break;
     }
-    case IrOpcode::kJSCreateBlockContext: {
-      MakeRef(broker(), ScopeInfoOf(node->op()));
-      break;
-    }
-    case IrOpcode::kJSCreateBoundFunction: {
-      CreateBoundFunctionParameters const& p =
-          CreateBoundFunctionParametersOf(node->op());
-      MakeRef(broker(), p.map());
-      break;
-    }
-    case IrOpcode::kJSCreateCatchContext: {
-      MakeRef(broker(), ScopeInfoOf(node->op()));
-      break;
-    }
-    case IrOpcode::kJSCreateClosure: {
-      CreateClosureParameters const& p = CreateClosureParametersOf(node->op());
-      MakeRef(broker(), p.shared_info());
-      MakeRef(broker(), p.code());
-      break;
-    }
     case IrOpcode::kJSCreateEmptyLiteralArray: {
       FeedbackParameter const& p = FeedbackParameterOf(node->op());
       if (p.feedback().IsValid()) {
@@ -112,12 +92,6 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
       }
       break;
     }
-    case IrOpcode::kJSCreateFunctionContext: {
-      CreateFunctionContextParameters const& p =
-          CreateFunctionContextParametersOf(node->op());
-      MakeRef(broker(), p.scope_info());
-      break;
-    }
     case IrOpcode::kJSCreateLiteralArray:
     case IrOpcode::kJSCreateLiteralObject: {
       CreateLiteralParameters const& p = CreateLiteralParametersOf(node->op());
@@ -136,18 +110,12 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     case IrOpcode::kJSGetTemplateObject: {
       GetTemplateObjectParameters const& p =
           GetTemplateObjectParametersOf(node->op());
-      MakeRef(broker(), p.shared());
-      MakeRef(broker(), p.description());
       broker()->GetFeedbackForTemplateObject(p.feedback());
-      break;
-    }
-    case IrOpcode::kJSCreateWithContext: {
-      MakeRef(broker(), ScopeInfoOf(node->op()));
       break;
     }
     case IrOpcode::kJSLoadNamed: {
       NamedAccess const& p = NamedAccessOf(node->op());
-      NameRef name = MakeRef(broker(), p.name());
+      NameRef name = p.name(broker());
       if (p.feedback().IsValid()) {
         broker()->GetFeedbackForPropertyAccess(p.feedback(), AccessMode::kLoad,
                                                name);
@@ -156,16 +124,11 @@ Reduction JSHeapCopyReducer::Reduce(Node* node) {
     }
     case IrOpcode::kJSLoadNamedFromSuper: {
       NamedAccess const& p = NamedAccessOf(node->op());
-      NameRef name = MakeRef(broker(), p.name());
+      NameRef name = p.name(broker());
       if (p.feedback().IsValid()) {
         broker()->GetFeedbackForPropertyAccess(p.feedback(), AccessMode::kLoad,
                                                name);
       }
-      break;
-    }
-    case IrOpcode::kJSStoreNamed: {
-      NamedAccess const& p = NamedAccessOf(node->op());
-      MakeRef(broker(), p.name());
       break;
     }
     case IrOpcode::kStoreField:
