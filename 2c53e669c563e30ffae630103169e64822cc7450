@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "330e3bdf_cbdb5aaa",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T10:57:24Z",
+      "side": 1,
+      "message": "Fixed as discussed by creating a fresh Ref in TinyRef::AsRef when the broker !\u003d disabled and the ref \u003d\u003d unserialized.",
+      "parentUuid": "6f80c971_517e04f2",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ba4a2ad_337522d1",
