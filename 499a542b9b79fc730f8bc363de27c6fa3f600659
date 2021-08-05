@@ -22,6 +22,30 @@
       },
       "revId": "499a542b9b79fc730f8bc363de27c6fa3f600659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317bba8e_e361ea41",
+        "filename": "src/heap/safepoint.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-05T10:00:17Z",
+      "side": 1,
+      "message": "TimedHistogramScope is used in this file, and it was previously implicitly included.",
+      "parentUuid": "beb691ef_da8d1c5d",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "499a542b9b79fc730f8bc363de27c6fa3f600659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
