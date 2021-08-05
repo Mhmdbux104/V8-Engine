@@ -16,6 +16,24 @@
       "message": "After our conversation I realized this CL changes serialization timing in the default config since refs are now converted from unserialized when they\u0027re used, not during the heap-copy-reducer. \n\nWe could preserve old timing by calling AsRef in heap-copy-reducer. Wdyt?",
       "revId": "f56e2f0774c2e6a82f53b2949b37ced5bcc9fb27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a780607_825b65c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-05T11:19:59Z",
+      "side": 1,
+      "message": "Yeah, the CL should not remove stuff from HeapCopyReducer. Calling AsRef there sounds good.",
+      "parentUuid": "5aa864ff_aec4edf8",
+      "revId": "f56e2f0774c2e6a82f53b2949b37ced5bcc9fb27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
