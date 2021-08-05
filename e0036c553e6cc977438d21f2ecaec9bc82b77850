@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5003eb69_eb588232",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-05T08:35:08Z",
+      "side": 0,
+      "message": "removing this entirely will be a regression for non-converting cases",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "e0036c553e6cc977438d21f2ecaec9bc82b77850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aaaf0eb_9d5eac5a",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-05T08:35:08Z",
+      "side": 1,
+      "message": "I don\u0027t think this is necessary here, the descriptors are already normalized and shouldn\u0027t include elements (i.e. indexed properties).\n\nYou could add this condition as a DCHECK instead if you wanted.",
+      "range": {
+        "startLine": 309,
+        "startChar": 3,
+        "endLine": 314,
+        "endChar": 11
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a7a8104_66a62c20",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-05T08:35:08Z",
+      "side": 1,
+      "message": "moving this here is an observable change afaict, since we no longer call GetOwnPropertyDescriptor for excluded properties. Is this intentional?",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 5
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d724542_6022846a",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-05T08:35:08Z",
+      "side": 1,
+      "message": "nit: minor grammar fix, \"As 10.5.11.9 says, the keys collected from Proxy should not contain any duplicates.\"",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 226,
+        "endChar": 20
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a85a48e_88c9c303",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-05T08:35:08Z",
+      "side": 1,
+      "message": "Is it valid to unconditionally convert to ArrayIndex? Would it not be easier to pass in GetKeysConversion to this method and still allow the fast-path of setting keys_ \u003d keys?",
+      "range": {
+        "startLine": 228,
+        "startChar": 49,
+        "endLine": 228,
+        "endChar": 71
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
