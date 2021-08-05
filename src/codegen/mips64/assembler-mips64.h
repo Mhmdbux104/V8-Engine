@@ -167,7 +167,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     GetCode(isolate, desc, kNoSafepointTable, kNoHandlerTable);
   }
 
-  void FixOnHeapReferences();
+  void FixOnHeapReferences(int gc_count);
 
   void FixOnHeapReferencesToHandles();
 

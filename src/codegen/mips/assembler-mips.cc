@@ -3537,11 +3537,13 @@ void Assembler::RelocateRelativeReference(RelocInfo::Mode rmode, Address pc,
   }
 }
 
-void Assembler::FixOnHeapReferences() {
-  for (auto p : saved_handles_for_raw_object_ptr_) {
-    Address base = reinterpret_cast<Address>(buffer_->start() + p.first);
-    Handle<HeapObject> object(reinterpret_cast<Address*>(p.second));
-    set_target_value_at(base, *object);
+void Assembler::FixOnHeapReferences(int gc_count) {
+  if (gc_count != OnHeapGCCount()) {
+    for (auto p : saved_handles_for_raw_object_ptr_) {
+      Address base = reinterpret_cast<Address>(buffer_->start() + p.first);
+      Handle<HeapObject> object(reinterpret_cast<Address*>(p.second));
+      set_target_value_at(base, *object);
+    }
   }
 }
 
@@ -3554,6 +3556,7 @@ void Assembler::FixOnHeapReferencesToHandles() {
 
 void Assembler::GrowBuffer() {
   bool previously_on_heap = buffer_->IsOnHeap();
+  int previous_on_heap_gc_count = OnHeapGCCount();
 
   // Compute new buffer size.
   int old_size = buffer_->size();
@@ -3601,7 +3604,7 @@ void Assembler::GrowBuffer() {
   // Fix on-heap references.
   if (previously_on_heap) {
     if (buffer_->IsOnHeap()) {
-      FixOnHeapReferences();
+      FixOnHeapReferences(previous_on_heap_gc_count);
     } else {
       FixOnHeapReferencesToHandles();
     }

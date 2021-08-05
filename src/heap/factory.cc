@@ -300,7 +300,7 @@ void Factory::CodeBuilder::FinalizeOnHeapCode(Handle<Code> code,
   if (code_desc_.origin->OnHeapGCCount() != heap->gc_count()) {
     // If a GC happens between Code object allocation and now, we might have
     // invalid embedded object references.
-    code_desc_.origin->FixOnHeapReferences();
+    code_desc_.origin->FixOnHeapReferences(heap->gc_count());
   }
 
 #ifdef VERIFY_HEAP

@@ -2758,7 +2758,7 @@ void Assembler::RelocateRelativeReference(RelocInfo::Mode rmode, Address pc,
   }
 }
 
-void Assembler::FixOnHeapReferences() { UNIMPLEMENTED(); }
+void Assembler::FixOnHeapReferences(int gc_count) { UNIMPLEMENTED(); }
 
 void Assembler::FixOnHeapReferencesToHandles() { UNIMPLEMENTED(); }
 
