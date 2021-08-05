@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbcbeb99_00684974",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T06:56:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e61ee006_1f803e69",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db5e8b82_e803c037",
@@ -54,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f80c971_517e04f2",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3203,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T06:56:24Z",
+      "side": 1,
+      "message": "The kSerialized case (in non-concurrent-inlining config):\n\n        #3  0x00007f1680dbbb35 in V8_Fatal (file\u003d\u003coptimized out\u003e, line\u003d\u003coptimized out\u003e, format\u003d0x7f1681502f0f \"Check failed: %s.\") at ../../src/base/logging.cc:167\n\t#4  0x00007f168325b95b in v8::internal::compiler::ObjectRef::data (this\u003dthis@entry\u003d0x7ffc4aa0dae0) at ../../src/compiler/heap-refs.cc:3198\n\t#5  0x00007f1683256d27 in v8::internal::compiler::ObjectRef::IsAllocationSite (this\u003d0x7ffc4aa0dae0) at ../../src/compiler/heap-refs.cc:1938\n\t#6  v8::internal::compiler::AllocationSiteRef::AllocationSiteRef (this\u003d0x7ffc4aa0dae0, broker\u003d0x556dccb9abc0, data\u003d0x556dccbad490, check_type\u003dtrue) at ../../src/compiler/heap-refs.h:672\n\t#7  v8::internal::compiler::TryMakeRef\u003cv8::internal::AllocationSite, void\u003e (data\u003d0x556dccbad490, broker\u003d\u003coptimized out\u003e) at ../../src/compiler/js-heap-broker.h:544\n\t#8  v8::internal::compiler::TinyRef\u003cv8::internal::AllocationSite\u003e::AsRef (this\u003d\u003coptimized out\u003e, broker\u003d0x556dccb9abc0) at ../../src/compiler/heap-refs.cc:3212\n\t#9  0x00007f16832dea7b in v8::internal::compiler::TinyRef\u003cv8::internal::AllocationSite\u003e::AsOptionalRef (broker\u003d0x7ffc4aa0d550, ref\u003d...) at ../../src/compiler/heap-refs.h:206\n\t#10 v8::internal::compiler::CreateArrayParameters::site (this\u003d0x556dccb7a460, broker\u003d0x7ffc4aa0d550) at ../../src/compiler/js-operator.h:563\n\t#11 v8::internal::compiler::JSCreateLowering::ReduceJSCreateArray (this\u003d0x7ffc4aa0e0b8, node\u003d0x556dccb795d8) at ../../src/compiler/js-create-lowering.cc:621\n\nI can\u0027t repro the kDisabled case anymore, maybe it\u0027s no longer needed.",
+      "parentUuid": "db5e8b82_e803c037",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ba4a2ad_337522d1",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 3
@@ -65,6 +101,30 @@
       "writtenOn": "2021-08-03T14:13:57Z",
       "side": 1,
       "message": "kCrashOnError for better error messages",
+      "range": {
+        "startLine": 3210,
+        "startChar": 36,
+        "endLine": 3210,
+        "endChar": 37
+      },
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d064869_1cc55d71",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3210,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T06:56:24Z",
+      "side": 1,
+      "message": "That doesn\u0027t exist here since we don\u0027t call into TryGetOrCreateData. The TryMakeRef call cannot fail since data_ !\u003d nullptr.",
+      "parentUuid": "7ba4a2ad_337522d1",
       "range": {
         "startLine": 3210,
         "startChar": 36,
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd3a130_0f5e956c",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T06:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bed827_9a89acb7",
+      "range": {
+        "startLine": 215,
+        "startChar": 22,
+        "endLine": 215,
+        "endChar": 37
+      },
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64623315_a037f900",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-08-03T14:13:57Z",
       "side": 1,
       "message": "Would be nice if we can make this private or even remove it (perhaps in favor of friend\u0027ing operator\u003d\u003d etc. if needed)",
+      "revId": "2c53e669c563e30ffae630103169e64822cc7450",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf2b502_6564572d",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T06:56:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64623315_a037f900",
       "revId": "2c53e669c563e30ffae630103169e64822cc7450",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
