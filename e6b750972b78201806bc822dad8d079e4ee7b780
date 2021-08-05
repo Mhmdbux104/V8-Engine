@@ -16,6 +16,74 @@
       "message": "PTAL (still need to fix the test after running some errand)",
       "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c5ee9d_f0008dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:44:28Z",
+      "side": 1,
+      "message": "lgtm with comments, thanks for updating the spec steps.\n\nTests need some massaging for consistency:\n\n- The prefix seems to be \"modules-\" (plural)\n- The non-test modules should be prefixed with \"modules-skip-\" so the runner skips them\n- Missing copyright headers",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7730e237_0290cddc",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:44:28Z",
+      "side": 1,
+      "message": "I think the check here that\u0027s closer to the spirit of the spec is\n\n  if (module-\u003estatus() !\u003d kEvaluated) {\n    DCHECK(module-\u003estatus() \u003d\u003d kErrored);\n    ...",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9766f705_6d20375e",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:44:28Z",
+      "side": 1,
+      "message": "Ditto here.",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64193b1_57871ed0",
+        "filename": "test/mjsunit/harmony/module-top-level-await-cycle-error.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:44:28Z",
+      "side": 1,
+      "message": "Hm, I wonder how to test this. Maybe a new top-level test file that does a dynamic import on this file and does something like https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/harmony/modules-import-top-level-await-exception-1.mjs?q\u003dmodules-import-top-level-await-exception-1.mjs\u0026ss\u003dchromium",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
