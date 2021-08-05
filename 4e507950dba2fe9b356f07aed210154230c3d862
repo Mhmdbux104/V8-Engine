@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c309be33_498e73f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-05T12:47:45Z",
+      "side": 1,
+      "message": "It\u0027s fine but here is my suggestion anyway, to try and make \"wasm\" and \"reftype\" appear in the title:\n  \"[fuzzer][wasm] Add reftype support in test generator\"",
+      "parentUuid": "5b8bac17_5ce8890d",
+      "revId": "4e507950dba2fe9b356f07aed210154230c3d862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "18babf27_3476ce0e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "160f0770_baed9e91",
+      "revId": "4e507950dba2fe9b356f07aed210154230c3d862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1981f159_d2d7e303",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-05T12:47:45Z",
+      "side": 1,
+      "message": "Actually we should probably bounds check the full expression:\n  DCHECK_LE(2 + kSimd128Size, expr.length());\n  \nSorry for not catching that earlier.",
+      "parentUuid": "3e977b97_e20c0f1e",
       "revId": "4e507950dba2fe9b356f07aed210154230c3d862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
