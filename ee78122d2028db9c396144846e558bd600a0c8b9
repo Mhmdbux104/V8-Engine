@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a112f7_d372be7a",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-05T08:14:06Z",
+      "side": 1,
+      "message": "I wonder how much overhead this has (I remember some issues with dynamic profiling in the past).\n\nLet\u0027s continue for now, and deal with potential performance issues separately.",
+      "range": {
+        "startLine": 1231,
+        "startChar": 0,
+        "endLine": 1231,
+        "endChar": 51
+      },
+      "revId": "ee78122d2028db9c396144846e558bd600a0c8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cec243f3_63f0122e",
