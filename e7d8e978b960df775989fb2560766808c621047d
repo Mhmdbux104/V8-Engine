@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dc0ce5_edb63110",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-05T13:43:00Z",
+      "side": 0,
+      "message": "I would propose to just drop this UNREACHABLE(). It\u0027s dead code anyway, and the compiler knows that (so no return or anything else needed after the switch).",
+      "revId": "e7d8e978b960df775989fb2560766808c621047d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
