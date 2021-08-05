@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa0b2f5_ee6c17b4",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-05T15:45:21Z",
+      "side": 1,
+      "message": "Which, now that I read it again, admittedly looks very confusing with the spec step being \"If module.[[Status]] is evaluated\". On second though I\u0027m fine with what you have.",
+      "parentUuid": "7730e237_0290cddc",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9766f705_6d20375e",
