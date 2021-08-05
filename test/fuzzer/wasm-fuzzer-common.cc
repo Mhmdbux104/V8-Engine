@@ -198,7 +198,7 @@ PrintSig PrintParameters(const FunctionSig* sig) {
 PrintSig PrintReturns(const FunctionSig* sig) {
   return {sig->return_count(), [=](size_t i) { return sig->GetReturn(i); }};
 }
-const char* ValueTypeToConstantName(ValueType type) {
+std::string ValueTypeToConstantName(ValueType type) {
   switch (type.kind()) {
     case kI32:
       return "kWasmI32";
@@ -216,12 +216,17 @@ const char* ValueTypeToConstantName(ValueType type) {
           return "kWasmExternRef";
         case HeapType::kFunc:
           return "kWasmFuncRef";
+        case HeapType::kEq:
+          return "kWasmEqRef";
         case HeapType::kAny:
+          return "kWasmAnyRef";
+        case HeapType::kData:
+          return "wasmOptRefType(kWasmDataRef)";
         case HeapType::kI31:
+          return "wasmOptRefType(kWasmI31Ref)";
         case HeapType::kBottom:
         default:
-          // TODO(7748): Implement these if fuzzing for them is enabled.
-          UNREACHABLE();
+          return "wasmOptRefType(" + std::to_string(type.ref_index()) + ")";
       }
     default:
       UNREACHABLE();
@@ -292,8 +297,23 @@ void AppendInitExpr(std::ostream& os, ModuleWireBytes wire_bytes,
       os << "F64Const(" << bit_cast<double>(result);
       break;
     }
+    case kSimdPrefix: {
+      DCHECK_LT(1, expr.length());
+      DCHECK_EQ(static_cast<WasmOpcode>(pc[1]), kExprS128Const & 0xff);
+      os << "S128Const([";
+      for (int i = 0; i < kSimd128Size; i++) {
+        os << int(decoder.read_u8<Decoder::kNoValidation>(pc + 2 + i));
+        if (i + 1 < kSimd128Size) os << ", ";
+      }
+      os << "]";
+      break;
+    }
     case kExprRefFunc:
       os << "RefFunc("
+         << decoder.read_u32v<Decoder::kNoValidation>(pc + 1, &length);
+      break;
+    case kExprRefNull:
+      os << "RefNull("
          << decoder.read_u32v<Decoder::kNoValidation>(pc + 1, &length);
       break;
     default:
@@ -334,7 +354,7 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
         "can be\n"
         "// found in the LICENSE file.\n"
         "\n"
-        "// Flags: --wasm-staging\n"
+        "// Flags: --wasm-staging --experimental-wasm-gc\n"
         "\n"
         "load('test/mjsunit/wasm/wasm-module-builder.js');\n"
         "\n"
@@ -361,16 +381,38 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
     os << ");\n";
   }
 
-  // TODO(7748): Support array/struct types.
 #if DEBUG
   for (uint8_t kind : module->type_kinds) {
-    DCHECK_EQ(kWasmFunctionTypeCode, kind);
+    DCHECK_GE(kWasmFunctionTypeCode, kind);
+    DCHECK_LE(kWasmArrayTypeCode, kind);
   }
 #endif
-  for (TypeDefinition type : module->types) {
-    const FunctionSig* sig = type.function_sig;
-    os << "builder.addType(makeSig(" << PrintParameters(sig) << ", "
-       << PrintReturns(sig) << "));\n";
+
+  for (int i = 0; i < static_cast<int>(module->types.size()); i++) {
+    if (module->has_struct(i)) {
+      const StructType* struct_type = module->types[i].struct_type;
+      os << "builder.addStruct([";
+      int field_count = struct_type->field_count();
+      for (int index = 0; index < field_count; index++) {
+        os << "makeField(" << ValueTypeToConstantName(struct_type->field(index))
+           << ", " << (struct_type->mutability(index) ? "true" : "false")
+           << ")";
+        if (index + 1 < field_count)
+          os << ", ";
+        else
+          os << "]);\n";
+      }
+    } else if (module->has_array(i)) {
+      const ArrayType* array_type = module->types[i].array_type;
+      os << "builder.addArray("
+         << ValueTypeToConstantName(array_type->element_type()) << ","
+         << (array_type->mutability() ? "true" : "false") << ");\n";
+    } else {
+      DCHECK(module->has_signature(i));
+      const FunctionSig* sig = module->types[i].function_sig;
+      os << "builder.addType(makeSig(" << PrintParameters(sig) << ", "
+         << PrintReturns(sig) << "));\n";
+    }
   }
 
   Zone tmp_zone(isolate->allocator(), ZONE_NAME);
