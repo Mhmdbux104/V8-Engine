@@ -1811,13 +1811,11 @@ void JSHeapBroker::InitializeAndStartSerializing() {
 namespace {
 
 constexpr ObjectDataKind ObjectDataKindFor(RefSerializationKind kind) {
-  switch (kind) {
-    case RefSerializationKind::kBackgroundSerialized:
-      return kBackgroundSerializedHeapObject;
-    case RefSerializationKind::kNeverSerialized:
-      return kNeverSerializedHeapObject;
-  }
-  UNREACHABLE();
+  DCHECK(kind == RefSerializationKind::kBackgroundSerialized ||
+         kind == RefSerializationKind::kNeverSerialized);
+  return kind == RefSerializationKind::kBackgroundSerialized
+             ? kBackgroundSerializedHeapObject
+             : kNeverSerializedHeapObject;
 }
 
 }  // namespace
