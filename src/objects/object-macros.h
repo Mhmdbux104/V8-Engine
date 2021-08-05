@@ -343,6 +343,10 @@
 #define SMI_ACCESSORS(holder, name, offset) \
   SMI_ACCESSORS_CHECKED(holder, name, offset, true)
 
+#define DECL_RELAXED_INT_ACCESSORS(name) \
+  inline int name(RelaxedLoadTag) const; \
+  inline void set_##name(int value, RelaxedStoreTag);
+
 #define DECL_RELEASE_ACQUIRE_INT_ACCESSORS(name) \
   inline int name(AcquireLoadTag) const;         \
   inline void set_##name(int value, ReleaseStoreTag);
