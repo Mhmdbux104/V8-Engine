@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbd71eb7_c11a5729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-05T15:23:24Z",
+      "side": 1,
+      "message": "Thanks, looks good! I have a couple comments.",
+      "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bea589c_8f53b985",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-05T15:23:24Z",
+      "side": 1,
+      "message": "This will not always work, you have to use read_heap_type in function-body-decoder-impl.h.",
+      "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8716c2b1_1089b56d",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-05T15:23:24Z",
+      "side": 1,
+      "message": "nit: I\u0027d rather spell out the three cases: DCHECK(kind \u003d\u003d kWasmFunctionTypeCode || ...).",
+      "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
