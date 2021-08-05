@@ -45,13 +45,16 @@ class KeyAccumulator final {
   static MaybeHandle<FixedArray> GetKeys(
       Handle<JSReceiver> object, KeyCollectionMode mode, PropertyFilter filter,
       GetKeysConversion keys_conversion = GetKeysConversion::kKeepNumbers,
+      bool is_for_in = false, bool skip_indices = false,
+      bool copy_enum_cache = false);
+
+  static MaybeHandle<JSArray> GetKeysAsJSArray(
+      Handle<JSReceiver> object, KeyCollectionMode mode, PropertyFilter filter,
+      GetKeysConversion keys_conversion = GetKeysConversion::kKeepNumbers,
       bool is_for_in = false, bool skip_indices = false);
 
   Handle<FixedArray> GetKeys(
       GetKeysConversion convert = GetKeysConversion::kKeepNumbers);
-  Maybe<bool> CollectKeys(Handle<JSReceiver> receiver,
-                          Handle<JSReceiver> object);
-
   // Might return directly the object's enum_cache, copy the result before using
   // as an elements backing store for a JSObject.
   // Does not throw for uninitialized exports in module namespace objects, so
@@ -64,29 +67,25 @@ class KeyAccumulator final {
   V8_WARN_UNUSED_RESULT ExceptionStatus
   AddKey(Handle<Object> key, AddKeyConversion convert = DO_NOT_CONVERT);
 
-  // Jump to the next level, pushing the current |levelLength_| to
-  // |levelLengths_| and adding a new list to |elements_|.
-  Isolate* isolate() { return isolate_; }
-  // Filter keys based on their property descriptors.
-  PropertyFilter filter() { return filter_; }
-  // The collection mode defines whether we collect the keys from the prototype
-  // chain or only look at the receiver.
-  KeyCollectionMode mode() { return mode_; }
-  void set_skip_indices(bool value) { skip_indices_ = value; }
   // Shadowing keys are used to filter keys. This happens when non-enumerable
   // keys appear again on the prototype chain.
   void AddShadowingKey(Object key, AllowGarbageCollection* allow_gc);
-  void AddShadowingKey(Handle<Object> key);
+
+  Isolate* isolate() const { return isolate_; }
+  // Filter keys based on their property descriptors.
+  PropertyFilter filter() const { return filter_; }
 
  private:
   enum IndexedOrNamed { kIndexed, kNamed };
+
+  Maybe<bool> CollectKeys(Handle<JSReceiver> receiver,
+                          Handle<JSReceiver> object);
 
   V8_WARN_UNUSED_RESULT ExceptionStatus
   CollectPrivateNames(Handle<JSReceiver> receiver, Handle<JSObject> object);
   Maybe<bool> CollectAccessCheckInterceptorKeys(
       Handle<AccessCheckInfo> access_check_info, Handle<JSReceiver> receiver,
       Handle<JSObject> object);
-
   Maybe<bool> CollectInterceptorKeysInternal(
       Handle<JSReceiver> receiver, Handle<JSObject> object,
       Handle<InterceptorInfo> interceptor, IndexedOrNamed type);
@@ -98,6 +97,10 @@ class KeyAccumulator final {
                                        Handle<JSObject> object);
   Maybe<bool> CollectOwnPropertyNames(Handle<JSReceiver> receiver,
                                       Handle<JSObject> object);
+  template <bool skip_symbols>
+  base::Optional<int> CollectOwnPropertyNamesInternal(
+      Handle<JSObject> object, Handle<DescriptorArray> descs, int start_index,
+      int limit);
   Maybe<bool> CollectOwnKeys(Handle<JSReceiver> receiver,
                              Handle<JSObject> object);
   Maybe<bool> CollectOwnJSProxyKeys(Handle<JSReceiver> receiver,
@@ -109,6 +112,8 @@ class KeyAccumulator final {
       Handle<JSReceiver> receiver, Handle<JSObject> object,
       Handle<InterceptorInfo> interceptor, Handle<JSObject> result,
       IndexedOrNamed type);
+  V8_WARN_UNUSED_RESULT MaybeHandle<FixedArray> FilterProxyKeys(
+      Handle<JSProxy> owner, Handle<FixedArray> keys);
 
   Maybe<bool> AddKeysFromJSProxy(Handle<JSProxy> proxy,
                                  Handle<FixedArray> keys);
@@ -117,10 +122,15 @@ class KeyAccumulator final {
   V8_WARN_UNUSED_RESULT ExceptionStatus AddKeys(Handle<JSObject> array_like,
                                                 AddKeyConversion convert);
 
+  void AddShadowingKey(Handle<Object> key);
   bool IsShadowed(Handle<Object> key);
   bool HasShadowingKeys();
+
   Handle<OrderedHashSet> keys();
 
+  // The collection mode defines whether we collect the keys from the prototype
+  // chain or only look at the receiver.
+  KeyCollectionMode mode() const { return mode_; }
   // In case of for-in loops we have to treat JSProxy keys differently and
   // deduplicate them. Additionally we convert JSProxy keys back to array
   // indices.
@@ -139,7 +149,7 @@ class KeyAccumulator final {
     last_non_empty_prototype_ = object;
   }
   void set_may_have_elements(bool value) { may_have_elements_ = value; }
-
+  void set_skip_indices(bool value) { skip_indices_ = value; }
   Isolate* isolate_;
   // keys_ is either an Handle<OrderedHashSet> or in the case of own JSProxy
   // keys a Handle<FixedArray>. The OrderedHashSet is in-place converted to the
@@ -155,9 +165,10 @@ class KeyAccumulator final {
   bool skip_indices_ = false;
   // For all the keys on the first receiver adding a shadowing key we can skip
   // the shadow check.
-  bool skip_shadow_check_ = true;
-  bool may_have_elements_ = true;
+  bool skip_shadow_check_ = false;
+  bool may_have_elements_ = false;
   bool try_prototype_info_cache_ = false;
+  bool copy_enum_cache_ = false;
 
   friend FastKeyAccumulator;
 };
@@ -170,21 +181,23 @@ class FastKeyAccumulator {
  public:
   FastKeyAccumulator(Isolate* isolate, Handle<JSReceiver> receiver,
                      KeyCollectionMode mode, PropertyFilter filter,
-                     bool is_for_in = false, bool skip_indices = false)
+                     bool is_for_in = false, bool skip_indices = false,
+                     bool copy_enum_cache = false)
       : isolate_(isolate),
         receiver_(receiver),
         mode_(mode),
         filter_(filter),
         is_for_in_(is_for_in),
-        skip_indices_(skip_indices) {
+        skip_indices_(skip_indices),
+        copy_enum_cache_(copy_enum_cache) {
     Prepare();
   }
   FastKeyAccumulator(const FastKeyAccumulator&) = delete;
   FastKeyAccumulator& operator=(const FastKeyAccumulator&) = delete;
 
-  bool is_receiver_simple_enum() { return is_receiver_simple_enum_; }
-  bool has_empty_prototype() { return has_empty_prototype_; }
-  bool may_have_elements() { return may_have_elements_; }
+  bool is_receiver_simple_enum() const { return is_receiver_simple_enum_; }
+  bool has_empty_prototype() const { return has_empty_prototype_; }
+  bool may_have_elements() const { return may_have_elements_; }
 
   MaybeHandle<FixedArray> GetKeys(
       GetKeysConversion convert = GetKeysConversion::kKeepNumbers);
@@ -216,6 +229,7 @@ class FastKeyAccumulator {
   bool has_prototype_info_cache_ = false;
   bool try_prototype_info_cache_ = false;
   bool only_own_has_simple_elements_ = false;
+  bool copy_enum_cache_ = false;
 };
 
 }  // namespace internal

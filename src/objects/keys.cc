@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/handles/handles-inl.h"
+#include "src/handles/maybe-handles.h"
 #include "src/heap/factory.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/elements-inl.h"
@@ -84,16 +85,50 @@ static Handle<FixedArray> CombineKeys(Isolate* isolate,
   return FixedArray::ShrinkOrEmpty(isolate, combined_keys, target_keys_length);
 }
 
+FixedArray LoadEnumCacheKeys(Map map) {
+  return map.instance_descriptors(kRelaxedLoad).enum_cache().keys();
+}
+
+#ifdef DEBUG
+void AsserNoEnumCacheLeak(JSReceiver object, FixedArray result) {
+  DCHECK(object.map().EnumLength() == i::kInvalidEnumCacheSentinel ||
+         object.map().EnumLength() == 0 ||
+         LoadEnumCacheKeys(object.map()) != result);
+}
+#endif
+
 }  // namespace
 
 // static
 MaybeHandle<FixedArray> KeyAccumulator::GetKeys(
     Handle<JSReceiver> object, KeyCollectionMode mode, PropertyFilter filter,
-    GetKeysConversion keys_conversion, bool is_for_in, bool skip_indices) {
+    GetKeysConversion keys_conversion, bool is_for_in, bool skip_indices,
+    bool copy_enum_cache) {
   Isolate* isolate = object->GetIsolate();
   FastKeyAccumulator accumulator(isolate, object, mode, filter, is_for_in,
-                                 skip_indices);
-  return accumulator.GetKeys(keys_conversion);
+                                 skip_indices, copy_enum_cache);
+  MaybeHandle<FixedArray> result = accumulator.GetKeys(keys_conversion);
+#ifdef DEBUG
+  if (copy_enum_cache && !result.is_null()) {
+    AsserNoEnumCacheLeak(*object, *result.ToHandleChecked());
+  }
+#endif
+  return result;
+}
+// static
+MaybeHandle<JSArray> KeyAccumulator::GetKeysAsJSArray(
+    Handle<JSReceiver> object, KeyCollectionMode mode, PropertyFilter filter,
+    GetKeysConversion keys_conversion, bool is_for_in, bool skip_indices) {
+  Handle<FixedArray> result;
+  if (!GetKeys(object, mode, filter, keys_conversion, is_for_in, skip_indices,
+               true)
+           .ToHandle(&result)) {
+    return MaybeHandle<JSArray>();
+  }
+#ifdef DEBUG
+  AsserNoEnumCacheLeak(*object, *result);
+#endif
+  return object->GetIsolate()->factory()->NewJSArrayWithElements(result);
 }
 
 Handle<FixedArray> KeyAccumulator::GetKeys(GetKeysConversion convert) {
@@ -115,6 +150,9 @@ Handle<FixedArray> KeyAccumulator::GetKeys(GetKeysConversion convert) {
     Map::GetOrCreatePrototypeChainValidityCell(
         Handle<Map>(receiver_->map(), isolate_), isolate_);
     DCHECK(first_prototype_map_->IsPrototypeValidityCellValid());
+  }
+  if (copy_enum_cache_ && *result == LoadEnumCacheKeys(receiver_->map())) {
+    return isolate_->factory()->CopyFixedArray(result);
   }
   return result;
 }
@@ -157,9 +195,9 @@ ExceptionStatus KeyAccumulator::AddKey(Handle<Object> key,
         ExceptionStatus::kException);
   }
   if (*new_set != *keys_) {
-    // The keys_ Set is converted directly to a FixedArray in GetKeys which can
-    // be left-trimmer. Hence the previous Set should not keep a pointer to the
-    // new one.
+    // The keys_ Set is converted directly to a FixedArray in GetKeys which
+    // can be left-trimmer. Hence the previous Set should not keep a pointer
+    // to the new one.
     keys_->set(OrderedHashSet::NextTableIndex(), Smi::zero());
     keys_ = new_set;
   }
@@ -183,27 +221,24 @@ ExceptionStatus KeyAccumulator::AddKeys(Handle<JSObject> array_like,
   return accessor->AddElementsToKeyAccumulator(array_like, this, convert);
 }
 
-MaybeHandle<FixedArray> FilterProxyKeys(KeyAccumulator* accumulator,
-                                        Handle<JSProxy> owner,
-                                        Handle<FixedArray> keys,
-                                        PropertyFilter filter) {
-  if (filter == ALL_PROPERTIES) {
+MaybeHandle<FixedArray> KeyAccumulator::FilterProxyKeys(
+    Handle<JSProxy> owner, Handle<FixedArray> keys) {
+  if (filter_ == ALL_PROPERTIES) {
     // Nothing to do.
     return keys;
   }
-  Isolate* isolate = accumulator->isolate();
   int store_position = 0;
   for (int i = 0; i < keys->length(); ++i) {
-    Handle<Name> key(Name::cast(keys->get(i)), isolate);
-    if (key->FilterKey(filter)) continue;  // Skip this key.
-    if (filter & ONLY_ENUMERABLE) {
+    Handle<Name> key(Name::cast(keys->get(i)), isolate_);
+    if (key->FilterKey(filter_)) continue;  // Skip this key.
+    if (filter_ & ONLY_ENUMERABLE) {
       PropertyDescriptor desc;
       Maybe<bool> found =
-          JSProxy::GetOwnPropertyDescriptor(isolate, owner, key, &desc);
+          JSProxy::GetOwnPropertyDescriptor(isolate_, owner, key, &desc);
       MAYBE_RETURN(found, MaybeHandle<FixedArray>());
       if (!found.FromJust()) continue;
       if (!desc.enumerable()) {
-        accumulator->AddShadowingKey(key);
+        AddShadowingKey(key);
         continue;
       }
     }
@@ -213,7 +248,7 @@ MaybeHandle<FixedArray> FilterProxyKeys(KeyAccumulator* accumulator,
     }
     store_position++;
   }
-  return FixedArray::ShrinkOrEmpty(isolate, keys, store_position);
+  return FixedArray::ShrinkOrEmpty(isolate_, keys, store_position);
 }
 
 // Returns "nothing" in case of exception, "true" on success.
@@ -222,10 +257,10 @@ Maybe<bool> KeyAccumulator::AddKeysFromJSProxy(Handle<JSProxy> proxy,
   // Postpone the enumerable check for for-in to the ForInFilter step.
   if (!is_for_in_) {
     ASSIGN_RETURN_ON_EXCEPTION_VALUE(
-        isolate_, keys, FilterProxyKeys(this, proxy, keys, filter_),
-        Nothing<bool>());
+        isolate_, keys, FilterProxyKeys(proxy, keys), Nothing<bool>());
     if (mode_ == KeyCollectionMode::kOwnOnly) {
-      // If we collect only the keys from a JSProxy do not sort or deduplicate.
+      // If we collect only the keys from a JSProxy do not sort or
+      // deduplicate.
       keys_ = keys;
       return Just(true);
     }
@@ -371,8 +406,9 @@ Handle<FixedArray> ReduceFixedArrayTo(Isolate* isolate,
 Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
                                            Handle<JSObject> object) {
   Handle<Map> map(object->map(), isolate);
-  Handle<FixedArray> keys(
-      map->instance_descriptors(isolate).enum_cache().keys(), isolate);
+  Handle<FixedArray> keys(LoadEnumCacheKeys(*map), isolate);
+  // Handle<FixedArray> keys(
+  //     map->instance_descriptors(isolate).enum_cache().keys(), isolate);
 
   // Check if the {map} has a valid enum length, which implies that it
   // must have a valid enum cache as well.
@@ -439,7 +475,6 @@ Handle<FixedArray> GetFastEnumPropertyKeys(Isolate* isolate,
   DescriptorArray::InitializeOrChangeEnumCache(descriptors, isolate, keys,
                                                indices);
   if (map->OnlyHasSimpleProperties()) map->SetEnumLength(enum_length);
-
   return keys;
 }
 
@@ -476,14 +511,17 @@ MaybeHandle<FixedArray> GetOwnKeysWithElements(Isolate* isolate,
 
 MaybeHandle<FixedArray> FastKeyAccumulator::GetKeys(
     GetKeysConversion keys_conversion) {
-  // TODO(v8:9401): We should extend the fast path of KeyAccumulator::GetKeys to
-  // also use fast path even when filter = SKIP_SYMBOLS. We used to pass wrong
-  // filter to use fast path in cases where we tried to verify all properties
-  // are enumerable. However these checks weren't correct and passing the wrong
-  // filter led to wrong behaviour.
+  // TODO(v8:9401): We should extend the fast path of KeyAccumulator::GetKeys
+  // to also use fast path even when filter = SKIP_SYMBOLS. We used to pass
+  // wrong filter to use fast path in cases where we tried to verify all
+  // properties are enumerable. However these checks weren't correct and
+  // passing the wrong filter led to wrong behaviour.
   if (filter_ == ENUMERABLE_STRINGS) {
     Handle<FixedArray> keys;
     if (GetKeysFast(keys_conversion).ToHandle(&keys)) {
+      if (copy_enum_cache_ && *keys == LoadEnumCacheKeys(receiver_->map())) {
+        return isolate_->factory()->CopyFixedArray(keys);
+      }
       return keys;
     }
     if (isolate_->has_pending_exception()) return MaybeHandle<FixedArray>();
@@ -526,8 +564,8 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysFast(
       return keys;
     }
   }
-  // The properties-only case failed because there were probably elements on the
-  // receiver.
+  // The properties-only case failed because there were probably elements on
+  // the receiver.
   return GetOwnKeysWithElements<true>(isolate_, object, keys_conversion,
                                       skip_indices_);
 }
@@ -552,19 +590,22 @@ FastKeyAccumulator::GetOwnKeysWithUninitializedEnumCache() {
   // directly initialize the enum cache.
   Handle<FixedArray> keys = GetFastEnumPropertyKeys(isolate_, object);
   if (is_for_in_) return keys;
-  // Do not leak the enum cache as it might end up as an elements backing store.
+  // Do not leak the enum cache as it might end up as an elements backing
+  // store.
   return isolate_->factory()->CopyFixedArray(keys);
 }
 
 MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysSlow(
     GetKeysConversion keys_conversion) {
   KeyAccumulator accumulator(isolate_, mode_, filter_);
-  accumulator.set_is_for_in(is_for_in_);
-  accumulator.set_skip_indices(skip_indices_);
-  accumulator.set_last_non_empty_prototype(last_non_empty_prototype_);
-  accumulator.set_may_have_elements(may_have_elements_);
-  accumulator.set_first_prototype_map(first_prototype_map_);
-  accumulator.set_try_prototype_info_cache(try_prototype_info_cache_);
+  accumulator.is_for_in_ = is_for_in_;
+  accumulator.skip_indices_ = skip_indices_;
+  accumulator.last_non_empty_prototype_ = last_non_empty_prototype_;
+  accumulator.may_have_elements_ = may_have_elements_;
+  accumulator.receiver_ = receiver_;
+  accumulator.first_prototype_map_ = first_prototype_map_;
+  accumulator.try_prototype_info_cache_ = try_prototype_info_cache_;
+  accumulator.copy_enum_cache_ = copy_enum_cache_;
 
   MAYBE_RETURN(accumulator.CollectKeys(receiver_, receiver_),
                MaybeHandle<FixedArray>());
@@ -613,8 +654,8 @@ MaybeHandle<FixedArray> FastKeyAccumulator::GetKeysWithPrototypeInfoCache(
   Handle<FixedArray> result = CombineKeys(
       isolate_, own_keys, prototype_chain_keys, receiver_, may_have_elements_);
   if (is_for_in_ && own_keys.is_identical_to(result)) {
-    // Don't leak the enumeration cache without the receiver since it might get
-    // trimmed otherwise.
+    // Don't leak the enumeration cache without the receiver since it might
+    // get trimmed otherwise.
     return isolate_->factory()->CopyFixedArrayUpTo(result, result->length());
   }
   return result;
@@ -665,7 +706,8 @@ KeyAccumulator::FilterForEnumerableProperties(
   for (InternalIndex entry : InternalIndex::Range(length)) {
     if (!accessor->HasEntry(*result, entry)) continue;
 
-    // args are invalid after args.Call(), create a new one in every iteration.
+    // args are invalid after args.Call(), create a new one in every
+    // iteration.
     PropertyCallbackArguments args(isolate_, interceptor->data(), *receiver,
                                    *object, Just(kDontThrow));
 
@@ -750,29 +792,25 @@ Maybe<bool> KeyAccumulator::CollectOwnElementIndices(
   return CollectInterceptorKeys(receiver, object, kIndexed);
 }
 
-namespace {
-
 template <bool skip_symbols>
-base::Optional<int> CollectOwnPropertyNamesInternal(
-    Handle<JSObject> object, KeyAccumulator* keys,
-    Handle<DescriptorArray> descs, int start_index, int limit) {
+base::Optional<int> KeyAccumulator::CollectOwnPropertyNamesInternal(
+    Handle<JSObject> object, Handle<DescriptorArray> descs, int start_index,
+    int limit) {
   AllowGarbageCollection allow_gc;
   int first_skipped = -1;
-  PropertyFilter filter = keys->filter();
-  KeyCollectionMode mode = keys->mode();
   for (InternalIndex i : InternalIndex::Range(start_index, limit)) {
     bool is_shadowing_key = false;
     PropertyDetails details = descs->GetDetails(i);
 
-    if ((details.attributes() & filter) != 0) {
-      if (mode == KeyCollectionMode::kIncludePrototypes) {
+    if ((details.attributes() & filter_) != 0) {
+      if (mode_ == KeyCollectionMode::kIncludePrototypes) {
         is_shadowing_key = true;
       } else {
         continue;
       }
     }
 
-    if (filter & ONLY_ALL_CAN_READ) {
+    if (filter_ & ONLY_ALL_CAN_READ) {
       if (details.kind() != kAccessor) continue;
       Object accessors = descs->GetStrongValue(i);
       if (!accessors.IsAccessorInfo()) continue;
@@ -784,20 +822,19 @@ base::Optional<int> CollectOwnPropertyNamesInternal(
       if (first_skipped == -1) first_skipped = i.as_int();
       continue;
     }
-    if (key.FilterKey(keys->filter())) continue;
+    if (key.FilterKey(filter_)) continue;
 
     if (is_shadowing_key) {
       // This might allocate, but {key} is not used afterwards.
-      keys->AddShadowingKey(key, &allow_gc);
-      continue;
+      AddShadowingKey(key, &allow_gc);
     } else {
-      if (keys->AddKey(key, DO_NOT_CONVERT) != ExceptionStatus::kSuccess) {
-        return base::Optional<int>();
-      }
+      if (!AddKey(key, DO_NOT_CONVERT)) return base::Optional<int>();
     }
   }
   return first_skipped;
 }
+
+namespace {
 
 // Logic shared between different specializations of CopyEnumKeysTo.
 template <typename Dictionary>
@@ -909,7 +946,8 @@ ExceptionStatus CollectKeysFromDictionary(Handle<Dictionary> dictionary,
                                           KeyAccumulator* keys) {
   Isolate* isolate = keys->isolate();
   ReadOnlyRoots roots(isolate);
-  // TODO(jkummerow): Consider using a std::unique_ptr<InternalIndex[]> instead.
+  // TODO(jkummerow): Consider using a std::unique_ptr<InternalIndex[]>
+  // instead.
   Handle<FixedArray> array =
       isolate->factory()->NewFixedArray(dictionary->NumberOfElements());
   int array_size = 0;
@@ -983,8 +1021,8 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
     Handle<FixedArray> enum_keys;
     if (object->HasFastProperties()) {
       enum_keys = KeyAccumulator::GetOwnEnumPropertyKeys(isolate_, object);
-      // If the number of properties equals the length of enumerable properties
-      // we do not have to filter out non-enumerable ones
+      // If the number of properties equals the length of enumerable
+      // properties we do not have to filter out non-enumerable ones
       Map map = object->map();
       int nof_descriptors = map.NumberOfOwnDescriptors();
       if (enum_keys->length() != nof_descriptors) {
@@ -1030,12 +1068,12 @@ Maybe<bool> KeyAccumulator::CollectOwnPropertyNames(Handle<JSReceiver> receiver,
           object->map().instance_descriptors(isolate_), isolate_);
       // First collect the strings,
       base::Optional<int> first_symbol =
-          CollectOwnPropertyNamesInternal<true>(object, this, descs, 0, limit);
+          CollectOwnPropertyNamesInternal<true>(object, descs, 0, limit);
       // then the symbols.
       RETURN_NOTHING_IF_NOT_SUCCESSFUL(first_symbol);
       if (first_symbol.value() != -1) {
         RETURN_NOTHING_IF_NOT_SUCCESSFUL(CollectOwnPropertyNamesInternal<false>(
-            object, this, descs, first_symbol.value(), limit));
+            object, descs, first_symbol.value(), limit));
       }
     } else if (object->IsJSGlobalObject()) {
       RETURN_NOTHING_IF_NOT_SUCCESSFUL(CollectKeysFromDictionary(
@@ -1061,7 +1099,7 @@ ExceptionStatus KeyAccumulator::CollectPrivateNames(Handle<JSReceiver> receiver,
     int limit = object->map().NumberOfOwnDescriptors();
     Handle<DescriptorArray> descs(object->map().instance_descriptors(isolate_),
                                   isolate_);
-    CollectOwnPropertyNamesInternal<false>(object, this, descs, 0, limit);
+    CollectOwnPropertyNamesInternal<false>(object, descs, 0, limit);
   } else if (object->IsJSGlobalObject()) {
     RETURN_FAILURE_IF_NOT_SUCCESSFUL(CollectKeysFromDictionary(
         handle(JSGlobalObject::cast(*object).global_dictionary(kAcquireLoad),
