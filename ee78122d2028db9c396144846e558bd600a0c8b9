@@ -79,6 +79,30 @@
       },
       "revId": "ee78122d2028db9c396144846e558bd600a0c8b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9846664_33713fd7",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2121,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-05T10:20:29Z",
+      "side": 1,
+      "message": "Currently not possible since the method is called while the predicate is false (see e.g. in debug.cc where we call the method before setting is_active_). We could refactor those spots, but somehow I\u0027d like to avoid changing the order there. Wdyt?",
+      "parentUuid": "cec243f3_63f0122e",
+      "range": {
+        "startLine": 2121,
+        "startChar": 14,
+        "endLine": 2121,
+        "endChar": 56
+      },
+      "revId": "ee78122d2028db9c396144846e558bd600a0c8b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
