@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735751af_0e3a51f9",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T11:22:35Z",
+      "side": 1,
+      "message": "No, because it may indeed be the left edge of this entire level. {FillWithZeros} in line 496 will be aware of that and act accordingly.",
+      "parentUuid": "1987e3bb_7992bf88",
+      "range": {
+        "startLine": 485,
+        "startChar": 51,
+        "endLine": 485,
+        "endChar": 67
+      },
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b6aa824_1a00e2cb",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a03c3de_748d075e",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T11:22:35Z",
+      "side": 1,
+      "message": "Done. (I meant \"optional\" in the sense of \"not required for correctness\", so I\u0027ve dropped the word.)",
+      "parentUuid": "4b6aa824_1a00e2cb",
+      "range": {
+        "startLine": 490,
+        "startChar": 44,
+        "endLine": 490,
+        "endChar": 52
+      },
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7239f857_91e4ac68",
@@ -94,6 +142,24 @@
       "writtenOn": "2021-08-06T00:51:37Z",
       "side": 1,
       "message": "To a somewhat naive reader (i.e., me), ignoring the return value here looks odd given the careful uses of the return values above. Not sure there\u0027s anything to be done, but I wonder if a comment could explain why it\u0027s safe to assume that this call filled exactly level-\u003echar_count_ chars. Or, alternatively, if it works to follow the now-common pattern above and reassign {out}.",
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d2387a_0fe5715c",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T11:22:35Z",
+      "side": 1,
+      "message": "An excellent observation!\n\nIt\u0027s safe because it\u0027s a fundamental algorithmic requirement that the recursive calls write exactly that many characters, and that\u0027s ensured by the construction of the overall flow (in particular, the levels\u0027 divisors). Consider the input number 1230456 being divided by 10000 to split it into chunks 123|0456 responsible for four characters each. If the recursive call for the right part, getting 456 as input, wrote either of \"456\" or \"00456\", and the recursive call for the left side just continued there, then that would be a bug. It is crucial that the right part produces exactly \"0456\", and this number of characters is perfectly predictable ahead of time (that\u0027s why we store both {divisor_\u003d10000} and {char_count_\u003d4} in {level}). So the conceptual difference between this bit of code and the shortcuts above is that above, we process however many bits are available, and use the reassigned {out} to determine how many, if any, padding \u00270\u0027 characters to write until the required character count is reached; whereas here, we can rely on that character count having been reached *by* the code above.\n\nSo while reassigning {out} would work just fine, the code is intentionally not doing that because it\u0027s prepared to support potential future multi-threaded execution, where the \"left\" and \"right\" recursive calls are being processed in parallel, so one of them cannot depend on the {out} value produced by the other :-)\n\nWe can certainly have a DCHECK and a comment though. Added.",
+      "parentUuid": "7239f857_91e4ac68",
       "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
