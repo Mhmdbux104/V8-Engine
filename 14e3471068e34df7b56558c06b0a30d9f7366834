@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "96736464_47e59d6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-06T18:52:18Z",
+      "side": 1,
+      "message": "I think the kernel is actually clever enough to merge VMA again (pretty similar to our {writable_regions} set actually...). At least that was the case when I did my PhD :) \n\nThis is the code in the current kernel: https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/mm/mprotect.c?h\u003dv5.13.8#n455\nWhen switching permissions, the kernel first tries to merge with the previous and the next VMA, and afterwards splits if necessary.\n\nWhen I tracked permission switching locally, I typically saw 1-3 regions that were writable at the same time. During code generation, it\u0027s typically one code block (from AllocateForCodeInRegion). For patching the jump table(s), it\u0027s another one or two regions containing the jump table(s). For freeing code it could be more scattered, but there we actually don\u0027t make any memory writable; this is where I left the TODO.\nSo I don\u0027t expect the number of VMAs in the kernel to become a problem.",
+      "parentUuid": "b1859cb8_0e796381",
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b881a4c4_1685c43a",
         "filename": "src/wasm/wasm-code-manager.cc",
         "patchSetId": 4
@@ -48,6 +66,30 @@
       "writtenOn": "2021-08-06T17:01:00Z",
       "side": 1,
       "message": "nit: I would have written:\n\n  for (auto region : writable_memory_) DCHECK(!region.is_empty());\n\nwhich I find more readable, and is more concise. I don\u0027t feel strongly about it though.",
+      "range": {
+        "startLine": 663,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 72
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefb68e8_7932c627",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-06T18:52:18Z",
+      "side": 1,
+      "message": "Yeah, I know. After Peter\u0027s talk on Tuesday about data structures and algorithms in C++1x, I started using them a bit more. Since we use similar algorithms in the surrounding code, I think I would prefer to leave this in. The big alternative of course would be to avoid any algorithms here, and implement everything in one big loop ofter {writable_memory_}. This was the first version I had, but then I liked the algorithms better :)",
+      "parentUuid": "b881a4c4_1685c43a",
       "range": {
         "startLine": 663,
         "startChar": 4,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16361896_7ba8b00c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-06T18:52:18Z",
+      "side": 1,
+      "message": "Ack, removed.",
+      "parentUuid": "f5ff2126_b3dd5eaf",
+      "range": {
+        "startLine": 669,
+        "startChar": 22,
+        "endLine": 669,
+        "endChar": 76
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "895c892a_477bc242",
@@ -94,6 +160,30 @@
       "writtenOn": "2021-08-06T17:01:00Z",
       "side": 1,
       "message": "Is there a reason not to use `RoundDown(region.begin(), commit_page_size)` here, and `RoundUp(region.end(), commit_page_size)` in the next line?",
+      "range": {
+        "startLine": 815,
+        "startChar": 18,
+        "endLine": 815,
+        "endChar": 58
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0672149c_7950486d",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-06T18:52:18Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a lot nicer! Thanks, done.",
+      "parentUuid": "895c892a_477bc242",
       "range": {
         "startLine": 815,
         "startChar": 18,
