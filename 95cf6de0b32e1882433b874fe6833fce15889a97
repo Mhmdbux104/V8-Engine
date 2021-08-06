@@ -16,6 +16,46 @@
       "message": "Hello, please take a look when you have a chance, thanks.",
       "revId": "95cf6de0b32e1882433b874fe6833fce15889a97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340594ff_f907c414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-06T23:53:43Z",
+      "side": 1,
+      "message": "Good catch! A comment on the nan payload, think it needs to exactly match.",
+      "revId": "95cf6de0b32e1882433b874fe6833fce15889a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771057fd_a6645f12",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1086,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-06T23:53:43Z",
+      "side": 1,
+      "message": "I think the nan payloads need to be exactly the same for a reinterpret, can we do exact match check here?",
+      "range": {
+        "startLine": 1085,
+        "startChar": 4,
+        "endLine": 1086,
+        "endChar": 32
+      },
+      "revId": "95cf6de0b32e1882433b874fe6833fce15889a97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
