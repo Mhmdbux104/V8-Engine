@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "65d38fa0b2fa45998c3f11da117e8c53890fb204",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec51ca6f_8330a08f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T17:08:50Z",
+      "side": 1,
+      "message": "LGTM. We may even need more, but this is fine for now.\n\nHow fast is the regression test? Is it worth the execution time for every single bot run going forward?",
+      "revId": "65d38fa0b2fa45998c3f11da117e8c53890fb204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
