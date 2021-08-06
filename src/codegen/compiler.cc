@@ -24,8 +24,8 @@
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
+#include "src/compiler-dispatcher/compile-dispatcher.h"
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
-#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/compiler/pipeline.h"
 #include "src/debug/debug.h"
 #include "src/debug/liveedit.h"
@@ -1022,7 +1022,7 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
   }
 
   // The background recompile will own this job.
-  isolate->optimizing_compile_dispatcher()->QueueForOptimization(job.get());
+  isolate->optimizing_compile_dispatcher()->Queue(job.get());
   job.release();
 
   if (FLAG_trace_concurrent_recompilation) {
