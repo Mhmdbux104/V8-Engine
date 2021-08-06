@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --expose-gc --block-concurrent-recompilation
+// Flags: --allow-natives-syntax --expose-gc
 
 function Inner() {
   this.property = "OK";
@@ -36,8 +36,9 @@ SetInner(outer, inner);
 // on the compiler thread :-)
 KeepMapAlive(outer);
 KeepMapAlive(outer);
-%OptimizeFunctionOnNextCall(KeepMapAlive, "concurrent");
+%OptimizeFunctionOnNextCall(KeepMapAlive, "concurrent-skip-finalization");
 KeepMapAlive(outer);
+%WaitForBackgroundOptimization();
 
 // So far, all is well. Collect type feedback and optimize.
 print(Crash(outer));
@@ -51,8 +52,6 @@ print(Crash(outer));
 inner = undefined;
 outer = undefined;
 gc();
-
-// We could unblock the compiler thread now. But why bother?
 
 // Now optimize SetInner while inner_field's type is still cleared!
 // This will generate optimized code that stores arbitrary objects
