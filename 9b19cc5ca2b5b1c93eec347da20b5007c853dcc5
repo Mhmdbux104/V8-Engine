@@ -34,6 +34,24 @@
       "parentUuid": "2a2d9aff_7f347c6b",
       "revId": "9b19cc5ca2b5b1c93eec347da20b5007c853dcc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd823760_5d50c30c",
+        "filename": "src/base/page-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-06T17:17:27Z",
+      "side": 0,
+      "message": "Ack, thanks.",
+      "parentUuid": "2b64792b_9116f999",
+      "revId": "9b19cc5ca2b5b1c93eec347da20b5007c853dcc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
