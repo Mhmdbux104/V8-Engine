@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "cf7b4af72ccd750ec61e6e416a021ff6149fdf83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5215b044_65963030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T11:39:51Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "cf7b4af72ccd750ec61e6e416a021ff6149fdf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c302ca3_7ad564bf",
+        "filename": "src/wasm/code-space-access.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T11:39:51Z",
+      "side": 1,
+      "message": "I guess for now it\u0027s OK (so no need to upload a new patch set), but if the #ifdeffery here gets any more complicated, we\u0027ll want to repeat the condition on the respective #endif, i.e.:\n\n  #endif  // DEBUG\n  #endif  // defined(V8_OS_MACOSX) \u0026\u0026 defined(V8_HOST_ARCH_ARM64)",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 6
+      },
+      "revId": "cf7b4af72ccd750ec61e6e416a021ff6149fdf83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
