@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39d41b08_f2714182",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-08-06T08:29:54Z",
+      "side": 1,
+      "message": "The test262 status unflaged \u0027language/expressions/object/dstr/object-rest-proxy-gopd-not-called-on-excluded-keys\u0027 is what we are fixing here :D",
+      "parentUuid": "8a970bcf_b3cb8fe5",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 5
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d724542_6022846a",
         "filename": "src/objects/keys.cc",
         "patchSetId": 8
