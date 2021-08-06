@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d918c23d_036e1241",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-06T10:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bea589c_8f53b985",
+      "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8716c2b1_1089b56d",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-05T15:23:24Z",
       "side": 1,
       "message": "nit: I\u0027d rather spell out the three cases: DCHECK(kind \u003d\u003d kWasmFunctionTypeCode || ...).",
+      "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dae52e_566c39a2",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-06T10:51:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8716c2b1_1089b56d",
       "revId": "45b1081b92fdb02043f9de4de07d16f6288f70f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
