@@ -1169,7 +1169,7 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {
   }
   os << "\n - optimization marker: " << optimization_marker();
   os << "\n - optimization tier: " << optimization_tier();
-  os << "\n - invocation count: " << invocation_count();
+  os << "\n - invocation count: " << invocation_count(kRelaxedLoad);
   os << "\n - profiler ticks: " << profiler_ticks();
   os << "\n - closure feedback cell array: ";
   closure_feedback_cell_array().ClosureFeedbackCellArrayPrint(os);

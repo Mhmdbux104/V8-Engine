@@ -2365,7 +2365,9 @@ BytecodeArrayRef::incoming_new_target_or_generator_register() const {
   return object()->incoming_new_target_or_generator_register();
 }
 
-HEAP_ACCESSOR_C(FeedbackVector, double, invocation_count)
+double FeedbackVectorRef::invocation_count(RelaxedLoadTag tag) const {
+  return object()->invocation_count(tag);
+}
 
 BIMODAL_ACCESSOR(HeapObject, Map, map)
 

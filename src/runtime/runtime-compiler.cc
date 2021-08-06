@@ -341,7 +341,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
       }
 
       DCHECK(result->is_turbofanned());
-      if (function->feedback_vector().invocation_count() <= 1 &&
+      if (function->feedback_vector().invocation_count(kRelaxedLoad) <= 1 &&
           function->HasOptimizationMarker()) {
         // With lazy feedback allocation we may not have feedback for the
         // initial part of the function that was executed before we allocated a
@@ -360,7 +360,7 @@ RUNTIME_FUNCTION(Runtime_CompileForOnStackReplacement) {
       // early so the second execution uses the already compiled OSR code and
       // the optimization occurs concurrently off main thread.
       if (!function->HasAvailableOptimizedCode() &&
-          function->feedback_vector().invocation_count() > 1) {
+          function->feedback_vector().invocation_count(kRelaxedLoad) > 1) {
         // If we're not already optimized, set to optimize non-concurrently on
         // the next call, otherwise we'd run unoptimized once more and
         // potentially compile for OSR again.
