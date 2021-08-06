@@ -16,6 +16,86 @@
       "message": "Thanks for taking a look!",
       "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450825a9_52f68982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-06T00:51:37Z",
+      "side": 1,
+      "message": "I can\u0027t promise I fully understand this code yet, but I\u0027ve given it a go.",
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1987e3bb_7992bf88",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-06T00:51:37Z",
+      "side": 1,
+      "message": "Should this be {false}, given that it\u0027s being processed \"as the right half\"?",
+      "range": {
+        "startLine": 485,
+        "startChar": 51,
+        "endLine": 485,
+        "endChar": 67
+      },
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b6aa824_1a00e2cb",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-06T00:51:37Z",
+      "side": 1,
+      "message": "Not sure \"optional\" adds much here, I\u0027d remove that from the sentence.\n\nUnless you mean \"optional\" as in \"unimportant for performance\" in which case leaving out this optimization would be my preference (I had to think for a bit to make sure that passing level-\u003enext_ to FillWithZeros() wouldn\u0027t cause problems with the null-fallback logic in that function).",
+      "range": {
+        "startLine": 490,
+        "startChar": 44,
+        "endLine": 490,
+        "endChar": 52
+      },
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7239f857_91e4ac68",
+        "filename": "src/bigint/tostring.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-06T00:51:37Z",
+      "side": 1,
+      "message": "To a somewhat naive reader (i.e., me), ignoring the return value here looks odd given the careful uses of the return values above. Not sure there\u0027s anything to be done, but I wonder if a comment could explain why it\u0027s safe to assume that this call filled exactly level-\u003echar_count_ chars. Or, alternatively, if it works to follow the now-common pattern above and reassign {out}.",
+      "revId": "7fa7c0c2025510ebf72b7b698ee7735ce1b045c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
