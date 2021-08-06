@@ -1810,7 +1810,7 @@ void JSHeapBroker::InitializeAndStartSerializing() {
 
 namespace {
 
-constexpr ObjectDataKind ObjectDataKindFor(RefSerializationKind kind) {
+ObjectDataKind ObjectDataKindFor(RefSerializationKind kind) {
   switch (kind) {
     case RefSerializationKind::kBackgroundSerialized:
       return kBackgroundSerializedHeapObject;
