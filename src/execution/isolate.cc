@@ -1399,7 +1399,15 @@ Object Isolate::StackOverflow() {
   // frames until we reach this method.
   // If this DCHECK fails, one of the frames on the stack should be augmented by
   // an additional stack check.
-  DCHECK_GE(GetCurrentStackPosition(), stack_guard()->real_climit() - 8 * KB);
+#if defined(V8_USE_ADDRESS_SANITIZER) || defined(MEMORY_SANITIZER)
+  // Allow for a bit more overflow in sanitizer builds, because C++ frames take
+  // significantly more space there.
+  static constexpr size_t kAllowedStackOverflow = 32 * KB;
+#else
+  static constexpr size_t kAllowedStackOverflow = 8 * KB;
+#endif
+  DCHECK_GE(GetCurrentStackPosition(),
+            stack_guard()->real_climit() - kAllowedStackOverflow);
 
   if (FLAG_correctness_fuzzer_suppressions) {
     FATAL("Aborting on stack overflow");
