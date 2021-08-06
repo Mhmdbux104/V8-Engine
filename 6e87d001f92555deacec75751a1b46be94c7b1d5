@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733e9f6e_a4403a41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-06T06:57:56Z",
+      "side": 1,
+      "message": "LGTM\n",
+      "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "179d8deb_0e067d68",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b8aac5_86bf5b0a",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1274,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-06T06:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "179d8deb_0e067d68",
+      "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ddaf79b_7d07e591",
@@ -48,6 +83,24 @@
       "writtenOn": "2021-07-28T08:50:24Z",
       "side": 1,
       "message": "When FLAG_riscv_c_extension is enabled, this check is skipped? Why?",
+      "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f804ce68_9d6f641d",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-06T06:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ddaf79b_7d07e591",
       "revId": "6e87d001f92555deacec75751a1b46be94c7b1d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
