@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1859cb8_0e796381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T17:01:00Z",
+      "side": 1,
+      "message": "LGTM with nits.\n\nHigh-level concern: on Linux, there is a limit on the number of mappings with distinct attributes (see last entry in https://man7.org/linux/man-pages/man2/mprotect.2.html#ERRORS), and the kernel does *not* merge these regions when e.g. a sub-range temporarily has different permissions and then goes back to the permissions of its containing region. We\u0027re already getting a constant trickle of crash reports indicating that we run into that limit sometimes. I\u0027m concerned that this patch might make it worse, if we don\u0027t batch enough when publishing code and switch in a too fine-grained manner.\nPlease verify how many regions we typically create for large modules, and consider making the fine-grained switching OS-specific if necessary.",
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b881a4c4_1685c43a",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T17:01:00Z",
+      "side": 1,
+      "message": "nit: I would have written:\n\n  for (auto region : writable_memory_) DCHECK(!region.is_empty());\n\nwhich I find more readable, and is more concise. I don\u0027t feel strongly about it though.",
+      "range": {
+        "startLine": 663,
+        "startChar": 4,
+        "endLine": 664,
+        "endChar": 72
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ff2126_b3dd5eaf",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T17:01:00Z",
+      "side": 1,
+      "message": "debugging leftover?",
+      "range": {
+        "startLine": 669,
+        "startChar": 22,
+        "endLine": 669,
+        "endChar": 76
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "895c892a_477bc242",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-06T17:01:00Z",
+      "side": 1,
+      "message": "Is there a reason not to use `RoundDown(region.begin(), commit_page_size)` here, and `RoundUp(region.end(), commit_page_size)` in the next line?",
+      "range": {
+        "startLine": 815,
+        "startChar": 18,
+        "endLine": 815,
+        "endChar": 58
+      },
+      "revId": "14e3471068e34df7b56558c06b0a30d9f7366834",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
