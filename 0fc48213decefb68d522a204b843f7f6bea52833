@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63a926b7_8f12e1be",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-06T11:55:24Z",
+      "side": 1,
+      "message": "Ha, right, of course. In which case, can you instead add a test that explicitly checks the \"rest\" variable for an excluded element property? Since really you\u0027re fixing two bugs here, one where GetOwnPropertyDescriptor is called incorrectly, and one where excluded string indices are not converted to numbers.",
+      "parentUuid": "39d41b08_f2714182",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 5
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d724542_6022846a",
         "filename": "src/objects/keys.cc",
         "patchSetId": 8
