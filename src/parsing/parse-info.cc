@@ -9,7 +9,7 @@
 #include "src/ast/ast.h"
 #include "src/base/logging.h"
 #include "src/common/globals.h"
-#include "src/compiler-dispatcher/compiler-dispatcher.h"
+#include "src/compiler-dispatcher/lazy-compiler-dispatcher.h"
 #include "src/heap/heap-inl.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
@@ -332,7 +332,7 @@ void ParseInfo::CheckFlagsForFunctionFromScript(Script script) {
 void UnoptimizedCompileState::ParallelTasks::Enqueue(
     ParseInfo* outer_parse_info, const AstRawString* function_name,
     FunctionLiteral* literal) {
-  base::Optional<CompilerDispatcher::JobId> job_id =
+  base::Optional<LazyCompilerDispatcher::JobId> job_id =
       dispatcher_->Enqueue(outer_parse_info, function_name, literal);
   if (job_id) {
     enqueued_jobs_.emplace_front(std::make_pair(literal, *job_id));
