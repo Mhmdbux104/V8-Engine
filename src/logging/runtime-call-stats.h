@@ -451,7 +451,7 @@ class RuntimeCallTimer final {
   V(NamedSetterCallback)                       \
   V(ObjectVerify)                              \
   V(Object_DeleteProperty)                     \
-  V(OptimizeBackgroundDispatcherJob)           \
+  V(CompileDispatcherBackgroundJob)            \
   V(OptimizeCode)                              \
   V(OptimizeConcurrentFinalize)                \
   V(OptimizeConcurrentPrepare)                 \
