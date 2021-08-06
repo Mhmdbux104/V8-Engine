@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7fdfb6_9f46d956",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd556d9_3ba08779",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c92fb25_9a024201",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-08-02T07:22:08Z",
       "side": 1,
       "message": "const",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "945254f3_ed25c53e",
+        "filename": "src/compiler/backend/code-generator-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c92fb25_9a024201",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68cf11f_3a767e0a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c988f1_6c9deebd",
+      "range": {
+        "startLine": 214,
+        "startChar": 27,
+        "endLine": 214,
+        "endChar": 48
+      },
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3bd0325_82b7dde7",
@@ -105,6 +165,24 @@
       "writtenOn": "2021-08-02T07:22:08Z",
       "side": 1,
       "message": "DEBUG_BOOL ? entry.node_id() : 0",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa4180c_a766d37e",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3bd0325_82b7dde7",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a57dc76_e3a8d407",
+        "filename": "src/compiler/backend/instruction.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "810b90a6_f1308208",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba841475_70a1a1d8",
@@ -139,6 +235,24 @@
       "writtenOn": "2021-08-02T07:22:08Z",
       "side": 1,
       "message": "If possible, switch the order of the two so that you don\u0027t need an #else.",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba90e970_e9251c65",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-06T14:25:12Z",
+      "side": 1,
+      "message": "Not sure how I could do that except for changing from static const ints to an enum, because the kDeoptEntrySize depends on the build type as well. I could use kDeoptEntrySize \u003d DEBUG_BOOL ? 4 : 3; but I don\u0027t think this is any better.",
+      "parentUuid": "ba841475_70a1a1d8",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
