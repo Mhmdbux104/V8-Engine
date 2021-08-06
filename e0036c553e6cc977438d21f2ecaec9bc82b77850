@@ -46,6 +46,30 @@
       },
       "revId": "e0036c553e6cc977438d21f2ecaec9bc82b77850",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b130153c_5d0c801a",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-06T08:24:17Z",
+      "side": 0,
+      "message": "As I say in the other comment, this SGTM, we can reconsider if we observe perf issues.",
+      "parentUuid": "7114c0a2_91b95d9b",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "e0036c553e6cc977438d21f2ecaec9bc82b77850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

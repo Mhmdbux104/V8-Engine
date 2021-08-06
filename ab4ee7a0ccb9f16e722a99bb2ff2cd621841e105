@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "603f5812_05733e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-06T08:24:17Z",
+      "side": 1,
+      "message": "Thank you for your contribution! This LGTM once there\u0027s a test for the drive-by fix of [[GetOwnProperty]].",
+      "revId": "ab4ee7a0ccb9f16e722a99bb2ff2cd621841e105",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a970bcf_b3cb8fe5",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-06T08:24:17Z",
+      "side": 1,
+      "message": "Great, I just wanted to make sure. Maybe it\u0027s worth adding a test? Doesn\u0027t have to be a test262 test of course, just a normal mjsunit test.",
+      "parentUuid": "d8d8a5c1_65b0f0f4",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 5
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d724542_6022846a",
         "filename": "src/objects/keys.cc",
         "patchSetId": 8
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "The other part of the conversion, like say in OrderedHashSet::ConvertToKeysArray, they don\u0027t perform any operations for converting string keys to array indexes. IIUC, they are assuming the keys should be the expected type when keys are added the the OrderedHashSet.\n\nSo to get the KeyAccumulator yield same observable results for both objects and proxies, I found that the most feasible way is to convert those keys for proxies and then the other part of KeyAccumulator can work with the assumption that keys may be array indexes, strings, and symbols.",
       "parentUuid": "5a85a48e_88c9c303",
+      "range": {
+        "startLine": 228,
+        "startChar": 49,
+        "endLine": 228,
+        "endChar": 71
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6da762e_dbad0a58",
+        "filename": "src/objects/keys.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-06T08:24:17Z",
+      "side": 1,
+      "message": "Ok this makes sense, if we see performance issues from Proxy handler\u0027s ownKeys then we can rethink adding a fast path here.",
+      "parentUuid": "e1b609b7_11e661d7",
       "range": {
         "startLine": 228,
         "startChar": 49,
