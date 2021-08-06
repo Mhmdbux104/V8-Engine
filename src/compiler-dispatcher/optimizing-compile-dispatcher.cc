@@ -22,26 +22,9 @@
 namespace v8 {
 namespace internal {
 
-namespace {
-
-void DisposeCompilationJob(OptimizedCompilationJob* job,
-                           bool restore_function_code) {
-  if (restore_function_code) {
-    Handle<JSFunction> function = job->compilation_info()->closure();
-    function->set_code(function->shared().GetCode(), kReleaseStore);
-    if (function->IsInOptimizationQueue()) {
-      function->ClearOptimizationMarker();
-    }
-  }
-  delete job;
-}
-
-}  // namespace
-
-class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
+class CompileDispatcher::CompileTask : public CancelableTask {
  public:
-  explicit CompileTask(Isolate* isolate,
-                       OptimizingCompileDispatcher* dispatcher)
+  explicit CompileTask(Isolate* isolate, CompileDispatcher* dispatcher)
       : CancelableTask(isolate),
         isolate_(isolate),
         worker_thread_runtime_call_stats_(
@@ -70,11 +53,11 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
 
     {
       RCS_SCOPE(runtime_call_stats_scope.Get(),
-                RuntimeCallCounterId::kOptimizeBackgroundDispatcherJob);
+                RuntimeCallCounterId::kBackgroundDispatcherJob);
 
       TimerEventScope<TimerEventRecompileConcurrent> timer(isolate_);
       TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                   "V8.OptimizeBackground");
+                   "V8.CompileBackground");
 
       if (dispatcher_->recompilation_delay_ != 0) {
         base::OS::Sleep(base::TimeDelta::FromMilliseconds(
@@ -94,49 +77,41 @@ class OptimizingCompileDispatcher::CompileTask : public CancelableTask {
 
   Isolate* isolate_;
   WorkerThreadRuntimeCallStats* worker_thread_runtime_call_stats_;
-  OptimizingCompileDispatcher* dispatcher_;
+  CompileDispatcher* dispatcher_;
 };
 
-OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
+CompileDispatcher::~CompileDispatcher() {
   DCHECK_EQ(0, ref_count_);
   DCHECK_EQ(0, input_queue_length_);
   DeleteArray(input_queue_);
 }
 
-OptimizedCompilationJob* OptimizingCompileDispatcher::NextInput(
-    LocalIsolate* local_isolate) {
+CompilationJob* CompileDispatcher::NextInput(LocalIsolate* local_isolate) {
   base::MutexGuard access_input_queue_(&input_queue_mutex_);
   if (input_queue_length_ == 0) return nullptr;
-  OptimizedCompilationJob* job = input_queue_[InputQueueIndex(0)];
+  CompilationJob* job = input_queue_[InputQueueIndex(0)];
   DCHECK_NOT_NULL(job);
   input_queue_shift_ = InputQueueIndex(1);
   input_queue_length_--;
   return job;
 }
 
-void OptimizingCompileDispatcher::CompileNext(OptimizedCompilationJob* job,
-                                              LocalIsolate* local_isolate) {
+void CompileDispatcher::CompileNext(CompilationJob* job,
+                                    LocalIsolate* local_isolate) {
   if (!job) return;
-
-  // The function may have already been optimized by OSR.  Simply continue.
-  CompilationJob::Status status =
-      job->ExecuteJob(local_isolate->runtime_call_stats(), local_isolate);
-  USE(status);  // Prevent an unused-variable error.
-
+  ExecuteJob(job, local_isolate);
   {
-    // The function may have already been optimized by OSR.  Simply continue.
     // Use a mutex to make sure that functions marked for install
     // are always also queued.
     base::MutexGuard access_output_queue_(&output_queue_mutex_);
     output_queue_.push(job);
   }
-
   isolate_->stack_guard()->RequestInstallCode();
 }
 
-void OptimizingCompileDispatcher::FlushOutputQueue(bool restore_function_code) {
+void CompileDispatcher::FlushOutputQueue(bool restore_function_code) {
   for (;;) {
-    OptimizedCompilationJob* job = nullptr;
+    CompilationJob* job = nullptr;
     {
       base::MutexGuard access_output_queue_(&output_queue_mutex_);
       if (output_queue_.empty()) return;
@@ -144,23 +119,23 @@ void OptimizingCompileDispatcher::FlushOutputQueue(bool restore_function_code) {
       output_queue_.pop();
     }
 
-    DisposeCompilationJob(job, restore_function_code);
+    DisposeJob(job, restore_function_code);
   }
 }
 
-void OptimizingCompileDispatcher::FlushInputQueue() {
+void CompileDispatcher::FlushInputQueue() {
   base::MutexGuard access_input_queue_(&input_queue_mutex_);
   while (input_queue_length_ > 0) {
-    OptimizedCompilationJob* job = input_queue_[InputQueueIndex(0)];
+    CompilationJob* job = input_queue_[InputQueueIndex(0)];
     DCHECK_NOT_NULL(job);
     input_queue_shift_ = InputQueueIndex(1);
     input_queue_length_--;
-    DisposeCompilationJob(job, true);
+    DisposeJob(job, true);
   }
 }
 
-void OptimizingCompileDispatcher::FlushQueues(
-    BlockingBehavior blocking_behavior, bool restore_function_code) {
+void CompileDispatcher::FlushQueues(BlockingBehavior blocking_behavior,
+                                    bool restore_function_code) {
   if (FLAG_block_concurrent_recompilation) Unblock();
   FlushInputQueue();
   if (blocking_behavior == BlockingBehavior::kBlock) {
@@ -170,7 +145,7 @@ void OptimizingCompileDispatcher::FlushQueues(
   FlushOutputQueue(restore_function_code);
 }
 
-void OptimizingCompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
+void CompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
   HandleScope handle_scope(isolate_);
   FlushQueues(blocking_behavior, true);
   if (FLAG_trace_concurrent_recompilation) {
@@ -180,7 +155,7 @@ void OptimizingCompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
   }
 }
 
-void OptimizingCompileDispatcher::Stop() {
+void CompileDispatcher::Stop() {
   HandleScope handle_scope(isolate_);
   FlushQueues(BlockingBehavior::kBlock, false);
   // At this point the optimizing compiler thread's event loop has stopped.
@@ -188,33 +163,7 @@ void OptimizingCompileDispatcher::Stop() {
   DCHECK_EQ(input_queue_length_, 0);
 }
 
-void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
-  HandleScope handle_scope(isolate_);
-
-  for (;;) {
-    OptimizedCompilationJob* job = nullptr;
-    {
-      base::MutexGuard access_output_queue_(&output_queue_mutex_);
-      if (output_queue_.empty()) return;
-      job = output_queue_.front();
-      output_queue_.pop();
-    }
-    OptimizedCompilationInfo* info = job->compilation_info();
-    Handle<JSFunction> function(*info->closure(), isolate_);
-    if (function->HasAvailableCodeKind(info->code_kind())) {
-      if (FLAG_trace_concurrent_recompilation) {
-        PrintF("  ** Aborting compilation for ");
-        function->ShortPrint();
-        PrintF(" as it has already been optimized.\n");
-      }
-      DisposeCompilationJob(job, false);
-    } else {
-      Compiler::FinalizeOptimizedCompilationJob(job, isolate_);
-    }
-  }
-}
-
-bool OptimizingCompileDispatcher::HasJobs() {
+bool CompileDispatcher::HasJobs() {
   DCHECK_EQ(ThreadId::Current(), isolate_->thread_id());
   // Note: This relies on {output_queue_} being mutated by a background thread
   // only when {ref_count_} is not zero. Also, {ref_count_} is never incremented
@@ -222,8 +171,7 @@ bool OptimizingCompileDispatcher::HasJobs() {
   return ref_count_ != 0 || !output_queue_.empty() || blocked_jobs_ != 0;
 }
 
-void OptimizingCompileDispatcher::QueueForOptimization(
-    OptimizedCompilationJob* job) {
+void CompileDispatcher::Queue(CompilationJob* job) {
   DCHECK(IsQueueAvailable());
   {
     // Add job to the back of the input queue.
@@ -240,12 +188,62 @@ void OptimizingCompileDispatcher::QueueForOptimization(
   }
 }
 
-void OptimizingCompileDispatcher::Unblock() {
+void CompileDispatcher::Unblock() {
   while (blocked_jobs_ > 0) {
     V8::GetCurrentPlatform()->CallOnWorkerThread(
         std::make_unique<CompileTask>(isolate_, this));
     blocked_jobs_--;
   }
+}
+
+void OptimizingCompileDispatcher::DisposeJob(CompilationJob* job,
+                                             bool restore_function_code) {
+  OptimizedCompilationJob* opt_job =
+      reinterpret_cast<OptimizedCompilationJob*>(job);
+  if (restore_function_code) {
+    Handle<JSFunction> function = opt_job->compilation_info()->closure();
+    function->set_code(function->shared().GetCode(), kReleaseStore);
+    if (function->IsInOptimizationQueue()) {
+      function->ClearOptimizationMarker();
+    }
+  }
+  delete opt_job;
+}
+
+void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
+  HandleScope handle_scope(isolate_);
+
+  for (;;) {
+    OptimizedCompilationJob* job = nullptr;
+    {
+      base::MutexGuard access_output_queue_(&output_queue_mutex_);
+      if (output_queue_.empty()) return;
+      job = reinterpret_cast<OptimizedCompilationJob*>(output_queue_.front());
+      output_queue_.pop();
+    }
+    OptimizedCompilationInfo* info = job->compilation_info();
+    Handle<JSFunction> function(*info->closure(), isolate_);
+    if (function->HasAvailableCodeKind(info->code_kind())) {
+      if (FLAG_trace_concurrent_recompilation) {
+        PrintF("  ** Aborting compilation for ");
+        function->ShortPrint();
+        PrintF(" as it has already been optimized.\n");
+      }
+      DisposeJob(job, false);
+    } else {
+      Compiler::FinalizeOptimizedCompilationJob(job, isolate_);
+    }
+  }
+}
+
+void OptimizingCompileDispatcher::ExecuteJob(CompilationJob* job,
+                                             LocalIsolate* local_isolate) {
+  OptimizedCompilationJob* opt_job =
+      reinterpret_cast<OptimizedCompilationJob*>(job);
+  // The function may have already been optimized by OSR.  Simply continue.
+  CompilationJob::Status status =
+      opt_job->ExecuteJob(local_isolate->runtime_call_stats(), local_isolate);
+  USE(status);  // Prevent an unused-variable error.
 }
 
 }  // namespace internal

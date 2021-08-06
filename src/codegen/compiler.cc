@@ -1022,7 +1022,7 @@ bool GetOptimizedCodeLater(std::unique_ptr<OptimizedCompilationJob> job,
   }
 
   // The background recompile will own this job.
-  isolate->optimizing_compile_dispatcher()->QueueForOptimization(job.get());
+  isolate->optimizing_compile_dispatcher()->Queue(job.get());
   job.release();
 
   if (FLAG_trace_concurrent_recompilation) {

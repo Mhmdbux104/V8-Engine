@@ -83,7 +83,7 @@ TEST_F(OptimizingCompileDispatcherTest, NonBlockingFlush) {
   OptimizingCompileDispatcher dispatcher(i_isolate());
   ASSERT_TRUE(OptimizingCompileDispatcher::Enabled());
   ASSERT_TRUE(dispatcher.IsQueueAvailable());
-  dispatcher.QueueForOptimization(job);
+  dispatcher.Queue(job);
 
   // Busy-wait for the job to run on a background thread.
   while (!job->IsBlocking()) {
