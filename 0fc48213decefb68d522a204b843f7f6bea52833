@@ -167,6 +167,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d840fc_2bf1b660",
+        "filename": "src/objects/js-objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-08-08T17:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63a926b7_8f12e1be",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 396,
+        "endChar": 5
+      },
+      "revId": "0fc48213decefb68d522a204b843f7f6bea52833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d724542_6022846a",
