@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af89d503_410204e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-08T13:26:12Z",
+      "side": 1,
+      "message": "lgtm but I let Jakob decide. Alternatively we make the ObjectDataKind an enum class and remove the UNREACHABLE.",
+      "revId": "c6534d7b6e043dab74987fa5af2c65977606cbea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
