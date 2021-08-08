@@ -189,6 +189,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e25dc673_e9364753",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-08T13:21:25Z",
+      "side": 1,
+      "message": "Still unchanged.",
+      "parentUuid": "eaa4180c_a766d37e",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "810b90a6_f1308208",
         "filename": "src/compiler/backend/instruction.h",
         "patchSetId": 7
@@ -253,6 +271,24 @@
       "side": 1,
       "message": "Not sure how I could do that except for changing from static const ints to an enum, because the kDeoptEntrySize depends on the build type as well. I could use kDeoptEntrySize \u003d DEBUG_BOOL ? 4 : 3; but I don\u0027t think this is any better.",
       "parentUuid": "ba841475_70a1a1d8",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887f5589_3d6e3571",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-08T13:21:25Z",
+      "side": 1,
+      "message": "I meant\n\n  static const int kDeoptEntrySize \u003d 3;\n#ifdef DEBUG\n  static const int kNodeIdOffset \u003d 4;\n#endif\n\nbut I might be missing something.",
+      "parentUuid": "ba90e970_e9251c65",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
