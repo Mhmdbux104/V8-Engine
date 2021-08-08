@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa73a5a_a03f1f3e",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1289883
+      },
+      "writtenOn": "2021-08-08T15:43:18Z",
+      "side": 0,
+      "message": "This code could be simplified because I defaulted to `anonymous_string()` rather than `empty_string()` for the brand name, so that it also printed `anonymous` in the new error.",
+      "revId": "dbb49ac1c120a48f7fa994fc4f721b01f3eef463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
