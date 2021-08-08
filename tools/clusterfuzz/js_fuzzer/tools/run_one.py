@@ -32,11 +32,9 @@ FAILURE_RE = re.compile(
     r'# V8 correctness suppression:.*', re.S)
 
 assert(len(sys.argv) > 1)
-dir_number = int(sys.argv[1])
-assert(dir_number >= 0)
+index = int(sys.argv[1])
+assert(index >= 0)
 
-test_dir = os.path.join(TEST_CASES, 'dir-%d' % dir_number)
-assert os.path.exists(test_dir)
 
 def failure_state(command, stdout):
   return dict(FAILURE_RE.search(stdout).groupdict(), command=command)
@@ -52,8 +50,9 @@ def run(fuzz_file, flag_file):
   """Executes the differential-fuzzing harness foozzie with one fuzz test."""
   with open(flag_file) as f:
     flags = f.read().split(' ')
-  args = [FOOZZIE, '--random-seed=%d' % random_seed()] + flags + [fuzz_file]
+  args = [FOOZZIE, '--random-seed=%d' % random_seed(), '--second-config-extra-flags=--interrupt-budget=1024', '--skip-smoke-tests'] + flags + [fuzz_file]
   cmd = ' '.join(args)
+  #print(cmd)
   try:
     output = subprocess.check_output(cmd, stderr=subprocess.PIPE, shell=True)
     return (cmd, output)
@@ -62,11 +61,15 @@ def run(fuzz_file, flag_file):
 
 def list_tests():
   """Iterates all fuzz tests and corresponding flags in the given base dir."""
-  for f in os.listdir(test_dir):
-    if f.startswith('fuzz'):
-      n = int(re.match(r'fuzz-(\d+)\.js', f).group(1))
-      ff = 'flags-%d.js' % n
-      yield (os.path.join(test_dir, f), os.path.join(test_dir, ff))
+
+  for i in range(index, index + 64):
+    f = 'fuzz-%d.js' % i
+    ff = 'flags-%d.js' % i
+    fu = os.path.join(TEST_CASES, f)
+    fl = os.path.join(TEST_CASES, ff)
+    if not os.path.exists(fu) or not os.path.exists(fl):
+      break
+    yield (fu, fl)
 
 # Some counters for the statistics.
 count = 0
@@ -91,7 +94,7 @@ for fuzz_file, flag_file in list_tests():
   count_failure += 1
   failures.append(failure_state(cmd, output))
 
-with open(os.path.join(test_dir, 'failures.json'), 'w') as f:
+with open(os.path.join(TEST_CASES, 'failures-%d.json' % index), 'w') as f:
   json.dump(failures, f)
 
 stats = {
@@ -101,5 +104,6 @@ stats = {
   'failure': count_failure,
 }
 
-with open(os.path.join(test_dir, 'stats.json'), 'w') as f:
+with open(os.path.join(TEST_CASES, 'stats-%d.json' % index), 'w') as f:
   json.dump(stats, f)
+ 
