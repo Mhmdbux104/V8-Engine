@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4546ca57_4607a27f",
+        "filename": "test/mjsunit/wasm/array-copy-benchmark.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Irrelevant now.",
+      "parentUuid": "8df26fb7_919f2ef4",
+      "range": {
+        "startLine": 27,
+        "startChar": 80,
+        "endLine": 27,
+        "endChar": 87
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1020d6f0_24303618",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-09T11:57:45Z",
       "side": 1,
       "message": "nit: 80col",
+      "range": {
+        "startLine": 71,
+        "startChar": 80,
+        "endLine": 71,
+        "endChar": 87
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce3c2a4_1db8febe",
+        "filename": "test/mjsunit/wasm/element-segments-with-reftypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Irrelevant now.",
+      "parentUuid": "1020d6f0_24303618",
       "range": {
         "startLine": 71,
         "startChar": 80,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fa87be5_36edb653",
+        "filename": "test/mjsunit/wasm/imported-function-types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Irrelevant now.",
+      "parentUuid": "8e987bc1_962620e4",
+      "range": {
+        "startLine": 15,
+        "startChar": 80,
+        "endLine": 15,
+        "endChar": 86
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3681ba1_27da0662",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-08-09T11:57:45Z",
       "side": 1,
       "message": "again",
+      "range": {
+        "startLine": 36,
+        "startChar": 80,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b90d5d_21e6acec",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Irrelevant now.",
+      "parentUuid": "e3681ba1_27da0662",
       "range": {
         "startLine": 36,
         "startChar": 80,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4023524a_15fac175",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Irrelevant now.",
+      "parentUuid": "8c86dc3d_087e6971",
+      "range": {
+        "startLine": 22,
+        "startChar": 80,
+        "endLine": 22,
+        "endChar": 83
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84e00759_5f1db80d",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd88a43a_5d2a6857",
+        "filename": "test/mjsunit/wasm/test-wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e00759_5f1db80d",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 8
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25554c81_1d1991da",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-08-09T11:57:45Z",
       "side": 1,
       "message": "Have you considered changing that situation? If we switched the constants for builtin types to negative values, and adapted `emit_type()` to include `if (type \u003c 0) { this.emit_u8(type \u0026 0x7F); }`, could we get by without having to update all clients of the module builder?",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab888265_5b61313e",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T13:36:45Z",
+      "side": 1,
+      "message": "As discussed, I am now following another approach.",
+      "parentUuid": "25554c81_1d1991da",
       "range": {
         "startLine": 122,
         "startChar": 3,
