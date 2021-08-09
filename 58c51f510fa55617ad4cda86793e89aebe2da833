@@ -16,6 +16,46 @@
       "message": "I changed to the new approach as discussed. PTAL.",
       "revId": "58c51f510fa55617ad4cda86793e89aebe2da833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023d0b63_6c6782ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T14:48:01Z",
+      "side": 1,
+      "message": "Still LGTM % red bots.",
+      "revId": "58c51f510fa55617ad4cda86793e89aebe2da833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64282df8_c057a735",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T14:48:01Z",
+      "side": 1,
+      "message": "I have a feeling that this line should be `this.emit_heap_type(type);`",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 58
+      },
+      "revId": "58c51f510fa55617ad4cda86793e89aebe2da833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
