@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "1c28de5e3a23eb6b03ba0c5edaa3972009f13ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7646ca23_8703c97a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T14:51:26Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "1c28de5e3a23eb6b03ba0c5edaa3972009f13ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28eda620_affc30b0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T14:51:26Z",
+      "side": 1,
+      "message": "nit: tag-\u003etag().is_identical_to(this_tag)",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2057,
+        "endChar": 29
+      },
+      "revId": "1c28de5e3a23eb6b03ba0c5edaa3972009f13ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
