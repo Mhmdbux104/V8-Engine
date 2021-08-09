@@ -34,6 +34,46 @@
       "parentUuid": "9cbbd760_ef9b647d",
       "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39576300_e6dab44d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T12:45:57Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae84232d_ce553dd3",
+        "filename": "test/cctest/libsampler/signals-and-mutexes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T12:45:57Z",
+      "side": 1,
+      "message": "Does it make sense to have a test that explicitly uses pthread_rwlock_t that fails on purpose for Mac so that we know when we can switch back?",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
