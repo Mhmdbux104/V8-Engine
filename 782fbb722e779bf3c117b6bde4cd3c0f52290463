@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c9d47b_ec595b1e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T15:15:29Z",
+      "side": 1,
+      "message": "nit: unmodified",
+      "range": {
+        "startLine": 10,
+        "startChar": 11,
+        "endLine": 10,
+        "endChar": 21
+      },
+      "revId": "782fbb722e779bf3c117b6bde4cd3c0f52290463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "39fc1306_0bc5f1fc",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-08-09T12:14:34Z",
       "side": 1,
       "message": "This can reland unmodified after https://crrev.com/c/3081522.",
+      "revId": "782fbb722e779bf3c117b6bde4cd3c0f52290463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0641a4bd_ffe3eb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T15:15:29Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "782fbb722e779bf3c117b6bde4cd3c0f52290463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
