@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "2fcc0a32bc89f24b9e1a45e71d8aa0e60c503260",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a06b3e_08fafeed",
+        "filename": "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-09T08:00:23Z",
+      "side": 1,
+      "message": "Here should be 2* kSystemPointerSize. \nBecause \"The frame_size includes the frame marker and the instance slot. Both are pushed as part of frame construction, so we don\u0027t need to allocate memory for them anymore.\"",
+      "revId": "2fcc0a32bc89f24b9e1a45e71d8aa0e60c503260",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
