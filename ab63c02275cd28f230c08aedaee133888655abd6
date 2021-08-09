@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0ffde3c_2307bae6",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T14:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32563aa0_12261f20",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ab63c02275cd28f230c08aedaee133888655abd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67ca19e4_0c16588c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-09T14:04:49Z",
       "side": 1,
       "message": "Could be CHECK_IMPLIES()?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "ab63c02275cd28f230c08aedaee133888655abd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "285a201f_2d029b78",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T14:20:38Z",
+      "side": 1,
+      "message": "It can but then the inner check can\u0027t be a CHECK_LT.\nI think the output will be better if we leave it as is.",
+      "parentUuid": "67ca19e4_0c16588c",
       "range": {
         "startLine": 77,
         "startChar": 6,
