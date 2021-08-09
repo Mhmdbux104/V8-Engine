@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32563aa0_12261f20",
+        "filename": "include/cppgc/platform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T14:04:49Z",
+      "side": 1,
+      "message": "StackAddressesSmallerThanHeapAddresses",
+      "range": {
+        "startLine": 32,
+        "startChar": 24,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ab63c02275cd28f230c08aedaee133888655abd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ca19e4_0c16588c",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T14:04:49Z",
+      "side": 1,
+      "message": "Could be CHECK_IMPLIES()?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 14
+      },
+      "revId": "ab63c02275cd28f230c08aedaee133888655abd6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
