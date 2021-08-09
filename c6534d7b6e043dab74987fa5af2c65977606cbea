@@ -34,6 +34,24 @@
       "parentUuid": "af89d503_410204e8",
       "revId": "c6534d7b6e043dab74987fa5af2c65977606cbea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ad8582_edafec46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T05:21:15Z",
+      "side": 1,
+      "message": "Thanks but the fix at crrev.com/c/3074469/2/src/compiler/heap-refs.cc should land today.",
+      "parentUuid": "e3ad875e_9448b858",
+      "revId": "c6534d7b6e043dab74987fa5af2c65977606cbea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
