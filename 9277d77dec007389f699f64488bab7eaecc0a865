@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f82dbc_4033534c",
+        "filename": "include/v8-version.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:37:31Z",
+      "side": 1,
+      "message": "You\u0027re right, they\u0027re not.\n\nReverted.",
+      "parentUuid": "10bcfabf_2ee185b0",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "725829d5_846962a8",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-09T13:27:09Z",
       "side": 1,
       "message": "Can\u0027t this simply take LogEventStatus as the arg instead of int?",
+      "range": {
+        "startLine": 7245,
+        "startChar": 34,
+        "endLine": 7245,
+        "endChar": 37
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42910c2f_a9c7b01a",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7245,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:37:31Z",
+      "side": 1,
+      "message": "That\u0027s an API visible change :/ and I have to do that separately by renaming and deprecating the callback.",
+      "parentUuid": "725829d5_846962a8",
       "range": {
         "startLine": 7245,
         "startChar": 34,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4142b84d_f3941172",
+        "filename": "src/base/platform/elapsed-timer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166f8bf3_8404498d",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 10
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79880d93_81ac6e7f",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-08-09T13:27:09Z",
       "side": 1,
       "message": "Why can\u0027t this be an alias of LogEventStatus from v8.h?",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 15
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a18f0ad_dca9e013",
+        "filename": "src/logging/log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79880d93_81ac6e7f",
       "range": {
         "startLine": 107,
         "startChar": 7,
