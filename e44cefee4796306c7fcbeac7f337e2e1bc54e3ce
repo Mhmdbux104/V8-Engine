@@ -33,6 +33,24 @@
       "message": "LGTM as a short-termm fix.\n\nThis does seem brittle: it\u0027s totally not obvious that one file (graph-builder-interface.cc) has to be updated depending on what happens in another file (wasm-compiler.cc). Can you think of any way to make this more robust? Some combination of automatic detection, DCHECKs, and/or comments?",
       "revId": "e44cefee4796306c7fcbeac7f337e2e1bc54e3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b2638e_bc11eea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T15:24:52Z",
+      "side": 1,
+      "message": "It is somewhat brittle, but I think it is fine. First of all, even the array.new loop is removed, this will only prevent us from unrolling the enclosing loop and should not create validity issues in the code. In any case, I added another comment in wasm-compiler.cc.",
+      "parentUuid": "4f67066e_1246c6fb",
+      "revId": "e44cefee4796306c7fcbeac7f337e2e1bc54e3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
