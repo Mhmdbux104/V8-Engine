@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98326e76_878d4b30",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-09T14:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bcfb508_380a667d",
+      "range": {
+        "startLine": 242,
+        "startChar": 18,
+        "endLine": 242,
+        "endChar": 21
+      },
+      "revId": "aaeff7bc857efa7741d170b4cc573c7eab758178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4b1f53e_b4448bb6",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-09T13:57:16Z",
       "side": 1,
       "message": "_kv_bool_pair or so?",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 244,
+        "endChar": 12
+      },
+      "revId": "aaeff7bc857efa7741d170b4cc573c7eab758178",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdaf6774_df751674",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-09T14:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b1f53e_b4448bb6",
       "range": {
         "startLine": 244,
         "startChar": 4,
