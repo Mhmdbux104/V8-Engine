@@ -155,6 +155,14 @@
   int holder::name() const { return ReadField<int>(offset); } \
   void holder::set_##name(int value) { WriteField<int>(offset, value); }
 
+#define RELAXED_INT_ACCESSORS(holder, name, offset)         \
+  int32_t holder::name(RelaxedLoadTag tag) const {          \
+    return RELAXED_READ_INT_FIELD(*this, offset);           \
+  }                                                         \
+  void holder::set_##name(int value, RelaxedStoreTag tag) { \
+    RELAXED_WRITE_INT_FIELD(*this, offset, value);          \
+  }
+
 #define INT32_ACCESSORS(holder, name, offset)                         \
   int32_t holder::name() const { return ReadField<int32_t>(offset); } \
   void holder::set_##name(int32_t value) { WriteField<int32_t>(offset, value); }
@@ -342,6 +350,10 @@
 
 #define SMI_ACCESSORS(holder, name, offset) \
   SMI_ACCESSORS_CHECKED(holder, name, offset, true)
+
+#define DECL_RELAXED_INT_ACCESSORS(name) \
+  inline int name(RelaxedLoadTag) const; \
+  inline void set_##name(int value, RelaxedStoreTag);
 
 #define DECL_RELEASE_ACQUIRE_INT_ACCESSORS(name) \
   inline int name(AcquireLoadTag) const;         \
