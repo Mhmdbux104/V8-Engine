@@ -5,7 +5,8 @@
 #include <memory>
 
 #include "include/v8-inspector.h"
-#include "include/v8.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-primitives.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/string-util.h"
 #include "test/cctest/cctest.h"
