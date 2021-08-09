@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1a235a_4b5c716d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3683,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-08-09T06:04:12Z",
+      "side": 1,
+      "message": "Ok I tried to do this but it\u0027s not possible because of our instance type inheritance structure.\n\nJSSpecialApiObject object inherits from JSSpecialObject -- I can not move JSSpecialObject to be a JSApiObject as JSSpecialObject contains other non Api objects.\n\nI tried to move JSSpecialApiObject to the last item of JSSpecialObject and thus be contiguous with FIRST_JS_API_OBJECT_TYPE but that\u0027s also not possible because JSSpecialObject itself inherits from JSCustomElementsObject. JSSpecialObject is currently *forced* to be the first item of JSCustomElementsObject -- I\u0027m not entirely sure why but I think there might be a good reason for it.",
+      "parentUuid": "d982d21e_42ad57b7",
+      "range": {
+        "startLine": 3680,
+        "startChar": 8,
+        "endLine": 3683,
+        "endChar": 68
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ab359a_fb56c8e4",
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "\u003e This should also be a single range check with the change suggested above.\n\nAs mentioned above, not sure if it\u0027s worth combining normal and special api objects.\n\n\u003e Is JS_API_OBJECT_TYPE not already included in InstanceTypeChecker::IsJSApiObject?\n\nIt is. Updated.",
       "parentUuid": "b1ab359a_fb56c8e4",
+      "range": {
+        "startLine": 1811,
+        "startChar": 0,
+        "endLine": 1813,
+        "endChar": 55
+      },
+      "revId": "4473f55114e6163c9bd3bad6d2e8e4decc2dd538",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864dc4af_87eaf62c",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1158954
+      },
+      "writtenOn": "2021-08-09T06:04:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67f7b195_9d98c762",
       "range": {
         "startLine": 1811,
         "startChar": 0,
