@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f7ec9a2_493c2f71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T13:27:09Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bcfabf_2ee185b0",
+        "filename": "include/v8-version.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T13:27:09Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something but are the changes to this file intentional?\nAlso same question for the change to WATCHLISTS.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "725829d5_846962a8",
+        "filename": "include/v8.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 7245,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T13:27:09Z",
+      "side": 1,
+      "message": "Can\u0027t this simply take LogEventStatus as the arg instead of int?",
+      "range": {
+        "startLine": 7245,
+        "startChar": 34,
+        "endLine": 7245,
+        "endChar": 37
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "166f8bf3_8404498d",
@@ -36,6 +99,29 @@
         "startChar": 4,
         "endLine": 72,
         "endChar": 10
+      },
+      "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79880d93_81ac6e7f",
+        "filename": "src/logging/log.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-09T13:27:09Z",
+      "side": 1,
+      "message": "Why can\u0027t this be an alias of LogEventStatus from v8.h?",
+      "range": {
+        "startLine": 107,
+        "startChar": 7,
+        "endLine": 107,
+        "endChar": 15
       },
       "revId": "9277d77dec007389f699f64488bab7eaecc0a865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
