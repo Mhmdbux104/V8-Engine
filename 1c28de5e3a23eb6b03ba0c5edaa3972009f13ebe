@@ -56,6 +56,30 @@
       },
       "revId": "1c28de5e3a23eb6b03ba0c5edaa3972009f13ebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb6d7a2_333ef4d4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2057,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-09T15:12:49Z",
+      "side": 1,
+      "message": "I only see this method on Handles. Note that tag-\u003etag() returns a HeapObject.",
+      "parentUuid": "28eda620_affc30b0",
+      "range": {
+        "startLine": 2057,
+        "startChar": 6,
+        "endLine": 2057,
+        "endChar": 29
+      },
+      "revId": "1c28de5e3a23eb6b03ba0c5edaa3972009f13ebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
