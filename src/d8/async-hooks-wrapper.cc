@@ -3,6 +3,11 @@
 // found in the LICENSE file.
 
 #include "src/d8/async-hooks-wrapper.h"
+
+#include "include/v8-function.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-primitives.h"
+#include "include/v8-templates.h"
 #include "src/d8/d8.h"
 #include "src/execution/isolate-inl.h"
 
