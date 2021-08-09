@@ -16,6 +16,24 @@
       "message": "Hi Jakob, \n\nThis line is failing to compile with gcc:\n```\nerror: call to non-\u0027constexpr\u0027 function \u0027void V8_Fatal\n ```\n Is it ok to make it a non-constexpr function or remove UNREACHABLE() ?",
       "revId": "05797b097c05a343110ab64257f3bf9f642488c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf46a9ce_e49f01b4",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 1820,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T05:20:01Z",
+      "side": 1,
+      "message": "There\u0027s a fix incoming here: https://chromium-review.googlesource.com/c/v8/v8/+/3074469/2/src/compiler/heap-refs.cc (took a few days because weekend)",
+      "parentUuid": "6d0ecd94_f41d56f2",
+      "revId": "05797b097c05a343110ab64257f3bf9f642488c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
