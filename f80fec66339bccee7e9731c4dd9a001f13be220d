@@ -67,6 +67,24 @@
       "message": "Double-checking - should these be V8_OS_WIN or V8_TARGET_OS_WIN (when cross-building for a windows target).",
       "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8085045c_80e4fd95",
+        "filename": "src/codegen/arm64/cpu-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1283828
+      },
+      "writtenOn": "2021-08-09T14:25:55Z",
+      "side": 1,
+      "message": "Jakob, thanks for the review. I updated the CL.",
+      "parentUuid": "38dcaeb6_eee12cfd",
+      "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
