@@ -16,6 +16,7 @@
 #include "src/common/assert-scope.h"
 #include "src/handles/handles.h"
 #include "src/heap/factory.h"
+#include "src/numbers/fast_float/fast_float.h"
 #include "src/objects/bigint.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
@@ -627,6 +628,14 @@ void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
   return set_state(State::kDone);
 }
 
+// Check for valid character for a double string.
+template <class Iterator>
+bool isValidDoubleStringCharacter(Iterator current) {
+  return (*current >= '0' && *current <= '9') || (*current == 'e') ||
+         (*current == 'E') || (*current == '+') || (*current == '-') ||
+         (*current == '.');
+}
+
 // Converts a string to a double value. Assumes the Iterator supports
 // the following operations:
 // 1. current == end (other ops are not allowed), current != end.
@@ -645,6 +654,28 @@ double InternalStringToDouble(Iterator current, EndMark end, int flags,
   // 5. Code before 'parsing_done' may rely on 'current != end'.
   if (!AdvanceToNonspace(&current, end)) {
     return empty_string_val;
+  }
+
+  // Use fast_float to convert string to double only for
+  // Runtime_StringParseFloat using hack: flags == ALLOW_TRAILING_JUNK.
+  const int kMaxFastFloatDigits = 100;
+  if (flags == ALLOW_TRAILING_JUNK && end - current < kMaxFastFloatDigits) {
+    char fast_float_buffer[kMaxFastFloatDigits];
+    int fast_float_buffer_pos = 0;
+    Iterator temp{current};
+    while (temp != end && isValidDoubleStringCharacter(temp)) {
+      fast_float_buffer[fast_float_buffer_pos++] = static_cast<char>(*temp);
+      ++temp;
+    }
+    // Valid common string only.
+    if (temp == end) {
+      double result;
+      auto answer = fast_float::from_chars(
+          fast_float_buffer, fast_float_buffer + fast_float_buffer_pos, result);
+      if (answer.ec == std::errc()) {
+        return result;
+      }
+    }
   }
 
   const bool allow_trailing_junk = (flags & ALLOW_TRAILING_JUNK) != 0;
