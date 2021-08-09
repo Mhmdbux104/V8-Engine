@@ -64,7 +64,7 @@ g();
 // Mark with builtin.
 %OptimizeFunctionOnNextCall(f);
 if (%IsConcurrentRecompilationSupported()) {
-  %OptimizeFunctionOnNextCall(g, "concurrent");
+  %OptimizeFunctionOnNextCall(g, "concurrent-skip-finalization");
 }
 
 // Activate debugger.

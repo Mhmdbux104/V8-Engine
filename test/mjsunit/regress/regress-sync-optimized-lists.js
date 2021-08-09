@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --allow-natives-syntax --block-concurrent-recompilation
+// Flags: --allow-natives-syntax
 
 function Ctor() {
   this.a = 1;
@@ -24,7 +24,7 @@ var f1 = get_closure();
 f1(new Ctor(), false);
 f1(new Ctor(), false);
 
-%OptimizeFunctionOnNextCall(f1, "concurrent");
+%OptimizeFunctionOnNextCall(f1, "concurrent-skip-finalization");
 
 // Kick off concurrent recompilation and OSR.
 var o = new Ctor();

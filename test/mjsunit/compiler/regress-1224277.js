@@ -12,5 +12,5 @@ function __f_7() {
 
 %PrepareFunctionForOptimization(__f_7);
 __f_7();
-%OptimizeFunctionOnNextCall(__f_7, "concurrent");
+%OptimizeFunctionOnNextCall(__f_7, "concurrent-skip-finalization");
 __f_7();

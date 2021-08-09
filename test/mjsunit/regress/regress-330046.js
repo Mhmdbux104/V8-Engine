@@ -45,7 +45,7 @@ function f(n, x, b) {
 f(10, o3);
 f(20, o3);
 f(30, o3);
-%OptimizeFunctionOnNextCall(f, "concurrent");
+%OptimizeFunctionOnNextCall(f, "concurrent-skip-finalization");
 f(100000, o3);
 // At this point OSR replaces already optimized code.
 // Check that it evicts old code from cache.
