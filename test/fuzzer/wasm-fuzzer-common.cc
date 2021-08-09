@@ -222,12 +222,13 @@ std::string ValueTypeToConstantName(ValueType type) {
         case HeapType::kAny:
           return "kWasmAnyRef";
         case HeapType::kData:
-          return "wasmOptRefType(kWasmDataRef)";
+          return "wasmRefBuiltinType(kWasmDataRef, true)";
         case HeapType::kI31:
-          return "wasmOptRefType(kWasmI31Ref)";
+          return "wasmRefBuiltinType(kWasmI31Ref, true)";
         case HeapType::kBottom:
         default:
-          return "wasmOptRefType(" + std::to_string(type.ref_index()) + ")";
+          return "wasmOptRefIndexedType(" + std::to_string(type.ref_index()) +
+                 ")";
       }
     default:
       UNREACHABLE();

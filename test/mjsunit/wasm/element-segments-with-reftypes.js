@@ -68,17 +68,17 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
   ]);
 
   let table =
-      builder.addTable(wasmRefType(sig), 10, 10, WasmInitExpr.RefFunc(f0.index))
+      builder.addTable(wasmRefIndexedType(sig), 10, 10, WasmInitExpr.RefFunc(f0.index))
           .exportAs('table');
 
   builder.addActiveElementSegment(
       table.index, WasmInitExpr.I32Const(0),
       [WasmInitExpr.RefFunc(f0.index), WasmInitExpr.RefFunc(f1.index)],
-      wasmRefType(sig));
+      wasmRefIndexedType(sig));
 
   let passive = builder.addPassiveElementSegment(
       [WasmInitExpr.RefFunc(f0.index), WasmInitExpr.RefFunc(f1.index)],
-      wasmRefType(sig));
+      wasmRefIndexedType(sig));
 
   builder.addFunction('init', kSig_v_v)
       .addBody([

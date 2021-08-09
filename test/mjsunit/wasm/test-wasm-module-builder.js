@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --expose-wasm
+// Flags: --expose-wasm --experimental-wasm-typed-funcref
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
@@ -182,4 +182,25 @@ function instantiate(buffer, ffi) {
     let instance = builder.instantiate();
     assertEquals(i, instance.exports.main());
   }
+})();
+
+(function TestBigTypeIndices() {
+  print(arguments.callee.name);
+  // These will be used as function indices, not builtin types. We want to test
+  // if a positive function index differenciates itself from a builtin.
+  let indices = [kWasmI31Ref, kWasmDataRef, 200, 400];
+  let kMaxIndex = 400;
+  let builder = new WasmModuleBuilder();
+  for (i = 0; i <= kMaxIndex; i++) {
+    builder.addType(kSig_i_i);
+    builder.addFunction(undefined, i)
+           .addBody([kExprLocalGet, 0]);
+    builder.addGlobal(wasmRefIndexedType(i), false, WasmInitExpr.RefFunc(i));
+  }
+  for (i of indices) {
+    builder.addFunction('f_' + i, makeSig([], [wasmRefIndexedType(i)]))
+      .addBody([kExprRefFunc, ...wasmSignedLeb(i, 5)])
+      .exportFunc();
+  }
+  builder.instantiate();
 })();

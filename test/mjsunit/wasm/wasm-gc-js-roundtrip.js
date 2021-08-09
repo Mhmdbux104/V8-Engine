@@ -34,7 +34,7 @@ let instance = (() => {
       .addBody([kExprI32Const, 5, kGCPrefix, kExprI31New])
       .exportFunc();
 
-  builder.addFunction('func_producer', makeSig([], [wasmRefType(sig)]))
+  builder.addFunction('func_producer', makeSig([], [wasmRefIndexedType(sig)]))
       .addBody([kExprRefFunc, func.index])
       .exportFunc();
 
@@ -52,7 +52,9 @@ let instance = (() => {
   };
 
   for (key in test_types) {
-    let type = wasmOptRefType(test_types[key]);
+    let type = ['raw_struct', 'raw_array', 'typed_func'].includes(key)
+        ? wasmOptRefIndexedType(test_types[key])
+        : wasmRefBuiltinType(test_types[key], true);
     builder.addFunction(key + '_id', makeSig([type], [type]))
         .addBody([kExprLocalGet, 0])
         .exportFunc();

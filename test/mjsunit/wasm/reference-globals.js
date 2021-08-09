@@ -19,10 +19,10 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
       .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI32Add])
       .exportFunc();
 
-    builder.addGlobal(wasmRefType(sig_index), false,
+    builder.addGlobal(wasmRefIndexedType(sig_index), false,
                       WasmInitExpr.RefFunc(addition_index))
            .exportAs("global");
-    builder.addGlobal(wasmOptRefType(wrong_sig_index), false)
+    builder.addGlobal(wasmOptRefIndexedType(wrong_sig_index), false)
       .exportAs("mistyped_global");
 
     return builder.instantiate({});
@@ -33,7 +33,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     () => {
       var builder = new WasmModuleBuilder();
       var sig_index = builder.addType(kSig_i_ii);
-      builder.addImportedGlobal("imports", "global", wasmOptRefType(sig_index),
+      builder.addImportedGlobal("imports", "global", wasmOptRefIndexedType(sig_index),
                                 false);
       builder.instantiate(
         {imports: { global: exporting_instance.exports.mistyped_global }})},
@@ -46,7 +46,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     () => {
       var builder = new WasmModuleBuilder();
       var sig_index = builder.addType(kSig_i_i);
-      builder.addImportedGlobal("imports", "global", wasmOptRefType(sig_index),
+      builder.addImportedGlobal("imports", "global", wasmOptRefIndexedType(sig_index),
                                 false);
       builder.instantiate(
         {imports: { global: exporting_instance.exports.global }})},
@@ -59,7 +59,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     () => {
       var builder = new WasmModuleBuilder();
       var sig_index = builder.addType(kSig_i_ii);
-      builder.addImportedGlobal("imports", "global", wasmOptRefType(sig_index),
+      builder.addImportedGlobal("imports", "global", wasmOptRefIndexedType(sig_index),
                                 false);
       builder.instantiate({imports: { global: 42 }})},
     WebAssembly.LinkError,
@@ -71,7 +71,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
     () => {
       var builder = new WasmModuleBuilder();
       var sig_index = builder.addType(kSig_i_i);
-      builder.addImportedGlobal("imports", "global", wasmRefType(sig_index),
+      builder.addImportedGlobal("imports", "global", wasmRefIndexedType(sig_index),
                                 false);
       builder.instantiate(
         {imports: { global: exporting_instance.exports.addition }})},
@@ -84,7 +84,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
     var sig_index = builder.addType(kSig_i_ii);
 
-    builder.addImportedGlobal("imports", "global", wasmOptRefType(sig_index),
+    builder.addImportedGlobal("imports", "global", wasmOptRefIndexedType(sig_index),
                               false);
 
     builder.addFunction("test_import", kSig_i_ii)
@@ -113,7 +113,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   var struct_index = builder.addStruct([{type: kWasmI32, mutability: false}]);
   var composite_struct_index = builder.addStruct(
       [{type: kWasmI32, mutability: false},
-       {type: wasmRefType(struct_index), mutability: false},
+       {type: wasmRefIndexedType(struct_index), mutability: false},
        {type: kWasmI8, mutability: true}]);
 
   let field1_value = 432;
@@ -121,14 +121,14 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   let field3_value = -555;
 
   var global0 = builder.addGlobal(
-      wasmRefType(struct_index), false,
+      wasmRefIndexedType(struct_index), false,
       WasmInitExpr.StructNewWithRtt(
           struct_index,
           [WasmInitExpr.I32Const(field2_value),
            WasmInitExpr.RttCanon(struct_index)]));
 
   var global = builder.addGlobal(
-      wasmRefType(composite_struct_index), false,
+      wasmRefIndexedType(composite_struct_index), false,
       WasmInitExpr.StructNewWithRtt(
           composite_struct_index,
           [WasmInitExpr.I32Const(field1_value),
@@ -177,7 +177,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
       WasmInitExpr.I32Const(element0_value));
 
   var global = builder.addGlobal(
-      wasmRefType(array_index), false,
+      wasmRefIndexedType(array_index), false,
       WasmInitExpr.ArrayInit(
           array_index,
           [WasmInitExpr.GlobalGet(global0.index),
@@ -202,20 +202,20 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
   var builder = new WasmModuleBuilder();
   var struct_index = builder.addStruct([{type: kWasmI32, mutability: false}]);
-  var array_index = builder.addArray(wasmOptRefType(struct_index), true);
+  var array_index = builder.addArray(wasmOptRefIndexedType(struct_index), true);
 
   let element0_value = 44;
   let element2_value = 55;
 
   var global0 = builder.addGlobal(
-      wasmRefType(struct_index), false,
+      wasmRefIndexedType(struct_index), false,
       WasmInitExpr.StructNewWithRtt(
           struct_index,
           [WasmInitExpr.I32Const(element0_value),
            WasmInitExpr.RttCanon(struct_index)]));
 
   var global = builder.addGlobal(
-      wasmRefType(array_index), false,
+      wasmRefIndexedType(array_index), false,
       WasmInitExpr.ArrayInit(
           array_index,
           [WasmInitExpr.GlobalGet(global0.index),
