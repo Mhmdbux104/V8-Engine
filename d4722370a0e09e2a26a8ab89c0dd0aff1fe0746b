@@ -16,6 +16,57 @@
       "message": "Jakob PTAL",
       "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d99990b_0a9fb7d2",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T12:48:52Z",
+      "side": 1,
+      "message": "Use the non-atomic version here, same for other spots that only run on the main thread (like debug/).",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbe298d2_898df283",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T12:48:52Z",
+      "side": 1,
+      "message": "There\u0027s RELAXED_INT32_ACCESSORS",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3cffd4_41e3aad1",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T12:48:52Z",
+      "side": 1,
+      "message": "Does this have to be atomic? If so, please add the tag to clear_invocation_count(RelaxedStoreTag tag), if not please call the nonatomic version.",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
