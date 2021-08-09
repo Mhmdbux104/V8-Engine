@@ -112,7 +112,17 @@ FeedbackMetadata FeedbackVector::metadata() const {
   return shared_function_info().feedback_metadata();
 }
 
-void FeedbackVector::clear_invocation_count() { set_invocation_count(0); }
+int FeedbackVector::invocation_count(RelaxedLoadTag) const {
+  return RELAXED_READ_INT32_FIELD(*this, kInvocationCountOffset);
+}
+
+void FeedbackVector::set_invocation_count(int value, RelaxedStoreTag) {
+  RELAXED_WRITE_INT32_FIELD(*this, kInvocationCountOffset, value);
+}
+
+void FeedbackVector::clear_invocation_count() {
+  set_invocation_count(0, kRelaxedStore);
+}
 
 Code FeedbackVector::optimized_code() const {
   MaybeObject slot = maybe_optimized_code(kAcquireLoad);

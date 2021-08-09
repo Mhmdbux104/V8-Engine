@@ -7,6 +7,7 @@
 #include "src/ast/ast-source-ranges.h"
 #include "src/ast/ast.h"
 #include "src/base/hashmap.h"
+#include "src/common/globals.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/frames-inl.h"
@@ -515,7 +516,8 @@ void CollectAndMaybeResetCounts(Isolate* isolate,
         FeedbackVector vector = FeedbackVector::cast(list->Get(i));
         SharedFunctionInfo shared = vector.shared_function_info();
         DCHECK(shared.IsSubjectToDebugging());
-        uint32_t count = static_cast<uint32_t>(vector.invocation_count());
+        uint32_t count =
+            static_cast<uint32_t>(vector.invocation_count(kRelaxedLoad));
         if (reset_count) vector.clear_invocation_count();
         counter_map->Add(shared, count);
       }
@@ -539,8 +541,8 @@ void CollectAndMaybeResetCounts(Isolate* isolate,
         }
         uint32_t count = 0;
         if (func.has_feedback_vector()) {
-          count =
-              static_cast<uint32_t>(func.feedback_vector().invocation_count());
+          count = static_cast<uint32_t>(
+              func.feedback_vector().invocation_count(kRelaxedLoad));
         } else if (func.raw_feedback_cell().interrupt_budget() <
                    FLAG_budget_for_feedback_vector_allocation) {
           // We haven't allocated feedback vector, but executed the function
