@@ -74,6 +74,30 @@
       },
       "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82ec68a_81cffbf8",
+        "filename": "test/cctest/libsampler/signals-and-mutexes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-09T13:05:06Z",
+      "side": 1,
+      "message": "I thought about that, but since signals happen asynchronously, it would be a nondeterministic test. And if we just run until we hang, then the test runner cannot tell if we are still trying to reproduce the hang, or if we are actually hanging... \nOr what\u0027s your idea of such a test?\n\n(for what it\u0027s worth, I have a tracking bug to try to reenable pthread_rwlock_t from time to time: https://crbug.com/v8/12037)",
+      "parentUuid": "ae84232d_ce553dd3",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 7
+      },
+      "revId": "3a44f269c55d1ef219fad87499588e7d17533335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
