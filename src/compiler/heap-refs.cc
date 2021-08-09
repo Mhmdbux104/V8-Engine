@@ -2300,7 +2300,10 @@ int BytecodeArrayRef::handler_table_size() const {
 #define HEAP_ACCESSOR_C(holder, result, name) \
   result holder##Ref::name() const { return object()->name(); }
 
-HEAP_ACCESSOR(AllocationSite, Object, nested_site)
+ObjectRef AllocationSiteRef::nested_site() const {
+  return MakeRefAssumeMemoryFence(broker(), object()->nested_site());
+}
+
 HEAP_ACCESSOR_C(AllocationSite, bool, CanInlineCall)
 HEAP_ACCESSOR_C(AllocationSite, bool, PointsToLiteral)
 HEAP_ACCESSOR_C(AllocationSite, ElementsKind, GetElementsKind)
