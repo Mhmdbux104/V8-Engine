@@ -183,3 +183,24 @@ function instantiate(buffer, ffi) {
     assertEquals(i, instance.exports.main());
   }
 })();
+
+(function TestBigTypeIndices() {
+  print(arguments.callee.name);
+  // These will be used as function indices, not builtin types. We want to test
+  // if a positive function index differenciates itself from a builtin.
+  let indices = [kWasmI31Ref, kWasmDataRef, 200, 400];
+  let kMaxIndex = 400;
+  let builder = new WasmModuleBuilder();
+  for (let i = 0; i <= kMaxIndex; i++) {
+    builder.addType(kSig_i_i);
+    builder.addFunction(undefined, i)
+           .addBody([kExprLocalGet, 0]);
+    builder.addGlobal(wasmRefIndexedType(i), false, WasmInitExpr.RefFunc(i));
+  }
+  for (let i of indices) {
+    builder.addFunction('f_' + i, makeSig([], [wasmRefIndexedType(i)]))
+      .addBody([kExprRefFunc, ...wasmSignedLeb(i, 5)])
+      .exportFunc();
+  }
+  builder.instantiate();
+})();
