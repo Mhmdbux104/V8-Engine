@@ -13,6 +13,10 @@
 #include <libkern/OSCacheControl.h>
 #endif
 
+#if defined(V8_OS_WIN) || defined(V8_TARGET_OS_WIN)
+#include <windows.h>  // GetCurrentProcess(), FlushInstructionCache()
+#endif
+
 namespace v8 {
 namespace internal {
 
