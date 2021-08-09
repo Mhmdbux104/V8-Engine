@@ -16,6 +16,184 @@
       "message": "PTAL.",
       "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9d09313_bd444851",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "I\u0027m fine with this approach, if your answer to the strategic question on wasm-module-builder.cc is that this is better than the alternative. Repeated 80-column nit though.",
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df26fb7_919f2ef4",
+        "filename": "test/mjsunit/wasm/array-copy-benchmark.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 27,
+        "startChar": 80,
+        "endLine": 27,
+        "endChar": 87
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1020d6f0_24303618",
+        "filename": "test/mjsunit/wasm/element-segments-with-reftypes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "nit: 80col",
+      "range": {
+        "startLine": 71,
+        "startChar": 80,
+        "endLine": 71,
+        "endChar": 87
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e987bc1_962620e4",
+        "filename": "test/mjsunit/wasm/imported-function-types.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "once more, and again below",
+      "range": {
+        "startLine": 15,
+        "startChar": 80,
+        "endLine": 15,
+        "endChar": 86
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3681ba1_27da0662",
+        "filename": "test/mjsunit/wasm/reference-globals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 36,
+        "startChar": 80,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c86dc3d_087e6971",
+        "filename": "test/mjsunit/wasm/reference-tables.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "again",
+      "range": {
+        "startLine": 22,
+        "startChar": 80,
+        "endLine": 22,
+        "endChar": 83
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e00759_5f1db80d",
+        "filename": "test/mjsunit/wasm/test-wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "`let i`, again below",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 8
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25554c81_1d1991da",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-09T11:57:45Z",
+      "side": 1,
+      "message": "Have you considered changing that situation? If we switched the constants for builtin types to negative values, and adapted `emit_type()` to include `if (type \u003c 0) { this.emit_u8(type \u0026 0x7F); }`, could we get by without having to update all clients of the module builder?",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 60
+      },
+      "revId": "e4207d634f7750f0d2fc2602555ba19338669474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
