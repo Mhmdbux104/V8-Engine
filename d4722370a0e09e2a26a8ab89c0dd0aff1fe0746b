@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db586cba_298fad98",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1172,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-09T13:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d99990b_0a9fb7d2",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbe298d2_898df283",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f97777_abdb7082",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-09T13:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbe298d2_898df283",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3cffd4_41e3aad1",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-08-09T12:48:52Z",
       "side": 1,
       "message": "Does this have to be atomic? If so, please add the tag to clear_invocation_count(RelaxedStoreTag tag), if not please call the nonatomic version.",
+      "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39fa90c8_9f1d16b4",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-09T13:20:54Z",
+      "side": 1,
+      "message": "Done, this store from the main thread was in the TSAN warning. It need to be a relaxed store.",
+      "parentUuid": "ce3cffd4_41e3aad1",
       "revId": "d4722370a0e09e2a26a8ab89c0dd0aff1fe0746b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
