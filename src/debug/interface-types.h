@@ -9,7 +9,8 @@
 #include <string>
 #include <vector>
 
-#include "include/v8.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-templates.h"
 #include "src/common/globals.h"
 
 namespace v8 {

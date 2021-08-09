@@ -12,7 +12,11 @@
 #include <vector>
 
 #include "include/libplatform/libplatform.h"
-#include "include/v8.h"
+#include "include/v8-isolate.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-object.h"
+#include "include/v8-primitives.h"
+#include "include/v8-templates.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/time.h"
 #include "src/base/small-vector.h"
