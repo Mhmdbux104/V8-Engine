@@ -7,19 +7,48 @@
 namespace typed_array {
 const kBuiltinNameFind: constexpr string = '%TypedArray%.prototype.find';
 
+// Continuation part of
+// https://tc39.es/ecma262/#sec-%typedarray%.prototype.find
+// when array buffer is detached.
+transitioning builtin FindAllElementsDetachedContinuation(
+    implicit context: Context)(
+    array: JSTypedArray, predicate: Callable, thisArg: JSAny, initialK: Number,
+    length: Number): JSAny {
+  // 6. Repeat, while k < len
+  for (let k: Number = initialK; k < length; k++) {
+    // 6a. Let Pk be ! ToString(𝔽(k)).
+    // there is no need to cast ToString to load elements.
+
+    // 6b. Let kValue be ! Get(O, Pk).
+    // kValue must be undefined when the buffer was detached.
+
+    // 6c. Let testResult be ! ToBoolean(? Call(predicate, thisArg, « kValue,
+    // 𝔽(k), O »)).
+    const result = Call(context, predicate, thisArg, Undefined, k, array);
+    // 6d. If testResult is true, return kValue.
+    if (ToBoolean(result)) {
+      return Undefined;
+    }
+
+    // 6e. Set k to k + 1. (done by the loop).
+  }
+
+  // 7. Return undefined.
+  return Undefined;
+}
+
 transitioning macro FindAllElements(implicit context: Context)(
-    array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
-    thisArg: JSAny): JSAny {
+    array: typed_array::AttachedJSTypedArray, predicate: Callable,
+    thisArg: JSAny, length: uintptr): JSAny labels
+IsDetached(Number) {
   let witness = typed_array::NewAttachedJSTypedArrayWitness(array);
-  const length: uintptr = witness.Get().length;
   for (let k: uintptr = 0; k < length; k++) {
-    // BUG(4895): We should throw on detached buffers rather than simply exit.
-    witness.Recheck() otherwise break;
+    witness.Recheck() otherwise goto IsDetached(Convert<Number>(k));
     const value: JSAny = witness.Load(k);
     // TODO(v8:4153): Consider versioning this loop for Smi and non-Smi
     // indices to optimize Convert<Number>(k) for the most common case.
     const result = Call(
-        context, callbackfn, thisArg, value, Convert<Number>(k),
+        context, predicate, thisArg, value, Convert<Number>(k),
         witness.GetStable());
     if (ToBoolean(result)) {
       return value;
@@ -38,10 +67,17 @@ TypedArrayPrototypeFind(
     const array: JSTypedArray = Cast<JSTypedArray>(receiver)
         otherwise NotTypedArray;
     const uarray = typed_array::EnsureAttached(array) otherwise IsDetached;
+    const length = uarray.length;
 
-    const callbackfn = Cast<Callable>(arguments[0]) otherwise NotCallable;
+    const predicate = Cast<Callable>(arguments[0]) otherwise NotCallable;
     const thisArg = arguments[1];
-    return FindAllElements(uarray, callbackfn, thisArg);
+    try {
+      return FindAllElements(uarray, predicate, thisArg, length)
+          otherwise IsDetached;
+    } label IsDetached(k: Number) deferred {
+      return FindAllElementsDetachedContinuation(
+          uarray, predicate, thisArg, k, Convert<Number>(length));
+    }
   } label NotCallable deferred {
     ThrowTypeError(MessageTemplate::kCalledNonCallable, arguments[0]);
   } label NotTypedArray deferred {

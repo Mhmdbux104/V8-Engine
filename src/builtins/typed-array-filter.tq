@@ -5,6 +5,53 @@
 namespace typed_array {
 const kBuiltinNameFilter: constexpr string = '%TypedArray%.prototype.filter';
 
+transitioning builtin FilterAllElementsDetachedContinuation(
+    implicit context: Context)(
+    array: JSTypedArray, callbackfn: Callable, thisArg: JSAny,
+    initialK: uintptr, len: uintptr, keptArray: FixedArray,
+    keptCapacity: intptr, keptLength: intptr): JSTypedArray {
+  let kept = growable_fixed_array::GrowableFixedArray{
+    array: keptArray,
+    capacity: keptCapacity,
+    length: keptLength
+  };
+  // 9. Repeat, while k < len
+  for (let k: uintptr = initialK; k < len; k++) {
+    // a. Let Pk be ! ToString(k).
+    // b. Let kValue be ? Get(O, Pk).
+    // kValue must be undefined when array buffer was detached.
+
+    // c. Let selected be ToBoolean(? Call(callbackfn, T, « kValue, k, O
+    // »)).
+    const selected: JSAny = Call(
+        context, callbackfn, thisArg, Undefined, Convert<Number>(k), array);
+
+    // d. If selected is true, then
+    //    i. Append kValue to the end of kept.
+    //   ii. Increase captured by 1.
+    if (ToBoolean(selected)) kept.Push(Undefined);
+
+    // e.Increase k by 1.
+  }
+
+  // 10. Let A be ? TypedArraySpeciesCreate(O, captured).
+  const typedArray: JSTypedArray = TypedArraySpeciesCreateByLength(
+      kBuiltinNameFilter, array, Unsigned(kept.length));
+
+  // 11. Let n be 0.
+  // 12. For each element e of kept, do
+  //   a. Perform ! Set(A, ! ToString(n), e, true).
+  //   b. Increment n by 1.
+  // TODO(v8:4153): Consider passing growable typed array directly to
+  // TypedArrayCopyElements() to avoid JSArray materialization. Or collect
+  // indices instead of values the loop above.
+  const lengthNumber = Convert<Number>(Unsigned(kept.length));
+  TypedArrayCopyElements(context, typedArray, kept.ToJSArray(), lengthNumber);
+
+  // 13. Return A.
+  return typedArray;
+}
+
 // https://tc39.github.io/ecma262/#sec-%typedarray%.prototype.filter
 transitioning javascript builtin TypedArrayPrototypeFilter(
     js-implicit context: NativeContext, receiver: JSAny)(...arguments): JSAny {
@@ -32,32 +79,38 @@ transitioning javascript builtin TypedArrayPrototypeFilter(
     // TODO(v8:4153): Support huge TypedArrays here. (growable fixed arrays
     // can't be longer than kMaxSmiValue).
     let kept = growable_fixed_array::NewGrowableFixedArray();
-    let witness = typed_array::NewAttachedJSTypedArrayWitness(src);
+    try {
+      let witness = typed_array::NewAttachedJSTypedArrayWitness(src);
+      // 7. Let k be 0.
+      // 8. Let captured be 0.
+      // 9. Repeat, while k < len
+      for (let k: uintptr = 0; k < len; k++) {
+        // TODO(v8:4895): We should not throw on detached buffers.
+        witness.Recheck() otherwise goto IsDetached(k);
 
-    // 7. Let k be 0.
-    // 8. Let captured be 0.
-    // 9. Repeat, while k < len
-    for (let k: uintptr = 0; k < len; k++) {
-      witness.Recheck() otherwise IsDetached;
+        // a. Let Pk be ! ToString(k).
+        // b. Let kValue be ? Get(O, Pk).
+        const value: JSAny = witness.Load(k);
 
-      // a. Let Pk be ! ToString(k).
-      // b. Let kValue be ? Get(O, Pk).
-      const value: JSAny = witness.Load(k);
+        // c. Let selected be ToBoolean(? Call(callbackfn, T, « kValue, k, O
+        // »)).
+        // TODO(v8:4153): Consider versioning this loop for Smi and non-Smi
+        // indices to optimize Convert<Number>(k) for the most common case.
+        const selected: JSAny = Call(
+            context, callbackfn, thisArg, value, Convert<Number>(k),
+            witness.GetStable());
 
-      // c. Let selected be ToBoolean(? Call(callbackfn, T, « kValue, k, O
-      // »)).
-      // TODO(v8:4153): Consider versioning this loop for Smi and non-Smi
-      // indices to optimize Convert<Number>(k) for the most common case.
-      const selected: JSAny = Call(
-          context, callbackfn, thisArg, value, Convert<Number>(k),
-          witness.GetStable());
+        // d. If selected is true, then
+        //    i. Append kValue to the end of kept.
+        //   ii. Increase captured by 1.
+        if (ToBoolean(selected)) kept.Push(value);
 
-      // d. If selected is true, then
-      //    i. Append kValue to the end of kept.
-      //   ii. Increase captured by 1.
-      if (ToBoolean(selected)) kept.Push(value);
-
-      // e.Increase k by 1.
+        // e. Increase k by 1.
+      }
+    } label IsDetached(initialK: uintptr) deferred {
+      return FilterAllElementsDetachedContinuation(
+          array, callbackfn, thisArg, initialK, len, kept.array, kept.capacity,
+          kept.length);
     }
 
     // 10. Let A be ? TypedArraySpeciesCreate(O, captured).
