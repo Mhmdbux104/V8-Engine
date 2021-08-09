@@ -10,7 +10,7 @@ var instance = (function () {
   let builder = new WasmModuleBuilder();
 
   let struct_index = builder.addStruct([makeField(kWasmI32, true)]);
-  let struct_ref = wasmRefType(struct_index);
+  let struct_ref = wasmRefIndexedType(struct_index);
 
   let gc_function_index =
     builder.addImport("imports", "gc_func", kSig_v_v);

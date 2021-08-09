@@ -15,8 +15,8 @@ let array1 = builder.addArray(kWasmI32, true);
 let array2 = builder.addArrayExtending(kWasmI32, true, array1);
 
 builder.addFunction("main", kSig_v_v)
-    .addLocals(wasmOptRefType(struct1), 1)
-    .addLocals(wasmOptRefType(array1), 1)
+    .addLocals(wasmOptRefIndexedType(struct1), 1)
+    .addLocals(wasmOptRefIndexedType(array1), 1)
     .addBody([
         kGCPrefix, kExprRttCanon, struct2,
         kGCPrefix, kExprStructNewDefault, struct2,

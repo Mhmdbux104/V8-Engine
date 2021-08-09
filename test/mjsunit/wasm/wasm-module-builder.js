@@ -118,11 +118,24 @@ let kWasmAnyRef = 0x6e;
 let kWasmEqRef = 0x6d;
 let kWasmOptRef = 0x6c;
 let kWasmRef = 0x6b;
-function wasmOptRefType(index) {
+// We need type different type constructors for indexed and builtin types
+// because we use positive numbers (bytes) for builtin types, which alias with
+// the respective indexed types.
+function wasmOptRefIndexedType(index) {
   return {opcode: kWasmOptRef, index: index};
 }
-function wasmRefType(index) {
+function wasmRefIndexedType(index) {
   return {opcode: kWasmRef, index: index};
+}
+function wasmRefBuiltinType(builtin_type, nullability) {
+  if (nullability != true && nullability != false) {
+    throw new Error("Invalid nullability " + nullability);
+  }
+  if (![kWasmFuncRef, kWasmExternRef, kWasmAnyRef, kWasmEqRef, kWasmI31Ref,
+        kWasmDataRef].includes(builtin_type)) {
+    throw new Error("Invalid builtin type " + builtin_type)
+  }
+  return {builtin_type: builtin_type, nullability: nullability};
 }
 let kWasmI31Ref = 0x6a;
 let kWasmRttWithDepth = 0x69;
@@ -942,10 +955,13 @@ class Binary {
   emit_type(type) {
     if ((typeof type) == 'number') {
       this.emit_u8(type);
-    } else {
+    } else if ('opcode' in type) {
       this.emit_u8(type.opcode);
       if ('depth' in type) this.emit_u8(type.depth);
-      this.emit_u32v(type.index);
+      this.emit_bytes(wasmSignedLeb(type.index, kMaxVarInt32Size));
+    } else {
+      this.emit_u8(type.nullability ? kWasmOptRef : kWasmRef);
+      this.emit_u8(type.builtin_type);
     }
   }
 

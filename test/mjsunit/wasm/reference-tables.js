@@ -19,7 +19,7 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
         .addBody([kExprLocalGet, 0, kExprI32Const, 1, kExprI32Add])
         .exportFunc();
 
-    builder.addTable(wasmOptRefType(binary_type), 1, 100).exportAs('table');
+    builder.addTable(wasmOptRefIndexedType(binary_type), 1, 100).exportAs('table');
 
     return builder.instantiate({});
   })();
@@ -29,7 +29,7 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     var builder = new WasmModuleBuilder();
     var unary_type = builder.addType(kSig_i_i);
     builder.addImportedTable(
-        'imports', 'table', 1, 100, wasmOptRefType(unary_type));
+        'imports', 'table', 1, 100, wasmOptRefIndexedType(unary_type));
     builder.instantiate({imports: {table: exporting_instance.exports.table}})
   }, WebAssembly.LinkError, /imported table does not match the expected type/)
 
@@ -47,15 +47,15 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     var binary_type = builder.addType(kSig_i_ii);
 
     builder.addImportedTable(
-        'imports', 'table', 1, 100, wasmOptRefType(binary_type));
+        'imports', 'table', 1, 100, wasmOptRefIndexedType(binary_type));
 
     var table =
-        builder.addTable(wasmOptRefType(unary_type), 10).exportAs('table');
+        builder.addTable(wasmOptRefIndexedType(unary_type), 10).exportAs('table');
     builder.addTable(kWasmFuncRef, 1).exportAs('generic_table');
 
     builder
         .addFunction(
-            'table_test', makeSig([wasmRefType(unary_type)], [kWasmI32]))
+            'table_test', makeSig([wasmRefIndexedType(unary_type)], [kWasmI32]))
         // Set table[0] to input function, then retrieve it and call it.
         .addBody([
           kExprI32Const, 0, kExprLocalGet, 0, kExprTableSet, table.index,
@@ -68,7 +68,7 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
     builder
         .addFunction(
             'table_indirect_test',
-            makeSig([wasmRefType(unary_type)], [kWasmI32]))
+            makeSig([wasmRefIndexedType(unary_type)], [kWasmI32]))
         .addBody([
           kExprI32Const, 1, kExprLocalGet, 0, kExprTableSet, table.index,
           kExprI32Const, 42, kExprI32Const, 0, kExprCallIndirect, unary_type,
@@ -115,7 +115,7 @@ d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
           .addBody([kExprLocalGet, 0, kExprLocalGet, 1, kExprI32Sub])
           .exportFunc();
 
-  var table = builder.addTable(wasmRefType(binary_type), 3, 3,
+  var table = builder.addTable(wasmRefIndexedType(binary_type), 3, 3,
                                WasmInitExpr.RefFunc(addition.index));
 
   builder.addFunction('init', kSig_v_v)

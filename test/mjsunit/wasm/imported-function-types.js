@@ -12,12 +12,12 @@ var exporting_module = (function() {
   var binaryType = builder.addType(kSig_i_ii);
   var unaryType = builder.addType(kSig_i_i);
 
-  builder.addFunction("func1", makeSig([wasmRefType(binaryType)], [kWasmI32])).
+  builder.addFunction("func1", makeSig([wasmRefIndexedType(binaryType)], [kWasmI32])).
     addBody([kExprI32Const, 42, kExprI32Const, 12, kExprLocalGet, 0,
              kExprCallRef]).
     exportFunc();
 
-  builder.addFunction("func2", makeSig([wasmRefType(unaryType)], [kWasmI32])).
+  builder.addFunction("func2", makeSig([wasmRefIndexedType(unaryType)], [kWasmI32])).
     addBody([kExprI32Const, 42, kExprLocalGet, 0, kExprCallRef]).
     exportFunc();
 
@@ -30,7 +30,7 @@ var importing_module = function(imported_function) {
   var unaryType = builder.addType(kSig_i_i);
 
   builder.addImport("other", "func",
-    makeSig([wasmRefType(unaryType)], [kWasmI32]));
+    makeSig([wasmRefIndexedType(unaryType)], [kWasmI32]));
 
   return builder.instantiate({other: {func: imported_function}});
 };

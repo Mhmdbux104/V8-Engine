@@ -38,7 +38,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         .exportFunc();
 
     builder.addFunction("main", makeSig(
-      [wasmRefType(sig_index), kWasmI32, kWasmI32], [kWasmI32]))
+      [wasmRefIndexedType(sig_index), kWasmI32, kWasmI32], [kWasmI32]))
       .addBody([kExprLocalGet, 1, kExprLocalGet, 2, kExprLocalGet, 0,
                 kExprCallRef])
       .exportFunc();
@@ -121,7 +121,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
   var sig_index = builder.addType(kSig_i_i);
 
   builder.addFunction("main", makeSig(
-      [wasmRefType(sig_index), kWasmI32], [kWasmI32]))
+      [wasmRefIndexedType(sig_index), kWasmI32], [kWasmI32]))
       .addBody([kExprLocalGet, 1, kExprLocalGet, 0, kExprCallRef])
       .exportFunc();
 
