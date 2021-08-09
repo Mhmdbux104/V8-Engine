@@ -714,7 +714,7 @@ function testbench(o, proto, update_proto, check_constness) {
   assertEquals(1, read_length(o));
   %OptimizeFunctionOnNextCall(read_length, "concurrent-skip-finalization");
   assertEquals(1, read_length(o));
-  assertUnoptimized(read_length, "no sync");
+  assertUnoptimized(read_length);
 
   %WaitForBackgroundOptimization();
   var other_proto1 = [];
