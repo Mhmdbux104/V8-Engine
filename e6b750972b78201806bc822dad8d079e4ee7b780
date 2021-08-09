@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5f2d7a_00109bea",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 871,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:53:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9766f705_6d20375e",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64193b1_57871ed0",
@@ -100,6 +118,24 @@
       "writtenOn": "2021-08-05T15:44:28Z",
       "side": 1,
       "message": "Hm, I wonder how to test this. Maybe a new top-level test file that does a dynamic import on this file and does something like https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/harmony/modules-import-top-level-await-exception-1.mjs?q\u003dmodules-import-top-level-await-exception-1.mjs\u0026ss\u003dchromium",
+      "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4020a23_43d54f76",
+        "filename": "test/mjsunit/harmony/module-top-level-await-cycle-error.mjs",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T13:53:35Z",
+      "side": 1,
+      "message": "yeah, TLA was the right call, crashed perfectly on current TOT and is fixed now.",
+      "parentUuid": "f64193b1_57871ed0",
       "revId": "e6b750972b78201806bc822dad8d079e4ee7b780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
