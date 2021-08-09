@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31635e2d_10781c38",
+        "filename": "test/debugger/debug/regress/regress-debug-deopt-while-recompile.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 1,
+      "message": "Why skip finalization here / is there a wait missing?",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "436b7625_0b536e82",
+        "filename": "test/debugger/regress/regress-7421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 1,
+      "message": "Don\u0027t you only need to call FinalizeOptimization (and not WaitFor..)?",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc79603_a90b705b",
+        "filename": "test/mjsunit/compiler/regress-1224277.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 1,
+      "message": "Also here",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ebcaa6_0b9b80dd",
+        "filename": "test/mjsunit/regress/regress-330046.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae75ab0_b651e527",
+        "filename": "test/mjsunit/regress/regress-sync-optimized-lists.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

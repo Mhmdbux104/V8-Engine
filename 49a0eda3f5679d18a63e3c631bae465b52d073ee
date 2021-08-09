@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be7dc029_ecc946fd",
+        "filename": "test/mjsunit/regress/regress-4023.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T10:02:22Z",
+      "side": 0,
+      "message": "Why not keep this (or better yet, just call %Finalize to avoid confusion)",
+      "revId": "49a0eda3f5679d18a63e3c631bae465b52d073ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
