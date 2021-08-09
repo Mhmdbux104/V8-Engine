@@ -16,6 +16,46 @@
       "message": "ptal. This is the check we discussed.",
       "revId": "8cc498a26a6f1ad3d1349780b9c32a7382764b71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d199eaca_9f38317c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T10:05:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8cc498a26a6f1ad3d1349780b9c32a7382764b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d2de9d_df3dd68f",
+        "filename": "src/heap/cppgc/caged-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-09T10:05:20Z",
+      "side": 1,
+      "message": "Can we have a\n  constexpr bool StackAddressesSmallerThanHeapAddress();\n  \nor similar (probably somewhere on the API) that guards both the write barrier and this check here?",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 32
+      },
+      "revId": "8cc498a26a6f1ad3d1349780b9c32a7382764b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
