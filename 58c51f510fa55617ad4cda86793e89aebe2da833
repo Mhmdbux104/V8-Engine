@@ -56,6 +56,30 @@
       },
       "revId": "58c51f510fa55617ad4cda86793e89aebe2da833",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f6bd2f_3c5682b7",
+        "filename": "test/mjsunit/wasm/wasm-module-builder.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 965,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-09T15:25:08Z",
+      "side": 1,
+      "message": "Not quite, numeric types are still positive.",
+      "parentUuid": "64282df8_c057a735",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 965,
+        "endChar": 58
+      },
+      "revId": "58c51f510fa55617ad4cda86793e89aebe2da833",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
