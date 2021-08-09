@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8f4231_d067df80",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2305,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-09T08:03:52Z",
+      "side": 1,
+      "message": "It\u0027s rather unfortunate that we have the Status enum baked in by now :(. Maybe I can slowly migrate this as well.",
+      "parentUuid": "6613902b_780f72d9",
+      "range": {
+        "startLine": 2305,
+        "startChar": 28,
+        "endLine": 2305,
+        "endChar": 40
+      },
+      "revId": "98c6c75914c0c0f06f19522c23cf7431777d7e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17186381_a4ce910b",
