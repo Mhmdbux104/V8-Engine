@@ -634,6 +634,11 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // Creates a snapshot of the current state of the code table. This is useful
   // to get a consistent view of the table (e.g. used by the serializer).
   std::vector<WasmCode*> SnapshotCodeTable() const;
+  // Creates a snapshot of all owned code (both owned_code_ and
+  // new_owned_code_). It first moves all new_owned_code_ into owned_code_.
+  // Needs a WasmCodeRefScope to keep code alive. This is used for logging
+  // generated code (including import wrappers).
+  std::vector<WasmCode*> SnapshotAllOwnedCode() const;
 
   WasmCode* GetCode(uint32_t index) const;
   bool HasCode(uint32_t index) const;
