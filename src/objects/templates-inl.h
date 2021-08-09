@@ -36,12 +36,18 @@ BOOL_ACCESSORS(FunctionTemplateInfo, flag, remove_prototype,
                RemovePrototypeBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
                AcceptAnyReceiverBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, accept_any_receiver,
+                       AcceptAnyReceiverBit::kShift)
 BOOL_ACCESSORS(FunctionTemplateInfo, flag, published, PublishedBit::kShift)
+RELAXED_BOOL_ACCESSORS(FunctionTemplateInfo, flag, published,
+                       PublishedBit::kShift)
 
 BIT_FIELD_ACCESSORS(FunctionTemplateInfo, flag, allowed_receiver_range_start,
                     FunctionTemplateInfo::AllowedReceiverRangeStartBits)
 BIT_FIELD_ACCESSORS(FunctionTemplateInfo, flag, allowed_receiver_range_end,
                     FunctionTemplateInfo::AllowedReceiverRangeEndBits)
+
+RELAXED_SMI_ACCESSORS(FunctionTemplateInfo, flag, kFlagOffset)
 
 // static
 FunctionTemplateRareData FunctionTemplateInfo::EnsureFunctionTemplateRareData(

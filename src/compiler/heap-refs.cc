@@ -2419,7 +2419,9 @@ bool FunctionTemplateInfoRef::has_call_code() const {
   return !call_code.IsUndefined();
 }
 
-HEAP_ACCESSOR_C(FunctionTemplateInfo, bool, accept_any_receiver)
+bool FunctionTemplateInfoRef::accept_any_receiver() const {
+  return object()->accept_any_receiver(kRelaxedLoad);
+}
 
 HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
     MapRef receiver_map, SerializationPolicy policy) {
@@ -2432,8 +2434,7 @@ HolderLookupResult FunctionTemplateInfoRef::LookupHolderOfExpectedType(
   // have to use the GC predicate to check whether objects are fully
   // initialized and safe to read.
   if (!receiver_map.IsJSReceiverMap() ||
-      (receiver_map.is_access_check_needed() &&
-       !object()->accept_any_receiver())) {
+      (receiver_map.is_access_check_needed() && !accept_any_receiver())) {
     return not_found;
   }
 

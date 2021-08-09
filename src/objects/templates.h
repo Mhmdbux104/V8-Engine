@@ -116,16 +116,22 @@ class FunctionTemplateInfo
 
   // If not set an access may be performed on calling the associated JSFunction.
   DECL_BOOLEAN_ACCESSORS(accept_any_receiver)
+  DECL_RELAXED_BOOL_ACCESSORS(accept_any_receiver)
 
   // This flag is used to check that the FunctionTemplateInfo instance is not
   // changed after it became visible to TurboFan (either set in a
   // SharedFunctionInfo or an accessor), because TF relies on immutability to
   // safely read concurrently.
   DECL_BOOLEAN_ACCESSORS(published)
+  DECL_RELAXED_BOOL_ACCESSORS(published)
 
   DECL_INT_ACCESSORS(allowed_receiver_range_start)
   DECL_INT_ACCESSORS(allowed_receiver_range_end)
   // End flag bits ---------------------
+
+  using TorqueGeneratedFunctionTemplateInfo::flag;
+  using TorqueGeneratedFunctionTemplateInfo::set_flag;
+  DECL_RELAXED_SMI_ACCESSORS(flag)
 
   // Dispatched behavior.
   DECL_PRINTER(FunctionTemplateInfo)

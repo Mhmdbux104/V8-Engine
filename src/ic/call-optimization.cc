@@ -111,7 +111,8 @@ void CallOptimization::Initialize(
         handle(FunctionTemplateInfo::cast(signature), isolate);
   }
   is_simple_api_call_ = true;
-  accept_any_receiver_ = function_template_info->accept_any_receiver();
+  accept_any_receiver_ =
+      function_template_info->accept_any_receiver(kRelaxedLoad);
 }
 
 template <class IsolateT>
@@ -141,7 +142,7 @@ void CallOptimization::AnalyzePossibleApiFunction(IsolateT* isolate,
   }
 
   is_simple_api_call_ = true;
-  accept_any_receiver_ = info->accept_any_receiver();
+  accept_any_receiver_ = info->accept_any_receiver(kRelaxedLoad);
 }
 }  // namespace internal
 }  // namespace v8

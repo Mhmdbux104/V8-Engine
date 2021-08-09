@@ -549,7 +549,7 @@ MaybeHandle<JSFunction> InstantiateFunction(
                                  CachingMode::kUnlimited);
     return MaybeHandle<JSFunction>();
   }
-  data->set_published(true);
+  data->set_published(true, kRelaxedStore);
   return function;
 }
 
@@ -646,8 +646,8 @@ void ApiNatives::AddAccessorProperty(Isolate* isolate,
                                      Handle<FunctionTemplateInfo> getter,
                                      Handle<FunctionTemplateInfo> setter,
                                      PropertyAttributes attributes) {
-  if (!getter.is_null()) getter->set_published(true);
-  if (!setter.is_null()) setter->set_published(true);
+  if (!getter.is_null()) getter->set_published(true, kRelaxedStore);
+  if (!setter.is_null()) setter->set_published(true, kRelaxedStore);
   PropertyDetails details(kAccessor, attributes, PropertyConstness::kMutable);
   auto details_handle = handle(details.AsSmi(), isolate);
   Handle<Object> data[] = {name, details_handle, getter, setter};
