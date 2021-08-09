@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e939b293_75b6816d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-09T12:57:25Z",
+      "side": 1,
+      "message": "Abandoning this one, doesn\u0027t seem needed after offline discussion \u0026 tests.",
+      "revId": "1fd3f0ffafeeae4c5586ebcca86e5ef0f3085467",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
