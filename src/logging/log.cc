@@ -1111,13 +1111,13 @@ void Logger::CurrentTimeEvent() {
 void Logger::TimerEvent(Logger::StartEnd se, const char* name) {
   MSG_BUILDER();
   switch (se) {
-    case START:
+    case kStart:
       msg << "timer-event-start";
       break;
-    case END:
+    case kEnd:
       msg << "timer-event-end";
       break;
-    case STAMP:
+    case kStamp:
       msg << "timer-event";
   }
   msg << kNext << name << kNext << Time();
