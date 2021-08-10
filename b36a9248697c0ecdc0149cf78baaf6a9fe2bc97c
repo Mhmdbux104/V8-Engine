@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7511e6_7cb4c7fa",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-10T17:40:41Z",
+      "side": 1,
+      "message": "Good catch, the current code is correct, but wastefully adds a move. Added a check for dst !\u003d src, thanks!",
+      "parentUuid": "7ff8ff5c_b575c6d7",
+      "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "008f256d_5135e03f",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-08-10T15:08:49Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f0b925_f061762e",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-10T17:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008f256d_5135e03f",
       "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
