@@ -5,7 +5,13 @@
 #include <unordered_map>
 #include <vector>
 
-#include "include/v8.h"
+#include "include/v8-context.h"
+#include "include/v8-function.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-object.h"
+#include "include/v8-persistent-handles.h"
+#include "include/v8-templates.h"
+#include "include/v8-traced-handles.h"
 #include "src/api/api-inl.h"
 #include "src/heap/embedder-tracing.h"
 #include "src/heap/heap-inl.h"

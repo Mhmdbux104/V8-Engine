@@ -8,7 +8,10 @@
 #include <memory>
 #include <vector>
 
-#include "include/v8.h"
+#include "include/v8-array-buffer.h"
+#include "include/v8-context.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-primitives.h"
 #include "src/api/api-inl.h"
 #include "src/base/macros.h"
 #include "src/base/utils/random-number-generator.h"
