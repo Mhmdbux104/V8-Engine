@@ -107,7 +107,7 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   // ===== ITERATION =====
   using TraverseCallback = std::function<void(Map)>;
 
-  // Traverse the transition tree in postorder.
+  // Traverse the transition tree in preorder.
   void TraverseTransitionTree(TraverseCallback callback) {
     // Make sure that we do not allocate in the callback.
     DisallowGarbageCollection no_gc;
@@ -174,6 +174,9 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
   friend class MarkCompactCollector;  // For HasSimpleTransitionTo.
   friend class third_party_heap::Impl;
   friend class TransitionArray;
+
+  static inline Encoding GetEncoding(Isolate* isolate,
+                                     MaybeObject raw_transitions);
 
   inline PropertyDetails GetSimpleTargetDetails(Map transition);
 
