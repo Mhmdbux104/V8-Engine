@@ -16,6 +16,57 @@
       "message": "Ptal, thanks!",
       "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4baeae3_76d329a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-10T15:08:49Z",
+      "side": 1,
+      "message": "Nice! LGTM with two nits.",
+      "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff8ff5c_b575c6d7",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-10T15:08:49Z",
+      "side": 1,
+      "message": "Should this also have \"\u0026\u0026 src !\u003d dst\"? Or is that not supported? Should we DCHECK_NE in that case?",
+      "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008f256d_5135e03f",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-10T15:08:49Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "b36a9248697c0ecdc0149cf78baaf6a9fe2bc97c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
