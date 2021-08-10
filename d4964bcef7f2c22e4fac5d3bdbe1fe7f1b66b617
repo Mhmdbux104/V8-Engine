@@ -16,6 +16,23 @@
       "message": "PTAL again",
       "revId": "d4964bcef7f2c22e4fac5d3bdbe1fe7f1b66b617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89db7d77_26c6604a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-10T10:45:20Z",
+      "side": 1,
+      "message": "ty still lgtm!",
+      "revId": "d4964bcef7f2c22e4fac5d3bdbe1fe7f1b66b617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
