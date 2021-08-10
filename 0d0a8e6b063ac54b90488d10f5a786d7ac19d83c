@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5eb82de_0f8ec554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-10T05:47:16Z",
+      "side": 1,
+      "message": "Thanks! lgtm with last comment",
+      "revId": "0d0a8e6b063ac54b90488d10f5a786d7ac19d83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed9426b_827c394a",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-10T05:47:16Z",
+      "side": 1,
+      "message": "Last q: why INT accessors? invocation_count is defined as int32.",
+      "revId": "0d0a8e6b063ac54b90488d10f5a786d7ac19d83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
