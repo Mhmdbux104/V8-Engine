@@ -85,6 +85,24 @@
       "parentUuid": "38dcaeb6_eee12cfd",
       "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec06b87c_fe926c46",
+        "filename": "src/codegen/arm64/cpu-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-10T10:44:29Z",
+      "side": 1,
+      "message": "On second thought: please keep the #include ifdefs consistent with the use ifdefs (e.g. in line 51 below).\n\nThe use of V8_OS_WIN vs. V8_TARGET_OS_WIN seems a bit inconsistent here, I *think* V8_TARGET_OS_WIN should be used instead (note also how V8_TARGET_ARCH_ARM64 is used). But that\u0027s unrelated to your CL and I hesitate to make changes without testing cross-compilation in all involved directions.\n\nSorry for the noise, your PS1 still LGTM.",
+      "parentUuid": "8085045c_80e4fd95",
+      "revId": "f80fec66339bccee7e9731c4dd9a001f13be220d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
