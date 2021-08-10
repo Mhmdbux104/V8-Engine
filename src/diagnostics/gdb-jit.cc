@@ -885,6 +885,11 @@ class LineInfo : public Malloced {
   std::vector<PCInfo> pc_info_;
 };
 
+struct AddressRange {
+  Address start;
+  Address end;
+};
+
 class CodeDescription {
  public:
 #if V8_TARGET_ARCH_X64
@@ -898,15 +903,33 @@ class CodeDescription {
 
   CodeDescription(const char* name, Code code, SharedFunctionInfo shared,
                   LineInfo* lineinfo)
-      : name_(name), code_(code), shared_info_(shared), lineinfo_(lineinfo) {}
+      : name_(name), shared_info_(shared), lineinfo_(lineinfo) {
+    is_function_ = CodeKindIsOptimizedJSFunction(code.kind());
+    // Note: code_start_ might not be the same as range_.start for on-heap
+    // Code objects with out-of-line body section.
+    code_start_ = code.InstructionStart();
+    code_end_ = code.InstructionEnd();
+    range_.start = code.address();
+    range_.end = code.address() + code.CodeSize();
+  }
+
+#if V8_ENABLE_WEBASSEMBLY
+  CodeDescription(const char* name, Address start, Address end,
+                  SharedFunctionInfo shared, LineInfo* lineinfo)
+      : name_(name), shared_info_(shared), lineinfo_(lineinfo) {
+    is_function_ = false;
+    code_start_ = start;
+    code_end_ = end;
+    range_.start = start;
+    range_.end = end;
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
 
   const char* name() const { return name_; }
 
   LineInfo* lineinfo() const { return lineinfo_; }
 
-  bool is_function() const {
-    return CodeKindIsOptimizedJSFunction(code_.kind());
-  }
+  bool is_function() const { return is_function_; }
 
   bool has_scope_info() const { return !shared_info_.is_null(); }
 
@@ -915,13 +938,9 @@ class CodeDescription {
     return shared_info_.scope_info();
   }
 
-  uintptr_t CodeStart() const {
-    return static_cast<uintptr_t>(code_.InstructionStart());
-  }
+  uintptr_t CodeStart() const { return static_cast<uintptr_t>(code_start_); }
 
-  uintptr_t CodeEnd() const {
-    return static_cast<uintptr_t>(code_.InstructionEnd());
-  }
+  uintptr_t CodeEnd() const { return static_cast<uintptr_t>(code_end_); }
 
   uintptr_t CodeSize() const { return CodeEnd() - CodeStart(); }
 
@@ -932,6 +951,8 @@ class CodeDescription {
   Script script() { return Script::cast(shared_info_.script()); }
 
   bool IsLineInfoAvailable() { return lineinfo_ != nullptr; }
+
+  AddressRange range() { return range_; }
 
 #if V8_TARGET_ARCH_X64
   uintptr_t GetStackStateStartAddress(StackState state) const {
@@ -968,6 +989,10 @@ class CodeDescription {
   Code code_;
   SharedFunctionInfo shared_info_;
   LineInfo* lineinfo_;
+  bool is_function_;
+  Address code_start_;
+  Address code_end_;
+  AddressRange range_;
 #if V8_TARGET_ARCH_X64
   uintptr_t stack_state_start_addresses_[STACK_STATE_MAX];
 #endif
@@ -1814,11 +1839,6 @@ static JITCodeEntry* CreateELFObject(CodeDescription* desc, Isolate* isolate) {
   return CreateCodeEntry(reinterpret_cast<Address>(w.buffer()), w.position());
 }
 
-struct AddressRange {
-  Address start;
-  Address end;
-};
-
 struct AddressRangeLess {
   bool operator()(const AddressRange& a, const AddressRange& b) const {
     if (a.start == b.start) return a.end < b.end;
@@ -1974,17 +1994,12 @@ static void AddJITCodeEntry(CodeMap* map, const AddressRange& range,
   RegisterCodeEntry(entry);
 }
 
-static void AddCode(const char* name, Code code, SharedFunctionInfo shared,
-                    LineInfo* lineinfo) {
+static void AddCode(const char* name, CodeDescription code_desc,
+                    LineInfo* lineinfo, Isolate* isolate) {
   DisallowGarbageCollection no_gc;
 
   CodeMap* code_map = GetCodeMap();
-  AddressRange range;
-  range.start = code.address();
-  range.end = code.address() + code.CodeSize();
-  RemoveJITCodeEntries(code_map, range);
-
-  CodeDescription code_desc(name, code, shared, lineinfo);
+  RemoveJITCodeEntries(code_map, code_desc.range());
 
   if (!FLAG_gdbjit_full && !code_desc.IsLineInfoAvailable()) {
     delete lineinfo;
@@ -1992,7 +2007,6 @@ static void AddCode(const char* name, Code code, SharedFunctionInfo shared,
   }
 
   AddUnwindInfo(&code_desc);
-  Isolate* isolate = code.GetIsolate();
   JITCodeEntry* entry = CreateELFObject(&code_desc, isolate);
 
   delete lineinfo;
@@ -2008,24 +2022,56 @@ static void AddCode(const char* name, Code code, SharedFunctionInfo shared,
       should_dump = (name_hint != nullptr);
     }
   }
-  AddJITCodeEntry(code_map, range, entry, should_dump, name_hint);
+  AddJITCodeEntry(code_map, code_desc.range(), entry, should_dump, name_hint);
+}
+
+#if V8_ENABLE_WEBASSEMBLY
+static void AddWasmCode(const char* name, Address start, Address end,
+                        SharedFunctionInfo shared, LineInfo* lineinfo,
+                        Isolate* isolate) {
+  DisallowGarbageCollection no_gc;
+  CodeDescription code_desc(name, start, end, shared, lineinfo);
+
+  AddCode(name, code_desc, lineinfo, isolate);
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
+static void AddCode(const char* name, Code code, SharedFunctionInfo shared,
+                    LineInfo* lineinfo) {
+  DisallowGarbageCollection no_gc;
+  CodeDescription code_desc(name, code, shared, lineinfo);
+  Isolate* isolate = code.GetIsolate();
+
+  AddCode(name, code_desc, lineinfo, isolate);
 }
 
 void EventHandler(const v8::JitCodeEvent* event) {
   if (!FLAG_gdbjit) return;
-  if (event->code_type != v8::JitCodeEvent::JIT_CODE) return;
+  if ((event->code_type != v8::JitCodeEvent::JIT_CODE) &&
+      (event->code_type != v8::JitCodeEvent::WASM_CODE)) {
+    return;
+  }
   base::MutexGuard lock_guard(mutex.Pointer());
   switch (event->type) {
     case v8::JitCodeEvent::CODE_ADDED: {
       Address addr = reinterpret_cast<Address>(event->code_start);
-      Isolate* isolate = reinterpret_cast<Isolate*>(event->isolate);
-      Code code = isolate->heap()->GcSafeFindCodeForInnerPointer(addr);
       LineInfo* lineinfo = GetLineInfo(addr);
       std::string event_name(event->name.str, event->name.len);
       // It's called UnboundScript in the API but it's a SharedFunctionInfo.
       SharedFunctionInfo shared = event->script.IsEmpty()
                                       ? SharedFunctionInfo()
                                       : *Utils::OpenHandle(*event->script);
+      Isolate* isolate = reinterpret_cast<Isolate*>(event->isolate);
+#if V8_ENABLE_WEBASSEMBLY
+      if (event->code_type == v8::JitCodeEvent::WASM_CODE) {
+        // Wasm code lives on native heap and is not moved by the GC, so we can
+        // use the code address in this event instead of asking WasmCodeManager.
+        AddWasmCode(event_name.c_str(), addr, addr + event->code_len, shared,
+                    lineinfo, isolate);
+        break;
+      }
+#endif  // V8_ENABLE_WEBASSEMBLY
+      Code code = isolate->heap()->GcSafeFindCodeForInnerPointer(addr);
       AddCode(event_name.c_str(), code, shared, lineinfo);
       break;
     }
