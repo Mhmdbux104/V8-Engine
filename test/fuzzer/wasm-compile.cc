@@ -797,17 +797,13 @@ class WasmGenerator {
   template <ValueKind wanted_kind>
   void struct_get(DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
-    int num_types = builder->NumTypes();
     ZoneVector<uint32_t> field_index(builder->zone());
-    ZoneVector<uint32_t> struct_index(builder->zone());
-    for (int i = 0; i < num_types; i++) {
-      if (builder->IsStructType(i)) {
-        int field_count = builder->GetStructType(i)->field_count();
-        for (int index = 0; index < field_count; index++) {
-          if (builder->GetStructType(i)->field(index).kind() == wanted_kind) {
-            field_index.push_back(index);
-            struct_index.push_back(i);
-          }
+    if (liftoff_as_reference_) {
+      DCHECK(builder->IsStructType(0));
+      int field_count = builder->GetStructType(0)->field_count();
+      for (int index = 0; index < field_count; index++) {
+        if (builder->GetStructType(0)->field(index).kind() == wanted_kind) {
+          field_index.push_back(index);
         }
       }
     }
@@ -816,9 +812,30 @@ class WasmGenerator {
       return;
     }
     int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
-    GenerateOptRef(HeapType(struct_index[index]), data);
+    GenerateOptRef(HeapType(0), data);
     builder_->EmitWithPrefix(kExprStructGet);
-    builder_->EmitU32V(struct_index[index]);
+    builder_->EmitU32V(0);
+    builder_->EmitU32V(field_index[index]);
+  }
+
+  void struct_set(DataRange* data) {
+    WasmModuleBuilder* builder = builder_->builder();
+    ZoneVector<uint32_t> field_index(builder->zone());
+    if (liftoff_as_reference_) {
+      DCHECK(builder->IsStructType(0));
+      int field_count = builder->GetStructType(0)->field_count();
+      for (int index = 0; index < field_count; index++) {
+        field_index.push_back(index);
+      }
+    }
+    if (field_index.empty()) {
+      return;
+    }
+    int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
+    GenerateOptRef(HeapType(0), data);
+    Generate(builder->GetStructType(0)->field(field_index[index]), data);
+    builder_->EmitWithPrefix(kExprStructSet);
+    builder_->EmitU32V(0);
     builder_->EmitU32V(field_index[index]);
   }
   using GenerateFn = void (WasmGenerator::*const)(DataRange*);
@@ -980,7 +997,9 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::set_local,
       &WasmGenerator::set_global,
       &WasmGenerator::throw_or_rethrow,
-      &WasmGenerator::try_block<kVoid>};
+      &WasmGenerator::try_block<kVoid>,
+
+      &WasmGenerator::struct_set};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1744,10 +1763,10 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     if (liftoff_as_reference) {
       uint32_t count = 4;
       StructType::Builder struct_builder(zone, count);
-      struct_builder.AddField(kWasmI32, false);
-      struct_builder.AddField(kWasmI64, false);
-      struct_builder.AddField(kWasmF32, false);
-      struct_builder.AddField(kWasmF64, false);
+      struct_builder.AddField(kWasmI32, true);
+      struct_builder.AddField(kWasmI64, true);
+      struct_builder.AddField(kWasmF32, true);
+      struct_builder.AddField(kWasmF64, true);
       StructType* struct_fuz = struct_builder.Build();
       builder.AddStructType(struct_fuz);
       ArrayType* array_fuzI32 = zone->New<ArrayType>(kWasmI32, true);
@@ -1759,7 +1778,6 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       builder.AddArrayType(array_fuzF32);
       builder.AddArrayType(array_fuzF64);
     }
-
     function_signatures.push_back(builder.AddSignature(sigs.i_iii()));
 
     static_assert(kMaxFunctions >= 1, "need min. 1 function");
@@ -1815,6 +1833,18 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     builder.AllocateIndirectFunctions(num_functions);
     for (int i = 0; i < num_functions; ++i) {
       builder.SetIndirectFunction(i, i);
+    }
+    if (liftoff_as_reference) {
+      for (int i = 0; i < 4; i++) {
+        // ValueType type = GetValueType(4, &range, liftoff_as_reference);
+        uint32_t min_size = range.get<uint8_t>() % 32;
+        uint32_t max_size = range.get<uint8_t>() % 32 + min_size;
+        builder.AddTable(
+            ValueType::Ref(
+                function_signatures[range.get<uint8_t>() % num_functions],
+                kNullable),
+            min_size, max_size);
+      }
     }
     builder.SetMaxMemorySize(32);
     // We enable shared memory to be able to test atomics.
