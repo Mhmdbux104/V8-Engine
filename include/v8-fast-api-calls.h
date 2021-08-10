@@ -225,9 +225,11 @@
 #include <tuple>
 #include <type_traits>
 
-#include "v8-internal.h"  // NOLINT(build/include_directory)
-#include "v8.h"           // NOLINT(build/include_directory)
-#include "v8config.h"     // NOLINT(build/include_directory)
+#include "v8-internal.h"       // NOLINT(build/include_directory)
+#include "v8-local-handles.h"  // NOLINT(build/include_directory)
+#include "v8-typed-arrays.h"   // NOLINT(build/include_directory)
+#include "v8-value.h"          // NOLINT(build/include_directory)
+#include "v8config.h"          // NOLINT(build/include_directory)
 
 namespace v8 {
 
