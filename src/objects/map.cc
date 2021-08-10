@@ -757,14 +757,14 @@ Map Map::TryUpdateSlow(Isolate* isolate, Map old_map) {
   }
   if (from_kind != to_kind) {
     // Try to follow existing elements kind transitions.
-    root_map = root_map.LookupElementsTransitionMap(isolate, to_kind);
+    root_map = root_map.LookupElementsTransitionMap(isolate, to_kind, false);
     if (root_map.is_null()) return Map();
     // From here on, use the map with correct elements kind as root map.
   }
 
   // Replay the transitions as they were before the integrity level transition.
   Map result = root_map.TryReplayPropertyTransitions(
-      isolate, info.integrity_level_source_map);
+      isolate, info.integrity_level_source_map, false);
   if (result.is_null()) return Map();
 
   if (info.has_integrity_level_transition) {
@@ -780,20 +780,19 @@ Map Map::TryUpdateSlow(Isolate* isolate, Map old_map) {
   return result;
 }
 
-Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map) {
+Map Map::TryReplayPropertyTransitions(Isolate* isolate, Map old_map,
+                                      bool is_concurrent) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
 
-  int root_nof = NumberOfOwnDescriptors();
-
-  int old_nof = old_map.NumberOfOwnDescriptors();
+  const int root_nof = NumberOfOwnDescriptors();
+  const int old_nof = old_map.NumberOfOwnDescriptors();
   DescriptorArray old_descriptors = old_map.instance_descriptors(isolate);
 
   Map new_map = *this;
   for (InternalIndex i : InternalIndex::Range(root_nof, old_nof)) {
-    PropertyDetails old_details = old_descriptors.GetDetails(i);
+    const PropertyDetails old_details = old_descriptors.GetDetails(i);
     Map transition =
-        TransitionsAccessor(isolate, new_map, &no_gc)
+        TransitionsAccessor(isolate, new_map, &no_gc, is_concurrent)
             .SearchTransition(old_descriptors.GetKey(i), old_details.kind(),
                               old_details.attributes());
     if (transition.is_null()) return Map();
@@ -957,39 +956,43 @@ static bool HasElementsKind(MapHandles const& maps,
 }
 
 Map Map::FindElementsKindTransitionedMap(Isolate* isolate,
-                                         MapHandles const& candidates) {
+                                         MapHandles const& candidates,
+                                         bool is_concurrent) {
   DisallowGarbageCollection no_gc;
-  DisallowDeoptimization no_deoptimization(isolate);
 
   if (IsDetached(isolate)) return Map();
 
   ElementsKind kind = elements_kind();
-  bool packed = IsFastPackedElementsKind(kind);
+  bool is_packed = IsFastPackedElementsKind(kind);
 
   Map transition;
   if (IsTransitionableFastElementsKind(kind)) {
     // Check the state of the root map.
     Map root_map = FindRootMap(isolate);
     if (!EquivalentToForElementsKindTransition(root_map)) return Map();
-    root_map = root_map.LookupElementsTransitionMap(isolate, kind);
+    root_map =
+        root_map.LookupElementsTransitionMap(isolate, kind, is_concurrent);
     DCHECK(!root_map.is_null());
     // Starting from the next existing elements kind transition try to
     // replay the property transitions that does not involve instance rewriting
     // (ElementsTransitionAndStoreStub does not support that).
-    for (root_map = root_map.ElementsTransitionMap(isolate);
+    for (root_map = root_map.ElementsTransitionMap(isolate, is_concurrent);
          !root_map.is_null() && root_map.has_fast_elements();
-         root_map = root_map.ElementsTransitionMap(isolate)) {
+         root_map = root_map.ElementsTransitionMap(isolate, is_concurrent)) {
       // If root_map's elements kind doesn't match any of the elements kind in
       // the candidates there is no need to do any additional work.
       if (!HasElementsKind(candidates, root_map.elements_kind())) continue;
-      Map current = root_map.TryReplayPropertyTransitions(isolate, *this);
+      Map current =
+          root_map.TryReplayPropertyTransitions(isolate, *this, is_concurrent);
       if (current.is_null()) continue;
       if (InstancesNeedRewriting(current)) continue;
 
+      const bool current_is_packed =
+          IsFastPackedElementsKind(current.elements_kind());
       if (ContainsMap(candidates, current) &&
-          (packed || !IsFastPackedElementsKind(current.elements_kind()))) {
+          (is_packed || !current_is_packed)) {
         transition = current;
-        packed = packed && IsFastPackedElementsKind(current.elements_kind());
+        is_packed = is_packed && current_is_packed;
       }
     }
   }
@@ -997,7 +1000,8 @@ Map Map::FindElementsKindTransitionedMap(Isolate* isolate,
 }
 
 static Map FindClosestElementsTransition(Isolate* isolate, Map map,
-                                         ElementsKind to_kind) {
+                                         ElementsKind to_kind,
+                                         bool is_concurrent) {
   // Ensure we are requested to search elements kind transition "near the root".
   DCHECK_EQ(map.FindRootMap(isolate).NumberOfOwnDescriptors(),
             map.NumberOfOwnDescriptors());
@@ -1005,7 +1009,7 @@ static Map FindClosestElementsTransition(Isolate* isolate, Map map,
 
   ElementsKind kind = map.elements_kind();
   while (kind != to_kind) {
-    Map next_map = current_map.ElementsTransitionMap(isolate);
+    Map next_map = current_map.ElementsTransitionMap(isolate, is_concurrent);
     if (next_map.is_null()) return current_map;
     kind = next_map.elements_kind();
     current_map = next_map;
@@ -1015,8 +1019,10 @@ static Map FindClosestElementsTransition(Isolate* isolate, Map map,
   return current_map;
 }
 
-Map Map::LookupElementsTransitionMap(Isolate* isolate, ElementsKind to_kind) {
-  Map to_map = FindClosestElementsTransition(isolate, *this, to_kind);
+Map Map::LookupElementsTransitionMap(Isolate* isolate, ElementsKind to_kind,
+                                     bool is_concurrent) {
+  Map to_map =
+      FindClosestElementsTransition(isolate, *this, to_kind, is_concurrent);
   if (to_map.elements_kind() == to_kind) return to_map;
   return Map();
 }
@@ -1119,8 +1125,8 @@ static Handle<Map> AddMissingElementsTransitions(Isolate* isolate,
 // static
 Handle<Map> Map::AsElementsKind(Isolate* isolate, Handle<Map> map,
                                 ElementsKind kind) {
-  Handle<Map> closest_map(FindClosestElementsTransition(isolate, *map, kind),
-                          isolate);
+  Handle<Map> closest_map(
+      FindClosestElementsTransition(isolate, *map, kind, false), isolate);
 
   if (closest_map->elements_kind() == kind) {
     return closest_map;
