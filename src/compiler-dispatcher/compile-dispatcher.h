@@ -2,8 +2,8 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#ifndef V8_COMPILER_DISPATCHER_OPTIMIZING_COMPILE_DISPATCHER_H_
-#define V8_COMPILER_DISPATCHER_OPTIMIZING_COMPILE_DISPATCHER_H_
+#ifndef V8_COMPILER_DISPATCHER_COMPILE_DISPATCHER_H_
+#define V8_COMPILER_DISPATCHER_COMPILE_DISPATCHER_H_
 
 #include <atomic>
 #include <queue>
@@ -19,13 +19,14 @@ namespace v8 {
 namespace internal {
 
 class LocalHeap;
+class CompilationJob;
 class OptimizedCompilationJob;
 class RuntimeCallStats;
 class SharedFunctionInfo;
 
-class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
+class V8_EXPORT_PRIVATE CompileDispatcher {
  public:
-  explicit OptimizingCompileDispatcher(Isolate* isolate)
+  explicit CompileDispatcher(Isolate* isolate)
       : isolate_(isolate),
         input_queue_capacity_(FLAG_concurrent_recompilation_queue_length),
         input_queue_length_(0),
@@ -33,18 +34,18 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
         blocked_jobs_(0),
         ref_count_(0),
         recompilation_delay_(FLAG_concurrent_recompilation_delay) {
-    input_queue_ = NewArray<OptimizedCompilationJob*>(input_queue_capacity_);
+    input_queue_ = NewArray<CompilationJob*>(input_queue_capacity_);
   }
 
-  ~OptimizingCompileDispatcher();
+  virtual ~CompileDispatcher();
 
   void Stop();
   void Flush(BlockingBehavior blocking_behavior);
+
   // Takes ownership of |job|.
-  void QueueForOptimization(OptimizedCompilationJob* job);
+  void Enqueue(CompilationJob* job);
   void Unblock();
   void AwaitCompileTasks();
-  void InstallOptimizedFunctions();
 
   inline bool IsQueueAvailable() {
     base::MutexGuard access_input_queue(&input_queue_mutex_);
@@ -66,8 +67,11 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
     finalize_ = finalize;
   }
 
- private:
+ protected:
   class CompileTask;
+
+  virtual void ExecuteJob(CompilationJob* job, LocalIsolate* local_isolate) = 0;
+  virtual void DisposeJob(CompilationJob* job, bool restore_function_code) = 0;
 
   enum ModeFlag { COMPILE, FLUSH };
 
@@ -75,8 +79,8 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
                    bool restore_function_code);
   void FlushInputQueue();
   void FlushOutputQueue(bool restore_function_code);
-  void CompileNext(OptimizedCompilationJob* job, LocalIsolate* local_isolate);
-  OptimizedCompilationJob* NextInput(LocalIsolate* local_isolate);
+  void CompileNext(CompilationJob* job, LocalIsolate* local_isolate);
+  CompilationJob* NextInput(LocalIsolate* local_isolate);
 
   inline int InputQueueIndex(int i) {
     int result = (i + input_queue_shift_) % input_queue_capacity_;
@@ -88,14 +92,14 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   Isolate* isolate_;
 
   // Circular queue of incoming recompilation tasks (including OSR).
-  OptimizedCompilationJob** input_queue_;
+  CompilationJob** input_queue_;
   int input_queue_capacity_;
   int input_queue_length_;
   int input_queue_shift_;
   base::Mutex input_queue_mutex_;
 
   // Queue of recompilation tasks ready to be installed (excluding OSR).
-  std::queue<OptimizedCompilationJob*> output_queue_;
+  std::queue<CompilationJob*> output_queue_;
   // Used for job based recompilation which has multiple producers on
   // different threads.
   base::Mutex output_queue_mutex_;
@@ -115,7 +119,33 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
 
   bool finalize_ = true;
 };
+
+class V8_EXPORT_PRIVATE OptimizingCompileDispatcher : public CompileDispatcher {
+ public:
+  explicit OptimizingCompileDispatcher(Isolate* isolate)
+      : CompileDispatcher(isolate) {}
+  ~OptimizingCompileDispatcher() = default;
+
+  void InstallOptimizedFunctions();
+
+ protected:
+  void ExecuteJob(CompilationJob* job, LocalIsolate* local_isolate) override;
+  void DisposeJob(CompilationJob* job, bool restore_function_code) override;
+};
+
+// TODO(victorgomes):
+class V8_EXPORT_PRIVATE BaselineCompileDispatcher : public CompileDispatcher {
+ public:
+  explicit BaselineCompileDispatcher(Isolate* isolate)
+      : CompileDispatcher(isolate) {}
+  ~BaselineCompileDispatcher() = default;
+
+ protected:
+  void ExecuteJob(CompilationJob* job, LocalIsolate* local_isolate) override {}
+  void DisposeJob(CompilationJob* job, bool restore_function_code) override {}
+};
+
 }  // namespace internal
 }  // namespace v8
 
-#endif  // V8_COMPILER_DISPATCHER_OPTIMIZING_COMPILE_DISPATCHER_H_
+#endif  // V8_COMPILER_DISPATCHER_COMPILE_DISPATCHER_H_

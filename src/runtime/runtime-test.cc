@@ -8,7 +8,7 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/pending-optimization-table.h"
-#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
+#include "src/compiler-dispatcher/compile-dispatcher.h"
 #include "src/debug/debug-evaluate.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments-inl.h"
