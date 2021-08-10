@@ -33,6 +33,23 @@
       "message": "Hm, I wonder if this is because of the filter continuation taking in intptrs and uintptrs.",
       "revId": "dd8befb21ba791a99e332ccfe595a07dcb18d92c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5975b1e3_fbba149f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-10T20:39:15Z",
+      "side": 1,
+      "message": "All these contortions around the continuation builtins make me think we should just change the AttachedJSTypedArrayWitness:\n\n- Change Recheck() to no longer take a label, but return a boolean.\n- Load() is only valid for attached arrays, as before. Have all the builtins branch and assign Undefined to value when detached.\n\nThen we won\u0027t need any continuation builtins, and it\u0027s also easier to read.",
+      "revId": "dd8befb21ba791a99e332ccfe595a07dcb18d92c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
