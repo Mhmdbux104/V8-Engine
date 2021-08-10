@@ -33,6 +33,24 @@
       "message": "Sadly there\u0027s no consistent trailing-comma-in-last-line style in this file :[ Adding it everywhere would be a nice cleanup.",
       "revId": "b6a48a8532b3fe6f9a9918a4351f4d289ee56b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aec1508_eab2a6f0",
+        "filename": "WATCHLISTS",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-10T10:39:48Z",
+      "side": 1,
+      "message": "let me quickly do this.. since it\u0027s just confusing",
+      "parentUuid": "82053f39_d3fbcc75",
+      "revId": "b6a48a8532b3fe6f9a9918a4351f4d289ee56b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
