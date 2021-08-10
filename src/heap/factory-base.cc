@@ -809,8 +809,12 @@ HeapObject FactoryBase<Impl>::AllocateRawArray(int size,
       (size >
        isolate()->heap()->AsHeap()->MaxRegularHeapObjectSize(allocation)) &&
       FLAG_use_marking_progress_bar) {
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromHeapObject(result);
-    chunk->SetFlag<AccessMode::ATOMIC>(MemoryChunk::HAS_PROGRESS_BAR);
+    LargePage* large_page = LargePage::FromHeapObject(result);
+    large_page->SetFlag<AccessMode::ATOMIC>(MemoryChunk::HAS_PROGRESS_BAR);
+    // Flags are assumed to immutable while a GC is running. Emit an
+    // initialization fence to propagate the flag. Alternatively, the fact that
+    // the page requires a progress bar could be passed through the allocator.
+    large_page->InitializationMemoryFence();
   }
   return result;
 }
