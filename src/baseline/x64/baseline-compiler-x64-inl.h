@@ -34,7 +34,7 @@ void BaselineCompiler::PrologueFillFrame() {
       bytecode_->incoming_new_target_or_generator_register();
   if (FLAG_debug_code) {
     __ masm()->Cmp(kInterpreterAccumulatorRegister,
-                   isolate_->factory()->undefined_value());
+                   local_isolate_->root_handle(RootIndex::kUndefinedValue));
     __ masm()->Assert(equal, AbortReason::kUnexpectedValue);
   }
   int register_count = bytecode_->register_count();
