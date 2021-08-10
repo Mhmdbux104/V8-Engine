@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7306304d_7ddd7795",
+        "filename": "test/debugger/debug/regress/regress-debug-deopt-while-recompile.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T08:56:06Z",
+      "side": 1,
+      "message": "This test only cares about triggering background optimization. Anyways, with the revisions to the base CL, this is now back to what it was before (using \u0027concurrent\u0027).",
+      "parentUuid": "31635e2d_10781c38",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "436b7625_0b536e82",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-09T10:02:22Z",
       "side": 1,
       "message": "Don\u0027t you only need to call FinalizeOptimization (and not WaitFor..)?",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8837b5_da8667b6",
+        "filename": "test/debugger/regress/regress-7421.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T08:56:06Z",
+      "side": 1,
+      "message": "FinalizeOptimization also waits so indeed the explicit wait is redundant (I first had a version of Finalize that didn\u0027t wait).",
+      "parentUuid": "436b7625_0b536e82",
       "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69908b37_24f7b0d3",
+        "filename": "test/mjsunit/compiler/regress-1224277.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T08:56:06Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "fcc79603_a90b705b",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ebcaa6_0b9b80dd",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96bb117_3170ee5d",
+        "filename": "test/mjsunit/regress/regress-330046.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T08:56:06Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "56ebcaa6_0b9b80dd",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aae75ab0_b651e527",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-08-09T10:02:22Z",
       "side": 1,
       "message": "And here",
+      "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f89667a_9bb6bc1a",
+        "filename": "test/mjsunit/regress/regress-sync-optimized-lists.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T08:56:06Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "aae75ab0_b651e527",
       "revId": "536b38ab38a82e8a51c4c437b7242129552278f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
