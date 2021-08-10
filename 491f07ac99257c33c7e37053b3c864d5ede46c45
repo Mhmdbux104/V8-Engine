@@ -56,6 +56,30 @@
       },
       "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc78143a_c8030975",
+        "filename": "src/api/api-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-10T13:16:10Z",
+      "side": 1,
+      "message": "Implemented your previous suggestion, thanks!",
+      "parentUuid": "254f834b_33340f02",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 311,
+        "endChar": 19
+      },
+      "revId": "491f07ac99257c33c7e37053b3c864d5ede46c45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
