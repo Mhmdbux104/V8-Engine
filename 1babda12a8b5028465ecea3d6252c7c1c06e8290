@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16551ae_2ff63334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-10T11:14:42Z",
+      "side": 1,
+      "message": "ptal\n\n(I think this can be improved but I agree that this would be the easiest quickfix as it only emits a fence for large objects)",
+      "revId": "1babda12a8b5028465ecea3d6252c7c1c06e8290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
