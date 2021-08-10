@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81106e33_38b1ba32",
+        "filename": "src/compiler/branch-elimination.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T09:48:20Z",
+      "side": 1,
+      "message": "Please add a comment.",
+      "revId": "206dc717ed034e3a7cbedf80e44344e775a187c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4662d778_5cc6abb6",
+        "filename": "src/compiler/branch-elimination.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-10T09:48:20Z",
+      "side": 1,
+      "message": "Please add some documentation that conditions_ is just an additional structure to avoid having to search through blocks_ all the time. Ideally express an invariant on the connection of the two in the form of code and have it SLOW_DCHECK\u0027d on insertion etc.",
+      "revId": "206dc717ed034e3a7cbedf80e44344e775a187c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
