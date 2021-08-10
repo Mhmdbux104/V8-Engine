@@ -596,7 +596,21 @@
   'built-ins/TypedArrayConstructors/ctors/typedarray-arg/out-of-bounds-when-species-retrieved-same-type': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
-  'built-ins/Temporal/*': [FAIL],
+  'built-ins/Temporal/Calendar/prototype/fields/long-input': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/calendar-function': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/calendar-object': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/calendar-temporal-object': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/return-value': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-invocation': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-non-integer': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-non-method': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-not-a-number': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-out-of-range': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-poisoned': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-throws': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-getoffsetnanosecondsfor-wrong-type': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-object': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/timezone-object-fail-has-nested-timezone': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=12043
   'intl402/DisplayNames/prototype/of/type-datetimefield-invalid': [FAIL],
