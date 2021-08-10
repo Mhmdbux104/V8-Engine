@@ -241,13 +241,6 @@ namespace {
 bool ShouldUseMegamorphicLoadBuiltin(FeedbackSource const& source,
                                      base::Optional<NameRef> name,
                                      JSHeapBroker* broker) {
-  if (broker->is_native_context_independent()) {
-    // The decision to use the megamorphic load builtin is made based on
-    // current feedback, and is thus context-dependent. It cannot be used when
-    // generating NCI code.
-    return false;
-  }
-
   ProcessedFeedback const& feedback =
       broker->GetFeedbackForPropertyAccess(source, AccessMode::kLoad, name);
 
@@ -595,7 +588,6 @@ void JSGenericLowering::LowerJSCreateArray(Node* node) {
   Node* stub_code = jsgraph()->ArrayConstructorStubConstant();
   Node* stub_arity = jsgraph()->Int32Constant(arity);
   base::Optional<AllocationSiteRef> const site = p.site(broker());
-  DCHECK_IMPLIES(broker()->is_native_context_independent(), !site.has_value());
   Node* type_info = site.has_value() ? jsgraph()->Constant(site.value())
                                      : jsgraph()->UndefinedConstant();
   Node* receiver = jsgraph()->UndefinedConstant();
@@ -814,23 +806,6 @@ void JSGenericLowering::LowerJSCreateBlockContext(Node* node) {
   ReplaceWithRuntimeCall(node, Runtime::kPushBlockContext);
 }
 
-namespace {
-
-bool CollectCallAndConstructFeedback(JSHeapBroker* broker) {
-  // Call and construct feedback is a special case. Besides shape feedback, we
-  // also increment the call count, which is later used to make inlining
-  // decisions.  The call count is only comparable/reliable if it is incremented
-  // for all calls inside a function. This is not the case in default turbofan
-  // mode, in which many calls may be inlined and will thus never reach generic
-  // lowering (where we insert the feedback-collecting builtin call).
-  // Therefore it should only be collected in native context independent code,
-  // where we 1. know every call will reach generic lowering, and 2. we must
-  // collect full feedback to properly tier up later.
-  return broker->is_native_context_independent();
-}
-
-}  // namespace
-
 // TODO(jgruber,v8:8888): Should this collect feedback?
 void JSGenericLowering::LowerJSConstructForwardVarargs(Node* node) {
   ConstructForwardVarargsParameters p =
@@ -864,8 +839,7 @@ void JSGenericLowering::LowerJSConstruct(Node* node) {
   static constexpr int kReceiver = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable =
@@ -926,8 +900,7 @@ void JSGenericLowering::LowerJSConstructWithArrayLike(Node* node) {
   static constexpr int kArgumentList = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count - kArgumentList + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
@@ -989,8 +962,7 @@ void JSGenericLowering::LowerJSConstructWithSpread(Node* node) {
   static constexpr int kTheSpread = 1;  // Included in `arg_count`.
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count + kReceiver + kMaybeFeedbackVector;
     Callable callable = Builtins::CallableFor(
@@ -1086,8 +1058,7 @@ void JSGenericLowering::LowerJSCall(Node* node) {
   Node* feedback_vector = n.feedback_vector();
   node->RemoveInput(n.FeedbackVectorIndex());
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     Callable callable = CodeFactory::Call_WithFeedback(isolate(), mode);
     CallDescriptor::Flags flags = FrameStateFlagForCall(node);
     auto call_descriptor = Linkage::GetStubCallDescriptor(
@@ -1123,8 +1094,7 @@ void JSGenericLowering::LowerJSCallWithArrayLike(Node* node) {
   static constexpr int kArgumentsList = 1;
   static constexpr int kReceiver = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count = arg_count - kArgumentsList + kReceiver;
     Callable callable = Builtins::CallableFor(
         isolate(), Builtin::kCallWithArrayLike_WithFeedback);
@@ -1185,8 +1155,7 @@ void JSGenericLowering::LowerJSCallWithSpread(Node* node) {
   static constexpr int kTheSpread = 1;
   static constexpr int kMaybeFeedbackVector = 1;
 
-  if (CollectFeedbackInGenericLowering() &&
-      CollectCallAndConstructFeedback(broker()) && p.feedback().IsValid()) {
+  if (CollectFeedbackInGenericLowering() && p.feedback().IsValid()) {
     const int stack_argument_count =
         arg_count - kTheSpread + kReceiver + kMaybeFeedbackVector;
     Callable callable =
