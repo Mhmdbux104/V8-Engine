@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0218cc_bbc4b363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-10T12:35:33Z",
+      "side": 1,
+      "message": "This can reland after the previous fix. I\u0027ll give it a few hours of backing time before landing this on top (making sure that the previous CL rolled before this CL lands), but you can already review.",
+      "revId": "55c8439025c9183d2bcb15dc1ed6e62d44d45632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
