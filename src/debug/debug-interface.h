@@ -7,8 +7,13 @@
 
 #include <memory>
 
+#include "include/v8-callbacks.h"
+#include "include/v8-debug.h"
+#include "include/v8-embedder-heap.h"
+#include "include/v8-local-handles.h"
+#include "include/v8-promise.h"
+#include "include/v8-scripts.h"
 #include "include/v8-util.h"
-#include "include/v8.h"
 #include "src/base/platform/time.h"
 #include "src/base/vector.h"
 #include "src/common/globals.h"
@@ -19,6 +24,8 @@ class V8Inspector;
 }  // namespace v8_inspector
 
 namespace v8 {
+
+class Platform;
 
 namespace internal {
 struct CoverageBlock;
