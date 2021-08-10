@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "75c6caf45463577f046140e27b3c8eaec6e8b5be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "962ad314_3f86b629",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-10T16:17:50Z",
+      "side": 1,
+      "message": "lgtm % broken ephemeron test (test should work if we replace nullptr with an unmarked object)",
+      "revId": "75c6caf45463577f046140e27b3c8eaec6e8b5be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
