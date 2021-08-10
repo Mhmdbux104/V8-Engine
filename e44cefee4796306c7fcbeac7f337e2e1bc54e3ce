@@ -51,6 +51,24 @@
       "parentUuid": "4f67066e_1246c6fb",
       "revId": "e44cefee4796306c7fcbeac7f337e2e1bc54e3ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9981d8_00713a0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-10T12:19:12Z",
+      "side": 1,
+      "message": "I\u0027m not so worried about the existing loop getting refactored away and loop unrolling then missing out on possible optimizations. I\u0027m more worried about some other (new?) instruction adding an implicit loop, forgetting to update the {loop_infos_}, and then generating incorrect code.",
+      "parentUuid": "09b2638e_bc11eea9",
+      "revId": "e44cefee4796306c7fcbeac7f337e2e1bc54e3ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
