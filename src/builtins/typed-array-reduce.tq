@@ -7,15 +7,45 @@
 namespace typed_array {
 const kBuiltinNameReduce: constexpr string = '%TypedArray%.prototype.reduce';
 
+// Continuation part of
+// https://tc39.es/ecma262/#sec-%typedarray%.prototype.reduce
+// when array buffer is detached.
+transitioning builtin ReduceAllElementsDetachedContinuation(
+    implicit context: Context)(
+    array: JSTypedArray, callbackfn: Callable, initialK: Number, length: Number,
+    initialValue: JSAny|TheHole): JSAny {
+  let accumulator = initialValue;
+  for (let k: Number = initialK; k < length; k++) {
+    typeswitch (accumulator) {
+      case (TheHole): {
+        accumulator = TheHole;
+      }
+      case (accumulatorNotHole: JSAny): {
+        accumulator = Call(
+            context, callbackfn, Undefined, accumulatorNotHole, Undefined, k,
+            array);
+      }
+    }
+  }
+  typeswitch (accumulator) {
+    case (TheHole): {
+      ThrowTypeError(MessageTemplate::kReduceNoInitial, kBuiltinNameReduce);
+    }
+    case (accumulator: JSAny): {
+      return accumulator;
+    }
+  }
+}
+
 transitioning macro ReduceAllElements(implicit context: Context)(
     array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
-    initialValue: JSAny|TheHole): JSAny {
+    length: uintptr, initialValue: JSAny|TheHole): JSAny labels
+IsDetached(Number, JSAny | TheHole) {
   let witness = typed_array::NewAttachedJSTypedArrayWitness(array);
-  const length: uintptr = witness.Get().length;
   let accumulator = initialValue;
   for (let k: uintptr = 0; k < length; k++) {
-    // BUG(4895): We should throw on detached buffers rather than simply exit.
-    witness.Recheck() otherwise break;
+    witness.Recheck()
+        otherwise goto IsDetached(Convert<Number>(k), accumulator);
     const value: JSAny = witness.Load(k);
     typeswitch (accumulator) {
       case (TheHole): {
@@ -50,10 +80,17 @@ TypedArrayPrototypeReduce(
     const array: JSTypedArray = Cast<JSTypedArray>(receiver)
         otherwise NotTypedArray;
     const uarray = typed_array::EnsureAttached(array) otherwise IsDetached;
+    const length = uarray.length;
 
     const callbackfn = Cast<Callable>(arguments[0]) otherwise NotCallable;
     const initialValue = arguments.length >= 2 ? arguments[1] : TheHole;
-    return ReduceAllElements(uarray, callbackfn, initialValue);
+    try {
+      return ReduceAllElements(uarray, callbackfn, length, initialValue)
+          otherwise IsDetached;
+    } label IsDetached(k: Number, initialValue: JSAny|TheHole) {
+      return ReduceAllElementsDetachedContinuation(
+          uarray, callbackfn, k, Convert<Number>(length), initialValue);
+    }
   } label NotCallable deferred {
     ThrowTypeError(MessageTemplate::kCalledNonCallable, arguments[0]);
   } label NotTypedArray deferred {
