@@ -741,9 +741,9 @@ void Map::SetBackPointer(HeapObject value, WriteBarrierMode mode) {
 }
 
 // static
-Map Map::ElementsTransitionMap(Isolate* isolate) {
+Map Map::ElementsTransitionMap(Isolate* isolate, bool is_concurrent) {
   DisallowGarbageCollection no_gc;
-  return TransitionsAccessor(isolate, *this, &no_gc)
+  return TransitionsAccessor(isolate, *this, &no_gc, is_concurrent)
       .SearchSpecial(ReadOnlyRoots(isolate).elements_transition_symbol());
 }
 
