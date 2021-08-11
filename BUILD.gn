@@ -291,7 +291,9 @@ declare_args() {
   cppgc_enable_object_names = false
 
   # Enable heap reservation of size 4GB. Only possible for 64bit archs.
-  cppgc_enable_caged_heap = v8_current_cpu == "x64" || v8_current_cpu == "arm64"
+  cppgc_enable_caged_heap =
+      v8_current_cpu == "x64" || v8_current_cpu == "arm64" ||
+      v8_current_cpu == "la64"
 
   # Enable verification of live bytes in the marking verifier.
   # TODO(v8:11785): Enable by default when running with the verifier.
@@ -502,7 +504,7 @@ assert(!v8_enable_unconditional_write_barriers || !v8_disable_write_barriers,
        "Write barriers can't be both enabled and disabled")
 
 assert(!cppgc_enable_caged_heap || v8_current_cpu == "x64" ||
-           v8_current_cpu == "arm64",
+           v8_current_cpu == "arm64" || v8_current_cpu == "la64",
        "CppGC caged heap requires 64bit platforms")
 
 assert(!cppgc_enable_young_generation || cppgc_enable_caged_heap,
@@ -1057,6 +1059,15 @@ config("toolchain") {
       defines += [ "_MIPS_ARCH_MIPS64R2" ]
     }
   }
+
+  # la64 simulators.
+  if (target_is_simulator && v8_current_cpu == "la64") {
+    defines += [ "_LA64_TARGET_SIMULATOR" ]
+  }
+  if (v8_current_cpu == "la64") {
+    defines += [ "V8_TARGET_ARCH_LA64" ]
+  }
+
   if (v8_current_cpu == "s390" || v8_current_cpu == "s390x") {
     defines += [ "V8_TARGET_ARCH_S390" ]
     cflags += [ "-ffp-contract=off" ]
@@ -2229,6 +2240,11 @@ v8_source_set("v8_initializers") {
     sources += [
       ### gcmole(arch:mips64el) ###
       "src/builtins/mips64/builtins-mips64.cc",
+    ]
+  } else if (v8_current_cpu == "la64") {
+    sources += [
+      ### gcmole(arch:la64) ###
+      "src/builtins/la64/builtins-la64.cc",
     ]
   } else if (v8_current_cpu == "ppc") {
     sources += [
@@ -3442,6 +3458,21 @@ v8_header_set("v8_internal_headers") {
       "src/regexp/mips64/regexp-macro-assembler-mips64.h",
       "src/wasm/baseline/mips64/liftoff-assembler-mips64.h",
     ]
+  } else if (v8_current_cpu == "la64") {
+    sources += [  ### gcmole(arch:la64) ###
+      "src/baseline/la64/baseline-assembler-la64-inl.h",
+      "src/baseline/la64/baseline-compiler-la64-inl.h",
+      "src/codegen/la64/assembler-la64-inl.h",
+      "src/codegen/la64/assembler-la64.h",
+      "src/codegen/la64/constants-la64.h",
+      "src/codegen/la64/macro-assembler-la64.h",
+      "src/codegen/la64/register-la64.h",
+      "src/compiler/backend/la64/instruction-codes-la64.h",
+      "src/execution/la64/frame-constants-la64.h",
+      "src/execution/la64/simulator-la64.h",
+      "src/regexp/la64/regexp-macro-assembler-la64.h",
+      "src/wasm/baseline/la64/liftoff-assembler-la64.h",
+    ]
   } else if (v8_current_cpu == "ppc") {
     sources += [  ### gcmole(arch:ppc) ###
       "src/codegen/ppc/assembler-ppc-inl.h",
@@ -4359,6 +4390,23 @@ v8_source_set("v8_base_without_compiler") {
       "src/execution/mips64/simulator-mips64.cc",
       "src/regexp/mips64/regexp-macro-assembler-mips64.cc",
     ]
+  } else if (v8_current_cpu == "la64") {
+    sources += [  ### gcmole(arch:la64) ###
+      "src/codegen/la64/assembler-la64.cc",
+      "src/codegen/la64/constants-la64.cc",
+      "src/codegen/la64/cpu-la64.cc",
+      "src/codegen/la64/interface-descriptors-la64-inl.h",
+      "src/codegen/la64/macro-assembler-la64.cc",
+      "src/compiler/backend/la64/code-generator-la64.cc",
+      "src/compiler/backend/la64/instruction-scheduler-la64.cc",
+      "src/compiler/backend/la64/instruction-selector-la64.cc",
+      "src/deoptimizer/la64/deoptimizer-la64.cc",
+      "src/diagnostics/la64/disasm-la64.cc",
+      "src/diagnostics/la64/unwinder-la64.cc",
+      "src/execution/la64/frame-constants-la64.cc",
+      "src/execution/la64/simulator-la64.cc",
+      "src/regexp/la64/regexp-macro-assembler-la64.cc",
+    ]
   } else if (v8_current_cpu == "ppc") {
     sources += [  ### gcmole(arch:ppc) ###
       "src/codegen/ppc/assembler-ppc.cc",
@@ -5060,6 +5108,8 @@ v8_source_set("v8_cppgc_shared") {
       sources += [ "src/heap/base/asm/mips/push_registers_asm.cc" ]
     } else if (current_cpu == "mips64el") {
       sources += [ "src/heap/base/asm/mips64/push_registers_asm.cc" ]
+    } else if (current_cpu == "la64") {
+      sources += [ "src/heap/base/asm/la64/push_registers_asm.cc" ]
     } else if (current_cpu == "riscv64") {
       sources += [ "src/heap/base/asm/riscv64/push_registers_asm.cc" ]
     }

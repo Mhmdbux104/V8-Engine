@@ -48,6 +48,8 @@
 #include "src/baseline/mips64/baseline-compiler-mips64-inl.h"
 #elif V8_TARGET_ARCH_MIPS
 #include "src/baseline/mips/baseline-compiler-mips-inl.h"
+#elif V8_TARGET_ARCH_LA64
+#include "src/baseline/la64/baseline-compiler-la64-inl.h"
 #else
 #error Unsupported target architecture.
 #endif
