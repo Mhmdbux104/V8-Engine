@@ -430,6 +430,56 @@ WASM_SIMD_TEST(F32x4Le) {
   RunF32x4CompareOpTest(execution_tier, kExprF32x4Le, LessEqual);
 }
 
+/*  WASM_LOCAL_SET expects 2 arguments,
+  this macro lets us specify the splat operation as a variable
+  instead of using WASM_SIMD_type_SPLAT macro */
+#define WASM_SPLAT_OP_HELPER(op, val) WASM_LOCAL_GET(val), WASM_SIMD_OP(op)
+
+template <typename ScalarType>
+using ShiftAddOp = ScalarType (*)(ScalarType, ScalarType, int32_t);
+template <typename ScalarType>
+void RunShiftAddTestSequence(TestExecutionTier execution_tier,
+                             WasmOpcode shiftr_opcode, WasmOpcode add_opcode,
+                             WasmOpcode splat_opcode, int32_t imm, bool isLeft,
+                             ShiftAddOp<ScalarType> expected_op) {
+  WasmRunner<int32_t, ScalarType, ScalarType> r(execution_tier);
+  ScalarType* g = r.builder().template AddGlobal<ScalarType>(kWasmS128);
+  byte value1 = 0, value2 = 1;
+  byte temp1 = r.AllocateLocal(kWasmS128);
+  byte temp2 = r.AllocateLocal(kWasmS128);
+  if (isLeft) {
+    BUILD(r, WASM_LOCAL_SET(temp1, WASM_SPLAT_OP_HELPER(splat_opcode, value1)),
+          WASM_LOCAL_SET(temp2, WASM_SPLAT_OP_HELPER(splat_opcode, value2)),
+          WASM_GLOBAL_SET(
+              0, WASM_SIMD_BINOP(
+                     add_opcode,
+                     WASM_SIMD_BINOP(shiftr_opcode, WASM_LOCAL_GET(temp2),
+                                     WASM_I32V(imm)),
+                     WASM_LOCAL_GET(temp1))),
+          WASM_ONE);
+  } else {
+    BUILD(r, WASM_LOCAL_SET(temp1, WASM_SPLAT_OP_HELPER(splat_opcode, value1)),
+          WASM_LOCAL_SET(temp2, WASM_SPLAT_OP_HELPER(splat_opcode, value2)),
+          WASM_GLOBAL_SET(
+              0, WASM_SIMD_BINOP(
+                     add_opcode, WASM_LOCAL_GET(temp1),
+                     WASM_SIMD_BINOP(shiftr_opcode, WASM_LOCAL_GET(temp2),
+                                     WASM_I32V(imm)))),
+          WASM_ONE);
+  }
+  for (ScalarType x : compiler::ValueHelper::GetVector<ScalarType>()) {
+    for (ScalarType y : compiler::ValueHelper::GetVector<ScalarType>()) {
+      r.Call(x, y);
+      ScalarType expected = expected_op(x, y, imm);
+      for (uint64_t i = 0; i < 16 / sizeof(ScalarType); i++) {
+        CHECK_EQ(expected, ReadLittleEndianValue<ScalarType>(&g[i]));
+      }
+    }
+  }
+}
+
+#undef WASM_SPLAT_OP_HELPER
+
 WASM_SIMD_TEST(I64x2Splat) {
   WasmRunner<int32_t, int64_t> r(execution_tier);
   // Set up a global to hold output vector.
@@ -498,6 +548,21 @@ WASM_SIMD_TEST(I64x2ShrS) {
 
 WASM_SIMD_TEST(I64x2ShrU) {
   RunI64x2ShiftOpTest(execution_tier, kExprI64x2ShrU, LogicalShiftRight);
+}
+
+WASM_SIMD_TEST(I64x2ShiftAdd) {
+  FOR_INT32_INPUTS(imm) {
+    RunShiftAddTestSequence<int64_t>(
+        execution_tier, kExprI64x2ShrU, kExprI64x2Add, kExprI64x2Splat, imm,
+        true, [](int64_t x, int64_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int64_t>(y, imm));
+        });
+    RunShiftAddTestSequence<int64_t>(
+        execution_tier, kExprI64x2ShrU, kExprI64x2Add, kExprI64x2Splat, imm,
+        false, [](int64_t x, int64_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int64_t>(y, imm));
+        });
+  }
 }
 
 WASM_SIMD_TEST(I64x2Add) {
@@ -1350,6 +1415,21 @@ WASM_SIMD_TEST(I32x4ShrU) {
   RunI32x4ShiftOpTest(execution_tier, kExprI32x4ShrU, LogicalShiftRight);
 }
 
+WASM_SIMD_TEST(I32x4ShiftAdd) {
+  FOR_INT32_INPUTS(imm) {
+    RunShiftAddTestSequence<int32_t>(
+        execution_tier, kExprI32x4ShrU, kExprI32x4Add, kExprI32x4Splat, imm,
+        true, [](int32_t x, int32_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int32_t>(y, imm));
+        });
+    RunShiftAddTestSequence<int32_t>(
+        execution_tier, kExprI32x4ShrU, kExprI32x4Add, kExprI32x4Splat, imm,
+        false, [](int32_t x, int32_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int32_t>(y, imm));
+        });
+  }
+}
+
 // Tests both signed and unsigned conversion from I8x16 (unpacking).
 WASM_SIMD_TEST(I16x8ConvertI8x16) {
   WasmRunner<int32_t, int32_t> r(execution_tier);
@@ -1660,6 +1740,21 @@ WASM_SIMD_TEST(I16x8ShrU) {
   RunI16x8ShiftOpTest(execution_tier, kExprI16x8ShrU, LogicalShiftRight);
 }
 
+WASM_SIMD_TEST(I16x8ShiftAdd) {
+  FOR_INT32_INPUTS(imm) {
+    RunShiftAddTestSequence<int16_t>(
+        execution_tier, kExprI16x8ShrU, kExprI16x8Add, kExprI16x8Splat, imm,
+        true, [](int16_t x, int16_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int16_t>(y, imm));
+        });
+    RunShiftAddTestSequence<int16_t>(
+        execution_tier, kExprI16x8ShrU, kExprI16x8Add, kExprI16x8Splat, imm,
+        false, [](int16_t x, int16_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int16_t>(y, imm));
+        });
+  }
+}
+
 WASM_SIMD_TEST(I8x16Neg) {
   RunI8x16UnOpTest(execution_tier, kExprI8x16Neg, base::NegateWithWraparound);
 }
@@ -1815,6 +1910,21 @@ WASM_SIMD_TEST(I8x16ShrS) {
 
 WASM_SIMD_TEST(I8x16ShrU) {
   RunI8x16ShiftOpTest(execution_tier, kExprI8x16ShrU, LogicalShiftRight);
+}
+
+WASM_SIMD_TEST(I8x16ShiftAdd) {
+  FOR_INT32_INPUTS(imm) {
+    RunShiftAddTestSequence<int8_t>(
+        execution_tier, kExprI8x16ShrU, kExprI8x16Add, kExprI8x16Splat, imm,
+        true, [](int8_t x, int8_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int8_t>(y, imm));
+        });
+    RunShiftAddTestSequence<int8_t>(
+        execution_tier, kExprI8x16ShrU, kExprI8x16Add, kExprI8x16Splat, imm,
+        false, [](int8_t x, int8_t y, int32_t imm) {
+          return base::AddWithWraparound(x, LogicalShiftRight<int8_t>(y, imm));
+        });
+  }
 }
 
 // Test Select by making a mask where the 0th and 3rd lanes are true and the
