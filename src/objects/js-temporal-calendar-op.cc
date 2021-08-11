@@ -1,0 +1,485 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/objects/js-temporal-calendar-op.h"
+
+#include <iomanip>
+#include <sstream>
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-objects.h"
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-calendar.h"
+#include "src/objects/js-temporal-duration-inl.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-month-day-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-plain-year-month-inl.h"
+#include "src/objects/js-temporal-zoned-date-time-inl.h"
+#include "src/objects/js-temporal.h"
+#include "src/objects/objects-inl.h"
+#include "src/objects/property-descriptor.h"
+
+namespace v8 {
+namespace internal {
+using temporal::ToIntegerThrowOnInfinity;
+using temporal::ToPositiveInteger;
+
+namespace temporal {
+namespace calendar_op {
+// #sec-temporal-defaultmergefields
+MaybeHandle<JSReceiver> DefaultMergeFields(
+    Isolate* isolate, Handle<JSReceiver> fields,
+    Handle<JSReceiver> additional_fields) {
+  Factory* factory = isolate->factory();
+  // 1. Let merged be ! OrdinaryObjectCreate(%Object.prototype%).
+  Handle<JSObject> merged = isolate->factory()->NewJSObjectWithNullProto();
+  // 2. Let originalKeys be ? EnumerableOwnPropertyNames(fields, key).
+  Handle<FixedArray> original_keys;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, original_keys,
+                             JSReceiver::OwnPropertyKeys(fields), JSReceiver);
+  // 3. For each element nextKey of originalKeys, do
+  for (int i = 0; i < original_keys->length(); i++) {
+    // a. If nextKey is not "month" or "monthCode", then
+    if (original_keys->get(i).IsString()) {
+      Handle<String> next_key =
+          Handle<String>::cast(Handle<Object>(original_keys->get(i), isolate));
+      if (!(factory->month_string()->Equals(*(next_key)) ||
+            factory->monthCode_string()->Equals(*next_key))) {
+        PropertyDescriptor desc;
+        Maybe<bool> maybe_desc = JSReceiver::GetOwnPropertyDescriptor(
+            isolate, fields, next_key, &desc);
+        MAYBE_RETURN(maybe_desc, Handle<JSReceiver>());
+        if (maybe_desc.FromJust() && desc.enumerable()) {
+          // i. Let propValue be ? Get(fields, nextKey).
+          Handle<Object> prop_value;
+          ASSIGN_RETURN_ON_EXCEPTION(
+              isolate, prop_value,
+              JSReceiver::GetProperty(isolate, fields, next_key), JSReceiver);
+          // ii. If propValue is not undefined, then
+          if (!prop_value->IsUndefined()) {
+            // 1. Perform ! CreateDataPropertyOrThrow(merged, nextKey,
+            // propValue).
+            CHECK(JSReceiver::CreateDataProperty(isolate, merged, next_key,
+                                                 prop_value, Just(kDontThrow))
+                      .FromJust());
+          }
+        }
+      }
+    }
+  }
+  // 4. Let newKeys be ? EnumerableOwnPropertyNames(additionalFields, key).
+  Handle<FixedArray> new_keys;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, new_keys,
+                             JSReceiver::OwnPropertyKeys(additional_fields),
+                             JSReceiver);
+  bool new_keys_has_month = false;
+  bool new_keys_has_month_code = false;
+  // 5. For each element nextKey of newKeys, do
+  for (int i = 0; i < new_keys->length(); i++) {
+    if (new_keys->get(i).IsString()) {
+      Handle<String> next_key =
+          Handle<String>::cast(Handle<Object>(new_keys->get(i), isolate));
+      PropertyDescriptor desc;
+      Maybe<bool> maybe_desc = JSReceiver::GetOwnPropertyDescriptor(
+          isolate, additional_fields, next_key, &desc);
+      MAYBE_RETURN(maybe_desc, Handle<JSReceiver>());
+      if (maybe_desc.FromJust() && desc.enumerable()) {
+        // a. Let propValue be ? Get(additionalFields, nextKey).
+        Handle<Object> prop_value;
+        ASSIGN_RETURN_ON_EXCEPTION(
+            isolate, prop_value,
+            JSReceiver::GetProperty(isolate, additional_fields, next_key),
+            JSReceiver);
+        // b. If propValue is not undefined, then
+        if (!prop_value->IsUndefined()) {
+          // 1. Perform ! CreateDataPropertyOrThrow(merged, nextKey, propValue).
+          CHECK(JSReceiver::CreateDataProperty(isolate, merged, next_key,
+                                               prop_value, Just(kDontThrow))
+                    .FromJust());
+        }
+      }
+      new_keys_has_month |= factory->month_string()->Equals(*next_key);
+      new_keys_has_month_code |= factory->monthCode_string()->Equals(*next_key);
+    }
+  }
+  // 6. If newKeys does not contain either "month" or "monthCode", then
+  if (!(new_keys_has_month || new_keys_has_month_code)) {
+    // a. Let month be ? Get(fields, "month").
+    Handle<Object> month;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, month,
+        JSReceiver::GetProperty(isolate, fields, factory->month_string()),
+        JSReceiver);
+    // b. If month is not undefined, then
+    if (!month->IsUndefined()) {
+      // i. Perform ! CreateDataPropertyOrThrow(merged, "month", month).
+      CHECK(JSReceiver::CreateDataProperty(isolate, merged,
+                                           factory->month_string(), month,
+                                           Just(kDontThrow))
+                .FromJust());
+    }
+    // c. Let monthCode be ? Get(fields, "monthCode").
+    Handle<Object> month_code;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, month_code,
+        JSReceiver::GetProperty(isolate, fields, factory->monthCode_string()),
+        JSReceiver);
+    // d. If monthCode is not undefined, then
+    if (!month_code->IsUndefined()) {
+      // i. Perform ! CreateDataPropertyOrThrow(merged, "monthCode", monthCode).
+      CHECK(JSReceiver::CreateDataProperty(isolate, merged,
+                                           factory->monthCode_string(),
+                                           month_code, Just(kDontThrow))
+                .FromJust());
+    }
+  }
+  // 7. Return merged.
+  return merged;
+}
+
+#define INVOKE_CALENDAR(ret, name, R)                                  \
+  /* 1. Assert: Type(calendar) is Object. */                           \
+  CHECK(calendar->IsObject());                                         \
+  /* 2. Let result be ? Invoke(calendar, #name, « dateLike »). */    \
+  Handle<Object> function;                                             \
+  ASSIGN_RETURN_ON_EXCEPTION(                                          \
+      isolate, function,                                               \
+      Object::GetProperty(isolate, calendar,                           \
+                          isolate->factory()->name##_string()),        \
+      R);                                                              \
+  if (!function->IsCallable()) {                                       \
+    THROW_NEW_ERROR(isolate,                                           \
+                    NewTypeError(MessageTemplate::kCalledNonCallable,  \
+                                 isolate->factory()->name##_string()), \
+                    R);                                                \
+  }                                                                    \
+  Handle<Object> argv[] = {date_like};                                 \
+  Handle<Object> ret;                                                  \
+  ASSIGN_RETURN_ON_EXCEPTION(                                          \
+      isolate, ret, Execution::Call(isolate, function, calendar, 1, argv), R);
+
+#define INVOKE_CALENDAR_AND_THROW_UNDEFINED(ret, name, R)                  \
+  INVOKE_CALENDAR(ret, name, R)                                            \
+  /* 3. If result is undefined, throw a RangeError exception. */           \
+  if (ret->IsUndefined()) {                                                \
+    THROW_NEW_ERROR(isolate,                                               \
+                    NewRangeError(MessageTemplate::kInvalidTimeValue), R); \
+  }
+
+#define CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Name, property, Action)       \
+  MaybeHandle<Object> Calendar##Name(Isolate* isolate,                       \
+                                     Handle<JSReceiver> calendar,            \
+                                     Handle<JSReceiver> date_like) {         \
+    /* 1. Assert: Type(calendar) is Object.   */                             \
+    /* 2. Let result be ? Invoke(calendar, property, « dateLike »). */     \
+    /* 3. If result is undefined, throw a RangeError exception. */           \
+    INVOKE_CALENDAR_AND_THROW_UNDEFINED(result, property, Object)            \
+    /* 4. Return ? ToIntegerOrInfinity(result). */                           \
+    ASSIGN_RETURN_ON_EXCEPTION(                                              \
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object); \
+    return Handle<Smi>(Smi::FromInt(result->Number()), isolate);             \
+  }
+
+// #sec-temporal-calendaryear
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Year, year, ToIntegerThrowOnInfinity)
+// #sec-temporal-calendarmonth
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Month, month, ToPositiveInteger)
+// #sec-temporal-calendarday
+CALENDAR_ABSTRACT_OPERATION_INT_ACTION(Day, day, ToPositiveInteger)
+// #sec-temporal-calendarmonthcode
+MaybeHandle<Object> CalendarMonthCode(Isolate* isolate,
+                                      Handle<JSReceiver> calendar,
+                                      Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, monthCode , « dateLike »).
+  // 3. If result is undefined, throw a RangeError exception.
+  INVOKE_CALENDAR_AND_THROW_UNDEFINED(result, monthCode, Object)
+  // 4. Return ? ToString(result).
+  return Object::ToString(isolate, result);
+}
+
+#ifdef V8_INTL_SUPPORT
+// #sec-temporal-calendarerayear
+MaybeHandle<Object> CalendarEraYear(Isolate* isolate,
+                                    Handle<JSReceiver> calendar,
+                                    Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, eraYear , « dateLike »).
+  INVOKE_CALENDAR(result, eraYear, Object)
+  // 3. If result is not undefined, set result to ? ToIntegerOrInfinity(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result, ToIntegerThrowOnInfinity(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+// #sec-temporal-calendarera
+MaybeHandle<Object> CalendarEra(Isolate* isolate, Handle<JSReceiver> calendar,
+                                Handle<JSReceiver> date_like) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. Let result be ? Invoke(calendar, era , « dateLike »).
+  INVOKE_CALENDAR(result, era, Object)
+  // 3. If result is not undefined, set result to ? ToString(result).
+  if (!result->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                               Object::ToString(isolate, result), Object);
+  }
+  // 4. Return result.
+  return result;
+}
+
+#endif  //  V8_INTL_SUPPORT
+
+#define CALENDAR_ABSTRACT_OPERATION(R, Name, property)                         \
+  MaybeHandle<R> Calendar##Name(Isolate* isolate, Handle<JSReceiver> calendar, \
+                                Handle<JSReceiver> date_like) {                \
+    INVOKE_CALENDAR(result, property, Object)                                  \
+    return result;                                                             \
+  }
+
+// #sec-temporal-calendardayofweek
+CALENDAR_ABSTRACT_OPERATION(Object, DayOfWeek, dayOfWeek)
+// #sec-temporal-calendardayofyear
+CALENDAR_ABSTRACT_OPERATION(Object, DayOfYear, dayOfYear)
+// #sec-temporal-calendarweekofyear
+CALENDAR_ABSTRACT_OPERATION(Object, WeekOfYear, weekOfYear)
+// #sec-temporal-calendardaysinweek
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInWeek, daysInWeek)
+// #sec-temporal-calendardaysinmonth
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInMonth, daysInMonth)
+// #sec-temporal-calendardaysinyear
+CALENDAR_ABSTRACT_OPERATION(Object, DaysInYear, daysInYear)
+// #sec-temporal-calendarmonthsinyear
+CALENDAR_ABSTRACT_OPERATION(Object, MonthsInYear, monthsInYear)
+// #sec-temporal-calendarinleapyear
+CALENDAR_ABSTRACT_OPERATION(Object, InLeapYear, inLeapYear)
+
+MaybeHandle<FixedArray> CalendarFields(Isolate* isolate,
+                                       Handle<JSReceiver> calendar,
+                                       Handle<FixedArray> fixed_array) {
+  // 1. Let fields be ? GetMethod(calendar, "fields").
+  Handle<Object> fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      Object::GetProperty(isolate, calendar,
+                          isolate->factory()->fields_string()),
+      FixedArray);
+  // 2. Let fieldsArray be ! CreateArrayFromList(fieldNames).
+  // 3. If fields is not undefined, then
+  if (!fields->IsUndefined()) {
+    Handle<JSArray> field_names =
+        isolate->factory()->NewJSArrayWithElements(fixed_array);
+    // a. Set fieldsArray to ? Call(fields, calendar, « fieldsArray »).
+    Handle<Object> argv[] = {field_names};
+    Handle<Object> result;
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, result, Execution::Call(isolate, fields, calendar, 1, argv),
+        FixedArray);
+    // See https://github.com/tc39/proposal-temporal/pull/1669
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, fixed_array,
+        Object::CreateListFromArrayLike(isolate, result,
+                                        ElementTypes::kStringAndSymbol),
+        FixedArray);
+  }
+  // See https://github.com/tc39/proposal-temporal/pull/1669
+  // 4. Return ? IterableToListOfType(fieldsArray, « String »).
+  return fixed_array;
+}
+
+MaybeHandle<JSReceiver> CalendarMergeFields(
+    Isolate* isolate, Handle<JSReceiver> calendar, Handle<JSReceiver> fields,
+    Handle<JSReceiver> additional_fields) {
+  // 1. Let mergeFields be ? GetMethod(calendar, "mergeFields").
+  Handle<Object> merge_fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, merge_fields,
+      Object::GetProperty(isolate, calendar,
+                          isolate->factory()->mergeFields_string()),
+      JSReceiver);
+  // 2. If mergeFields is undefined, then
+  if (merge_fields->IsUndefined()) {
+    // a. Return ? DefaultMergeFields(fields, additionalFields).
+    return DefaultMergeFields(isolate, fields, additional_fields);
+  }
+  // 3. Return ? Call(mergeFields, calendar, « fields, additionalFields »).
+  Handle<Object> argv[] = {fields, additional_fields};
+  Handle<Object> result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, result,
+      Execution::Call(isolate, merge_fields, calendar, 2, argv), JSReceiver);
+  // See https://github.com/tc39/proposal-temporal/pull/1669
+  return Object::ToObject(isolate, result);
+}
+
+MaybeHandle<JSTemporalPlainDate> CalendarDateAdd(
+    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> date,
+    Handle<Object> duration, Handle<Object> options, Handle<Object> date_add) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. If dateAdd is not present, set dateAdd to ? GetMethod(calendar,
+  // "dateAdd").
+  if (date_add->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, date_add,
+        Object::GetProperty(isolate, calendar,
+                            isolate->factory()->dateAdd_string()),
+        JSTemporalPlainDate);
+  }
+  // 3. Let addedDate be ? Call(dateAdd, calendar, « date, duration, options »).
+  Handle<Object> argv[] = {date, duration, options};
+  Handle<Object> added_date;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, added_date,
+      Execution::Call(isolate, date_add, calendar, 3, argv),
+      JSTemporalPlainDate);
+  // 4. Perform ? RequireInternalSlot(addedDate, [[InitializedTemporalDate]]).
+  if (!added_date->IsJSTemporalPlainDate()) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidArgument),
+                    JSTemporalPlainDate);
+  }
+  // 5. Return addedDate.
+  return Handle<JSTemporalPlainDate>::cast(added_date);
+}
+
+MaybeHandle<JSTemporalDuration> CalendarDateUntil(
+    Isolate* isolate, Handle<JSReceiver> calendar, Handle<Object> one,
+    Handle<Object> two, Handle<Object> options, Handle<Object> date_until) {
+  // 1. Assert: Type(calendar) is Object.
+  // 2. If dateUntil is not present, set dateUntil to ? GetMethod(calendar,
+  // "dateUntil").
+  if (date_until->IsUndefined()) {
+    ASSIGN_RETURN_ON_EXCEPTION(
+        isolate, date_until,
+        Object::GetProperty(isolate, calendar,
+                            isolate->factory()->dateUntil_string()),
+        JSTemporalDuration);
+  }
+  // 3. Let duration be ? Call(dateUntil, calendar, « one, two, options »).
+  Handle<Object> argv[] = {one, two, options};
+  Handle<Object> duration;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, duration,
+      Execution::Call(isolate, date_until, calendar, 3, argv),
+      JSTemporalDuration);
+  // 4. Perform ? RequireInternalSlot(duration,
+  // [[InitializedTemporalDuration]]).
+  if (!duration->IsJSTemporalDuration()) {
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidArgument),
+                    JSTemporalDuration);
+  }
+  // 5. Return duration.
+  return Handle<JSTemporalDuration>::cast(duration);
+}
+
+// 1. Assert: Type(calendar) is Object.
+// 2. Assert: Type(fields) is Object.
+// a. Assert: Type(options) is Object.
+// 3. Let date be ? Invoke(calendar, "dateFromFields", « fields, options »).
+// 4. Perform ? RequireInternalSlot(date, [[InitializedTemporalDate]]).
+// 5. Return date.
+#define IMPL_FROM_FIELDS_ABSTRACT_OPERATION(Name, name)                     \
+  MaybeHandle<JSTemporalPlain##Name> Calendar##Name##FromFields(            \
+      Isolate* isolate, Handle<JSReceiver> calendar,                        \
+      Handle<JSReceiver> fields, Handle<Object> options) {                  \
+    Handle<Object> function;                                                \
+    ASSIGN_RETURN_ON_EXCEPTION(                                             \
+        isolate, function,                                                  \
+        Object::GetProperty(isolate, calendar,                              \
+                            isolate->factory()->name##FromFields_string()), \
+        JSTemporalPlain##Name);                                             \
+    if (!function->IsCallable()) {                                          \
+      THROW_NEW_ERROR(                                                      \
+          isolate,                                                          \
+          NewTypeError(MessageTemplate::kCalledNonCallable,                 \
+                       isolate->factory()->name##FromFields_string()),      \
+          JSTemporalPlain##Name);                                           \
+    }                                                                       \
+    Handle<Object> argv[] = {fields, options};                              \
+    Handle<Object> result;                                                  \
+    ASSIGN_RETURN_ON_EXCEPTION(                                             \
+        isolate, result,                                                    \
+        Execution::Call(isolate, function, calendar, 2, argv),              \
+        JSTemporalPlain##Name);                                             \
+    if (!result->IsJSTemporalPlain##Name()) {                               \
+      THROW_NEW_ERROR(isolate,                                              \
+                      NewTypeError(MessageTemplate::kInvalidArgument),      \
+                      JSTemporalPlain##Name);                               \
+    }                                                                       \
+    return Handle<JSTemporalPlain##Name>::cast(result);                     \
+  }
+
+IMPL_FROM_FIELDS_ABSTRACT_OPERATION(Date, date)
+IMPL_FROM_FIELDS_ABSTRACT_OPERATION(YearMonth, yearMonth)
+IMPL_FROM_FIELDS_ABSTRACT_OPERATION(MonthDay, monthDay)
+#undef IMPL_FROM_FIELDS_ABSTRACT_OPERATION
+
+MaybeHandle<Oddball> CalendarEquals(Isolate* isolate, Handle<JSReceiver> one,
+                                    Handle<JSReceiver> two) {
+  // 1. If one and two are the same Object value, return true.
+  Maybe<bool> maybe_equals = Object::Equals(isolate, one, two);
+  MAYBE_RETURN(maybe_equals, Handle<Oddball>());
+  if (maybe_equals.FromJust()) {
+    return isolate->factory()->true_value();
+  }
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), Oddball);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), Oddball);
+  // 4. If calendarOne is calendarTwo, return true.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return isolate->factory()->true_value();
+  }
+  // 5. Return false.
+  return isolate->factory()->false_value();
+}
+
+// #sec-temporal-consolidatecalendars
+MaybeHandle<JSReceiver> ConsolidateCalendars(Isolate* isolate,
+                                             Handle<JSReceiver> one,
+                                             Handle<JSReceiver> two) {
+  Factory* factory = isolate->factory();
+  // 1. If one and two are the same Object value, return two.
+  Maybe<bool> maybe_equals = Object::Equals(isolate, one, two);
+  MAYBE_RETURN(maybe_equals, Handle<JSReceiver>());
+  if (maybe_equals.FromJust()) {
+    return two;
+  }
+  // 2. Let calendarOne be ? ToString(one).
+  Handle<String> calendar_one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_one,
+                             Object::ToString(isolate, one), JSReceiver);
+  // 3. Let calendarTwo be ? ToString(two).
+  Handle<String> calendar_two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar_two,
+                             Object::ToString(isolate, two), JSReceiver);
+  // 4. If calendarOne is calendarTwo, return two.
+  if (String::Equals(isolate, calendar_one, calendar_two)) {
+    return two;
+  }
+  // 5. If calendarOne is "iso8601", return two.
+  if (String::Equals(isolate, calendar_one, factory->iso8601_string())) {
+    return two;
+  }
+  // 6. If calendarTwo is "iso8601", return one.
+  if (String::Equals(isolate, calendar_two, factory->iso8601_string())) {
+    return one;
+  }
+  // 7. Throw a RangeError exception.
+  THROW_NEW_ERROR(isolate, NewRangeError(MessageTemplate::kInvalidTimeValue),
+                  JSReceiver);
+}
+
+}  // namespace calendar_op
+}  // namespace temporal
+}  // namespace internal
+}  // namespace v8

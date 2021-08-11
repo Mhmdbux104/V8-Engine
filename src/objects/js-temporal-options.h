@@ -1,0 +1,104 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_OBJECTS_JS_TEMPORAL_OPTIONS_H_
+#define V8_OBJECTS_JS_TEMPORAL_OPTIONS_H_
+
+#include "src/date/date.h"
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-objects.h"
+#include "src/objects/objects.h"
+
+namespace v8 {
+namespace internal {
+namespace temporal {
+namespace options {
+// TODO(ftang) Merged with Intl::GetOptionsObject
+// #sec-getoptionsobject
+V8_WARN_UNUSED_RESULT MaybeHandle<JSReceiver> GetOptionsObject(
+    Isolate* isolate, Handle<Object> options, const char* service);
+
+enum class Unit {
+  kNotPresent,
+  kAuto,
+  kYear,
+  kMonth,
+  kWeek,
+  kDay,
+  kHour,
+  kMinute,
+  kSecond,
+  kMillisecond,
+  kMicrosecond,
+  kNanosecond
+};
+
+// #sec-temporal-tolargesttemporalunit
+Maybe<Unit> ToLargestTemporalUnit(Isolate* isolate,
+                                  Handle<JSReceiver> normalized_options,
+                                  std::set<Unit> disallowed_units,
+                                  Unit fallback, Unit auto_value,
+                                  const char* service);
+// #sec-temporal-tolargesttemporalunit
+Maybe<Unit> ToSmallestTemporalUnit(Isolate* isolate,
+                                   Handle<JSReceiver> normalized_options,
+                                   std::set<Unit> disallowed_units,
+                                   Unit fallback, const char* service);
+// #sec-temporal-tolargesttemporalunit
+Maybe<Unit> ToTemporalDurationTotalUnit(Isolate* isolate,
+                                        Handle<JSReceiver> normalized_options,
+                                        const char* service);
+
+enum class Precision { k0, k1, k2, k3, k4, k5, k6, k7, k8, k9, kAuto, kMinute };
+
+// #sec-temporal-toshowcalendaroption
+enum class ShowCalendar { kAuto, kAlways, kNever };
+Maybe<ShowCalendar> ToShowCalendarOption(Isolate* isolate,
+                                         Handle<JSReceiver> options,
+                                         const char* method);
+
+// #sec-temporal-toshowtimezonenameoption
+enum class ShowTimeZone { kAuto, kNever };
+Maybe<ShowTimeZone> ToShowTimeZoneNameOption(Isolate* isolate,
+                                             Handle<JSReceiver> options,
+                                             const char* method);
+
+// #sec-temporal-totemporaloverflow
+enum class ShowOverflow { kConstrain, kReject };
+Maybe<ShowOverflow> ToTemporalOverflow(Isolate* isolate,
+                                       Handle<JSReceiver> options,
+                                       const char* method);
+
+// #sec-temporal-totemporaldisambiguation
+enum class Disambiguation { kCompatible, kEarlier, kLater, kReject };
+Maybe<Disambiguation> ToTemporalDisambiguation(Isolate* isolate,
+                                               Handle<JSReceiver> options,
+                                               const char* method);
+
+// sec-temporal-totemporalroundingmode
+enum class RoundingMode { kCeil, kFloor, kTrunc, kHalfExpand };
+Maybe<RoundingMode> ToTemporalRoundingMode(Isolate* isolate,
+                                           Handle<JSReceiver> options,
+                                           const char* method,
+                                           RoundingMode fallback);
+
+// #sec-temporal-toshowoffsetoption
+enum class ShowOffset { kAuto, kNever };
+Maybe<ShowOffset> ToShowOffsetOption(Isolate* isolate,
+                                     Handle<JSReceiver> options,
+                                     const char* method);
+
+// #sec-temporal-totemporaloffset
+enum class Offset { kPrefer, kUse, kIgnore, kReject };
+Maybe<Offset> ToTemporalOffset(Isolate* isolate, Handle<JSReceiver> options,
+                               const char* method, Offset fallback);
+
+enum class Increment { k1, k10, k100 };
+
+}  // namespace options
+}  // namespace temporal
+}  // namespace internal
+}  // namespace v8
+#endif  // V8_OBJECTS_JS_TEMPORAL_OPTIONS_H_
