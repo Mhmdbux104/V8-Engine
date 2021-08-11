@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb3f850c_f66bd123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:18:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "27414b3a02ca0cc3bdebe29b7b31b438d6557aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2d2255_8a8ede37",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:18:40Z",
+      "side": 1,
+      "message": "hyper-nit: I now realize that it can be disabled again, when we reinitialize the MemoryChunk. Maybe \"should\" is more accurate than \"can\" here.\n\nI like your idea to use placement new instead of Initialize for the ProgressBar as it will make it impossible to disable without calling a ctor again. We can also do that in a followup.",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "27414b3a02ca0cc3bdebe29b7b31b438d6557aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

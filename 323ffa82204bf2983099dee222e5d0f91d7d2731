@@ -204,6 +204,30 @@
       },
       "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba6dafe_d37eff60",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:18:40Z",
+      "side": 1,
+      "message": "nit: I would initialize here as well just so it\u0027s never in an enabled state while it shouldn\u0027t be.",
+      "parentUuid": "07629e69_1d7d80b3",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
