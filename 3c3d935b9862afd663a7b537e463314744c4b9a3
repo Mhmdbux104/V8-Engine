@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9862878_e2385115",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-11T07:01:03Z",
+      "side": 1,
+      "message": "You might as well test that the BranchCondition that conditions_copy maps condition.condition to is \u003d\u003d to {condition}.",
+      "revId": "3c3d935b9862afd663a7b537e463314744c4b9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e393bda2_9ff7ddba",
+        "filename": "src/compiler/branch-elimination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-11T07:01:03Z",
+      "side": 1,
+      "message": "Nit: return a \u003d\u003d b;",
+      "revId": "3c3d935b9862afd663a7b537e463314744c4b9a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
