@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6a8baf_3f0cd754",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-11T17:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dd9e160_1f09d0ff",
+      "range": {
+        "startLine": 1095,
+        "startChar": 27,
+        "endLine": 1095,
+        "endChar": 54
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9eae0b92_1faa5066",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca285a3c_071a29d0",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-11T17:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eae0b92_1faa5066",
+      "range": {
+        "startLine": 1112,
+        "startChar": 5,
+        "endLine": 1112,
+        "endChar": 47
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fcfeecb_ea8d4cef",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-08-11T07:00:12Z",
       "side": 1,
       "message": ".extension might not exist anymore. We probably want to have a conditional here:\nif (internal_slots \u003d\u003d 3) {\n      w-\u003eWriteULEB128(current_abbreviation++);\n      w-\u003eWriteString(\".extension\");\n}",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1121,
+        "endChar": 35
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e97fc8c_a4c7ca81",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-11T17:06:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fcfeecb_ea8d4cef",
       "range": {
         "startLine": 1120,
         "startChar": 0,
