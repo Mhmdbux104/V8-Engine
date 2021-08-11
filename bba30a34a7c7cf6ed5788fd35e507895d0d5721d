@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef43f2a9_dea7716f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T08:08:07Z",
+      "side": 1,
+      "message": "Leszek, could you PTAL at this small fix? The offsetof check was not only redundant, but it broke GCC.",
+      "revId": "bba30a34a7c7cf6ed5788fd35e507895d0d5721d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
