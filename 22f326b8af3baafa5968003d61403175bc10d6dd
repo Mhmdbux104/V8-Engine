@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56aafe49_2c31edc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T08:29:42Z",
+      "side": 1,
+      "message": "Sorry for the broken build, fixing it right now.",
+      "revId": "22f326b8af3baafa5968003d61403175bc10d6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f941314f_60adee44",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-08-10T17:36:14Z",
       "side": 1,
       "message": "Hi Maya,\n\nGCC is throwing this compilation error including on x64:\n```\nerror: offsetof within non-standard-layout type \u0027v8::FastApiTypedArray\u003clong int\u003e\u0027 is undefined\n```",
+      "revId": "22f326b8af3baafa5968003d61403175bc10d6dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cd770f8_88164199",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T08:29:42Z",
+      "side": 1,
+      "message": "Fix is underway: https://chromium-review.googlesource.com/c/v8/v8/+/3086475",
+      "parentUuid": "f941314f_60adee44",
       "revId": "22f326b8af3baafa5968003d61403175bc10d6dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
