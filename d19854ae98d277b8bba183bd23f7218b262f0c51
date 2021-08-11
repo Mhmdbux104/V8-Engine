@@ -18,6 +18,64 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b3e3e2_8985e9c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "Thanks, looks good with some comments.\nNo, we don\u0027t need to check liftoff_as_reference for tables. Reftypes in general should be supported in the interpreter, so if we find that something is missing it would be better to fix the interpreter rather than rely on Liftoff.",
+      "parentUuid": "1a7e33f2_74704730",
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b688dc4_833d3687",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "Let\u0027s also add a TODO here to handle multiple structs.",
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d62d85b_1c90a270",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1841,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "Where does \"32\" comes from? If it\u0027s an arbitrary limit we should give it a name like:\n  constexpr int kMaxTableSize \u003d 32;\n\nnext to the other constants and use it here for readability. Then to be coherent I guess we need to change the second line to:\n  uint32_t max_size \u003d range.get\u003cuint8_t\u003e() % (kMaxTableSize - min_size) + min_size;\n\nSo that we don\u0027t go over the limit by adding min_size.",
+      "range": {
+        "startLine": 1839,
+        "startChar": 0,
+        "endLine": 1841,
+        "endChar": 0
+      },
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "817e4a26_ec5de6d8",
@@ -31,6 +89,30 @@
       "writtenOn": "2021-08-11T09:02:52Z",
       "side": 1,
       "message": "I am not sure how many tables I should generate and it is said that only externref and function references could be used in table. Let me know if anything should be changed (maybe min and max sizes?).",
+      "range": {
+        "startLine": 1841,
+        "startChar": 6,
+        "endLine": 1845,
+        "endChar": 30
+      },
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66384bd_4639b850",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "We can do the same thing we do for functions, globals, exceptions, etc. Add a kMaxTables next to the other constants with a small value like 4, and pick a byte % kMaxTables as the number of tables.\nSince tables can also contain externref we should also get a byte % 2 and use it to choose the table type.",
+      "parentUuid": "817e4a26_ec5de6d8",
       "range": {
         "startLine": 1841,
         "startChar": 6,

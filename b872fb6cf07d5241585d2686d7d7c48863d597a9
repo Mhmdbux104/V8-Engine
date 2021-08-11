@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "273a5d41_42133a4a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "I\u0027m OK with this change, but let\u0027s add this:\n  // TODO(v8:11954): Loop through the structs when we generate more than one.",
+      "parentUuid": "bce7ebec_a3c2b399",
+      "range": {
+        "startLine": 802,
+        "startChar": 6,
+        "endLine": 802,
+        "endChar": 39
+      },
+      "revId": "b872fb6cf07d5241585d2686d7d7c48863d597a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82fb596b_e0d4c286",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-11T09:02:52Z",
       "side": 1,
       "message": "For struct.set mutability is needed, I think.",
+      "range": {
+        "startLine": 1766,
+        "startChar": 40,
+        "endLine": 1766,
+        "endChar": 44
+      },
+      "revId": "b872fb6cf07d5241585d2686d7d7c48863d597a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55f9a02d_939fea57",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1766,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-11T11:19:03Z",
+      "side": 1,
+      "message": "Ack. Eventually we should emit both mutable and immutable ones to cover more code paths though, so we will have to filter out the immutable ones in struct_set.",
+      "parentUuid": "82fb596b_e0d4c286",
       "range": {
         "startLine": 1766,
         "startChar": 40,
