@@ -7,7 +7,7 @@
 let cal = new Temporal.Calendar("iso8601")
 
 let nonObjMsg =
-  "Temporal.Calendar.prototype.yearMonthFromFields called on non-object");
+  "Temporal.Calendar.prototype.yearMonthFromFields called on non-object";
 // Check throw for first arg
 assertThrows(() => cal.yearMonthFromFields(),
     TypeError, nonObjMsg);
