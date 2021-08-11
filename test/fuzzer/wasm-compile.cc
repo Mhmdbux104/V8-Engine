@@ -793,15 +793,14 @@ class WasmGenerator {
     }
     ref_null(type, data);
   }
-
   template <ValueKind wanted_kind>
-  void struct_get(DataRange* data) {
+  void struct_op(DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
-    int num_types = builder->NumTypes();
     ZoneVector<uint32_t> field_index(builder->zone());
     ZoneVector<uint32_t> struct_index(builder->zone());
-    for (int i = 0; i < num_types; i++) {
-      if (builder->IsStructType(i)) {
+    if (liftoff_as_reference_) {
+      for (uint32_t i = 0; i < num_structs_; i++) {
+        DCHECK(builder->IsStructType(i));
         int field_count = builder->GetStructType(i)->field_count();
         for (int index = 0; index < field_count; index++) {
           if (builder->GetStructType(i)->field(index).kind() == wanted_kind) {
@@ -812,15 +811,30 @@ class WasmGenerator {
       }
     }
     if (field_index.empty()) {
-      Generate<wanted_kind>(data);
+      if (wanted_kind != kVoid) Generate<wanted_kind>(data);
       return;
     }
     int index = data->get<uint8_t>() % static_cast<int>(field_index.size());
     GenerateOptRef(HeapType(struct_index[index]), data);
-    builder_->EmitWithPrefix(kExprStructGet);
-    builder_->EmitU32V(struct_index[index]);
-    builder_->EmitU32V(field_index[index]);
+    if (wanted_kind == kVoid) {
+      Generate(builder->GetStructType(struct_index[index])
+                   ->field(field_index[index]),
+               data);
+      builder_->EmitWithPrefix(kExprStructSet);
+      builder_->EmitU32V(struct_index[index]);
+      builder_->EmitU32V(field_index[index]);
+    } else {
+      builder_->EmitWithPrefix(kExprStructGet);
+      builder_->EmitU32V(struct_index[index]);
+      builder_->EmitU32V(field_index[index]);
+    }
   }
+  template <ValueKind wanted_kind>
+  void struct_get(DataRange* data) {
+    struct_op<wanted_kind>(data);
+  }
+  void struct_set(DataRange* data) { struct_op<kVoid>(data); }
+
   using GenerateFn = void (WasmGenerator::*const)(DataRange*);
   using GenerateFnWithHeap = void (WasmGenerator::*const)(HeapType, DataRange*);
 
@@ -860,12 +874,15 @@ class WasmGenerator {
  public:
   WasmGenerator(WasmFunctionBuilder* fn, const std::vector<uint32_t>& functions,
                 const std::vector<ValueType>& globals,
-                const std::vector<uint8_t>& mutable_globals, DataRange* data,
+                const std::vector<uint8_t>& mutable_globals,
+                uint32_t num_structs, uint32_t num_arrays, DataRange* data,
                 bool liftoff_as_reference)
       : builder_(fn),
         functions_(functions),
         globals_(globals),
         mutable_globals_(mutable_globals),
+        num_structs_(num_structs),
+        num_arrays_(num_arrays),
         liftoff_as_reference_(liftoff_as_reference) {
     FunctionSig* sig = fn->signature();
     blocks_.emplace_back();
@@ -915,6 +932,8 @@ class WasmGenerator {
   std::vector<int> try_blocks_;
   std::vector<int> catch_blocks_;
   bool has_simd_;
+  uint32_t num_structs_;
+  uint32_t num_arrays_;
   bool liftoff_as_reference_;
   static constexpr uint32_t kMaxRecursionDepth = 64;
 
@@ -980,7 +999,9 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::set_local,
       &WasmGenerator::set_global,
       &WasmGenerator::throw_or_rethrow,
-      &WasmGenerator::try_block<kVoid>};
+      &WasmGenerator::try_block<kVoid>,
+
+      &WasmGenerator::struct_set};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1741,13 +1762,16 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
 
     // Add struct and array types first so that we get a chance to generate
     // these types in function signatures
+    uint32_t num_structs = 0, num_arrays = 0;
     if (liftoff_as_reference) {
+      num_structs = 1;
+      num_arrays = 4;
       uint32_t count = 4;
       StructType::Builder struct_builder(zone, count);
-      struct_builder.AddField(kWasmI32, false);
-      struct_builder.AddField(kWasmI64, false);
-      struct_builder.AddField(kWasmF32, false);
-      struct_builder.AddField(kWasmF64, false);
+      struct_builder.AddField(kWasmI32, true);
+      struct_builder.AddField(kWasmI64, true);
+      struct_builder.AddField(kWasmF32, true);
+      struct_builder.AddField(kWasmF64, true);
       StructType* struct_fuz = struct_builder.Build();
       builder.AddStructType(struct_fuz);
       ArrayType* array_fuzI32 = zone->New<ArrayType>(kWasmI32, true);
@@ -1759,7 +1783,6 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       builder.AddArrayType(array_fuzF32);
       builder.AddArrayType(array_fuzF64);
     }
-
     function_signatures.push_back(builder.AddSignature(sigs.i_iii()));
 
     static_assert(kMaxFunctions >= 1, "need min. 1 function");
@@ -1803,7 +1826,8 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       WasmFunctionBuilder* f = builder.AddFunction(sig);
 
       WasmGenerator gen(f, function_signatures, globals, mutable_globals,
-                        &function_range, liftoff_as_reference);
+                        num_structs, num_arrays, &function_range,
+                        liftoff_as_reference);
       base::Vector<const ValueType> return_types(sig->returns().begin(),
                                                  sig->return_count());
       gen.Generate(return_types, &function_range);
