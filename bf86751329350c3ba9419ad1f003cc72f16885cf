@@ -33,6 +33,24 @@
       "message": "What about the is_turboprop condition?",
       "revId": "bf86751329350c3ba9419ad1f003cc72f16885cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81f4786_57e9983c",
+        "filename": "src/compiler/bytecode-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T09:18:22Z",
+      "side": 1,
+      "message": "Done (used CodeKindCanTierUp to be consistent with the use site).",
+      "parentUuid": "7334fe32_924900fb",
+      "revId": "bf86751329350c3ba9419ad1f003cc72f16885cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
