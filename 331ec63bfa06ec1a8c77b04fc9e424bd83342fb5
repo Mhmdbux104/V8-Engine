@@ -33,6 +33,23 @@
       "message": "Ping, Marja and Igor, can you take a look again? Thanks!",
       "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29479d0_9d3f8e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-11T16:02:12Z",
+      "side": 1,
+      "message": "Adding Shu to reviewers since folks are OOO.\n\nBy the way, we\u0027ve found that currently https://chromium-review.googlesource.com/c/v8/v8/+/2795831 regressed in the single private field case in benchmarks with optimization enabled (both in the updated benchmarks and the original benchmarks included in that patch). Numbers can be found here https://gist.github.com/joyeecheung/d189a74606970bdab59fe24ca14c8a7d (the first file includes numbers from the updated benchmarks and the second file from the original benchmarks. The secondary build is from the main branch on the day the benchmark results were generated).",
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
