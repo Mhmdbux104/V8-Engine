@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75c9d5c_db4dcfda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-11T10:19:50Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nIf the execution time of that test is problematic, I\u0027d also be fine with dropping the test, and adding a comment like:\n\n  // Implemented as iteration instead of recursion to avoid stack overflow for\n  // very long input strings.\n\nto the source, which should also prevent accidental regressions (which is the primary purpose of checking in a test).",
+      "revId": "b9c9f29006e949fe67993a00510e1f97423ef7ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
