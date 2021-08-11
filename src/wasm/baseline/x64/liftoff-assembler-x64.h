@@ -4408,20 +4408,21 @@ void LiftoffAssembler::emit_set_if_nan(Register dst, DoubleRegister src,
   bind(&ret);
 }
 
-void LiftoffAssembler::emit_s128_set_if_nan(Register dst, DoubleRegister src,
-                                            Register tmp_gp,
-                                            DoubleRegister tmp_fp,
+void LiftoffAssembler::emit_s128_set_if_nan(LiftoffRegister dst,
+                                            LiftoffRegister src,
+                                            LiftoffRegister tmp_gp,
+                                            LiftoffRegister tmp_fp,
                                             ValueKind lane_kind) {
   if (lane_kind == kF32) {
-    movaps(tmp_fp, src);
-    cmpunordps(tmp_fp, tmp_fp);
+    movaps(tmp_fp.fp(), src.fp());
+    cmpunordps(tmp_fp.fp(), tmp_fp.fp());
   } else {
     DCHECK_EQ(lane_kind, kF64);
-    movapd(tmp_fp, src);
-    cmpunordpd(tmp_fp, tmp_fp);
+    movapd(tmp_fp.fp(), src.fp());
+    cmpunordpd(tmp_fp.fp(), tmp_fp.fp());
   }
-  pmovmskb(tmp_gp, tmp_fp);
-  orl(Operand(dst, 0), tmp_gp);
+  pmovmskb(tmp_gp.gp(), tmp_fp.fp());
+  orl(Operand(dst.gp(), 0), tmp_gp.gp());
 }
 
 void LiftoffStackSlots::Construct(int param_slots) {
