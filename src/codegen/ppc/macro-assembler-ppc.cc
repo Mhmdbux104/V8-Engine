@@ -2663,6 +2663,12 @@ void TurboAssembler::MovDoubleToInt64(
 }
 
 void TurboAssembler::MovIntToFloat(DoubleRegister dst, Register src) {
+  if (CpuFeatures::IsSupported(PPC_8_PLUS)) {
+    ShiftLeftU64(ip, src, Operand(32));
+    mtfprd(dst, ip);
+    xscvspdpn(dst, dst);
+    return;
+  }
   subi(sp, sp, Operand(kFloatSize));
   stw(src, MemOperand(sp, 0));
   nop(GROUP_ENDING_NOP);  // LHS/RAW optimization
@@ -2671,6 +2677,11 @@ void TurboAssembler::MovIntToFloat(DoubleRegister dst, Register src) {
 }
 
 void TurboAssembler::MovFloatToInt(Register dst, DoubleRegister src) {
+  if (CpuFeatures::IsSupported(PPC_8_PLUS)) {
+    xscvdpspn(kScratchDoubleReg, src);
+    mffprwz(dst, kScratchDoubleReg);
+    return;
+  }
   subi(sp, sp, Operand(kFloatSize));
   stfs(src, MemOperand(sp, 0));
   nop(GROUP_ENDING_NOP);  // LHS/RAW optimization
