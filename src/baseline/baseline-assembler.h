@@ -86,6 +86,8 @@ class BaselineAssembler {
                            Label::Distance distance = Label::kFar);
   inline void JumpIfByte(Condition cc, Register value, int32_t byte,
                          Label* target, Label::Distance distance = Label::kFar);
+  inline void JumpIfHeapNumberNotSmi(Register value, Label* target,
+                                     Label::Distance distance = Label::kFar);
 
   inline void LoadMap(Register output, Register value);
   inline void LoadRoot(Register output, RootIndex index);

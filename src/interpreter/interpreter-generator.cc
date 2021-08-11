@@ -2188,16 +2188,8 @@ IGNITION_HANDLER(SwitchOnSmiNoFeedback, InterpreterAssembler) {
   TNode<IntPtrT> case_value_base = BytecodeOperandImmIntPtr(2);
 
   Label fall_through(this);
-
-  // TODO(leszeks): Use this as an alternative to adding extra bytecodes ahead
-  // of a jump-table optimized switch statement, using this code, in lieu of the
-  // current case_value line.
-  // TNode<IntPtrT> acc_intptr = TryTaggedToInt32AsIntPtr(acc, &fall_through);
-  // TNode<IntPtrT> case_value = IntPtrSub(acc_intptr, case_value_base);
-
-  CSA_ASSERT(this, TaggedIsSmi(acc));
-
-  TNode<IntPtrT> case_value = IntPtrSub(SmiUntag(CAST(acc)), case_value_base);
+  TNode<IntPtrT> acc_intptr = TryTaggedToInt32AsIntPtr(acc, &fall_through);
+  TNode<IntPtrT> case_value = IntPtrSub(acc_intptr, case_value_base);
 
   GotoIf(IntPtrLessThan(case_value, IntPtrConstant(0)), &fall_through);
   GotoIf(IntPtrGreaterThanOrEqual(case_value, table_length), &fall_through);

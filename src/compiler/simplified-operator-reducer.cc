@@ -140,6 +140,10 @@ Reduction SimplifiedOperatorReducer::Reduce(Node* node) {
       }
       break;
     }
+    case IrOpcode::kTryTaggedToInt32: {
+      // TODO(mshah) any kinds of simplifications I can do, do them here!.
+      break;
+    }
     case IrOpcode::kCheckedFloat64ToInt32: {
       Float64Matcher m(node->InputAt(0));
       if (m.HasResolvedValue() && IsInt32Double(m.ResolvedValue())) {

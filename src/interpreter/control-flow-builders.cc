@@ -118,8 +118,11 @@ void SwitchBuilder::JumpToCaseIfTrue(BytecodeArrayBuilder::ToBooleanMode mode,
 // Precondition: tag is in the accumulator
 void SwitchBuilder::EmitJumpTableIfExists(
     int min_case, int max_case, std::map<int, CaseClause*>& covered_cases) {
+  if (jump_table_ == nullptr) {
+    return;
+  }
+
   builder()->SwitchOnSmiNoFeedback(jump_table_);
-  fall_through_.Bind(builder());
   for (int j = min_case; j <= max_case; ++j) {
     if (covered_cases.find(j) == covered_cases.end()) {
       this->BindCaseTargetForJumpTable(j, nullptr);
@@ -133,11 +136,6 @@ void SwitchBuilder::BindDefault(CaseClause* clause) {
 }
 
 void SwitchBuilder::JumpToDefault() { this->EmitJump(&default_); }
-
-void SwitchBuilder::JumpToFallThroughIfFalse() {
-  this->EmitJumpIfFalse(BytecodeArrayBuilder::ToBooleanMode::kAlreadyBoolean,
-                        &fall_through_);
-}
 
 TryCatchBuilder::~TryCatchBuilder() {
   if (block_coverage_builder_ != nullptr) {

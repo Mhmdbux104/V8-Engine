@@ -113,6 +113,10 @@ void BaselineAssembler::JumpIfNotSmi(Register value, Label* target,
                                      Label::Distance) {
   __ JumpIfNotSmi(value, target);
 }
+void BaselineAssembler::JumpIfHeapNumberNotSmi(Register value, Label* target,
+                                               Label::Distance) {
+  __ JumpIfHeapNumberNotSmi(value, target);
+}
 
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
   //  __ CallBuiltin(static_cast<int>(builtin));

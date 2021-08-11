@@ -993,6 +993,13 @@ struct SimplifiedOperatorGlobalCache final {
   FindOrderedHashMapEntryForInt32KeyOperator
       kFindOrderedHashMapEntryForInt32Key;
 
+  struct TryTaggedToInt32Operator final : public Operator {
+    TryTaggedToInt32Operator()
+        : Operator(IrOpcode::kTryTaggedToInt32, Operator::kNoProperties,
+                   "TryTaggedToInt32", 1, 0, 0, 2, 0, 0) {}
+  };
+  TryTaggedToInt32Operator kTryTaggedToInt32Operator;
+
   template <CheckForMinusZeroMode kMode>
   struct ChangeFloat64ToTaggedOperator final
       : public Operator1<CheckForMinusZeroMode> {
@@ -1242,6 +1249,7 @@ CHECKED_OP_LIST(GET_FROM_CACHE)
 GET_FROM_CACHE(FindOrderedHashMapEntry)
 GET_FROM_CACHE(FindOrderedHashMapEntryForInt32Key)
 GET_FROM_CACHE(LoadFieldByIndex)
+GET_FROM_CACHE(TryTaggedToInt32)
 #undef GET_FROM_CACHE
 
 #define GET_FROM_CACHE_WITH_FEEDBACK(Name, value_input_count,               \

@@ -1406,6 +1406,9 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       // CheckTypeIs(node, to));
       break;
     }
+    case IrOpcode::kTryTaggedToInt32: {
+      break;
+    }
     case IrOpcode::kTruncateBigIntToUint64:
       CheckValueInputIs(node, 0, Type::BigInt());
       CheckTypeIs(node, Type::BigInt());

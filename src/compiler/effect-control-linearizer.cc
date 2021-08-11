@@ -125,6 +125,7 @@ class EffectControlLinearizer {
   Node* LowerTruncateTaggedPointerToBit(Node* node);
   Node* LowerTruncateTaggedToFloat64(Node* node);
   Node* LowerTruncateTaggedToWord32(Node* node);
+  Node* LowerTryTaggedToInt32(Node* node);
   Node* LowerCheckedTruncateTaggedToWord32(Node* node, Node* frame_state);
   Node* LowerAllocate(Node* node);
   Node* LowerNumberToString(Node* node);
@@ -1075,6 +1076,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kCheckedTruncateTaggedToWord32:
       result = LowerCheckedTruncateTaggedToWord32(node, frame_state);
+      break;
+    case IrOpcode::kTryTaggedToInt32:
+      result = LowerTryTaggedToInt32(node);
       break;
     case IrOpcode::kNumberToString:
       result = LowerNumberToString(node);
@@ -3059,6 +3063,35 @@ Node* EffectControlLinearizer::LowerCheckedTruncateTaggedToWord32(
       params.mode(), params.feedback(), value, frame_state);
   number = __ TruncateFloat64ToWord32(number);
   __ Goto(&done, number);
+
+  __ Bind(&done);
+  return done.PhiAt(0);
+}
+
+Node* EffectControlLinearizer::LowerTryTaggedToInt32(Node* node) {
+  Node* value = node->InputAt(0);
+
+  auto have_smi = __ MakeLabel();
+  auto not_conv_i32 = __ MakeLabel();
+  auto have_conv_i32 = __ MakeLabel();
+
+  __ GotoIf(ObjectIsSmi(value), &have_smi);
+  __ GotoIfNot(ObjectIsNumber(value), &not_conv_i32);
+
+  // Would the Typer.cc mean that these kinds of type converisons are
+  // unnecessary?
+  Node* orig_f64 = __ LoadField(AccessBuilder::ForHeapNumberValue(), value);
+  Node* conv_i32 = __ TruncateFloat64ToWord32(orig_f64);
+  Node* back_f64 = __ ChangeInt32ToFloat64(conv_i32);
+
+  __ GotoIfNot(Float64Equal(orig_f64, back_f64), &not_conv_i32);
+
+  __ Bind(&have_smi);
+  Node* smi_i32 = ChangeSmiToInt32(value);
+  __ Bind(&have_i32);
+  // common()->Merge(2, ...?)
+
+  __ Bind(&not_conv_i32);
 
   __ Bind(&done);
   return done.PhiAt(0);

@@ -262,6 +262,7 @@
   V(ChangeTaggedToBit)               \
   V(ChangeBitToTagged)               \
   V(ChangeUint64ToBigInt)            \
+  V(TryTaggedToInt32)                \
   V(TruncateBigIntToUint64)          \
   V(TruncateTaggedToWord32)          \
   V(TruncateTaggedToFloat64)         \

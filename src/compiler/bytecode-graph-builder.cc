@@ -3604,21 +3604,42 @@ void BytecodeGraphBuilder::BuildSwitchOnSmi(Node* condition) {
   interpreter::JumpTableTargetOffsets offsets =
       bytecode_iterator().GetJumpTableTargetOffsets();
 
-  NewSwitch(condition, offsets.size() + 1);
-  for (const auto& entry : offsets) {
-    SubEnvironment sub_environment(this);
-    NewIfValue(entry.case_value);
-    MergeIntoSuccessorEnvironment(entry.target_offset);
+  Node* opt_i32 = TryTaggedToInt32(condition);
+  Node* is_i32 = NewNode(common()->Projection(0), opt_i32);
+  NewBranch(is_i32, BranchHint::kTrue, IsSafetyCheck::kNoSafetyCheck);
+
+  // TODO(mshah): I am not sure about how to do this exactly, will
+  // experiment here after I get the TryTaggedToInt32 working.
+  Environment* after;
+  {
+    SubEnvironment sub(this);
+    NewIfTrue();
+
+    NewSwitch(NewNode(common()->Projection(1), opt_i32), offsets.size() + 1);
+    for (const auto& entry : offsets) {
+      SubEnvironment sub_environment(this);
+      NewIfValue(entry.case_value);
+      MergeIntoSuccessorEnvironment(entry.target_offset);
+    }
+    NewIfDefault();
+
+    after = environment();
   }
-  NewIfDefault();
+  {
+    SubEnvironment sub(this);
+    NewIfFalse();
+    environment()->BindAccumulator(jsgraph()->ZeroConstant());
+    after->Merge(environment(), bytecode_analysis().GetInLivenessFor(
+                                    bytecode_iterator().current_offset()));
+  }
+  set_environment(after);
 }
 
 void BytecodeGraphBuilder::VisitSwitchOnSmiNoFeedback() {
   PrepareEagerCheckpoint();
 
   Node* acc = environment()->LookupAccumulator();
-  Node* acc_smi = NewNode(simplified()->CheckSmi(FeedbackSource()), acc);
-  BuildSwitchOnSmi(acc_smi);
+  BuildSwitchOnSmi(acc);
 }
 
 void BytecodeGraphBuilder::VisitSetPendingMessage() {

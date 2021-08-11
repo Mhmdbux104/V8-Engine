@@ -116,6 +116,10 @@ void BaselineAssembler::JumpIfNotSmi(Register value, Label* target,
                                      Label::Distance distance) {
   __ JumpIfNotSmi(value, target, distance);
 }
+void BaselineAssembler::JumpIfHeapNumberNotSmi(Register value, Label* target,
+                                               Label::Distance distance) {
+  __ JumpIfHeapNumberNotSmi(value, target, distance);
+}
 
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
   if (masm()->options().short_builtin_calls) {
@@ -158,7 +162,9 @@ void BaselineAssembler::JumpIfObjectType(Condition cc, Register object,
                                          InstanceType instance_type,
                                          Register map, Label* target,
                                          Label::Distance distance) {
-  __ AssertNotSmi(object);
+  if (FLAG_debug_code) {
+    __ AssertNotSmi(object);
+  }
   __ CmpObjectType(object, instance_type, map);
   __ j(AsMasmCondition(cc), target, distance);
 }

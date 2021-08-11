@@ -2008,9 +2008,23 @@ void BaselineCompiler::VisitSwitchOnSmiNoFeedback() {
     labels[offset.case_value - case_value_base] =
         &EnsureLabels(offset.target_offset)->unlinked;
   }
+
   Register case_value = scratch_scope.AcquireScratch();
+  Label untag, stmt, fail1, fail2;
+
+  __ JumpIfSmi(kInterpreterAccumulatorRegister, &untag);
+  __ JumpIfObjectType(Condition::kNotEqual, kInterpreterAccumulatorRegister,
+                      HEAP_NUMBER_TYPE, scratch_scope.AcquireScratch(), &fail1);
+  __ JumpIfHeapNumberNotSmi(case_value, &fail2);
+  __ Jump(&stmt);
+
+  __ Bind(&untag);
   __ SmiUntag(case_value, kInterpreterAccumulatorRegister);
+  __ Bind(&stmt);
   __ Switch(case_value, case_value_base, labels.get(), offsets.size());
+
+  __ Bind(&fail1);
+  __ Bind(&fail2);
 }
 
 void BaselineCompiler::VisitForInEnumerate() {

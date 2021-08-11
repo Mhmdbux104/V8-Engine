@@ -1329,6 +1329,29 @@ void TurboAssembler::JumpIfSmi(Register src, Label* on_smi,
   j(smi, on_smi, near_jump);
 }
 
+void TurboAssembler::JumpIfHeapNumberNotSmi(Register dst, Label* not_smi_label,
+                                            Label::Distance near_jump) {
+  // TODO(leszeks): There could be a couple ways to make this more
+  // efficient. The precision flag is set by Cvttsd2si, in the
+  // MXCSR register if the conversion is not perfect. However,
+  // jumping on the MXCSR register is very convoluted, and the bits
+  // are sticky- meaning clearing them before operating would only
+  // add overhead. Another option is using x87 floating point
+  // operation, namely fistp_d. This also sets a condition code
+  // (C1), but we would have to move that register to an x64 GPR,
+  // and then jump on it, and also move the result to another GPR.
+  // Of course also, we would maybe have to deal with overflow/
+  // underflow flags as well, which may complicate things further.
+  // Thus, on the whole, may be more expensive.
+
+  Cvttsd2si(dst, FieldOperand(kInterpreterAccumulatorRegister,
+                              HeapNumber::kValueOffset));
+  Cvtlsi2sd(kScratchDoubleReg, dst);
+  Ucomisd(kScratchDoubleReg, FieldOperand(kInterpreterAccumulatorRegister,
+                                          HeapNumber::kValueOffset));
+  j(not_equal, not_smi_label, near_jump);
+}
+
 void MacroAssembler::JumpIfNotSmi(Register src, Label* on_not_smi,
                                   Label::Distance near_jump) {
   Condition smi = CheckSmi(src);
