@@ -16,6 +16,98 @@
       "message": "ptal",
       "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d145755_adcd642e",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:08:00Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be 0?",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6464b42_6eb9aa93",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:08:00Z",
+      "side": 1,
+      "message": "nit: Add comment somewhere that an enabled ProgressBar can never be disabled again, so there no risk of TOCTOU issue.",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb0b1ca_622bb4d4",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:08:00Z",
+      "side": 1,
+      "message": "DCHECK_NE(kDisabledSentinel, new_value)?",
+      "range": {
+        "startLine": 36,
+        "startChar": 47,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ef49e1_6de60ab9",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-11T12:08:00Z",
+      "side": 1,
+      "message": "Can\u0027t we initialize |value_| to kDisabledSentinel and remove the Initialize() method?\nOr is it the case that the same MemoryChunk can be reinitialized without calling the ctor again?",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "323ffa82204bf2983099dee222e5d0f91d7d2731",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
