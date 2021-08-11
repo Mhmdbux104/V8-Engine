@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55cfed6_37f1bdc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-11T12:06:22Z",
+      "side": 1,
+      "message": "Hey, I applied some suggestions from our 1:1 with Manos, I\u0027ll upload another CL with your comments for tables.",
+      "revId": "e4836d41c3e3a7708f949bd7c0bc244994f75fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

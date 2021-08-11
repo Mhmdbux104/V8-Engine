@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d20b7d_c596fb67",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-11T12:06:22Z",
+      "side": 1,
+      "message": "Yeah, we discussed with Manos at 1:1, so I changed it a bit",
+      "parentUuid": "273a5d41_42133a4a",
+      "range": {
+        "startLine": 802,
+        "startChar": 6,
+        "endLine": 802,
+        "endChar": 39
+      },
+      "revId": "b872fb6cf07d5241585d2686d7d7c48863d597a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82fb596b_e0d4c286",
