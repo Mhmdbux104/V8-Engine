@@ -3262,9 +3262,10 @@ void LiftoffAssembler::emit_set_if_nan(Register dst, DoubleRegister src,
   UNIMPLEMENTED();
 }
 
-void LiftoffAssembler::emit_s128_set_if_nan(Register dst, DoubleRegister src,
-                                            Register tmp_gp,
-                                            DoubleRegister tmp_fp,
+void LiftoffAssembler::emit_s128_set_if_nan(LiftoffRegister dst,
+                                            LiftoffRegister src,
+                                            LiftoffRegister tmp_gp,
+                                            LiftoffRegister tmp_fp,
                                             ValueKind lane_kind) {
   UNIMPLEMENTED();
 }

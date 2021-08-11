@@ -2673,9 +2673,10 @@ void LiftoffAssembler::emit_f64x2_replace_lane(LiftoffRegister dst,
   bailout(kSimd, "emit_f64x2_replace_lane");
 }
 
-void LiftoffAssembler::emit_s128_set_if_nan(Register dst, DoubleRegister src,
-                                            Register tmp_gp,
-                                            DoubleRegister tmp_fp,
+void LiftoffAssembler::emit_s128_set_if_nan(LiftoffRegister dst,
+                                            LiftoffRegister src,
+                                            LiftoffRegister tmp_gp,
+                                            LiftoffRegister tmp_fp,
                                             ValueKind lane_kind) {
   bailout(kSimd, "emit_s128_set_if_nan");
 }
