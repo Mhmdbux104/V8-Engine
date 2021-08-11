@@ -12,6 +12,10 @@
 #include "src/common/globals.h"
 #include "src/utils/allocation.h"
 
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+#include "src/base/region-allocator.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -20,6 +24,9 @@ namespace internal {
 // leaks (see crbug.com/870054).
 class CodeRangeAddressHint {
  public:
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+  CodeRangeAddressHint();
+#endif
   // Returns the most recently freed code range start address for the given
   // size. If there is no such entry, then a random address is returned.
   V8_EXPORT_PRIVATE Address GetAddressHint(size_t code_range_size);
@@ -34,6 +41,9 @@ class CodeRangeAddressHint {
   // The length of each array is limited by the peak number of code ranges,
   // which should be also O(1).
   std::unordered_map<size_t, std::vector<Address>> recently_freed_;
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+  v8::base::RegionAllocator* region_allocator_;
+#endif
 };
 
 // A code range is a virtual memory cage that may contain executable code. It

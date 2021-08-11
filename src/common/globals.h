@@ -100,12 +100,14 @@ STATIC_ASSERT(V8_DEFAULT_STACK_SIZE_KB* KB +
                   kStackLimitSlackForDeoptimizationInBytes <=
               MB);
 
+#if !(V8_TARGET_ARCH_X64 && V8_OS_LINUX)
 // Determine whether the short builtin calls optimization is enabled.
 #ifdef V8_SHORT_BUILTIN_CALLS
 #ifndef V8_COMPRESS_POINTERS
 // TODO(11527): Fix this by passing Isolate* to Code::OffHeapInstructionStart()
 // and friends.
 #error Short builtin calls feature requires pointer compression
+#endif
 #endif
 #endif
 
@@ -253,6 +255,9 @@ constexpr size_t kMinExpectedOSPageSize = 4 * KB;  // OS page.
 #else
 constexpr size_t kMaximalCodeRangeSize = 128 * MB;
 constexpr size_t kMinExpectedOSPageSize = 4 * KB;  // OS page.
+#endif
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+constexpr size_t kMaximalCodeRangeRegionSize = size_t{2} * GB;
 #endif
 #if V8_OS_WIN
 constexpr size_t kMinimumCodeRangeSize = 4 * MB;
