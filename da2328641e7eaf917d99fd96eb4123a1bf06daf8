@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338c9c08_c1bda78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-08-11T11:40:45Z",
+      "side": 1,
+      "message": "what do you mean separate patch set? also i\u0027m confused by the ci failures, they\u0027re saying WebAssembly is not defined... did something about the testing environment change?",
+      "parentUuid": "16c10e45_44a11fd4",
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38aeaba7_86799223",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8155ae3c_f8720e19",
+        "filename": "src/compiler/fast-api-calls.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-08-11T11:40:45Z",
+      "side": 1,
+      "message": "what changes?",
+      "parentUuid": "38aeaba7_86799223",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0577fb8a_ea0997f0",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 33
@@ -54,6 +96,30 @@
       "writtenOn": "2021-08-11T09:44:34Z",
       "side": 1,
       "message": "nit: still, those could be in a function.",
+      "range": {
+        "startLine": 7477,
+        "startChar": 2,
+        "endLine": 7477,
+        "endChar": 4
+      },
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a6735d_2ea4089c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 7477,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-08-11T11:40:45Z",
+      "side": 1,
+      "message": "i don\u0027t know what you mean.",
+      "parentUuid": "0577fb8a_ea0997f0",
       "range": {
         "startLine": 7477,
         "startChar": 2,

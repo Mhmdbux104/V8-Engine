@@ -271,6 +271,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31ff0f2d_909ddd32",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-08-11T11:40:45Z",
+      "side": 1,
+      "message": "it is just checking that the signatures match. if they don\u0027t, it returns false.",
+      "parentUuid": "3e730d0f_5111b756",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "080d44f4_facc3142",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 31
@@ -382,6 +400,24 @@
       "side": 1,
       "message": "But now we don\u0027t generate correct code in case too many bound functions are nested. Please add a CHECK that reports this unsupported (for now) behaviour, e.g. as an `else if` to the `if (found-\u003eIsJSFunction())` clause.",
       "parentUuid": "9ce9f704_1d87ccfa",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ca94c7_98cd9d96",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7509,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2021-08-11T11:40:45Z",
+      "side": 1,
+      "message": "target is only assigned if the function is a JSFunction, which does not encompass JSBoundFunction.",
+      "parentUuid": "7bd63d5e_feece06e",
       "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
