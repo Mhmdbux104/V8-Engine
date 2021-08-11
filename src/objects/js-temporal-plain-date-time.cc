@@ -1,0 +1,702 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include "src/objects/js-temporal-plain-date-time.h"
+
+#include "src/execution/isolate.h"
+#include "src/heap/factory.h"
+#include "src/objects/js-temporal-calendar-inl.h"
+#include "src/objects/js-temporal-calendar-op.h"
+#include "src/objects/js-temporal-calendar.h"
+#include "src/objects/js-temporal-create-object.h"
+#include "src/objects/js-temporal-fields.h"
+#include "src/objects/js-temporal-math-inl.h"
+#include "src/objects/js-temporal-math.h"
+#include "src/objects/js-temporal-plain-date-inl.h"
+#include "src/objects/js-temporal-plain-date-time-inl.h"
+#include "src/objects/js-temporal-plain-time-inl.h"
+#include "src/objects/js-temporal-to-object.h"
+#include "src/objects/js-temporal-to-string.h"
+#include "src/objects/js-temporal.h"
+#include "src/objects/objects-inl.h"
+
+namespace v8 {
+namespace internal {
+
+using temporal::DateTimeRecord;
+using temporal::DurationRecord;
+using temporal::RejectTemporalCalendarType;
+using temporal::calendar_op::CalendarDateFromFields;
+using temporal::calendar_op::CalendarEquals;
+using temporal::calendar_op::CalendarFields;
+using temporal::calendar_op::CalendarMergeFields;
+using temporal::calendar_op::CalendarMonthDayFromFields;
+using temporal::calendar_op::CalendarYearMonthFromFields;
+using temporal::calendar_op::ConsolidateCalendars;
+using temporal::converter::SystemDateTime;
+using temporal::converter::ToTemporalCalendar;
+using temporal::converter::ToTemporalCalendarWithISODefault;
+using temporal::converter::ToTemporalDate;
+using temporal::converter::ToTemporalDateTime;
+using temporal::converter::ToTemporalTime;
+using temporal::creator::CreateTemporalDate;
+using temporal::creator::CreateTemporalDateTime;
+using temporal::creator::CreateTemporalTime;
+using temporal::fields::InterpretTemporalDateTimeFields;
+using temporal::fields::PreparePartialTemporalFields;
+using temporal::fields::PrepareTemporalFields;
+using temporal::fields::ToLimitedTemporalDuration;
+using temporal::math::AddDateTime;
+using temporal::math::CompareISODateTime;
+using temporal::math::IsValidISODate;
+using temporal::math::IsValidTime;
+using temporal::options::GetOptionsObject;
+using temporal::options::Precision;
+using temporal::options::ShowCalendar;
+using temporal::options::ShowOverflow;
+using temporal::options::ToTemporalOverflow;
+using temporal::options::Unit;
+using temporal::writer::TemporalDateTimeToString;
+
+// #sec-temporal-createtemporaldatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Constructor(
+    Isolate* isolate, Handle<JSFunction> target, Handle<HeapObject> new_target,
+    Handle<Object> iso_year_obj, Handle<Object> iso_month_obj,
+    Handle<Object> iso_day_obj, Handle<Object> hour_obj,
+    Handle<Object> minute_obj, Handle<Object> second_obj,
+    Handle<Object> millisecond_obj, Handle<Object> microsecond_obj,
+    Handle<Object> nanosecond_obj, Handle<Object> calendar_like) {
+  // 1. If NewTarget is undefined, throw a TypeError exception.
+  if (new_target->IsUndefined()) {
+    THROW_NEW_ERROR(isolate,
+                    NewTypeError(MessageTemplate::kMethodInvokedOnWrongType,
+                                 isolate->factory()->NewStringFromStaticChars(
+                                     "Temporal.PlainDateTime")),
+                    JSTemporalPlainDateTime);
+  }
+#define CHECK_FIELD(name)                                              \
+  Handle<Object> number_##name;                                        \
+  /* x. Let hour be ? ToIntegerOrInfinity(hour). */                    \
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, number_##name,                   \
+                             Object::ToInteger(isolate, name##_obj),   \
+                             JSTemporalPlainDateTime);                 \
+  int32_t name = NumberToInt32(*number_##name);                        \
+  /* x+1. If hour is +∞ or -∞, throw a RangeError exception. */    \
+  if (!std::isfinite(number_##name->Number())) {                       \
+    THROW_NEW_ERROR(isolate,                                           \
+                    NewRangeError(MessageTemplate::kInvalidTimeValue), \
+                    JSTemporalPlainDateTime);                          \
+  }
+
+  CHECK_FIELD(iso_year);
+  CHECK_FIELD(iso_month);
+  CHECK_FIELD(iso_day);
+  CHECK_FIELD(hour);
+  CHECK_FIELD(minute);
+  CHECK_FIELD(second);
+  CHECK_FIELD(millisecond);
+  CHECK_FIELD(microsecond);
+  CHECK_FIELD(nanosecond);
+#undef CHECK_FIELD
+
+  // 20. Let calendar be ? ToTemporalCalendarWithISODefault(calendarLike).
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ToTemporalCalendarWithISODefault(isolate, calendar_like),
+      JSTemporalPlainDateTime);
+
+  // 21. Return ? CreateTemporalDateTime(isoYear, isoMonth, isoDay, hour,
+  // minute, second, millisecond, microsecond, nanosecond, calendar, NewTarget).
+  return CreateTemporalDateTime(isolate, target, new_target, iso_year,
+                                iso_month, iso_day, hour, minute, second,
+                                millisecond, microsecond, nanosecond, calendar);
+}
+
+// #sec-temporal.now.plaindatetime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Now(
+    Isolate* isolate, Handle<Object> calendar,
+    Handle<Object> temporal_time_zone_like) {
+  // 1. Return ? SystemDateTime(temporalTimeZoneLike, calendar).
+  return SystemDateTime(isolate, temporal_time_zone_like, calendar);
+}
+
+// #sec-temporal.now.plaindatetimeiso
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::NowISO(
+    Isolate* isolate, Handle<Object> temporal_time_zone_like) {
+  // 1. Let calendar be ! GetISO8601Calendar().
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             JSTemporalCalendar::GetISO8601Calendar(isolate),
+                             JSTemporalPlainDateTime);
+  // 2. Return ? SystemDateTime(temporalTimeZoneLike, calendar).
+  return SystemDateTime(isolate, temporal_time_zone_like, calendar);
+}
+
+// #sec-temporal.plaindatetime.from
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::From(
+    Isolate* isolate, Handle<Object> item, Handle<Object> input_options) {
+  const char* method = "Temporal.PlainDateTime.from";
+  // 1. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, input_options, method),
+                             JSTemporalPlainDateTime);
+  // 2. If Type(item) is Object and item has an [[InitializedTemporalDateTime]]
+  // internal slot, then
+  if (item->IsJSTemporalPlainDateTime()) {
+    // a. Perform ? ToTemporalOverflow(options).
+    Maybe<ShowOverflow> maybe_overflow =
+        ToTemporalOverflow(isolate, options, method);
+    MAYBE_RETURN(maybe_overflow, Handle<JSTemporalPlainDateTime>());
+    // b. Return ? CreateTemporalDateTime(item.[[ISYear]], item.[[ISOMonth]],
+    // item.[[ISODay]], item.[[ISOHour]], item.[[ISOMinute]],
+    // item.[[ISOSecond]], item.[[ISOMillisecond]], item.[[ISOMicrosecond]],
+    // item.[[ISONanosecond]], item.[[Calendar]]).
+    Handle<JSTemporalPlainDateTime> date_time =
+        Handle<JSTemporalPlainDateTime>::cast(item);
+    return CreateTemporalDateTime(
+        isolate, date_time->iso_year(), date_time->iso_month(),
+        date_time->iso_day(), date_time->iso_hour(), date_time->iso_minute(),
+        date_time->iso_second(), date_time->iso_millisecond(),
+        date_time->iso_microsecond(), date_time->iso_nanosecond(),
+        Handle<JSReceiver>(date_time->calendar(), isolate));
+  }
+  // 3. Return ? ToTemporalDateTime(item, options).
+  return ToTemporalDateTime(isolate, item, options);
+}
+
+// #sec-temporal.plaindatetime.compare
+MaybeHandle<Smi> JSTemporalPlainDateTime::Compare(Isolate* isolate,
+                                                  Handle<Object> one_obj,
+                                                  Handle<Object> two_obj) {
+  // 1. Set one to ? ToTemporalDateTime(one).
+  Handle<JSTemporalPlainDateTime> one;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, one, ToTemporalDateTime(isolate, one_obj),
+                             Smi);
+  // 2. Set two to ? ToTemporalDateTime(two).
+  Handle<JSTemporalPlainDateTime> two;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, two, ToTemporalDateTime(isolate, two_obj),
+                             Smi);
+  // 3. Return 𝔽(! CompareISODateTime(one.[[ISOYear]], one.[[ISOMonth]],
+  // one.[[ISODay]], one.[[ISOHour]], one.[[ISOMinute]], one.[[ISOSecond]],
+  // one.[[ISOMillisecond]], one.[[ISOMicrosecond]], one.[[ISONanosecond]],
+  // two.[[ISOYear]], two.[[ISOMonth]], two.[[ISODay]], two.[[ISOHour]],
+  // two.[[ISOMinute]], two.[[ISOSecond]], two.[[ISOMillisecond]],
+  // two.[[ISOMicrosecond]], two.[[ISONanosecond]])).
+  return Handle<Smi>(
+      Smi::FromInt(CompareISODateTime(
+          one->iso_year(), one->iso_month(), one->iso_day(), one->iso_hour(),
+          one->iso_minute(), one->iso_second(), one->iso_millisecond(),
+          one->iso_microsecond(), one->iso_nanosecond(), two->iso_year(),
+          two->iso_month(), two->iso_day(), two->iso_hour(), two->iso_minute(),
+          two->iso_second(), two->iso_millisecond(), two->iso_microsecond(),
+          two->iso_nanosecond())),
+      isolate);
+}
+
+// #sec-temporal.plaindatetime.prototype.tostring
+MaybeHandle<String> JSTemporalPlainDateTime::ToString(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> options) {
+  // TODO(ftang) - add the right code here . For now do the same as toJSON
+  return TemporalDateTimeToString(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), Handle<JSReceiver>(handle->calendar(), isolate),
+      Precision::kAuto, ShowCalendar::kAuto);
+}
+
+// #sec-temporal.plaindatetime.prototype.tolocalestring
+MaybeHandle<String> JSTemporalPlainDateTime::ToLocaleString(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> locales, Handle<Object> options) {
+  return TemporalDateTimeToString(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), Handle<JSReceiver>(handle->calendar(), isolate),
+      Precision::kAuto, ShowCalendar::kAuto);
+}
+
+// #sec-temporal.plaindatetime.prototype.tojson
+MaybeHandle<String> JSTemporalPlainDateTime::ToJSON(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle) {
+  return TemporalDateTimeToString(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), Handle<JSReceiver>(handle->calendar(), isolate),
+      Precision::kAuto, ShowCalendar::kAuto);
+}
+
+// #sec-temporal.plaindatetime.prototype.with
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::With(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_date_time_like_obj, Handle<Object> options_obj) {
+  const char* method = "Temporal.PlainDateTime.prototype.with";
+  Factory* factory = isolate->factory();
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. If Type(temporalDateTimeLike) is not Object, then
+  if (!temporal_date_time_like_obj->IsJSReceiver()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidArgument),
+                    JSTemporalPlainDateTime);
+  }
+  Handle<JSReceiver> temporal_date_time_like =
+      Handle<JSReceiver>::cast(temporal_date_time_like_obj);
+  // 4. Perform ? RejectTemporalCalendarType(temporalDateTimeLike).
+  Maybe<bool> maybe_reject_temporal_calendar_type =
+      RejectTemporalCalendarType(isolate, temporal_date_time_like);
+  MAYBE_RETURN(maybe_reject_temporal_calendar_type,
+               Handle<JSTemporalPlainDateTime>());
+  // 5. Let calendarProperty be ? Get(temporalDateTimeLike, "calendar").
+  Handle<Object> calendar_property;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar_property,
+      Object::GetPropertyOrElement(isolate, temporal_date_time_like,
+                                   factory->calendar_string()),
+      JSTemporalPlainDateTime);
+
+  // 6. If calendarProperty is not undefined, then
+  if (!calendar_property->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidArgument),
+                    JSTemporalPlainDateTime);
+  }
+  // 7. Let timeZoneProperty be ? Get(temporalDateTimeLike, "timeZone").
+  Handle<Object> time_zone_property;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, time_zone_property,
+      Object::GetPropertyOrElement(isolate, temporal_date_time_like,
+                                   factory->timeZone_string()),
+      JSTemporalPlainDateTime);
+  // 8. If timeZoneProperty is not undefined, then
+  if (!time_zone_property->IsUndefined()) {
+    // a. Throw a TypeError exception.
+    THROW_NEW_ERROR(isolate, NewTypeError(MessageTemplate::kInvalidArgument),
+                    JSTemporalPlainDateTime);
+  }
+  // 9. Let calendar be dateTime.[[Calendar]].
+  Handle<JSReceiver> calendar = Handle<JSReceiver>(handle->calendar(), isolate);
+  // 10. Let fieldNames be ? CalendarFields(calendar, « "day", "hour",
+  // "microsecond", "millisecond", "minute", "month", "monthCode",
+  // "nanosecond", "second", "year" »).
+  Handle<FixedArray> field_names = factory->NewFixedArray(10);
+  int i = 0;
+  field_names->set(i++, *(factory->day_string()));
+  field_names->set(i++, *(factory->hour_string()));
+  field_names->set(i++, *(factory->microsecond_string()));
+  field_names->set(i++, *(factory->millisecond_string()));
+  field_names->set(i++, *(factory->minute_string()));
+  field_names->set(i++, *(factory->month_string()));
+  field_names->set(i++, *(factory->monthCode_string()));
+  field_names->set(i++, *(factory->nanosecond_string()));
+  field_names->set(i++, *(factory->second_string()));
+  field_names->set(i++, *(factory->year_string()));
+  CHECK_EQ(i, 10);
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,
+                             CalendarFields(isolate, calendar, field_names),
+                             JSTemporalPlainDateTime);
+
+  // 11. Let partialDateTime be ?
+  // PreparePartialTemporalFields(temporalDateTimeLike, fieldNames).
+  Handle<JSReceiver> partial_date_time;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, partial_date_time,
+                             PreparePartialTemporalFields(
+                                 isolate, temporal_date_time_like, field_names),
+                             JSTemporalPlainDateTime);
+
+  // 12. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, options_obj, method),
+                             JSTemporalPlainDateTime);
+  // 13. Let fields be ? PrepareTemporalFields(dateTime, fieldNames, «»).
+  Handle<JSReceiver> fields;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, handle, field_names, false, false),
+      JSTemporalPlainDateTime);
+
+  // 14. Set fields to ? CalendarMergeFields(calendar, fields, partialDateTime).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      CalendarMergeFields(isolate, calendar, fields, partial_date_time),
+      JSTemporalPlainDateTime);
+  // 15. Set fields to ? PrepareTemporalFields(fields, fieldNames, «»).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, fields,
+      PrepareTemporalFields(isolate, fields, field_names, false, false),
+      JSTemporalPlainDateTime);
+  // 16. Let result be ? InterpretTemporalDateTimeFields(calendar, fields,
+  // options).
+  Maybe<DateTimeRecord> maybe_result =
+      InterpretTemporalDateTimeFields(isolate, calendar, fields, options);
+  MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainDateTime>());
+  DateTimeRecord result = maybe_result.FromJust();
+  // 17. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
+  // result.[[Day]]) is true.
+  CHECK(IsValidISODate(isolate, result.year, result.month, result.day));
+  // 18. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  CHECK(IsValidTime(isolate, result.hour, result.minute, result.second,
+                    result.millisecond, result.microsecond, result.nanosecond));
+  // 19. Return ? CreateTemporalDateTime(result.[[Year]], result.[[Month]],
+  // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
+  // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]],
+  // calendar).
+  return CreateTemporalDateTime(isolate, result.year, result.month, result.day,
+                                result.hour, result.minute, result.second,
+                                result.millisecond, result.microsecond,
+                                result.nanosecond, calendar);
+}
+
+// #sec-temporal.plaindatetime.prototype.withplaintime
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainTime(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> plain_time_like) {
+  // 1. Let temporalDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. If plainTimeLike is undefined, then
+  if (plain_time_like->IsUndefined()) {
+    // a. Return ? CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
+    // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]], 0, 0, 0, 0,
+    // 0, 0, temporalDateTime.[[Calendar]]).
+    return CreateTemporalDateTime(
+        isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(), 0,
+        0, 0, 0, 0, 0, Handle<JSReceiver>(handle->calendar(), isolate));
+  }
+  Handle<JSTemporalPlainTime> plain_time;
+  // 4. Let plainTime be ? ToTemporalTime(plainTimeLike).
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, plain_time,
+      ToTemporalTime(isolate, plain_time_like, ShowOverflow::kConstrain),
+      JSTemporalPlainDateTime);
+  // 5. Return ? CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
+  // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]],
+  // plainTime.[[ISOHour]], plainTime.[[ISOMinute]], plainTime.[[ISOSecond]],
+  // plainTime.[[ISOMillisecond]], plainTime.[[ISOMicrosecond]],
+  // plainTime.[[ISONanosecond]], temporalDateTime.[[Calendar]]).
+  return CreateTemporalDateTime(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      plain_time->iso_hour(), plain_time->iso_minute(),
+      plain_time->iso_second(), plain_time->iso_millisecond(),
+      plain_time->iso_microsecond(), plain_time->iso_nanosecond(),
+      Handle<JSReceiver>(handle->calendar(), isolate));
+}
+
+// #sec-temporal.plaindatetime.prototype.withplaindate
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_date_like) {
+  // 1. Let temporalDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let plainDate be ? ToTemporalDate(plainDateLike).
+  Handle<JSTemporalPlainDate> plain_date;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, plain_date,
+                             ToTemporalDate(isolate, temporal_date_like),
+                             JSTemporalPlainDateTime);
+  // 4. Let calendar be ? ConsolidateCalendars(temporalDateTime.[[Calendar]],
+  // plainDate.[[Calendar]]).
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, calendar,
+      ConsolidateCalendars(isolate,
+                           Handle<JSReceiver>(handle->calendar(), isolate),
+                           Handle<JSReceiver>(plain_date->calendar(), isolate)),
+      JSTemporalPlainDateTime);
+  // 5. Return ? CreateTemporalDateTime(plainDate.[[ISOYear]],
+  // plainDate.[[ISOMonth]], plainDate.[[ISODay]], temporalDateTime.[[ISOHour]],
+  // temporalDateTime.[[ISOMinute]], temporalDateTime.[[ISOSecond]],
+  // temporalDateTime.[[ISOMillisecond]], temporalDateTime.[[ISOMicrosecond]],
+  // temporalDateTime.[[ISONanosecond]], calendar).
+  return CreateTemporalDateTime(
+      isolate, plain_date->iso_year(), plain_date->iso_month(),
+      plain_date->iso_day(), handle->iso_hour(), handle->iso_minute(),
+      handle->iso_second(), handle->iso_millisecond(),
+      handle->iso_microsecond(), handle->iso_nanosecond(), calendar);
+}
+
+// #sec-temporal.plaindatetime.prototype.withcalendar
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::WithCalendar(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> calendar_obj) {
+  // 1. Let temporalDateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let calendar be ? ToTemporalCalendar(calendar).
+  Handle<JSReceiver> calendar;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, calendar,
+                             ToTemporalCalendar(isolate, calendar_obj),
+                             JSTemporalPlainDateTime);
+  // 4. Return ? CreateTemporalDateTime(temporalDateTime.[[ISOYear]],
+  // temporalDateTime.[[ISOMonth]], temporalDateTime.[[ISODay]],
+  // temporalDateTime.[[ISOHour]], temporalDateTime.[[ISOMinute]],
+  // temporalDateTime.[[ISOSecond]], temporalDateTime.[[ISOMillisecond]],
+  // temporalDateTime.[[ISOMicrosecond]], temporalDateTime.[[ISONanosecond]],
+  // calendar).
+  return CreateTemporalDateTime(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), calendar);
+}
+
+namespace {
+// #sec-temporal.plaindatetime.prototype.add
+// #sec-temporal.plaindatetime.prototype.subtract
+MaybeHandle<JSTemporalPlainDateTime> AddOrSubtract(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_duration_like, Handle<Object> options_obj,
+    int factor, const char* method) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let duration be ? ToLimitedTemporalDuration(temporalDurationLike, « »).
+  Maybe<DurationRecord> maybe_duration = ToLimitedTemporalDuration(
+      isolate, temporal_duration_like, std::set<Unit>({}));
+  MAYBE_RETURN(maybe_duration, Handle<JSTemporalPlainDateTime>());
+  DurationRecord duration = maybe_duration.FromJust();
+  // 4. Set options to ? GetOptionsObject(options).
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, options_obj, method),
+                             JSTemporalPlainDateTime);
+  // 5. Let result be ? AddDateTime(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[ISOHour]], dateTime.[[ISOMinute]],
+  // dateTime.[[ISOSecond]], dateTime.[[ISOMillisecond]],
+  // dateTime.[[ISOMicrosecond]], dateTime.[[ISONanosecond]],
+  // dateTime.[[Calendar]], duration.[[Years]], duration.[[Months]],
+  // duration.[[Weeks]], duration.[[Days]], duration.[[Hours]],
+  // duration.[[Minutes]], duration.[[Seconds]], duration.[[Milliseconds]],
+  // duration.[[Microseconds]], duration.[[Nanoseconds]], options).
+  Maybe<DurationRecord> maybe_result = AddDateTime(
+      isolate, handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), Handle<JSReceiver>(handle->calendar(), isolate),
+      factor * duration.years, factor * duration.months,
+      factor * duration.weeks, factor * duration.days, factor * duration.hours,
+      factor * duration.minutes, factor * duration.seconds,
+      factor * duration.milliseconds, factor * duration.microseconds,
+      factor * duration.nanoseconds, options);
+  MAYBE_RETURN(maybe_result, Handle<JSTemporalPlainDateTime>());
+  DurationRecord result = maybe_result.FromJust();
+  // 6. Assert: ! IsValidISODate(result.[[Year]], result.[[Month]],
+  // result.[[Day]]) is true.
+  CHECK(IsValidISODate(isolate, result.years, result.months, result.days));
+  // 7. Assert: ! IsValidTime(result.[[Hour]], result.[[Minute]],
+  // result.[[Second]], result.[[Millisecond]], result.[[Microsecond]],
+  // result.[[Nanosecond]]) is true.
+  CHECK(IsValidTime(isolate, result.hours, result.minutes, result.seconds,
+                    result.milliseconds, result.microseconds,
+                    result.nanoseconds));
+  // 8. Return ? CreateTemporalDateTime(result.[[Year]], result.[[Month]],
+  // result.[[Day]], result.[[Hour]], result.[[Minute]], result.[[Second]],
+  // result.[[Millisecond]], result.[[Microsecond]], result.[[Nanosecond]],
+  // dateTime.[[Calendar]]).
+  return CreateTemporalDateTime(
+      isolate, result.years, result.months, result.days, result.hours,
+      result.minutes, result.seconds, result.milliseconds, result.microseconds,
+      result.nanoseconds, Handle<JSReceiver>(handle->calendar(), isolate));
+}
+
+}  // namespace
+// #sec-temporal.plaindatetime.prototype.subtract
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Add(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_duration_like, Handle<Object> options) {
+  return AddOrSubtract(isolate, handle, temporal_duration_like, options, 1,
+                       "Temporal.PlainDateTime.prototype.add");
+}
+
+// #sec-temporal.plaindatetime.prototype.subtract
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Subtract(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_duration_like, Handle<Object> options) {
+  return AddOrSubtract(isolate, handle, temporal_duration_like, options, -1,
+                       "Temporal.PlainDateTime.prototype.subtract");
+}
+
+// #sec-temporal.plaindatetime.prototype.until
+MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Until(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> other,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalDuration)}
+
+// #sec-temporal.plaindatetime.prototype.since
+MaybeHandle<JSTemporalDuration> JSTemporalPlainDateTime::Since(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> other,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalDuration)}
+
+// #sec-temporal.plaindatetime.prototype.round
+MaybeHandle<JSTemporalPlainDateTime> JSTemporalPlainDateTime::Round(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalPlainDateTime)}
+
+// #sec-temporal.plaindatetime.prototype.equals
+MaybeHandle<Oddball> JSTemporalPlainDateTime::Equals(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> other_obj) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Set other to ? ToTemporalDateTime(other).
+  Handle<JSTemporalPlainDateTime> other;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, other,
+                             ToTemporalDateTime(isolate, other_obj), Oddball);
+  // 4. Let result be ! CompareISODateTime(dateTime.[[ISOYear]],
+  // dateTime.[[ISOMonth]], dateTime.[[ISODay]], dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]], other.[[ISOYear]], other.[[ISOMonth]],
+  // other.[[ISODay]], other.[[ISOHour]], other.[[ISOMinute]],
+  // other.[[ISOSecond]], other.[[ISOMillisecond]], other.[[ISOMicrosecond]],
+  // other.[[ISONanosecond]]).
+  int32_t result = CompareISODateTime(
+      handle->iso_year(), handle->iso_month(), handle->iso_day(),
+      handle->iso_hour(), handle->iso_minute(), handle->iso_second(),
+      handle->iso_millisecond(), handle->iso_microsecond(),
+      handle->iso_nanosecond(), other->iso_year(), other->iso_month(),
+      other->iso_day(), other->iso_hour(), other->iso_minute(),
+      other->iso_second(), other->iso_millisecond(), other->iso_microsecond(),
+      other->iso_nanosecond());
+  // 5. If result is not 0, return false.
+  if (result != 0) return isolate->factory()->false_value();
+  // 6. Return ? CalendarEquals(dateTime.[[Calendar]], other.[[Calendar]]).
+  return CalendarEquals(isolate,
+                        Handle<JSReceiver>(handle->calendar(), isolate),
+                        Handle<JSReceiver>(other->calendar(), isolate));
+}
+
+// #sec-temporal.plaindatetime.prototype.tozoneddatetime
+MaybeHandle<JSTemporalZonedDateTime> JSTemporalPlainDateTime::ToZonedDateTime(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle,
+    Handle<Object> temporal_time_zone_like,
+    Handle<Object> options){TEMPORAL_UNIMPLEMENTED(JSTemporalZonedDateTime)}
+
+// #sec-temporal.plaindatetime.prototype.toplaindate
+MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDateTime::ToPlainDate(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Return ? CreateTemporalDate(dateTime.[[ISOYear]], dateTime.[[ISOMonth]],
+  // dateTime.[[ISODay]], dateTime.[[Calendar]]).
+  return CreateTemporalDate(isolate, handle->iso_year(), handle->iso_month(),
+                            handle->iso_day(),
+                            Handle<JSReceiver>(handle->calendar(), isolate));
+}
+
+#define IMPL_TO_PLAIN(Name, r1, r2)                                            \
+  MaybeHandle<JSTemporalPlain##Name> JSTemporalPlainDateTime::ToPlain##Name(   \
+      Isolate* isolate, Handle<JSTemporalPlainDateTime> handle) {              \
+    Factory* factory = isolate->factory();                                     \
+    /* 1. Let dateTime be the this value.         */                           \
+    /* 2. Perform ? RequireInternalSlot(dateTime, */                           \
+    /* [[InitializedTemporalDateTime]]).          */                           \
+    /* 3. Let calendar be dateTime.[[Calendar]].  */                           \
+    Handle<JSReceiver> calendar =                                              \
+        Handle<JSReceiver>(handle->calendar(), isolate);                       \
+    /* 4. Let fieldNames be ? CalendarFields(calendar, « #r1 , #r2 »). */    \
+    Handle<FixedArray> field_names = factory->NewFixedArray(2);                \
+    field_names->set(0, *(factory->r1##_string()));                            \
+    field_names->set(1, *(factory->r2##_string()));                            \
+    ASSIGN_RETURN_ON_EXCEPTION(isolate, field_names,                           \
+                               CalendarFields(isolate, calendar, field_names), \
+                               JSTemporalPlain##Name);                         \
+    /* 5. Let fields be ? PrepareTemporalFields(dateTime, fieldNames,          \
+     * «»).*/                                                                \
+    Handle<JSReceiver> fields;                                                 \
+    ASSIGN_RETURN_ON_EXCEPTION(                                                \
+        isolate, fields,                                                       \
+        PrepareTemporalFields(isolate, handle, field_names, false, false),     \
+        JSTemporalPlain##Name);                                                \
+    /* 6. Return ? Name## FromFields(calendar, fields). */                     \
+    return Calendar##Name##FromFields(isolate, calendar, fields,               \
+                                      isolate->factory()->undefined_value());  \
+  }
+
+// #sec-temporal.plaindatetime.prototype.toplainyearmonth
+IMPL_TO_PLAIN(YearMonth, monthCode, year)
+// #sec-temporal.plaindatetime.prototype.toplainmonthday
+IMPL_TO_PLAIN(MonthDay, day, monthCode)
+#undef IMPL_TO_PLAIN
+
+// #sec-temporal.plaindatetime.prototype.toplaintime
+MaybeHandle<JSTemporalPlainTime> JSTemporalPlainDateTime::ToPlainTime(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle) {
+  // 1. Let dateTime be the this value.
+  // 2. Perform ? RequireInternalSlot(dateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Return ? CreateTemporalTime(dateTime.[[ISOHour]],
+  // dateTime.[[ISOMinute]], dateTime.[[ISOSecond]],
+  // dateTime.[[ISOMillisecond]], dateTime.[[ISOMicrosecond]],
+  // dateTime.[[ISONanosecond]]).
+  return CreateTemporalTime(isolate, handle->iso_hour(), handle->iso_minute(),
+                            handle->iso_second(), handle->iso_millisecond(),
+                            handle->iso_microsecond(),
+                            handle->iso_nanosecond());
+}
+
+#define ADD_INT_FIELD(obj, str, field)                                       \
+  JSObject::AddProperty(isolate, obj, factory->str##_string(),               \
+                        Handle<Smi>(Smi::FromInt(handle->field()), isolate), \
+                        NONE);
+
+// #sec-temporal.plaindatetime.prototype.getisofields
+MaybeHandle<JSReceiver> JSTemporalPlainDateTime::GetISOFields(
+    Isolate* isolate, Handle<JSTemporalPlainDateTime> handle) {
+  Factory* factory = isolate->factory();
+  // 1. Let temporalTime be the this value.
+  // 2. Perform ? RequireInternalSlot(temporalDateTime,
+  // [[InitializedTemporalDateTime]]).
+  // 3. Let fields be ! OrdinaryObjectCreate(%Object.prototype%).
+  Handle<JSObject> fields =
+      isolate->factory()->NewJSObject(isolate->object_function());
+  // 4. Perform ! CreateDataPropertyOrThrow(fields, "calendar",
+  // temporalTime.[[Calendar]]).
+  JSObject::AddProperty(isolate, fields, factory->calendar_string(),
+                        Handle<JSReceiver>(handle->calendar(), isolate), NONE);
+  // 5. Perform ! CreateDataPropertyOrThrow(fields, "isoDay",
+  // 𝔽(dateTime.[[ISODay]])).
+  // 6. Perform ! CreateDataPropertyOrThrow(fields, "isoHour",
+  // 𝔽(temporalTime.[[ISOHour]])).
+  // 7. Perform ! CreateDataPropertyOrThrow(fields, "isoMicrosecond",
+  // 𝔽(temporalTime.[[ISOMicrosecond]])).
+  // 8. Perform ! CreateDataPropertyOrThrow(fields, "isoMillisecond",
+  // 𝔽(temporalTime.[[ISOMillisecond]])).
+  // 9. Perform ! CreateDataPropertyOrThrow(fields, "isoMinute",
+  // 𝔽(temporalTime.[[ISOMinute]])).
+  // 10. Perform ! CreateDataPropertyOrThrow(fields, "isoMonth",
+  // 𝔽(temporalTime.[[ISOMonth]])).
+  // 11. Perform ! CreateDataPropertyOrThrow(fields, "isoNanosecond",
+  // 𝔽(temporalTime.[[ISONanosecond]])).
+  // 12. Perform ! CreateDataPropertyOrThrow(fields, "isoSecond",
+  // 𝔽(temporalTime.[[ISOSecond]])).
+  // 13. Perform ! CreateDataPropertyOrThrow(fields, "isoYear",
+  // 𝔽(temporalTime.[[ISOYear]])).
+  ADD_INT_FIELD(fields, isoDay, iso_day)
+  ADD_INT_FIELD(fields, isoHour, iso_hour)
+  ADD_INT_FIELD(fields, isoMicrosecond, iso_microsecond)
+  ADD_INT_FIELD(fields, isoMillisecond, iso_millisecond)
+  ADD_INT_FIELD(fields, isoMinute, iso_minute)
+  ADD_INT_FIELD(fields, isoMonth, iso_month)
+  ADD_INT_FIELD(fields, isoNanosecond, iso_nanosecond)
+  ADD_INT_FIELD(fields, isoSecond, iso_second)
+  ADD_INT_FIELD(fields, isoYear, iso_year)
+  // 14. Return fields.
+  return fields;
+}
+
+}  // namespace internal
+}  // namespace v8
