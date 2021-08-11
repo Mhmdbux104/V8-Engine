@@ -33,6 +33,24 @@
       "message": "Last q: why INT accessors? invocation_count is defined as int32.",
       "revId": "0d0a8e6b063ac54b90488d10f5a786d7ac19d83c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b5b588_f4d14490",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-11T09:02:30Z",
+      "side": 1,
+      "message": "Huh, I thought it was int. I must\u0027ve misread. Changed to int32.",
+      "parentUuid": "4ed9426b_827c394a",
+      "revId": "0d0a8e6b063ac54b90488d10f5a786d7ac19d83c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
