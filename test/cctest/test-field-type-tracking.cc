@@ -66,11 +66,12 @@ static Handle<AccessorPair> CreateAccessorPair(bool with_getter,
 
 // Check cached migration target map after Map::Update() and Map::TryUpdate()
 static void CheckMigrationTarget(Isolate* isolate, Map old_map, Map new_map) {
-  Map target = TransitionsAccessor(isolate, handle(old_map, isolate))
-                   .GetMigrationTarget();
+  Handle<Map> old_map_handle(old_map, isolate);
+  Map target =
+      TransitionsAccessor(isolate, old_map_handle).GetMigrationTarget();
   if (target.is_null()) return;
   CHECK_EQ(new_map, target);
-  CHECK_EQ(Map::TryUpdateSlow(isolate, old_map), target);
+  CHECK_EQ(MapUpdater(isolate, old_map_handle).TryUpdateNoLock(), target);
 }
 
 class Expectations {
