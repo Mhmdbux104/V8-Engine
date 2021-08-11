@@ -16,6 +16,23 @@
       "message": "PTAL. I didn\u0027t add separate asm and wasm counters for this, as asm functions are typically much smaller, and I think we don\u0027t need that distinction here.",
       "revId": "e233e7a45acf4c00856121017bafb2abc7366707",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b38f01b_91abfe47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2021-08-11T17:38:42Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "e233e7a45acf4c00856121017bafb2abc7366707",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
