@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6c85f78_a84d0d82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-11T13:52:11Z",
+      "side": 1,
+      "message": "There are configurations where WebAssembly is not available. Just skip the test there by adding it to the \"not has_webassembly or variant \u003d\u003d jitless\" section in test/mjsunit/mjsunit.status.",
+      "parentUuid": "67ee6b4e_ed623628",
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38aeaba7_86799223",
         "filename": "src/compiler/fast-api-calls.h",
         "patchSetId": 33
