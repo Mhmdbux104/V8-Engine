@@ -223,6 +223,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0516f34_96f0228a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1254,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-11T07:30:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9727ca1f_e1549946",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "810b90a6_f1308208",
@@ -325,6 +343,24 @@
       "side": 1,
       "message": "the kDeoptEntrySize is used to determine how many fields are stored in a deopt entry. So if we add another field for the node id in DEBUG, the size has to grow by one. I could change it to an enum, e.g.\nenum {\n kBytecodeOffsetRawOffset \u003d 0,\n kTranslationIndexOffset,\n kPcOffset,\n#ifdef DEBUG\n kNodeIdOffset,\n#endif // Debug\n kDeoptEntrySize,\n};\nto have kDeoptEntrySize the right value relying on the automatic increment of values in the enum, but not sure we should do this. wdyt?",
       "parentUuid": "887f5589_3d6e3571",
+      "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a60ccf2_98f939aa",
+        "filename": "src/objects/code.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-11T07:30:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f47e9ab0_56df5a9b",
       "revId": "52fed6d06bef53c7393e0e890c2fbeaf210a3c31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
