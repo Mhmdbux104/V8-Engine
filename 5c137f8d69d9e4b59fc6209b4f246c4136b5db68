@@ -253,6 +253,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e730d0f_5111b756",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7420,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T09:44:34Z",
+      "side": 1,
+      "message": "I guess Georg meant that this condition means an error that can be reported and we can\u0027t generate correct code in this case.",
+      "parentUuid": "55778911_30410931",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "080d44f4_facc3142",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 31
@@ -346,6 +364,24 @@
       "side": 1,
       "message": "i can add that in a follow-up cl.",
       "parentUuid": "fb87abce_c4be22eb",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd63d5e_feece06e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7509,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T09:44:34Z",
+      "side": 1,
+      "message": "But now we don\u0027t generate correct code in case too many bound functions are nested. Please add a CHECK that reports this unsupported (for now) behaviour, e.g. as an `else if` to the `if (found-\u003eIsJSFunction())` clause.",
+      "parentUuid": "9ce9f704_1d87ccfa",
       "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

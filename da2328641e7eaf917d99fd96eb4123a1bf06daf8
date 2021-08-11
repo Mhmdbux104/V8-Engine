@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c10e45_44a11fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T09:44:34Z",
+      "side": 1,
+      "message": "Thanks for pushing through! Overall LGTM, still some nits (answering a question on behalf of Georg, who might be OOO in the next few days).\nPlease make sure that when you rebase on top of the main branch, you submit this as a separate patch set. Especially when changes in main have accumulated, this makes it a lot easier to review your changes in isolation.",
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38aeaba7_86799223",
+        "filename": "src/compiler/fast-api-calls.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T09:44:34Z",
+      "side": 1,
+      "message": "Those will be rebased on Paolo\u0027s CLs and shouldn\u0027t appear as changes in this CL, right?",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 32
+      },
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0577fb8a_ea0997f0",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 33
+      },
+      "lineNbr": 7477,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T09:44:34Z",
+      "side": 1,
+      "message": "nit: still, those could be in a function.",
+      "range": {
+        "startLine": 7477,
+        "startChar": 2,
+        "endLine": 7477,
+        "endChar": 4
+      },
+      "revId": "da2328641e7eaf917d99fd96eb4123a1bf06daf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
