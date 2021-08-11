@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a7e33f2_74704730",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-11T09:02:52Z",
+      "side": 1,
+      "message": "Hey, I tried to add tables, let me know if I did something wrong. Should we check liftoff_as_reference for tables?",
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "817e4a26_ec5de6d8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1845,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-11T09:02:52Z",
+      "side": 1,
+      "message": "I am not sure how many tables I should generate and it is said that only externref and function references could be used in table. Let me know if anything should be changed (maybe min and max sizes?).",
+      "range": {
+        "startLine": 1841,
+        "startChar": 6,
+        "endLine": 1845,
+        "endChar": 30
+      },
+      "revId": "d19854ae98d277b8bba183bd23f7218b262f0c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
