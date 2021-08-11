@@ -16,6 +16,92 @@
       "message": "PTAL, I found this while working on https://crrev.com/c/3067754 and seeing a test failure, I think this DCHECK needs to be updated here.",
       "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999a1a5a_796e7268",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-11T07:00:12Z",
+      "side": 1,
+      "message": "Thanks for spotting this! 😊",
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd9e160_1f09d0ff",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-11T07:00:12Z",
+      "side": 1,
+      "message": "It probably should be `scope.ContextHeaderLength()` instead.",
+      "range": {
+        "startLine": 1095,
+        "startChar": 27,
+        "endLine": 1095,
+        "endChar": 54
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eae0b92_1faa5066",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1112,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-11T07:00:12Z",
+      "side": 1,
+      "message": "I would remove this DCHECK all together and add DCHECK(internal_slots \u003d\u003d 2 || internal_slots \u003d\u003d 3)",
+      "range": {
+        "startLine": 1112,
+        "startChar": 5,
+        "endLine": 1112,
+        "endChar": 47
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fcfeecb_ea8d4cef",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-11T07:00:12Z",
+      "side": 1,
+      "message": ".extension might not exist anymore. We probably want to have a conditional here:\nif (internal_slots \u003d\u003d 3) {\n      w-\u003eWriteULEB128(current_abbreviation++);\n      w-\u003eWriteString(\".extension\");\n}",
+      "range": {
+        "startLine": 1120,
+        "startChar": 0,
+        "endLine": 1121,
+        "endChar": 35
+      },
+      "revId": "915db4695e0ee3a8af12c39dd839c651f48022e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
