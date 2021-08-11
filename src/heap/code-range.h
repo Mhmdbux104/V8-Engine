@@ -9,6 +9,7 @@
 #include <vector>
 
 #include "src/base/platform/mutex.h"
+#include "src/base/region-allocator.h"
 #include "src/common/globals.h"
 #include "src/utils/allocation.h"
 
@@ -20,6 +21,7 @@ namespace internal {
 // leaks (see crbug.com/870054).
 class CodeRangeAddressHint {
  public:
+  CodeRangeAddressHint();
   // Returns the most recently freed code range start address for the given
   // size. If there is no such entry, then a random address is returned.
   V8_EXPORT_PRIVATE Address GetAddressHint(size_t code_range_size);
@@ -34,6 +36,7 @@ class CodeRangeAddressHint {
   // The length of each array is limited by the peak number of code ranges,
   // which should be also O(1).
   std::unordered_map<size_t, std::vector<Address>> recently_freed_;
+  v8::base::RegionAllocator* region_allocator_;
 };
 
 // A code range is a virtual memory cage that may contain executable code. It
