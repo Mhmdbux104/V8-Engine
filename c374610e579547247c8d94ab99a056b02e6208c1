@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c13adf4_1a972adc",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T12:12:32Z",
+      "side": 1,
+      "message": "Please update the comment.",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6f137e_c8fd1307",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T12:12:32Z",
+      "side": 1,
+      "message": "Looks like a leftover and probably won\u0027t work if code is not a power of two. Unless needed, please revert this change.",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b825f33d_40c1f282",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T12:12:32Z",
+      "side": 1,
+      "message": "Update comment",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6babc3d4_062f641d",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T12:12:32Z",
+      "side": 1,
+      "message": "Please update",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a9a7ae_a13bf7dc",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-11T12:12:32Z",
+      "side": 1,
+      "message": "Do you mean \u003d\u003d la64?",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
