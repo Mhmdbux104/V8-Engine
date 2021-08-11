@@ -424,6 +424,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b79b5c17_dfa4318a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 7509,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-11T12:44:31Z",
+      "side": 1,
+      "message": "Okay, so otherwise we fall through and don\u0027t generate a fast call? That seems fine indeed, let\u0027s leave that for a follow-up CL.",
+      "parentUuid": "22ca94c7_98cd9d96",
+      "revId": "5c137f8d69d9e4b59fc6209b4f246c4136b5db68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf5713ef_042ee4dd",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 31
