@@ -33,7 +33,8 @@ class RegisterBase {
   static constexpr SubType no_reg() { return SubType{kCode_no_reg}; }
 
   static constexpr SubType from_code(int code) {
-    DCHECK(base::IsInRange(code, 0, kNumRegisters - 1));
+    CHECK(base::IsInRange(code, 0, kNumRegisters - 1));
+    code = code & (kNumRegisters - 1);
     return SubType{code};
   }
 

@@ -278,6 +278,18 @@
 }],  # simulator_run
 
 ##############################################################################
+['arch not in (x64)', {
+  # take too long with the LoongArch simulator.
+  'regress/regress-crbug-941743': [SKIP],
+  'generated-transition-stub': [PASS, SLOW],
+  'regress/regress-740784': [SKIP],
+  'regress/regress-crbug-482998': [PASS, SLOW],
+  # These tests fail because qNaN and sNaN values are handled differently on
+  # LoongArch and ARM/x86 architectures
+  'wasm/float-constant-folding': [SKIP],
+}],  # simulator_run on LoongArch
+
+##############################################################################
 ['gc_stress', {
   # Skip tests not suitable for GC stress.
   'allocation-site-info': [SKIP],
@@ -1442,7 +1454,7 @@
 
 ##############################################################################
 # TODO(v8:11421): Port baseline compiler to other architectures.
-['arch not in (x64, arm64, ia32, arm, mips64el, mipsel)', {
+['arch not in (x64, arm64, ia32, arm, mips64el, mipsel, la64)', {
   'baseline/*': [SKIP],
 }],
 
