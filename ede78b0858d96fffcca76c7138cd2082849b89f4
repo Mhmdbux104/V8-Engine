@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35af42b_3d72932c",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-11T12:01:36Z",
+      "side": 1,
+      "message": "nit: The redundant parentheses actually make it slightly *harder* for me to read this, so I would recommend removing them. Feel free to keep them if you disagree.",
+      "revId": "ede78b0858d96fffcca76c7138cd2082849b89f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faee0ecc_90d74137",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-11T12:01:36Z",
+      "side": 1,
+      "message": "nit: missing punctuation.",
+      "revId": "ede78b0858d96fffcca76c7138cd2082849b89f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3adac7_1acf6ab0",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-11T12:01:36Z",
+      "side": 1,
+      "message": "This belongs to the second {Move}.",
+      "revId": "ede78b0858d96fffcca76c7138cd2082849b89f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
