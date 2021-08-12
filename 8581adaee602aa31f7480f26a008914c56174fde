@@ -16,6 +16,24 @@
       "message": "Hi, I think this is missing adding vm-cage.h to BUILD.gn, and also the bazel build is failing https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20bazel/761/overview, vm-cage.cc and vm-cage.h needs to be added to BUILD.baze as well.",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c45eee4_c47d7914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1412532
+      },
+      "writtenOn": "2021-08-12T17:04:02Z",
+      "side": 1,
+      "message": "Ah, thanks, would this be the right place for vm-cage.h in BUILD.gn: https://chromium-review.googlesource.com/c/v8/v8/+/3090973 ?\nThere is already a separate CL to fix the bazel build: https://chromium-review.googlesource.com/c/v8/v8/+/3089167",
+      "parentUuid": "f427ccda_666207ee",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
