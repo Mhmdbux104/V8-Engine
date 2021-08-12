@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54f24a3_fe3d0fba",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-12T17:41:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82edc27a_e520f306",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67a17dc5_3484ffe5",
@@ -117,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e54c762d_0a63bb39",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-12T17:41:23Z",
+      "side": 1,
+      "message": "It seems the regression stops when there are 4 fields or more.\n\nNumbers when there are 4 fields: \n\n```\n2021-08-13 01:32:03,761 INFO      \u003e\u003e\u003e Stdout (#1):\ndefine-private-field-ClassFields(Score): 34.2 (mean: undefined)\n\n2021-08-13 01:32:04,855 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\ndefine-private-field-ClassFields(Score): 28.1 (mean: undefined)\n\n2021-08-13 01:32:06,053 INFO      \u003e\u003e\u003e Stdout (#2):\ndefine-private-field-ClassFields(Score): 34.2 (mean: undefined)\n\n2021-08-13 01:32:07,165 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\ndefine-private-field-ClassFields(Score): 27.7 (mean: undefined)\n\n2021-08-13 01:32:08,374 INFO      \u003e\u003e\u003e Stdout (#3):\ndefine-private-field-ClassFields(Score): 33.9 (mean: undefined)\n\n2021-08-13 01:32:09,470 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\ndefine-private-field-ClassFields(Score): 28.0 (mean: undefined)\n```\n\nNumbers when there are 3 fields:\n\n```\n2021-08-13 01:29:21,315 INFO      \u003e\u003e\u003e Stdout (#1):\ndefine-private-field-ClassFields(Score): 35.6 (mean: undefined)\n\n2021-08-13 01:29:22,423 INFO      \u003e\u003e\u003e Stdout (#1) - secondary:\ndefine-private-field-ClassFields(Score): 37.0 (mean: undefined)\n\n2021-08-13 01:29:23,566 INFO      \u003e\u003e\u003e Stdout (#2):\ndefine-private-field-ClassFields(Score): 35.9 (mean: undefined)\n\n2021-08-13 01:29:24,672 INFO      \u003e\u003e\u003e Stdout (#2) - secondary:\ndefine-private-field-ClassFields(Score): 37.0 (mean: undefined)\n\n2021-08-13 01:29:25,818 INFO      \u003e\u003e\u003e Stdout (#3):\ndefine-private-field-ClassFields(Score): 35.8 (mean: undefined)\n\n2021-08-13 01:29:26,922 INFO      \u003e\u003e\u003e Stdout (#3) - secondary:\ndefine-private-field-ClassFields(Score): 37.1 (mean: undefined)\n```",
+      "parentUuid": "67a17dc5_3484ffe5",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f52c6c84_a84f2860",
         "filename": "test/js-perf-test/ClassFields/define-private-field.js",
         "patchSetId": 2
@@ -128,6 +176,24 @@
       "writtenOn": "2021-08-12T04:16:14Z",
       "side": 1,
       "message": "WDYT about preallocating the result array so we measure less of the array operations?",
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66eeee09_0427feb4",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-12T17:41:23Z",
+      "side": 1,
+      "message": "Good idea, the optimization is amplified with the cost of allocation removed (https://gist.github.com/joyeecheung/a50855b2ca85539a9843a442b388f1aa)",
+      "parentUuid": "f52c6c84_a84f2860",
       "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
