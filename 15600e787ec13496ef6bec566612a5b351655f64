@@ -22,6 +22,30 @@
       },
       "revId": "15600e787ec13496ef6bec566612a5b351655f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "304ad673_8d06b2a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-08-12T17:24:39Z",
+      "side": 1,
+      "message": "I just added the same Bug ID that I used for the original CL now. Does that work or should I create a new bug?",
+      "parentUuid": "66da30bb_27bb3413",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "15600e787ec13496ef6bec566612a5b351655f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
