@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "663a82aaa99091b364b126e09385f7182f51e346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4239846d_556d9ad6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-12T09:36:29Z",
+      "side": 1,
+      "message": "LGTM, thanks! Can\u0027t see the linked issue, what is it about?",
+      "revId": "663a82aaa99091b364b126e09385f7182f51e346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
