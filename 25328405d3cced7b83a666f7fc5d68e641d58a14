@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7018d5ee_9072424f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-12T08:07:36Z",
+      "side": 1,
+      "message": "One general comment: I think it would be clearer to rename the port to \"loong64\". To avoid any confusion with IA64. Can you rename all corresponding files, directories, and references?",
+      "revId": "25328405d3cced7b83a666f7fc5d68e641d58a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
