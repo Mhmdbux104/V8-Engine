@@ -3010,9 +3010,7 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kIA32I8x16Splat: {
       XMMRegister dst = i.OutputSimd128Register();
-      __ Movd(dst, i.InputOperand(0));
-      __ Pxor(kScratchDoubleReg, kScratchDoubleReg);
-      __ Pshufb(dst, kScratchDoubleReg);
+      __ I8x16Splat(dst, i.InputOperand(0), kScratchDoubleReg);
       break;
     }
     case kIA32I8x16ExtractLaneS: {
