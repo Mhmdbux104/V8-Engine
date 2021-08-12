@@ -54,6 +54,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9dc71d4_a24a87ce",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-12T12:19:03Z",
+      "side": 1,
+      "message": "I was also about to comment that we should remove this. It was only necessary when you unconditionally accessed index 0, but now it\u0027s guarded by \"num_structs_\" already.\nI\u0027m not sure I agree about adding another \"Generate\u003cwanted_kind\u003e(data)\" here. It\u0027s not just a coincidence that it works without it, if there are no structs then it doesn\u0027t matter whether we use Liftoff or not.",
+      "parentUuid": "4fe60ee9_e9f4671a",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8539c5a_624a6687",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-12T12:19:03Z",
+      "side": 1,
+      "message": "Similarly here, I don\u0027t think we should rely on this flag. The condition should be:\n  if (num_structs_ \u003e 0)\n\nOtherwise we rely on the assumption that using Liftoff implies that there is at least one struct type. It happens to be true currently but that will change when the struct types depend on the data.",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "677ed94c_3e10bf4b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-12T12:19:03Z",
+      "side": 1,
+      "message": "This will fail when the field count is zero. It is always the case currently but that assumption will break eventually.\nPlease add a DCHECK that the field count is zero, and a TODO to fix this eventually. Or fix this already, e.g. by generating a different statement in this case.",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe9a4e37_dc5e30cc",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 9
