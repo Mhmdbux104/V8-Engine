@@ -14,6 +14,16 @@
 #include "cppgc/trace-trait.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
 
+#if V8_OS_ANDROID
+#define CPPGC_SIZE_CONSTRAINED
+#endif
+
+#if defined(CPPGC_SIZE_CONSTRAINED)
+#define CPPGC_NOINLINE_IF_SIZE_CONSTRAINED __attribute__((noinline))
+#else
+#define CPPGC_NOINLINE_IF_SIZE_CONSTRAINED
+#endif
+
 namespace cppgc {
 namespace internal {
 
@@ -21,7 +31,7 @@ using GCInfoIndex = uint16_t;
 
 // Acquires a new GC info object and returns the index. In addition, also
 // updates `registered_index` atomically.
-V8_EXPORT GCInfoIndex
+V8_EXPORT CPPGC_NOINLINE_IF_SIZE_CONSTRAINED GCInfoIndex
 EnsureGCInfoIndex(std::atomic<GCInfoIndex>& registered_index,
                   FinalizationCallback, TraceCallback, NameCallback, bool);
 
@@ -57,7 +67,7 @@ struct GCInfoFolding {
 // finalization, and naming.
 template <typename T>
 struct GCInfoTrait final {
-  static GCInfoIndex Index() {
+  V8_INLINE static GCInfoIndex Index() {
     static_assert(sizeof(T), "T must be fully defined");
     static std::atomic<GCInfoIndex>
         registered_index;  // Uses zero initialization.
