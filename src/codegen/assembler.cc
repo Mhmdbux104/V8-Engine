@@ -82,6 +82,15 @@ AssemblerOptions AssemblerOptions::Default(Isolate* isolate) {
       (options.code_range_start != kNullAddress) &&
       // Serialization of RUNTIME_ENTRY reloc infos is not supported yet.
       !serializer;
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX && !V8_COMPRESS_POINTERS_BOOL
+  // When using short builtin calls in x64 without compress pointers, the
+  // code range should be closed (<2GB) to the builtin blob to use pc-relative
+  // calls.
+  size_t distance = reinterpret_cast<Address>(isolate->embedded_blob_code()) +
+                    isolate->embedded_blob_code_size() - code_range.begin();
+  options.short_builtin_calls &=
+      (distance > 0 && distance < kMaximalCodeRangeRegionSize);
+#endif
   return options;
 }
 
