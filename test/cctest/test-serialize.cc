@@ -1589,6 +1589,7 @@ static Handle<SharedFunctionInfo> CompileScriptAndProduceCache(
           isolate, source, script_details, nullptr, nullptr, options,
           ScriptCompiler::kNoCacheNoReason, NOT_NATIVES_CODE)
           .ToHandleChecked();
+  sfi->script().Print();
   std::unique_ptr<ScriptCompiler::CachedData> cached_data(
       ScriptCompiler::CreateCodeCache(ToApiHandle<UnboundScript>(sfi)));
   uint8_t* buffer = NewArray<uint8_t>(cached_data->length);
@@ -4128,7 +4129,9 @@ TEST(WeakArraySerializationInCodeCache) {
                            .ToHandleChecked();
   AlignedCachedData* cache = nullptr;
 
-  ScriptDetails script_details(src);
+  // TODO(leszeks): Fix off-thread deserialization.
+  ScriptDetails script_details(
+      isolate->factory()->NewStringFromAsciiChecked(source));
   CompileScriptAndProduceCache(isolate, src, script_details, &cache,
                                v8::ScriptCompiler::kNoCompileOptions);
 
