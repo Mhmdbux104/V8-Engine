@@ -16,6 +16,24 @@
       "message": "Looking at this again, I think this approach will not work for struct.set.  Apologies for saying so before. What is happening is that you are going through the structs looking for a void-typed field, which des not exist. Then I think you are dividing by zero in line 817?\n\nI think we should keep this approach for struct.get only, and struct.set should have the following pseudocode:\n\n  struct.set() {\n    let struct \u003d \u003crandom struct type index\u003e;\n    let field \u003d \u003crandom field of struct\u003e;\n    GenerateOptRef(struct);\n    Generate(field.type);\n    emit(struct);\n    emit(field.index);\n  }",
       "revId": "2efe887098644403fe5fd29be3dae1e4a609a470",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd3768b_fe10bbf2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T11:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96fb531_905cb9f1",
+      "revId": "2efe887098644403fe5fd29be3dae1e4a609a470",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

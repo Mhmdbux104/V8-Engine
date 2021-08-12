@@ -50,6 +50,24 @@
       "message": "nit: I would move this function one line up to group it with the other \"struct\" functions, and separate it from the unrelated \"GenerateFn\".",
       "revId": "e4836d41c3e3a7708f949bd7c0bc244994f75fa7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d39716e_e1361282",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T11:23:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313a4fc1_d3b217ba",
+      "revId": "e4836d41c3e3a7708f949bd7c0bc244994f75fa7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
