@@ -1536,14 +1536,14 @@ void CodeStubAssembler::BranchIfToBooleanIsTrue(TNode<Object> value,
 
 TNode<ExternalPointerT> CodeStubAssembler::ChangeUint32ToExternalPointer(
     TNode<Uint32T> value) {
-  STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  return ReinterpretCast<ExternalPointerT>(ChangeUint32ToWord(value));
+  STATIC_ASSERT(kExternalPointerSize == kTaggedSize);
+  return ReinterpretCast<ExternalPointerT>(value);
 }
 
 TNode<Uint32T> CodeStubAssembler::ChangeExternalPointerToUint32(
     TNode<ExternalPointerT> value) {
-  STATIC_ASSERT(kExternalPointerSize == kSystemPointerSize);
-  return Unsigned(TruncateWordToInt32(ReinterpretCast<UintPtrT>(value)));
+  STATIC_ASSERT(kExternalPointerSize == kTaggedSize);
+  return ReinterpretCast<Uint32T>(value);
 }
 
 void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
@@ -1580,8 +1580,7 @@ void CodeStubAssembler::InitializeExternalPointerField(TNode<HeapObject> object,
       UintPtrConstant(Internals::kExternalPointerTableLengthOffset),
       new_table_length);
 
-  TNode<Uint32T> index = table_length;
-  TNode<ExternalPointerT> encoded = ChangeUint32ToExternalPointer(index);
+  TNode<ExternalPointerT> encoded = ChangeUint32ToExternalPointer(table_length);
   StoreObjectFieldNoWriteBarrier<ExternalPointerT>(object, offset, encoded);
 #endif
 }
