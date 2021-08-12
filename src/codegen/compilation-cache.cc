@@ -105,7 +105,6 @@ void CompilationSubCache::Remove(Handle<SharedFunctionInfo> function_info) {
 CompilationCacheScript::CompilationCacheScript(Isolate* isolate)
     : CompilationSubCache(isolate, 1) {}
 
-namespace {
 
 // We only re-use a cached function for some script source code if the
 // script originates from the same place. This is to avoid issues
@@ -155,7 +154,6 @@ bool HasOrigin(Isolate* isolate, Handle<SharedFunctionInfo> function_info,
   }
   return true;
 }
-}  // namespace
 
 // TODO(245): Need to allow identical code from different contexts to
 // be cached in the same script generation. Currently the first use
@@ -179,7 +177,8 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
     if (probe.ToHandle(&function_info)) {
       // Break when we've found a suitable shared function info that
       // matches the origin.
-      if (HasOrigin(isolate(), function_info, script_details)) {
+      if (SharedFunctionInfo::HasMatchingOrigin(isolate(), function_info,
+                                                script_details)) {
         result = scope.CloseAndEscape(function_info);
       }
     }
@@ -192,7 +191,8 @@ MaybeHandle<SharedFunctionInfo> CompilationCacheScript::Lookup(
   if (result.ToHandle(&function_info)) {
     // Since HasOrigin can allocate, we need to protect the SharedFunctionInfo
     // with handles during the call.
-    DCHECK(HasOrigin(isolate(), function_info, script_details));
+    DCHECK(SharedFunctionInfo::HasMatchingOrigin(isolate(), function_info,
+                                                 script_details));
     isolate()->counters()->compilation_cache_hits()->Increment();
     LOG(isolate(), CompilationCacheEvent("hit", "script", *function_info));
   } else {
