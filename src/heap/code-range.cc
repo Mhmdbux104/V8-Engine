@@ -9,6 +9,12 @@
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
 
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+extern char __executable_start;
+// __etext is not defined by linker
+char* __etext = &__executable_start + 1024 * 1024 * 1024;
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -29,8 +35,27 @@ DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodeRangeAddressHint, GetCodeRangeAddressHint)
 void FunctionInStaticBinaryForAddressHint() {}
 }  // anonymous namespace
 
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+CodeRangeAddressHint::CodeRangeAddressHint() {
+  base::MutexGuard guard(&mutex_);
+  size_t memory_region_size =
+      kMaximalCodeRangeRegionSize -
+      RoundUp(__etext - &__executable_start, kMaximalCodeRangeSize);
+  region_allocator_ = new v8::base::RegionAllocator(
+      reinterpret_cast<Address>(&__executable_start - memory_region_size),
+      memory_region_size, kMinExpectedOSPageSize);
+}
+#endif
+
 Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
+// Allocate the code ranges within a 2GB region closed to the text section. If
+// failed, use legacy way to find a random area.
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+  Address region = region_allocator_->AllocateRegion(code_range_size);
+  if (region != v8::base::RegionAllocator::kAllocationFailure) return region;
+#endif
+
   auto it = recently_freed_.find(code_range_size);
   if (it == recently_freed_.end() || it->second.empty()) {
     return FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
@@ -43,6 +68,13 @@ Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
 void CodeRangeAddressHint::NotifyFreedCodeRange(Address code_range_start,
                                                 size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
+// Free the region managed by RegionAllocator, which will be merged with its
+// neighbors upon freeing.
+#if V8_TARGET_ARCH_X64 && V8_OS_LINUX
+  size_t result = region_allocator_->FreeRegion(code_range_start);
+  if (result != 0) return;
+#endif
+
   recently_freed_[code_range_size].push_back(code_range_start);
 }
 
