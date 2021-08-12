@@ -43,7 +43,12 @@
   ##############################################################################
   # Temporal tests to be implemented
   # https://crbug.com/v8/11544
-  'temporal/*': [FAIL],
+  'temporal/instant-compare': [FAIL],
+  'temporal/plain-date-add': [FAIL],
+  'temporal/plain-date-time-compare': [FAIL],
+  'temporal/plain-date-time-with-plain-time': [FAIL],
+  'temporal/plain-time-compare': [FAIL],
+
 
   ##############################################################################
   # Open bugs.
