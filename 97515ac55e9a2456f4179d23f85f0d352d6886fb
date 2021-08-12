@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b9c603_a3336f3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-12T11:27:38Z",
+      "side": 1,
+      "message": "For the future of this branch creation process with no-TBR rolled out, please find committer reviewers that +1 before submitting. They don\u0027t need to be in the infra team.",
+      "revId": "97515ac55e9a2456f4179d23f85f0d352d6886fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
