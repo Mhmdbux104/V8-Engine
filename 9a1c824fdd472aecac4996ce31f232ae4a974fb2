@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe3d8de_04d5d2b8",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2717,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f2c84f4_5e0573f9",
+      "range": {
+        "startLine": 2717,
+        "startChar": 9,
+        "endLine": 2717,
+        "endChar": 24
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3acbfc1c_854a5f03",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "Maybe use std::swap(left, right)?",
+      "range": {
+        "startLine": 3731,
+        "startChar": 4,
+        "endLine": 3732,
+        "endChar": 29
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80a2200_75a98278",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3732,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3acbfc1c_854a5f03",
       "range": {
         "startLine": 3731,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8da36904_7008854c",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3757,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303f5321_0924db49",
+      "range": {
+        "startLine": 3757,
+        "startChar": 0,
+        "endLine": 3757,
+        "endChar": 28
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d294d6_49d92c0a",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "same, use std::swap(left, right)?",
+      "range": {
+        "startLine": 3777,
+        "startChar": 4,
+        "endLine": 3778,
+        "endChar": 29
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ea85a6_e35ca83b",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9d294d6_49d92c0a",
       "range": {
         "startLine": 3777,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adbd39d_9f8187cc",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ae00f5_8824aee2",
+      "range": {
+        "startLine": 436,
+        "startChar": 8,
+        "endLine": 436,
+        "endChar": 28
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2b18ef3_51d9db24",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d215cc1_c53cd97e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b18ef3_51d9db24",
+      "range": {
+        "startLine": 443,
+        "startChar": 72,
+        "endLine": 443,
+        "endChar": 78
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2e1eeb_9bea42af",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "I don\u0027t think we need to pass this in, given the template information, we can generate an appropriate lambda:\n\nauto fn \u003d [](ScalarType x, ScalarType y, int32_t imm) {\n     return base::AddWithWraparound(x, LogicalShiftRight\u003cScalarType\u003e(y, imm));    };",
+      "range": {
+        "startLine": 444,
+        "startChar": 52,
+        "endLine": 444,
+        "endChar": 63
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab9fe508_a235d694",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "I realised I wasn\u0027t running any tests for the signed shift right version, so now the actual shift function is passed to the test function instead, and the lambda is generated inside the body.",
+      "parentUuid": "6b2e1eeb_9bea42af",
       "range": {
         "startLine": 444,
         "startChar": 52,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cccebe95_9e2796b2",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Using \u0027int\u0027 results in comparison between \u0027int\u0027 and \u0027unsigned long\u0027, would size_t be more suitable?",
+      "parentUuid": "8a61eb26_2f41500c",
+      "range": {
+        "startLine": 474,
+        "startChar": 31,
+        "endLine": 474,
+        "endChar": 33
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7bed426d_de116857",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 1
@@ -198,6 +390,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "I\u0027m not sure if we want to use FOR_INT32_INPUTS here, that is meant to be a hand-picked collection of \"interesting\" 32-bit integers. We can reasonably exhaustively test all possible shifts + boundary conditions here? So for i64x2 shift we probably want to test 1 to 64.",
+      "range": {
+        "startLine": 554,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 18
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e43d862_013608fc",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "I\u0027ve included the 0 into the test range as there is a special case for it in the code generator; it emits identity when a shift by 0 is encountered.",
+      "parentUuid": "7bed426d_de116857",
       "range": {
         "startLine": 554,
         "startChar": 2,
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d034db_749d50d5",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1419,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c321dcfa_809670df",
+      "range": {
+        "startLine": 1419,
+        "startChar": 2,
+        "endLine": 1419,
+        "endChar": 18
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f64844d_e8448b0d",
@@ -244,6 +484,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "Same here, test from 1 to 16.",
+      "range": {
+        "startLine": 1744,
+        "startChar": 2,
+        "endLine": 1744,
+        "endChar": 18
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98caa208_77a6ea72",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1744,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f64844d_e8448b0d",
       "range": {
         "startLine": 1744,
         "startChar": 2,
@@ -277,6 +541,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "110242d8_42dca3f8",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1916,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3c4050_90b42774",
+      "range": {
+        "startLine": 1916,
+        "startChar": 2,
+        "endLine": 1916,
+        "endChar": 18
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f47f0885_4cdedd3b",
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad544a62_b8564d97",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2291,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "That was the intention, yes. Done.",
+      "parentUuid": "f47f0885_4cdedd3b",
+      "range": {
+        "startLine": 2279,
+        "startChar": 0,
+        "endLine": 2291,
+        "endChar": 3
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59737aff_2d9b8800",
@@ -313,6 +625,30 @@
       "writtenOn": "2021-08-12T00:05:43Z",
       "side": 1,
       "message": "Similar question to above for ShrAddS test.",
+      "range": {
+        "startLine": 2310,
+        "startChar": 0,
+        "endLine": 2322,
+        "endChar": 3
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c96237_374bb533",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-12T18:22:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59737aff_2d9b8800",
       "range": {
         "startLine": 2310,
         "startChar": 0,
