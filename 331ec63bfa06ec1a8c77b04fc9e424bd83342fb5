@@ -50,6 +50,86 @@
       "message": "Adding Shu to reviewers since folks are OOO.\n\nBy the way, we\u0027ve found that currently https://chromium-review.googlesource.com/c/v8/v8/+/2795831 regressed in the single private field case in benchmarks with optimization enabled (both in the updated benchmarks and the original benchmarks included in that patch). Numbers can be found here https://gist.github.com/joyeecheung/d189a74606970bdab59fe24ca14c8a7d (the first file includes numbers from the updated benchmarks and the second file from the original benchmarks. The secondary build is from the main branch on the day the benchmark results were generated).",
       "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4ad5ed_634da1ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-12T04:16:14Z",
+      "side": 1,
+      "message": "lgtm with comments below, which apply to both tests.",
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82edc27a_e520f306",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-12T04:16:14Z",
+      "side": 1,
+      "message": "Here and below, this doesn\u0027t seem the most descriptive name. \u0027klass\u0027, maybe?",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67a17dc5_3484ffe5",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-12T04:16:14Z",
+      "side": 1,
+      "message": "Out of curiosity, what\u0027s the # of fields where you observe the ICs start to make it faster?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 12
+      },
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52c6c84_a84f2860",
+        "filename": "test/js-perf-test/ClassFields/define-private-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-12T04:16:14Z",
+      "side": 1,
+      "message": "WDYT about preallocating the result array so we measure less of the array operations?",
+      "revId": "331ec63bfa06ec1a8c77b04fc9e424bd83342fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
