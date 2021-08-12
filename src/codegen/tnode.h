@@ -79,11 +79,7 @@ struct UintPtrT : WordT {
   static constexpr MachineType kMachineType = MachineType::UintPtr();
 };
 
-struct ExternalPointerT : UntaggedT {
-  static const MachineRepresentation kMachineRepresentation =
-      MachineType::PointerRepresentation();
-  static constexpr MachineType kMachineType = MachineType::Pointer();
-};
+struct ExternalPointerT : Uint32T {};
 
 struct Float32T : UntaggedT {
   static const MachineRepresentation kMachineRepresentation =
