@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f83a7a_6134eb89",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-12T05:39:40Z",
+      "side": 1,
+      "message": "Should we also change the rmode of RelocInfo?",
+      "revId": "dcc49f35f37148859575f18939a4e66205a99ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
