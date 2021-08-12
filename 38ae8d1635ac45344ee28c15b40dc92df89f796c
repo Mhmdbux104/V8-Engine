@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "30328e9f_813bd5fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-12T13:53:17Z",
+      "side": 1,
+      "message": "As discussed offline, it confirms the improvement of 45K.",
+      "parentUuid": "e56e4696_d4e6cf66",
+      "range": {
+        "startLine": 10,
+        "startChar": 41,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "38ae8d1635ac45344ee28c15b40dc92df89f796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a0e464d0_e063ebdf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Let\u0027s also add a comment that we\u0027re not using fetch_or because of the arm implementation (so we\u0027re not tempted to replace it with fetch_or again in 6 months).",
       "parentUuid": "8c3ead9e_cfc507ad",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "38ae8d1635ac45344ee28c15b40dc92df89f796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee854787_1ef2c747",
+        "filename": "include/cppgc/allocation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-12T13:53:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db036ec1_8c85abf0",
       "range": {
         "startLine": 38,
         "startChar": 4,
