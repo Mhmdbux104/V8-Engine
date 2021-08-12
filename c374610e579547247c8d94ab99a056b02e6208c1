@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a9fa6d_a7cccb4c",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-12T03:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c13adf4_1a972adc",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6f137e_c8fd1307",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-11T12:12:32Z",
       "side": 1,
       "message": "Looks like a leftover and probably won\u0027t work if code is not a power of two. Unless needed, please revert this change.",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfc0f3c_918d1878",
+        "filename": "src/codegen/register.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-12T03:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6f137e_c8fd1307",
       "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4290f46b_466b9454",
+        "filename": "src/execution/simulator-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-12T03:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b825f33d_40c1f282",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6babc3d4_062f641d",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "901a0d1d_3646d408",
+        "filename": "src/snapshot/embedded/embedded-data.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-12T03:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6babc3d4_062f641d",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a9a7ae_a13bf7dc",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-08-11T12:12:32Z",
       "side": 1,
       "message": "Do you mean \u003d\u003d la64?",
+      "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df52a049_76c58faa",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-12T03:21:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90a9a7ae_a13bf7dc",
       "revId": "c374610e579547247c8d94ab99a056b02e6208c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
