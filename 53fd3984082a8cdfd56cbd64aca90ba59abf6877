@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77d02a3_c76308ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-12T20:20:36Z",
+      "side": 1,
+      "message": "Looks really good, thanks for this! I had a comment about adding a test for special case of add(shift(x, 0)) -\u003e add, I don\u0027t think that is tested (although we have a separate match for the shift instructions when the shift is 0). LGTM",
+      "revId": "53fd3984082a8cdfd56cbd64aca90ba59abf6877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

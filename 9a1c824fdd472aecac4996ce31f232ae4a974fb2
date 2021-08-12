@@ -377,6 +377,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7107cf4c_b98fc30e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-12T20:20:36Z",
+      "side": 1,
+      "message": "size_t works nicely, thanks!",
+      "parentUuid": "cccebe95_9e2796b2",
+      "range": {
+        "startLine": 474,
+        "startChar": 31,
+        "endLine": 474,
+        "endChar": 33
+      },
+      "revId": "9a1c824fdd472aecac4996ce31f232ae4a974fb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bed426d_de116857",
