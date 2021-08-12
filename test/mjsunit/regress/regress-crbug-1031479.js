@@ -4,7 +4,7 @@
 
 // Flags: --interrupt-budget=200 --stack-size=200
 // Flags: --budget-for-feedback-vector-allocation=100 --expose-gc
-// Flags: --stress-flush-code --flus-bytecode
+// Flags: --stress-flush-bytecode --flush-bytecode
 
 var i = 0;
 function main() {
@@ -32,7 +32,7 @@ function v0() {
    const v21 = Object.defineProperty([].__proto__,"e",{set:v10});
 }
 const v26 = v0();
-// With --stress-flush-code GC flushes the bytecode for v0 and v10
+// With --stress-flush-bytecode GC flushes the bytecode for v0 and v10
 gc();
 assertThrows(v0, TypeError);
 }
