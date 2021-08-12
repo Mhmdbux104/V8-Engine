@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49dd49c_d6a168e9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 802,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91824af2_e76389d5",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8539c5a_624a6687",
@@ -101,6 +119,24 @@
       "writtenOn": "2021-08-12T12:19:03Z",
       "side": 1,
       "message": "Similarly here, I don\u0027t think we should rely on this flag. The condition should be:\n  if (num_structs_ \u003e 0)\n\nOtherwise we rely on the assumption that using Liftoff implies that there is at least one struct type. It happens to be true currently but that will change when the struct types depend on the data.",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30dec3d_5c7b63a1",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8539c5a_624a6687",
       "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf3c24c8_b86437ef",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 830,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T14:04:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "677ed94c_3e10bf4b",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe9a4e37_dc5e30cc",
@@ -135,6 +189,24 @@
       "writtenOn": "2021-08-12T11:44:54Z",
       "side": 1,
       "message": "Please add a comment saying: \"Currently, WasmGenerator assumes this order for struct/array/signature definitions.\" or something similar.\nAlso, please add a full stop at the end of this line.",
+      "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d89033_1d9d9215",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1765,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-12T14:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9a4e37_dc5e30cc",
       "revId": "854bfd0f059ef471dd76c563cdc47412fb832076",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
