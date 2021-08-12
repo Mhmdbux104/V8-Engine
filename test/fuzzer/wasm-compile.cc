@@ -35,6 +35,8 @@ constexpr int kMaxGlobals = 64;
 constexpr int kMaxParameters = 15;
 constexpr int kMaxReturns = 15;
 constexpr int kMaxExceptions = 4;
+constexpr int kMaxTableSize = 32;
+constexpr int kMaxTables = 4;
 
 class DataRange {
   base::Vector<const uint8_t> data_;
@@ -1792,6 +1794,9 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     static_assert(kMaxFunctions >= 1, "need min. 1 function");
     int num_functions = 1 + (range.get<uint8_t>() % kMaxFunctions);
 
+    // Declared num_tables here to get a random byte before "range" ends.
+    int num_tables = 1 + (range.get<uint8_t>() % kMaxTables);
+
     for (int i = 1; i < num_functions; ++i) {
       FunctionSig* sig = GenerateSig(zone, &range, kFunctionSig,
                                      builder.NumTypes(), liftoff_as_reference);
@@ -1843,6 +1848,22 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
     builder.AllocateIndirectFunctions(num_functions);
     for (int i = 0; i < num_functions; ++i) {
       builder.SetIndirectFunction(i, i);
+    }
+
+    for (int i = 0; i < num_tables; i++) {
+      uint32_t min_size = range.get<uint8_t>() % kMaxTableSize;
+      uint32_t max_size =
+          range.get<uint8_t>() % (kMaxTableSize - min_size) + min_size;
+      bool is_externref = range.get<uint8_t>() % 2;
+      ValueType type;
+      if (is_externref) {
+        type = kWasmExternRef;
+      } else {
+        type = ValueType::Ref(
+            function_signatures[range.get<uint8_t>() % num_functions],
+            kNullable);
+      }
+      builder.AddTable(type, min_size, max_size);
     }
     builder.SetMaxMemorySize(32);
     // We enable shared memory to be able to test atomics.
