@@ -46,6 +46,30 @@
       },
       "revId": "15600e787ec13496ef6bec566612a5b351655f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554f3fed_d8dcb55d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-12T17:26:21Z",
+      "side": 1,
+      "message": "Yea the Bug for the original CL is what i meant, thanks!",
+      "parentUuid": "304ad673_8d06b2a9",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "15600e787ec13496ef6bec566612a5b351655f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
