@@ -34,6 +34,24 @@
       "parentUuid": "f427ccda_666207ee",
       "revId": "8581adaee602aa31f7480f26a008914c56174fde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6390368_1d5c9acd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-12T17:17:36Z",
+      "side": 1,
+      "message": "\u003e Ah, thanks, would this be the right place for vm-cage.h in BUILD.gn: https://chromium-review.googlesource.com/c/v8/v8/+/3090973 ?\n\nThat is exactly where I would put it :)\n\n\u003e There is already a separate CL to fix the bazel build: https://chromium-review.googlesource.com/c/v8/v8/+/3089167\n\nGreat, thanks!",
+      "parentUuid": "2c45eee4_c47d7914",
+      "revId": "8581adaee602aa31f7480f26a008914c56174fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
