@@ -16,6 +16,23 @@
       "message": "PTAL - We\u0027ll have to do more work on this but until then it should avoid a few problems on CF/canary over the weekend.",
       "revId": "b52218e4c633448cb056b5aa31402bbef05a0a74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fadfe3e3_78bc1653",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-12T14:51:24Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nnon-blocking: A crbug regression test would be nice to catch it if we re-introduce it",
+      "revId": "b52218e4c633448cb056b5aa31402bbef05a0a74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
