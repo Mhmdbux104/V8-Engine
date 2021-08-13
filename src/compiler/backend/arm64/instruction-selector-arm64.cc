@@ -3207,13 +3207,13 @@ void InstructionSelector::VisitWord64AtomicLoad(Node* node) {
   ArchOpcode opcode;
   switch (load_rep.representation()) {
     case MachineRepresentation::kWord8:
-      opcode = kArm64Word64AtomicLoadUint8;
+      opcode = kWord32AtomicLoadUint8;
       break;
     case MachineRepresentation::kWord16:
-      opcode = kArm64Word64AtomicLoadUint16;
+      opcode = kWord32AtomicLoadUint16;
       break;
     case MachineRepresentation::kWord32:
-      opcode = kArm64Word64AtomicLoadUint32;
+      opcode = kWord32AtomicLoadWord32;
       break;
     case MachineRepresentation::kWord64:
       opcode = kArm64Word64AtomicLoadUint64;
@@ -3248,13 +3248,13 @@ void InstructionSelector::VisitWord64AtomicStore(Node* node) {
   ArchOpcode opcode;
   switch (rep) {
     case MachineRepresentation::kWord8:
-      opcode = kArm64Word64AtomicStoreWord8;
+      opcode = kWord32AtomicStoreWord8;
       break;
     case MachineRepresentation::kWord16:
-      opcode = kArm64Word64AtomicStoreWord16;
+      opcode = kWord32AtomicStoreWord16;
       break;
     case MachineRepresentation::kWord32:
-      opcode = kArm64Word64AtomicStoreWord32;
+      opcode = kWord32AtomicStoreWord32;
       break;
     case MachineRepresentation::kWord64:
       opcode = kArm64Word64AtomicStoreWord64;
