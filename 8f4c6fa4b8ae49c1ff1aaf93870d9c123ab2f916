@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1edec9_badefa8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-13T21:56:05Z",
+      "side": 1,
+      "message": "Ptal, similar optimization to the i8x16 splat. Thanks Marat for pointing out AVX2 optimization.",
+      "revId": "8f4c6fa4b8ae49c1ff1aaf93870d9c123ab2f916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
