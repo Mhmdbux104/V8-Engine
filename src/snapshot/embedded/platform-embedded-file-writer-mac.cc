@@ -56,7 +56,7 @@ void PlatformEmbeddedFileWriterMac::DeclareSymbolGlobal(const char* name) {
   // prevents something along the compilation chain from messing with the
   // embedded blob. Using .global here causes embedded blob hash verification
   // failures at runtime.
-  STATIC_ASSERT(32 >= kCodeAlignment);
+  STATIC_ASSERT(32 >= kEmbeddedBlobCodeAlignment);
   fprintf(fp_, ".private_extern _%s\n", name);
 }
 
