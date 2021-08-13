@@ -33,6 +33,24 @@
       "message": "Thanks for jumping on this so quick. I\u0027m currently working on a more comprehensive CL that removes most of the redundant arch-specific 64bit opcodes for all platforms, and it\u0027d be easier to not rebase. WDYT about waiting for that CL?",
       "revId": "cf5319e1e55404fe66d45efe1a3f46fd4df2bc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca742c4_1227b957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-08-13T18:13:14Z",
+      "side": 1,
+      "message": "Oh yeah, no worries, I just sent this one out before I saw this message - https://chromium-review.googlesource.com/c/v8/v8/+/3094171. Happy to defer to your CL for all platforms. Saw the message and thought it would be some friday *fun*. :)",
+      "parentUuid": "5fa824aa_cddd0e57",
+      "revId": "cf5319e1e55404fe66d45efe1a3f46fd4df2bc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
