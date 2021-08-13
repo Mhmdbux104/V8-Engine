@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "505b8043_3679ee0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T15:45:46Z",
+      "side": 1,
+      "message": "Sorry for the revert! It was just the easiest thing to do in order to land the urgent security fixes.\nI created https://crbug.com/v8/12093 to gather ideas for making more room for opcodes. Other ideas are welcome of course.",
+      "revId": "2261e05333f0a1cb7db363c67b75dd611fb9cc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
