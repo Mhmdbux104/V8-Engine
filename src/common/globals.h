@@ -587,11 +587,21 @@ constexpr intptr_t kPointerAlignmentMask = kPointerAlignment - 1;
 constexpr intptr_t kDoubleAlignment = 8;
 constexpr intptr_t kDoubleAlignmentMask = kDoubleAlignment - 1;
 
-// Desired alignment for generated code is 32 bytes (to improve cache line
-// utilization).
+// Desired alignment for generated code is and 64 bytes on x64 (to use 64-bytes
+// loop header alignment) and 32 bytes (to improve cache line utilization) on
+// other architectures.
+#if V8_TARGET_ARCH_X64
+constexpr int kCodeAlignmentBits = 6;
+#else
 constexpr int kCodeAlignmentBits = 5;
+#endif
 constexpr intptr_t kCodeAlignment = 1 << kCodeAlignmentBits;
 constexpr intptr_t kCodeAlignmentMask = kCodeAlignment - 1;
+// Desired alignment for builtin is 32 bytes (to improve cache line
+// utilization).
+constexpr intptr_t kEmbeddedBlobCodeAlignmentBits = 5;
+constexpr intptr_t kEmbeddedBlobCodeAlignment =
+    1 << kEmbeddedBlobCodeAlignmentBits;
 
 const Address kWeakHeapObjectMask = 1 << 1;
 

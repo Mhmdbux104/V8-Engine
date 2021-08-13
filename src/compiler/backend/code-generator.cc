@@ -320,7 +320,11 @@ void CodeGenerator::AssembleCode() {
     // Align loop headers on vendor recommended boundaries.
     if (!tasm()->jump_optimization_info()) {
       if (block->ShouldAlignLoopHeader()) {
-        tasm()->LoopHeaderAlign();
+        if (code_kind() != CodeKind::BUILTIN) {
+          tasm()->LoopHeaderAlign();
+        } else {
+          tasm()->CodeTargetAlign();
+        }
       } else if (block->ShouldAlignCodeTarget()) {
         tasm()->CodeTargetAlign();
       }

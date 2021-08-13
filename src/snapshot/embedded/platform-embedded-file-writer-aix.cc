@@ -65,7 +65,7 @@ void PlatformEmbeddedFileWriterAIX::DeclareSymbolGlobal(const char* name) {
 }
 
 void PlatformEmbeddedFileWriterAIX::AlignToCodeAlignment() {
-  STATIC_ASSERT((1 << 5) >= kCodeAlignment);
+  STATIC_ASSERT((1 << 5) >= kEmbeddedBlobCodeAlignment);
   fprintf(fp_, ".align 5\n");
 }
 
