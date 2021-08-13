@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a8d1fdd_4afb23e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-13T22:03:05Z",
+      "side": 1,
+      "message": "Nice! LGTM, rubber-stamp for ppc and mips.",
+      "revId": "c857631546ced895dc50780f0f98e3205cf2219e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
