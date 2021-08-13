@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbffd2c1_25a0fcd3",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-08-13T18:20:18Z",
+      "side": 1,
+      "message": "VPBROADCASTW from AVX2 can do both in a single instruction",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 23
+      },
+      "revId": "a680e33e266e715fb522dc76383aee803c9e5920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
