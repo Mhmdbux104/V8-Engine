@@ -1,0 +1,152 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba6b9f8_076f488f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 27,
+        "endLine": 7,
+        "endChar": 31
+      },
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5460dbed_703af7ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "Can you add a \"[codegen] \" prefix to the CL title? That makes it easier to see which component is being modified here.",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebbe6d6e_ca15c922",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "Please wrap lines at 72 characters (see https://chromium.googlesource.com/chromium/src/+/refs/heads/main/docs/contributing.md#uploading-a-change-for-review).\nAlso, use full sentences and add proper punctuation please.",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5da2e1c0_6543aced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "Some first comments, and adding Georg as the original reviewer.\n\nI think especially the differentiation between builtins and non-builtins needs more motivation (in the form of comments).",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad5c97d_df64a155",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "Looks like the \"and\" should be removed.",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8a5a4b_a6fc4d22",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "What is the reason for having a different alignment for builtins?",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee95121_9af73210",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "nit: \"builtins\".",
+      "range": {
+        "startLine": 600,
+        "startChar": 25,
+        "endLine": 600,
+        "endChar": 32
+      },
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bc8b9f_180ba74a",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-13T14:17:13Z",
+      "side": 1,
+      "message": "This would be another place where a comment would be helpful.\nAlso, you can make the code more readable by inverting the condition (using \"\u003d\u003d\") and switching the if and else blocks.",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
