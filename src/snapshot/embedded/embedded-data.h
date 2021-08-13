@@ -123,7 +123,7 @@ class EmbeddedData final {
     return static_cast<uint32_t>(addr - start);
   }
 
-  // Padded with kCodeAlignment.
+  // Padded with kEmbeddedBlobCodeAlignment.
   // TODO(v8:11045): Consider removing code alignment.
   uint32_t PaddedInstructionSizeOfBuiltin(Builtin builtin) const {
     uint32_t size = InstructionSizeOfBuiltin(builtin);
@@ -230,7 +230,7 @@ class EmbeddedData final {
   static constexpr int PadAndAlignCode(int size) {
     // Ensure we have at least one byte trailing the actual builtin
     // instructions which we can later fill with int3.
-    return RoundUp<kCodeAlignment>(size + 1);
+    return RoundUp<kEmbeddedBlobCodeAlignment>(size + 1);
   }
   static constexpr int PadAndAlignData(int size) {
     // Ensure we have at least one byte trailing the actual builtin

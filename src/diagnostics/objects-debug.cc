@@ -1005,10 +1005,14 @@ void Code::CodeVerify(Isolate* isolate) {
   CHECK_LE(constant_pool_offset(), code_comments_offset());
   CHECK_LE(code_comments_offset(), unwinding_info_offset());
   CHECK_LE(unwinding_info_offset(), MetadataSize());
-  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
+  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this) && !is_builtin(),
                 IsAligned(InstructionStart(), kCodeAlignment));
-  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),
+  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this) && is_builtin(),
+                IsAligned(InstructionStart(), kEmbeddedBlobCodeAlignment));
+  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this) && !is_builtin(),
                 IsAligned(raw_instruction_start(), kCodeAlignment));
+  CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this) && is_builtin(),
+                IsAligned(raw_instruction_start(), kEmbeddedBlobCodeAlignment));
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     CHECK_EQ(*this, code_data_container(kAcquireLoad).code());
   }

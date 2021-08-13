@@ -74,7 +74,7 @@ void PlatformEmbeddedFileWriterGeneric::DeclareSymbolGlobal(const char* name) {
 }
 
 void PlatformEmbeddedFileWriterGeneric::AlignToCodeAlignment() {
-  STATIC_ASSERT(32 >= kCodeAlignment);
+  STATIC_ASSERT(32 >= kEmbeddedBlobCodeAlignment);
   fprintf(fp_, ".balign 32\n");
 }
 

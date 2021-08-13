@@ -284,7 +284,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
         static_cast<uint32_t>(code.raw_instruction_size());
     uint32_t metadata_size = static_cast<uint32_t>(code.raw_metadata_size());
 
-    DCHECK_EQ(0, raw_code_size % kCodeAlignment);
+    DCHECK_EQ(0, raw_code_size % kEmbeddedBlobCodeAlignment);
     const int builtin_index = static_cast<int>(builtin);
     layout_descriptions[builtin_index].instruction_offset = raw_code_size;
     layout_descriptions[builtin_index].instruction_length = instruction_size;
