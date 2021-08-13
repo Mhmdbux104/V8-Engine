@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "249a1124_67a4fce2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-13T11:49:05Z",
+      "side": 1,
+      "message": "Hey, I tried to add generated table. Let me know if anything should be changed. Thank you.",
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

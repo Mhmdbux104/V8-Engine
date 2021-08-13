@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ad65ca_974cdf88",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-13T11:49:05Z",
+      "side": 1,
+      "message": "I removed move(range) part, because after that range always become 0, so num_tables were generated incorrectly, let me know if it shouldn\u0027t be done.",
+      "range": {
+        "startLine": 1828,
+        "startChar": 32,
+        "endLine": 1828,
+        "endChar": 46
+      },
+      "revId": "77164af7b2bf33b9c50264487bd525687d2c453b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
