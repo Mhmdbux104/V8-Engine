@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fd6aec_8409a571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-13T15:21:42Z",
+      "side": 1,
+      "message": "Nice, thanks. I have one comment.",
+      "revId": "5896ed641b23e81a0f1afa95c891e6719b804215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15892618_b28e9537",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1858,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-13T15:21:42Z",
+      "side": 1,
+      "message": "We should also have kWasmFuncRef tables (i.e. tables without a specific function type) also, given that those are all you have in current Wasm (before the Typed Function References proposal).",
+      "revId": "5896ed641b23e81a0f1afa95c891e6719b804215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
