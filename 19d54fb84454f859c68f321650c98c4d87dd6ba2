@@ -134,6 +134,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "797ce886_324aa2ee",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-13T16:00:46Z",
+      "side": 1,
+      "message": "I think most of the builtins do not contain loop with large iteration count (correct me if I\u0027m wrong). Using the 64-byte alignment for builtin will increase the embedded blob size by 30KB (~1.9%). Currently the embedded blob is remapped to the code range so it might result in larger memory overhead.",
+      "parentUuid": "7c8a5a4b_a6fc4d22",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
