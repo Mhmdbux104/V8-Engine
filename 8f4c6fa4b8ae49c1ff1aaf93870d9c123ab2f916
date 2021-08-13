@@ -16,6 +16,29 @@
       "message": "Ptal, similar optimization to the i8x16 splat. Thanks Marat for pointing out AVX2 optimization.",
       "revId": "8f4c6fa4b8ae49c1ff1aaf93870d9c123ab2f916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a9b54e_2f0ac974",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-08-13T22:03:48Z",
+      "side": 1,
+      "message": "Maybe call it I16x8SplatPreAVX2? SSE in the name is confusing as it also handles AVX1 codegen.",
+      "range": {
+        "startLine": 419,
+        "startChar": 27,
+        "endLine": 419,
+        "endChar": 40
+      },
+      "revId": "8f4c6fa4b8ae49c1ff1aaf93870d9c123ab2f916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
