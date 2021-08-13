@@ -16,6 +16,23 @@
       "message": "LGTM, neat!",
       "revId": "cf5319e1e55404fe66d45efe1a3f46fd4df2bc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa824aa_cddd0e57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-13T17:58:04Z",
+      "side": 1,
+      "message": "Thanks for jumping on this so quick. I\u0027m currently working on a more comprehensive CL that removes most of the redundant arch-specific 64bit opcodes for all platforms, and it\u0027d be easier to not rebase. WDYT about waiting for that CL?",
+      "revId": "cf5319e1e55404fe66d45efe1a3f46fd4df2bc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
