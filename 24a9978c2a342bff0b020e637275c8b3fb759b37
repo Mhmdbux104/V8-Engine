@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a86cb3_94734956",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-13T14:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c69e0931_24ce01ca",
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4797add8_47bd08d9",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-08-13T13:10:02Z",
       "side": 1,
       "message": "nit: For this pattern we usually use a ternary expression:\n  ValueType type \u003d is_externref\n    ? kWasmExternref\n    : ValueType::Ref(function_signatures[range.get\u003cuint8_t\u003e() % num_functions], kNullable);",
+      "range": {
+        "startLine": 1855,
+        "startChar": 0,
+        "endLine": 1862,
+        "endChar": 7
+      },
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fe2a4cb_d9c474ba",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-13T14:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4797add8_47bd08d9",
       "range": {
         "startLine": 1855,
         "startChar": 0,
