@@ -33,6 +33,24 @@
       "message": "nit: to avoid setting type twice, you should do\n  ValueType type \u003d which_ref \u003d\u003d 0 ? \u003ccase0\u003e : which_ref \u003d\u003d 1 ? \u003ccase1\u003e : \u003ccase2\u003e ;",
       "revId": "e93b7e2dbc30dbda7ede851e4a396a3ba3ecebeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45372b22_131908a7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1856,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-13T20:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "724ea9f6_021acdd6",
+      "revId": "e93b7e2dbc30dbda7ede851e4a396a3ba3ecebeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
