@@ -16,6 +16,63 @@
       "message": "Hey, I tried to add generated table. Let me know if anything should be changed. Thank you.",
       "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "631bd76d_c3107849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-13T13:10:02Z",
+      "side": 1,
+      "message": "Thanks for addressing my comments from the previous CL. :)\nLooks good with some minor comments.",
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69e0931_24ce01ca",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-13T13:10:02Z",
+      "side": 1,
+      "message": "We should also fuzz modules without tables:\n  int num_tables \u003d range.get\u003cuint8_t\u003e() % (kMaxTables + 1);",
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4797add8_47bd08d9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1862,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-08-13T13:10:02Z",
+      "side": 1,
+      "message": "nit: For this pattern we usually use a ternary expression:\n  ValueType type \u003d is_externref\n    ? kWasmExternref\n    : ValueType::Ref(function_signatures[range.get\u003cuint8_t\u003e() % num_functions], kNullable);",
+      "range": {
+        "startLine": 1855,
+        "startChar": 0,
+        "endLine": 1862,
+        "endChar": 7
+      },
+      "revId": "24a9978c2a342bff0b020e637275c8b3fb759b37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
