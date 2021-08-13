@@ -16,6 +16,75 @@
       "message": "thank you.",
       "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92548a31_ece5a396",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-13T08:56:01Z",
+      "side": 1,
+      "message": "LA -\u003e LOONG",
+      "range": {
+        "startLine": 281,
+        "startChar": 18,
+        "endLine": 281,
+        "endChar": 19
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae63fbb1_3281f8c3",
+        "filename": "src/codegen/loong64/assembler-loong64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-13T08:56:01Z",
+      "side": 1,
+      "message": "LA -\u003e LOONG",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 7
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fb728b_c7b72b7d",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-13T08:56:01Z",
+      "side": 1,
+      "message": "LA -\u003e LOONG\n\nPlease go through the whole patchset and replace all \"LA\" references with \"LOONG\"",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
