@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ab11a3_0d268c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-13T20:44:54Z",
+      "side": 1,
+      "message": "Deepti, updated the implementation, and added a note about why we want that DCHECK, ptal, thanks!",
+      "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b31ba6_d391bcb3",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-13T20:44:54Z",
+      "side": 1,
+      "message": "Unfortunately, this hack is needed to identify (on IA32) whether an |Operand| is really a stack operand or a wrapper around a register. Add this DCHECK to ensure that on IA32, we call into the correct function here. When |Operand| is a stack operand, we can save a move.",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
