@@ -447,7 +447,7 @@ struct V8_DEPRECATE_SOON("Use v8::Local<v8::Value> instead.") ApiObject {
  *    void FastMethodWithOptions(int param, FastApiCallbackOptions& options);
  * \endcode
  */
-struct FastApiCallbackOptions {
+struct alignas(uintptr_t) FastApiCallbackOptions {
   /**
    * Creates a new instance of FastApiCallbackOptions for testing purpose.  The
    * returned instance may be filled with mock data.

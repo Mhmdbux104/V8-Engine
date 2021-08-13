@@ -16,7 +16,7 @@
 // and resetting these counters.
 
 // Make sure to sync the following with src/compiler/globals.h.
-#if defined(V8_TARGET_ARCH_X64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64)
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
@@ -50,6 +50,8 @@ class FastCApiObject {
     if (should_fallback) {
       options.fallback = 1;
       return 0;
+    } else {
+      options.fallback = 0;
     }
 
     return static_cast<double>(arg_i32) + static_cast<double>(arg_u32) +
