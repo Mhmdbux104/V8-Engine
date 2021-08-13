@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad83d8d_e624769e",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-13T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92548a31_ece5a396",
+      "range": {
+        "startLine": 281,
+        "startChar": 18,
+        "endLine": 281,
+        "endChar": 19
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae63fbb1_3281f8c3",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776d0584_250303ff",
+        "filename": "src/codegen/loong64/assembler-loong64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-13T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae63fbb1_3281f8c3",
+      "range": {
+        "startLine": 264,
+        "startChar": 5,
+        "endLine": 264,
+        "endChar": 7
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fb728b_c7b72b7d",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-13T08:56:01Z",
       "side": 1,
       "message": "LA -\u003e LOONG\n\nPlease go through the whole patchset and replace all \"LA\" references with \"LOONG\"",
+      "range": {
+        "startLine": 163,
+        "startChar": 38,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "80ee8ea1fcf3af610d2faab1a84233472feac7b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d08a3d7_be0eac39",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-13T10:34:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93fb728b_c7b72b7d",
       "range": {
         "startLine": 163,
         "startChar": 38,
