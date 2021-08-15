@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6e6a71_6dbd0484",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-08-15T15:36:13Z",
+      "side": 1,
+      "message": "I see build errors in the Chromium CL https://chromium-review.googlesource.com/c/chromium/src/+/3027405 that uses the TryCopyAndConvertArrayToCppBuffer overloads due to the fact that a couple of functions have been deleted from src/api/api.cc.\n\nI realize that it made sense to delete them as no unit tests was using them. What happens is that in include/v8-fast-api-calls.h we have defined specializations for TryCopyAndConvertArrayToCppBuffer:\n\n  template \u003cconst CTypeInfo* type_info, typename T\u003e\n  bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer(\n      Local\u003cArray\u003e src, T* dst, uint32_t max_length);\n\n  template \u003c\u003e\n  inline bool V8_WARN_UNUSED_RESULT\n  TryCopyAndConvertArrayToCppBuffer\u003c\u0026kTypeInfoInt32, int32_t\u003e(\n      Local\u003cArray\u003e src, int32_t* dst, uint32_t max_length) {\n    return CopyAndConvertArrayToCppBufferInt32(src, dst, max_length);\n  }\n\n  template \u003c\u003e\n  inline bool V8_WARN_UNUSED_RESULT\n  TryCopyAndConvertArrayToCppBuffer\u003c\u0026kTypeInfoFloat64, double\u003e(\n      Local\u003cArray\u003e src, double* dst, uint32_t max_length) {\n    return CopyAndConvertArrayToCppBufferFloat64(src, dst, max_length);\n  }\n  \nthe generic template function is defined in src/api/api-inl.h:\n\n  template \u003cconst CTypeInfo* type_info, typename T\u003e\n  inline bool V8_EXPORT TryCopyAndConvertArrayToCppBuffer(Local\u003cArray\u003e src,\n                                                          T* dst,\n                                                          uint32_t max_length) {\n    return CopyAndConvertArrayToCppBuffer\u003ctype_info, T\u003e(src, dst, max_length);\n  }\n\nThe test for this should be AddAllSequenceFastCallback() from d8-test.cc, which calls TryCopyAndConvertArrayToCppBuffer for doubles, for example. File d8-test.cc includes both v8-fast-api-calls.h and api-inl.h but uses the non-specialized generic template defined in api-inl.h ignoring the specializations from v8-fast-api-calls.h.\n\nI didn\u0027t realize that, this was a mistake, but I could not find a fix...",
+      "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
