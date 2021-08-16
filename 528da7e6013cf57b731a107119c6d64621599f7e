@@ -33,6 +33,24 @@
       "message": "Not sure what happened, but Gerrit removed mlippautz and ahaas as reviewers/CC when I uploaded a new PS, and also removed Michael\u0027s +1 :/\nWeird...\nMichael, can you please click again?",
       "revId": "528da7e6013cf57b731a107119c6d64621599f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3ddf55_fc2d5777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-16T16:40:32Z",
+      "side": 1,
+      "message": "Ha, not needed, your +1 reappeared after I re-added you :D",
+      "parentUuid": "90329652_49f4139e",
+      "revId": "528da7e6013cf57b731a107119c6d64621599f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
