@@ -388,6 +388,12 @@
   'test-serialize/StartupSerializerTwice': [SKIP],
   'test-serialize/StartupSerializerOnceRunScript': [SKIP],
   'test-serialize/StartupSerializerTwiceRunScript': [SKIP],
+
+  # MIPS sign-extend the loaded 32-bit value.
+  'test-run-wasm-atomics64/RunWasmLiftoff_I64AtomicStoreLoad32U': [SKIP],
+  'test-run-wasm-atomics64/RunWasmLiftoff_I64AtomicLoad32U': [SKIP],
+  'test-run-wasm-atomics64/RunWasmTurbofan_I64AtomicStoreLoad32U': [SKIP],
+  'test-run-wasm-atomics64/RunWasmTurbofan_I64AtomicLoad32U': [SKIP],
 }],  # 'arch == mips64el or arch == mips64'
 
 ##############################################################################
