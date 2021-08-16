@@ -152,6 +152,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76dbe264_cca38583",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-16T06:41:29Z",
+      "side": 1,
+      "message": "I\u0027m not sure the 30KB savings are worth special-casing builtins. I\u0027m tending towards keeping builtins consistent with Code objects.\n\nThat said, are we convinced of the size-speed tradeoff for Code objects? We\u0027ll see the same increased code sizes there..",
+      "parentUuid": "797ce886_324aa2ee",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
