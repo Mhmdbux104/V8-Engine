@@ -16,6 +16,23 @@
       "message": "Leszek, could you do owner-review of compiler-dispatcher? Thanks!",
       "revId": "0234134305a17bf97347292411aa9dc3695b5e66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e99c970_e2fac110",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-16T08:58:43Z",
+      "side": 1,
+      "message": "leszek: ping",
+      "revId": "0234134305a17bf97347292411aa9dc3695b5e66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
