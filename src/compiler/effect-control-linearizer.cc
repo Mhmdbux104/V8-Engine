@@ -5465,6 +5465,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   __ Branch(is_zero, &if_success, &if_error);
 
   __ Bind(&if_success);
+
   __ Goto(&merge, fast_call_result);
 
   // Generate direct slow call.
