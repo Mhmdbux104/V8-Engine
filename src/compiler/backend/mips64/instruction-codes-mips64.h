@@ -389,6 +389,7 @@ namespace compiler {
   V(Mips64I16x8UConvertI8x16High)            \
   V(Mips64I8x16SConvertI16x8)                \
   V(Mips64I8x16UConvertI16x8)                \
+  V(Mips64Word64AtomicLoadUint32)            \
   V(Mips64Word64AtomicLoadUint64)            \
   V(Mips64Word64AtomicStoreWord64)           \
   V(Mips64Word64AtomicAddUint64)             \
