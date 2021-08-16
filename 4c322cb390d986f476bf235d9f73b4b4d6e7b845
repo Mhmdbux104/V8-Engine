@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f3b294f_803d3fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-16T17:42:53Z",
+      "side": 1,
+      "message": "Thanks for fixing this corner case!",
+      "revId": "4c322cb390d986f476bf235d9f73b4b4d6e7b845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "47ebddad_20b53645",
         "filename": "src/builtins/builtins-string.tq",
         "patchSetId": 1
