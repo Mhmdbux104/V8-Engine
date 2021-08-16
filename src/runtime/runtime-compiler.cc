@@ -10,7 +10,7 @@
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
-#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
+#include "src/compiler-dispatcher/compile-dispatcher.h"
 #include "src/compiler/pipeline.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/arguments-inl.h"

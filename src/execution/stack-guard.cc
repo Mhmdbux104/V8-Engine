@@ -4,7 +4,7 @@
 
 #include "src/execution/stack-guard.h"
 
-#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
+#include "src/compiler-dispatcher/compile-dispatcher.h"
 #include "src/execution/interrupts-scope.h"
 #include "src/execution/isolate.h"
 #include "src/execution/runtime-profiler.h"

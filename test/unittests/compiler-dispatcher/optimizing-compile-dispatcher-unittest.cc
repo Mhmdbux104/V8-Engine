@@ -2,13 +2,12 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
-
 #include "src/api/api-inl.h"
 #include "src/base/atomic-utils.h"
 #include "src/base/platform/semaphore.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/optimized-compilation-info.h"
+#include "src/compiler-dispatcher/compile-dispatcher.h"
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
@@ -83,7 +82,7 @@ TEST_F(OptimizingCompileDispatcherTest, NonBlockingFlush) {
   OptimizingCompileDispatcher dispatcher(i_isolate());
   ASSERT_TRUE(OptimizingCompileDispatcher::Enabled());
   ASSERT_TRUE(dispatcher.IsQueueAvailable());
-  dispatcher.QueueForOptimization(job);
+  dispatcher.Enqueue(job);
 
   // Busy-wait for the job to run on a background thread.
   while (!job->IsBlocking()) {
