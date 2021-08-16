@@ -7,10 +7,16 @@
 
 #include <stack>
 
-#include "include/v8.h"
+#include "include/v8-local-handle.h"
+#include "include/v8-promise.h"
+#include "include/v8-template.h"
 #include "src/objects/objects.h"
 
 namespace v8 {
+
+class Function;
+class Isolate;
+class Value;
 
 using async_id_t = double;
 
