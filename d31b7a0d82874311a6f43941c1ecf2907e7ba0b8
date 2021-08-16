@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1acc435_a8be3e3d",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T14:51:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72dbbc07_78ceee22",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "d31b7a0d82874311a6f43941c1ecf2907e7ba0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bef0fda_cfc79b58",
