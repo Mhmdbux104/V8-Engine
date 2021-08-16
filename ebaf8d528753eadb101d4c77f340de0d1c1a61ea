@@ -33,6 +33,24 @@
       "message": "LGTM, thanks Paolo! And sorry for the extra churn introduced by my CL.",
       "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc47884_c845f2e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-16T06:26:02Z",
+      "side": 1,
+      "message": "I see, thanks for the investigation! Should we change the test somehow to use the specialized versions of the template definition?",
+      "parentUuid": "1f6e6a71_6dbd0484",
+      "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
