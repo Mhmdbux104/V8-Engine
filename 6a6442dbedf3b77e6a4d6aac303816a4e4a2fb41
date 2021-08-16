@@ -138,6 +138,24 @@
       "parentUuid": "ab5057ea_acf9e52e",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bdfb68_b5e02251",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-16T09:50:36Z",
+      "side": 1,
+      "message": "Sorry, my bad.\n\nI\u0027m getting a compilation error though:\n\nFAILED: cctest \npython3 \"../../build/toolchain/gcc_link_wrapper.py\" --output\u003d\"./cctest\" -- ../../third_party/llvm-build/Release+Asserts/bin/clang++ -pie -fuse-ld\u003dlld -Wl,--fatal-warnings -Wl,--build-id -fPIC -Wl,-z,noexecstack -Wl,-z,relro -Wl,--color-diagnostics -Wl,--no-call-graph-profile-sort -m64 -Werror -Wl,--gdb-index -rdynamic -nostdlib++ --sysroot\u003d../..\n/build/linux/debian_sid_amd64-sysroot -Wl,-z,defs -Wl,--as-needed -pie -Wl,--disable-new-dtags -Wl,-rpath\u003d\\$ORIGIN -Wl,-O2 -Wl,--gc-sections -o \"./cctest\" -Wl,--start-group @\"./cctest.rsp\" ./libv8_libbase.so ./libv8_libplatform.so ./libicui18n.so ./libicuuc.so ./libv8_for_testing.so ./libv8_debug_helper.so ./libc++.so -Wl,--end-group  -ldl -lpth\nread -lrt\nld.lld: error: undefined symbol: v8::internal::Simulator::get_register(int) const\n\u003e\u003e\u003e referenced by simulator-loong64.h:260 (../../src/execution/loong64/simulator-loong64.h:260)\n\u003e\u003e\u003e               obj/test/cctest/cctest_sources/trace-extension.o:(v8::internal::ExternalCallbackScope::ExternalCallbackScope(v8::internal::Isolate*, unsigned long))",
+      "parentUuid": "d2bb68fd_d6687b06",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
