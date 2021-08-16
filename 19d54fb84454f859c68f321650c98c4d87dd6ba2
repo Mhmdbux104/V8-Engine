@@ -170,6 +170,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc830d1a_7ca57114",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-16T07:07:48Z",
+      "side": 1,
+      "message": "Ok, we will remove the special case for builtins.\n\nFor the size-speed tradeoff, the Bug: 1231471 shows that it can fix the -19.9% regression in JSTests/Operators/Equal-NumberOddball brought by the 64-byte loop header alignment. We can do more test to see the its impact (speed and size) to others. \n\nBtw, is it possible for us to do the internal test listed in the Bug (like JSTests) in pinpoint? I don\u0027t find the entry for it.",
+      "parentUuid": "76dbe264_cca38583",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
