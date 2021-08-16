@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "863c0141_333c7f48",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-16T16:43:59Z",
+      "side": 1,
+      "message": "I actually replaced the parameter with a base::Optional, which means that the caller is responsible for passing it and we don\u0027t need the #define in that case.\n\n(All current callers pass a value.)",
+      "parentUuid": "4f6e0ba9_6fe297af",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 10
+      },
+      "revId": "d31b7a0d82874311a6f43941c1ecf2907e7ba0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5bef0fda_cfc79b58",
