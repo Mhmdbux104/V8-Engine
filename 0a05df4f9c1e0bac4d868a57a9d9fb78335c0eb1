@@ -116,6 +116,24 @@
       "parentUuid": "13eb9a5c_874bfb35",
       "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d246df_3001cf0c",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-16T16:29:30Z",
+      "side": 1,
+      "message": "Done in this CL https://crrev.com/c/3098188",
+      "parentUuid": "2b5e4ea4_244b7b3f",
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
