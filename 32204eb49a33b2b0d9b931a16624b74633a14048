@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f2dff7_dcd79afb",
+        "filename": "builders/try.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-16T16:02:30Z",
+      "side": 1,
+      "message": "Please don\u0027t change this here.",
+      "range": {
+        "startLine": 220,
+        "startChar": 4,
+        "endLine": 220,
+        "endChar": 29
+      },
+      "revId": "32204eb49a33b2b0d9b931a16624b74633a14048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
