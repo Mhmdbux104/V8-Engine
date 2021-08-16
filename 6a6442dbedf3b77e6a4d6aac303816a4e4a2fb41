@@ -103,6 +103,23 @@
       "parentUuid": "4171eac6_7d050aef",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5057ea_acf9e52e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-16T08:33:28Z",
+      "side": 1,
+      "message": "I\u0027m unable to do a local simulator build (gn args: target_cpu \u003d \"loong64\"). I think there is some stuff missing for loong64 in build/toolchain/.",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
