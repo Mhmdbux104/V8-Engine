@@ -210,6 +210,24 @@
       "parentUuid": "2cfd5497_d6834081",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24c6fb8_503f20c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-16T11:55:31Z",
+      "side": 1,
+      "message": "build failed only with is_component_build \u003d true and use_goma \u003d true.\nmips, riscv, ppc have the same issue, will fix in another cl.",
+      "parentUuid": "1bac461f_d892632f",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
