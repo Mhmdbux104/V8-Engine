@@ -282,6 +282,24 @@
       "parentUuid": "e1a10e2a_7d7ec9eb",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c292679d_f3d5408f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-16T12:33:38Z",
+      "side": 1,
+      "message": "I see. Thank you.\nI want to use yuyin-hf@loongson.cn to submit code in the future, but it is not my Google account, when I use it to register for a Google account, it is need a mobile number to activate, but the Chinese mobile number doesn\u0027t seem to work, so I used xwafish@gmail to push this patch.",
+      "parentUuid": "be3280f1_2272ec11",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
