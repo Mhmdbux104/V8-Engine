@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20689f3_ac715683",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2076,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-16T14:28:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d08838_b19dd4e8",
+      "revId": "f99e38c124f7d3b26ae63873a23bfc51da2a7679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c67765b8_1bdfc2dd",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-16T11:16:10Z",
       "side": 1,
       "message": "At this point are we guaranteed to have a String? If so we can use more specific types here and in callers.",
+      "revId": "f99e38c124f7d3b26ae63873a23bfc51da2a7679",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0da64ea9_23a392f5",
+        "filename": "src/objects/lookup.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-16T14:28:28Z",
+      "side": 1,
+      "message": "Yes, we are. Changed to use String.",
+      "parentUuid": "c67765b8_1bdfc2dd",
       "revId": "f99e38c124f7d3b26ae63873a23bfc51da2a7679",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
