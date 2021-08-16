@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "753b6411_476a9823",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-16T10:30:47Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "4c322cb390d986f476bf235d9f73b4b4d6e7b845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47ebddad_20b53645",
+        "filename": "src/builtins/builtins-string.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-16T10:30:47Z",
+      "side": 1,
+      "message": "This assignment got lost with the old code when a value was returned here that would take the JSAny/runtime path below.",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "4c322cb390d986f476bf235d9f73b4b4d6e7b845",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
