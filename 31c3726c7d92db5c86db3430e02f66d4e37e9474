@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74031529_7f769b89",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T15:21:55Z",
+      "side": 1,
+      "message": "This is the \"complicated\" part of allowing allocations in prefinalizers.\nWe can prohibit that by adding a CHECK in RegisterPrefinalizer above, but I don\u0027t think it makes to allow allocation only of objects that don\u0027t have a prefinalizer.\nWe do need to be careful here because if a prefinalizer allocates a prefinalizer, we will never have an empty prefinalizers queue.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "31c3726c7d92db5c86db3430e02f66d4e37e9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
