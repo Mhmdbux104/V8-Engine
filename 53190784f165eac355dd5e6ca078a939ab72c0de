@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a597c8b_5b829236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T21:40:07Z",
+      "side": 1,
+      "message": "I\u0027ll draft an email tomorrow",
+      "parentUuid": "d20db4df_fde068f4",
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "780d3773_63312b70",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-16T19:58:42Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `current_ordered_pre_finalizers_`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbaf14e3_3704b12c",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T21:40:07Z",
+      "side": 1,
+      "message": "It wasn\u0027t supposed to current_ordered_pre_finalizers_. current_ordered_pre_finalizers_ is just a pointer to either ordered_pre_finalizers_ or new_ordered_pre_finalizers_ and the idea was to check that the prefinalizer isn\u0027t registered in any of them.\n\nNow, after moving new_ordered_pre_finalizers_ to the stack, it will need to be current_ordered_pre_finalizers_ because that will be the only way to check new_ordered_pre_finalizers_ (when registering outside of other prefinalizers, we will end up checking ordered_pre_finalizers_ twice).",
+      "parentUuid": "780d3773_63312b70",
       "range": {
         "startLine": 48,
         "startChar": 12,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "123ed15b_5d31642f",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T21:40:07Z",
+      "side": 1,
+      "message": "Done. Thanks.",
+      "parentUuid": "195cdda9_93bb0111",
+      "range": {
+        "startLine": 65,
+        "startChar": 37,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dda4d882_d0c56678",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-08-16T19:58:42Z",
       "side": 1,
       "message": "nit: Add a comment that says that newly added objects with pre-finalizers are always going to survive the current GC cycle which is why they can be added after clearing out the old ones.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b47e0e8_8446a635",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-16T21:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dda4d882_d0c56678",
       "range": {
         "startLine": 74,
         "startChar": 2,
