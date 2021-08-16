@@ -5,10 +5,13 @@
 #ifndef V8_UTIL_H_
 #define V8_UTIL_H_
 
-#include "v8.h"  // NOLINT(build/include_directory)
 #include <assert.h>
+
 #include <map>
 #include <vector>
+
+#include "v8-persistent-handle.h"  // NOLINT(build/include_directory)
+#include "v8-template.h"           // NOLINT(build/include_directory)
 
 /**
  * Support for Persistent containers.
