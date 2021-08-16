@@ -68,6 +68,23 @@
       "parentUuid": "db91ed40_63e6a7dc",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127ede85_5720c5f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-16T07:31:28Z",
+      "side": 1,
+      "message": "Lutz, this is a new port of V8. Could you take care of creating the corresponding monorail labels, mail alias, auto CC etc? Thanks!",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
