@@ -188,6 +188,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9816cfae_775a5b7b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-16T07:15:51Z",
+      "side": 1,
+      "message": "The JSTests/ microbenchmarks are usually not that strong of a signal and I wouldn\u0027t say they justify an overall code size increase. The EarleyBoyer regression looks more relevant, to me it\u0027s still not a clear decision.\n\nNo, afaik pinpoint can\u0027t do JSTests.",
+      "parentUuid": "fc830d1a_7ca57114",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
