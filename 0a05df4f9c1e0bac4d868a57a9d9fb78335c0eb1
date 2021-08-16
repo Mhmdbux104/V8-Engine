@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b56fe3f_80369496",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-16T15:05:30Z",
+      "side": 1,
+      "message": "nit: On console we usually have the order release first debug later, like the two existing mac bots. Please use that convention (even if it\u0027s not alphabetic).\n\nAlso, maybe add these new builders behind the two existing ones? We mostly add new builders to the right...",
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b9f677_d9e45fe0",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-16T15:05:30Z",
+      "side": 1,
+      "message": "I assume that\u0027s the default and can be dropped?",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 32
+      },
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13eb9a5c_874bfb35",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-16T15:05:30Z",
+      "side": 1,
+      "message": "Fly-by: Could you check why this builder doesn\u0027t specify \"builder_group\": \"client.v8\" like the others? If it is the default, then all builders could drop it. It should be the default...\n\nIf it can be dropped, please drop for all builders in a separate CL to not pollute this one.",
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
