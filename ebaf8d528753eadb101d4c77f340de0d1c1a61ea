@@ -69,6 +69,24 @@
       "parentUuid": "3bc47884_c845f2e3",
       "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21aa48b2_9202d3a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-16T12:36:27Z",
+      "side": 1,
+      "message": "Yeah, I\u0027ve tried using EXPORT_TEMPLATE_DECLARE/DEFINE in the public header too, but they are unavailable. Not sure what would be the right approach here. Maybe Camillo could give us a pointer?",
+      "parentUuid": "6a133e4b_1d2e223c",
+      "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
