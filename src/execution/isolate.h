@@ -2383,7 +2383,7 @@ class StackLimitCheck {
 // That is why it checks only for a stack overflow and termination.
 #define STACK_CHECK(isolate, result_value)                   \
   do {                                                       \
-    StackLimitCheck stack_check(isolate);                    \
+    i::StackLimitCheck stack_check(isolate);                 \
     if (stack_check.InterruptRequested()) {                  \
       if (stack_check.HasOverflowed()) {                     \
         isolate->StackOverflow();                            \
