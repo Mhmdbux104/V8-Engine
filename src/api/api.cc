@@ -2419,14 +2419,17 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
                      InternalEscapableScope);
 
   i::Handle<i::String> str = Utils::OpenHandle(*(source->source_string));
-
+  i::ScriptDetails script_details = GetScriptDetails(
+      isolate, source->resource_name, source->resource_line_offset,
+      source->resource_column_offset, source->source_map_url,
+      source->host_defined_options, source->resource_options);
   std::unique_ptr<i::AlignedCachedData> cached_data;
   if (options == kConsumeCodeCache) {
     if (source->consume_cache_task) {
       // If there's a cache consume task, finish it
       i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info =
           source->consume_cache_task->impl_->Finish(isolate, str,
-                                                    source->resource_options);
+                                                    script_details);
       i::Handle<i::SharedFunctionInfo> result;
       if (maybe_function_info.ToHandle(&result)) {
         RETURN_ESCAPED(ToApiHandle<UnboundScript>(result));
@@ -2445,10 +2448,6 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
 
   i::Handle<i::SharedFunctionInfo> result;
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileScript");
-  i::ScriptDetails script_details = GetScriptDetails(
-      isolate, source->resource_name, source->resource_line_offset,
-      source->resource_column_offset, source->source_map_url,
-      source->host_defined_options, source->resource_options);
   i::MaybeHandle<i::SharedFunctionInfo> maybe_function_info =
       i::Compiler::GetSharedFunctionInfoForScript(
           isolate, str, script_details, nullptr, cached_data.get(), options,
