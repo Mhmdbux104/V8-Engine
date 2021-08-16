@@ -1671,6 +1671,94 @@ void MacroAssembler::DropUnderReturnAddress(int stack_elements,
   PushReturnAddressFrom(scratch);
 }
 
+void TurboAssembler::PushArguments(Register array, Register argc,
+                                   Register scratch, bool dereference_handles,
+                                   ArgumentsCountMode mode) {
+  DCHECK(!AreAliased(array, argc, scratch));
+  Register counter = scratch;
+  Label loop, entry;
+  if (mode == kCountIncludesReceiver) {
+    leaq(counter, Operand(argc, -1));
+  } else {
+    movq(counter, argc);
+  }
+  jmp(&entry);
+  bind(&loop);
+  Operand value(array, counter, times_system_pointer_size, 0);
+  if (dereference_handles) {
+    movq(kScratchRegister, value);
+    value = Operand(kScratchRegister, 0);
+  }
+  Push(value);
+  bind(&entry);
+  decq(counter);
+  j(greater_equal, &loop, Label::kNear);
+}
+
+void TurboAssembler::CopyArguments(Register src, Register dest, Register count,
+                                   Register scratch,
+                                   bool load_from_fixed_array) {
+  Register value = kScratchRegister;
+  Register current = scratch;
+  Label loop, entry;
+  Move(current, 0);
+  jmp(&entry);
+  bind(&loop);
+  if (load_from_fixed_array) {
+    LoadAnyTaggedField(value, FieldOperand(src, current, times_tagged_size,
+                                           FixedArray::kHeaderSize));
+    // Turn the hole into undefined as we go.
+    Label push;
+    CompareRoot(value, RootIndex::kTheHoleValue);
+    j(not_equal, &push, Label::kNear);
+    LoadRoot(value, RootIndex::kUndefinedValue);
+    bind(&push);
+  } else {
+    movq(value, Operand(src, current, times_system_pointer_size, 0));
+  }
+  movq(Operand(dest, current, times_system_pointer_size, 0), value);
+  incq(current);
+  bind(&entry);
+  cmpq(current, count);
+  j(less, &loop, Label::kNear);
+}
+
+void TurboAssembler::ShiftArguments(Register count, Register argc,
+                                    Register pointer_to_new_space,
+                                    Register scratch1, Register scratch2,
+                                    ArgumentsCountMode mode) {
+  // Use pointer_to_new_space as scratch until we set it to the correct value at
+  // the end.
+  Register old_rsp = pointer_to_new_space;
+  Register new_space = kScratchRegister;
+  movq(old_rsp, rsp);
+
+  leaq(new_space, Operand(count, times_system_pointer_size, 0));
+  AllocateStackSpace(new_space);
+
+  Register copy_count = scratch1;
+  int argc_addition = kReturnAddressStackSlotCount;
+  if (mode == kCountExcludesReceiver) argc_addition += 1;
+  leaq(copy_count, Operand(argc, argc_addition));
+  Register current = scratch2;
+  Register value = kScratchRegister;
+
+  Label loop, entry;
+  Move(current, 0);
+  jmp(&entry);
+  bind(&loop);
+  movq(value, Operand(old_rsp, current, times_system_pointer_size, 0));
+  movq(Operand(rsp, current, times_system_pointer_size, 0), value);
+  incq(current);
+  bind(&entry);
+  cmpq(current, copy_count);
+  j(less, &loop, Label::kNear);
+
+  // Point to the next free slot above the shifted arguments.
+  leaq(pointer_to_new_space,
+       Operand(rsp, copy_count, times_system_pointer_size, 0));
+}
+
 void TurboAssembler::DropArguments(Register count, ArgumentsCountType type,
                                    ArgumentsCountMode mode) {
   int receiver_bytes =

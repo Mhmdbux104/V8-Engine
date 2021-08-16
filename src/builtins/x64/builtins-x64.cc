@@ -112,7 +112,8 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
                                   kSystemPointerSize));
     // Copy arguments to the expression stack.
-    __ PushArray(rbx, rax, rcx);
+    __ PushArguments(rbx, rax, rcx, false,
+                     TurboAssembler::kCountExcludesReceiver);
     // The receiver for the builtin/api call.
     __ PushRoot(RootIndex::kTheHoleValue);
 
@@ -236,7 +237,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // InvokeFunction.
 
   // Copy arguments to the expression stack.
-  __ PushArray(rbx, rax, rcx);
+  __ PushArguments(rbx, rax, rcx, false,
+                   TurboAssembler::kCountExcludesReceiver);
 
   // Push implicit receiver.
   __ Push(r8);
@@ -607,18 +609,11 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     __ bind(&enough_stack_space);
 
-    // Copy arguments to the stack in a loop.
+    // Copy arguments to the stack.
     // Register rbx points to array of pointers to handle locations.
     // Push the values of these handles.
-    Label loop, entry;
-    __ movq(rcx, rax);
-    __ jmp(&entry, Label::kNear);
-    __ bind(&loop);
-    __ movq(kScratchRegister, Operand(rbx, rcx, times_system_pointer_size, 0));
-    __ Push(Operand(kScratchRegister, 0));  // dereference handle
-    __ bind(&entry);
-    __ decq(rcx);
-    __ j(greater_equal, &loop, Label::kNear);
+    __ PushArguments(rbx, rax, rcx, true,
+                     TurboAssembler::kCountExcludesReceiver);
 
     // Push the receiver.
     __ Push(r9);
@@ -2114,50 +2109,11 @@ void Builtins::Generate_CallOrConstructVarargs(MacroAssembler* masm,
   // Push additional arguments onto the stack.
   // Move the arguments already in the stack,
   // including the receiver and the return address.
-  {
-    Label copy, check;
-    Register src = r8, dest = rsp, num = r9, current = r12;
-    __ movq(src, rsp);
-    __ leaq(kScratchRegister, Operand(rcx, times_system_pointer_size, 0));
-    __ AllocateStackSpace(kScratchRegister);
-    __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                    // +2 for receiver and return address.
-    __ Move(current, 0);
-    __ jmp(&check);
-    __ bind(&copy);
-    __ movq(kScratchRegister,
-            Operand(src, current, times_system_pointer_size, 0));
-    __ movq(Operand(dest, current, times_system_pointer_size, 0),
-            kScratchRegister);
-    __ incq(current);
-    __ bind(&check);
-    __ cmpq(current, num);
-    __ j(less, &copy);
-    __ leaq(r8, Operand(rsp, num, times_system_pointer_size, 0));
-  }
-
+  __ ShiftArguments(rcx, rax, r8, r9, r12,
+                    TurboAssembler::kCountExcludesReceiver);
+  __ addl(rax, rcx);  // Update total number of arguments.
   // Copy the additional arguments onto the stack.
-  {
-    Register value = r12;
-    Register src = rbx, dest = r8, num = rcx, current = r9;
-    __ Move(current, 0);
-    Label done, push, loop;
-    __ bind(&loop);
-    __ cmpl(current, num);
-    __ j(equal, &done, Label::kNear);
-    // Turn the hole into undefined as we go.
-    __ LoadAnyTaggedField(value, FieldOperand(src, current, times_tagged_size,
-                                              FixedArray::kHeaderSize));
-    __ CompareRoot(value, RootIndex::kTheHoleValue);
-    __ j(not_equal, &push, Label::kNear);
-    __ LoadRoot(value, RootIndex::kUndefinedValue);
-    __ bind(&push);
-    __ movq(Operand(dest, current, times_system_pointer_size, 0), value);
-    __ incl(current);
-    __ jmp(&loop);
-    __ bind(&done);
-    __ addq(rax, current);
-  }
+  __ CopyArguments(rbx, r8, rcx, r9, true);
 
   // Tail-call to the actual Call or Construct builtin.
   __ Jump(code, RelocInfo::CODE_TARGET);
@@ -2216,28 +2172,8 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
     // Forward the arguments from the caller frame.
     // Move the arguments already in the stack,
     // including the receiver and the return address.
-    {
-      Label copy, check;
-      Register src = r9, dest = rsp, num = r12, current = r15;
-      __ movq(src, rsp);
-      __ leaq(kScratchRegister, Operand(r8, times_system_pointer_size, 0));
-      __ AllocateStackSpace(kScratchRegister);
-      __ leaq(num, Operand(rax, 2));  // Number of words to copy.
-                                      // +2 for receiver and return address.
-      __ Move(current, 0);
-      __ jmp(&check);
-      __ bind(&copy);
-      __ movq(kScratchRegister,
-              Operand(src, current, times_system_pointer_size, 0));
-      __ movq(Operand(dest, current, times_system_pointer_size, 0),
-              kScratchRegister);
-      __ incq(current);
-      __ bind(&check);
-      __ cmpq(current, num);
-      __ j(less, &copy);
-      __ leaq(r9, Operand(rsp, num, times_system_pointer_size, 0));
-    }
-
+    __ ShiftArguments(r8, rax, r9, r12, r15,
+                      TurboAssembler::kCountExcludesReceiver);
     __ addl(rax, r8);  // Update total number of arguments.
 
     // Point to the first argument to copy (skipping receiver).
@@ -2247,19 +2183,7 @@ void Builtins::Generate_CallOrConstructForwardVarargs(MacroAssembler* masm,
     __ addq(rcx, rbp);
 
     // Copy the additional caller arguments onto the stack.
-    // TODO(victorgomes): Consider using forward order as potentially more cache
-    // friendly.
-    {
-      Register src = rcx, dest = r9, num = r8;
-      Label loop;
-      __ bind(&loop);
-      __ decq(num);
-      __ movq(kScratchRegister,
-              Operand(src, num, times_system_pointer_size, 0));
-      __ movq(Operand(dest, num, times_system_pointer_size, 0),
-              kScratchRegister);
-      __ j(not_zero, &loop);
-    }
+    __ CopyArguments(rcx, r9, r8, r12, false);
   }
   __ jmp(&stack_done, Label::kNear);
   __ bind(&stack_overflow);
