@@ -51,6 +51,24 @@
       "parentUuid": "1f6e6a71_6dbd0484",
       "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a133e4b_1d2e223c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-08-16T12:06:12Z",
+      "side": 1,
+      "message": "I think we should but I could not find a way to make test code (like d8-test.cc) use the specialized implementation of TryCopyAndConvertArrayToCppBuffer defined in v8-fast-api-calls.h and not the generic implementation in api-inl.h.\n\nI wonder if this is the same problem I had in the related Chromium CL https://chromium-review.googlesource.com/c/chromium/src/+/3027405, that the specialized implementation is not correctly exported. I see that V8 has macros like EXPORT_TEMPLATE_DECLARE and EXPORT_TEMPLATE_DEFINE but since they are declared in src/base/export-template.h they should not be used in a \u0027public\u0027 header file like v8-fast-api-calls.h, and even using them, or V8_EXPORT, I still get compile errors like  \n  error: \u0027v8::TryCopyAndConvertArrayToCppBuffer\u003c\u0026v8::kTypeInfoInt32, int\u003e\u0027 must have external linkage when declared \u0027dllimport\u0027",
+      "parentUuid": "3bc47884_c845f2e3",
+      "revId": "ebaf8d528753eadb101d4c77f340de0d1c1a61ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
