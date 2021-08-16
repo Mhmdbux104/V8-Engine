@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20db4df_fde068f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-16T19:58:42Z",
+      "side": 1,
+      "message": "I think the CL already looks good and is reasonable in complexity I think. It\u0027s probably worth reaching out to p-a-d@ for comments.",
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780d3773_63312b70",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-16T19:58:42Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `current_ordered_pre_finalizers_`?",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "195cdda9_93bb0111",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-16T19:58:42Z",
+      "side": 1,
+      "message": "new_ordered_prefinalizers_ can just be a stack variable?",
+      "range": {
+        "startLine": 65,
+        "startChar": 37,
+        "endLine": 65,
+        "endChar": 64
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda4d882_d0c56678",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-16T19:58:42Z",
+      "side": 1,
+      "message": "nit: Add a comment that says that newly added objects with pre-finalizers are always going to survive the current GC cycle which is why they can be added after clearing out the old ones.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "53190784f165eac355dd5e6ca078a939ab72c0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
