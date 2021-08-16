@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31dfd608_eca2cd4b",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-16T15:34:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b56fe3f_80369496",
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06b9f677_d9e45fe0",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab17a45_b99110a8",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-16T15:34:09Z",
+      "side": 1,
+      "message": "Done (sorry I was not sure of that)",
+      "parentUuid": "06b9f677_d9e45fe0",
+      "range": {
+        "startLine": 247,
+        "startChar": 8,
+        "endLine": 247,
+        "endChar": 32
+      },
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13eb9a5c_874bfb35",
@@ -54,6 +96,24 @@
       "writtenOn": "2021-08-16T15:05:30Z",
       "side": 1,
       "message": "Fly-by: Could you check why this builder doesn\u0027t specify \"builder_group\": \"client.v8\" like the others? If it is the default, then all builders could drop it. It should be the default...\n\nIf it can be dropped, please drop for all builders in a separate CL to not pollute this one.",
+      "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5e4ea4_244b7b3f",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-16T15:34:09Z",
+      "side": 1,
+      "message": "Done, it is the default. will drop the others in the separate CL",
+      "parentUuid": "13eb9a5c_874bfb35",
       "revId": "0a05df4f9c1e0bac4d868a57a9d9fb78335c0eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
