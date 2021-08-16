@@ -50,6 +50,24 @@
       "message": "machenbach: can you help set up a simulator bot for this new port of V8 (analogous to what we have for RISC-V)?",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d15664_33aa9a53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-16T07:06:58Z",
+      "side": 1,
+      "message": "Please wait for my review and the bot setup. Thanks!",
+      "parentUuid": "db91ed40_63e6a7dc",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
