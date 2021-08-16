@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12978d65_d576ad47",
+        "filename": "tools/testrunner/objects/output.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-16T13:44:25Z",
+      "side": 1,
+      "message": "Dead code. Please remove. The plan was to implement this in D8 according to design doc and then enable the fuzzer only on the numfuzz instance that ignores those exit codes.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 39
+      },
+      "revId": "4b85e983432143dcfa3a85e9a78ad9a480df9344",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
