@@ -2664,7 +2664,7 @@ void InstructionSelector::VisitWord64AtomicLoad(Node* node) {
       opcode = kAtomicLoadUint16;
       break;
     case MachineRepresentation::kWord32:
-      opcode = kAtomicLoadWord32;
+      opcode = kMips64Word64AtomicLoadUint32;
       break;
     case MachineRepresentation::kWord64:
       opcode = kMips64Word64AtomicLoadUint64;
