@@ -16,6 +16,24 @@
       "message": "Sorry for the revert! It was just the easiest thing to do in order to land the urgent security fixes.\nI created https://crbug.com/v8/12093 to gather ideas for making more room for opcodes. Other ideas are welcome of course.",
       "revId": "2261e05333f0a1cb7db363c67b75dd611fb9cc1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6093d358_3720fe85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-16T11:51:00Z",
+      "side": 1,
+      "message": "Is it safe to resubmit this patch now, after https://chromium.googlesource.com/v8/v8/+/368273183801a1ec4ae1380d585f2ace13c916d2 ?",
+      "parentUuid": "505b8043_3679ee0d",
+      "revId": "2261e05333f0a1cb7db363c67b75dd611fb9cc1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
