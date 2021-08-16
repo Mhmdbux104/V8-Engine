@@ -97,8 +97,8 @@ void HeapBase::AdvanceIncrementalGarbageCollectionOnAllocationIfNeeded() {
   if (marker_) marker_->AdvanceMarkingOnAllocation();
 }
 void HeapBase::ExecutePreFinalizers() {
-  // Pre finalizers are forbidden from allocating objects.
-  cppgc::subtle::DisallowGarbageCollectionScope no_gc_scope(*this);
+  // Allocations in pre finalizers should not trigger another GC.
+  cppgc::subtle::NoGarbageCollectionScope no_gc_scope(*this);
   prefinalizer_handler_->InvokePreFinalizers();
 }
 
