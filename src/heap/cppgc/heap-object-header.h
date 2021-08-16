@@ -91,6 +91,11 @@ class HeapObjectHeader {
   void Unmark();
   inline bool TryMarkAtomic();
 
+  // MarkNonAtomic is used only for black allocations during prefinalizers.
+  // Objects should be unmarked and atomic are not needed because there is not
+  // concurrent marking in the background
+  inline void MarkNonAtomic();
+
   template <AccessMode = AccessMode::kNonAtomic>
   bool IsYoung() const;
 
@@ -264,6 +269,11 @@ bool HeapObjectHeader::TryMarkAtomic() {
   }
   return atomic_encoded->compare_exchange_strong(old_value, new_value,
                                                  std::memory_order_relaxed);
+}
+
+void HeapObjectHeader::MarkNonAtomic() {
+  DCHECK(!IsMarked<AccessMode::kNonAtomic>());
+  encoded_low_ |= MarkBitField::encode(true);
 }
 
 template <AccessMode mode>
