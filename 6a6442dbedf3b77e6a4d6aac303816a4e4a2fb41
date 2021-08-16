@@ -192,6 +192,24 @@
       "parentUuid": "bb9df2d0_7532a516",
       "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bac461f_d892632f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-16T10:56:56Z",
+      "side": 1,
+      "message": "I have just compiled Goma client，\nhttps://chromium.googlesource.com/infra/goma/client/\nand use only 4 args:\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"loong64\"\nuse_goma \u003d true\ngoma_dir \u003d \"/mnt/yuyin/v8-la64/goma/client/out/Release/\"\n\nI can get the same error, Let me find out why",
+      "parentUuid": "2cfd5497_d6834081",
+      "revId": "6a6442dbedf3b77e6a4d6aac303816a4e4a2fb41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
