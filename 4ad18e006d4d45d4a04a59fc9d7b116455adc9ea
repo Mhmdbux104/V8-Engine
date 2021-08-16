@@ -16,6 +16,23 @@
       "message": "Review plz 😊",
       "revId": "4ad18e006d4d45d4a04a59fc9d7b116455adc9ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "728c3f83_29b57308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-08-16T13:18:35Z",
+      "side": 1,
+      "message": "Actually I think you should replace getMinutes with https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getUTCMinutes. You\u0027re probably seeing 30 because you\u0027re in a timezone that\u0027s off-by-30-minutes, like India?",
+      "revId": "4ad18e006d4d45d4a04a59fc9d7b116455adc9ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
