@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a96372_9b1bfc31",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-16T14:07:08Z",
+      "side": 1,
+      "message": "nit: held",
+      "range": {
+        "startLine": 13,
+        "startChar": 55,
+        "endLine": 13,
+        "endChar": 59
+      },
+      "revId": "d5756eb443962215a0205e6ee60d1378860c694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3bb3dafb_5dbc0017",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-08-16T14:02:31Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "d5756eb443962215a0205e6ee60d1378860c694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2925de3b_ff05f922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-16T14:07:08Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
       "revId": "d5756eb443962215a0205e6ee60d1378860c694f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
