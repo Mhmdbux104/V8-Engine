@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae7050f_f7161011",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-08-17T11:37:08Z",
+      "side": 1,
+      "message": "Hey Philip,\n\nHere\u0027s the first part of the fix for fragmented array object views in DevTools. Please take a look.\n\nthanks,\nBenedikt",
+      "revId": "d679dbf6c6943692a3de8aeb6d12bd7c8c662d45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
