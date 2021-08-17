@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d494f36b_545121b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T15:30:32Z",
+      "side": 1,
+      "message": "Thanks, LGTM with comments.",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf755b7b_bc16a604",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T15:30:32Z",
+      "side": 1,
+      "message": "You don\u0027t actually need a scratch register. Since we can write any non-zero value to the address in {dst}, the value of the {dst} register itself will do.\nI.e.\nstr(dst, MemOperand(dst), ne);\n\n(Looking at liftoff-assembler.h, the documentation of emit_set_if_nan is inaccurate, it should say \"a non-zero value\" just like emit_s128_set_if_nan).",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c723c6_fa2191c5",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T15:30:32Z",
+      "side": 1,
+      "message": "Similar here, but it\u0027s not as straight-forward since {dst} has 64 bit, but we should only write a 32-bit value.",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d0429b1_9ad5c1dd",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T15:30:32Z",
+      "side": 1,
+      "message": "Isn\u0027t this writing 64-bits? Should it be \"scratch.W()\" instead?",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
