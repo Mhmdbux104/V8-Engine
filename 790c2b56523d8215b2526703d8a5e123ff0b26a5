@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25b7854_786d5ebb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T08:57:45Z",
+      "side": 1,
+      "message": "Maybe add a sentence that this can safely reland now that we made some more space for opcodes (via https://crbug.com/v8/12093).",
+      "revId": "790c2b56523d8215b2526703d8a5e123ff0b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2175af17_d7e4d5b9",
@@ -32,6 +49,23 @@
       "side": 1,
       "message": "Thanks for the review!",
       "parentUuid": "2175af17_d7e4d5b9",
+      "revId": "790c2b56523d8215b2526703d8a5e123ff0b26a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4210f52f_92140cbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T08:57:45Z",
+      "side": 1,
+      "message": "LGTM (rubber-stamp).",
       "revId": "790c2b56523d8215b2526703d8a5e123ff0b26a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
