@@ -326,6 +326,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c00e00d7_643eec3d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-17T10:57:35Z",
+      "side": 1,
+      "message": "IMO we should understand perf \u0026 memory impact before changing code alignment. I\u0027d look at speedometer2, browsing benchmarks, perhaps jetstream and octane.\n\nI\u0027d also be interested in what happens if we remove code alignment altogether. If there are no visible perf penalties, that may be preferable.",
+      "parentUuid": "bb424cb3_ebddce06",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
