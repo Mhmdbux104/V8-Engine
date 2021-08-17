@@ -39,6 +39,30 @@
       },
       "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36119dc5_e409273c",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T08:44:15Z",
+      "side": 1,
+      "message": "What would happen if such an Operand is being used here (without the DCHECK)? Does vpbroadcastb with the Operand even work then (would it be more code?)? Or would it load from the address in the register instead?",
+      "parentUuid": "67b31ba6_d391bcb3",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
