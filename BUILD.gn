@@ -294,8 +294,7 @@ declare_args() {
   cppgc_enable_verify_heap = ""
 
   # Enable assignment checks for Members/Persistents during prefinalizer invocations.
-  # TODO(v8:11749): Enable by default after fixing any existing issues in Blink.
-  cppgc_enable_check_assignments_in_prefinalizers = false
+  cppgc_enable_check_assignments_in_prefinalizers = true
 
   # Enable young generation in cppgc.
   cppgc_enable_young_generation = false
