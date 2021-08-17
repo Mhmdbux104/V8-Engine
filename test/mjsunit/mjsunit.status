@@ -43,7 +43,23 @@
   ##############################################################################
   # Temporal tests to be implemented
   # https://crbug.com/v8/11544
-  'temporal/*': [FAIL],
+  'temporal/instant-compare': [FAIL],
+  'temporal/instant-to-json': [FAIL],
+  'temporal/instant-toJSON': [FAIL],
+  'temporal/plain-date-add': [FAIL],
+  'temporal/plain-date-from': [FAIL],
+  'temporal/plain-date-time-compare': [FAIL],
+  'temporal/plain-date-time-from': [FAIL],
+  'temporal/plain-date-time-valueOf': [FAIL],
+  'temporal/plain-date-time-with-plain-time': [FAIL],
+  'temporal/plain-date-time-with': [FAIL],
+  'temporal/plain-date-valueOf': [FAIL],
+  'temporal/plain-month-day-with': [FAIL],
+  'temporal/plain-time-compare': [FAIL],
+  'temporal/plain-time-from': [FAIL],
+  'temporal/plain-time-valueOf': [FAIL],
+  'temporal/plain-time-with': [FAIL],
+  'temporal/plain-year-month-with': [FAIL],
 
   ##############################################################################
   # Open bugs.
