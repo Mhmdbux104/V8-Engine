@@ -39,6 +39,9 @@ constexpr size_t kCagedHeapReservationSize = static_cast<size_t>(4) * kGB;
 constexpr size_t kCagedHeapReservationAlignment = kCagedHeapReservationSize;
 #endif
 
+// See `cppgc::internal::kAllocationGranularity` for details.
+static constexpr size_t kObjectAlignment = alignof(double);
+
 }  // namespace api_constants
 
 }  // namespace internal

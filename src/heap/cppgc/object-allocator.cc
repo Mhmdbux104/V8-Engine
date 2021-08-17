@@ -99,6 +99,9 @@ void* AllocateLargeObject(PageBackend* page_backend, LargePageSpace* space,
 
 }  // namespace
 
+STATIC_ASSERT(kAllocationGranularity == api_constants::kObjectAlignment);
+STATIC_ASSERT(kAllocationGranularity <= alignof(double));
+
 constexpr size_t ObjectAllocator::kSmallestSpaceSize;
 
 ObjectAllocator::ObjectAllocator(RawHeap* heap, PageBackend* page_backend,

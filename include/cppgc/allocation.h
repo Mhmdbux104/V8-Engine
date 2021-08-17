@@ -20,6 +20,32 @@
 
 namespace cppgc {
 
+#if defined(__has_attribute)
+
+// From https://clang.llvm.org/docs/AttributeReference.html#malloc
+//
+// The `malloc` attribute indicates that the function acts like a system memory
+// allocation function, returning a pointer to allocated storage disjoint from
+// the storage for any other object accessible to the caller.
+#if __has_attribute(malloc)
+#define MALLOC_FN __attribute__((malloc))
+#endif
+
+#if __has_attribute(assume_aligned)
+#define MALLOC_ALIGNED \
+  __attribute__((assume_aligned(internal::api_constants::kObjectAlignment)))
+#endif
+
+#endif  // defined(__has_attribute)
+
+#if !defined(MALLOC_FN)
+#define MALLOC_FN
+#endif
+
+#if !defined(MALLOC_ALIGNED)
+#define MALLOC_ALIGNED
+#endif
+
 /**
  * AllocationHandle is used to allocate garbage-collected objects.
  */
@@ -67,10 +93,11 @@ class V8_EXPORT MakeGarbageCollectedTraitInternal {
   };
 
  private:
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        GCInfoIndex index);
-  static void* Allocate(cppgc::AllocationHandle& handle, size_t size,
-                        GCInfoIndex index, CustomSpaceIndex space_index);
+  static void* MALLOC_FN Allocate(cppgc::AllocationHandle& handle, size_t size,
+                                  GCInfoIndex index) MALLOC_ALIGNED;
+  static void* MALLOC_FN Allocate(cppgc::AllocationHandle& handle, size_t size,
+                                  GCInfoIndex index,
+                                  CustomSpaceIndex space_index) MALLOC_ALIGNED;
 
   friend class HeapObjectHeader;
 };
@@ -109,6 +136,10 @@ class MakeGarbageCollectedTraitBase
         std::is_base_of<typename T::ParentMostGarbageCollectedType, T>::value,
         "U of GarbageCollected<U> must be a base of T. Check "
         "GarbageCollected<T> base class inheritance.");
+    static_assert(
+        alignof(T) <= internal::api_constants::kObjectAlignment,
+        "GC allocation provides alignment of "
+        "internal::api_constants::kObjectAlignment which is too loose for T");
     return SpacePolicy<
         typename internal::GCInfoFolding<
             T, typename T::ParentMostGarbageCollectedType>::ResultType,
@@ -233,6 +264,9 @@ V8_INLINE T* MakeGarbageCollected(AllocationHandle& handle,
   PostConstructionCallbackTrait<T>::Call(object);
   return object;
 }
+
+#undef MALLOC_FN
+#undef MALLOC_ALIGNED
 
 }  // namespace cppgc
 
