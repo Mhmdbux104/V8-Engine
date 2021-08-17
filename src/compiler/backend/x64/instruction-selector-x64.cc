@@ -341,21 +341,6 @@ ArchOpcode GetStoreOpcode(StoreRepresentation store_rep) {
   UNREACHABLE();
 }
 
-ArchOpcode GetAtomicStoreOp(MachineRepresentation rep) {
-  switch (rep) {
-    case MachineRepresentation::kWord8:
-      return kAtomicExchangeUint8;
-    case MachineRepresentation::kWord16:
-      return kAtomicExchangeUint16;
-    case MachineRepresentation::kWord32:
-      return kAtomicExchangeWord32;
-    case MachineRepresentation::kWord64:
-      return kX64Word64AtomicExchangeUint64;
-    default:
-      UNREACHABLE();
-  }
-}
-
 }  // namespace
 
 void InstructionSelector::VisitStackSlot(Node* node) {
@@ -2724,29 +2709,160 @@ void InstructionSelector::VisitMemoryBarrier(Node* node) {
 }
 
 void InstructionSelector::VisitWord32AtomicLoad(Node* node) {
-  LoadRepresentation load_rep = LoadRepresentationOf(node->op());
+  AtomicLoadRepresentation atomic_load_rep =
+      AtomicLoadRepresentationOf(node->op());
+  LoadRepresentation load_rep = atomic_load_rep.representation();
   DCHECK(load_rep.representation() == MachineRepresentation::kWord8 ||
          load_rep.representation() == MachineRepresentation::kWord16 ||
-         load_rep.representation() == MachineRepresentation::kWord32);
-  USE(load_rep);
-  VisitLoad(node);
+         load_rep.representation() == MachineRepresentation::kWord32 ||
+         load_rep.representation() == MachineRepresentation::kTaggedSigned ||
+         load_rep.representation() == MachineRepresentation::kTaggedPointer ||
+         load_rep.representation() == MachineRepresentation::kTagged ||
+         (COMPRESS_POINTERS_BOOL &&
+          (load_rep.representation() ==
+               MachineRepresentation::kCompressedPointer ||
+           load_rep.representation() == MachineRepresentation::kCompressed)));
+  DCHECK(!load_rep.IsMapWord());
+  // The memory order is ignored as both acquire and sequentially consistent
+  // loads can emit MOV.
+  // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
+  VisitLoad(node, node, GetLoadOpcode(atomic_load_rep.representation()));
 }
 
 void InstructionSelector::VisitWord64AtomicLoad(Node* node) {
-  LoadRepresentation load_rep = LoadRepresentationOf(node->op());
-  USE(load_rep);
-  VisitLoad(node);
+  AtomicLoadRepresentation atomic_load_rep =
+      AtomicLoadRepresentationOf(node->op());
+  USE(atomic_load_rep);
+  DCHECK(!atomic_load_rep.representation().IsMapWord());
+  // The memory order is ignored as both acquire and sequentially consistent
+  // loads can emit MOV.
+  // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
+  VisitLoad(node, node, GetLoadOpcode(atomic_load_rep.representation()));
 }
 
+namespace {
+// Similar to VisitStore, but can emit xchg for sequentially consistent stores.
+void VisitAtomicStore(InstructionSelector* selector, Node* node,
+                      AtomicWidth width) {
+  X64OperandGenerator g(selector);
+  Node* base = node->InputAt(0);
+  Node* index = node->InputAt(1);
+  Node* value = node->InputAt(2);
+
+  AtomicStoreRepresentation store_rep = AtomicStoreRepresentationOf(node->op());
+  DCHECK_NE(store_rep.representation(), MachineRepresentation::kMapWord);
+  WriteBarrierKind write_barrier_kind = store_rep.write_barrier_kind();
+
+  if (FLAG_enable_unconditional_write_barriers &&
+      CanBeTaggedOrCompressedPointer(store_rep.representation())) {
+    write_barrier_kind = kFullWriteBarrier;
+  }
+
+  if (write_barrier_kind != kNoWriteBarrier && !FLAG_disable_write_barriers) {
+    DCHECK(CanBeTaggedOrCompressedPointer(store_rep.representation()));
+    DCHECK_EQ(AtomicWidthSize(width), kTaggedSize);
+    AddressingMode addressing_mode;
+    InstructionOperand inputs[] = {
+        g.UseUniqueRegister(base),
+        g.GetEffectiveIndexOperand(index, &addressing_mode),
+        g.UseUniqueRegister(value)};
+    RecordWriteMode record_write_mode =
+        WriteBarrierKindToRecordWriteMode(write_barrier_kind);
+    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+    InstructionCode code;
+    switch (store_rep.order()) {
+      case AtomicMemoryOrder::kAcqRel:
+        // Release stores emit MOV, same as non-atomic stores.
+        // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
+        code = kArchStoreWithWriteBarrier;
+        break;
+      case AtomicMemoryOrder::kSeqCst:
+        code = kArchAtomicStoreWithWriteBarrier;
+        break;
+    }
+    code |= AddressingModeField::encode(addressing_mode);
+    code |= MiscField::encode(static_cast<int>(record_write_mode));
+    selector->Emit(code, 0, nullptr, arraysize(inputs), inputs,
+                   arraysize(temps), temps);
+  } else if (store_rep.order() == AtomicMemoryOrder::kAcqRel) {
+#ifdef V8_IS_TSAN
+    // On TSAN builds we require two scratch registers. Because of this we also
+    // have to modify the inputs to take into account possible aliasing and use
+    // UseUniqueRegister which is not required for non-TSAN builds.
+    InstructionOperand temps[] = {g.TempRegister(), g.TempRegister()};
+    size_t temp_count = arraysize(temps);
+#else
+    InstructionOperand* temps = nullptr;
+    size_t temp_count = 0;
+#endif  // V8_IS_TSAN
+
+    auto reg_kind = OperandGenerator::RegisterUseKind::kUseUniqueRegister;
+    InstructionOperand inputs[4];
+    size_t input_count = 0;
+    AddressingMode addressing_mode = g.GetEffectiveAddressMemoryOperand(
+        node, inputs, &input_count, reg_kind);
+    InstructionOperand value_operand = g.CanBeImmediate(value)
+                                           ? g.UseImmediate(value)
+                                           : g.UseRegister(value, reg_kind);
+    inputs[input_count++] = value_operand;
+    // Release stores emit MOV, same as non-atomic stores.
+    // https://www.cl.cam.ac.uk/~pes20/cpp/cpp0xmappings.html
+    ArchOpcode opcode = GetStoreOpcode(store_rep.store_representation());
+    InstructionCode code =
+        opcode | AddressingModeField::encode(addressing_mode);
+    selector->Emit(code, 0, static_cast<InstructionOperand*>(nullptr),
+                   input_count, inputs, temp_count, temps);
+  } else {
+    DCHECK_EQ(store_rep.order(), AtomicMemoryOrder::kSeqCst);
+    ArchOpcode opcode;
+    switch (store_rep.representation()) {
+      case MachineRepresentation::kWord8:
+        opcode = kAtomicExchangeInt8;
+        break;
+      case MachineRepresentation::kWord16:
+        opcode = kAtomicExchangeInt16;
+        break;
+      case MachineRepresentation::kWord32:
+        opcode = kAtomicExchangeWord32;
+        break;
+      case MachineRepresentation::kWord64:
+        DCHECK_EQ(width, AtomicWidth::kWord64);
+        opcode = kX64Word64AtomicExchangeUint64;
+        break;
+      case MachineRepresentation::kTaggedSigned:   // Fall through.
+      case MachineRepresentation::kTaggedPointer:  // Fall through.
+      case MachineRepresentation::kTagged:
+        DCHECK_EQ(AtomicWidthSize(width), kTaggedSize);
+        if (COMPRESS_POINTERS_BOOL) {
+          opcode = kAtomicExchangeWord32;
+        } else {
+          opcode = kX64Word64AtomicExchangeUint64;
+        }
+        break;
+      case MachineRepresentation::kCompressedPointer:  // Fall through.
+      case MachineRepresentation::kCompressed:
+        DCHECK_EQ(width, AtomicWidth::kWord32);
+        if (COMPRESS_POINTERS_BOOL) {
+          opcode = kAtomicExchangeWord32;
+          break;
+        }
+        UNREACHABLE();
+      default:
+        UNREACHABLE();
+    }
+    VisitAtomicExchange(selector, node, opcode, width);
+  }
+}
+}  // namespace
+
 void InstructionSelector::VisitWord32AtomicStore(Node* node) {
-  MachineRepresentation rep = AtomicStoreRepresentationOf(node->op());
-  DCHECK_NE(rep, MachineRepresentation::kWord64);
-  VisitAtomicExchange(this, node, GetAtomicStoreOp(rep), AtomicWidth::kWord32);
+  AtomicStoreRepresentation rep = AtomicStoreRepresentationOf(node->op());
+  DCHECK_NE(rep.representation(), MachineRepresentation::kWord64);
+  VisitAtomicStore(this, node, AtomicWidth::kWord32);
 }
 
 void InstructionSelector::VisitWord64AtomicStore(Node* node) {
-  MachineRepresentation rep = AtomicStoreRepresentationOf(node->op());
-  VisitAtomicExchange(this, node, GetAtomicStoreOp(rep), AtomicWidth::kWord64);
+  VisitAtomicStore(this, node, AtomicWidth::kWord64);
 }
 
 void InstructionSelector::VisitWord32AtomicExchange(Node* node) {
