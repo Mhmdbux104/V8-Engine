@@ -473,6 +473,7 @@ void PlatformEmbeddedFileWriterWin::AlignToCodeAlignment() {
   } else {
     // Diverges from other platforms due to compile error
     // 'invalid combination with segment alignment'.
+    // is it possible to use 64-bytes alignment in windows?
     fprintf(fp_, "ALIGN 4\n");
   }
 }
