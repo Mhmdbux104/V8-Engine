@@ -318,7 +318,7 @@ class V8_EXPORT_PRIVATE RegExpParser {
   // to avoid complicating cases in which references comes before the capture.
   void PatchNamedBackReferences();
 
-  Handle<FixedArray> CreateCaptureNameMap();
+  ZoneVector<RegExpCapture*>* GetNamedCaptures() const;
 
   // Returns true iff the pattern contains named captures. May call
   // ScanForCaptures to look ahead at the remaining pattern.
