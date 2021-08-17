@@ -187,11 +187,14 @@ void Heap::FinalizeGarbageCollection(Config::StackState stack_state) {
     marker_->FinishMarking(config_.stack_state);
   }
   marker_.reset();
-  ExecutePreFinalizers();
+#if CPPGC_VERIFY_HEAP
+  size_t allocated_in_prefinalizers =
+#endif  // CPPGC_VERIFY_HEAP
+      ExecutePreFinalizers();
 #if CPPGC_VERIFY_HEAP
   MarkingVerifier verifier(*this);
   verifier.Run(config_.stack_state, stack_end_of_current_gc(),
-               stats_collector()->marked_bytes());
+               stats_collector()->marked_bytes() + allocated_in_prefinalizers);
 #endif  // CPPGC_VERIFY_HEAP
 
   subtle::NoGarbageCollectionScope no_gc(*this);

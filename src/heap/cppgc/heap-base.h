@@ -208,7 +208,13 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   bool IsMarking() const { return marker_.get(); }
 
-  void ExecutePreFinalizers();
+#if !CPPGC_VERIFY_HEAP
+  void
+#else
+  // Returns amount of bytes allocated while executing prefinalizers.
+  size_t
+#endif
+  ExecutePreFinalizers();
 
   PageAllocator* page_allocator() const;
 

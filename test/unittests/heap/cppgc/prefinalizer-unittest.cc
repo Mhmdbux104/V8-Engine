@@ -246,16 +246,12 @@ class AllocatingPrefinalizer : public GarbageCollected<AllocatingPrefinalizer> {
 
 }  // namespace
 
-#ifdef DEBUG
-
-TEST_F(PrefinalizerDeathTest, PrefinalizerFailsOnAllcoation) {
+TEST_F(PrefinalizerTest, PrefinalizerDoesNotFailOnAllcoation) {
   auto* object = MakeGarbageCollected<AllocatingPrefinalizer>(
       GetAllocationHandle(), GetHeap());
+  PreciseGC();
   USE(object);
-  EXPECT_DEATH_IF_SUPPORTED(PreciseGC(), "");
 }
-
-#endif  // DEBUG
 
 namespace {
 
