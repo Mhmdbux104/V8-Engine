@@ -2419,8 +2419,8 @@ MaybeLocal<UnboundScript> ScriptCompiler::CompileUnboundInternal(
                      InternalEscapableScope);
 
   i::Handle<i::String> str = Utils::OpenHandle(*(source->source_string));
-
   i::Handle<i::SharedFunctionInfo> result;
+
   TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.CompileScript");
   i::ScriptDetails script_details = GetScriptDetails(
       isolate, source->resource_name, source->resource_line_offset,
