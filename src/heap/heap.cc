@@ -3480,6 +3480,8 @@ void Heap::UndoLastAllocationAt(Address addr, int size) {
   DCHECK_LE(0, size);
   if (size == 0) return;
   if (code_space_->TryFreeLast(addr, size)) {
+    // No need to handle black allocation here as we destroy black areas when
+    // returning the LAB before sweeping.
     return;
   }
   CreateFillerObjectAt(addr, size, ClearRecordedSlots::kNo);
@@ -3811,11 +3813,14 @@ void Heap::NotifyObjectLayoutChange(
 }
 
 void Heap::NotifyCodeObjectChangeStart(Code code,
-                                       const DisallowGarbageCollection&) {
+                                       const DisallowGarbageCollection& no_gc) {
   // Updating the code object will also trim the object size, this results in
   // free memory which we want to give back to the LAB. Sweeping that object's
   // page will ensure that we don't add that memory to the free list as well.
   EnsureSweepingCompleted(code);
+  // Mark the object in case marking is on. This allows for returning memory
+  // and correctly adjusting live bytes.
+  NotifyObjectLayoutChange(code, no_gc, InvalidateRecordedSlots::kNo);
 }
 
 void Heap::NotifyCodeObjectChangeEnd(Code code,
@@ -3827,7 +3832,7 @@ void Heap::NotifyCodeObjectChangeEnd(Code code,
     // Object might have been marked already without relocation_info. Force
     // revisitation of the object such that we find all pointers in the
     // instruction stream.
-    incremental_marking()->MarkBlackAndRevisitObject(code);
+    mark_compact_collector_->RevisitObject(code);
   }
 }
 
