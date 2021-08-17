@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "6391c8a129ff2a49778e68e9b3617de38d703de8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6dfc22_7f0ba795",
+        "filename": "src/compiler/access-info.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-17T09:58:52Z",
+      "side": 1,
+      "message": "Note this code, which is already doing the bailout.",
+      "revId": "6391c8a129ff2a49778e68e9b3617de38d703de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
