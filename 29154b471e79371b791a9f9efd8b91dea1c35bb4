@@ -16,6 +16,57 @@
       "message": "Hi Clemens, I had this patch while working on the gdbjit for WasmCode stuff, before changing it to use code regions directly. I figured this might still be something  we want, so sending it out for review. Lmk if this is desirable, I can abandon it otherwise, thanks!",
       "revId": "29154b471e79371b791a9f9efd8b91dea1c35bb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3b34a5_19f0b317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T09:02:37Z",
+      "side": 1,
+      "message": "I think this is a good refactoring overall, even if we do not need it now. LGTM for landing this (with two minor comments).",
+      "revId": "29154b471e79371b791a9f9efd8b91dea1c35bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98aacf74_693c864f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1433,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T09:02:37Z",
+      "side": 1,
+      "message": "After watching the last brews\u0026bites talk, I am seeing opportunity for using more std algorithms everywhere :) \nYou could rewrite this to:\n\n  std::vector\u003cWasmCode*\u003e all_code(owned_code_.size());\n  std::transform(owned_code_.begin(), owned_code_.end(), all_code.begin(),\n                 [](auto\u0026 entry) { return entry.second.get(); });\n  for (auto* code : all_code) WasmCodeRefScope::AddRef(code);\n\nIt\u0027s a bit more \"idiomatic\", but might be harder to read since it uses more abstraction.\n(You could also use a std::back_inserter instead of pre-allocating the std::vector, but probably pre-allocation is faster because the std::transform loop will be much simpler then.)\nI just wanted to mention this, feel free to use it or not.",
+      "revId": "29154b471e79371b791a9f9efd8b91dea1c35bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07199c5_d435a1aa",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-17T09:02:37Z",
+      "side": 1,
+      "message": "nit: Surrounding code uses braces to link to field or methods. We should do the same here (\"{owned_code_}\").",
+      "revId": "29154b471e79371b791a9f9efd8b91dea1c35bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
