@@ -344,6 +344,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86e3dabe_4cb94994",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-17T11:24:14Z",
+      "side": 1,
+      "message": "Ok, we will evaluated the performance and memory impact of speedometer2 and jetstream2. (any other browsing benchmarks should we consider?) \n\nFor removing code alignment altogether, I think at least a 16B alignment is necessary otherwise the alignment within the code would not take effect. But I\u0027m not sure whether this will cause perf penalties. We will try and verify it.",
+      "parentUuid": "c00e00d7_643eec3d",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
