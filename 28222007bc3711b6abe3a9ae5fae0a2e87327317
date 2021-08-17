@@ -39,6 +39,30 @@
       },
       "revId": "28222007bc3711b6abe3a9ae5fae0a2e87327317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f1c24c9_ce2e4dfb",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-17T16:11:53Z",
+      "side": 1,
+      "message": "cppgc_enable_verify_heap as so far been only for the marking verifier (and live bytes which is part of the marking verifier). I think it\u0027s good to keep it isolated like that.\nThe actual checks are also gated by V8_ENABLE_CHECKS which is usually false afaik.\nWe could gate these behind the slow dchecks flag if that\u0027s not enough.\nwdyt?",
+      "parentUuid": "9cba0771_11ed88ab",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 49
+      },
+      "revId": "28222007bc3711b6abe3a9ae5fae0a2e87327317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
