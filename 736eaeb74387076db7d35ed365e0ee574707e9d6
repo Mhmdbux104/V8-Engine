@@ -63,6 +63,30 @@
       },
       "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6178e91c_f8a7c598",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-17T20:21:04Z",
+      "side": 1,
+      "message": "I think we will broadcast a junk value treating |src| as coding for a XMMRegister (e.g. if src is a wrapper for rax, then it is interpreted as vpbroadcastb xmm1,xmm0).",
+      "parentUuid": "36119dc5_e409273c",
+      "range": {
+        "startLine": 283,
+        "startChar": 2,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "736eaeb74387076db7d35ed365e0ee574707e9d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
