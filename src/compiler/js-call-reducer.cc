@@ -2852,6 +2852,163 @@ Reduction JSCallReducer::ReduceObjectPrototypeGetProto(Node* node) {
   return ReduceObjectGetPrototype(node, n.receiver());
 }
 
+Reduction JSCallReducer::ReduceObjectGetOwnPropertyDescriptor(Node* node) {
+  JSCallNode n(node);
+  Effect effect = n.effect();
+  Control control = n.control();
+
+  Node* object_arg = n.ArgumentOrUndefined(0, jsgraph());
+  MapInference object_arg_inf(broker(), object_arg, effect);
+
+  if (!object_arg_inf.RelyOnMapsViaStability(dependencies())) {
+    return object_arg_inf.NoChange();
+  }
+
+  if (!object_arg_inf.HaveMaps()) {
+    return object_arg_inf.NoChange();
+  }
+
+  ZoneVector<MapRef> const& obj_receiver_maps = object_arg_inf.GetMaps();
+   /* const& receiver_maps = inference.GetMaps(); */
+  if (obj_receiver_maps.size() > 1) {
+    // TODO: write test that involves multiple maps
+    // Ensure that there is only one inferred receiver
+    return NoChange();
+  }
+
+  MapRef receiver_map_ref = obj_receiver_maps[0];
+  if (IsSpecialReceiverInstanceType(receiver_map_ref.instance_type())) {
+    // Skip when the object arg is a JSProxy or API object
+    return object_arg_inf.NoChange();
+  }
+
+  if (receiver_map_ref.is_dictionary_map()) return NoChange();
+
+  // If the prop is a constant: do the prop lookup on the object
+  Node* prop_arg = n.ArgumentOrUndefined(1, jsgraph());
+  HeapObjectMatcher pm(prop_arg);
+  if (pm.HasResolvedValue()) {
+    ObjectRef target_ref = pm.Ref(broker());
+    if (target_ref.IsString()) {
+      NameRef prop_name = target_ref.AsName();
+      if (!prop_name.IsUniqueName()) return NoChange();
+
+      DescriptorArrayRef desc_array = receiver_map_ref.instance_descriptors();
+      Handle<Map> mh = receiver_map_ref.object();
+      InternalIndex prop_index = desc_array.object()->Search(*(prop_name.object()), *mh);
+      if (prop_index.is_found()) {
+        PropertyDetails details = desc_array.GetPropertyDetails(prop_index);
+
+        effect = graph()->NewNode(
+            simplified()->CheckMaps(CheckMapsFlag::kNone,
+                                    ZoneHandleSet<Map>(receiver_map_ref.object())),
+            object_arg, effect, control);
+
+        const Operator* stringCheckOp =
+          prop_name.IsSymbol() ? simplified()->CheckEqualsSymbol()
+                              : simplified()->CheckEqualsInternalizedString();
+        effect = graph()->NewNode(stringCheckOp,
+            jsgraph()->Constant(prop_name), prop_arg, effect, control);
+
+        JSFunctionRef jsfunref = native_context().object_function();
+        MapRef emptyMap = jsfunref.initial_map(dependencies());
+        AllocationBuilder a(jsgraph(), effect, control);
+        SlackTrackingPrediction slack_tracking_prediction(receiver_map_ref, 3);
+        AllocationType allocation = AllocationType::kYoung;
+        int mapSize = emptyMap.object()->InstanceSizeFromSlack(0);
+
+        Node* undefined = jsgraph()->UndefinedConstant();
+        Node* context = n.context();
+        if (details.kind() == kData) {
+          Handle<Map> propMap = isolate()->data_property_descriptor_map();
+          MapRef propMapRef = MakeRef(broker(), propMap);
+
+          a.Allocate(mapSize, allocation, Type::Object());
+          a.Store(AccessBuilder::ForMap(), propMapRef);
+
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSDataPropertyDescriptor::kValueOffset),
+              undefined);
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSDataPropertyDescriptor::kWritableOffset),
+              jsgraph()->Constant(!details.IsReadOnly()));
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSDataPropertyDescriptor::kEnumerableOffset),
+              jsgraph()->Constant(details.IsEnumerable()));
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSDataPropertyDescriptor::kConfigurableOffset),
+              jsgraph()->Constant(details.IsConfigurable()));
+
+          Node* propDescObjNode = effect = a.Finish();
+
+          FeedbackSource fs;
+          FrameState frame_state = n.frame_state();
+
+          const Operator* valueLoad = javascript()->LoadNamed(prop_name, fs);
+          Node* fv = n.feedback_vector();
+          Node* valueLoadNode = graph()->NewNode(valueLoad, object_arg, fv,
+              context, frame_state, effect, control);
+
+          effect = graph()->NewNode(
+              simplified()->StoreField(
+                AccessBuilder::ForJSObjectOffset(
+                  JSDataPropertyDescriptor::kValueOffset)),
+              propDescObjNode, valueLoadNode, valueLoadNode, control);
+
+          ReplaceWithValue(node, propDescObjNode, effect, control);
+          return Replace(propDescObjNode);
+        } else if (details.kind() == kAccessor) {
+          // TODO: ^ this is broken
+          // accessor fields don't show as `kAccessor` in this code path
+
+          Handle<Map> propMap = isolate()->accessor_property_descriptor_map();
+          MapRef propMapRef = MakeRef(broker(), propMap);
+
+          a.Allocate(mapSize, allocation, Type::Object());
+          a.Store(AccessBuilder::ForMap(), propMapRef);
+
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSAccessorPropertyDescriptor::kGetOffset),
+              undefined);
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSAccessorPropertyDescriptor::kSetOffset),
+              undefined);
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSAccessorPropertyDescriptor::kEnumerableOffset),
+              jsgraph()->Constant(details.IsEnumerable()));
+          a.Store(AccessBuilder::ForJSObjectOffset(
+                JSAccessorPropertyDescriptor::kConfigurableOffset),
+              jsgraph()->Constant(details.IsConfigurable()));
+
+          Node* propDescObjNode = effect = a.Finish();
+
+          // getter
+          CallDescriptor::Flags flags = CallDescriptor::kNeedsFrameState;
+          Operator::Properties properties = Operator::kNoThrow;
+          Callable callable = Builtins::CallableFor(isolate(), Builtin::kObjectLookupGetter);
+          const CallInterfaceDescriptor& descriptor = callable.descriptor();
+          auto call_descriptor = Linkage::GetStubCallDescriptor(
+              graph()->zone(), descriptor, descriptor.GetStackParameterCount(), flags,
+              properties);
+          Node* stub_code = jsgraph()->HeapConstant(callable.code());
+          Node* lookupGetterNode = effect = graph()->NewNode(
+              common()->Call(call_descriptor), stub_code,
+              object_arg, context, effect, control);
+
+          effect = graph()->NewNode(
+              simplified()->StoreField(
+                AccessBuilder::ForJSObjectOffset(
+                  JSAccessorPropertyDescriptor::kGetOffset)),
+              propDescObjNode, lookupGetterNode, effect, control);
+
+          ReplaceWithValue(node, propDescObjNode, effect, control);
+        }
+      }
+    }
+  }
+  return NoChange();
+}
+
 // ES #sec-object.prototype.hasownproperty
 Reduction JSCallReducer::ReduceObjectPrototypeHasOwnProperty(Node* node) {
   JSCallNode n(node);
@@ -4523,6 +4680,8 @@ Reduction JSCallReducer::ReduceJSCall(Node* node,
       return ReduceObjectPrototypeGetProto(node);
     case Builtin::kObjectPrototypeHasOwnProperty:
       return ReduceObjectPrototypeHasOwnProperty(node);
+    case Builtin::kObjectGetOwnPropertyDescriptor:
+      return ReduceObjectGetOwnPropertyDescriptor(node);
     case Builtin::kObjectPrototypeIsPrototypeOf:
       return ReduceObjectPrototypeIsPrototypeOf(node);
     case Builtin::kReflectApply:
