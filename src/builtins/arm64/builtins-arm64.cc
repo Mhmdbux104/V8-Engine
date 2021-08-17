@@ -80,6 +80,46 @@ static void GenerateTailCallToReturnedCode(MacroAssembler* masm,
 
 namespace {
 
+void Generate_PushArguments(MacroAssembler* masm, Register array, Register argc,
+                            Register padding, Register receiver,
+                            Register scratch1, Register scratch2,
+                            Register scratch3, bool dereference_handles,
+                            TurboAssembler::ArgumentsCountMode mode) {
+  __ Push(padding, padding);
+  Register slots_to_claim = scratch1;
+  __ Bic(slots_to_claim, argc, 1);
+  __ Claim(slots_to_claim);
+  Register dest = scratch1;
+  __ Poke(receiver, 0);
+  __ SlotAddress(dest, 1);
+  if (dereference_handles) {
+    Register value = scratch2;
+    Register end = scratch3;
+    __ SlotAddress(end, argc);
+    Label loop, done;
+    // Skip the argument set up if we have no arguments.
+    __ Cbz(argc, &done);
+
+    // scratch has been set to point to the location of the function, which
+    // marks the end of the argument copy.
+    __ Bind(&loop);
+    // Load the handle.
+    __ Ldr(value, MemOperand(array, kSystemPointerSize, PostIndex));
+    // Dereference the handle.
+    __ Ldr(value, MemOperand(value));
+    // Poke the result into the stack.
+    __ Str(value, MemOperand(dest, kSystemPointerSize, PostIndex));
+    // Loop if we've not reached the end of copy marker.
+    __ Cmp(dest, end);
+    __ B(le, &loop);
+    __ Bind(&done);
+  } else {
+    Register count = scratch2;
+    __ Mov(count, argc);
+    __ CopyDoubleWords(dest, array, count);
+  }
+}
+
 void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- x0     : number of arguments
@@ -112,81 +152,48 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ SmiTag(x11, argc);
     __ Push(x11, padreg);
 
-    // Add a slot for the receiver, and round up to maintain alignment.
-    Register slot_count = x2;
-    Register slot_count_without_rounding = x12;
-    __ Add(slot_count_without_rounding, argc, 2);
-    __ Bic(slot_count, slot_count_without_rounding, 1);
-    __ Claim(slot_count);
-
-    // Preserve the incoming parameters on the stack.
     __ LoadRoot(x4, RootIndex::kTheHoleValue);
-
-    // Compute a pointer to the slot immediately above the location on the
-    // stack to which arguments will be later copied.
-    __ SlotAddress(x2, argc);
-
-    // Store padding, if needed.
-    __ Tbnz(slot_count_without_rounding, 0, &already_aligned);
-    __ Str(padreg, MemOperand(x2, 1 * kSystemPointerSize));
-    __ Bind(&already_aligned);
-
-    // TODO(victorgomes): When the arguments adaptor is completely removed, we
-    // should get the formal parameter count and copy the arguments in its
-    // correct position (including any undefined), instead of delaying this to
-    // InvokeFunction.
-
-    // Copy arguments to the expression stack.
-    {
-      Register count = x2;
-      Register dst = x10;
       Register src = x11;
-      __ SlotAddress(dst, 0);
-      // Poke the hole (receiver).
-      __ Str(x4, MemOperand(dst));
-      __ Add(dst, dst, kSystemPointerSize);  // Skip receiver.
       __ Add(src, fp,
-             StandardFrameConstants::kCallerSPOffset +
-                 kSystemPointerSize);  // Skip receiver.
-      __ Mov(count, argc);
-      __ CopyDoubleWords(dst, src, count);
-    }
+             StandardFrameConstants::kCallerSPOffset + kSystemPointerSize);
+      Generate_PushArguments(masm, src, argc, padreg, x4, x2, x10, no_reg,
+                             false, TurboAssembler::kCountExcludesReceiver);
 
-    // ----------- S t a t e -------------
-    //  --                           x0: number of arguments (untagged)
-    //  --                           x1: constructor function
-    //  --                           x3: new target
-    // If argc is odd:
-    //  --     sp[0*kSystemPointerSize]: the hole (receiver)
-    //  --     sp[1*kSystemPointerSize]: argument 1
-    //  --             ...
-    //  -- sp[(n-1)*kSystemPointerSize]: argument (n - 1)
-    //  -- sp[(n+0)*kSystemPointerSize]: argument n
-    //  -- sp[(n+1)*kSystemPointerSize]: padding
-    //  -- sp[(n+2)*kSystemPointerSize]: padding
-    //  -- sp[(n+3)*kSystemPointerSize]: number of arguments (tagged)
-    //  -- sp[(n+4)*kSystemPointerSize]: context (pushed by FrameScope)
-    // If argc is even:
-    //  --     sp[0*kSystemPointerSize]: the hole (receiver)
-    //  --     sp[1*kSystemPointerSize]: argument 1
-    //  --             ...
-    //  -- sp[(n-1)*kSystemPointerSize]: argument (n - 1)
-    //  -- sp[(n+0)*kSystemPointerSize]: argument n
-    //  -- sp[(n+1)*kSystemPointerSize]: padding
-    //  -- sp[(n+2)*kSystemPointerSize]: number of arguments (tagged)
-    //  -- sp[(n+3)*kSystemPointerSize]: context (pushed by FrameScope)
-    // -----------------------------------
+      // ----------- S t a t e -------------
+      //  --                           x0: number of arguments (untagged)
+      //  --                           x1: constructor function
+      //  --                           x3: new target
+      // If argc is odd:
+      //  --     sp[0*kSystemPointerSize]: the hole (receiver)
+      //  --     sp[1*kSystemPointerSize]: argument 1
+      //  --             ...
+      //  -- sp[(n-1)*kSystemPointerSize]: argument (n - 1)
+      //  -- sp[(n+0)*kSystemPointerSize]: argument n
+      //  -- sp[(n+1)*kSystemPointerSize]: padding
+      //  -- sp[(n+2)*kSystemPointerSize]: padding
+      //  -- sp[(n+3)*kSystemPointerSize]: number of arguments (tagged)
+      //  -- sp[(n+4)*kSystemPointerSize]: context (pushed by FrameScope)
+      // If argc is even:
+      //  --     sp[0*kSystemPointerSize]: the hole (receiver)
+      //  --     sp[1*kSystemPointerSize]: argument 1
+      //  --             ...
+      //  -- sp[(n-1)*kSystemPointerSize]: argument (n - 1)
+      //  -- sp[(n+0)*kSystemPointerSize]: argument n
+      //  -- sp[(n+1)*kSystemPointerSize]: padding
+      //  -- sp[(n+2)*kSystemPointerSize]: number of arguments (tagged)
+      //  -- sp[(n+3)*kSystemPointerSize]: context (pushed by FrameScope)
+      // -----------------------------------
 
-    // Call the function.
-    __ InvokeFunctionWithNewTarget(x1, x3, argc, InvokeType::kCall);
+      // Call the function.
+      __ InvokeFunctionWithNewTarget(x1, x3, argc, InvokeType::kCall);
 
-    // Restore the context from the frame.
-    __ Ldr(cp, MemOperand(fp, ConstructFrameConstants::kContextOffset));
-    // Restore smi-tagged arguments count from the frame. Use fp relative
-    // addressing to avoid the circular dependency between padding existence and
-    // argc parity.
-    __ SmiUntag(x1, MemOperand(fp, ConstructFrameConstants::kLengthOffset));
-    // Leave construct frame.
+      // Restore the context from the frame.
+      __ Ldr(cp, MemOperand(fp, ConstructFrameConstants::kContextOffset));
+      // Restore smi-tagged arguments count from the frame. Use fp relative
+      // addressing to avoid the circular dependency between padding existence
+      // and argc parity.
+      __ SmiUntag(x1, MemOperand(fp, ConstructFrameConstants::kLengthOffset));
+      // Leave construct frame.
   }
 
   // Remove caller arguments from the stack and return.
@@ -287,54 +294,12 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   // Overwrite the new target with a receiver.
   __ Poke(x0, 0);
 
-  // Push two further copies of the receiver. One will be popped by the called
-  // function. The second acts as padding if the number of arguments plus
-  // receiver is odd - pushing receiver twice avoids branching. It also means
-  // that we don't have to handle the even and odd cases specially on
-  // InvokeFunction's return, as top of stack will be the receiver in either
-  // case.
-  __ Push(x0, x0);
-
-  // ----------- S t a t e -------------
-  //  --                              x3: new target
-  //  --                             x12: number of arguments (untagged)
-  //  --        sp[0*kSystemPointerSize]: implicit receiver (overwrite if argc
-  //  odd)
-  //  --        sp[1*kSystemPointerSize]: implicit receiver
-  //  --        sp[2*kSystemPointerSize]: implicit receiver
-  //  --        sp[3*kSystemPointerSize]: padding
-  //  -- x1 and sp[4*kSystemPointerSize]: constructor function
-  //  --        sp[5*kSystemPointerSize]: number of arguments (tagged)
-  //  --        sp[6*kSystemPointerSize]: context
-  // -----------------------------------
-
-  // Round the number of arguments down to the next even number, and claim
-  // slots for the arguments. If the number of arguments was odd, the last
-  // argument will overwrite one of the receivers pushed above.
-  __ Bic(x10, x12, 1);
-
-  // Check if we have enough stack space to push all arguments.
+  Register src = x11;
+  __ Add(src, fp, StandardFrameConstants::kCallerSPOffset + kSystemPointerSize);
   Label stack_overflow;
-  __ StackOverflowCheck(x10, &stack_overflow);
-  __ Claim(x10);
-
-  // TODO(victorgomes): When the arguments adaptor is completely removed, we
-  // should get the formal parameter count and copy the arguments in its
-  // correct position (including any undefined), instead of delaying this to
-  // InvokeFunction.
-
-  // Copy the arguments.
-  {
-    Register count = x2;
-    Register dst = x10;
-    Register src = x11;
-    __ Mov(count, x12);
-    __ Poke(x0, 0);          // Add the receiver.
-    __ SlotAddress(dst, 1);  // Skip receiver.
-    __ Add(src, fp,
-           StandardFrameConstants::kCallerSPOffset + kSystemPointerSize);
-    __ CopyDoubleWords(dst, src, count);
-  }
+  __ StackOverflowCheck(x12, &stack_overflow);
+  Generate_PushArguments(masm, src, x12, x0, x0, x2, x10, no_reg, false,
+                         TurboAssembler::kCountExcludesReceiver);
 
   // Call the function.
   __ Mov(x0, x12);
@@ -857,54 +822,19 @@ static void Generate_JSEntryTrampolineHelper(MacroAssembler* masm,
 
     // Claim enough space for the arguments, the receiver and the function,
     // including an optional slot of padding.
-    __ Add(slots_to_claim, argc, 3);
-    __ Bic(slots_to_claim, slots_to_claim, 1);
-
-    // Check if we have enough stack space to push all arguments.
     Label enough_stack_space, stack_overflow;
-    __ StackOverflowCheck(slots_to_claim, &stack_overflow);
+    __ StackOverflowCheck(argc, &stack_overflow);
     __ B(&enough_stack_space);
-
     __ Bind(&stack_overflow);
     __ CallRuntime(Runtime::kThrowStackOverflow);
     __ Unreachable();
 
     __ Bind(&enough_stack_space);
-    __ Claim(slots_to_claim);
-
-    // Store padding (which might be overwritten).
-    __ SlotAddress(scratch, slots_to_claim);
-    __ Str(padreg, MemOperand(scratch, -kSystemPointerSize));
-
-    // Store receiver on the stack.
-    __ Poke(receiver, 0);
-    // Store function on the stack.
+    Generate_PushArguments(masm, argv, argc, padreg, receiver, slots_to_claim,
+                           scratch, x0, true,
+                           TurboAssembler::kCountExcludesReceiver);
     __ SlotAddress(scratch, argc);
     __ Str(function, MemOperand(scratch, kSystemPointerSize));
-
-    // Copy arguments to the stack in a loop, in reverse order.
-    // x4: argc.
-    // x5: argv.
-    Label loop, done;
-
-    // Skip the argument set up if we have no arguments.
-    __ Cbz(argc, &done);
-
-    // scratch has been set to point to the location of the function, which
-    // marks the end of the argument copy.
-    __ SlotAddress(x0, 1);  // Skips receiver.
-    __ Bind(&loop);
-    // Load the handle.
-    __ Ldr(x11, MemOperand(argv, kSystemPointerSize, PostIndex));
-    // Dereference the handle.
-    __ Ldr(x11, MemOperand(x11));
-    // Poke the result into the stack.
-    __ Str(x11, MemOperand(x0, kSystemPointerSize, PostIndex));
-    // Loop if we've not reached the end of copy marker.
-    __ Cmp(x0, scratch);
-    __ B(le, &loop);
-
-    __ Bind(&done);
 
     __ Mov(x0, argc);
     __ Mov(x3, new_target);

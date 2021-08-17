@@ -513,6 +513,15 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   // Helpers for argument handling
   enum ArgumentsCountMode { kCountIncludesReceiver, kCountExcludesReceiver };
   enum ArgumentsCountType { kCountIsInteger, kCountIsSmi, kCountIsBytes };
+  void PushArguments(Register array, Register argc, Register scratch,
+                     bool dereference_handles, ArgumentsCountMode mode);
+  // Allocate new stack space for |count| arguments and shift all existing
+  // arguments down. |pointer_to_new_space| points to the first free slot
+  // above the existing arguments upon completion and |argc| is updated to
+  // include |count|.
+  void ShiftArguments(Register count, Register argc,
+                      Register pointer_to_new_space, Register scratch1,
+                      Register scratch2, ArgumentsCountMode mode);
   void DropArguments(Register count, Register scratch, ArgumentsCountType type,
                      ArgumentsCountMode mode);
   void DropArgumentsAndPushNewReceiver(Register argc, Register receiver,
