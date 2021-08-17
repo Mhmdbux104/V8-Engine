@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "760c2b97_ee9bbc19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-17T16:01:34Z",
+      "side": 1,
+      "message": "ptal. The check has been active on our Oilpan bot for a while now with no issues.",
+      "revId": "28222007bc3711b6abe3a9ae5fae0a2e87327317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
