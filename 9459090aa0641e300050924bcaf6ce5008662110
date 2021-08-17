@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea3481e1_03563d3a",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-17T10:18:17Z",
+      "side": 1,
+      "message": "Do you know the reason for the compile error? Is is possible to use 64-bytes alignment in Windows?",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
