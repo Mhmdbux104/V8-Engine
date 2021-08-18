@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a988708c_c418332d",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 976,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Quite right, thank you for this catch. Turns out this was passing the test because I never implemented the cached operators for storing tagged values with the write barriers! Fixed.",
+      "parentUuid": "c4c003af_a754ce1d",
+      "range": {
+        "startLine": 976,
+        "startChar": 23,
+        "endLine": 976,
+        "endChar": 42
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbc79ef_e9d3a4eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "DCHECK(COMPRESS_POINTERS_BOOL)? And remove UNREACHABLE",
+      "range": {
+        "startLine": 2668,
+        "startChar": 7,
+        "endLine": 2668,
+        "endChar": 27
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f589a71c_1add48c4",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2668,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbc79ef_e9d3a4eb",
       "range": {
         "startLine": 2668,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de0b649f_d867c9ad",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3249,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Combined and folded into this switch in VisitAtomicLoad instead of an extra helper, since there are no other users.",
+      "parentUuid": "93dbdb43_6257d7ce",
+      "range": {
+        "startLine": 3249,
+        "startChar": 3,
+        "endLine": 3249,
+        "endChar": 38
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db03562_1a32a489",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "Can use kScratchDoubleReg, then you can remove Temp from instruction-selector-ia32 too.",
+      "range": {
+        "startLine": 3852,
+        "startChar": 6,
+        "endLine": 3852,
+        "endChar": 61
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daf684c6_d764ebb9",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3852,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1db03562_1a32a489",
       "range": {
         "startLine": 3852,
         "startChar": 6,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d63bd56d_9e19184e",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "You mean an opcode helper between release and non-atomic stores?\n\nMy thinking was that the atomic store only handles a subset of representations that the non-atomic store handles, and a helper that needs a `bool is_atomic` passed in that DCHECKs that some representations require !is_atomic wasn\u0027t any more readable, especially for just two callsites. Thoughts?",
+      "parentUuid": "aced6284_44716097",
+      "range": {
+        "startLine": 1984,
+        "startChar": 26,
+        "endLine": 1984,
+        "endChar": 48
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a93a19f4_6bdab22a",
         "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "Why do we need a UniqueRegister here? We are not using any temps. Also, looking at VisitStore, they call UseByteRegister here when rep \u003d\u003d kWord8, I see that we emit kIA32Movb, which requires src to be a byte register, so I think that restriction is missing here.",
+      "range": {
+        "startLine": 2046,
+        "startChar": 14,
+        "endLine": 2046,
+        "endChar": 31
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d619d24_db716592",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2046,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "I think you\u0027re right, we don\u0027t. I was worried about it aliasing the output register and observing multiple writes, but it\u0027s a store and there are no output registers.",
+      "parentUuid": "a93a19f4_6bdab22a",
       "range": {
         "startLine": 2046,
         "startChar": 14,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb31538b_fadffcc0",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t really know how TSAN works beyond that it looks for data races. Since the atomic store here emits an xchg which is locked, my hunch was that it\u0027s not going to trip TSAN. The OOL code does a relaxed store to quell TSAN.\n\nIf this trips TSAN I\u0027ll investigate further.",
+      "parentUuid": "fb6c6977_94fac78b",
+      "range": {
+        "startLine": 1321,
+        "startChar": 8,
+        "endLine": 1321,
+        "endChar": 32
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd48718_1b2355db",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 2
@@ -175,6 +343,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "huge DCHECK, anyway we can use:\n`MachineType::IsIntegral() || MachineType::IsAnyTagged || (COMPRESS_POINTERS_BOOL \u0026\u0026 MachineType::CanBeCompressedPointer))\nThen also do DCHECK(!IsMapWord() \u0026\u0026 ! word64).",
+      "range": {
+        "startLine": 2715,
+        "startChar": 2,
+        "endLine": 2715,
+        "endChar": 8
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7126120e_b5ab6ff7",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2715,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Nice, thanks.",
+      "parentUuid": "2cd48718_1b2355db",
       "range": {
         "startLine": 2715,
         "startChar": 2,
@@ -231,6 +423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da56c37f_b1153c74",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2845,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "I\u0027ll use a CHECK. I think mis-codegen can be pretty bad security-wise.",
+      "parentUuid": "87bc1029_bcb7c70a",
+      "range": {
+        "startLine": 2845,
+        "startChar": 12,
+        "endLine": 2845,
+        "endChar": 34
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1bfb365_a64bf1de",
@@ -244,6 +460,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "I believe you will get a unused variable rep here for release builds.",
+      "range": {
+        "startLine": 2860,
+        "startChar": 2,
+        "endLine": 2860,
+        "endChar": 11
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df20fe5_a395d9cf",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2860,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1bfb365_a64bf1de",
       "range": {
         "startLine": 2860,
         "startChar": 2,
@@ -302,6 +542,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "991e2591_f678f3be",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "We talk of \"release stores\" and \"acquire loads\" because they are separate things, but they are almost always used in matching pairs, thus the general terminology of \"acquire release\" or \"release acquire\" when talking about both. I only support release-acquire pairs here, so kAcqRel for loads means \"acquire loads\" and for stores means \"release stores\". When extended to read-modify-write operations like add, sub, etc, the whole RMW operation is referred to as \"release-acquire\" since it\u0027s both a load and a store.\n\nC++ also has something called \"release consume\" where you can pair release stores with consume loads, which has different guarantees than acquire loads. (Please don\u0027t use consume btw, consume is scary!)\n\nSequentially consistent accesses on the other hand have the same semantics for both stores and loads, so we refer to both as just \"sequentially consistent\".\n\nWe could go the way of STL and support release, acquire, acq_rel as separate orders depending on whether the operation is a store, a load, or a read-modify-write, but I saw no reason for the complexity.",
+      "parentUuid": "8cb86fb4_52b62748",
+      "range": {
+        "startLine": 1064,
+        "startChar": 9,
+        "endLine": 1064,
+        "endChar": 26
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c196a05_a9d19095",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 2
@@ -313,6 +577,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "same nit about naming this Release v.s. AcqRel, which is different from SeqCst.",
+      "range": {
+        "startLine": 1143,
+        "startChar": 9,
+        "endLine": 1143,
+        "endChar": 27
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da7e5916_f8c31cba",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "5c196a05_a9d19095",
       "range": {
         "startLine": 1143,
         "startChar": 9,
@@ -336,6 +624,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "Are we choosing kSeqCst here because of Wasm\u0027s memory model?",
+      "range": {
+        "startLine": 5315,
+        "startChar": 54,
+        "endLine": 5315,
+        "endChar": 61
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7471c38e_5dcbceb8",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:15:20Z",
+      "side": 1,
+      "message": "Yep. Neither JS nor wasm have user-exposed release acquire atomics, both JS Atomics.* and the wasm atomic instructions are all sequentially consistent.\n\nI\u0027m adding these to write lock-free stuff for strings in Torque and CSA, since seq cst is slower than acquire release and we don\u0027t need a global ordering that sequential consistency guarantees. You can see that on x86/x64 you need a locked XCHG, and on ARM you need 2 flanking DMB ISHes, which isn\u0027t great. ARMv8 is nice though!",
+      "parentUuid": "11f2684e_8d5ea233",
       "range": {
         "startLine": 5315,
         "startChar": 54,
