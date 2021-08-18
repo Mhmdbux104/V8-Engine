@@ -2143,77 +2143,101 @@ void LiftoffAssembler::emit_smi_check(Register obj, Label* target,
   b(condition, target);  // branch if SMI
 }
 
-#define SIMD_BINOP_LIST(V)  \
-  V(f64x2_add, F64x2Add)    \
-  V(f64x2_sub, F64x2Sub)    \
-  V(f64x2_mul, F64x2Mul)    \
-  V(f64x2_div, F64x2Div)    \
-  V(f64x2_min, F64x2Min)    \
-  V(f64x2_max, F64x2Max)    \
-  V(f64x2_eq, F64x2Eq)      \
-  V(f64x2_ne, F64x2Ne)      \
-  V(f64x2_lt, F64x2Lt)      \
-  V(f64x2_le, F64x2Le)      \
-  V(f32x4_add, F32x4Add)    \
-  V(f32x4_sub, F32x4Sub)    \
-  V(f32x4_mul, F32x4Mul)    \
-  V(f32x4_div, F32x4Div)    \
-  V(f32x4_min, F32x4Min)    \
-  V(f32x4_max, F32x4Max)    \
-  V(f32x4_eq, F32x4Eq)      \
-  V(f32x4_ne, F32x4Ne)      \
-  V(f32x4_lt, F32x4Lt)      \
-  V(f32x4_le, F32x4Le)      \
-  V(i64x2_add, I64x2Add)    \
-  V(i64x2_sub, I64x2Sub)    \
-  V(i64x2_mul, I64x2Mul)    \
-  V(i64x2_eq, I64x2Eq)      \
-  V(i64x2_ne, I64x2Ne)      \
-  V(i64x2_gt_s, I64x2GtS)   \
-  V(i64x2_ge_s, I64x2GeS)   \
-  V(i32x4_add, I32x4Add)    \
-  V(i32x4_sub, I32x4Sub)    \
-  V(i32x4_mul, I32x4Mul)    \
-  V(i32x4_eq, I32x4Eq)      \
-  V(i32x4_ne, I32x4Ne)      \
-  V(i32x4_gt_s, I32x4GtS)   \
-  V(i32x4_ge_s, I32x4GeS)   \
-  V(i32x4_gt_u, I32x4GtU)   \
-  V(i32x4_ge_u, I32x4GeU)   \
-  V(i32x4_min_s, I32x4MinS) \
-  V(i32x4_min_u, I32x4MinU) \
-  V(i32x4_max_s, I32x4MaxS) \
-  V(i32x4_max_u, I32x4MaxU) \
-  V(i16x8_add, I16x8Add)    \
-  V(i16x8_sub, I16x8Sub)    \
-  V(i16x8_mul, I16x8Mul)    \
-  V(i16x8_eq, I16x8Eq)      \
-  V(i16x8_ne, I16x8Ne)      \
-  V(i16x8_gt_s, I16x8GtS)   \
-  V(i16x8_ge_s, I16x8GeS)   \
-  V(i16x8_gt_u, I16x8GtU)   \
-  V(i16x8_ge_u, I16x8GeU)   \
-  V(i16x8_min_s, I16x8MinS) \
-  V(i16x8_min_u, I16x8MinU) \
-  V(i16x8_max_s, I16x8MaxS) \
-  V(i16x8_max_u, I16x8MaxU) \
-  V(i8x16_add, I8x16Add)    \
-  V(i8x16_sub, I8x16Sub)    \
-  V(i8x16_eq, I8x16Eq)      \
-  V(i8x16_ne, I8x16Ne)      \
-  V(i8x16_gt_s, I8x16GtS)   \
-  V(i8x16_ge_s, I8x16GeS)   \
-  V(i8x16_gt_u, I8x16GtU)   \
-  V(i8x16_ge_u, I8x16GeU)   \
-  V(i8x16_min_s, I8x16MinS) \
-  V(i8x16_min_u, I8x16MinU) \
-  V(i8x16_max_s, I8x16MaxS) \
-  V(i8x16_max_u, I8x16MaxU)
+#define SIMD_BINOP_LIST(V)                            \
+  V(f64x2_add, F64x2Add, , .fp(), LiftoffRegister)    \
+  V(f64x2_sub, F64x2Sub, , .fp(), LiftoffRegister)    \
+  V(f64x2_mul, F64x2Mul, , .fp(), LiftoffRegister)    \
+  V(f64x2_div, F64x2Div, , .fp(), LiftoffRegister)    \
+  V(f64x2_min, F64x2Min, , .fp(), LiftoffRegister)    \
+  V(f64x2_max, F64x2Max, , .fp(), LiftoffRegister)    \
+  V(f64x2_eq, F64x2Eq, , .fp(), LiftoffRegister)      \
+  V(f64x2_ne, F64x2Ne, , .fp(), LiftoffRegister)      \
+  V(f64x2_lt, F64x2Lt, , .fp(), LiftoffRegister)      \
+  V(f64x2_le, F64x2Le, , .fp(), LiftoffRegister)      \
+  V(f32x4_add, F32x4Add, , .fp(), LiftoffRegister)    \
+  V(f32x4_sub, F32x4Sub, , .fp(), LiftoffRegister)    \
+  V(f32x4_mul, F32x4Mul, , .fp(), LiftoffRegister)    \
+  V(f32x4_div, F32x4Div, , .fp(), LiftoffRegister)    \
+  V(f32x4_min, F32x4Min, , .fp(), LiftoffRegister)    \
+  V(f32x4_max, F32x4Max, , .fp(), LiftoffRegister)    \
+  V(f32x4_eq, F32x4Eq, , .fp(), LiftoffRegister)      \
+  V(f32x4_ne, F32x4Ne, , .fp(), LiftoffRegister)      \
+  V(f32x4_lt, F32x4Lt, , .fp(), LiftoffRegister)      \
+  V(f32x4_le, F32x4Le, , .fp(), LiftoffRegister)      \
+  V(i64x2_add, I64x2Add, , .fp(), LiftoffRegister)    \
+  V(i64x2_sub, I64x2Sub, , .fp(), LiftoffRegister)    \
+  V(i64x2_mul, I64x2Mul, , .fp(), LiftoffRegister)    \
+  V(i64x2_eq, I64x2Eq, , .fp(), LiftoffRegister)      \
+  V(i64x2_ne, I64x2Ne, , .fp(), LiftoffRegister)      \
+  V(i64x2_gt_s, I64x2GtS, , .fp(), LiftoffRegister)   \
+  V(i64x2_ge_s, I64x2GeS, , .fp(), LiftoffRegister)   \
+  V(i64x2_shl, I64x2Shl, , .gp(), LiftoffRegister)    \
+  V(i64x2_shr_s, I64x2ShrS, , .gp(), LiftoffRegister) \
+  V(i64x2_shr_u, I64x2ShrU, , .gp(), LiftoffRegister) \
+  V(i64x2_shli, I64x2Shl, Operand, , int32_t)         \
+  V(i64x2_shri_s, I64x2ShrS, Operand, , int32_t)      \
+  V(i64x2_shri_u, I64x2ShrU, Operand, , int32_t)      \
+  V(i32x4_add, I32x4Add, , .fp(), LiftoffRegister)    \
+  V(i32x4_sub, I32x4Sub, , .fp(), LiftoffRegister)    \
+  V(i32x4_mul, I32x4Mul, , .fp(), LiftoffRegister)    \
+  V(i32x4_eq, I32x4Eq, , .fp(), LiftoffRegister)      \
+  V(i32x4_ne, I32x4Ne, , .fp(), LiftoffRegister)      \
+  V(i32x4_gt_s, I32x4GtS, , .fp(), LiftoffRegister)   \
+  V(i32x4_ge_s, I32x4GeS, , .fp(), LiftoffRegister)   \
+  V(i32x4_gt_u, I32x4GtU, , .fp(), LiftoffRegister)   \
+  V(i32x4_ge_u, I32x4GeU, , .fp(), LiftoffRegister)   \
+  V(i32x4_min_s, I32x4MinS, , .fp(), LiftoffRegister) \
+  V(i32x4_min_u, I32x4MinU, , .fp(), LiftoffRegister) \
+  V(i32x4_max_s, I32x4MaxS, , .fp(), LiftoffRegister) \
+  V(i32x4_max_u, I32x4MaxU, , .fp(), LiftoffRegister) \
+  V(i32x4_shl, I32x4Shl, , .gp(), LiftoffRegister)    \
+  V(i32x4_shr_s, I32x4ShrS, , .gp(), LiftoffRegister) \
+  V(i32x4_shr_u, I32x4ShrU, , .gp(), LiftoffRegister) \
+  V(i32x4_shli, I32x4Shl, Operand, , int32_t)         \
+  V(i32x4_shri_s, I32x4ShrS, Operand, , int32_t)      \
+  V(i32x4_shri_u, I32x4ShrU, Operand, , int32_t)      \
+  V(i16x8_add, I16x8Add, , .fp(), LiftoffRegister)    \
+  V(i16x8_sub, I16x8Sub, , .fp(), LiftoffRegister)    \
+  V(i16x8_mul, I16x8Mul, , .fp(), LiftoffRegister)    \
+  V(i16x8_eq, I16x8Eq, , .fp(), LiftoffRegister)      \
+  V(i16x8_ne, I16x8Ne, , .fp(), LiftoffRegister)      \
+  V(i16x8_gt_s, I16x8GtS, , .fp(), LiftoffRegister)   \
+  V(i16x8_ge_s, I16x8GeS, , .fp(), LiftoffRegister)   \
+  V(i16x8_gt_u, I16x8GtU, , .fp(), LiftoffRegister)   \
+  V(i16x8_ge_u, I16x8GeU, , .fp(), LiftoffRegister)   \
+  V(i16x8_min_s, I16x8MinS, , .fp(), LiftoffRegister) \
+  V(i16x8_min_u, I16x8MinU, , .fp(), LiftoffRegister) \
+  V(i16x8_max_s, I16x8MaxS, , .fp(), LiftoffRegister) \
+  V(i16x8_max_u, I16x8MaxU, , .fp(), LiftoffRegister) \
+  V(i16x8_shl, I16x8Shl, , .gp(), LiftoffRegister)    \
+  V(i16x8_shr_s, I16x8ShrS, , .gp(), LiftoffRegister) \
+  V(i16x8_shr_u, I16x8ShrU, , .gp(), LiftoffRegister) \
+  V(i16x8_shli, I16x8Shl, Operand, , int32_t)         \
+  V(i16x8_shri_s, I16x8ShrS, Operand, , int32_t)      \
+  V(i16x8_shri_u, I16x8ShrU, Operand, , int32_t)      \
+  V(i8x16_add, I8x16Add, , .fp(), LiftoffRegister)    \
+  V(i8x16_sub, I8x16Sub, , .fp(), LiftoffRegister)    \
+  V(i8x16_eq, I8x16Eq, , .fp(), LiftoffRegister)      \
+  V(i8x16_ne, I8x16Ne, , .fp(), LiftoffRegister)      \
+  V(i8x16_gt_s, I8x16GtS, , .fp(), LiftoffRegister)   \
+  V(i8x16_ge_s, I8x16GeS, , .fp(), LiftoffRegister)   \
+  V(i8x16_gt_u, I8x16GtU, , .fp(), LiftoffRegister)   \
+  V(i8x16_ge_u, I8x16GeU, , .fp(), LiftoffRegister)   \
+  V(i8x16_min_s, I8x16MinS, , .fp(), LiftoffRegister) \
+  V(i8x16_min_u, I8x16MinU, , .fp(), LiftoffRegister) \
+  V(i8x16_max_s, I8x16MaxS, , .fp(), LiftoffRegister) \
+  V(i8x16_max_u, I8x16MaxU, , .fp(), LiftoffRegister) \
+  V(i8x16_shl, I8x16Shl, , .gp(), LiftoffRegister)    \
+  V(i8x16_shr_s, I8x16ShrS, , .gp(), LiftoffRegister) \
+  V(i8x16_shr_u, I8x16ShrU, , .gp(), LiftoffRegister) \
+  V(i8x16_shli, I8x16Shl, Operand, , int32_t)         \
+  V(i8x16_shri_s, I8x16ShrS, Operand, , int32_t)      \
+  V(i8x16_shri_u, I8x16ShrU, Operand, , int32_t)
 
-#define EMIT_SIMD_BINOP(name, op)                                              \
+#define EMIT_SIMD_BINOP(name, op, scast, stype, itype)                         \
   void LiftoffAssembler::emit_##name(LiftoffRegister dst, LiftoffRegister lhs, \
-                                     LiftoffRegister rhs) {                    \
-    op(dst.fp(), lhs.fp(), rhs.fp());                                          \
+                                     itype rhs) {                              \
+    op(dst.fp(), lhs.fp(), scast(rhs) stype);                                  \
   }
 SIMD_BINOP_LIST(EMIT_SIMD_BINOP)
 #undef EMIT_SIMD_BINOP
@@ -2424,38 +2448,6 @@ void LiftoffAssembler::emit_i64x2_alltrue(LiftoffRegister dst,
   bailout(kSimd, "i64x2_alltrue");
 }
 
-void LiftoffAssembler::emit_i64x2_shl(LiftoffRegister dst, LiftoffRegister lhs,
-                                      LiftoffRegister rhs) {
-  bailout(kSimd, "i64x2_shl");
-}
-
-void LiftoffAssembler::emit_i64x2_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                                       int32_t rhs) {
-  bailout(kSimd, "i64x2_shli");
-}
-
-void LiftoffAssembler::emit_i64x2_shr_s(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i64x2_shr_s");
-}
-
-void LiftoffAssembler::emit_i64x2_shri_s(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i64x2_shri_s");
-}
-
-void LiftoffAssembler::emit_i64x2_shr_u(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i64x2_shr_u");
-}
-
-void LiftoffAssembler::emit_i64x2_shri_u(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i64x2_shri_u");
-}
-
 void LiftoffAssembler::emit_i64x2_extmul_low_i32x4_s(LiftoffRegister dst,
                                                      LiftoffRegister src1,
                                                      LiftoffRegister src2) {
@@ -2520,38 +2512,6 @@ void LiftoffAssembler::emit_i32x4_bitmask(LiftoffRegister dst,
   bailout(kSimd, "i32x4_bitmask");
 }
 
-void LiftoffAssembler::emit_i32x4_shl(LiftoffRegister dst, LiftoffRegister lhs,
-                                      LiftoffRegister rhs) {
-  bailout(kSimd, "i32x4_shl");
-}
-
-void LiftoffAssembler::emit_i32x4_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                                       int32_t rhs) {
-  bailout(kSimd, "i32x4_shli");
-}
-
-void LiftoffAssembler::emit_i32x4_shr_s(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i32x4_shr_s");
-}
-
-void LiftoffAssembler::emit_i32x4_shri_s(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i32x4_shri_s");
-}
-
-void LiftoffAssembler::emit_i32x4_shr_u(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i32x4_shr_u");
-}
-
-void LiftoffAssembler::emit_i32x4_shri_u(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i32x4_shri_u");
-}
-
 void LiftoffAssembler::emit_i32x4_dot_i16x8_s(LiftoffRegister dst,
                                               LiftoffRegister lhs,
                                               LiftoffRegister rhs) {
@@ -2605,38 +2565,6 @@ void LiftoffAssembler::emit_i16x8_alltrue(LiftoffRegister dst,
 void LiftoffAssembler::emit_i16x8_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
   bailout(kSimd, "i16x8_bitmask");
-}
-
-void LiftoffAssembler::emit_i16x8_shl(LiftoffRegister dst, LiftoffRegister lhs,
-                                      LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_shl");
-}
-
-void LiftoffAssembler::emit_i16x8_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                                       int32_t rhs) {
-  bailout(kSimd, "i16x8_shli");
-}
-
-void LiftoffAssembler::emit_i16x8_shr_s(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_shr_s");
-}
-
-void LiftoffAssembler::emit_i16x8_shri_s(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i16x8_shri_s");
-}
-
-void LiftoffAssembler::emit_i16x8_shr_u(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i16x8_shr_u");
-}
-
-void LiftoffAssembler::emit_i16x8_shri_u(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i16x8_shri_u");
 }
 
 void LiftoffAssembler::emit_i16x8_add_sat_s(LiftoffRegister dst,
@@ -2734,38 +2662,6 @@ void LiftoffAssembler::emit_i8x16_alltrue(LiftoffRegister dst,
 void LiftoffAssembler::emit_i8x16_bitmask(LiftoffRegister dst,
                                           LiftoffRegister src) {
   bailout(kSimd, "i8x16_bitmask");
-}
-
-void LiftoffAssembler::emit_i8x16_shl(LiftoffRegister dst, LiftoffRegister lhs,
-                                      LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_shl");
-}
-
-void LiftoffAssembler::emit_i8x16_shli(LiftoffRegister dst, LiftoffRegister lhs,
-                                       int32_t rhs) {
-  bailout(kSimd, "i8x16_shli");
-}
-
-void LiftoffAssembler::emit_i8x16_shr_s(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_shr_s");
-}
-
-void LiftoffAssembler::emit_i8x16_shri_s(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i8x16_shri_s");
-}
-
-void LiftoffAssembler::emit_i8x16_shr_u(LiftoffRegister dst,
-                                        LiftoffRegister lhs,
-                                        LiftoffRegister rhs) {
-  bailout(kSimd, "i8x16_shr_u");
-}
-
-void LiftoffAssembler::emit_i8x16_shri_u(LiftoffRegister dst,
-                                         LiftoffRegister lhs, int32_t rhs) {
-  bailout(kSimd, "i8x16_shri_u");
 }
 
 void LiftoffAssembler::emit_i8x16_add_sat_s(LiftoffRegister dst,
