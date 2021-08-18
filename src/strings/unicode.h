@@ -110,7 +110,7 @@ class Utf16 {
   }
 
   static inline int CombineSurrogatePair(uchar lead, uchar trail) {
-    return 0x10000 + ((lead & 0x3ff) << 10) + (trail & 0x3ff);
+    return 0x10000 + (static_cast<int>(lead & 0x3ff) << 10) + (trail & 0x3ff);
   }
   static const uchar kMaxNonSurrogateCharCode = 0xffff;
   // Encoding a single UTF-16 code unit will produce 1, 2 or 3 bytes
