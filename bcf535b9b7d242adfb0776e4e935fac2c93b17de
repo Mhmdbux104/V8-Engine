@@ -135,6 +135,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61ced187_01af928c",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-18T07:01:27Z",
+      "side": 1,
+      "message": "Very cool!\n\nNico, can you please do the compiler owner review for these CLs? Thanks!",
+      "parentUuid": "4a3e9bbf_9c24987f",
+      "range": {
+        "startLine": 870,
+        "startChar": 36,
+        "endLine": 870,
+        "endChar": 70
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11ba5d5d_93180551",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 6
