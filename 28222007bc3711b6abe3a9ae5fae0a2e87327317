@@ -63,6 +63,30 @@
       },
       "revId": "28222007bc3711b6abe3a9ae5fae0a2e87327317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c377bbd5_a5482cfd",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T08:40:16Z",
+      "side": 1,
+      "message": "\u003e cppgc_enable_verify_heap as so far been only for the marking verifier (and live bytes which is part of the marking verifier). I think it\u0027s good to keep it isolated like that.\n\nIt should not just be the marking verifier but anything that\u0027s a bit more expensive and we have not gated otherwise.\n\nThe main benefit is only setting a single gn arg to get more debugging. (Same with v8_enable_verify_heap which gates expensive V8 passes)\n\n\u003e The actual checks are also gated by V8_ENABLE_CHECKS which is usually false afaik.\n\u003e We could gate these behind the slow dchecks flag if that\u0027s not enough.\n\nSlow DCHECKs are not actively used from Chromium so that would require more infra/bot changes which is exactly what I was avoiding with cppgc_enable_verify_heap (it piggy backs on existing supported flags)",
+      "parentUuid": "3f1c24c9_ce2e4dfb",
+      "range": {
+        "startLine": 297,
+        "startChar": 2,
+        "endLine": 297,
+        "endChar": 49
+      },
+      "revId": "28222007bc3711b6abe3a9ae5fae0a2e87327317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
