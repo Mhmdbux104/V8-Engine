@@ -3811,11 +3811,16 @@ void Heap::NotifyObjectLayoutChange(
 }
 
 void Heap::NotifyCodeObjectChangeStart(Code code,
-                                       const DisallowGarbageCollection&) {
+                                       const DisallowGarbageCollection& no_gc) {
   // Updating the code object will also trim the object size, this results in
   // free memory which we want to give back to the LAB. Sweeping that object's
   // page will ensure that we don't add that memory to the free list as well.
   EnsureSweepingCompleted(code);
+  // Mark the object in case marking is on. This avoids races with the marker
+  // when setting the reloc info.
+  if (incremental_marking()->IsMarking()) {
+    incremental_marking()->MarkBlackAndVisitObjectDueToLayoutChange(code);
+  }
 }
 
 void Heap::NotifyCodeObjectChangeEnd(Code code,
@@ -3825,9 +3830,9 @@ void Heap::NotifyCodeObjectChangeEnd(Code code,
 
   if (incremental_marking()->IsMarking()) {
     // Object might have been marked already without relocation_info. Force
-    // revisitation of the object such that we find all pointers in the
+    // re-visitation of the object such that we find all pointers in the
     // instruction stream.
-    incremental_marking()->MarkBlackAndRevisitObject(code);
+    mark_compact_collector_->RevisitObject(code);
   }
 }
 
