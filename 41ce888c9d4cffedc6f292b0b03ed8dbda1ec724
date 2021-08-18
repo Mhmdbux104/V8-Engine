@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b96cfb23_9a8c4597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T16:19:41Z",
+      "side": 1,
+      "message": "lgtm, let\u0027s hope there\u0027s nothing new we find :) ",
+      "revId": "41ce888c9d4cffedc6f292b0b03ed8dbda1ec724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
