@@ -35,6 +35,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ae8732_07fd1ffb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-18T18:19:03Z",
+      "side": 1,
+      "message": "We should chat about this change offline. I am concern about the added complexity.",
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dff8e35_fe9036cb",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3491,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-18T18:19:03Z",
+      "side": 1,
+      "message": "So we are destroying the black area and setting it up again afterwards. Why?",
+      "range": {
+        "startLine": 3491,
+        "startChar": 25,
+        "endLine": 3491,
+        "endChar": 31
+      },
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271eec7a_7c9d346a",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-08-18T18:19:03Z",
+      "side": 1,
+      "message": "Can there be a race?\nWhat if the object is grey and right after the check transitions to black?\nWhat if the object is white and right after the check transitions to black?",
+      "range": {
+        "startLine": 71,
+        "startChar": 23,
+        "endLine": 71,
+        "endChar": 30
+      },
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f01dd0e7_95562de5",
