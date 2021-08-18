@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab63f62e_8f4170c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T08:11:49Z",
+      "side": 1,
+      "message": "PTAL. Sorry for the large diff, I ended up moving a lot to the .cc file. The main changes:\n\n- The parser is templated on CharT instead of taking a FlatStringReader.\n- The parser API is now exposed through an all-static RegExpParser class, and the implementation moved to RegExpParserImpl.",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
