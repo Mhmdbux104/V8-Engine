@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8e76151_e262d688",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-18T14:14:07Z",
+      "side": 1,
+      "message": "If you decide to change the condition here, please do it in the other instruction-selectors that have similar conditions as well.",
+      "parentUuid": "6e8aba8b_45cd9e68",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5fc0dd4d_77ed357a",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 6
@@ -65,6 +83,52 @@
       "writtenOn": "2021-08-18T06:33:36Z",
       "side": 1,
       "message": "Also here consider flipping the condition (and moving the block from below up here).",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6790788b_05efac42",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-18T14:14:07Z",
+      "side": 1,
+      "message": "use load_rep here and remove the USE(load_rep) above",
+      "range": {
+        "startLine": 2774,
+        "startChar": 38,
+        "endLine": 2774,
+        "endChar": 70
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6e7eb9_83b27feb",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-18T14:14:07Z",
+      "side": 1,
+      "message": "nit: not required",
+      "range": {
+        "startLine": 2780,
+        "startChar": 2,
+        "endLine": 2780,
+        "endChar": 23
+      },
       "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -187,6 +251,47 @@
       "writtenOn": "2021-08-18T06:33:36Z",
       "side": 1,
       "message": "Suggestion: these classes (attached to Nodes) are often called NodeNameParameters, e.g. AtomicLoadParameters. Maybe that\u0027d be more appropriate here since they contain both repr and order?",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707aa11c_0e9bb9f6",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-18T14:14:07Z",
+      "side": 1,
+      "message": "strong +1",
+      "parentUuid": "aa648653_6d6b590f",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62c34210_b79169db",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-08-18T14:14:07Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 31
+      },
       "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
