@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e255e5e_15aab75a",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2e4ad0_a2cf3020",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e8aba8b_45cd9e68",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "576b91a1_ae26c2ee",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Made into a ternary.",
+      "parentUuid": "e8e76151_e262d688",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc0dd4d_77ed357a",
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "736e29c1_805b14fe",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc0dd4d_77ed357a",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6790788b_05efac42",
@@ -100,6 +154,30 @@
       "writtenOn": "2021-08-18T14:14:07Z",
       "side": 1,
       "message": "use load_rep here and remove the USE(load_rep) above",
+      "range": {
+        "startLine": 2774,
+        "startChar": 38,
+        "endLine": 2774,
+        "endChar": 70
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafbe8a2_9400e901",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6790788b_05efac42",
       "range": {
         "startLine": 2774,
         "startChar": 38,
@@ -133,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5027ae81_4e325dde",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2780,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6e7eb9_83b27feb",
+      "range": {
+        "startLine": 2780,
+        "startChar": 2,
+        "endLine": 2780,
+        "endChar": 23
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77e0f288_435274dd",
@@ -146,6 +248,24 @@
       "writtenOn": "2021-08-18T06:33:36Z",
       "side": 1,
       "message": "nit: remove the USE here and below",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaba755f_56e4568e",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e0f288_435274dd",
       "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -238,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fa6fff_20d6a509",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "The SeqCst integer operators are probably worth it for wasm compilation, but I\u0027ll uncache the tagged operators where the combinatorial explosion really happens.",
+      "parentUuid": "11ba5d5d_93180551",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa648653_6d6b590f",
@@ -273,6 +411,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25927628_d2f2a388",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "707aa11c_0e9bb9f6",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62c34210_b79169db",
@@ -286,6 +442,30 @@
       "writtenOn": "2021-08-18T14:14:07Z",
       "side": 1,
       "message": "Same here",
+      "range": {
+        "startLine": 164,
+        "startChar": 6,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5ad74c_1c51cb40",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T18:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62c34210_b79169db",
       "range": {
         "startLine": 164,
         "startChar": 6,
