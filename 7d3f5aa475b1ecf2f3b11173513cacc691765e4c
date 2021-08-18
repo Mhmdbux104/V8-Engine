@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c28811c_9c8c28c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T16:22:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c72d917_c0f739f4",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T16:22:28Z",
+      "side": 1,
+      "message": "Wouldn\u0027t S_ISREG() be better? (I am actually not sure :))",
+      "range": {
+        "startLine": 591,
+        "startChar": 36,
+        "endLine": 591,
+        "endChar": 43
+      },
+      "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
