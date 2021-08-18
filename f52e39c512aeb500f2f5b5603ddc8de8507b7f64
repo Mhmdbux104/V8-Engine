@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6585eb38_15e7942b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-18T20:31:49Z",
+      "side": 1,
+      "message": "All my comments were addressed, and this LGTM, let\u0027s wait for the other reviewers, thanks!",
+      "revId": "f52e39c512aeb500f2f5b5603ddc8de8507b7f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
