@@ -111,6 +111,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a3e9bbf_9c24987f",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:44:36Z",
+      "side": 1,
+      "message": "Yep! Definitely planned after this, since that\u0027s what I\u0027ll need to do rel-acq accesses on e.g. ConsString fields and stuff.\n\nMy plan is:\n\nPart 1: This CL\nPart 2: CSA support\nPart 3: Torque support",
+      "parentUuid": "5f886212_ecea5451",
+      "range": {
+        "startLine": 870,
+        "startChar": 36,
+        "endLine": 870,
+        "endChar": 70
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11ba5d5d_93180551",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 6
