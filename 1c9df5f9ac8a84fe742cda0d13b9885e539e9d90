@@ -16,6 +16,74 @@
       "message": "PTAL. Sorry for the large diff, I ended up moving a lot to the .cc file. The main changes:\n\n- The parser is templated on CharT instead of taking a FlatStringReader.\n- The parser API is now exposed through an all-static RegExpParser class, and the implementation moved to RegExpParserImpl.",
       "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bb3859_c20d2942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-18T09:11:04Z",
+      "side": 1,
+      "message": "Nice Change! (I didn\u0027t look at parts that looked like they were just copied)",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effe710a_c2bf47b8",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-18T09:11:04Z",
+      "side": 1,
+      "message": "Would it make sense to have 2 separate, specialized implementations of this function? Since IIUC, the unicode handling is not required in the uint8_t case?",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfa9f7ad_7953c008",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-18T09:11:04Z",
+      "side": 1,
+      "message": "nit: Not sure myself if I like uint16_t or base::uc16 more. \nbase::uc16 would be more consistent with the implementation I think.",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf96cbc6_df3139db",
+        "filename": "src/strings/unicode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-18T09:11:04Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand why this static_cast was added.\nEspecially, why cast from unsigned to signed int?",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
