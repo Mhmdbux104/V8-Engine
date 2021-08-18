@@ -16,6 +16,23 @@
       "message": "Hi Victor, ptal this fix for when script name is undefined, clusterfuzz caught this I think due to us adding a test that used --gdbjit.",
       "revId": "f00420af518f1b55e4b1a561cc2fb2d82ca4220a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c9bca19_a7b1ded0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-18T07:46:08Z",
+      "side": 1,
+      "message": "Nice! Thanks! LGTM",
+      "revId": "f00420af518f1b55e4b1a561cc2fb2d82ca4220a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
