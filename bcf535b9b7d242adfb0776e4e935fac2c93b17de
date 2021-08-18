@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "955ede41_938ced98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "dbc\u0027s",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2e4ad0_a2cf3020",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "DCHECK_EQ(arch_opcode, kArchAtomicStoreWithWriteBarrier) for futureproofing",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8aba8b_45cd9e68",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "readability nit: invert the condition and maybe use a ternary",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc0dd4d_77ed357a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "Also here consider flipping the condition (and moving the block from below up here).",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e0f288_435274dd",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "nit: remove the USE here and below",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f886212_ecea5451",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "q: will we have write-barrier atomic stores avalable in csa? Seems useful.",
+      "range": {
+        "startLine": 870,
+        "startChar": 36,
+        "endLine": 870,
+        "endChar": 70
+      },
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ba5d5d_93180551",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1055,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "Not sure we need to cache these (presumably) uncommon operators. Couldn\u0027t we create them on the fly and remove the caching section? It seems super-verbose and complex.",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa648653_6d6b590f",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T06:33:36Z",
+      "side": 1,
+      "message": "Suggestion: these classes (attached to Nodes) are often called NodeNameParameters, e.g. AtomicLoadParameters. Maybe that\u0027d be more appropriate here since they contain both repr and order?",
+      "revId": "bcf535b9b7d242adfb0776e4e935fac2c93b17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
