@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fa8ed0_fce4f4a4",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-18T08:32:44Z",
+      "side": 1,
+      "message": "what is the branch version that you want here?",
+      "range": {
+        "startLine": 247,
+        "startChar": 31,
+        "endLine": 247,
+        "endChar": 36
+      },
+      "revId": "0a5da39e6b89739b56d060c891cdb854edd7bee3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
