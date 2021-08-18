@@ -32,6 +32,41 @@ std::ostream& operator<<(std::ostream& os, StoreRepresentation rep) {
   return os << rep.representation() << ", " << rep.write_barrier_kind();
 }
 
+bool operator==(AtomicStoreRepresentation lhs, AtomicStoreRepresentation rhs) {
+  return lhs.store_representation() == rhs.store_representation() &&
+         lhs.order() == rhs.order();
+}
+
+bool operator!=(AtomicStoreRepresentation lhs, AtomicStoreRepresentation rhs) {
+  return !(lhs == rhs);
+}
+
+size_t hash_value(AtomicStoreRepresentation rep) {
+  return base::hash_combine(hash_value(rep.store_representation()),
+                            rep.order());
+}
+
+std::ostream& operator<<(std::ostream& os, AtomicStoreRepresentation rep) {
+  return os << rep.store_representation() << ", " << rep.order();
+}
+
+bool operator==(AtomicLoadRepresentation lhs, AtomicLoadRepresentation rhs) {
+  return lhs.representation() == rhs.representation() &&
+         lhs.order() == rhs.order();
+}
+
+bool operator!=(AtomicLoadRepresentation lhs, AtomicLoadRepresentation rhs) {
+  return !(lhs == rhs);
+}
+
+size_t hash_value(AtomicLoadRepresentation rep) {
+  return base::hash_combine(rep.representation(), rep.order());
+}
+
+std::ostream& operator<<(std::ostream& os, AtomicLoadRepresentation rep) {
+  return os << rep.representation() << ", " << rep.order();
+}
+
 size_t hash_value(MemoryAccessKind kind) { return static_cast<size_t>(kind); }
 
 std::ostream& operator<<(std::ostream& os, MemoryAccessKind kind) {
@@ -121,18 +156,28 @@ bool operator==(LoadLaneParameters lhs, LoadLaneParameters rhs) {
 LoadRepresentation LoadRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kLoad == op->opcode() ||
          IrOpcode::kProtectedLoad == op->opcode() ||
-         IrOpcode::kWord32AtomicLoad == op->opcode() ||
-         IrOpcode::kWord64AtomicLoad == op->opcode() ||
-         IrOpcode::kWord32AtomicPairLoad == op->opcode() ||
          IrOpcode::kUnalignedLoad == op->opcode() ||
          IrOpcode::kLoadImmutable == op->opcode());
   return OpParameter<LoadRepresentation>(op);
+}
+
+AtomicLoadRepresentation AtomicLoadRepresentationOf(Operator const* op) {
+  DCHECK(IrOpcode::kWord32AtomicLoad == op->opcode() ||
+         IrOpcode::kWord64AtomicLoad == op->opcode());
+  return OpParameter<AtomicLoadRepresentation>(op);
 }
 
 StoreRepresentation const& StoreRepresentationOf(Operator const* op) {
   DCHECK(IrOpcode::kStore == op->opcode() ||
          IrOpcode::kProtectedStore == op->opcode());
   return OpParameter<StoreRepresentation>(op);
+}
+
+AtomicStoreRepresentation const& AtomicStoreRepresentationOf(
+    Operator const* op) {
+  DCHECK(IrOpcode::kWord32AtomicStore == op->opcode() ||
+         IrOpcode::kWord64AtomicStore == op->opcode());
+  return OpParameter<AtomicStoreRepresentation>(op);
 }
 
 UnalignedStoreRepresentation const& UnalignedStoreRepresentationOf(
@@ -179,12 +224,6 @@ std::ostream& operator<<(std::ostream& os, StackSlotRepresentation rep) {
 StackSlotRepresentation const& StackSlotRepresentationOf(Operator const* op) {
   DCHECK_EQ(IrOpcode::kStackSlot, op->opcode());
   return OpParameter<StackSlotRepresentation>(op);
-}
-
-MachineRepresentation AtomicStoreRepresentationOf(Operator const* op) {
-  DCHECK(IrOpcode::kWord32AtomicStore == op->opcode() ||
-         IrOpcode::kWord64AtomicStore == op->opcode());
-  return OpParameter<MachineRepresentation>(op);
 }
 
 MachineType AtomicOpType(Operator const* op) {
@@ -649,6 +688,30 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
   V(S128Load32Zero)            \
   V(S128Load64Zero)
 
+#if TAGGED_SIZE_8_BYTES
+
+#define ATOMIC_TAGGED_TYPE_LIST(V)
+
+#define ATOMIC64_TAGGED_TYPE_LIST(V) \
+  V(TaggedSigned)                    \
+  V(TaggedPointer)                   \
+  V(AnyTagged)                       \
+  V(CompressedPointer)               \
+  V(AnyCompressed)
+
+#else
+
+#define ATOMIC_TAGGED_TYPE_LIST(V) \
+  V(TaggedSigned)                  \
+  V(TaggedPointer)                 \
+  V(AnyTagged)                     \
+  V(CompressedPointer)             \
+  V(AnyCompressed)
+
+#define ATOMIC64_TAGGED_TYPE_LIST(V)
+
+#endif  // TAGGED_SIZE_8_BYTES
+
 #define ATOMIC_U32_TYPE_LIST(V) \
   V(Uint8)                      \
   V(Uint16)                     \
@@ -663,6 +726,28 @@ std::ostream& operator<<(std::ostream& os, TruncateKind kind) {
 #define ATOMIC_U64_TYPE_LIST(V) \
   ATOMIC_U32_TYPE_LIST(V)       \
   V(Uint64)
+
+#if TAGGED_SIZE_8_BYTES
+
+#define ATOMIC_TAGGED_REPRESENTATION_LIST(V)
+
+#define ATOMIC64_TAGGED_REPRESENTATION_LIST(V) \
+  V(kTaggedSigned)                             \
+  V(kTaggedPointer)                            \
+  V(kTagged)                                   \
+  V(kCompressedPointer)                        \
+  V(kCompressed)
+
+#else
+
+#define ATOMIC_TAGGED_REPRESENTATION_LIST(V) \
+  V(kTaggedSigned)                           \
+  V(kTaggedPointer)                          \
+  V(kTagged)
+
+#define ATOMIC64_TAGGED_REPRESENTATION_LIST(V)
+
+#endif  // TAGGED_SIZE_8_BYTES
 
 #define ATOMIC_REPRESENTATION_LIST(V) \
   V(kWord8)                           \
@@ -967,56 +1052,108 @@ struct MachineOperatorGlobalCache {
   MACHINE_REPRESENTATION_LIST(STORE)
 #undef STORE
 
-#define ATOMIC_LOAD(Type)                                                   \
-  struct Word32AtomicLoad##Type##Operator final                             \
-      : public Operator1<LoadRepresentation> {                              \
-    Word32AtomicLoad##Type##Operator()                                      \
-        : Operator1<LoadRepresentation>(                                    \
-              IrOpcode::kWord32AtomicLoad, Operator::kEliminatable,         \
-              "Word32AtomicLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {} \
-  };                                                                        \
-  Word32AtomicLoad##Type##Operator kWord32AtomicLoad##Type;
+#define ATOMIC_LOAD(Type)                                                 \
+  struct Word32AtomicLoad##Type##Operator                                 \
+      : public Operator1<AtomicLoadRepresentation> {                      \
+    explicit Word32AtomicLoad##Type##Operator(AtomicMemoryOrder order)    \
+        : Operator1<AtomicLoadRepresentation>(                            \
+              IrOpcode::kWord32AtomicLoad, Operator::kEliminatable,       \
+              "Word32AtomicLoad", 2, 1, 1, 1, 1, 0,                       \
+              AtomicLoadRepresentation(MachineType::Type(), order)) {}    \
+  };                                                                      \
+  struct Word32AcquireLoad##Type##Operator final                          \
+      : public Word32AtomicLoad##Type##Operator {                         \
+    Word32AcquireLoad##Type##Operator()                                   \
+        : Word32AtomicLoad##Type##Operator(AtomicMemoryOrder::kAcqRel) {} \
+  };                                                                      \
+  struct Word32SeqCstLoad##Type##Operator final                           \
+      : public Word32AtomicLoad##Type##Operator {                         \
+    Word32SeqCstLoad##Type##Operator()                                    \
+        : Word32AtomicLoad##Type##Operator(AtomicMemoryOrder::kSeqCst) {} \
+  };                                                                      \
+  Word32AcquireLoad##Type##Operator kWord32AcquireLoad##Type;             \
+  Word32SeqCstLoad##Type##Operator kWord32SeqCstLoad##Type;
   ATOMIC_TYPE_LIST(ATOMIC_LOAD)
+  ATOMIC_TAGGED_TYPE_LIST(ATOMIC_LOAD)
 #undef ATOMIC_LOAD
 
-#define ATOMIC_LOAD(Type)                                                   \
-  struct Word64AtomicLoad##Type##Operator final                             \
-      : public Operator1<LoadRepresentation> {                              \
-    Word64AtomicLoad##Type##Operator()                                      \
-        : Operator1<LoadRepresentation>(                                    \
-              IrOpcode::kWord64AtomicLoad, Operator::kEliminatable,         \
-              "Word64AtomicLoad", 2, 1, 1, 1, 1, 0, MachineType::Type()) {} \
-  };                                                                        \
-  Word64AtomicLoad##Type##Operator kWord64AtomicLoad##Type;
+#define ATOMIC_LOAD(Type)                                                 \
+  struct Word64AtomicLoad##Type##Operator                                 \
+      : public Operator1<AtomicLoadRepresentation> {                      \
+    explicit Word64AtomicLoad##Type##Operator(AtomicMemoryOrder order)    \
+        : Operator1<AtomicLoadRepresentation>(                            \
+              IrOpcode::kWord64AtomicLoad, Operator::kEliminatable,       \
+              "Word64AtomicLoad", 2, 1, 1, 1, 1, 0,                       \
+              AtomicLoadRepresentation(MachineType::Type(), order)) {}    \
+  };                                                                      \
+  struct Word64AcquireLoad##Type##Operator final                          \
+      : public Word64AtomicLoad##Type##Operator {                         \
+    Word64AcquireLoad##Type##Operator()                                   \
+        : Word64AtomicLoad##Type##Operator(AtomicMemoryOrder::kAcqRel) {} \
+  };                                                                      \
+  struct Word64SeqCstLoad##Type##Operator final                           \
+      : public Word64AtomicLoad##Type##Operator {                         \
+    Word64SeqCstLoad##Type##Operator()                                    \
+        : Word64AtomicLoad##Type##Operator(AtomicMemoryOrder::kSeqCst) {} \
+  };                                                                      \
+  Word64AcquireLoad##Type##Operator kWord64AcquireLoad##Type;             \
+  Word64SeqCstLoad##Type##Operator kWord64SeqCstLoad##Type;
   ATOMIC_U64_TYPE_LIST(ATOMIC_LOAD)
+  ATOMIC64_TAGGED_TYPE_LIST(ATOMIC_LOAD)
 #undef ATOMIC_LOAD
 
 #define ATOMIC_STORE(Type)                                                 \
   struct Word32AtomicStore##Type##Operator                                 \
-      : public Operator1<MachineRepresentation> {                          \
-    Word32AtomicStore##Type##Operator()                                    \
-        : Operator1<MachineRepresentation>(                                \
+      : public Operator1<AtomicStoreRepresentation> {                      \
+    explicit Word32AtomicStore##Type##Operator(AtomicMemoryOrder order)    \
+        : Operator1<AtomicStoreRepresentation>(                            \
               IrOpcode::kWord32AtomicStore,                                \
               Operator::kNoDeopt | Operator::kNoRead | Operator::kNoThrow, \
               "Word32AtomicStore", 3, 1, 1, 0, 1, 0,                       \
-              MachineRepresentation::Type) {}                              \
+              AtomicStoreRepresentation(MachineRepresentation::Type,       \
+                                        kNoWriteBarrier, order)) {}        \
   };                                                                       \
-  Word32AtomicStore##Type##Operator kWord32AtomicStore##Type;
+  struct Word32ReleaseStore##Type##Operator final                          \
+      : public Word32AtomicStore##Type##Operator {                         \
+    Word32ReleaseStore##Type##Operator()                                   \
+        : Word32AtomicStore##Type##Operator(AtomicMemoryOrder::kAcqRel) {} \
+  };                                                                       \
+  struct Word32SeqCstStore##Type##Operator final                           \
+      : public Word32AtomicStore##Type##Operator {                         \
+    Word32SeqCstStore##Type##Operator()                                    \
+        : Word32AtomicStore##Type##Operator(AtomicMemoryOrder::kSeqCst) {} \
+  };                                                                       \
+  Word32ReleaseStore##Type##Operator kWord32ReleaseStore##Type;            \
+  Word32SeqCstStore##Type##Operator kWord32SeqCstStore##Type;
   ATOMIC_REPRESENTATION_LIST(ATOMIC_STORE)
+  ATOMIC_TAGGED_REPRESENTATION_LIST(ATOMIC_STORE)
 #undef ATOMIC_STORE
 
 #define ATOMIC_STORE(Type)                                                 \
   struct Word64AtomicStore##Type##Operator                                 \
-      : public Operator1<MachineRepresentation> {                          \
-    Word64AtomicStore##Type##Operator()                                    \
-        : Operator1<MachineRepresentation>(                                \
+      : public Operator1<AtomicStoreRepresentation> {                      \
+    explicit Word64AtomicStore##Type##Operator(AtomicMemoryOrder order)    \
+        : Operator1<AtomicStoreRepresentation>(                            \
               IrOpcode::kWord64AtomicStore,                                \
               Operator::kNoDeopt | Operator::kNoRead | Operator::kNoThrow, \
               "Word64AtomicStore", 3, 1, 1, 0, 1, 0,                       \
-              MachineRepresentation::Type) {}                              \
+              AtomicStoreRepresentation(MachineRepresentation::Type,       \
+                                        kNoWriteBarrier, order)) {}        \
   };                                                                       \
-  Word64AtomicStore##Type##Operator kWord64AtomicStore##Type;
+  struct Word64ReleaseStore##Type##Operator final                          \
+      : public Word64AtomicStore##Type##Operator {                         \
+    Word64ReleaseStore##Type##Operator()                                   \
+        : Word64AtomicStore##Type##Operator(AtomicMemoryOrder::kAcqRel) {} \
+  };                                                                       \
+  struct Word64SeqCstStore##Type##Operator final                           \
+      : public Word64AtomicStore##Type##Operator {                         \
+    Word64SeqCstStore##Type##Operator()                                    \
+        : Word64AtomicStore##Type##Operator(AtomicMemoryOrder::kSeqCst) {} \
+  };                                                                       \
+  Word64ReleaseStore##Type##Operator kWord64ReleaseStore##Type;            \
+  Word64SeqCstStore##Type##Operator kWord64SeqCstStore##Type;
   ATOMIC64_REPRESENTATION_LIST(ATOMIC_STORE)
+  ATOMIC64_TAGGED_REPRESENTATION_LIST(ATOMIC_STORE)
 #undef ATOMIC_STORE
 
 #define ATOMIC_OP(op, type)                                                    \
@@ -1075,21 +1212,45 @@ struct MachineOperatorGlobalCache {
   ATOMIC_U64_TYPE_LIST(ATOMIC_COMPARE_EXCHANGE)
 #undef ATOMIC_COMPARE_EXCHANGE
 
-  struct Word32AtomicPairLoadOperator : public Operator {
-    Word32AtomicPairLoadOperator()
-        : Operator(IrOpcode::kWord32AtomicPairLoad,
-                   Operator::kNoDeopt | Operator::kNoThrow,
-                   "Word32AtomicPairLoad", 2, 1, 1, 2, 1, 0) {}
+  struct Word32AtomicPairLoadOperator : public Operator1<AtomicMemoryOrder> {
+    explicit Word32AtomicPairLoadOperator(AtomicMemoryOrder order)
+        : Operator1<AtomicMemoryOrder>(IrOpcode::kWord32AtomicPairLoad,
+                                       Operator::kNoDeopt | Operator::kNoThrow,
+                                       "Word32AtomicPairLoad", 2, 1, 1, 2, 1, 0,
+                                       order) {}
   };
-  Word32AtomicPairLoadOperator kWord32AtomicPairLoad;
+  struct Word32AcquirePairLoadOperator final
+      : public Word32AtomicPairLoadOperator {
+    Word32AcquirePairLoadOperator()
+        : Word32AtomicPairLoadOperator(AtomicMemoryOrder::kAcqRel) {}
+  };
+  struct Word32SeqCstPairLoadOperator final
+      : public Word32AtomicPairLoadOperator {
+    Word32SeqCstPairLoadOperator()
+        : Word32AtomicPairLoadOperator(AtomicMemoryOrder::kSeqCst) {}
+  };
+  Word32AcquirePairLoadOperator kWord32AcquirePairLoad;
+  Word32SeqCstPairLoadOperator kWord32SeqCstPairLoad;
 
-  struct Word32AtomicPairStoreOperator : public Operator {
-    Word32AtomicPairStoreOperator()
-        : Operator(IrOpcode::kWord32AtomicPairStore,
-                   Operator::kNoDeopt | Operator::kNoThrow,
-                   "Word32AtomicPairStore", 4, 1, 1, 0, 1, 0) {}
+  struct Word32AtomicPairStoreOperator : public Operator1<AtomicMemoryOrder> {
+    explicit Word32AtomicPairStoreOperator(AtomicMemoryOrder order)
+        : Operator1<AtomicMemoryOrder>(IrOpcode::kWord32AtomicPairStore,
+                                       Operator::kNoDeopt | Operator::kNoThrow,
+                                       "Word32AtomicPairStore", 4, 1, 1, 0, 1,
+                                       0, order) {}
   };
-  Word32AtomicPairStoreOperator kWord32AtomicPairStore;
+  struct Word32ReleasePairStoreOperator final
+      : public Word32AtomicPairStoreOperator {
+    Word32ReleasePairStoreOperator()
+        : Word32AtomicPairStoreOperator(AtomicMemoryOrder::kAcqRel) {}
+  };
+  struct Word32SeqCstPairStoreOperator final
+      : public Word32AtomicPairStoreOperator {
+    Word32SeqCstPairStoreOperator()
+        : Word32AtomicPairStoreOperator(AtomicMemoryOrder::kSeqCst) {}
+  };
+  Word32ReleasePairStoreOperator kWord32ReleasePairStore;
+  Word32SeqCstPairStoreOperator kWord32SeqCstPairStore;
 
 #define ATOMIC_PAIR_OP(op)                                      \
   struct Word32AtomicPair##op##Operator : public Operator {     \
@@ -1549,23 +1710,33 @@ const Operator* MachineOperatorBuilder::MemBarrier() {
 }
 
 const Operator* MachineOperatorBuilder::Word32AtomicLoad(
-    LoadRepresentation rep) {
-#define LOAD(Type)                          \
-  if (rep == MachineType::Type()) {         \
-    return &cache_.kWord32AtomicLoad##Type; \
+    AtomicLoadRepresentation rep) {
+#define LOAD(Type)                                     \
+  if (rep.representation() == MachineType::Type()) {   \
+    if (rep.order() == AtomicMemoryOrder::kAcqRel) {   \
+      return &cache_.kWord32AcquireLoad##Type;         \
+    }                                                  \
+    DCHECK(rep.order() == AtomicMemoryOrder::kSeqCst); \
+    return &cache_.kWord32SeqCstLoad##Type;            \
   }
   ATOMIC_TYPE_LIST(LOAD)
+  ATOMIC_TAGGED_TYPE_LIST(LOAD)
 #undef LOAD
   UNREACHABLE();
 }
 
 const Operator* MachineOperatorBuilder::Word32AtomicStore(
-    MachineRepresentation rep) {
-#define STORE(kRep)                          \
-  if (rep == MachineRepresentation::kRep) {  \
-    return &cache_.kWord32AtomicStore##kRep; \
+    AtomicStoreRepresentation rep) {
+#define STORE(kRep)                                          \
+  if (rep.representation() == MachineRepresentation::kRep) { \
+    if (rep.order() == AtomicMemoryOrder::kAcqRel) {         \
+      return &cache_.kWord32ReleaseStore##kRep;              \
+    }                                                        \
+    DCHECK(rep.order() == AtomicMemoryOrder::kSeqCst);       \
+    return &cache_.kWord32SeqCstStore##kRep;                 \
   }
   ATOMIC_REPRESENTATION_LIST(STORE)
+  ATOMIC_TAGGED_REPRESENTATION_LIST(STORE)
 #undef STORE
   UNREACHABLE();
 }
@@ -1642,23 +1813,33 @@ const Operator* MachineOperatorBuilder::Word32AtomicXor(MachineType type) {
 }
 
 const Operator* MachineOperatorBuilder::Word64AtomicLoad(
-    LoadRepresentation rep) {
-#define LOAD(Type)                          \
-  if (rep == MachineType::Type()) {         \
-    return &cache_.kWord64AtomicLoad##Type; \
+    AtomicLoadRepresentation rep) {
+#define LOAD(Type)                                     \
+  if (rep.representation() == MachineType::Type()) {   \
+    if (rep.order() == AtomicMemoryOrder::kAcqRel) {   \
+      return &cache_.kWord64AcquireLoad##Type;         \
+    }                                                  \
+    DCHECK(rep.order() == AtomicMemoryOrder::kSeqCst); \
+    return &cache_.kWord64SeqCstLoad##Type;            \
   }
   ATOMIC_U64_TYPE_LIST(LOAD)
+  ATOMIC64_TAGGED_TYPE_LIST(LOAD)
 #undef LOAD
   UNREACHABLE();
 }
 
 const Operator* MachineOperatorBuilder::Word64AtomicStore(
-    MachineRepresentation rep) {
-#define STORE(kRep)                          \
-  if (rep == MachineRepresentation::kRep) {  \
-    return &cache_.kWord64AtomicStore##kRep; \
+    AtomicStoreRepresentation rep) {
+#define STORE(kRep)                                          \
+  if (rep.representation() == MachineRepresentation::kRep) { \
+    if (rep.order() == AtomicMemoryOrder::kAcqRel) {         \
+      return &cache_.kWord64ReleaseStore##kRep;              \
+    }                                                        \
+    DCHECK(rep.order() == AtomicMemoryOrder::kSeqCst);       \
+    return &cache_.kWord64SeqCstStore##kRep;                 \
   }
   ATOMIC64_REPRESENTATION_LIST(STORE)
+  ATOMIC64_TAGGED_REPRESENTATION_LIST(STORE)
 #undef STORE
   UNREACHABLE();
 }
@@ -1734,12 +1915,22 @@ const Operator* MachineOperatorBuilder::Word64AtomicCompareExchange(
   UNREACHABLE();
 }
 
-const Operator* MachineOperatorBuilder::Word32AtomicPairLoad() {
-  return &cache_.kWord32AtomicPairLoad;
+const Operator* MachineOperatorBuilder::Word32AtomicPairLoad(
+    AtomicMemoryOrder order) {
+  if (order == AtomicMemoryOrder::kAcqRel) {
+    return &cache_.kWord32AcquirePairLoad;
+  }
+  DCHECK_EQ(order, AtomicMemoryOrder::kSeqCst);
+  return &cache_.kWord32SeqCstPairLoad;
 }
 
-const Operator* MachineOperatorBuilder::Word32AtomicPairStore() {
-  return &cache_.kWord32AtomicPairStore;
+const Operator* MachineOperatorBuilder::Word32AtomicPairStore(
+    AtomicMemoryOrder order) {
+  if (order == AtomicMemoryOrder::kAcqRel) {
+    return &cache_.kWord32ReleasePairStore;
+  }
+  DCHECK_EQ(order, AtomicMemoryOrder::kSeqCst);
+  return &cache_.kWord32SeqCstPairStore;
 }
 
 const Operator* MachineOperatorBuilder::Word32AtomicPairAdd() {
@@ -1863,8 +2054,12 @@ StackCheckKind StackCheckKindOf(Operator const* op) {
 #undef ATOMIC_TYPE_LIST
 #undef ATOMIC_U64_TYPE_LIST
 #undef ATOMIC_U32_TYPE_LIST
+#undef ATOMIC_TAGGED_TYPE_LIST
+#undef ATOMIC64_TAGGED_TYPE_LIST
 #undef ATOMIC_REPRESENTATION_LIST
+#undef ATOMIC_TAGGED_REPRESENTATION_LIST
 #undef ATOMIC64_REPRESENTATION_LIST
+#undef ATOMIC64_TAGGED_REPRESENTATION_LIST
 #undef SIMD_LANE_OP_LIST
 #undef STACK_SLOT_CACHED_SIZES_ALIGNMENTS_LIST
 #undef LOAD_TRANSFORM_LIST
