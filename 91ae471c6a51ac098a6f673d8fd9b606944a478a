@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57feedf_abcf2f68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-18T08:37:34Z",
+      "side": 1,
+      "message": "Sorry, change of mind, I will revert on TOT as well since we have to solve this issue differently.",
+      "revId": "91ae471c6a51ac098a6f673d8fd9b606944a478a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
