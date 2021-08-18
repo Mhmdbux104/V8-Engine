@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a0075c_b59b4c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T16:03:08Z",
+      "side": 1,
+      "message": "Hey all, this should fix on-heap code object generation for SP from the GC perspective. PTAL\n\n(I am well aware that this is brittle but don\u0027t see a better way since it\u0027s a pretty intrusive change to \"just\" return memory for re-allocation while the marker may be running.)",
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01dd0e7_95562de5",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-18T16:03:08Z",
+      "side": 1,
+      "message": "I manually defined the getters and avoided the Relaxed{Load,Store}Tag. LMK if this is discouraged.",
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
