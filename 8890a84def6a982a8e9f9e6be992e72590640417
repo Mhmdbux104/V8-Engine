@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6a0c707_a3d279f9",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1327869
+      },
+      "writtenOn": "2021-08-18T13:25:19Z",
+      "side": 1,
+      "message": "Created a CL for release store TSAN support for generated code (https://chromium-review.googlesource.com/c/v8/v8/+/3103308). You should be able to patch it in and use it.\n\nIf you need sequentially consistent, it can be adapted (the pipelining should be the same).\n\nAs a note, the reason that we didn\u0027t add TSAN support for release stores is the fact that it is hard to know when a store is a release store in TF so we decided to mark all of them as relaxed. The pipelining (the CL above) is doable.",
+      "parentUuid": "312078d1_3db7148c",
+      "range": {
+        "startLine": 1321,
+        "startChar": 8,
+        "endLine": 1321,
+        "endChar": 32
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd48718_1b2355db",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 2
