@@ -708,6 +708,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c673810_165e70ff",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-18T20:23:12Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "991e2591_f678f3be",
+      "range": {
+        "startLine": 1064,
+        "startChar": 9,
+        "endLine": 1064,
+        "endChar": 26
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c196a05_a9d19095",
@@ -802,6 +826,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64db4dc_66a361a1",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5315,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-18T20:23:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7471c38e_5dcbceb8",
+      "range": {
+        "startLine": 5315,
+        "startChar": 54,
+        "endLine": 5315,
+        "endChar": 61
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa2be8e_a07bc1fb",
@@ -839,6 +887,30 @@
       "side": 1,
       "message": "Dunno, I copied/pasted this and some other helpers from test-run-load-store.cc.",
       "parentUuid": "8fa2be8e_a07bc1fb",
+      "range": {
+        "startLine": 119,
+        "startChar": 67,
+        "endLine": 119,
+        "endChar": 78
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a268df78_808c5dd7",
+        "filename": "test/cctest/compiler/test-atomic-load-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-18T20:23:12Z",
+      "side": 1,
+      "message": "Hm, tracing it just leads to the initial TurboFan commit https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/a1383e2250dc5b56b777f2057f1600537f02023e. It seems unnecessary, but okay to let it remain too.",
+      "parentUuid": "29ff9f2f_86520044",
       "range": {
         "startLine": 119,
         "startChar": 67,
