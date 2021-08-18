@@ -463,13 +463,11 @@ void RunShiftAddTestSequence(TestExecutionTier execution_tier,
 
       WASM_ONE);
   for (ScalarType x : compiler::ValueHelper::GetVector<ScalarType>()) {
-    for (ScalarType y : compiler::ValueHelper::GetVector<ScalarType>()) {
-      r.Call(x, y);
-      ScalarType expected = expected_fn(x, y, imm);
-      for (size_t i = 0; i < kSimd128Size / sizeof(ScalarType); i++) {
-        CHECK_EQ(expected, LANE(g1, i));
-        CHECK_EQ(expected, LANE(g2, i));
-      }
+    r.Call(x, x);
+    ScalarType expected = expected_fn(x, x, imm);
+    for (size_t i = 0; i < kSimd128Size / sizeof(ScalarType); i++) {
+      CHECK_EQ(expected, LANE(g1, i));
+      CHECK_EQ(expected, LANE(g2, i));
     }
   }
 }
