@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155f04c7_91afb42b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-18T08:34:44Z",
+      "side": 1,
+      "message": "PTAL, this is a back-merge / revert since the negative results came in during the branch cut.\n\nThe two main CLs that original enabled this feature were:\n- https://crrev.com/c/3081607\n- https://crrev.com/c/3069152\n\nI just realised, I only request a 94 merge on the chromium bug, https://crbug.com/v8/10284 is still pending.",
+      "revId": "5e0e2eff290dd65e740850a32909cefa037ad657",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
