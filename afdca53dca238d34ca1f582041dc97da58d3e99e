@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74aa6ab5_cc79494e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-18T16:53:29Z",
+      "side": 1,
+      "message": "Great Michael!! Thanks for this!!",
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f01dd0e7_95562de5",
@@ -31,6 +48,24 @@
       "writtenOn": "2021-08-18T16:03:08Z",
       "side": 1,
       "message": "I manually defined the getters and avoided the Relaxed{Load,Store}Tag. LMK if this is discouraged.",
+      "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7aa7837_7363a640",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-18T16:53:29Z",
+      "side": 1,
+      "message": "Dominik created the macro RELEASE_ACQUIRE_CODE_ACCESSORS, should we not create something similar for INT32? Something like RELEASE_ACQUIRE_INT32_ACCESSORS? Maybe in object-macros.h?",
+      "parentUuid": "f01dd0e7_95562de5",
       "revId": "afdca53dca238d34ca1f582041dc97da58d3e99e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
