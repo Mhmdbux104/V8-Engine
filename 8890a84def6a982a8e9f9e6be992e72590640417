@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840b9832_7f429550",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1984,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63bd56d_9e19184e",
+      "range": {
+        "startLine": 1984,
+        "startChar": 26,
+        "endLine": 1984,
+        "endChar": 48
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a93a19f4_6bdab22a",
@@ -390,6 +414,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "I think this code shares a lot of similarity with the VisitStore code right? Can we factor out some of those into helper functions to avoid the logic getting out of sync? E.g. \"store_rep.order() \u003d\u003d AtomicMemoryOrder::kAcqRel\" case here is similar to the \"else\" clause of VisitStore, and the WriteBarrier clause could be extract into a helper that takes an InstructionCode, and used by both VisitStore and VisitAtomicStore. I am not confident I can review this intricate piece of functionality, beyond checking that it matches VisitStore.",
+      "range": {
+        "startLine": 2744,
+        "startChar": 0,
+        "endLine": 2744,
+        "endChar": 24
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006495dd_092c5698",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2744,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28967c12_c01b562d",
       "range": {
         "startLine": 2744,
         "startChar": 0,
@@ -683,6 +731,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29ff9f2f_86520044",
+        "filename": "test/cctest/compiler/test-atomic-load-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:15:02Z",
+      "side": 1,
+      "message": "Dunno, I copied/pasted this and some other helpers from test-run-load-store.cc.",
+      "parentUuid": "8fa2be8e_a07bc1fb",
+      "range": {
+        "startLine": 119,
+        "startChar": 67,
+        "endLine": 119,
+        "endChar": 78
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d41684a7_aa3c03e4",
         "filename": "test/cctest/compiler/test-atomic-load-store.cc",
         "patchSetId": 2
@@ -694,6 +766,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "I\u0027ll appreciate some more comments in this test, maybe saying how we are loading from specific index in in_buffer, storing to some other index in out_buffer, and zapping all other values?",
+      "range": {
+        "startLine": 245,
+        "startChar": 5,
+        "endLine": 245,
+        "endChar": 22
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c15f50b_de5f527a",
+        "filename": "test/cctest/compiler/test-atomic-load-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41684a7_aa3c03e4",
       "range": {
         "startLine": 245,
         "startChar": 5,
@@ -717,6 +813,30 @@
       "writtenOn": "2021-08-17T23:21:51Z",
       "side": 1,
       "message": "nit: can use `make_uint64` from base/macros.h (though note the opposite order of parameters)",
+      "range": {
+        "startLine": 335,
+        "startChar": 9,
+        "endLine": 335,
+        "endChar": 17
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d52318_147ee80f",
+        "filename": "test/cctest/compiler/test-atomic-load-store.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T06:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccd60c37_7b6b1774",
       "range": {
         "startLine": 335,
         "startChar": 9,
