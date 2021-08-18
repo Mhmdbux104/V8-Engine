@@ -450,6 +450,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d85f5240_3c6645bf",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T23:50:56Z",
+      "side": 1,
+      "message": "See next CL in chain to support TSAN.",
+      "parentUuid": "706a48af_82390f0c",
+      "range": {
+        "startLine": 1321,
+        "startChar": 8,
+        "endLine": 1321,
+        "endChar": 32
+      },
+      "revId": "8890a84def6a982a8e9f9e6be992e72590640417",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd48718_1b2355db",
