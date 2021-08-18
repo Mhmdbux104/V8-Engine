@@ -186,7 +186,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   // the concurrent marker.
   void MarkBlackAndVisitObjectDueToLayoutChange(HeapObject obj);
 
-  void MarkBlackAndRevisitObject(Code code);
+  void RevisitObject(Code code);
 
   void MarkBlackBackground(HeapObject obj, int object_size);
 
