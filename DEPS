@@ -92,7 +92,7 @@ deps = {
   'base/trace_event/common':
     Var('chromium_url') + '/chromium/src/base/trace_event/common.git' + '@' + '3da1e2fcf66acd5c7194497b4285ac163f32e239',
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '536c8823fdd4d9be7d6fbe65e903c7bb9951d32d',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '6b81096ad3c7427ea82a3be830e58f2fa6cec3af',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '6f9b470988050ed0868a0bd6280e8ac4fa2b34f6',
   'buildtools/clang_format/script':
@@ -120,7 +120,7 @@ deps = {
   'buildtools/third_party/libc++/trunk':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '79a2e924d96e2fc1e4b937c42efd08898fa472d7',
   'buildtools/third_party/libc++abi/trunk':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '671803fd96051bfeb25e5665b4262e1f8a509bbf',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '8452f0657dddc7220ceb4aedf34639cdede3444b',
   'buildtools/third_party/libunwind/trunk':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '83f8edbca7fc9b34be334da52091905dc3cc0c4a',
   'buildtools/win': {
@@ -155,7 +155,7 @@ deps = {
       'packages': [
           {
               'package': 'fuchsia/third_party/aemu/linux-amd64',
-              'version': 'JV2fBSeIQc_xaqKsVDvLIvDmvx2ejeL-Y75N37PloLMC'
+              'version': '5l-qlQ8whx_YW9TsMWVVJihVfMk_28YuB0e5HNauwNoC'
           },
       ],
       'condition': 'host_os == "linux" and checkout_fuchsia',
@@ -226,7 +226,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'c4e2b36ce5c3f2df323562348370b4446a9b2081',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '071528093f794444068b0b09ddbf3d1778d5b894',
   'third_party/fuchsia-sdk': {
     'url': Var('chromium_url') + '/chromium/src/third_party/fuchsia-sdk.git' + '@' + '18896843130c33372c455c153ad07d2217bd2085',
     'condition': 'checkout_fuchsia',
@@ -285,7 +285,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '563140dd9c24f84bf40919196e9e7666d351cc0d',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + 'f1ab49ba228127b73e1e590a9687d7edfdc65151',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '6002926a08a57b7bd87c4f7780ce43981a320bbb',
   'tools/clang/dsymutil': {
     'packages': [
       {
