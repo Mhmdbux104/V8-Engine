@@ -39,6 +39,30 @@
       },
       "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18984370_2323da8c",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-18T16:30:28Z",
+      "side": 1,
+      "message": "The problem with that is other file types such as `symbolic links` S_IFLNK, `block devices` S_IFBLK etc. will also get ignored. I originally tried S_ISREG and all the test passed but later changed it to `!S_ISDIR` to only exclude directories in case other file types ever get used.\n\nI can definitely use S_ISREG if you think it\u0027s a better choice.",
+      "parentUuid": "8c72d917_c0f739f4",
+      "range": {
+        "startLine": 591,
+        "startChar": 36,
+        "endLine": 591,
+        "endChar": 43
+      },
+      "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
