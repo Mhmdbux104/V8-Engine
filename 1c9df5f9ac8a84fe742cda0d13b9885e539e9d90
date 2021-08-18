@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f341de5_039810a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T10:26:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "effe710a_c2bf47b8",
@@ -48,6 +65,24 @@
       "writtenOn": "2021-08-18T09:11:04Z",
       "side": 1,
       "message": "Would it make sense to have 2 separate, specialized implementations of this function? Since IIUC, the unicode handling is not required in the uint8_t case?",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce35d5eb_07b1c297",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T10:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "effe710a_c2bf47b8",
       "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584ee5b7_668981e2",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T10:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfa9f7ad_7953c008",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf96cbc6_df3139db",
@@ -82,6 +135,24 @@
       "writtenOn": "2021-08-18T09:11:04Z",
       "side": 1,
       "message": "I don\u0027t quite understand why this static_cast was added.\nEspecially, why cast from unsigned to signed int?",
+      "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7379f40f_ee822785",
+        "filename": "src/strings/unicode.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-18T10:26:52Z",
+      "side": 1,
+      "message": "By mistake, I\u0027d reverted the change locally but forgot to upload it.",
+      "parentUuid": "cf96cbc6_df3139db",
       "revId": "1c9df5f9ac8a84fe742cda0d13b9885e539e9d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
