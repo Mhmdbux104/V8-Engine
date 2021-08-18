@@ -16,6 +16,24 @@
       "message": "Took a first pass, I have some concerns about the code duplication between VisitStore and VisitAtomicStore in various instruction-selector, I hope we can extract helper functions to try to keep the (rather intricate) logic in sync. Beyond that, some bugs that I think the cq dry run also identified.",
       "revId": "744ef386c6df8bd114b983a635310ad6ee272193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dce5bdf_a668dce4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-18T02:30:52Z",
+      "side": 1,
+      "message": "I\u0027ll play with refactoring them. on x86/x64 at least, the acq-rel stuff should be able to share same codegen as non-atomic.",
+      "parentUuid": "85945b26_cd75939f",
+      "revId": "744ef386c6df8bd114b983a635310ad6ee272193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
