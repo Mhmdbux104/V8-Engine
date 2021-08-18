@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3350d02e_7dedf4dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2021-08-18T16:45:07Z",
+      "side": 1,
+      "message": "V8 is kinda special module. Please take a look at the notes here:\ngo/chromeos-commercial-lts-projects-v8#backmerging-patches\n\nThere\u0027s no CQ for V8 so we have to test the pick locally + some additions to the commit message.",
+      "revId": "fbf0407fa6abc6d7345e94580109a030cb982f9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
