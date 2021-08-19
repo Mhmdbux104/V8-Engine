@@ -16,6 +16,24 @@
       "message": "Is it safe to allocate the code range right below the text section? Do we need to add some random offset to avoid possible attacking?",
       "revId": "469a1a3cc23b429c8b68915a60df72d5525850a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db03a2d6_61336d70",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to NOT have the randomization. The pages must be W^X protected anyway.",
+      "parentUuid": "acccd82b_6766616b",
+      "revId": "469a1a3cc23b429c8b68915a60df72d5525850a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

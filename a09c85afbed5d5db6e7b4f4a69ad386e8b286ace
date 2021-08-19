@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "684344da_ac635b0b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "Currently we only test x64 with disabled pointer compression only on Linux, so let\u0027s enable this on Windows in a follow-up CL once we have a respective bot.",
+      "parentUuid": "eec1c302_4fa56cef",
+      "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb80672_d9d3874a",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-08-11T12:45:45Z",
       "side": 1,
       "message": "__executable_start point to the start of the text section and __etext point to the end. They are used to calculate the location of the 2GB cage. However, __etext is currently not defined by the default linker. I think there are two possible solutions:\n1. use linker script to define __etext\n2. use alternative way like the end of builtin blob.\n\nWhat do you think?",
+      "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a6f4b7_64768090",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "I think it\u0027s more precise to refer to embedded builtins blob range.",
+      "parentUuid": "dbb80672_d9d3874a",
       "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

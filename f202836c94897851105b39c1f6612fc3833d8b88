@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9a8122_25cffe1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "Thanks for looking at this!\nFirst round of comments + suggestion:\n\nGiven that we are not going to allocate that many code ranges in the process, I wonder if we can afford scanning the current processes\u0027 virtual address space for figuring out free address ranges around builtins blob (via /proc/PID/maps or VirtualQueryEx or something).\n",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6011e54_4d25192a",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "(except x64, where short builtin calls can still be enabled if the code range\nis guaranteed to be close enough to embedded builtins)",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b4f5da_03f9de83",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "Please move this logic to isolate.cc, where Isolate::is_short_builtin_calls_enabled_ is initialized.",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ab9bbc_4e78a20d",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "The issue is that it\u0027s just a hint and it\u0027s not guaranteed that the code range allocation request will follow the hint. This hint object will also not know whether the allocation succeeded and whether the allocated code region is included into this virtual code range at all.\n\nI think CodeRangeAddressHint API might require yet another function to notify where the allocation actually happened.",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614929d6_37398bc9",
+        "filename": "src/heap/code-range.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "Here and everywhere, how about using the following condition to be more precise and to avoid the need to update all the places again once we support more configurations?\n#if defined(V8_SHORT_BUILTIN_CALLS) \u0026\u0026 !defined(V8_COMPRESS_POINTERS)",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

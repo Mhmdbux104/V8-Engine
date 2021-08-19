@@ -16,6 +16,24 @@
       "message": "Should we also change the rmode of RelocInfo?",
       "revId": "dcc49f35f37148859575f18939a4e66205a99ef4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab69d522_531873ee",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1848,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "On x64 where relative jumps are +/-2Gb it\u0027s ok.\nThe RUNTIME_ENTRY name is a bit off, but let\u0027s leave renaming for a follow-up CL.",
+      "parentUuid": "08f83a7a_6134eb89",
+      "revId": "dcc49f35f37148859575f18939a4e66205a99ef4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

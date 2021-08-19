@@ -16,6 +16,23 @@
       "message": "Igor, can you PTAL at this?",
       "revId": "eee302404ea226c0d6e334dd0e31f71c4c9db086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f108ff8_df5ce9b4",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T12:09:31Z",
+      "side": 1,
+      "message": "You don\u0027t have to use the mutex in the constructor - the object will not be used until it\u0027s fully constructed.",
+      "revId": "eee302404ea226c0d6e334dd0e31f71c4c9db086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
