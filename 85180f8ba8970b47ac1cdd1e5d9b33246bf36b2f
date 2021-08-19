@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84e558e_9e0abf51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-19T08:57:40Z",
+      "side": 1,
+      "message": "I have some ideas to fix this issue, but it will take some time so let\u0027s revert and re-enable later.",
+      "revId": "85180f8ba8970b47ac1cdd1e5d9b33246bf36b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
