@@ -56,6 +56,30 @@
       },
       "revId": "f2b950e4e32e6cd8554de1687da2369241757807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb6b131f_b666065d",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T13:00:48Z",
+      "side": 1,
+      "message": "Yes right now it is pretty much the same (modulo dereference_handle). See commit message \"Standalone this change doesn\u0027t make a lot of sense, but is in preparation for including the receiver in argc\".\nI had a more generic version in a previous \"try\" to re-factor argument handling but it turned out to be too complex if everything was included, to the point that it wasn\u0027t obvious at a quick glance anymore what instructions are emitted.\n\nIntroduced enum ArgumentsElementType.",
+      "parentUuid": "02bb8484_2ee3630a",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "f2b950e4e32e6cd8554de1687da2369241757807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
