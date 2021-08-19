@@ -16,6 +16,46 @@
       "message": "Thanks for the review Jakob!\n\nVictor PTAL as owner of src/baseline/*",
       "revId": "f2b950e4e32e6cd8554de1687da2369241757807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6a17d6_dc3e6693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-19T12:10:40Z",
+      "side": 1,
+      "message": "baseline/* LGTM, only one comment in builtins.",
+      "revId": "f2b950e4e32e6cd8554de1687da2369241757807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02bb8484_2ee3630a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-19T12:10:40Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of this function instead of TurboAssembler::PushArray? It is essentially the same, right? Can we not make it more generic and add the boolean deference_handle there?\n\nBtw, maybe add a more expressive type instead of a boolean. An enum with kDerefenceInput or something.",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "f2b950e4e32e6cd8554de1687da2369241757807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
