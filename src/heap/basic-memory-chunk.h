@@ -30,7 +30,7 @@ class BasicMemoryChunk {
     }
   };
 
-  enum Flag {
+  enum Flag : uintptr_t {
     NO_FLAGS = 0u,
     IS_EXECUTABLE = 1u << 0,
     POINTERS_TO_HERE_ARE_INTERESTING = 1u << 1,
@@ -71,7 +71,7 @@ class BasicMemoryChunk {
     // still has to be performed.
     PRE_FREED = 1u << 13,
 
-    // |POOLED|: When actually freeing this chunk, only uncommit and do not
+    // |POOLED|: When actually freeing this chunk, only decommit and do not
     // give up the reservation as we still reuse the chunk at some point.
     POOLED = 1u << 14,
 
@@ -111,19 +111,75 @@ class BasicMemoryChunk {
     IN_SHARED_HEAP = 1u << 23,
   };
 
-  static const intptr_t kAlignment =
+  using Flags = uintptr_t;
+
+  static constexpr Flags kPointersToHereAreInterestingMask =
+      POINTERS_TO_HERE_ARE_INTERESTING;
+  static constexpr Flags kPointersFromHereAreInterestingMask =
+      POINTERS_FROM_HERE_ARE_INTERESTING;
+  static constexpr Flags kEvacuationCandidateMask = EVACUATION_CANDIDATE;
+  static constexpr Flags kIsInYoungGenerationMask = FROM_PAGE | TO_PAGE;
+  static constexpr Flags kIsLargePageMask = LARGE_PAGE;
+  static constexpr Flags kSkipEvacuationSlotsRecordingMask =
+      kEvacuationCandidateMask | kIsInYoungGenerationMask;
+
+  static constexpr intptr_t kAlignment =
       (static_cast<uintptr_t>(1) << kPageSizeBits);
+  static constexpr intptr_t kAlignmentMask = kAlignment - 1;
 
-  static const intptr_t kAlignmentMask = kAlignment - 1;
+  static constexpr intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
+  static constexpr intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
+  static constexpr intptr_t kHeapOffset = MemoryChunkLayout::kHeapOffset;
+  static constexpr intptr_t kAreaStartOffset =
+      MemoryChunkLayout::kAreaStartOffset;
+  static constexpr intptr_t kAreaEndOffset = MemoryChunkLayout::kAreaEndOffset;
+  static constexpr intptr_t kMarkingBitmapOffset =
+      MemoryChunkLayout::kMarkingBitmapOffset;
+  static constexpr size_t kHeaderSize =
+      MemoryChunkLayout::kBasicMemoryChunkHeaderSize;
 
-  BasicMemoryChunk(size_t size, Address area_start, Address area_end);
+  static constexpr Address BaseAddress(Address a) {
+    return a & ~kAlignmentMask;
+  }
 
-  static Address BaseAddress(Address a) { return a & ~kAlignmentMask; }
+  // Only works if the pointer is in the first kPageSize of the
+  // BasicMemoryChunk.
+  static BasicMemoryChunk* FromAddress(Address a) {
+    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
+    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
+  }
+
+  // Only works if the object is in the first kPageSize of the BasicMemoryChunk.
+  static BasicMemoryChunk* FromHeapObject(HeapObject o) {
+    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
+    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
+  }
+
+  static BasicMemoryChunk* Initialize(Heap* heap, Address base, size_t size,
+                                      Address area_start, Address area_end,
+                                      BaseSpace* owner,
+                                      VirtualMemory reservation);
+
+  static inline void UpdateHighWaterMark(Address mark) {
+    if (mark == kNullAddress) return;
+    // Need to subtract one from the mark because when a chunk is full the
+    // top points to the next address after the chunk, which effectively belongs
+    // to another chunk. See the comment to Page::FromAllocationAreaAddress.
+    BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(mark - 1);
+    const intptr_t new_mark = static_cast<intptr_t>(mark - chunk->address());
+    intptr_t old_mark = chunk->high_water_mark_.load(std::memory_order_relaxed);
+    while ((new_mark > old_mark) &&
+           !chunk->high_water_mark_.compare_exchange_weak(
+               old_mark, new_mark, std::memory_order_acq_rel)) {
+    }
+  }
 
   Address address() const { return reinterpret_cast<Address>(this); }
 
   // Returns the offset of a given address to this page.
-  inline size_t Offset(Address a) { return static_cast<size_t>(a - address()); }
+  inline size_t Offset(Address a) const {
+    return static_cast<size_t>(a - address());
+  }
 
   // Some callers rely on the fact that this can operate on both
   // tagged and aligned object addresses.
@@ -152,7 +208,7 @@ class BasicMemoryChunk {
     return heap_;
   }
 
-  // Gets the chunk's owner or null if the space has been detached.
+  // Gets the chunk's owner or null if the page has been detached from a space.
   BaseSpace* owner() const { return owner_; }
 
   void set_owner(BaseSpace* space) { owner_ = space; }
@@ -181,7 +237,7 @@ class BasicMemoryChunk {
 
   // Return all current flags.
   template <AccessMode access_mode = AccessMode::NON_ATOMIC>
-  uintptr_t GetFlags() const {
+  Flags GetFlags() const {
     if (access_mode == AccessMode::NON_ATOMIC) {
       return flags_;
     } else {
@@ -189,38 +245,7 @@ class BasicMemoryChunk {
     }
   }
 
-  using Flags = uintptr_t;
-
-  static const Flags kPointersToHereAreInterestingMask =
-      POINTERS_TO_HERE_ARE_INTERESTING;
-
-  static const Flags kPointersFromHereAreInterestingMask =
-      POINTERS_FROM_HERE_ARE_INTERESTING;
-
-  static const Flags kEvacuationCandidateMask = EVACUATION_CANDIDATE;
-
-  static const Flags kIsInYoungGenerationMask = FROM_PAGE | TO_PAGE;
-
-  static const Flags kIsLargePageMask = LARGE_PAGE;
-
-  static const Flags kSkipEvacuationSlotsRecordingMask =
-      kEvacuationCandidateMask | kIsInYoungGenerationMask;
-
- private:
-  bool InReadOnlySpaceRaw() const { return IsFlagSet(READ_ONLY_HEAP); }
-
- public:
-  bool InReadOnlySpace() const {
-#ifdef THREAD_SANITIZER
-    // This is needed because TSAN does not process the memory fence
-    // emitted after page initialization.
-    SynchronizedHeapLoad();
-#endif
-    return IsFlagSet(READ_ONLY_HEAP);
-  }
-
   bool NeverEvacuate() { return IsFlagSet(NEVER_EVACUATE); }
-
   void MarkNeverEvacuate() { SetFlag(NEVER_EVACUATE); }
 
   bool CanAllocate() {
@@ -257,6 +282,14 @@ class BasicMemoryChunk {
   }
   bool InOldSpace() const;
   V8_EXPORT_PRIVATE bool InLargeObjectSpace() const;
+  bool InReadOnlySpace() const {
+#ifdef THREAD_SANITIZER
+    // This is needed because TSAN does not process the memory fence
+    // emitted after page initialization.
+    SynchronizedHeapLoad();
+#endif
+    return IsFlagSet(READ_ONLY_HEAP);
+  }
 
   bool InSharedHeap() const { return IsFlagSet(IN_SHARED_HEAP); }
 
@@ -271,43 +304,15 @@ class BasicMemoryChunk {
   bool Contains(Address addr) const {
     return addr >= area_start() && addr < area_end();
   }
-
   // Checks whether |addr| can be a limit of addresses in this page. It's a
   // limit if it's in the page, or if it's just after the last byte of the page.
   bool ContainsLimit(Address addr) const {
     return addr >= area_start() && addr <= area_end();
   }
 
-  static BasicMemoryChunk* Initialize(Heap* heap, Address base, size_t size,
-                                      Address area_start, Address area_end,
-                                      BaseSpace* owner,
-                                      VirtualMemory reservation);
-
   size_t wasted_memory() const { return wasted_memory_; }
   void add_wasted_memory(size_t waste) { wasted_memory_ += waste; }
   size_t allocated_bytes() const { return allocated_bytes_; }
-
-  static const intptr_t kSizeOffset = MemoryChunkLayout::kSizeOffset;
-  static const intptr_t kFlagsOffset = MemoryChunkLayout::kFlagsOffset;
-  static const intptr_t kHeapOffset = MemoryChunkLayout::kHeapOffset;
-  static const intptr_t kAreaStartOffset = MemoryChunkLayout::kAreaStartOffset;
-  static const intptr_t kAreaEndOffset = MemoryChunkLayout::kAreaEndOffset;
-  static const intptr_t kMarkingBitmapOffset =
-      MemoryChunkLayout::kMarkingBitmapOffset;
-  static const size_t kHeaderSize =
-      MemoryChunkLayout::kBasicMemoryChunkHeaderSize;
-
-  // Only works if the pointer is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromAddress(Address a) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(a));
-  }
-
-  // Only works if the object is in the first kPageSize of the MemoryChunk.
-  static BasicMemoryChunk* FromHeapObject(HeapObject o) {
-    DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<BasicMemoryChunk*>(BaseAddress(o.ptr()));
-  }
 
   template <AccessMode mode>
   ConcurrentBitmap<mode>* marking_bitmap() const {
@@ -316,20 +321,6 @@ class BasicMemoryChunk {
   }
 
   Address HighWaterMark() { return address() + high_water_mark_; }
-
-  static inline void UpdateHighWaterMark(Address mark) {
-    if (mark == kNullAddress) return;
-    // Need to subtract one from the mark because when a chunk is full the
-    // top points to the next address after the chunk, which effectively belongs
-    // to another chunk. See the comment to Page::FromAllocationAreaAddress.
-    BasicMemoryChunk* chunk = BasicMemoryChunk::FromAddress(mark - 1);
-    intptr_t new_mark = static_cast<intptr_t>(mark - chunk->address());
-    intptr_t old_mark = chunk->high_water_mark_.load(std::memory_order_relaxed);
-    while ((new_mark > old_mark) &&
-           !chunk->high_water_mark_.compare_exchange_weak(
-               old_mark, new_mark, std::memory_order_acq_rel)) {
-    }
-  }
 
   VirtualMemory* reserved_memory() { return &reservation_; }
 
@@ -354,18 +345,19 @@ class BasicMemoryChunk {
   // mark-bit initialization. See MemoryChunk::Initialize for the corresponding
   // release store.
   void SynchronizedHeapLoad() const;
-#endif
+#endif  // THREAD_SANITIZER
 
  protected:
+  BasicMemoryChunk(Heap* heap, size_t size, Address area_start,
+                   Address area_end, BaseSpace* owner,
+                   VirtualMemory reservation);
+
   // Overall size of the chunk, including the header and guards.
   size_t size_;
 
   uintptr_t flags_ = NO_FLAGS;
 
-  // TODO(v8:7464): Find a way to remove this.
-  // This goes against the spirit for the BasicMemoryChunk, but until C++14/17
-  // is the default it needs to live here because MemoryChunk is not standard
-  // layout under C++11.
+  // The owning Heap. May be null in case the chunk is shared across many Heaps.
   Heap* heap_;
 
   // Start and end of allocatable memory on this chunk.
@@ -375,8 +367,9 @@ class BasicMemoryChunk {
   // Byte allocated on the page, which includes all objects on the page and the
   // linear allocation area.
   size_t allocated_bytes_;
+
   // Freed memory that was not added to the free list.
-  size_t wasted_memory_;
+  size_t wasted_memory_ = 0;
 
   // Assuming the initial allocation on a page is sequential, count highest
   // number of bytes ever allocated on the page.
@@ -387,6 +380,11 @@ class BasicMemoryChunk {
 
   // If the chunk needs to remember its memory reservation, it is stored here.
   VirtualMemory reservation_;
+
+ private:
+#ifdef THREAD_SANITIZER
+  bool InReadOnlySpaceRaw() const { return IsFlagSet(READ_ONLY_HEAP); }
+#endif  // THREAD_SANITIZER
 
   friend class BasicMemoryChunkValidator;
   friend class ConcurrentMarkingState;

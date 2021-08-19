@@ -224,14 +224,14 @@ class Page : public MemoryChunk {
   // is in fact in a page.
   static Page* FromAddress(Address addr) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(addr & ~kPageAlignmentMask);
+    return static_cast<Page*>(BasicMemoryChunk::FromAddress(addr));
   }
   static Page* FromHeapObject(HeapObject o) {
     DCHECK(!V8_ENABLE_THIRD_PARTY_HEAP_BOOL);
-    return reinterpret_cast<Page*>(o.ptr() & ~kAlignmentMask);
+    return static_cast<Page*>(BasicMemoryChunk::FromHeapObject(o));
   }
 
-  static Page* cast(MemoryChunk* chunk) {
+  static Page* cast(BasicMemoryChunk* chunk) {
     DCHECK(!chunk->IsLargePage());
     return static_cast<Page*>(chunk);
   }

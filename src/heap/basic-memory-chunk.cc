@@ -25,13 +25,6 @@ STATIC_ASSERT(BasicMemoryChunk::kFlagsOffset ==
 STATIC_ASSERT(BasicMemoryChunk::kHeapOffset ==
               heap_internals::MemoryChunk::kHeapOffset);
 
-BasicMemoryChunk::BasicMemoryChunk(size_t size, Address area_start,
-                                   Address area_end) {
-  size_ = size;
-  area_start_ = area_start;
-  area_end_ = area_end;
-}
-
 // static
 BasicMemoryChunk* BasicMemoryChunk::Initialize(Heap* heap, Address base,
                                                size_t size, Address area_start,
@@ -40,17 +33,22 @@ BasicMemoryChunk* BasicMemoryChunk::Initialize(Heap* heap, Address base,
                                                VirtualMemory reservation) {
   BasicMemoryChunk* chunk = FromAddress(base);
   DCHECK_EQ(base, chunk->address());
-  new (chunk) BasicMemoryChunk(size, area_start, area_end);
+  return new (chunk) BasicMemoryChunk(heap, size, area_start, area_end, owner,
+                                      std::move(reservation));
+}
 
-  chunk->heap_ = heap;
-  chunk->set_owner(owner);
-  chunk->reservation_ = std::move(reservation);
-  chunk->high_water_mark_ = static_cast<intptr_t>(area_start - base);
-  chunk->allocated_bytes_ = chunk->area_size();
-  chunk->wasted_memory_ = 0;
-  chunk->marking_bitmap<AccessMode::NON_ATOMIC>()->Clear();
-
-  return chunk;
+BasicMemoryChunk::BasicMemoryChunk(Heap* heap, size_t size, Address area_start,
+                                   Address area_end, BaseSpace* owner,
+                                   VirtualMemory reservation)
+    : size_(size),
+      heap_(heap),
+      area_start_(area_start),
+      area_end_(area_end),
+      allocated_bytes_(area_size()),
+      high_water_mark_(static_cast<intptr_t>(area_start - address())),
+      owner_(owner),
+      reservation_(std::move(reservation)) {
+  marking_bitmap<AccessMode::NON_ATOMIC>()->Clear();
 }
 
 bool BasicMemoryChunk::InOldSpace() const {
@@ -68,7 +66,7 @@ void BasicMemoryChunk::SynchronizedHeapLoad() const {
                 &(const_cast<BasicMemoryChunk*>(this)->heap_)))) != nullptr ||
         InReadOnlySpaceRaw());
 }
-#endif
+#endif  // THREAD_SANITIZER
 
 class BasicMemoryChunkValidator {
   // Computed offsets should match the compiler generated ones.

@@ -281,7 +281,7 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
   Address area_start = kNullAddress;
   Address area_end = kNullAddress;
   void* address_hint =
-      AlignedAddress(heap->GetRandomMmapAddr(), MemoryChunk::kAlignment);
+      AlignedAddress(heap->GetRandomMmapAddr(), BasicMemoryChunk::kAlignment);
 
   //
   // MemoryChunk layout:
@@ -323,9 +323,9 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::CodePageGuardStartOffset() + commit_area_size,
         GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
+    base = AllocateAlignedMemory(chunk_size, commit_size,
+                                 BasicMemoryChunk::kAlignment, executable,
+                                 address_hint, &reservation);
     if (base == kNullAddress) return nullptr;
     // Update executable memory size.
     size_executable_ += reservation.size();
@@ -345,9 +345,9 @@ V8_EXPORT_PRIVATE BasicMemoryChunk* MemoryAllocator::AllocateBasicChunk(
     size_t commit_size = ::RoundUp(
         MemoryChunkLayout::ObjectStartOffsetInDataPage() + commit_area_size,
         GetCommitPageSize());
-    base =
-        AllocateAlignedMemory(chunk_size, commit_size, MemoryChunk::kAlignment,
-                              executable, address_hint, &reservation);
+    base = AllocateAlignedMemory(chunk_size, commit_size,
+                                 BasicMemoryChunk::kAlignment, executable,
+                                 address_hint, &reservation);
 
     if (base == kNullAddress) return nullptr;
 
