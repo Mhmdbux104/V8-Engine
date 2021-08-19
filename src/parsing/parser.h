@@ -392,6 +392,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // from a non-simple parameter list.
   void InsertShadowingVarBindingInitializers(Block* block);
 
+  bool ValidateRegExpLiteral(const AstRawString* pattern, RegExpFlags flags);
+
   // Implement sloppy block-scoped functions, ES2015 Annex B 3.3
   void InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope);
 

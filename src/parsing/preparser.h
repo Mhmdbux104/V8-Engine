@@ -1440,6 +1440,10 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void InsertShadowingVarBindingInitializers(
       PreParserStatement block) {}
 
+  V8_INLINE bool ValidateRegExpLiteral(const PreParserIdentifier&, int) {
+    return true;  // Validation happens in the parser (not preparser).
+  }
+
   V8_INLINE PreParserExpression NewThrowReferenceError(MessageTemplate message,
                                                        int pos) {
     return PreParserExpression::Default();
