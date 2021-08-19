@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f62d8a_ddd1e2fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "lgtm with comment addressed.",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819a484c_eb7d4d06",
+        "filename": "test/mjsunit/temporal/duration-abs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "Please refactor this out to test/mjsunit/temporal/temporal-helper.js and include this line at the top of your tests:\n\n  d8.file.execute(\"test/mjsunit/temporal/temporal-helpers.js\");",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc41087_8ea51380",
+        "filename": "test/mjsunit/temporal/duration-constructor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "Here too.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ddba33_dcaedc06",
+        "filename": "test/mjsunit/temporal/duration-from.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "Here three.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d17e1f0_0383ce64",
+        "filename": "test/mjsunit/temporal/duration-negated.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "Here four.",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689e44bf_c554ed70",
+        "filename": "test/mjsunit/temporal/duration-valueOf.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "I see in the spec that it always throws, so the error message is confusing since it suggests there might be a right type of object. Maybe something more direct like \"Temporal.Duration.prototype.valueOf() should not be called\"?",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fa82af0_0585e5e5",
+        "filename": "test/mjsunit/temporal/duration-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:50:23Z",
+      "side": 1,
+      "message": "Here five.",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
