@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14f4fe9e_87e0f0a7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T11:34:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32290692_c8cb63f1",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da21982_ea819d16",
@@ -193,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e57eef_7762c578",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T11:34:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a32b5d0f_f79ac2a7",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "731106a8_daf3bbe8",
@@ -242,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e873bd6f_3532bcea",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T11:34:57Z",
+      "side": 1,
+      "message": "Ack - for this and the above, please explain in a comment to avoid future readers asking the same questions.",
+      "parentUuid": "a41a43e8_766a7ed7",
+      "range": {
+        "startLine": 2134,
+        "startChar": 5,
+        "endLine": 2134,
+        "endChar": 9
+      },
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3449f0f2_09b92ff3",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -271,6 +331,24 @@
       "side": 1,
       "message": "Not sure what you mean. I guess that we never add +1 anywhere for the return address in ShiftArguments?\nInstead of adding +1 to argc I changed to loop condition to \"less_equal\" and adjust pointer_to_new_space accordingly.\nWhen the receiver is already included in argc we don\u0027t need to add anything to argc this way, saving some instructions.",
       "parentUuid": "3449f0f2_09b92ff3",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef1bc01_08f7722e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T11:34:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ef82424_750d2260",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
