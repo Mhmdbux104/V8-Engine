@@ -16,6 +16,131 @@
       "message": "PTAL",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40ca74f8_d4c1fc31",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "This one (last PushArray callsite) doesn\u0027t fit the pattern due to reverse? Won\u0027t we also have to handle the receiver here?",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da21982_ea819d16",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "nit: anon namespace",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c568f249_f3d6008d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "Perhaps mark out variables with a \u0027_out\u0027 suffix (and \u0027_in_out\u0027)",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84459d4b_f343bcfc",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "I think this needs a bit more explanation, maybe an ascii diagram would help. Or maybe split out the \u0027allocate more stack space\u0027 functionality into a separate function. It\u0027s a bit unexpected that \u0027ShiftArguments\u0027 not only shifts, but also allocates more stack space, that following code is expected to fill.\n\nCouldn\u0027t the pattern be\n\n ShiftArguments\n PushArray  // for new args",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2e7775_3f526096",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "Why not \u0027inc\u0027 or \u0027addq 1\u0027? :p",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "731106a8_daf3bbe8",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "Why addl and not addq?",
+      "range": {
+        "startLine": 2134,
+        "startChar": 5,
+        "endLine": 2134,
+        "endChar": 9
+      },
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3449f0f2_09b92ff3",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-19T06:26:11Z",
+      "side": 1,
+      "message": "What about the return address?",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
