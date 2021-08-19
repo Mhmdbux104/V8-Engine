@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4c2ea6_9d67f41f",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-19T09:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af87eae0_7e20516c",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 7
+      },
+      "revId": "27414b3a02ca0cc3bdebe29b7b31b438d6557aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2d2255_8a8ede37",
@@ -125,6 +149,30 @@
       "writtenOn": "2021-08-18T18:26:20Z",
       "side": 1,
       "message": "Can we add unit tests for the progress bar since this is now a class?",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "27414b3a02ca0cc3bdebe29b7b31b438d6557aa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c06efeb_2bf85ea3",
+        "filename": "src/heap/progress-bar.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-19T09:46:04Z",
+      "side": 1,
+      "message": "Sure, done.",
+      "parentUuid": "25e506e4_450572ea",
       "range": {
         "startLine": 26,
         "startChar": 6,
