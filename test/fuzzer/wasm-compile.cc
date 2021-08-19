@@ -110,6 +110,22 @@ ValueType GetValueType(uint32_t num_types, DataRange* data,
   return types[data->get<uint8_t>() % arraysize(types)];
 }
 
+ValueType GetRefType(uint32_t num_types, DataRange* data,
+                     bool liftoff_as_reference) {
+  constexpr ValueType types[] = {
+      kWasmExternRef, kWasmFuncRef, kWasmEqRef, kWasmAnyRef,
+      ValueType::Ref(HeapType(HeapType::kData), kNullable)};
+
+  if (liftoff_as_reference) {
+    uint32_t id = data->get<uint8_t>() % (arraysize(types) + num_types);
+    if (id >= arraysize(types)) {
+      return ValueType::Ref(id - arraysize(types), kNullable);
+    }
+    return types[id];
+  }
+  return types[data->get<uint8_t>() % arraysize(types)];
+}
+
 class WasmGenerator {
   template <WasmOpcode Op, ValueKind... Args>
   void op(DataRange* data) {
@@ -839,6 +855,22 @@ class WasmGenerator {
     }
   }
 
+  void ref_func(HeapType type, DataRange* data) {
+    if (type == HeapType::kFunc) {
+      uint32_t index = data->get<uint8_t>() % num_functions_;
+      builder_->EmitWithU32V(kExprRefFunc, index);
+      return;
+    }
+    ref_null(type, data);
+  }
+  template <ValueKind wanted_kind>
+  void ref_is_null(DataRange* data) {
+    ValueType val = GetRefType(builder_->builder()->NumTypes(), data,
+                               liftoff_as_reference_);
+    GenerateOptRef(val.heap_type(), data);
+    builder_->EmitU32V(kExprRefIsNull);
+  }
+
   using GenerateFn = void (WasmGenerator::*const)(DataRange*);
   using GenerateFnWithHeap = void (WasmGenerator::*const)(HeapType, DataRange*);
 
@@ -879,7 +911,8 @@ class WasmGenerator {
   WasmGenerator(WasmFunctionBuilder* fn, const std::vector<uint32_t>& functions,
                 const std::vector<ValueType>& globals,
                 const std::vector<uint8_t>& mutable_globals,
-                uint32_t num_structs, uint32_t num_arrays, DataRange* data,
+                uint32_t num_structs, uint32_t num_arrays,
+                uint32_t num_functions, DataRange* data,
                 bool liftoff_as_reference)
       : builder_(fn),
         functions_(functions),
@@ -887,6 +920,7 @@ class WasmGenerator {
         mutable_globals_(mutable_globals),
         num_structs_(num_structs),
         num_arrays_(num_arrays),
+        num_functions_(num_functions),
         liftoff_as_reference_(liftoff_as_reference) {
     FunctionSig* sig = fn->signature();
     blocks_.emplace_back();
@@ -938,6 +972,7 @@ class WasmGenerator {
   bool has_simd_;
   uint32_t num_structs_;
   uint32_t num_arrays_;
+  uint32_t num_functions_;
   bool liftoff_as_reference_;
   static constexpr uint32_t kMaxRecursionDepth = 64;
 
@@ -1155,7 +1190,9 @@ void WasmGenerator::Generate<kI32>(DataRange* data) {
       &WasmGenerator::call_indirect<kI32>,
       &WasmGenerator::try_block<kI32>,
 
-      &WasmGenerator::struct_get<kI32>};
+      &WasmGenerator::struct_get<kI32>,
+
+      &WasmGenerator::ref_is_null<kI32>};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1669,7 +1706,7 @@ void WasmGenerator::Generate(ValueType type, DataRange* data) {
 void WasmGenerator::GenerateOptRef(HeapType type, DataRange* data) {
   constexpr GenerateFnWithHeap alternatives[] = {
       &WasmGenerator::ref_null, &WasmGenerator::get_local_opt_ref,
-      &WasmGenerator::new_object};
+      &WasmGenerator::new_object, &WasmGenerator::ref_func};
 
   GenerateOneOf(alternatives, type, data);
 }
@@ -1823,14 +1860,12 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       globals.push_back(type);
       if (mutability) mutable_globals.push_back(static_cast<uint8_t>(i));
     }
-
     for (int i = 0; i < num_functions; ++i) {
       DataRange function_range = range.split();
       FunctionSig* sig = builder.GetSignature(function_signatures[i]);
       WasmFunctionBuilder* f = builder.AddFunction(sig);
-
       WasmGenerator gen(f, function_signatures, globals, mutable_globals,
-                        num_structs, num_arrays, &function_range,
+                        num_structs, num_arrays, i + 1, &function_range,
                         liftoff_as_reference);
       base::Vector<const ValueType> return_types(sig->returns().begin(),
                                                  sig->return_count());
