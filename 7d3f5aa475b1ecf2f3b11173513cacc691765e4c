@@ -63,6 +63,30 @@
       },
       "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b16be6_8a6b9831",
+        "filename": "src/base/platform/platform-posix.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 591,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-19T10:23:01Z",
+      "side": 1,
+      "message": "Fine to go with !S_ISDIR(). We can change anyways if needed.",
+      "parentUuid": "18984370_2323da8c",
+      "range": {
+        "startLine": 591,
+        "startChar": 36,
+        "endLine": 591,
+        "endChar": 43
+      },
+      "revId": "7d3f5aa475b1ecf2f3b11173513cacc691765e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
