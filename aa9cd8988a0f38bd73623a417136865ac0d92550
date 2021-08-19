@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae1a5b4_9785b096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-19T18:26:26Z",
+      "side": 1,
+      "message": "You didn\u0027t add me as a reviewer :) ",
+      "revId": "aa9cd8988a0f38bd73623a417136865ac0d92550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef34394f_fa43a190",
+        "filename": "src/heap/cppgc/heap-consistency.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-19T18:26:26Z",
+      "side": 1,
+      "message": "I think this is where it breaks and I have now vague memories that I tried this as well at some point and realized that it doesn\u0027t work :)\n\n1. T1: The object may live on a page that is just compacted right now. The mutator thread just gets the base page pointer and goes to sleep.\n2. T2: At this point compaction finishes and frees up the page (return to OS) as it was completely empty. \n3. T3: -\u003eheap() causes a segfault.\n\nI can only think of two ways:\na. Global lock: This is what I didn\u0027t want to have when I thought about this, so I gave up.\nb. The threads could know which heap to lock. E.g. a web worker can do ThreadState::MainThreadState()-\u003eheap_handle(). This is unsafe and I am not sure the other way round would work (main thread getting web worker ThreadState).\n\nThe right solution is something like LocalHeap which you instantiate from a heap which is what I didn\u0027t want to get started back then.",
+      "range": {
+        "startLine": 84,
+        "startChar": 19,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "aa9cd8988a0f38bd73623a417136865ac0d92550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
