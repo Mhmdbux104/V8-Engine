@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdee82f_5e32e520",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:33:05Z",
+      "side": 1,
+      "message": "Sorry for late review. Thanks for all the iterations.\n\nlgtm with nits addressed below.",
+      "revId": "e71a9df8aa7e92ad0b1afbe9be79acd09689f07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a163c3b3_be696aa0",
+        "filename": "src/builtins/typed-array-every.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:33:05Z",
+      "side": 1,
+      "message": "Please make sure here and in all the other builtins that the IsDetached label is deferred.",
+      "revId": "e71a9df8aa7e92ad0b1afbe9be79acd09689f07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ceb41c_4254af33",
+        "filename": "src/builtins/typed-array-find.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-19T03:33:05Z",
+      "side": 1,
+      "message": "Nit: Please capitalize There here and in all the other builtins.",
+      "revId": "e71a9df8aa7e92ad0b1afbe9be79acd09689f07c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
