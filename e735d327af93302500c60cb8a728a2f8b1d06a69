@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87277ebe_cfa9488c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-19T11:09:09Z",
+      "side": 1,
+      "message": "ptal.\n\nI couldn\u0027t reproduce the race locally but this should fix it.\nWe\u0027d have to rely on clusterfuzz to tell us whether it worked.",
+      "revId": "e735d327af93302500c60cb8a728a2f8b1d06a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbc2c88_7a35405d",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-19T11:09:09Z",
+      "side": 1,
+      "message": "This will be exposed in Blink as CrossThreadCollectionAccessScope since collections are the only compactable objects in Blink.\nFor cppgc we need to be a bit more generic in naming.",
+      "range": {
+        "startLine": 244,
+        "startChar": 29,
+        "endLine": 244,
+        "endChar": 62
+      },
+      "revId": "e735d327af93302500c60cb8a728a2f8b1d06a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d402a92_81081f6a",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-19T11:09:09Z",
+      "side": 1,
+      "message": "Blink can\u0027t get the HeapHandle from the object so it needs to either pass us the reference itself.\nI wanted to take a CTP here to denote to users that there should always be a CTP involved (so the scope is not accidentally used on the same thread that allocated the object), but the CTP is often not actually available when we need to call the scope.\nI also considered DCHECKing that the reference is on a compactable space, but that would only apply to collection backing store which aren\u0027t exposed to the calling code.",
+      "range": {
+        "startLine": 255,
+        "startChar": 45,
+        "endLine": 255,
+        "endChar": 54
+      },
+      "revId": "e735d327af93302500c60cb8a728a2f8b1d06a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2856a75b_bfe52a2c",
+        "filename": "src/heap/cppgc/compactor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-19T11:09:09Z",
+      "side": 1,
+      "message": "We can keep this part outside the lock, but then we might be redundantly iterating over the worklists as we might cancel compaction straight after. I think having the lock for longer here makes sense.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 520,
+        "endChar": 0
+      },
+      "revId": "e735d327af93302500c60cb8a728a2f8b1d06a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
