@@ -1,0 +1,16 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-plain-date.h'
+
+bitfield struct JSTemporalYearMonthDay extends uint31 {
+  iso_year: int32: 16 bit;
+  iso_month: int32: 4 bit;
+  iso_day: int32: 5 bit;
+}
+
+extern class JSTemporalPlainDate extends JSObject {
+  flags1: SmiTagged<JSTemporalYearMonthDay>;
+  calendar: JSReceiver;
+}
