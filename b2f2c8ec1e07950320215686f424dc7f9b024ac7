@@ -16,6 +16,23 @@
       "message": "Igor: PTAL.\n\nManos: FYI.",
       "revId": "b2f2c8ec1e07950320215686f424dc7f9b024ac7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3306b450_6039b43b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-19T11:25:48Z",
+      "side": 1,
+      "message": "Nice!\nlgtm",
+      "revId": "b2f2c8ec1e07950320215686f424dc7f9b024ac7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
