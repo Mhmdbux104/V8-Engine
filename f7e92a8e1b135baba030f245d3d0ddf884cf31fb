@@ -51,6 +51,23 @@
       "parentUuid": "f1fe39ec_4a19c0ec",
       "revId": "f7e92a8e1b135baba030f245d3d0ddf884cf31fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dcda317_1930566e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-19T20:41:30Z",
+      "side": 1,
+      "message": "Hi Deepti, ptal, thanks!",
+      "revId": "f7e92a8e1b135baba030f245d3d0ddf884cf31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
