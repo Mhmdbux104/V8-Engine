@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44710920_28c31914",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4274,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2021-08-19T13:55:50Z",
+      "side": 1,
+      "message": "Fixed the comment in the header.",
+      "parentUuid": "bf755b7b_bc16a604",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c723c6_fa2191c5",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9db39b12_fb179ef2",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3263,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2021-08-19T13:55:50Z",
+      "side": 1,
+      "message": "Writing the NaN or the top of the NaN fixes this.",
+      "parentUuid": "74c723c6_fa2191c5",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d0429b1_9ad5c1dd",
@@ -65,6 +101,24 @@
       "writtenOn": "2021-08-17T15:30:32Z",
       "side": 1,
       "message": "Isn\u0027t this writing 64-bits? Should it be \"scratch.W()\" instead?",
+      "revId": "6708949a684308f0a55395048c9554a40d31d81e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2cb7e55_fc6343b3",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3265,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2021-08-19T13:55:50Z",
+      "side": 1,
+      "message": "Good spot!",
+      "parentUuid": "3d0429b1_9ad5c1dd",
       "revId": "6708949a684308f0a55395048c9554a40d31d81e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
