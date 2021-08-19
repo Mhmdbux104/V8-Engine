@@ -6,6 +6,7 @@
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/custom-space.h"
+#include "include/cppgc/heap-consistency.h"
 #include "include/cppgc/persistent.h"
 #include "src/heap/cppgc/garbage-collector.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -238,6 +239,20 @@ TEST_F(CompactorTest, InteriorSlotToNextObject) {
   EXPECT_EQ(1u, CompactableGCed::g_destructor_callcount);
   EXPECT_EQ(references[0], holder->objects[1]);
   EXPECT_EQ(references[1], holder->objects[1]->other);
+}
+
+TEST_F(CompactorTest, NoCompactionDuringCrossThreadCompactableAccessScope) {
+  Persistent<CompactableHolder<2>> holder =
+      MakeGarbageCollected<CompactableHolder<2>>(GetAllocationHandle(),
+                                                 GetAllocationHandle());
+  holder->objects[0] = nullptr;
+  CompactableGCed* reference = holder->objects[1];
+  StartGC();
+  {
+    subtle::CrossThreadCompactableAccessScope scope(holder);
+    EndGC();
+  }
+  EXPECT_EQ(reference, holder->objects[1]);
 }
 
 }  // namespace internal

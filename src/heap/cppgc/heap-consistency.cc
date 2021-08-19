@@ -62,5 +62,28 @@ NoGarbageCollectionScope::NoGarbageCollectionScope(
 
 NoGarbageCollectionScope::~NoGarbageCollectionScope() { Leave(heap_handle_); }
 
+// static
+void CrossThreadCompactableAccessScope::Enter(cppgc::HeapHandle& heap_handle) {
+  auto& heap_base = internal::HeapBase::From(heap_handle);
+  heap_base.compactor().compaction_mutex_.AssertUnheld();
+  heap_base.compactor().compaction_mutex_.Lock();
+}
+
+// static
+void CrossThreadCompactableAccessScope::Leave(cppgc::HeapHandle& heap_handle) {
+  auto& heap_base = internal::HeapBase::From(heap_handle);
+  heap_base.compactor().compaction_mutex_.AssertHeld();
+  heap_base.compactor().compaction_mutex_.Unlock();
+}
+
+CrossThreadCompactableAccessScope::~CrossThreadCompactableAccessScope() {
+  Leave(heap_handle_);
+}
+
+CrossThreadCompactableAccessScope::CrossThreadCompactableAccessScope(void* obj)
+    : heap_handle_(internal::BasePage::FromPayload(obj)->heap()) {
+  Enter(heap_handle_);
+}
+
 }  // namespace subtle
 }  // namespace cppgc

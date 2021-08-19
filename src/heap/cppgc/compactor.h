@@ -5,11 +5,17 @@
 #ifndef V8_HEAP_CPPGC_COMPACTOR_H_
 #define V8_HEAP_CPPGC_COMPACTOR_H_
 
+#include "src/base/platform/mutex.h"
 #include "src/heap/cppgc/compaction-worklists.h"
 #include "src/heap/cppgc/garbage-collector.h"
 #include "src/heap/cppgc/raw-heap.h"
 
 namespace cppgc {
+
+namespace subtle {
+class CrossThreadCompactableAccessScope;
+}  // namespace subtle
+
 namespace internal {
 
 class V8_EXPORT_PRIVATE Compactor final {
@@ -41,6 +47,8 @@ class V8_EXPORT_PRIVATE Compactor final {
   bool ShouldCompact(GarbageCollector::Config::MarkingType,
                      GarbageCollector::Config::StackState) const;
 
+  void CancelCompaction();
+
   RawHeap& heap_;
   // Compactor does not own the compactable spaces. The heap owns all spaces.
   std::vector<NormalPageSpace*> compactable_spaces_;
@@ -49,6 +57,10 @@ class V8_EXPORT_PRIVATE Compactor final {
 
   bool is_enabled_ = false;
   bool enable_for_next_gc_for_testing_ = false;
+
+  v8::base::Mutex compaction_mutex_;
+
+  friend class subtle::CrossThreadCompactableAccessScope;
 };
 
 }  // namespace internal
