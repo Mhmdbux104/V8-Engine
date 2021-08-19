@@ -16,6 +16,46 @@
       "message": "PTAL again",
       "revId": "039f024b83fca3cb42cf9ad5398734295c219f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9683260_2d1031dc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2423,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-19T14:17:00Z",
+      "side": 1,
+      "message": "I\u0027m glad you made this change, very important.",
+      "revId": "039f024b83fca3cb42cf9ad5398734295c219f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b47bce_40d633c8",
+        "filename": "src/snapshot/code-serializer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-19T14:17:00Z",
+      "side": 1,
+      "message": "private",
+      "range": {
+        "startLine": 70,
+        "startChar": 63,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "039f024b83fca3cb42cf9ad5398734295c219f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
