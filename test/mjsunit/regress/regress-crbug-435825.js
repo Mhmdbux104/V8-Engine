@@ -5,7 +5,8 @@
 Error.prepareStackTrace = function (a,b) { return b; };
 
 try {
-  /(invalid regexp/;
+  eval("/(invalid regexp/;");
+  assertTrue(false);
 } catch (e) {
   assertEquals("[object global]", e.stack[0].getThis().toString());
 }
