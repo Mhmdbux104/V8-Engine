@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32290692_c8cb63f1",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Yes it is special because it is reversed and also it is already in a little helper (GenerateInterpreterPushArgs).\nAlso for one of the call-sites (Generate_InterpreterPushArgsThenCallImpl) it is better to handle the receiver at the call-site, since the argument count gets already manipulated there in several ways.",
+      "parentUuid": "40ca74f8_d4c1fc31",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5da21982_ea819d16",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-19T06:26:11Z",
       "side": 1,
       "message": "nit: anon namespace",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db0d4b7_d6359073",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2096,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da21982_ea819d16",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2021-08-19T06:26:11Z",
       "side": 1,
       "message": "Perhaps mark out variables with a \u0027_out\u0027 suffix (and \u0027_in_out\u0027)",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3b6d64_47d27b58",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2097,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c568f249_f3d6008d",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b26b42_5dc5147d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2098,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Renamed to \"AllocateSpaceAndShiftExistingArguments\". Borderline long name but descriptive and reflects what one should expect. WDYT?\n\nFor the pattern:\nWe can\u0027t ShiftArguments before we have the new space allocated to shift them.\nPushArray then ShiftArguments would prepare the space, but then we would need to swap arguments and make the whole thing more expensive and complex.",
+      "parentUuid": "84459d4b_f343bcfc",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a2e7775_3f526096",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -99,6 +171,24 @@
       "writtenOn": "2021-08-19T06:26:11Z",
       "side": 1,
       "message": "Why not \u0027inc\u0027 or \u0027addq 1\u0027? :p",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32b5d0f_f79ac2a7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2114,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "To not clobber argc.\nWe could use incq here and leaq in line 2134 to subtract the receiver again.\nThe issue is that incq + lea (with base + index + disp) is 8 bytes, whereas the lea here (with base and disp) + addl (in line 2134) is only 6 bytes.\nWhen the receiver is included in argc we get \"the best of both worlds\": We reduce the number of bytes and save an additional register.",
+      "parentUuid": "0a2e7775_3f526096",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +218,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a41a43e8_766a7ed7",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2134,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Copied the original instruction. Initially I thought it doesn\u0027t make a difference, so changed to addq for consistency.\nTIL: addl is encoded in 2 bytes, whereas addq is encoded in 3 bytes.\nThis 1 byte difference has impact on Win/Mac, as the stack overflow label is not within near jump range anymore if we change it.",
+      "parentUuid": "731106a8_daf3bbe8",
+      "range": {
+        "startLine": 2134,
+        "startChar": 5,
+        "endLine": 2134,
+        "endChar": 9
+      },
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3449f0f2_09b92ff3",
         "filename": "src/builtins/x64/builtins-x64.cc",
         "patchSetId": 7
@@ -139,6 +253,24 @@
       "writtenOn": "2021-08-19T06:26:11Z",
       "side": 1,
       "message": "What about the return address?",
+      "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef82424_750d2260",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2174,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-08-19T09:27:47Z",
+      "side": 1,
+      "message": "Not sure what you mean. I guess that we never add +1 anywhere for the return address in ShiftArguments?\nInstead of adding +1 to argc I changed to loop condition to \"less_equal\" and adjust pointer_to_new_space accordingly.\nWhen the receiver is already included in argc we don\u0027t need to add anything to argc this way, saving some instructions.",
+      "parentUuid": "3449f0f2_09b92ff3",
       "revId": "1eb1396ae50f118038a1c13960caaf7768501429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
