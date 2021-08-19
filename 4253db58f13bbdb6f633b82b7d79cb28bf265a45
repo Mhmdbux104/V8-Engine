@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a838dcc_28c49431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-19T11:24:07Z",
+      "side": 1,
+      "message": "PTAL! This fixes Bazel bot: https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20bazel/886/overview",
+      "revId": "4253db58f13bbdb6f633b82b7d79cb28bf265a45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
