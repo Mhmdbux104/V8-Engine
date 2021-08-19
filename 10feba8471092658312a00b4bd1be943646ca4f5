@@ -56,6 +56,30 @@
       },
       "revId": "10feba8471092658312a00b4bd1be943646ca4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69e82c01_ece516bd",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-19T16:33:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3024ebc8_841247be",
+      "range": {
+        "startLine": 1957,
+        "startChar": 5,
+        "endLine": 1957,
+        "endChar": 10
+      },
+      "revId": "10feba8471092658312a00b4bd1be943646ca4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
