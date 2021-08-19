@@ -1440,6 +1440,11 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void InsertShadowingVarBindingInitializers(
       PreParserStatement block) {}
 
+  V8_INLINE bool ValidateRegExpLiteral(const PreParserIdentifier&, int,
+                                       const char**) {
+    return true;  // Validation happens in the parser (not preparser).
+  }
+
   V8_INLINE PreParserExpression NewThrowReferenceError(MessageTemplate message,
                                                        int pos) {
     return PreParserExpression::Default();
@@ -1461,6 +1466,11 @@ class PreParser : public ParserBase<PreParser> {
     pending_error_handler()->ReportMessageAt(
         source_location.beg_pos, source_location.end_pos, message, arg);
     scanner()->set_parser_error();
+  }
+
+  void ReportMessageAt(Scanner::Location, MessageTemplate,
+                       const PreParserIdentifier& arg, const char*) {
+    UNREACHABLE();
   }
 
   V8_INLINE void ReportUnidentifiableError() {

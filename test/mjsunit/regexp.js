@@ -280,13 +280,11 @@ re.compile(void 0);
 assertEquals('/(?:)/', re.toString());
 
 
-// Check for lazy RegExp literal creation
+// Check for early syntax errors.
 function lazyLiteral(doit) {
   if (doit) return "".replace(/foo(/gi, "");
   return true;
 }
-
-assertTrue(lazyLiteral(false));
 assertThrows("lazyLiteral(true)");
 
 // Check $01 and $10

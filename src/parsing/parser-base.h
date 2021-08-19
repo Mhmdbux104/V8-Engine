@@ -1086,6 +1086,12 @@ class ParserBase {
     impl()->ReportMessageAt(source_location, message, arg);
   }
 
+  template <typename T, typename U>
+  V8_NOINLINE void ReportMessage(MessageTemplate message, T arg0, U arg1) {
+    Scanner::Location source_location = scanner()->location();
+    impl()->ReportMessageAt(source_location, message, arg0, arg1);
+  }
+
   V8_NOINLINE void ReportMessageAt(Scanner::Location location,
                                    MessageTemplate message) {
     impl()->ReportMessageAt(location, message,
@@ -1755,14 +1761,20 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseRegExpLiteral() {
   }
 
   IdentifierT js_pattern = impl()->GetNextSymbol();
-  Maybe<int> flags = scanner()->ScanRegExpFlags();
-  if (flags.IsNothing()) {
+  base::Optional<RegExpFlags> flags = scanner()->ScanRegExpFlags();
+  if (!flags.has_value()) {
     Next();
     ReportMessage(MessageTemplate::kMalformedRegExpFlags);
     return impl()->FailureExpression();
   }
   Next();
-  return factory()->NewRegExpLiteral(js_pattern, flags.FromJust(), pos);
+  const char* error_message;
+  if (!impl()->ValidateRegExpLiteral(js_pattern, flags.value(),
+                                     &error_message)) {
+    ReportMessage(MessageTemplate::kMalformedRegExp, js_pattern, error_message);
+    return impl()->FailureExpression();
+  }
+  return factory()->NewRegExpLiteral(js_pattern, flags.value(), pos);
 }
 
 template <typename Impl>
