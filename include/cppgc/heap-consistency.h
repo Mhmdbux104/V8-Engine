@@ -230,6 +230,43 @@ class V8_EXPORT V8_NODISCARD NoGarbageCollectionScope final {
   HeapHandle& heap_handle_;
 };
 
+/**
+ * Informs the garbage collector that an object reachable via a
+ * CrossThreadPersistent that was allocated on a compactable space is being
+ * accessed. If the garbage collector compacts the space and moves the object,
+ * it might break the other thread. The garbage collector will avoid compaction
+ * as long as the scope is live. If compaction is already running, establishing
+ * the scope will block until compaction is finished.
+ *
+ * Should only be used temporarily as the scope has an impact on memory usage
+ * and follow up garbage collections.
+ */
+class V8_EXPORT V8_NODISCARD CrossThreadCompactableAccessScope final {
+  CPPGC_STACK_ALLOCATED();
+
+ public:
+  /**
+   * Constructs a scoped object that automatically enters and leaves a cross
+   * thread compactable access scope based on its lifetime.
+   *
+   * \param obj The compactable object being accessed.
+   * the heap.
+   */
+  explicit CrossThreadCompactableAccessScope(void* obj);
+  ~CrossThreadCompactableAccessScope();
+
+  CrossThreadCompactableAccessScope(const CrossThreadCompactableAccessScope&) =
+      delete;
+  CrossThreadCompactableAccessScope& operator=(
+      const CrossThreadCompactableAccessScope&) = delete;
+
+ private:
+  static void Enter(HeapHandle& heap_handle);
+  static void Leave(HeapHandle& heap_handle);
+
+  HeapHandle& heap_handle_;
+};
+
 }  // namespace subtle
 }  // namespace cppgc
 

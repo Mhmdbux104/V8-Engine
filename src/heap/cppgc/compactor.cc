@@ -481,16 +481,29 @@ bool Compactor::CancelIfShouldNotCompact(
     GarbageCollector::Config::StackState stack_state) {
   if (!is_enabled_ || ShouldCompact(marking_type, stack_state)) return false;
 
+  CancelCompaction();
+  return true;
+}
+
+void Compactor::CancelCompaction() {
   DCHECK_NOT_NULL(compaction_worklists_);
   compaction_worklists_->movable_slots_worklist()->Clear();
   compaction_worklists_.reset();
 
   is_enabled_ = false;
-  return true;
 }
 
 Compactor::CompactableSpaceHandling Compactor::CompactSpacesIfEnabled() {
   if (!is_enabled_) return CompactableSpaceHandling::kSweep;
+
+  if (!compaction_mutex_.TryLock()) {
+    // The mutex could not be locked because it is currently held elsewhere.
+    // That means an object allocated on a compactable space could be
+    // concurrently accessed, so we bail out of compaction.
+    CancelCompaction();
+    return CompactableSpaceHandling::kSweep;
+  }
+  compaction_mutex_.AssertHeld();
 
   StatsCollector::EnabledScope stats_scope(heap_.heap()->stats_collector(),
                                            StatsCollector::kAtomicCompact);
@@ -509,6 +522,7 @@ Compactor::CompactableSpaceHandling Compactor::CompactSpacesIfEnabled() {
     CompactSpace(space, movable_references);
   }
 
+  compaction_mutex_.Unlock();
   enable_for_next_gc_for_testing_ = false;
   is_enabled_ = false;
   return CompactableSpaceHandling::kIgnore;
