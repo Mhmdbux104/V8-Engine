@@ -16,6 +16,46 @@
       "message": "Hi Jakob, ptal, thanks!",
       "revId": "10feba8471092658312a00b4bd1be943646ca4f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079281ba_6343bdd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-19T12:29:43Z",
+      "side": 1,
+      "message": "Nice! LGTM with a nit.",
+      "revId": "10feba8471092658312a00b4bd1be943646ca4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3024ebc8_841247be",
+        "filename": "src/diagnostics/gdb-jit.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-19T12:29:43Z",
+      "side": 1,
+      "message": "Outdated comment. Maybe \"Return the range of\"?",
+      "range": {
+        "startLine": 1957,
+        "startChar": 5,
+        "endLine": 1957,
+        "endChar": 10
+      },
+      "revId": "10feba8471092658312a00b4bd1be943646ca4f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
