@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d5e509_3fe6df69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-20T07:36:50Z",
+      "side": 1,
+      "message": "Thanks. I think we should improve on the implementation strategy here.",
+      "revId": "4c6de74f0d61b1970dce4e7728d025c7cf0be973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd50c6f7_502aecc9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-20T07:36:50Z",
+      "side": 1,
+      "message": "ref_func should not be an independent function, but rather the case of new_object where your type is a function type. You should look in your module for a function that has signature index `type` and return a ref.func to that function.\nThis is because we want to generate function objects of individual function types rather than funcref only. Later we will modify GenerateOptRef to generate functions when your type is funcref.",
+      "revId": "4c6de74f0d61b1970dce4e7728d025c7cf0be973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3284b15e_9f82e616",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 915,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-20T07:36:50Z",
+      "side": 1,
+      "message": "Is this needed? Can\u0027t you extract this from builder_ later?",
+      "revId": "4c6de74f0d61b1970dce4e7728d025c7cf0be973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "557efeb9_be2481f2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1709,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-20T07:36:50Z",
+      "side": 1,
+      "message": "As mentioned above, this should be removed.",
+      "revId": "4c6de74f0d61b1970dce4e7728d025c7cf0be973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
