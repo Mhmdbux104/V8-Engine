@@ -243,7 +243,9 @@ bool CanOptimizeFunction(Handle<JSFunction> function, Isolate* isolate,
   }
 
 #if V8_ENABLE_WEBASSEMBLY
-  if (function->shared().HasAsmWasmData()) {
+  if (function->shared().HasAsmWasmData() ||
+      (function->shared().is_asm_wasm_broken() &&
+       function->code().builtin_id() == Builtin::kInstantiateAsmJs)) {
     return CrashUnlessFuzzingReturnFalse(isolate);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
