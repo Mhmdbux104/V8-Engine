@@ -74,6 +74,30 @@
       },
       "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aaf2115_79d9483f",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T12:38:37Z",
+      "side": 1,
+      "message": "I checked the metrics here and neither of them is actually reported: https://source.chromium.org/chromium/chromium/src/+/main:third_party/catapult/tracing/tracing/metrics/v8/gc_metric.html\n\nThe calls are back to back and array buffer sweeping is (maybe unfortunately) not integrated in the sweeper. In other words, I think the initial implementation was off.",
+      "parentUuid": "3b1831a5_cb7e431e",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
