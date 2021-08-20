@@ -34,7 +34,20 @@ class CrossThreadPersistentBase : public PersistentBase {
   V8_CLANG_NO_SANITIZE("address")
   void ClearFromGC() const {
     raw_ = nullptr;
-    node_ = nullptr;
+    SetNodeSafe(nullptr);
+  }
+
+  // GetNodeSafe() can be used for a thread-safe IsValid() check.
+  PersistentNode* GetNodeSafe() const {
+    return reinterpret_cast<std::atomic<PersistentNode*>*>(&node_)->load(
+        std::memory_order_relaxed);
+  }
+
+  // The GC writes using SetNodeSafe() while holding the lock.
+  V8_CLANG_NO_SANITIZE("address")
+  void SetNodeSafe(PersistentNode* value) const {
+    reinterpret_cast<std::atomic<PersistentNode*>*>(&node_)->store(
+        value, std::memory_order_relaxed);
   }
 };
 
@@ -210,11 +223,10 @@ class BasicCrossThreadPersistent final : public CrossThreadPersistentBase,
    */
   void Clear() {
     // Simplified version of `Assign()` to allow calling without a complete type
-    // `T`.
-    const void* old_value = GetValue();
-    if (IsValid(old_value)) {
+    // `T`. Also performs a thread-safe check for a handle that is not valid.
+    if (GetNodeSafe()) {
       PersistentRegionLock guard;
-      old_value = GetValue();
+      const void* old_value = GetValue();
       // The fast path check (IsValid()) does not acquire the lock. Reload
       // the value to ensure the reference has not been cleared.
       if (IsValid(old_value)) {
