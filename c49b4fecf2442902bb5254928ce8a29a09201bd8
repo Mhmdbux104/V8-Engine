@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea11c9e8_8d3f3c3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T12:40:07Z",
+      "side": 1,
+      "message": "No, they are not cancelled. The entry point just checks the start condition again which would result in a bailout if marking would not be needed.",
+      "parentUuid": "39503409_5f6073f9",
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b1831a5_cb7e431e",
