@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78452b4e_b3c4c0b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T09:20:51Z",
+      "side": 1,
+      "message": "This is an old version of the CL that moved lots of inline headers back into their original class definitions. \n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3097448 is a new version that keeps them as they were.\n\nI will likely abandon this but keeping around for now.",
+      "revId": "6069dd2bca391d542546eb03d83102c706551bf0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
