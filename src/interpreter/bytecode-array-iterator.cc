@@ -318,6 +318,17 @@ int JumpTableTargetOffsets::size() const {
   return ret;
 }
 
+bool JumpTableTargetOffsets::Equal(const JumpTableTargetOffsets& other) const {
+  return iterator_ == other.iterator_ && table_start_ == other.table_start_ &&
+         table_size_ == other.table_size_ &&
+         case_value_base_ == other.case_value_base;
+}
+
+size_t JumpTableTargetOffsets::Hash() const {
+  return reinterpret_cast<size_t>(reinterpret_cast<size_t>(iterator_) ^
+                                  table_start ^ table_size ^ case_value_base);
+}
+
 JumpTableTargetOffsets::iterator::iterator(
     int case_value, int table_offset, int table_end,
     const BytecodeArrayIterator* iterator)

@@ -232,6 +232,10 @@ class V8_EXPORT_PRIVATE TurboAssembler : public SharedTurboAssembler {
   void JumpIfSmi(Register src, Label* on_smi,
                  Label::Distance near_jump = Label::kFar);
 
+  // Jump if the heap number in the register is not representable as an smi.
+  void JumpIfHeapNumberNotSmi(Register value, Label* not_smi_label,
+                              Label::Distance near_jump = Label::kFar);
+
   void JumpIfEqual(Register a, int32_t b, Label* dest) {
     cmpl(a, Immediate(b));
     j(equal, dest);

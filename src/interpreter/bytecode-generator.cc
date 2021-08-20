@@ -1997,59 +1997,8 @@ void BytecodeGenerator::VisitSwitchStatement(SwitchStatement* stmt) {
   builder()->SetStatementPosition(stmt);
 
   VisitForAccumulatorValue(stmt->tag());
-
-  if (use_jump_table) {
-    // This also fills empty slots in jump table.
-    Register r2 = register_allocator()->NewRegister();
-
-    Register r1 = register_allocator()->NewRegister();
-    builder()->StoreAccumulatorInRegister(r1);
-
-    builder()->CompareTypeOf(TestTypeOfFlags::LiteralFlag::kNumber);
-    switch_builder.JumpToFallThroughIfFalse();
-    builder()->LoadAccumulatorWithRegister(r1);
-
-    // TODO(leszeks): Note these are duplicated range checks with the
-    // SwitchOnSmi handler for the most part.
-
-    builder()->LoadLiteral(Smi::kMinValue);
-    builder()->StoreAccumulatorInRegister(r2);
-    builder()->CompareOperation(
-        Token::Value::GTE, r1,
-        feedback_index(feedback_spec()->AddCompareICSlot()));
-
-    switch_builder.JumpToFallThroughIfFalse();
-    builder()->LoadAccumulatorWithRegister(r1);
-
-    builder()->LoadLiteral(Smi::kMaxValue);
-    builder()->StoreAccumulatorInRegister(r2);
-    builder()->CompareOperation(
-        Token::Value::LTE, r1,
-        feedback_index(feedback_spec()->AddCompareICSlot()));
-
-    switch_builder.JumpToFallThroughIfFalse();
-    builder()->LoadAccumulatorWithRegister(r1);
-
-    builder()->BinaryOperationSmiLiteral(
-        Token::Value::BIT_OR, Smi::FromInt(0),
-        feedback_index(feedback_spec()->AddBinaryOpICSlot()));
-
-    builder()->StoreAccumulatorInRegister(r2);
-    builder()->CompareOperation(
-        Token::Value::EQ_STRICT, r1,
-        feedback_index(feedback_spec()->AddCompareICSlot()));
-
-    switch_builder.JumpToFallThroughIfFalse();
-    builder()->LoadAccumulatorWithRegister(r2);
-
-    switch_builder.EmitJumpTableIfExists(info.MinCase(), info.MaxCase(),
-                                         info.covered_cases);
-
-    if (use_jumps) {
-      builder()->LoadAccumulatorWithRegister(r1);
-    }
-  }
-
+  switch_builder.EmitJumpTableIfExists(info.MinCase(), info.MaxCase(),
+                                       info.covered_cases);
   int case_compare_ctr = 0;
 #ifdef DEBUG
   std::unordered_map<int, int> case_ctr_checker;

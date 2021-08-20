@@ -114,6 +114,10 @@ void BaselineAssembler::JumpIfNotSmi(Register value, Label* target,
                                      Label::Distance distance) {
   __ JumpIfNotSmi(value, target, distance);
 }
+void BaselineAssembler::JumpIfHeapNumberNotSmi(Register value, Label* target,
+                                               Label::Distance distance) {
+  __ JumpIfHeapNumberNotSmi(value, target, distance);
+}
 
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
   __ RecordCommentForOffHeapTrampoline(builtin);

@@ -378,7 +378,6 @@ class BytecodeGraphBuilder {
 
   void BuildUpdateInterruptBudget(int delta);
 
-  void BuildSwitchOnSmi(Node* condition);
   void BuildSwitchOnGeneratorState(
       const ZoneVector<ResumeJumpTarget>& resume_jump_targets,
       bool allow_fallthrough_on_executing);
@@ -3600,25 +3599,14 @@ void BytecodeGraphBuilder::VisitJumpLoop() {
   BuildJump();
 }
 
-void BytecodeGraphBuilder::BuildSwitchOnSmi(Node* condition) {
-  interpreter::JumpTableTargetOffsets offsets =
-      bytecode_iterator().GetJumpTableTargetOffsets();
-
-  NewSwitch(condition, offsets.size() + 1);
-  for (const auto& entry : offsets) {
-    SubEnvironment sub_environment(this);
-    NewIfValue(entry.case_value);
-    MergeIntoSuccessorEnvironment(entry.target_offset);
-  }
-  NewIfDefault();
-}
-
 void BytecodeGraphBuilder::VisitSwitchOnSmiNoFeedback() {
-  PrepareEagerCheckpoint();
+  PrepareEagerCheckpoint()
 
+      interpreter::JumpTableTargetOffsets offsets =
+          bytecode_iterator().GetJumpTableTargetOffsets();
   Node* acc = environment()->LookupAccumulator();
-  Node* acc_smi = NewNode(simplified()->CheckSmi(FeedbackSource()), acc);
-  BuildSwitchOnSmi(acc_smi);
+
+  NewNode(simplified()->SwitchOnTaggedAsInt32(offsets), acc);
 }
 
 void BytecodeGraphBuilder::VisitSetPendingMessage() {

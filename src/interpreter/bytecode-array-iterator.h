@@ -32,6 +32,9 @@ struct V8_EXPORT_PRIVATE JumpTableTargetOffset {
 
 class V8_EXPORT_PRIVATE JumpTableTargetOffsets final {
  public:
+  bool Equal(const JumpTableTargetOffsets& other) const;
+  size_t Hash() const;
+
   // Minimal iterator implementation for use in ranged-for.
   class V8_EXPORT_PRIVATE iterator final {
    public:

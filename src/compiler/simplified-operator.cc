@@ -16,6 +16,8 @@
 #include "src/objects/name.h"
 #include "src/objects/objects-inl.h"
 
+namespace std {}
+
 namespace v8 {
 namespace internal {
 namespace compiler {
@@ -1675,6 +1677,19 @@ const Operator* SimplifiedOperatorBuilder::RestLength(
       "RestLength",                    // name
       0, 0, 0, 1, 0, 0,                // counts
       formal_parameter_count);         // parameter
+}
+
+const Operator* SimplifiedOperatorBuilder::SwitchOnTaggedAsInt32(
+    interpreter::JumpTableTargetOffsets offsets) {
+  return zone()->New < Operator1<                                // --
+                           interpreter::JumpTableTargetOffsets,  // param type
+                           JumpTableTargetOffsets::Equal,        // param equal
+                           JumpTableTargetOffsets::Hash>(        // param hash
+                           IrOpcode::kSwitchOnTaggedAsInt32,     // opcode
+                           Operator::kNoProperties,              // flags
+                           "SwitchOnTaggedAsInt32",              // name
+                           1, 0, 1, 0, 0, 1 + offsets.size(),    // counts
+                           offsets);                             // parameter
 }
 
 int FormalParameterCountOf(const Operator* op) {

@@ -158,7 +158,6 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
       : BreakableControlFlowBuilder(builder, block_coverage_builder, statement),
         case_sites_(builder->zone()),
         default_(builder->zone()),
-        fall_through_(builder->zone()),
         jump_table_(jump_table) {
     case_sites_.resize(number_of_cases);
   }
@@ -181,13 +180,10 @@ class V8_EXPORT_PRIVATE SwitchBuilder final
 
   void JumpToDefault();
 
-  void JumpToFallThroughIfFalse();
-
  private:
   // Unbound labels that identify jumps for case statements in the code.
   ZoneVector<BytecodeLabel> case_sites_;
   BytecodeLabels default_;
-  BytecodeLabels fall_through_;
   BytecodeJumpTable* jump_table_;
 
   void BuildBlockCoverage(CaseClause* clause) {

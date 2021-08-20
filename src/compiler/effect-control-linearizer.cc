@@ -26,6 +26,7 @@
 #include "src/compiler/select-lowering.h"
 #include "src/execution/frames.h"
 #include "src/heap/factory-inl.h"
+#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/oddball.h"
 #include "src/objects/ordered-hash-table.h"
@@ -64,6 +65,7 @@ class EffectControlLinearizer {
   void ProcessNode(Node* node, Node** frame_state);
 
   bool TryWireInStateEffect(Node* node, Node* frame_state);
+
   Node* LowerChangeBitToTagged(Node* node);
   Node* LowerChangeInt31ToTaggedSigned(Node* node);
   Node* LowerChangeInt32ToTagged(Node* node);
@@ -126,6 +128,10 @@ class EffectControlLinearizer {
   Node* LowerTruncateTaggedToFloat64(Node* node);
   Node* LowerTruncateTaggedToWord32(Node* node);
   Node* LowerCheckedTruncateTaggedToWord32(Node* node, Node* frame_state);
+
+  // Lower of non-Smi switch
+  void LowerSwitchOnTaggedAsInt32(Node* node);
+
   Node* LowerAllocate(Node* node);
   Node* LowerNumberToString(Node* node);
   Node* LowerObjectIsArrayBufferView(Node* node);
@@ -1075,6 +1081,9 @@ bool EffectControlLinearizer::TryWireInStateEffect(Node* node,
       break;
     case IrOpcode::kCheckedTruncateTaggedToWord32:
       result = LowerCheckedTruncateTaggedToWord32(node, frame_state);
+      break;
+    case IrOpcode::kSwitchOnTaggedAsInt32:
+      LowerSwitchOnTaggedAsInt32(node);
       break;
     case IrOpcode::kNumberToString:
       result = LowerNumberToString(node);
@@ -3062,6 +3071,42 @@ Node* EffectControlLinearizer::LowerCheckedTruncateTaggedToWord32(
 
   __ Bind(&done);
   return done.PhiAt(0);
+}
+
+void EffectControlLinearizer::LowerSwitchOnTaggedAsInt32(Node* node) {
+  Node* value = node->InputAt(0);
+  interpreter::JumpTableTargetOffsets& tgts = node()->op()->parameter();
+
+  auto if_not_smi = __ MakeLabel();
+  auto have_int32 = __ MakeLabel(MachineRepresentation::kWord32);
+  auto done = __ MakeLabel();
+
+  Node* check_smi = ObjectIsSmi(value);
+  __ GotoIfNot(check_smi, &if_not_smi);
+  __ Goto(&have_int32, ChangeSmiToInt32(value));
+
+  __ Bind(&if_not_smi);
+  Node* check_num = ObjectIsNumber(value);
+  __ GotoIfNot(check_num, &done);
+
+  Node* f64 = __ LoadField(AccessBuilder::ForHeapNumberValue(), value);
+  Node* i32 = __ TruncateFloat64ToWord32(f64);
+  Node* f64_new = __ ChangeInt32ToFloat64(i32);
+
+  Node* fcmp = __ Float64Equal(f64, f64_new);
+  __ GotoIfNot(fcmp, &done);
+  __ Goto(&have_int32, i32);
+
+  __ Bind(&have_int32);
+  graph()->NewNode(common()->Switch(), have_int32.PhiAt(0));
+
+  for (interpreter::JumpTableTargetOffset entry : offsets) {
+    graph()->NewNode(common()->IfValue(entry.case_value));
+    // ?? MergeIntoSuccessorEnvironment(entry.target_offset);
+  }
+  graph()->NewNode(common()->IfDefault());
+
+  __ Bind(&skip);
 }
 
 Node* EffectControlLinearizer::LowerAllocate(Node* node) {

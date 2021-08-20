@@ -464,6 +464,7 @@
   V(PoisonIndex)                        \
   V(RestLength)                         \
   V(RuntimeAbort)                       \
+  V(SwitchOnTaggedAsInt32)              \
   V(StoreDataViewElement)               \
   V(StoreElement)                       \
   V(StoreField)                         \

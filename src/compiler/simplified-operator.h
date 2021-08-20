@@ -20,6 +20,7 @@
 #include "src/deoptimizer/deoptimize-reason.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
+#include "src/interpreter/bytecode-array-iterator.h"
 #include "src/objects/objects.h"
 #include "src/objects/type-hints.h"
 #include "src/zone/zone-handle-set.h"
@@ -1003,6 +1004,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* ObjectIsSafeInteger();
   const Operator* NumberIsSafeInteger();
   const Operator* ObjectIsInteger();
+
+  // utility method, for switching on element not guaranteed to be an Smi.
+  const Operator* SwitchOnTaggedAsInt32(
+      interpeter::JumpTableTargetOffsets offsets);
 
   const Operator* ArgumentsLength();
   const Operator* RestLength(int formal_parameter_count);
