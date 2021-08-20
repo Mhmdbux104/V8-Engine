@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ba2a68_044f8cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T10:31:59Z",
+      "side": 1,
+      "message": "ptal\n\nI cannot figure the exact call sequence from the trace. I think what\u0027s happening is that a stray IncrementalMarkingJob::Task is still running which is allowed to restart marking (doesn\u0027t do an epoch check). We also invoke the scheduler during IncrementalMarkingStart to post such a job. Since these may run nested, I think the scheduler may also invoke the stray task at this point, yielding to a noop sweeping call.\n\nAll that said, we should not emit trace scopes when no work is being done anyways :) ",
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
