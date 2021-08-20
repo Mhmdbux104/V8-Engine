@@ -79,8 +79,14 @@ size_t PagedSpace::RelinkFreeListCategories(Page* page) {
 }
 
 bool PagedSpace::TryFreeLast(Address object_address, int object_size) {
-  if (allocation_info_.top() != kNullAddress) {
-    return allocation_info_.DecrementTopIfAdjacent(object_address, object_size);
+  if ((allocation_info_.top() != kNullAddress) &&
+      allocation_info_.DecrementTopIfAdjacent(object_address, object_size)) {
+    if (heap()->incremental_marking()->black_allocation()) {
+      const Address top = allocation_info_.top();
+      Page::FromAllocationAreaAddress(top)->CreateBlackArea(top,
+                                                            top + object_size);
+    }
+    return true;
   }
   return false;
 }

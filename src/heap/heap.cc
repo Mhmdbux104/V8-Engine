@@ -15,6 +15,7 @@
 #include "src/base/bits.h"
 #include "src/base/flags.h"
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/base/once.h"
 #include "src/base/platform/mutex.h"
 #include "src/base/utils/random-number-generator.h"
@@ -3476,13 +3477,25 @@ void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
                                        elements_to_trim * kTaggedSize);
 }
 
-void Heap::UndoLastAllocationAt(Address addr, int size) {
+void Heap::UndoLastAllocationAt(HeapObject object, int offset, int size) {
   DCHECK_LE(0, size);
   if (size == 0) return;
-  if (code_space_->TryFreeLast(addr, size)) {
+  Address returned_block_start = object.address() + offset;
+  DCHECK(IsAligned(returned_block_start, kTaggedSize));
+  if (incremental_marking()->IsMarking() &&
+      incremental_marking()->marking_state()->IsBlack(object)) {
+    // The object is live. We don't know at this point whether it was part of
+    // a black allocated area or just regularly marked. Treating it
+    // conservatively as black area is fine, as this just clears the mark bits
+    // and decrements live bytes.
+    Page::FromHeapObject(object)->DestroyBlackArea(returned_block_start,
+                                                   returned_block_start + size);
+  }
+  if (code_space_->TryFreeLast(returned_block_start, size)) {
     return;
   }
-  CreateFillerObjectAt(addr, size, ClearRecordedSlots::kNo);
+  // If we couldn't add the memory to the LAB, just create a filler and be done.
+  CreateFillerObjectAt(returned_block_start, size, ClearRecordedSlots::kNo);
 }
 
 template <typename T>
@@ -3816,18 +3829,22 @@ void Heap::NotifyCodeObjectChangeStart(Code code,
   // free memory which we want to give back to the LAB. Sweeping that object's
   // page will ensure that we don't add that memory to the free list as well.
   EnsureSweepingCompleted(code);
+  // There's no need to lock out the marker here as setting the reloc info
+  // is considered a publishing store for visiting the instruction stream. The
+  // object will be revisited at the end of the code object change in case it
+  // was marked in-between.
 }
 
 void Heap::NotifyCodeObjectChangeEnd(Code code,
                                      const DisallowGarbageCollection&) {
   // Ensure relocation_info is already initialized.
   DCHECK(code.relocation_info_or_undefined().IsByteArray());
-
   if (incremental_marking()->IsMarking()) {
-    // Object might have been marked already without relocation_info. Force
-    // revisitation of the object such that we find all pointers in the
-    // instruction stream.
-    incremental_marking()->MarkBlackAndRevisitObject(code);
+    // In case the code object has been marked while it was empty, or during
+    // setting up the reloc info, we need to revisit it to ensure that all
+    // outgoing pointer in the instruction stream are found. Revisiting is
+    // a high-level write barrier for all pointers in the instruction stream.
+    incremental_marking()->RevisitMarkedObject(code);
   }
 }
 
