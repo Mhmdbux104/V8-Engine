@@ -362,6 +362,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b5bb6b4_7d0b8f28",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-20T02:27:13Z",
+      "side": 1,
+      "message": "We evaluated the code alignment\u0027s perf and memory impact on Speedometer2 and JetStream2 and paste the result and analysis at Bug: 1231471\n\nIn summary, using 64-byte code alignment will increase the size of builtin off heap trampoline by 39KB, builtin embedded blob by 30KB and turbofan codes by 0.8% (consider the peak memory consumption of turbofan code is \u003c2MB, the number should be \u003c16KB). This can improve the performance of JetStream2/regex-dna-SP subcase by 9%, but does not benefit much to the total score of Speedometer2 and JetStream2.\n\nWe also did a test of removing the code alignment. It can save the same size as the overhead of 64-byte code alignment, but it also brings 1~2% regression to the total score of Speedometer2/Jetstream2.\n\nIf we think the memory consumption of code do matter, we can keep using 32 bytes (or reduce to 16 bytes) alignment for builtins (both off-heap trampoline and embedded blob), and use 64-byte alignment for turbofan codes. This might need to group all the off-heap trampoline together and make the end aligned to 64 bytes.",
+      "parentUuid": "86e3dabe_4cb94994",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
