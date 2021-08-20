@@ -1066,6 +1066,7 @@
   'baseline/flush-only-baseline-code': [SKIP],
   'baseline/flush-baseline-code': [SKIP],
   'regress/wasm/regress-1231950': [SKIP],
+  'compiler/concurrent-inlining-1': [SKIP],
 }],  # 'gc_fuzzer'
 
 ##############################################################################
