@@ -4428,6 +4428,7 @@ class WasmFullDecoder : public WasmDecoder<validate, decoding_mode> {
           } else {
             CALL_INTERFACE(Drop);
             CALL_INTERFACE(Drop);
+
             // Unrelated types. Will always fail.
             CALL_INTERFACE(I32Const, &value, 0);
           }
