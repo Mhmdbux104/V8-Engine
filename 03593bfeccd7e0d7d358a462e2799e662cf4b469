@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c0a8f0_96a5b490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-20T11:39:41Z",
+      "side": 1,
+      "message": "ptal! It should fix the bazel bot https://ci.chromium.org/p/v8/builders/ci/V8%20Linux64%20-%20bazel",
+      "revId": "03593bfeccd7e0d7d358a462e2799e662cf4b469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
