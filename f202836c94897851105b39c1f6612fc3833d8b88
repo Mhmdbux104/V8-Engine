@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8695619_434f8f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-20T11:00:06Z",
+      "side": 1,
+      "message": "I think the approach with NOT reserving the whole address space range should be simpler to implement. Maybe let\u0027s start this way and then see how it goes and whether we have to switch to the more sophisticated approach.\n\nJust one note before you start, could you please check if the renderer process have enough privileges to read its own virtual space layout.\n\nThank you!",
+      "parentUuid": "4a5c155d_1c3532e8",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6011e54_4d25192a",
         "filename": "BUILD.gn",
         "patchSetId": 9
