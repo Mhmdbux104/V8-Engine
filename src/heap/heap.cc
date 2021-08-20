@@ -3479,9 +3479,9 @@ void Heap::RightTrimWeakFixedArray(WeakFixedArray object,
 void Heap::UndoLastAllocationAt(Address addr, int size) {
   DCHECK_LE(0, size);
   if (size == 0) return;
-  if (code_space_->TryFreeLast(addr, size)) {
-    return;
-  }
+  // if (code_space_->TryFreeLast(addr, size)) {
+  //   return;
+  // }
   CreateFillerObjectAt(addr, size, ClearRecordedSlots::kNo);
 }
 
