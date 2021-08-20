@@ -4976,6 +4976,7 @@ MachineType MachineTypeFor(CTypeInfo::Type type) {
     case CTypeInfo::Type::kUint32:
       return MachineType::Uint32();
     case CTypeInfo::Type::kInt64:
+    case CTypeInfo::Type::kMixedType:
       return MachineType::Int64();
     case CTypeInfo::Type::kUint64:
       return MachineType::Uint64();
@@ -5316,6 +5317,11 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     stack_slot = __ StackSlot(kSize, kAlign);
 
     __ Store(
+        StoreRepresentation(MachineRepresentation::kWord64, kNoWriteBarrier),
+        stack_slot,
+        static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
+        __ Int64Constant(1));
+    __ Store(
         StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
         stack_slot,
         static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
@@ -5451,6 +5457,11 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     case CTypeInfo::Type::kV8Value:
     case CTypeInfo::Type::kApiObject:
       UNREACHABLE();
+    case CTypeInfo::Type::kMixedType:
+      fast_call_result =
+          ChangeFloat64ToTagged(__ ChangeInt64ToFloat64(c_call_result),
+                                CheckForMinusZeroMode::kCheckForMinusZero);
+      break;
   }
 
   if (!c_signature->HasOptions()) return fast_call_result;
@@ -5459,12 +5470,18 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   Node* load =
       __ Load(MachineType::Int32(), stack_slot,
               static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)));
+  // Node* load64 =
+  //     __ Load(MachineType::Int64(), stack_slot,
+  //             static_cast<int>(offsetof(v8::FastApiCallbackOptions,
+  //             fallback)));
+  // load64->Print();
 
   Node* is_zero = __ Word32Equal(load, __ Int32Constant(0));
   auto merge = __ MakeLabel(MachineRepresentation::kTagged);
   __ Branch(is_zero, &if_success, &if_error);
 
   __ Bind(&if_success);
+
   __ Goto(&merge, fast_call_result);
 
   // Generate direct slow call.
