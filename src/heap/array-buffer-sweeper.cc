@@ -71,39 +71,44 @@ size_t ArrayBufferList::BytesSlow() {
 void ArrayBufferSweeper::EnsureFinished() {
   if (!sweeping_in_progress_) return;
 
-  TryAbortResult abort_result =
-      heap_->isolate()->cancelable_task_manager()->TryAbort(job_->id_);
+  TRACE_GC_EPOCH(heap_->tracer(), GCTracer::Scope::MC_COMPLETE_SWEEPING,
+                 ThreadKind::kMain);
+  {
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_COMPLETE_SWEEP_ARRAY_BUFFERS);
+    TryAbortResult abort_result =
+        heap_->isolate()->cancelable_task_manager()->TryAbort(job_->id_);
 
-  switch (abort_result) {
-    case TryAbortResult::kTaskAborted: {
-      job_->Sweep();
-      Merge();
-      break;
-    }
-
-    case TryAbortResult::kTaskRemoved: {
-      if (job_->state_ == SweepingState::kInProgress) job_->Sweep();
-      if (job_->state_ == SweepingState::kDone) Merge();
-      break;
-    }
-
-    case TryAbortResult::kTaskRunning: {
-      base::MutexGuard guard(&sweeping_mutex_);
-      // Wait until task is finished with its work.
-      while (job_->state_ != SweepingState::kDone) {
-        job_finished_.Wait(&sweeping_mutex_);
+    switch (abort_result) {
+      case TryAbortResult::kTaskAborted: {
+        job_->Sweep();
+        Merge();
+        break;
       }
-      Merge();
-      break;
+
+      case TryAbortResult::kTaskRemoved: {
+        if (job_->state_ == SweepingState::kInProgress) job_->Sweep();
+        if (job_->state_ == SweepingState::kDone) Merge();
+        break;
+      }
+
+      case TryAbortResult::kTaskRunning: {
+        base::MutexGuard guard(&sweeping_mutex_);
+        // Wait until task is finished with its work.
+        while (job_->state_ != SweepingState::kDone) {
+          job_finished_.Wait(&sweeping_mutex_);
+        }
+        Merge();
+        break;
+      }
+
+      default:
+        UNREACHABLE();
     }
 
-    default:
-      UNREACHABLE();
+    UpdateCountersForConcurrentlySweptExtensions();
+    DCHECK_LE(heap_->backing_store_bytes(), SIZE_MAX);
+    sweeping_in_progress_ = false;
   }
-
-  UpdateCountersForConcurrentlySweptExtensions();
-  DCHECK_LE(heap_->backing_store_bytes(), SIZE_MAX);
-  sweeping_in_progress_ = false;
 }
 
 void ArrayBufferSweeper::MergeBackExtensionsWhenSwept() {
