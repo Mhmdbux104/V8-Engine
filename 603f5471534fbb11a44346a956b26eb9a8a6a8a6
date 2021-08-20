@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b005ad3_1989d965",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T11:16:56Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "603f5471534fbb11a44346a956b26eb9a8a6a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1598bebd_2d0eb56d",
+        "filename": "src/heap/basic-memory-chunk.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T11:16:56Z",
+      "side": 1,
+      "message": "Changing those to \"kName\" would touch many more files. Not sure it\u0027s worth it.",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "603f5471534fbb11a44346a956b26eb9a8a6a8a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
