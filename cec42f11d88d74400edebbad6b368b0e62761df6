@@ -20,6 +20,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0e2bb345_75df1443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-20T08:58:21Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "cec42f11d88d74400edebbad6b368b0e62761df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78530d5_15b18b34",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-20T08:58:21Z",
+      "side": 1,
+      "message": "Is it not possible to terminate just after copied became true?",
+      "range": {
+        "startLine": 181,
+        "startChar": 14,
+        "endLine": 181,
+        "endChar": 30
+      },
+      "revId": "cec42f11d88d74400edebbad6b368b0e62761df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e17ae946_4163202a",
         "filename": "test/cctest/test-thread-termination.cc",
         "patchSetId": 7
@@ -31,6 +71,30 @@
       "writtenOn": "2021-08-10T20:27:44Z",
       "side": 1,
       "message": "The fact that we need to add a zero here is \"proof that the CL works\": parsing a string of the previous length is now so fast that the whole operation completes before the first interrupt request check is performed :-)",
+      "range": {
+        "startLine": 244,
+        "startChar": 41,
+        "endLine": 244,
+        "endChar": 42
+      },
+      "revId": "cec42f11d88d74400edebbad6b368b0e62761df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4729358d_cbdbbd36",
+        "filename": "test/cctest/test-thread-termination.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-20T08:58:21Z",
+      "side": 1,
+      "message": "Good to hear, congratulations!",
+      "parentUuid": "e17ae946_4163202a",
       "range": {
         "startLine": 244,
         "startChar": 41,
