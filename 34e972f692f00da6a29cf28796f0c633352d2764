@@ -34,6 +34,23 @@
       "parentUuid": "4c24eab5_fc1ffc88",
       "revId": "34e972f692f00da6a29cf28796f0c633352d2764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67db3642_7fb8f08e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380654
+      },
+      "writtenOn": "2021-08-20T11:14:21Z",
+      "side": 1,
+      "message": "Did you run tests locally?",
+      "revId": "34e972f692f00da6a29cf28796f0c633352d2764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
