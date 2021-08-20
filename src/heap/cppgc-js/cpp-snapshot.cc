@@ -47,7 +47,7 @@ class EmbedderNode : public v8::EmbedderGraph::Node {
   void SetWrapperNode(v8::EmbedderGraph::Node* wrapper_node) {
     // An embedder node may only be merged with a single wrapper node, as
     // consumers of the graph may merge a node and its wrapper node.
-    DCHECK_NULL(wrapper_node_);
+    DCHECK_IMPLIES(wrapper_node_, wrapper_node_ == wrapper_node);
     wrapper_node_ = wrapper_node;
   }
   Node* WrapperNode() final { return wrapper_node_; }
@@ -842,7 +842,7 @@ void CppGraphBuilderImpl::Run() {
     cppgc::internal::PersistentRegionLock guard;
     cpp_heap_.GetStrongCrossThreadPersistentRegion().Trace(&object_visitor);
   }
-  CHECK(pending_back_states_.empty());
+  pending_back_states_.clear();
 }
 
 // static
