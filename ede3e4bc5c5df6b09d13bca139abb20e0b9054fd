@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa1262f_66a3f87b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T21:27:27Z",
+      "side": 1,
+      "message": "fyi: Fixed the (old) problem of std::atomic + asan annotations not working with some #define magic in the header. That saves us from providing UnsanitizedAtomic on the API. Landing now.",
+      "revId": "ede3e4bc5c5df6b09d13bca139abb20e0b9054fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
