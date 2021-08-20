@@ -33,6 +33,139 @@
       "message": "lgtm, assuming the split is mostly mechanical\n\notherwise, it would be great if you could ping with interesting changes :) ",
       "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b37daf64_aab3110a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "Other than the classes moving around, the api_internal stuff (and the lack of transitive includes I\u0027ve highlighted) I don\u0027t think there\u0027s anything else particularly interesting.\n\nI have attempted to use the fine-grained includes everywhere and certainly V8 compiles with those modifications. It\u0027s not perfect and while I\u0027ve tried, there will be some missing #includes but those issues already exist in v8 for other headers.",
+      "parentUuid": "da069d7d_8fdc873c",
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41dbbceb_c1fe7764",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "Including v8-cppgc.h will no longer bring in v8.h. This does not cause any issues in chrome, but could potentially affect other embedders.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 65
+      },
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcaaa2c_d2df8adf",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "Again, this no longer brings in v8.h.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 64
+      },
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b117766_15405608",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "This possibly affects embedders.\n\nIf an embedder includes v8-inspector and attempts to use dereference an Isolate for instance then it will fail to compile.\n\nOn the other hand having v8-inspector.h continue to export v8.h (and unfortunately v8-script.h for at least the time being) would remove much of the advantage of this change for chrome.\n\nI think we can document this in the release notes. (And I\u0027ll add something to the commit message).",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e10f22_2d815738",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "No v8.h.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afdb69b5_3847d018",
+        "filename": "include/v8-profiler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-08-20T14:01:15Z",
+      "side": 1,
+      "message": "No v8.h",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "3b5648c81a643e693ffd2b5b7dcecfcefc41d142",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
