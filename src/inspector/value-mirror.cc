@@ -1170,6 +1170,51 @@ std::unique_ptr<ValueMirror> createNativeSetter(v8::Local<v8::Context> context,
   return ValueMirror::create(context, function);
 }
 
+bool excludeAttributeFromEagerEvaluation(v8::Local<v8::Context> context,
+                                         v8::Local<v8::Object> object,
+                                         v8::Local<v8::Name> name) {
+  auto isolate = context->GetIsolate();
+  // Always report __proto__ as accessor property.
+  if (name->StrictEquals(toV8String(isolate, "__proto__"))) {
+    return true;
+  }
+  // TODO(crbug/1241298): Below is a work-around for the "closed" and "ready"
+  // accessors on the streams APIs, which return promises and where our eager
+  // evaluation would trigger weird uncaught promise rejection errors. We will
+  // need to find a better way to deal with these cases.
+  if (!name->StrictEquals(toV8String(isolate, "closed")) &&
+      !name->StrictEquals(toV8String(isolate, "ready"))) {
+    return false;
+  }
+  v8::TryCatch tryCatch(isolate);
+  v8::Local<v8::Value> constructor, prototype;
+  if (context->Global()
+          ->GetRealNamedProperty(
+              context, toV8String(isolate, "ReadableStreamDefaultReader"))
+          .ToLocal(&constructor) &&
+      constructor->IsObject() &&
+      constructor.As<v8::Object>()
+          ->GetRealNamedProperty(context, toV8String(isolate, "prototype"))
+          .ToLocal(&prototype) &&
+      prototype->StrictEquals(object)) {
+    return true;
+  }
+  if (tryCatch.HasCaught()) tryCatch.Reset();
+  if (context->Global()
+          ->GetRealNamedProperty(
+              context, toV8String(isolate, "WritableStreamDefaultWriter"))
+          .ToLocal(&constructor) &&
+      constructor->IsObject() &&
+      constructor.As<v8::Object>()
+          ->GetRealNamedProperty(context, toV8String(isolate, "prototype"))
+          .ToLocal(&prototype) &&
+      prototype->StrictEquals(object)) {
+    return true;
+  }
+  if (tryCatch.HasCaught()) tryCatch.Reset();
+  return false;
+}
+
 }  // anonymous namespace
 
 ValueMirror::~ValueMirror() = default;
@@ -1289,7 +1334,8 @@ bool ValueMirror::getProperties(v8::Local<v8::Context> context,
             setterMirror = ValueMirror::create(context, descriptor.set);
           }
           isAccessorProperty = getterMirror || setterMirror;
-          if (name != "__proto__" && !getterFunction.IsEmpty() &&
+          if (!excludeAttributeFromEagerEvaluation(context, object, v8Name) &&
+              !getterFunction.IsEmpty() &&
               getterFunction->ScriptId() == v8::UnboundScript::kNoScriptId) {
             v8::TryCatch tryCatch(isolate);
             v8::Local<v8::Value> value;
