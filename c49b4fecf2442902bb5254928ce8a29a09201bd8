@@ -16,6 +16,64 @@
       "message": "ptal\n\nI cannot figure the exact call sequence from the trace. I think what\u0027s happening is that a stray IncrementalMarkingJob::Task is still running which is allowed to restart marking (doesn\u0027t do an epoch check). We also invoke the scheduler during IncrementalMarkingStart to post such a job. Since these may run nested, I think the scheduler may also invoke the stray task at this point, yielding to a noop sweeping call.\n\nAll that said, we should not emit trace scopes when no work is being done anyways :) ",
       "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39503409_5f6073f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-20T10:44:44Z",
+      "side": 1,
+      "message": "How can we have stray tasks? Are they not cancelled when no longer needed?",
+      "parentUuid": "b7ba2a68_044f8cbb",
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0e8bf4_84454522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-20T10:44:44Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1831a5_cb7e431e",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-20T10:44:44Z",
+      "side": 1,
+      "message": "I think this method should have both the MC_COMPLETE_SWEEP_ARRAY_BUFFERS scope and the C_COMPLETE_SWEEPING scope. Otherwise I think we\u0027re diverging from current implementation.",
+      "range": {
+        "startLine": 71,
+        "startChar": 25,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "c49b4fecf2442902bb5254928ce8a29a09201bd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
