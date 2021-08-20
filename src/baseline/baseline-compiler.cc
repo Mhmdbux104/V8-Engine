@@ -245,7 +245,7 @@ namespace {
 const int kAverageBytecodeToInstructionRatio = 5;
 const int kMinimumEstimatedInstructionSize = 200;
 #else
-const int kAverageBytecodeToInstructionRatio = 7;
+const int kAverageBytecodeToInstructionRatio = 10;
 const int kMinimumEstimatedInstructionSize = 300;
 #endif
 std::unique_ptr<AssemblerBuffer> AllocateBuffer(
