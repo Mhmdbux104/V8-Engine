@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3531e7_142d4649",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T12:27:56Z",
+      "side": 1,
+      "message": "Snapshot is atomic on the main thread. There\u0027s no concurrent modificaton happening.",
+      "range": {
+        "startLine": 17,
+        "startChar": 24,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "4de0fc4cb57b2437d041ad1decb480d4a1f4e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "bcae1f46_820b57d0",
@@ -14,6 +37,29 @@
       "writtenOn": "2021-08-20T12:22:01Z",
       "side": 1,
       "message": "ptal. This is a speculative fix as I\u0027m unable to reproduce locally.",
+      "revId": "4de0fc4cb57b2437d041ad1decb480d4a1f4e1e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd76a6d6_61b4d559",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-20T12:27:56Z",
+      "side": 1,
+      "message": "Wouldn\u0027t that just mean that we found pending states for which we didn\u0027t find a proper edge?",
+      "range": {
+        "startLine": 845,
+        "startChar": 23,
+        "endLine": 845,
+        "endChar": 28
+      },
       "revId": "4de0fc4cb57b2437d041ad1decb480d4a1f4e1e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
