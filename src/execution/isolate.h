@@ -851,6 +851,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   enum PrintStackMode { kPrintStackConcise, kPrintStackVerbose };
   void PrintCurrentStackTrace(FILE* out);
+  void PrintCurrentStackTrace(std::string* out);
   void PrintStack(StringStream* accumulator,
                   PrintStackMode mode = kPrintStackVerbose);
   void PrintStack(FILE* out, PrintStackMode mode = kPrintStackVerbose);

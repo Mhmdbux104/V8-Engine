@@ -2268,8 +2268,9 @@ class V8_EXPORT Message {
   bool IsSharedCrossOrigin() const;
   bool IsOpaque() const;
 
-  // TODO(1245381): Print to a string instead of on a FILE.
+  // TODO(RaisinTen): Deprecate this in favour of the one below.
   static void PrintCurrentStackTrace(Isolate* isolate, FILE* out);
+  static void PrintCurrentStackTrace(Isolate* isolate, std::string* out);
 
   static const int kNoLineNumberInfo = 0;
   static const int kNoColumnInfo = 0;

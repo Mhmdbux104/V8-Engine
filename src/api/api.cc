@@ -3047,6 +3047,12 @@ void Message::PrintCurrentStackTrace(Isolate* isolate, FILE* out) {
   i_isolate->PrintCurrentStackTrace(out);
 }
 
+void Message::PrintCurrentStackTrace(Isolate* isolate, std::string* out) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i_isolate->PrintCurrentStackTrace(out);
+}
+
 // --- S t a c k T r a c e ---
 
 Local<StackFrame> StackTrace::GetFrame(Isolate* v8_isolate,
