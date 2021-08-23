@@ -94,6 +94,30 @@
       },
       "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3543ab_4150b0c3",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-23T23:59:38Z",
+      "side": 1,
+      "message": "cool, thanks!",
+      "parentUuid": "e1ba4e17_f4c5d382",
+      "range": {
+        "startLine": 2530,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 37
+      },
+      "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
