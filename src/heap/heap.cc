@@ -5826,6 +5826,10 @@ void Heap::DetachCppHeap() {
   cpp_heap_ = nullptr;
 }
 
+void Heap::CppHeapUseV8OOMHandler() {
+  CppHeap::From(cpp_heap_)->UseV8OOMHandler();
+}
+
 EmbedderHeapTracer::TraceFlags Heap::flags_for_embedder_tracer() const {
   if (is_current_gc_forced()) {
     return EmbedderHeapTracer::TraceFlags::kForced;
