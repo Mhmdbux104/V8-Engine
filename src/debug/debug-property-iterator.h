@@ -50,7 +50,7 @@ class DebugPropertyIterator final : public debug::PropertyIterator {
 
   Isolate* isolate_;
   PrototypeIterator prototype_iterator_;
-  enum Stage { kExoticIndices = 0, kEnumerableStrings = 1, kAllProperties = 2 };
+  enum Stage { kExoticIndices = 0, kAllProperties = 1 };
   Stage stage_ = kExoticIndices;
 
   size_t current_key_index_ = 0;

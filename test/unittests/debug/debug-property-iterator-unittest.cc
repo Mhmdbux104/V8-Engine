@@ -45,12 +45,6 @@ TEST_F(DebugPropertyIteratorTest, WalksPrototypeChain) {
   ASSERT_TRUE(iterator->Advance().FromMaybe(false));
 
   ASSERT_FALSE(iterator->Done());
-  EXPECT_TRUE(iterator->is_own());
-  iterator->name().As<v8::String>()->WriteUtf8(isolate(), name_buffer);
-  EXPECT_EQ("own_property", std::string(name_buffer));
-  ASSERT_TRUE(iterator->Advance().FromMaybe(false));
-
-  ASSERT_FALSE(iterator->Done());
   EXPECT_FALSE(iterator->is_own());
   iterator->name().As<v8::String>()->WriteUtf8(isolate(), name_buffer);
   EXPECT_EQ("prototype_property", std::string(name_buffer));

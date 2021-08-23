@@ -54,17 +54,17 @@ Running test: testArrayPropertiesPreview
             value : 
         }
         [3] : {
-            name : nonEntryFunction
-            type : function
-            value : 
-        }
-        [4] : {
             name : 5
             type : accessor
         }
-        [5] : {
+        [4] : {
             name : 7
             type : accessor
+        }
+        [5] : {
+            name : nonEntryFunction
+            type : function
+            value : 
         }
     ]
     subtype : array

@@ -55,9 +55,6 @@ bool DebugPropertyIterator::AdvanceInternal() {
   while (should_move_to_next_stage()) {
     switch (stage_) {
       case Stage::kExoticIndices:
-        stage_ = Stage::kEnumerableStrings;
-        break;
-      case Stage::kEnumerableStrings:
         stage_ = Stage::kAllProperties;
         break;
       case Stage::kAllProperties:
@@ -159,11 +156,9 @@ bool DebugPropertyIterator::FillKeysForCurrentPrototypeAndStage() {
     return true;
   }
   bool skip_indices = has_exotic_indices;
-  PropertyFilter filter =
-      stage_ == kEnumerableStrings ? ENUMERABLE_STRINGS : ALL_PROPERTIES;
-  if (!KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly, filter,
-                               GetKeysConversion::kConvertToString, false,
-                               skip_indices)
+  if (!KeyAccumulator::GetKeys(
+           receiver, KeyCollectionMode::kOwnOnly, ALL_PROPERTIES,
+           GetKeysConversion::kConvertToString, false, skip_indices)
            .ToHandle(&keys_)) {
     keys_ = Handle<FixedArray>::null();
     return false;
