@@ -33,6 +33,24 @@
       "message": "Do you plan to update the function name also in all other places where wasm-module-builder.js is used? A copy of wasm-module-builder.js exists in the spec repositories and also in blink web tests. We should make sure that updating the versions there does not become too difficult. I could imagine that changing this function name may cause problems.",
       "revId": "66948aa76d7e4ff4b92e50d140f2c65732d8de9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "568b858d_6fd2e4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T09:27:25Z",
+      "side": 1,
+      "message": "By now these versions of wasm-module-builder are severely out-of-date anyway. We need to update them at some point, along with the respective tests.",
+      "parentUuid": "850d7b00_8913bdb1",
+      "revId": "66948aa76d7e4ff4b92e50d140f2c65732d8de9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
