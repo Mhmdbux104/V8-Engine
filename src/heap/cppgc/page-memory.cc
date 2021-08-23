@@ -6,17 +6,21 @@
 
 #include "src/base/macros.h"
 #include "src/base/sanitizer/asan.h"
+#include "src/heap/cppgc/platform.h"
 
 namespace cppgc {
 namespace internal {
 
 namespace {
 
-void Unprotect(PageAllocator* allocator, const PageMemory& page_memory) {
+void Unprotect(OOMAwarePageAllocator* allocator,
+               const PageMemory& page_memory) {
   if (SupportsCommittingGuardPages(allocator)) {
-    CHECK(allocator->SetPermissions(page_memory.writeable_region().base(),
-                                    page_memory.writeable_region().size(),
-                                    PageAllocator::Permission::kReadWrite));
+    if (!allocator->SetPermissions(page_memory.writeable_region().base(),
+                                   page_memory.writeable_region().size(),
+                                   PageAllocator::Permission::kReadWrite)) {
+      allocator->FatalOutOfMemory();
+    }
   } else {
     // No protection in case the allocator cannot commit at the required
     // granularity. Only protect if the allocator supports committing at that
@@ -25,50 +29,59 @@ void Unprotect(PageAllocator* allocator, const PageMemory& page_memory) {
     // The allocator needs to support committing the overall range.
     CHECK_EQ(0u,
              page_memory.overall_region().size() % allocator->CommitPageSize());
-    CHECK(allocator->SetPermissions(page_memory.overall_region().base(),
-                                    page_memory.overall_region().size(),
-                                    PageAllocator::Permission::kReadWrite));
+    if (!allocator->SetPermissions(page_memory.overall_region().base(),
+                                   page_memory.overall_region().size(),
+                                   PageAllocator::Permission::kReadWrite)) {
+      allocator->FatalOutOfMemory();
+    }
   }
 }
 
-void Protect(PageAllocator* allocator, const PageMemory& page_memory) {
+void Protect(OOMAwarePageAllocator* allocator, const PageMemory& page_memory) {
   if (SupportsCommittingGuardPages(allocator)) {
     // Swap the same region, providing the OS with a chance for fast lookup and
     // change.
-    CHECK(allocator->SetPermissions(page_memory.writeable_region().base(),
-                                    page_memory.writeable_region().size(),
-                                    PageAllocator::Permission::kNoAccess));
+    if (!allocator->SetPermissions(page_memory.writeable_region().base(),
+                                   page_memory.writeable_region().size(),
+                                   PageAllocator::Permission::kNoAccess)) {
+      allocator->FatalOutOfMemory();
+    }
   } else {
     // See Unprotect().
     CHECK_EQ(0u,
              page_memory.overall_region().size() % allocator->CommitPageSize());
-    CHECK(allocator->SetPermissions(page_memory.overall_region().base(),
-                                    page_memory.overall_region().size(),
-                                    PageAllocator::Permission::kNoAccess));
+    if (!allocator->SetPermissions(page_memory.overall_region().base(),
+                                   page_memory.overall_region().size(),
+                                   PageAllocator::Permission::kNoAccess)) {
+      allocator->FatalOutOfMemory();
+    }
   }
 }
 
-MemoryRegion ReserveMemoryRegion(PageAllocator* allocator,
+MemoryRegion ReserveMemoryRegion(OOMAwarePageAllocator* allocator,
                                  size_t allocation_size) {
   void* region_memory =
       allocator->AllocatePages(nullptr, allocation_size, kPageSize,
                                PageAllocator::Permission::kNoAccess);
+  if (!region_memory) {
+    allocator->FatalOutOfMemory();
+  }
   const MemoryRegion reserved_region(static_cast<Address>(region_memory),
                                      allocation_size);
   DCHECK_EQ(reserved_region.base() + allocation_size, reserved_region.end());
   return reserved_region;
 }
 
-void FreeMemoryRegion(PageAllocator* allocator,
+void FreeMemoryRegion(OOMAwarePageAllocator* allocator,
                       const MemoryRegion& reserved_region) {
   // Make sure pages returned to OS are unpoisoned.
   ASAN_UNPOISON_MEMORY_REGION(reserved_region.base(), reserved_region.size());
-  allocator->FreePages(reserved_region.base(), reserved_region.size());
+  CHECK(allocator->FreePages(reserved_region.base(), reserved_region.size()));
 }
 
 }  // namespace
 
-PageMemoryRegion::PageMemoryRegion(PageAllocator* allocator,
+PageMemoryRegion::PageMemoryRegion(OOMAwarePageAllocator* allocator,
                                    MemoryRegion reserved_region, bool is_large)
     : allocator_(allocator),
       reserved_region_(reserved_region),
@@ -81,7 +94,7 @@ PageMemoryRegion::~PageMemoryRegion() {
 // static
 constexpr size_t NormalPageMemoryRegion::kNumPageRegions;
 
-NormalPageMemoryRegion::NormalPageMemoryRegion(PageAllocator* allocator)
+NormalPageMemoryRegion::NormalPageMemoryRegion(OOMAwarePageAllocator* allocator)
     : PageMemoryRegion(allocator,
                        ReserveMemoryRegion(
                            allocator, RoundUp(kPageSize * kNumPageRegions,
@@ -114,7 +127,7 @@ void NormalPageMemoryRegion::UnprotectForTesting() {
   }
 }
 
-LargePageMemoryRegion::LargePageMemoryRegion(PageAllocator* allocator,
+LargePageMemoryRegion::LargePageMemoryRegion(OOMAwarePageAllocator* allocator,
                                              size_t length)
     : PageMemoryRegion(allocator,
                        ReserveMemoryRegion(
@@ -165,7 +178,8 @@ std::pair<NormalPageMemoryRegion*, Address> NormalPageMemoryPool::Take(
   return pair;
 }
 
-PageBackend::PageBackend(PageAllocator* allocator) : allocator_(allocator) {}
+PageBackend::PageBackend(OOMAwarePageAllocator* allocator)
+    : allocator_(allocator) {}
 
 PageBackend::~PageBackend() = default;
 
