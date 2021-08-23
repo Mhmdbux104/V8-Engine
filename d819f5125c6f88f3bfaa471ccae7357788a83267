@@ -46,6 +46,30 @@
       },
       "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6faae57_9a6962a3",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-23T21:35:33Z",
+      "side": 1,
+      "message": "It checks that your CPU actually supports the feature set before emitting instructions. I think we don\u0027t see failures because we don\u0027t have a test configuration for x64 without AVX. I think we should still return early if AVX is not supported. (A quick way to see this test fail is to run this locally and pass --no-enable-avx)",
+      "parentUuid": "80a4ef35_20a3cf4a",
+      "range": {
+        "startLine": 2530,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 37
+      },
+      "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
