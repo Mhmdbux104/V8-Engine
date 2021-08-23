@@ -16,6 +16,138 @@
       "message": "PTAL.",
       "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99cd9ae_a91ccecc",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4431,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "Maybe it\u0027s better not to add this line, there is not much value, and there is a small chance that it will cause a merge conflict.",
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5991dfd_6f9fadd5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "I think the case (random \u003d\u003d num_types + 1) does not get handled here. If this is intentional, could you add a comment which explains why?",
+      "range": {
+        "startLine": 1687,
+        "startChar": 6,
+        "endLine": 1687,
+        "endChar": 7
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d66653_35ff64d6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "This should always be true, as random is an uint8_t.",
+      "range": {
+        "startLine": 1693,
+        "startChar": 10,
+        "endLine": 1693,
+        "endChar": 20
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04b6dc41_3f94191f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "This should always be true, as random is an uint8_t. Maybe there is no need for \"random\" here?",
+      "range": {
+        "startLine": 1693,
+        "startChar": 10,
+        "endLine": 1693,
+        "endChar": 20
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622a4aa7_fb7dccd6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1703,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "This should also always be true.",
+      "range": {
+        "startLine": 1703,
+        "startChar": 10,
+        "endLine": 1703,
+        "endChar": 20
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fae9702_1731c3c3",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T07:44:22Z",
+      "side": 1,
+      "message": "Is there a reason why you emit the \"undefined\" here, when \"undefined\" is anyways the default value of the \"init_expr\" parameter? I\u0027m mostly asking out of curiosity, as it does not matter much.",
+      "range": {
+        "startLine": 452,
+        "startChar": 13,
+        "endLine": 452,
+        "endChar": 22
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
