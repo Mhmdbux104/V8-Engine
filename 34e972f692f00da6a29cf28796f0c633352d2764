@@ -51,6 +51,24 @@
       "message": "Did you run tests locally?",
       "revId": "34e972f692f00da6a29cf28796f0c633352d2764",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b615c77_39c90be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2021-08-23T08:18:39Z",
+      "side": 1,
+      "message": "Hello, yes, the tests are passing locally",
+      "parentUuid": "67db3642_7fb8f08e",
+      "revId": "34e972f692f00da6a29cf28796f0c633352d2764",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
