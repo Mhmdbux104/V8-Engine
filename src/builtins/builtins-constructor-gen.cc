@@ -591,7 +591,6 @@ TNode<HeapObject> ConstructorBuiltinsAssembler::CreateShallowObjectLiteral(
                          IsFixedCOWArrayMap(LoadMap(boilerplate_elements))));
     ExtractFixedArrayFlags flags;
     flags |= ExtractFixedArrayFlag::kAllFixedArrays;
-    flags |= ExtractFixedArrayFlag::kNewSpaceAllocationOnly;
     flags |= ExtractFixedArrayFlag::kDontCopyCOW;
     var_elements = CloneFixedArray(boilerplate_elements, flags);
     Goto(&done);
