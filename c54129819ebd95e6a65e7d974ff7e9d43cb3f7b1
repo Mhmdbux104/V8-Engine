@@ -16,6 +16,75 @@
       "message": "Thanks for comments, I tried to implement that using iteration through all functions, please let me know if it can be optimized.",
       "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4ae88e_9f1f74ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T09:35:22Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a couple of nits.",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca13727e_45224489",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T09:35:22Z",
+      "side": 1,
+      "message": "Since kMaxFunctions is currently 4, this will be totally fine. If we decide to increase this constant by a lot in the future, we might need to improve this.",
+      "parentUuid": "f8090dbc_1bb94b33",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f659a86_40204a3b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T09:35:22Z",
+      "side": 1,
+      "message": "nit: This is always the case at this point. You should do\n  } else {\n    DCHECK(...);",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60c6889a_7fc69875",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T09:35:22Z",
+      "side": 1,
+      "message": "nit: This will always return the first function that matches the signature. I think right now this is ok, but please add \n  TODO(11954): Choose a random function from among those matching the signature (consider function subtyping?).",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
