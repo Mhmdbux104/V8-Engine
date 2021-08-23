@@ -16,7 +16,7 @@
 // and resetting these counters.
 
 // Make sure to sync the following with src/compiler/globals.h.
-#if defined(V8_TARGET_ARCH_X64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64)
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
@@ -38,6 +38,28 @@ namespace {
 
 class FastCApiObject {
  public:
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  static MixedType AddAllFastCallbackWrapper(
+      MixedType receiver, MixedType should_fallback, MixedType arg_i32,
+      MixedType arg_u32, MixedType arg_i64, MixedType arg_u64,
+      MixedType arg_f32, MixedType arg_f64, MixedType options) {
+    MixedType ret;
+    printf("I32: %d\n", arg_i32.int32_value);
+    printf("U32: %u\n", arg_u32.uint32_value);
+    printf("I64: %ld\n", arg_i64.int64_value);
+    printf("U64: %lu\n", arg_u64.uint64_value);
+    printf("F32: %f\n", arg_f32.float_value);
+    printf("F64: %lf\n", arg_f64.double_value);
+    printf("Fallback before: %d\n", options.options_value->fallback);
+    ret.double_value = AddAllFastCallback(
+        receiver.object_value, should_fallback.bool_value, arg_i32.int32_value,
+        arg_u32.uint32_value, arg_i64.int64_value, arg_u64.uint64_value,
+        arg_f32.float_value, arg_f64.double_value, *(options.options_value));
+    printf("Fallback after: %d\n", options.options_value->fallback);
+    return ret;
+  }
+
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   static double AddAllFastCallback(Local<Object> receiver, bool should_fallback,
                                    int32_t arg_i32, uint32_t arg_u32,
                                    int64_t arg_i64, uint64_t arg_u64,
@@ -50,6 +72,8 @@ class FastCApiObject {
     if (should_fallback) {
       options.fallback = 1;
       return 0;
+    } else {
+      options.fallback = 0;
     }
 
     return static_cast<double>(arg_i32) + static_cast<double>(arg_u32) +
@@ -521,6 +545,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
   {
     CFunction add_all_c_func =
         CFunction::Make(FastCApiObject::AddAllFastCallback);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(&add_all_c_func, FastCApiObject::AddAllFastCallbackWrapper);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all",
         FunctionTemplate::New(isolate, FastCApiObject::AddAllSlowCallback,

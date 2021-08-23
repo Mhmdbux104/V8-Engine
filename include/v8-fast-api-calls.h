@@ -247,6 +247,7 @@ class CTypeInfo {
     kV8Value,
     kApiObject,  // This will be deprecated once all users have
                  // migrated from v8::ApiObject to v8::Local<v8::Value>.
+    kMixedType,
   };
 
   // kCallbackOptionsType is not part of the Type enum
@@ -383,6 +384,25 @@ class V8_EXPORT CFunctionInfo {
   const CTypeInfo* arg_info_;
 };
 
+struct FastApiCallbackOptions;
+
+// Provided for testing.
+struct MixedType {
+  MixedType() : int64_value(0) {}
+
+  union {
+    bool bool_value;
+    int32_t int32_value;
+    uint32_t uint32_value;
+    int64_t int64_value;
+    uint64_t uint64_value;
+    float float_value;
+    double double_value;
+    Local<Object> object_value;
+    FastApiCallbackOptions* options_value;
+  };
+};
+
 class V8_EXPORT CFunction {
  public:
   constexpr CFunction() : address_(nullptr), type_info_(nullptr) {}
@@ -439,6 +459,13 @@ class V8_EXPORT CFunction {
     return ArgUnwrap<F*>::Make(func);
   }
 
+  // Provided for testing purposes.
+  // const MixedType&... WrapperArgs
+  template <typename W>
+  static void Wrap(CFunction* func, W* wrapper) {
+    func->address_ = reinterpret_cast<void*>(wrapper);
+  }
+
   template <typename F>
   V8_DEPRECATED("Use CFunctionBuilder instead.")
   static CFunction MakeWithFallbackSupport(F* func) {
@@ -474,7 +501,7 @@ struct V8_DEPRECATE_SOON("Use v8::Local<v8::Value> instead.") ApiObject {
  *    void FastMethodWithOptions(int param, FastApiCallbackOptions& options);
  * \endcode
  */
-struct FastApiCallbackOptions {
+struct alignas(uintptr_t) FastApiCallbackOptions {
   /**
    * Creates a new instance of FastApiCallbackOptions for testing purpose.  The
    * returned instance may be filled with mock data.
@@ -540,7 +567,8 @@ class CFunctionInfoImpl : public CFunctionInfo {
                       kReturnType == CTypeInfo::Type::kInt32 ||
                       kReturnType == CTypeInfo::Type::kUint32 ||
                       kReturnType == CTypeInfo::Type::kFloat32 ||
-                      kReturnType == CTypeInfo::Type::kFloat64,
+                      kReturnType == CTypeInfo::Type::kFloat64 ||
+                      kReturnType == CTypeInfo::Type::kMixedType,
                   "64-bit int and api object values are not currently "
                   "supported return types.");
   }
@@ -591,7 +619,8 @@ struct CTypeInfoTraits {};
   V(void, kVoid)                     \
   V(v8::Local<v8::Value>, kV8Value)  \
   V(v8::Local<v8::Object>, kV8Value) \
-  V(ApiObject, kApiObject)
+  V(ApiObject, kApiObject)           \
+  V(MixedType, kMixedType)
 
 // ApiObject was a temporary solution to wrap the pointer to the v8::Value.
 // Please use v8::Local<v8::Value> in new code for the arguments and
