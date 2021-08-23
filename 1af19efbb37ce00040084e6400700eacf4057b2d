@@ -16,6 +16,23 @@
       "message": "Dan, PTAL as revenge for giving me the TODO.\nCamillo, PTAL as d8 owner.",
       "revId": "1af19efbb37ce00040084e6400700eacf4057b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "997fb95b_8a45c673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-23T14:31:25Z",
+      "side": 1,
+      "message": "Waiting for the reland before submitting",
+      "revId": "1af19efbb37ce00040084e6400700eacf4057b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
