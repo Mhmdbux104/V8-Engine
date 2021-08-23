@@ -33,6 +33,24 @@
       "message": "Looks like there\u0027s a known FAIL test that shouldn\u0027t have been removed.",
       "revId": "76ee82d23569f5f5ed0bbae189754ce588e7b7aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da563bb2_f4d1774f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2021-08-23T02:27:45Z",
+      "side": 1,
+      "message": "Sorry about that. I have no idea why local `gm.py x64.debug.check` didn\u0027t report that failure. I can confirm that running single tests with `tools/run_test.py` did report the failure.\n\nAnyway, updated with %TypedArray%.prototype.map fixes. PTAL :)",
+      "parentUuid": "d9c4bb35_8545c411",
+      "revId": "76ee82d23569f5f5ed0bbae189754ce588e7b7aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
