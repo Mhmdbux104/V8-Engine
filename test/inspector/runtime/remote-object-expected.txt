@@ -522,14 +522,14 @@ Running test: testRegExp
             overflow : false
             properties : [
                 [0] : {
-                    name : prop
-                    type : number
-                    value : 32
-                }
-                [1] : {
                     name : lastIndex
                     type : number
                     value : 0
+                }
+                [1] : {
+                    name : prop
+                    type : number
+                    value : 32
                 }
             ]
             subtype : regexp
@@ -1207,32 +1207,29 @@ Running test: testWeakMap
                         overflow : true
                         properties : [
                             [0] : {
-                                name : setTimeout
+                                name : Object
                                 type : function
                                 value : 
                             }
                             [1] : {
-                                name : inspector
-                                type : object
-                                value : Object
+                                name : Function
+                                type : function
+                                value : 
                             }
                             [2] : {
-                                name : a
-                                subtype : map
-                                type : object
-                                value : Map(1)
+                                name : Array
+                                type : function
+                                value : 
                             }
                             [3] : {
-                                name : re
-                                subtype : regexp
-                                type : object
-                                value : /w+/g
+                                name : Number
+                                type : function
+                                value : 
                             }
                             [4] : {
-                                name : m
-                                subtype : map
-                                type : object
-                                value : Map(1)
+                                name : parseFloat
+                                type : function
+                                value : 
                             }
                         ]
                         type : object
@@ -1291,32 +1288,29 @@ Running test: testWeakSet
                         overflow : true
                         properties : [
                             [0] : {
-                                name : setTimeout
+                                name : Object
                                 type : function
                                 value : 
                             }
                             [1] : {
-                                name : inspector
-                                type : object
-                                value : Object
+                                name : Function
+                                type : function
+                                value : 
                             }
                             [2] : {
-                                name : a
-                                subtype : map
-                                type : object
-                                value : Map(1)
+                                name : Array
+                                type : function
+                                value : 
                             }
                             [3] : {
-                                name : re
-                                subtype : regexp
-                                type : object
-                                value : /w+/g
+                                name : Number
+                                type : function
+                                value : 
                             }
                             [4] : {
-                                name : m
-                                subtype : map
-                                type : object
-                                value : Map(1)
+                                name : parseFloat
+                                type : function
+                                value : 
                             }
                         ]
                         type : object
@@ -1464,19 +1458,19 @@ Running test: testError
             overflow : false
             properties : [
                 [0] : {
-                    name : a
-                    type : number
-                    value : 123
-                }
-                [1] : {
                     name : stack
                     type : string
                     value : Error: preview and a     at <anonymous>:1:5
                 }
-                [2] : {
+                [1] : {
                     name : message
                     type : string
                     value : preview and a
+                }
+                [2] : {
+                    name : a
+                    type : number
+                    value : 123
                 }
             ]
             subtype : error
