@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b438585_0310e38b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T06:52:05Z",
+      "side": 1,
+      "message": "ptal, leszek for everything non-regexp, patrick for regexp.",
+      "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "739145c0_cbc2916a",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T06:52:05Z",
+      "side": 1,
+      "message": "If you\u0027re fine with the general approach I could rename this and related spots to Arg0.",
+      "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
