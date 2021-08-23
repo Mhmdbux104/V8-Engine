@@ -16,6 +16,23 @@
       "message": "Reland with various fixes that can be seen with:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3113629/1..4\n\nI think I\u0027ve got all the trybots that failed the last time around. I\u0027ve added extra ones for cast and fuchsia.",
       "revId": "48b31ce50799477627be41878578c43219945e7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410f48cc_c431dcea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-23T14:54:15Z",
+      "side": 1,
+      "message": "fixes lgtm",
+      "revId": "48b31ce50799477627be41878578c43219945e7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
