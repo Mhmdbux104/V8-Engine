@@ -122,6 +122,8 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   MetricRecorderAdapter* GetMetricRecorder() const;
 
+  void UseV8OOMHandler();
+
  private:
   void FinalizeIncrementalGarbageCollectionIfNeeded(
       cppgc::Heap::StackState) final {
