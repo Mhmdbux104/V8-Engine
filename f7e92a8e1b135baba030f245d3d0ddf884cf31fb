@@ -68,6 +68,23 @@
       "message": "Hi Deepti, ptal, thanks!",
       "revId": "f7e92a8e1b135baba030f245d3d0ddf884cf31fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a460506b_ea2f6f1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-08-23T15:07:33Z",
+      "side": 1,
+      "message": "Small nit: since x is used for both arguments now, we can just have one argument in the function and use the same local twice.",
+      "revId": "f7e92a8e1b135baba030f245d3d0ddf884cf31fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
