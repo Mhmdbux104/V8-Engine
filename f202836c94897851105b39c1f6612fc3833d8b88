@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef4fa89d_978af5e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-23T08:53:51Z",
+      "side": 1,
+      "message": "Yes, the renderer process should have enough privileges. I saw similar codes at https://source.chromium.org/chromium/chromium/src/+/master:v8/src/base/platform/platform-linux.cc;l\u003d51",
+      "parentUuid": "d8695619_434f8f83",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6011e54_4d25192a",
         "filename": "BUILD.gn",
         "patchSetId": 9
