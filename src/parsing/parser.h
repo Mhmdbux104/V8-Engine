@@ -392,6 +392,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // from a non-simple parameter list.
   void InsertShadowingVarBindingInitializers(Block* block);
 
+  bool ValidateRegExpLiteral(const AstRawString* pattern, RegExpFlags flags,
+                             const char** error_message);
+
   // Implement sloppy block-scoped functions, ES2015 Annex B 3.3
   void InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope);
 
@@ -717,6 +720,14 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                        MessageTemplate message, const AstRawString* arg) {
     pending_error_handler()->ReportMessageAt(
         source_location.beg_pos, source_location.end_pos, message, arg);
+    scanner_.set_parser_error();
+  }
+
+  void ReportMessageAt(Scanner::Location source_location,
+                       MessageTemplate message, const AstRawString* arg0,
+                       const char* arg1) {
+    pending_error_handler()->ReportMessageAt(
+        source_location.beg_pos, source_location.end_pos, message, arg0, arg1);
     scanner_.set_parser_error();
   }
 
