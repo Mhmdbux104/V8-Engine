@@ -70,6 +70,30 @@
       },
       "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1ba4e17_f4c5d382",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1422137
+      },
+      "writtenOn": "2021-08-23T23:53:48Z",
+      "side": 1,
+      "message": "Ok, I added the early return and then clicked \"CQ Dry Run\" but I don\u0027t think that will work for me 😊",
+      "parentUuid": "f6faae57_9a6962a3",
+      "range": {
+        "startLine": 2530,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 37
+      },
+      "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
