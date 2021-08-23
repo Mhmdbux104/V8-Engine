@@ -17,6 +17,7 @@
 #include "src/heap/cppgc/marking-verifier.h"
 #include "src/heap/cppgc/object-view.h"
 #include "src/heap/cppgc/page-memory.h"
+#include "src/heap/cppgc/platform.h"
 #include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/stats-collector.h"
 
@@ -50,6 +51,14 @@ class ObjectSizeCounter : private HeapVisitor<ObjectSizeCounter> {
 
 }  // namespace
 
+PageAllocator* HeapBase::GetGlobalAllocatorForConstructor() {
+#if defined(LEAK_SANITIZER)
+  return lsan_page_allocator_.get();
+#else   // !LEAK_SANITIZER
+  return platform_->GetPageAllocator();
+#endif  // !LEAK_SANITIZER
+}
+
 HeapBase::HeapBase(
     std::shared_ptr<cppgc::Platform> platform,
     const std::vector<std::unique_ptr<CustomSpaceBase>>& custom_spaces,
@@ -61,11 +70,15 @@ HeapBase::HeapBase(
           platform_->GetPageAllocator())),
 #endif  // LEAK_SANITIZER
 #if defined(CPPGC_CAGED_HEAP)
-      caged_heap_(this, page_allocator()),
-      page_backend_(std::make_unique<PageBackend>(&caged_heap_.allocator())),
+      caged_heap_(this, GetGlobalAllocatorForConstructor()),
+      oom_aware_page_allocator_(std::make_unique<OOMAwarePageAllocator>(
+          caged_heap_.allocator(), *this)),
 #else   // !CPPGC_CAGED_HEAP
-      page_backend_(std::make_unique<PageBackend>(page_allocator())),
+      oom_aware_page_allocator_(std::make_unique<OOMAwarePageAllocator>(
+          *GetGlobalAllocatorForConstructor())),
 #endif  // !CPPGC_CAGED_HEAP
+      page_backend_(
+          std::make_unique<PageBackend>(*oom_aware_page_allocator_.get())),
       stats_collector_(std::make_unique<StatsCollector>(platform_.get())),
       stack_(std::make_unique<heap::base::Stack>(
           v8::base::Stack::GetStackStart())),
@@ -81,12 +94,8 @@ HeapBase::HeapBase(
 
 HeapBase::~HeapBase() = default;
 
-PageAllocator* HeapBase::page_allocator() const {
-#if defined(LEAK_SANITIZER)
-  return lsan_page_allocator_.get();
-#else   // !LEAK_SANITIZER
-  return platform_->GetPageAllocator();
-#endif  // !LEAK_SANITIZER
+OOMAwarePageAllocator* HeapBase::page_allocator() const {
+  return oom_aware_page_allocator_.get();
 }
 
 size_t HeapBase::ObjectPayloadSize() const {
