@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4471b7_3f8edbfb",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-23T12:54:48Z",
+      "side": 1,
+      "message": "In a future CL, please replace these 3 lines with \n  GenerateOptRef(HeapType::kAny, data)\n\nand remove GetRefType().",
+      "revId": "1e724b59721cc9b18fc529a17421c5f33f842426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
