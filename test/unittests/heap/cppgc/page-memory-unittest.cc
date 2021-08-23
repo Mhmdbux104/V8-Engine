@@ -5,6 +5,7 @@
 #include "src/heap/cppgc/page-memory.h"
 
 #include "src/base/page-allocator.h"
+#include "src/heap/cppgc/platform.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace cppgc {
@@ -76,7 +77,8 @@ TEST(PageMemoryDeathTest, ConstructNonContainedRegions) {
 #endif  // DEBUG
 
 TEST(PageMemoryRegionTest, NormalPageMemoryRegion) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   pmr->UnprotectForTesting();
   MemoryRegion prev_overall;
@@ -102,7 +104,8 @@ TEST(PageMemoryRegionTest, NormalPageMemoryRegion) {
 }
 
 TEST(PageMemoryRegionTest, LargePageMemoryRegion) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<LargePageMemoryRegion>(&allocator, 1024);
   pmr->UnprotectForTesting();
   const PageMemory pm = pmr->GetPageMemory();
@@ -140,7 +143,8 @@ TEST(PageMemoryRegionDeathTest, ReservationIsFreed) {
   // may expand to statements that re-purpose the previously freed memory
   // and thus not crash.
   EXPECT_DEATH_IF_SUPPORTED(
-      v8::base::PageAllocator allocator; Address base; {
+      v8::base::PageAllocator raw_allocator;
+      OOMAwarePageAllocator allocator(raw_allocator); Address base; {
         auto pmr = std::make_unique<LargePageMemoryRegion>(&allocator, 1024);
         base = pmr->reserved_region().base();
       } access(base[0]);
@@ -148,7 +152,8 @@ TEST(PageMemoryRegionDeathTest, ReservationIsFreed) {
 }
 
 TEST(PageMemoryRegionDeathTest, FrontGuardPageAccessCrashes) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   if (SupportsCommittingGuardPages(&allocator)) {
     EXPECT_DEATH_IF_SUPPORTED(
@@ -157,7 +162,8 @@ TEST(PageMemoryRegionDeathTest, FrontGuardPageAccessCrashes) {
 }
 
 TEST(PageMemoryRegionDeathTest, BackGuardPageAccessCrashes) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   if (SupportsCommittingGuardPages(&allocator)) {
     EXPECT_DEATH_IF_SUPPORTED(
@@ -166,7 +172,8 @@ TEST(PageMemoryRegionDeathTest, BackGuardPageAccessCrashes) {
 }
 
 TEST(PageMemoryRegionTreeTest, AddNormalLookupRemove) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   PageMemoryRegionTree tree;
   tree.Add(pmr.get());
@@ -180,7 +187,8 @@ TEST(PageMemoryRegionTreeTest, AddNormalLookupRemove) {
 }
 
 TEST(PageMemoryRegionTreeTest, AddLargeLookupRemove) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   constexpr size_t kLargeSize = 5012;
   auto pmr = std::make_unique<LargePageMemoryRegion>(&allocator, kLargeSize);
   PageMemoryRegionTree tree;
@@ -195,7 +203,8 @@ TEST(PageMemoryRegionTreeTest, AddLargeLookupRemove) {
 }
 
 TEST(PageMemoryRegionTreeTest, AddLookupRemoveMultiple) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr1 = std::make_unique<NormalPageMemoryRegion>(&allocator);
   constexpr size_t kLargeSize = 3127;
   auto pmr2 = std::make_unique<LargePageMemoryRegion>(&allocator, kLargeSize);
@@ -215,14 +224,14 @@ TEST(PageMemoryRegionTreeTest, AddLookupRemoveMultiple) {
 }
 
 TEST(NormalPageMemoryPool, ConstructorEmpty) {
-  v8::base::PageAllocator allocator;
   NormalPageMemoryPool pool;
   constexpr size_t kBucket = 0;
   EXPECT_EQ(NormalPageMemoryPool::Result(nullptr, nullptr), pool.Take(kBucket));
 }
 
 TEST(NormalPageMemoryPool, AddTakeSameBucket) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   const PageMemory pm = pmr->GetPageMemory(0);
   NormalPageMemoryPool pool;
@@ -234,7 +243,8 @@ TEST(NormalPageMemoryPool, AddTakeSameBucket) {
 }
 
 TEST(NormalPageMemoryPool, AddTakeNotFoundDifferentBucket) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   auto pmr = std::make_unique<NormalPageMemoryRegion>(&allocator);
   const PageMemory pm = pmr->GetPageMemory(0);
   NormalPageMemoryPool pool;
@@ -249,7 +259,8 @@ TEST(NormalPageMemoryPool, AddTakeNotFoundDifferentBucket) {
 }
 
 TEST(PageBackendTest, AllocateNormalUsesPool) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   PageBackend backend(&allocator);
   constexpr size_t kBucket = 0;
   Address writeable_base1 = backend.AllocateNormalPageMemory(kBucket);
@@ -261,7 +272,8 @@ TEST(PageBackendTest, AllocateNormalUsesPool) {
 }
 
 TEST(PageBackendTest, AllocateLarge) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   PageBackend backend(&allocator);
   Address writeable_base1 = backend.AllocateLargePageMemory(13731);
   EXPECT_NE(nullptr, writeable_base1);
@@ -273,7 +285,8 @@ TEST(PageBackendTest, AllocateLarge) {
 }
 
 TEST(PageBackendTest, LookupNormal) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   PageBackend backend(&allocator);
   constexpr size_t kBucket = 0;
   Address writeable_base = backend.AllocateNormalPageMemory(kBucket);
@@ -289,7 +302,8 @@ TEST(PageBackendTest, LookupNormal) {
 }
 
 TEST(PageBackendTest, LookupLarge) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   PageBackend backend(&allocator);
   constexpr size_t kSize = 7934;
   Address writeable_base = backend.AllocateLargePageMemory(kSize);
@@ -300,7 +314,8 @@ TEST(PageBackendTest, LookupLarge) {
 }
 
 TEST(PageBackendDeathTest, DestructingBackendDestroysPageMemory) {
-  v8::base::PageAllocator allocator;
+  v8::base::PageAllocator raw_allocator;
+  OOMAwarePageAllocator allocator(raw_allocator);
   Address base;
   {
     PageBackend backend(&allocator);
