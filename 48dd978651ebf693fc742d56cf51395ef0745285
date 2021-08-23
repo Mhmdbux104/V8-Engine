@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4511a15f_e498e48c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-23T06:19:30Z",
+      "side": 1,
+      "message": "Would you pls report the bug to https://bugs.chromium.org/p/v8 with the info at https://ci.rvperf.org/view/V8/job/v8-upstream-master/581/consoleText ? So we can track the bug properly. ",
+      "revId": "48dd978651ebf693fc742d56cf51395ef0745285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
