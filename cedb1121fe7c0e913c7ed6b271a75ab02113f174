@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15cecdb2_90721246",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T11:45:03Z",
+      "side": 0,
+      "message": "nit: please remove the now-unused flag and related code.",
+      "revId": "cedb1121fe7c0e913c7ed6b271a75ab02113f174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

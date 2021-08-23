@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f071426_6b1c6920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T11:45:03Z",
+      "side": 1,
+      "message": "lgtm with comments - the cleanup removals can also be done in a followup if you prefer.",
+      "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a121e7a5_0603ab0d",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T11:45:03Z",
+      "side": 1,
+      "message": "nit: could be kAllFixedArraysDontCopyCOW (and remove line 594).",
+      "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "266fc83e_6bad19c7",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T11:45:03Z",
+      "side": 1,
+      "message": "Seems a bit strange to pass kDontCopyCOW here AND assert(not cow) above. Perhaps remove one or the other?",
+      "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
