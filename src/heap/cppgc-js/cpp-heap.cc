@@ -688,5 +688,21 @@ CppHeap::MetricRecorderAdapter* CppHeap::GetMetricRecorder() const {
 
 void CppHeap::FinishSweepingIfRunning() { sweeper_.FinishIfRunning(); }
 
+namespace {
+
+void FatalOutOfMemoryHandlerImpl(const std::string&, const SourceLocation&,
+                                 HeapBase* heap) {
+  Utils::ReportOOMFailure(
+      reinterpret_cast<v8::internal::Isolate*>(
+          static_cast<v8::internal::CppHeap*>(heap)->isolate()),
+      "", false);
+}
+
+}  // namespace
+
+void CppHeap::UseV8OOMHandler() {
+  page_allocator()->set_oom_handler(&FatalOutOfMemoryHandlerImpl);
+}
+
 }  // namespace internal
 }  // namespace v8

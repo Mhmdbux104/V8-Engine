@@ -1222,11 +1222,15 @@ class Heap {
 
   const cppgc::EmbedderStackState* overriden_stack_state() const;
 
+  void CppHeapUseV8OOMHandler();
+
   // ===========================================================================
-  // Embedder roots optimizations. =============================================
+  // Embedder roots optimizations.
+  // =============================================
   // ===========================================================================
 
-  V8_EXPORT_PRIVATE void SetEmbedderRootsHandler(EmbedderRootsHandler* handler);
+  V8_EXPORT_PRIVATE
+  void SetEmbedderRootsHandler(EmbedderRootsHandler* handler);
 
   EmbedderRootsHandler* GetEmbedderRootsHandler() const;
 
