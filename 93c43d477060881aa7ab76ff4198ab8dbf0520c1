@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68cc944_9afa0439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-23T17:54:12Z",
+      "side": 1,
+      "message": "Drive-by comment...",
+      "revId": "93c43d477060881aa7ab76ff4198ab8dbf0520c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e94f2b51_679a8a95",
+        "filename": "BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 5294,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-08-23T17:54:12Z",
+      "side": 1,
+      "message": "Please add this to BUILD.bazel.",
+      "range": {
+        "startLine": 5294,
+        "startChar": 4,
+        "endLine": 5294,
+        "endChar": 32
+      },
+      "revId": "93c43d477060881aa7ab76ff4198ab8dbf0520c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
