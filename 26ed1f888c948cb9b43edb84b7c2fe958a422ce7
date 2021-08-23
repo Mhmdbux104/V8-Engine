@@ -67,6 +67,24 @@
       "message": "nit: assertUnreachable()",
       "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6880abeb_6821f465",
+        "filename": "test/mjsunit/regress/regress-crbug-435825.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T08:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3c9b393_874dca77",
+      "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
