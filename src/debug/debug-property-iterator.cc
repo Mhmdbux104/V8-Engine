@@ -20,11 +20,6 @@ std::unique_ptr<DebugPropertyIterator> DebugPropertyIterator::Create(
   auto iterator = std::unique_ptr<DebugPropertyIterator>(
       new DebugPropertyIterator(isolate, receiver));
 
-  if (receiver->IsJSProxy()) {
-    iterator->AdvanceToPrototype();
-  }
-  if (iterator->Done()) return iterator;
-
   if (!iterator->FillKeysForCurrentPrototypeAndStage()) return nullptr;
   if (iterator->should_move_to_next_stage() && !iterator->AdvanceInternal()) {
     return nullptr;
@@ -37,53 +32,37 @@ DebugPropertyIterator::DebugPropertyIterator(Isolate* isolate,
                                              Handle<JSReceiver> receiver)
     : isolate_(isolate),
       prototype_iterator_(isolate, receiver, kStartAtReceiver,
-                          PrototypeIterator::END_AT_NULL) {}
+                          PrototypeIterator::END_AT_NULL),
+      current_key_index_(0),
+      keys_(isolate->factory()->empty_fixed_array()) {}
 
 bool DebugPropertyIterator::Done() const { return is_done_; }
-
-void DebugPropertyIterator::AdvanceToPrototype() {
-  stage_ = kExoticIndices;
-  is_own_ = false;
-  if (!prototype_iterator_.HasAccess()) is_done_ = true;
-  prototype_iterator_.AdvanceIgnoringProxies();
-  if (prototype_iterator_.IsAtEnd()) is_done_ = true;
-}
 
 bool DebugPropertyIterator::AdvanceInternal() {
   ++current_key_index_;
   calculated_native_accessor_flags_ = false;
   while (should_move_to_next_stage()) {
-    switch (stage_) {
-      case Stage::kExoticIndices:
-        stage_ = Stage::kEnumerableStrings;
-        break;
-      case Stage::kEnumerableStrings:
-        stage_ = Stage::kAllProperties;
-        break;
-      case Stage::kAllProperties:
-        AdvanceToPrototype();
-        break;
-    }
+    is_own_ = false;
+    if (!prototype_iterator_.HasAccess()) is_done_ = true;
+    prototype_iterator_.AdvanceIgnoringProxies();
+    if (prototype_iterator_.IsAtEnd()) is_done_ = true;
     if (!FillKeysForCurrentPrototypeAndStage()) return false;
   }
   return true;
 }
 
 bool DebugPropertyIterator::is_native_accessor() {
-  if (stage_ == kExoticIndices) return false;
   CalculateNativeAccessorFlags();
   return native_accessor_flags_;
 }
 
 bool DebugPropertyIterator::has_native_getter() {
-  if (stage_ == kExoticIndices) return false;
   CalculateNativeAccessorFlags();
   return native_accessor_flags_ &
          static_cast<int>(debug::NativeAccessorType::HasGetter);
 }
 
 bool DebugPropertyIterator::has_native_setter() {
-  if (stage_ == kExoticIndices) return false;
   CalculateNativeAccessorFlags();
   return native_accessor_flags_ &
          static_cast<int>(debug::NativeAccessorType::HasSetter);
@@ -91,12 +70,8 @@ bool DebugPropertyIterator::has_native_setter() {
 
 Handle<Name> DebugPropertyIterator::raw_name() const {
   DCHECK(!Done());
-  if (stage_ == kExoticIndices) {
-    return isolate_->factory()->SizeToString(current_key_index_);
-  } else {
-    return Handle<Name>::cast(FixedArray::get(
-        *keys_, static_cast<int>(current_key_index_), isolate_));
-  }
+  return Handle<Name>::cast(
+      FixedArray::get(*keys_, current_key_index_, isolate_));
 }
 
 v8::Local<v8::Name> DebugPropertyIterator::name() const {
@@ -139,43 +114,29 @@ v8::Maybe<v8::debug::PropertyDescriptor> DebugPropertyIterator::descriptor() {
 bool DebugPropertyIterator::is_own() { return is_own_; }
 
 bool DebugPropertyIterator::is_array_index() {
-  if (stage_ == kExoticIndices) return true;
   uint32_t index = 0;
   return raw_name()->AsArrayIndex(&index);
 }
 
 bool DebugPropertyIterator::FillKeysForCurrentPrototypeAndStage() {
   current_key_index_ = 0;
-  exotic_length_ = 0;
-  keys_ = Handle<FixedArray>::null();
+  keys_ = isolate_->factory()->empty_fixed_array();
   if (is_done_) return true;
   Handle<JSReceiver> receiver =
       PrototypeIterator::GetCurrent<JSReceiver>(prototype_iterator_);
-  bool has_exotic_indices = receiver->IsJSTypedArray();
-  if (stage_ == kExoticIndices) {
-    if (!has_exotic_indices) return true;
-    Handle<JSTypedArray> typed_array = Handle<JSTypedArray>::cast(receiver);
-    exotic_length_ = typed_array->WasDetached() ? 0 : typed_array->length();
+  if (receiver->IsJSProxy()) {
+    // Pretend JSProxy instances have no keys
     return true;
   }
-  bool skip_indices = has_exotic_indices;
-  PropertyFilter filter =
-      stage_ == kEnumerableStrings ? ENUMERABLE_STRINGS : ALL_PROPERTIES;
-  if (!KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly, filter,
-                               GetKeysConversion::kConvertToString, false,
-                               skip_indices)
-           .ToHandle(&keys_)) {
-    keys_ = Handle<FixedArray>::null();
-    return false;
-  }
-  return true;
+  return KeyAccumulator::GetKeys(receiver, KeyCollectionMode::kOwnOnly,
+                                 ALL_PROPERTIES,
+                                 GetKeysConversion::kConvertToString)
+      .ToHandle(&keys_);
 }
 
 bool DebugPropertyIterator::should_move_to_next_stage() const {
   if (is_done_) return false;
-  if (stage_ == kExoticIndices) return current_key_index_ >= exotic_length_;
-  return keys_.is_null() ||
-         current_key_index_ >= static_cast<size_t>(keys_->length());
+  return current_key_index_ >= keys_->length();
 }
 
 namespace {
