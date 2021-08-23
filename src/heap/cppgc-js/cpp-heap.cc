@@ -350,6 +350,9 @@ void CppHeap::AttachIsolate(Isolate* isolate) {
     isolate_->heap_profiler()->AddBuildEmbedderGraphCallback(
         &CppGraphBuilder::Run, this);
   }
+  if (isolate->oom_behavior()) {
+    UseV8OOMHandler();
+  }
   isolate_->heap()->SetEmbedderHeapTracer(this);
   isolate_->heap()->local_embedder_heap_tracer()->SetWrapperDescriptor(
       wrapper_descriptor_);
@@ -687,6 +690,22 @@ CppHeap::MetricRecorderAdapter* CppHeap::GetMetricRecorder() const {
 }
 
 void CppHeap::FinishSweepingIfRunning() { sweeper_.FinishIfRunning(); }
+
+namespace {
+
+void FatalOutOfMemoryHandlerImpl(const std::string&, const SourceLocation&,
+                                 HeapBase* heap) {
+  Utils::ReportOOMFailure(
+      reinterpret_cast<v8::internal::Isolate*>(
+          static_cast<v8::internal::CppHeap*>(heap)->isolate()),
+      "", false);
+}
+
+}  // namespace
+
+void CppHeap::UseV8OOMHandler() {
+  page_allocator()->set_oom_handler(&FatalOutOfMemoryHandlerImpl);
+}
 
 }  // namespace internal
 }  // namespace v8
