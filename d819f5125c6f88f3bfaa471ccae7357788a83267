@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ae20f6_eb866a90",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2530,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-23T17:14:37Z",
+      "side": 1,
+      "message": "I think we\u0027ll need a guard for support CpuFeatures, like the test above:\n`if (!CpuFeatures::IsSupported(AVX)) return;`\n\nI\u0027ll start a dry-run, which should catch this.",
+      "range": {
+        "startLine": 2530,
+        "startChar": 0,
+        "endLine": 2530,
+        "endChar": 37
+      },
+      "revId": "d819f5125c6f88f3bfaa471ccae7357788a83267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
