@@ -18,6 +18,7 @@
 #include "src/heap/cppgc/marker.h"
 #include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/object-allocator.h"
+#include "src/heap/cppgc/platform.h"
 #include "src/heap/cppgc/process-heap-statistics.h"
 #include "src/heap/cppgc/process-heap.h"
 #include "src/heap/cppgc/raw-heap.h"
@@ -65,6 +66,7 @@ namespace testing {
 class TestWithHeap;
 }  // namespace testing
 
+class OOMAwarePageAllocator;
 class PageBackend;
 class PreFinalizerHandler;
 class StatsCollector;
@@ -210,18 +212,24 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   void ExecutePreFinalizers();
 
-  PageAllocator* page_allocator() const;
+  OOMAwarePageAllocator* page_allocator() const;
 
   RawHeap raw_heap_;
   std::shared_ptr<cppgc::Platform> platform_;
 
+  // Never go through the instances here. Always use page_allocator() accessor
+  // to retrieve a PageAllocator.
+  //
+  // Allocator hierarchy:
+  //   OOMAwareAllocator -> CagedHeap::AllocatorType -> LsanPageAllocator ->
+  //   platform PageAllocator.
 #if defined(LEAK_SANITIZER)
   std::unique_ptr<v8::base::LsanPageAllocator> lsan_page_allocator_;
 #endif  // LEAK_SANITIZER
-
 #if defined(CPPGC_CAGED_HEAP)
   CagedHeap caged_heap_;
 #endif  // CPPGC_CAGED_HEAP
+  std::unique_ptr<OOMAwarePageAllocator> oom_aware_page_allocator_;
   std::unique_ptr<PageBackend> page_backend_;
 
   // HeapRegistry requires access to page_backend_.
@@ -260,6 +268,9 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   uintptr_t stack_end_of_current_gc_ = 0;
 
   bool in_atomic_pause_ = false;
+
+ private:
+  PageAllocator* GetGlobalAllocatorForConstructor();
 
   friend class MarkerBase::IncrementalMarkingTask;
   friend class testing::TestWithHeap;
