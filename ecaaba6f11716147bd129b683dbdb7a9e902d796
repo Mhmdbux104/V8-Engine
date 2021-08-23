@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7f332a_c70d3078",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T10:21:22Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a99cd9ae_a91ccecc",
@@ -160,6 +177,30 @@
       "side": 1,
       "message": "Sorry, I don\u0027t get it. Can `random` not be equal to 0?",
       "parentUuid": "04b6dc41_3f94191f",
+      "range": {
+        "startLine": 1693,
+        "startChar": 10,
+        "endLine": 1693,
+        "endChar": 20
+      },
+      "revId": "ecaaba6f11716147bd129b683dbdb7a9e902d796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c796a4b5_5ff3c8ac",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1693,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-08-23T10:21:22Z",
+      "side": 1,
+      "message": "Ah, sorry ;P, my bad. Does this mean you want to have the special case of random \u003d\u003d 0, the same as you had it above with random \u003d\u003d num_types + 1?",
+      "parentUuid": "86560058_0af4a0df",
       "range": {
         "startLine": 1693,
         "startChar": 10,
