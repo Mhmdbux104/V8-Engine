@@ -380,6 +380,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b59b9cd_36252f87",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-23T12:46:29Z",
+      "side": 1,
+      "message": "Thanks Hao, interesting results.. Given the improvements are not super-clear, I\u0027d propose we land this and evaluate impact from perf bots in a week or two. If there are clear improvements, we keep the change, otherwise we roll back this and the 64 byte loop alignment. Wdyt?",
+      "parentUuid": "4b5bb6b4_7d0b8f28",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
