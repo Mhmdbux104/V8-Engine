@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcbc54ab_d4c86cb8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-23T12:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f659a86_40204a3b",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60c6889a_7fc69875",
@@ -83,6 +101,24 @@
       "writtenOn": "2021-08-23T09:35:22Z",
       "side": 1,
       "message": "nit: This will always return the first function that matches the signature. I think right now this is ok, but please add \n  TODO(11954): Choose a random function from among those matching the signature (consider function subtyping?).",
+      "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9884eeae_929ac6b5",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-23T12:44:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c6889a_7fc69875",
       "revId": "c54129819ebd95e6a65e7d974ff7e9d43cb3f7b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
