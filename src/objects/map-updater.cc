@@ -54,7 +54,9 @@ void PrintGeneralization(
   os << "[generalizing]";
   Name name = map->instance_descriptors(isolate).GetKey(modify_index);
   if (name.IsString()) {
-    String::cast(name).PrintOn(file);
+    std::string name_string;
+    String::cast(name).PrintOn(&name_string);
+    PrintF(file, "%s", name_string.c_str());
   } else {
     os << "{symbol " << reinterpret_cast<void*>(name.ptr()) << "}";
   }
@@ -1051,7 +1053,9 @@ void PrintReconfiguration(Isolate* isolate, Handle<Map> map, FILE* file,
   os << "[reconfiguring]";
   Name name = map->instance_descriptors(isolate).GetKey(modify_index);
   if (name.IsString()) {
-    String::cast(name).PrintOn(file);
+    std::string name_string;
+    String::cast(name).PrintOn(&name_string);
+    PrintF("%s", name_string.c_str());
   } else {
     os << "{symbol " << reinterpret_cast<void*>(name.ptr()) << "}";
   }

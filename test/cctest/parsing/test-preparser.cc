@@ -688,8 +688,9 @@ TEST(PreParserScopeAnalysis) {
 
       i::Handle<i::String> source =
           factory->InternalizeUtf8String(program.begin());
-      source->PrintOn(stdout);
-      printf("\n");
+      std::string source_string;
+      source->PrintOn(&source_string);
+      printf("%s\n", source_string.c_str());
 
       // Compile and run the script to get a pointer to the lazy function.
       v8::Local<v8::Value> v = CompileRun(program.begin());

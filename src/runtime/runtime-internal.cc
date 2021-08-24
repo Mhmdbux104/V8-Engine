@@ -633,8 +633,9 @@ RUNTIME_FUNCTION(Runtime_GetAndResetRuntimeCallStats) {
   // The second argument (if any) is a message header to be printed.
   if (args.length() >= 2) {
     CONVERT_ARG_HANDLE_CHECKED(String, message, 1);
-    message->PrintOn(f);
-    std::fputc('\n', f);
+    std::string message_string;
+    message->PrintOn(&message_string);
+    PrintF(f, "%s\n", message_string.c_str());
     std::fflush(f);
   }
   OFStream stats_stream(f);

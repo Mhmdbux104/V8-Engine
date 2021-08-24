@@ -2708,13 +2708,17 @@ void JSObject::PrintInstanceMigration(FILE* file, Map original_map,
     Representation o_r = o.GetDetails(i).representation();
     Representation n_r = n.GetDetails(i).representation();
     if (!o_r.Equals(n_r)) {
-      String::cast(o.GetKey(i)).PrintOn(file);
+      std::string key_string;
+      String::cast(o.GetKey(i)).PrintOn(&key_string);
+      PrintF(file, "%s", key_string.c_str());
       PrintF(file, ":%s->%s ", o_r.Mnemonic(), n_r.Mnemonic());
     } else if (o.GetDetails(i).location() == kDescriptor &&
                n.GetDetails(i).location() == kField) {
       Name name = o.GetKey(i);
       if (name.IsString()) {
-        String::cast(name).PrintOn(file);
+        std::string name_string;
+        String::cast(name).PrintOn(&name_string);
+        PrintF(file, "%s", name_string.c_str());
       } else {
         PrintF(file, "{symbol %p}", reinterpret_cast<void*>(name.ptr()));
       }

@@ -3338,8 +3338,9 @@ TEST(SerializationOfMaybeAssignmentFlag) {
   base::ScopedVector<char> program(Utf8LengthHelper(src) + 1);
   base::SNPrintF(program, "%s", src);
   i::Handle<i::String> source = factory->InternalizeUtf8String(program.begin());
-  source->PrintOn(stdout);
-  printf("\n");
+  std::string source_string;
+  source->PrintOn(&source_string);
+  printf("%s\n", source_string.c_str());
   i::Zone zone(CcTest::i_isolate()->allocator(), ZONE_NAME);
   v8::Local<v8::Value> v = CompileRun(src);
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
@@ -3388,8 +3389,9 @@ TEST(IfArgumentsArrayAccessedThenParametersMaybeAssigned) {
   base::ScopedVector<char> program(Utf8LengthHelper(src) + 1);
   base::SNPrintF(program, "%s", src);
   i::Handle<i::String> source = factory->InternalizeUtf8String(program.begin());
-  source->PrintOn(stdout);
-  printf("\n");
+  std::string source_string;
+  source->PrintOn(&source_string);
+  printf("%s\n", source_string.c_str());
   i::Zone zone(isolate->allocator(), ZONE_NAME);
   v8::Local<v8::Value> v = CompileRun(src);
   i::Handle<i::Object> o = v8::Utils::OpenHandle(*v);
@@ -3562,8 +3564,9 @@ TEST(InnerAssignment) {
         } else {
           i::Handle<i::String> source =
               factory->InternalizeUtf8String(program.begin());
-          source->PrintOn(stdout);
-          printf("\n");
+          std::string source_string;
+          source->PrintOn(&source_string);
+          printf("%s\n", source_string.c_str());
           i::Handle<i::Script> script = factory->NewScript(source);
           i::UnoptimizedCompileFlags flags =
               i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
@@ -3706,8 +3709,9 @@ static void TestMaybeAssigned(Input input, const char* variable, bool module,
   i::Factory* factory = isolate->factory();
   i::Handle<i::String> string =
       factory->InternalizeUtf8String(input.source.c_str());
-  string->PrintOn(stdout);
-  printf("\n");
+  std::string string_copy;
+  string->PrintOn(&string_copy);
+  printf("%s\n", string_copy.c_str());
   i::Handle<i::Script> script = factory->NewScript(string);
 
   i::UnoptimizedCompileState state(isolate);
@@ -11495,8 +11499,9 @@ TEST(NoPessimisticContextAllocation) {
 
       i::Handle<i::String> source =
           factory->InternalizeUtf8String(program.begin());
-      source->PrintOn(stdout);
-      printf("\n");
+      std::string source_string;
+      source->PrintOn(&source_string);
+      printf("%s\n", source_string.c_str());
 
       i::Handle<i::Script> script = factory->NewScript(source);
       i::UnoptimizedCompileState compile_state(isolate);
