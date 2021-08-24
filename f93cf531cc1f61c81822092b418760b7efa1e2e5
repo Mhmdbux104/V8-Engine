@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f949bd65_8f0f96a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-24T21:17:08Z",
+      "side": 1,
+      "message": "Hi Adam, thanks for reviewing https://crrev.com/c/3114601, it depends on this change, ptal.",
+      "revId": "f93cf531cc1f61c81822092b418760b7efa1e2e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
