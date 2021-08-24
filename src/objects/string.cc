@@ -1446,10 +1446,10 @@ bool String::SlowAsIntegerIndex(size_t* index) {
                                                                        index);
 }
 
-void String::PrintOn(FILE* file) {
+void String::PrintOn(std::string* string) {
   int length = this->length();
   for (int i = 0; i < length; i++) {
-    PrintF(file, "%c", Get(i));
+    *string += Get(i);
   }
 }
 

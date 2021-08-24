@@ -402,7 +402,7 @@ class String : public TorqueGeneratedString<String, Name> {
   // Trimming.
   enum TrimMode { kTrim, kTrimStart, kTrimEnd };
 
-  V8_EXPORT_PRIVATE void PrintOn(FILE* out);
+  V8_EXPORT_PRIVATE void PrintOn(std::string* out);
 
   // For use during stack traces.  Performs rudimentary sanity check.
   bool LooksValid();

@@ -3097,6 +3097,14 @@ MaybeLocal<String> Message::GetSourceLine(Local<Context> context) const {
 void Message::PrintCurrentStackTrace(Isolate* isolate, FILE* out) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  std::string stack_trace_string;
+  i_isolate->PrintCurrentStackTrace(&stack_trace_string);
+  i::PrintF(out, "%s", stack_trace_string.c_str());
+}
+
+void Message::PrintCurrentStackTrace(Isolate* isolate, std::string* out) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   i_isolate->PrintCurrentStackTrace(out);
 }
 

@@ -2373,8 +2373,9 @@ void Debug::PrintBreakLocation() {
   int source_position = inspector.GetSourcePosition();
   Handle<Object> script_obj = inspector.GetScript();
   PrintF("[debug] break in function '");
-  inspector.GetFunctionName()->PrintOn(stdout);
-  PrintF("'.\n");
+  std::string function_name;
+  inspector.GetFunctionName()->PrintOn(&function_name);
+  PrintF("%s'.\n", function_name.c_str());
   if (script_obj->IsScript()) {
     Handle<Script> script = Handle<Script>::cast(script_obj);
     Handle<String> source(String::cast(script->source()), isolate_);
