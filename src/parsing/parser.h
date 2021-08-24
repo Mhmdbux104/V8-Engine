@@ -392,6 +392,9 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   // from a non-simple parameter list.
   void InsertShadowingVarBindingInitializers(Block* block);
 
+  bool ValidateRegExpLiteral(const AstRawString* pattern, RegExpFlags flags,
+                             const char** error_message);
+
   // Implement sloppy block-scoped functions, ES2015 Annex B 3.3
   void InsertSloppyBlockFunctionVarBindings(DeclarationScope* scope);
 
@@ -702,23 +705,17 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   }
 
   // Reporting errors.
+  template <typename... Ts>
   void ReportMessageAt(Scanner::Location source_location,
-                       MessageTemplate message, const char* arg = nullptr) {
+                       MessageTemplate message, Ts... args) {
     pending_error_handler()->ReportMessageAt(
-        source_location.beg_pos, source_location.end_pos, message, arg);
+        source_location.beg_pos, source_location.end_pos, message, args...);
     scanner_.set_parser_error();
   }
 
   // Dummy implementation. The parser should never have a unidentifiable
   // error.
   V8_INLINE void ReportUnidentifiableError() { UNREACHABLE(); }
-
-  void ReportMessageAt(Scanner::Location source_location,
-                       MessageTemplate message, const AstRawString* arg) {
-    pending_error_handler()->ReportMessageAt(
-        source_location.beg_pos, source_location.end_pos, message, arg);
-    scanner_.set_parser_error();
-  }
 
   const AstRawString* GetRawNameFromIdentifier(const AstRawString* arg) {
     return arg;
@@ -771,6 +768,10 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
 
   V8_INLINE const AstRawString* GetNextSymbol() const {
     return scanner()->NextSymbol(ast_value_factory());
+  }
+
+  V8_INLINE const AstRawString* GetNextSymbolForRegExpLiteral() const {
+    return GetNextSymbol();
   }
 
   V8_INLINE const AstRawString* GetNumberAsSymbol() const {

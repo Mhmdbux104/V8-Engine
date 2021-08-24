@@ -1440,6 +1440,9 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE void InsertShadowingVarBindingInitializers(
       PreParserStatement block) {}
 
+  bool ValidateRegExpLiteral(const PreParserIdentifier& pattern,
+                             RegExpFlags flags, const char** error_message);
+
   V8_INLINE PreParserExpression NewThrowReferenceError(MessageTemplate message,
                                                        int pos) {
     return PreParserExpression::Default();
@@ -1456,28 +1459,38 @@ class PreParser : public ParserBase<PreParser> {
   }
 
   // Reporting errors.
+  template <typename... Ts>
+  void ReportMessageAtImpl(Scanner::Location source_location,
+                           MessageTemplate message, Ts... args) {
+    pending_error_handler()->ReportMessageAt(
+        source_location.beg_pos, source_location.end_pos, message, args...);
+    scanner()->set_parser_error();
+  }
+
   void ReportMessageAt(Scanner::Location source_location,
                        MessageTemplate message, const char* arg = nullptr) {
-    pending_error_handler()->ReportMessageAt(
-        source_location.beg_pos, source_location.end_pos, message, arg);
-    scanner()->set_parser_error();
-  }
-
-  V8_INLINE void ReportUnidentifiableError() {
-    pending_error_handler()->set_unidentifiable_error();
-    scanner()->set_parser_error();
-  }
-
-  V8_INLINE void ReportMessageAt(Scanner::Location source_location,
-                                 MessageTemplate message,
-                                 const PreParserIdentifier& arg) {
-    ReportMessageAt(source_location, message, arg.string_);
+    ReportMessageAtImpl(source_location, message, arg);
   }
 
   void ReportMessageAt(Scanner::Location source_location,
                        MessageTemplate message, const AstRawString* arg) {
-    pending_error_handler()->ReportMessageAt(
-        source_location.beg_pos, source_location.end_pos, message, arg);
+    ReportMessageAtImpl(source_location, message, arg);
+  }
+
+  void ReportMessageAt(Scanner::Location source_location,
+                       MessageTemplate message,
+                       const PreParserIdentifier& arg0) {
+    ReportMessageAtImpl(source_location, message, arg0.string_);
+  }
+
+  void ReportMessageAt(Scanner::Location source_location,
+                       MessageTemplate message, const PreParserIdentifier& arg0,
+                       const char* arg1) {
+    ReportMessageAtImpl(source_location, message, arg0.string_, arg1);
+  }
+
+  V8_INLINE void ReportUnidentifiableError() {
+    pending_error_handler()->set_unidentifiable_error();
     scanner()->set_parser_error();
   }
 
@@ -1533,6 +1546,8 @@ class PreParser : public ParserBase<PreParser> {
   V8_INLINE PreParserIdentifier GetNextSymbol() const {
     return PreParserIdentifier::Default();
   }
+
+  PreParserIdentifier GetNextSymbolForRegExpLiteral() const;
 
   V8_INLINE PreParserIdentifier GetNumberAsSymbol() const {
     return PreParserIdentifier::Default();
