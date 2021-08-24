@@ -13,6 +13,7 @@
 #include "src/numbers/conversions.h"
 #include "src/parsing/parser-base.h"
 #include "src/parsing/preparse-data.h"
+#include "src/regexp/regexp.h"
 #include "src/strings/unicode.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
@@ -62,6 +63,15 @@ PreParserIdentifier GetIdentifierHelper(Scanner* scanner,
 
 PreParserIdentifier PreParser::GetIdentifier() const {
   const AstRawString* result = scanner()->CurrentSymbol(ast_value_factory());
+  PreParserIdentifier symbol =
+      GetIdentifierHelper(scanner(), result, ast_value_factory());
+  DCHECK_NOT_NULL(result);
+  symbol.string_ = result;
+  return symbol;
+}
+
+PreParserIdentifier PreParser::GetNextSymbolForRegExpLiteral() const {
+  const AstRawString* result = scanner()->NextSymbol(ast_value_factory());
   PreParserIdentifier symbol =
       GetIdentifierHelper(scanner(), result, ast_value_factory());
   DCHECK_NOT_NULL(result);
@@ -397,6 +407,23 @@ PreParserBlock PreParser::BuildParameterInitializationBlock(
   }
 
   return PreParserBlock::Default();
+}
+
+bool PreParser::ValidateRegExpLiteral(const PreParserIdentifier& pattern,
+                                      RegExpFlags flags,
+                                      const char** error_message) {
+  DisallowGarbageCollection no_gc;
+  const AstRawString* s = pattern.string_;
+  const unsigned char* d = s->raw_data();
+  if (s->is_one_byte()) {
+    return RegExp::VerifySyntax(zone(), stack_limit(),
+                                static_cast<const uint8_t*>(d), s->length(),
+                                flags, error_message, no_gc);
+  } else {
+    return RegExp::VerifySyntax(zone(), stack_limit(),
+                                reinterpret_cast<const uint16_t*>(d),
+                                s->length(), flags, error_message, no_gc);
+  }
 }
 
 bool PreParser::IdentifierEquals(const PreParserIdentifier& identifier,
