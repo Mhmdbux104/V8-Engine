@@ -39,6 +39,30 @@
       },
       "revId": "7ef0d1e851e066e20b4018f036aa14b24f30ce9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4d705e_713fa39d",
+        "filename": "include/cppgc/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-24T11:19:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2904036_c9589852",
+      "range": {
+        "startLine": 14,
+        "startChar": 129,
+        "endLine": 14,
+        "endChar": 131
+      },
+      "revId": "7ef0d1e851e066e20b4018f036aa14b24f30ce9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
