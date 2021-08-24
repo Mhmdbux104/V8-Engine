@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89caf1d4_2de5281d",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-24T19:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e7579c4_15b2c60e",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a74ee73_6cdaf2ea",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd40921c_ae380ee9",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-24T19:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a74ee73_6cdaf2ea",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ff3f510_98fdd023",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-08-24T17:40:18Z",
       "side": 1,
       "message": "nit: can this be made const?",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9afe748d_f9a49ea6",
+        "filename": "src/heap/cppgc/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-24T19:18:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ff3f510_98fdd023",
       "range": {
         "startLine": 25,
         "startChar": 20,
