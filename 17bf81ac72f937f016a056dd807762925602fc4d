@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55a74a2a_34795e1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-24T17:40:18Z",
+      "side": 1,
+      "message": "Thanks, looks great % couple of tiny nits",
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e7579c4_15b2c60e",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-24T17:40:18Z",
+      "side": 1,
+      "message": "nit: same as below",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a74ee73_6cdaf2ea",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-24T17:40:18Z",
+      "side": 1,
+      "message": "nit: no need annymore",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 10
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ff3f510_98fdd023",
+        "filename": "src/heap/cppgc/platform.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-24T17:40:18Z",
+      "side": 1,
+      "message": "nit: can this be made const?",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "17bf81ac72f937f016a056dd807762925602fc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
