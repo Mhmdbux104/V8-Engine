@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dfd7da_6a04683d",
+        "filename": "src/objects/transitions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T13:03:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e07afda3_a3b2a818",
+      "revId": "0e9825393528e9e4051d7625250d2554fc458abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf8965c0_2497e2fd",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-08-24T12:09:21Z",
       "side": 1,
       "message": "fyi, I started using ConcurrencyMode instead of these bool args in recent CLs for clarity, and dropping the default value. That way it\u0027s clear at each callsite if the current use is concurrent or not. As you like.",
+      "revId": "0e9825393528e9e4051d7625250d2554fc458abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05890ac_13966b92",
+        "filename": "src/objects/transitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T13:03:10Z",
+      "side": 1,
+      "message": "Let\u0027s leave that for future work, in case we want to back-merge this CL.",
+      "parentUuid": "bf8965c0_2497e2fd",
       "revId": "0e9825393528e9e4051d7625250d2554fc458abe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
