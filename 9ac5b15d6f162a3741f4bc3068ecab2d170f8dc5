@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d626c939_4a211d69",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-24T13:53:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a121e7a5_0603ab0d",
+      "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "266fc83e_6bad19c7",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-23T11:45:03Z",
       "side": 1,
       "message": "Seems a bit strange to pass kDontCopyCOW here AND assert(not cow) above. Perhaps remove one or the other?",
+      "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6bb31f_b6a57694",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-24T13:53:42Z",
+      "side": 1,
+      "message": "I think we should logically drop the kDontCopyCOW flag instead of assert mostly in order to produce a bit less code on the seems-to-be unreachable COW branch.",
+      "parentUuid": "266fc83e_6bad19c7",
       "revId": "9ac5b15d6f162a3741f4bc3068ecab2d170f8dc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -16,6 +16,24 @@
       "message": "nit: please remove the now-unused flag and related code.",
       "revId": "cedb1121fe7c0e913c7ed6b271a75ab02113f174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "241d3841_16b155b8",
+        "filename": "src/builtins/builtins-constructor-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-24T13:53:42Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "15cecdb2_90721246",
+      "revId": "cedb1121fe7c0e913c7ed6b271a75ab02113f174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
