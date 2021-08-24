@@ -79,6 +79,30 @@
       },
       "revId": "451f6ed7bf16f5ee80423b9ea899e3e66352131d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4189c869_fe68057b",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-24T11:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa6b15f1_1b375483",
+      "range": {
+        "startLine": 96,
+        "startChar": 23,
+        "endLine": 96,
+        "endChar": 31
+      },
+      "revId": "451f6ed7bf16f5ee80423b9ea899e3e66352131d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
