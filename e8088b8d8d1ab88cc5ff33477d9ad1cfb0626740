@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c62d9f_daa3958a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460877
+      },
+      "writtenOn": "2021-08-24T17:29:28Z",
+      "side": 1,
+      "message": "Thanks for mentioning. I added you as a reviewer. :)",
+      "parentUuid": "af541255_c5671853",
+      "revId": "e8088b8d8d1ab88cc5ff33477d9ad1cfb0626740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a6494d_6d618b9a",
