@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29d3c3b3_979d2df4",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-24T15:18:50Z",
+      "side": 1,
+      "message": "You could skip this if this is a lazy parse, since we know that the preparser already did it and it verified. Maybe add a TODO?",
+      "range": {
+        "startLine": 3218,
+        "startChar": 13,
+        "endLine": 3218,
+        "endChar": 34
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "442f536b_cdca5fa7",
         "filename": "src/parsing/preparser.cc",
         "patchSetId": 8
