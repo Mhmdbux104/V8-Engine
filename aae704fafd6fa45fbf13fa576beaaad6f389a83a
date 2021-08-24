@@ -33,6 +33,24 @@
       "message": "nit: the nested parentheses aren\u0027t needed \u0027(())\u0027",
       "revId": "aae704fafd6fa45fbf13fa576beaaad6f389a83a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd54e147_6af0d45e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4262,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-24T09:55:32Z",
+      "side": 1,
+      "message": "I need my glasses (or a bigger font).",
+      "parentUuid": "d75fbf1d_76da52c0",
+      "revId": "aae704fafd6fa45fbf13fa576beaaad6f389a83a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
