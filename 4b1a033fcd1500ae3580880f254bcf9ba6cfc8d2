@@ -56,6 +56,29 @@
       },
       "revId": "4b1a033fcd1500ae3580880f254bcf9ba6cfc8d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16883cce_b42fadd8",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3509,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-24T15:58:01Z",
+      "side": 1,
+      "message": "nice cleanup. And I just realized that there is actually no need to 0-initialize the backing store first, should probably provide a separate API for this.",
+      "range": {
+        "startLine": 3507,
+        "startChar": 1,
+        "endLine": 3509,
+        "endChar": 16
+      },
+      "revId": "4b1a033fcd1500ae3580880f254bcf9ba6cfc8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
