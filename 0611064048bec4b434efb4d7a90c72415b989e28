@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90cd4011_ca61cd58",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1084,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T13:38:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3559b80_bc7f3bb2",
+      "range": {
+        "startLine": 1083,
+        "startChar": 0,
+        "endLine": 1084,
+        "endChar": 64
+      },
+      "revId": "0611064048bec4b434efb4d7a90c72415b989e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eff8876_bd07f030",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-23T14:45:05Z",
       "side": 1,
       "message": "Is this correct? It still means we won\u0027t validate lazily compiled functions until just before running them.",
+      "range": {
+        "startLine": 1445,
+        "startChar": 4,
+        "endLine": 1445,
+        "endChar": 70
+      },
+      "revId": "0611064048bec4b434efb4d7a90c72415b989e28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eff20f0_dcf0d968",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1445,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T13:38:21Z",
+      "side": 1,
+      "message": "Nice catch, added validation to the preparser.",
+      "parentUuid": "5eff8876_bd07f030",
       "range": {
         "startLine": 1445,
         "startChar": 4,
