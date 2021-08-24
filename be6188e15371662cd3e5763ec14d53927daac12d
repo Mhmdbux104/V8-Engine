@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a1899d_4ad9b031",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T13:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ac3b8d7_11c88433",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7ecc6a_ac39cfd4",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Otherwise the PrepareFunctionForOptimization will abort for one of the functions. I can add a comment.",
       "parentUuid": "20f46369_82885fbf",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16ec225_e93bed5b",
+        "filename": "test/mjsunit/regress/regress-crbug-1236286.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T13:03:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "767df199_9f2d006b",
       "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
