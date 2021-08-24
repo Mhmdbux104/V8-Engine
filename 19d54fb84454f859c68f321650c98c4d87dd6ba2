@@ -398,6 +398,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ead35fe4_66b7fd0b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-24T01:59:49Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, and yes, that makes sense to me. Do we need to keep or reduce the alignment in builtins (off-heap trampoline and embedded blob) in this CL given that it could save 70~100KB memory?\n\nFor the performance impact, I saw some JetStream2/Octane improvements at https://chromeperf.appspot.com/group_report?rev\u003d903534 (same revisions as the earley-boyer regression case). Are they brought by the 64-byte loop alignment?",
+      "parentUuid": "7b59b9cd_36252f87",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bc8b9f_180ba74a",
         "filename": "src/compiler/backend/code-generator.cc",
         "patchSetId": 4
