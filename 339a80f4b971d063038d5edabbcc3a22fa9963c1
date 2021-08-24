@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b38dcd_3bca505b",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-24T00:01:05Z",
+      "side": 1,
+      "message": "come up with a better name?",
+      "range": {
+        "startLine": 163,
+        "startChar": 27,
+        "endLine": 163,
+        "endChar": 36
+      },
+      "revId": "339a80f4b971d063038d5edabbcc3a22fa9963c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
