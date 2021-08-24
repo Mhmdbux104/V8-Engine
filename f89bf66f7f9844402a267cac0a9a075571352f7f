@@ -39,6 +39,30 @@
       },
       "revId": "f89bf66f7f9844402a267cac0a9a075571352f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b880ae2_225a6c3a",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-24T10:57:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43300381_e4d91b03",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "f89bf66f7f9844402a267cac0a9a075571352f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
