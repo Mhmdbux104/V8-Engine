@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f33aca5_d69cac7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T11:37:18Z",
+      "side": 1,
+      "message": "PTAL. Maybe this is all that\u0027s needed. I\u0027ll do some more code reading though.",
+      "revId": "0e9825393528e9e4051d7625250d2554fc458abe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
