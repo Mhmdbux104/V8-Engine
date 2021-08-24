@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff4eb2b0_dbfc3418",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-08-24T07:28:23Z",
+      "side": 1,
+      "message": "Hey Kim,\n\nHere\u0027s the performance fix for V8 Inspector (with some simplifications and tests) to unblock the landing of the front-end CL.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "9b3aed7853e3424678042776809b6e8363d5fc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
