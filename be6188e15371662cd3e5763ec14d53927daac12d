@@ -16,6 +16,74 @@
       "message": "PTAL. Maybe it\u0027s easiest to chat about this on Monday as there are some subtleties involved.",
       "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41d669e_527d1814",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T08:19:32Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06359d8_d9f2f4ae",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T08:19:32Z",
+      "side": 1,
+      "message": "Please comment when this would return nullopt.",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7ecc6a_ac39cfd4",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T08:19:32Z",
+      "side": 1,
+      "message": "Since this is used in 2 spots, wdyt about defining a predicate on JSFunction?",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f46369_82885fbf",
+        "filename": "test/mjsunit/regress/regress-crbug-1236286.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T08:19:32Z",
+      "side": 1,
+      "message": "Why --fuzzing? If it\u0027s needed please add a comment.",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
