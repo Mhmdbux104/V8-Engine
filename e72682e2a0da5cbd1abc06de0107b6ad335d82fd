@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442f536b_cdca5fa7",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-24T15:07:54Z",
+      "side": 1,
+      "message": "maybe just make this const AstRawString* to avoid needing a PreParserIdentifier? With a DCHECK that GetIdentifierHelper would return a ::Default()? The you can dedupe ValidateRegExpLiteral and possibly remove the arg.string_ ReportMessageAt overloads.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f7e293_741ca089",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-24T15:07:54Z",
+      "side": 1,
+      "message": "If you make GetNextSymbolForRegExpLiteral return const AstRawString*, move this into parser-base?",
+      "range": {
+        "startLine": 412,
+        "startChar": 16,
+        "endLine": 412,
+        "endChar": 37
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
