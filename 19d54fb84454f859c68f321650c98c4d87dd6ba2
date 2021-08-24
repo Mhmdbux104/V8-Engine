@@ -414,6 +414,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80113409_11ef1aa7",
+        "filename": "src/common/globals.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-24T05:02:34Z",
+      "side": 1,
+      "message": "Let\u0027s keep builtin alignment at kCodeAlignment. For perf, I\u0027ll take a look in a week or so once this CL has landed.",
+      "parentUuid": "ead35fe4_66b7fd0b",
+      "revId": "19d54fb84454f859c68f321650c98c4d87dd6ba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06bc8b9f_180ba74a",
