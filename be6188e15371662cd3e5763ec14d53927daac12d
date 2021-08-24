@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ac3b8d7_11c88433",
+        "filename": "src/objects/js-function.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T12:01:48Z",
+      "side": 1,
+      "message": "There\u0027s already a comment a bit earlier (from before my change):\n\n // - Active: the single code kind that would be executed if this function   \n //   were called in its current state. Note that there may not be an active \n //   code kind if the function is not compiled.                             \n\nI could extend that last sentence to mention asm/wasm.",
+      "parentUuid": "b06359d8_d9f2f4ae",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd7ecc6a_ac39cfd4",
         "filename": "src/runtime/runtime-test.cc",
         "patchSetId": 7
@@ -71,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98ccaa15_369e1f4b",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T12:01:48Z",
+      "side": 1,
+      "message": "I had considered that but I couldn\u0027t think of a good name (I don\u0027t want to call this IsAsmWasmFunction when it becomes part of the JSFunction interface since it\u0027s only an approximation).",
+      "parentUuid": "cd7ecc6a_ac39cfd4",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20f46369_82885fbf",
         "filename": "test/mjsunit/regress/regress-crbug-1236286.js",
         "patchSetId": 7
@@ -82,6 +118,24 @@
       "writtenOn": "2021-08-24T08:19:32Z",
       "side": 1,
       "message": "Why --fuzzing? If it\u0027s needed please add a comment.",
+      "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767df199_9f2d006b",
+        "filename": "test/mjsunit/regress/regress-crbug-1236286.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-24T12:01:48Z",
+      "side": 1,
+      "message": "Otherwise the PrepareFunctionForOptimization will abort for one of the functions. I can add a comment.",
+      "parentUuid": "20f46369_82885fbf",
       "revId": "be6188e15371662cd3e5763ec14d53927daac12d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
