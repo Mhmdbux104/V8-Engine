@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad432330_dc8e73d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-24T09:54:25Z",
+      "side": 1,
+      "message": "Some naming suggestions...",
+      "revId": "f89bf66f7f9844402a267cac0a9a075571352f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43300381_e4d91b03",
+        "filename": "builders/clusterfuzz.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-24T09:54:25Z",
+      "side": 1,
+      "message": "Maybe add separate category for the order of things? E.g. \"Staging\"",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 12
+      },
+      "revId": "f89bf66f7f9844402a267cac0a9a075571352f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
