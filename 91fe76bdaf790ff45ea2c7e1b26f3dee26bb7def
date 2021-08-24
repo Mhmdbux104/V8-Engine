@@ -33,6 +33,24 @@
       "message": "I\u0027m sorry, I must be missing something: shouldn\u0027t there be some code skipping the instantiation check for --experimental-wasm-unsafe-nn-locals? Or will it come later?",
       "revId": "91fe76bdaf790ff45ea2c7e1b26f3dee26bb7def",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9d4c4b_c610f9a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-24T12:58:21Z",
+      "side": 1,
+      "message": "I\u0027m not aware of any check that needs skipping. Do you mean in DecodeLocalGet?\n\n    if (!VALIDATE(!this-\u003eenabled_.has_nn_locals() ||\n                  this-\u003eis_local_initialized(imm.index))) {\n      this-\u003eDecodeError(this-\u003epc_, \"uninitialized non-defaultable local: %u\",\n                        imm.index);\n      return 0;\n    }\n\nOnly {nn_locals} performs initialization checks; Wasm-MVP code relies on statically disallowing non-defaultable locals, and {unsafe_nn_locals} simply disables the latter checks without enabling the former.\nIn other words, if {unsafe_nn_locals} is enabled and {nn_locals} is not, then no check will be performed. The included test verifies that it works as expected.",
+      "parentUuid": "1e334b49_7c063bc3",
+      "revId": "91fe76bdaf790ff45ea2c7e1b26f3dee26bb7def",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
