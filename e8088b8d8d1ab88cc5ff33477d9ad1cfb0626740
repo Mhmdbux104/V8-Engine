@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af541255_c5671853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-24T13:01:54Z",
+      "side": 1,
+      "message": "FYI for future reference: You have to explicitly select a reviewer to start a review process for a CL, until then usually nobody will look at it 😊",
+      "revId": "e8088b8d8d1ab88cc5ff33477d9ad1cfb0626740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60a6494d_6d618b9a",
