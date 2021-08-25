@@ -296,37 +296,37 @@ class V8_EXPORT_PRIVATE TurboAssembler : public TurboAssemblerBase {
 
   // Push two registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2) {
+    Sd(src1, MemOperand(sp, -1 * kSystemPointerSize));
+    Sd(src2, MemOperand(sp, -2 * kSystemPointerSize));
     Sub64(sp, sp, Operand(2 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push three registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3) {
+    Sd(src1, MemOperand(sp, -1 * kSystemPointerSize));
+    Sd(src2, MemOperand(sp, -2 * kSystemPointerSize));
+    Sd(src3, MemOperand(sp, -3 * kSystemPointerSize));
     Sub64(sp, sp, Operand(3 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push four registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3, Register src4) {
+    Sd(src1, MemOperand(sp, -1 * kSystemPointerSize));
+    Sd(src2, MemOperand(sp, -2 * kSystemPointerSize));
+    Sd(src3, MemOperand(sp, -3 * kSystemPointerSize));
+    Sd(src4, MemOperand(sp, -4 * kSystemPointerSize));
     Sub64(sp, sp, Operand(4 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 3 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src4, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   // Push five registers. Pushes leftmost register first (to highest address).
   void Push(Register src1, Register src2, Register src3, Register src4,
             Register src5) {
+    Sd(src1, MemOperand(sp, -1 * kSystemPointerSize));
+    Sd(src2, MemOperand(sp, -2 * kSystemPointerSize));
+    Sd(src3, MemOperand(sp, -3 * kSystemPointerSize));
+    Sd(src4, MemOperand(sp, -4 * kSystemPointerSize));
+    Sd(src5, MemOperand(sp, -5 * kSystemPointerSize));
     Sub64(sp, sp, Operand(5 * kSystemPointerSize));
-    Sd(src1, MemOperand(sp, 4 * kSystemPointerSize));
-    Sd(src2, MemOperand(sp, 3 * kSystemPointerSize));
-    Sd(src3, MemOperand(sp, 2 * kSystemPointerSize));
-    Sd(src4, MemOperand(sp, 1 * kSystemPointerSize));
-    Sd(src5, MemOperand(sp, 0 * kSystemPointerSize));
   }
 
   void Push(Register src, Condition cond, Register tst1, Register tst2) {
