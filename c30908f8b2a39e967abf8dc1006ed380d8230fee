@@ -16,6 +16,23 @@
       "message": "ptal, delta in https://chromium-review.googlesource.com/c/v8/v8/+/3114064/1..6 (just cleanups)",
       "revId": "c30908f8b2a39e967abf8dc1006ed380d8230fee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55e7902_3df9450c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-25T14:28:48Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c30908f8b2a39e967abf8dc1006ed380d8230fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
