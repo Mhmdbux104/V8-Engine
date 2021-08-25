@@ -16,6 +16,23 @@
       "message": "Hi Deepti, ptal, thanks!",
       "revId": "ea9388ac85240d7121612910d0ab067a62bd622b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0b3fde_2abf64b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-25T18:13:20Z",
+      "side": 1,
+      "message": "Oh nmv, it\u0027s not as simple as this :) Abandoning.",
+      "revId": "ea9388ac85240d7121612910d0ab067a62bd622b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
