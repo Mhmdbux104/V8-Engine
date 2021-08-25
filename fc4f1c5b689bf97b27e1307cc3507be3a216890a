@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8d0d852_e7e2e9f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-25T07:49:49Z",
+      "side": 1,
+      "message": "Thanks for the changes!\nSee my comments about String::PrintOn.",
+      "revId": "fc4f1c5b689bf97b27e1307cc3507be3a216890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c47f41_81d2d43b",
+        "filename": "include/v8-message.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-25T07:49:49Z",
+      "side": 1,
+      "message": "Can you mark this method with V8_DEPRECATE_SOON(...) (see https://v8.dev/docs/api) so we can eventually remove it.",
+      "revId": "fc4f1c5b689bf97b27e1307cc3507be3a216890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed10d479_649a85fb",
+        "filename": "src/objects/map-updater.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-25T07:49:49Z",
+      "side": 1,
+      "message": "This is not the same behavior as before, you\u0027re always printing to stdout. \n\nMaybe change the String::PrintOn call-sites in a separate CL as it\u0027s not related to this. \n\nI think it would be nicer to switch to a stream based PrintOn approach in the end:\n \n  os \u003c\u003c String::cast(name)\n  \nor\n\n  String::cast(name).PrintOn(os);",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 38
+      },
+      "revId": "fc4f1c5b689bf97b27e1307cc3507be3a216890a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
