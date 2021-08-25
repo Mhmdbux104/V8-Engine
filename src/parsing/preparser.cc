@@ -69,6 +69,13 @@ PreParserIdentifier PreParser::GetIdentifier() const {
   return symbol;
 }
 
+const AstRawString* PreParser::GetNextSymbolForRegExpLiteral() const {
+  const AstRawString* result = scanner()->NextSymbol(ast_value_factory());
+  DCHECK(
+      GetIdentifierHelper(scanner(), result, ast_value_factory()).IsDefault());
+  return result;
+}
+
 PreParser::PreParseResult PreParser::PreParseProgram() {
   DCHECK_NULL(scope_);
   DeclarationScope* scope = NewScriptScope(REPLMode::kNo);
