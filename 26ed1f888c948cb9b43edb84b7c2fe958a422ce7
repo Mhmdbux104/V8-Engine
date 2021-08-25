@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a966cfc8_d5d49c6e",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T15:01:29Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we could avoid this by instead merging the RegExp error messages into MessageTemplate and making RegExp::VerifySyntax have a MessageTemplate output parameter instead of const char*.\n\nI don\u0027t have a strong opinion here though, if you do prefer multi-arg then it would make sense to have consistent naming. You could go as far as turning the union into a proper tagged union and having a three-element arg array that is accessed with an indexed getter.",
+      "parentUuid": "739145c0_cbc2916a",
+      "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3c9b393_874dca77",
         "filename": "test/mjsunit/regress/regress-crbug-435825.js",
         "patchSetId": 3

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cb0411_e8271214",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T15:01:29Z",
+      "side": 1,
+      "message": "is this needed, now that js_pattern is an AstRawString*?",
+      "range": {
+        "startLine": 1093,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 3
+      },
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03469d2_181dda76",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T15:01:29Z",
+      "side": 1,
+      "message": "no longer impl()",
+      "range": {
+        "startLine": 1795,
+        "startChar": 7,
+        "endLine": 1795,
+        "endChar": 15
+      },
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

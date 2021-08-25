@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fe856be_82f68042",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T15:01:29Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "cf765383_4629c8b5",
+      "range": {
+        "startLine": 1095,
+        "startChar": 4,
+        "endLine": 1095,
+        "endChar": 19
+      },
+      "revId": "e033b83e952afaa5930d2f73b2dbbe218a9e8a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba8f813_d1e9b4f2",
@@ -60,6 +84,30 @@
       "writtenOn": "2021-08-25T08:32:08Z",
       "side": 1,
       "message": "is this needed, now that js_pattern is an AstRawString*?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 32,
+        "endLine": 1459,
+        "endChar": 64
+      },
+      "revId": "e033b83e952afaa5930d2f73b2dbbe218a9e8a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cb7928_29d1983e",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T15:01:29Z",
+      "side": 1,
+      "message": "Code moved, moving comment too.",
+      "parentUuid": "cba8f813_d1e9b4f2",
       "range": {
         "startLine": 1459,
         "startChar": 32,
