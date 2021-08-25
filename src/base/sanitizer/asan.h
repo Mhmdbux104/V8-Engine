@@ -25,13 +25,36 @@
 // Check that all bytes in a memory region are poisoned. This is different from
 // `__asan_region_is_poisoned()` which only requires a single byte in the region
 // to be poisoned.
-#define ASAN_CHECK_MEMORY_REGION_IS_POISONED(start, size)                     \
-  do {                                                                        \
-    for (size_t i = 0; i < size; i++) {                                       \
-      CHECK(__asan_address_is_poisoned(reinterpret_cast<const char*>(start) + \
-                                       i));                                   \
-    }                                                                         \
-  } while (0)
+inline void AsanCheckMemoryRegionIsPoisoned(const void* start, size_t size) {
+  // First, retrieve asan's internal shadow memory granularity.
+  size_t shadow_scale;
+  __asan_get_shadow_mapping(&shadow_scale, nullptr);
+  DCHECK(shadow_scale);
+  const size_t poisoning_granularity = 1 << shadow_scale;
+
+  // Then, get the subregion by aligning up and down the input region by
+  // poisoning granularity.
+  char* const aligned_start = reinterpret_cast<char*>(
+      (reinterpret_cast<uintptr_t>(start) + (poisoning_granularity - 1)) &
+      ~(poisoning_granularity - 1));
+  const intptr_t aligned_size =
+      (static_cast<intptr_t>(size) -
+       (aligned_start - static_cast<const char*>(start))) &
+      ~(poisoning_granularity - 1);
+
+  if (aligned_size <= 0) {
+    // Provided region is too small to check poisoness.
+    return;
+  }
+
+  // Finally, check every byte of this subregion.
+  for (int i = 0; i < aligned_size; i++) {
+    CHECK(__asan_address_is_poisoned(aligned_start + i));
+  }
+}
+
+#define ASAN_CHECK_MEMORY_REGION_IS_POISONED(start, size) \
+  AsanCheckMemoryRegionIsPoisoned(start, size)
 
 #else  // !V8_USE_ADDRESS_SANITIZER
 
