@@ -16,6 +16,52 @@
       "message": "Thanks Leszek! PTAL again.\nIf this looks good to you, I\u0027ll add Toon as a d8 owner.",
       "revId": "fddfd2e2634ae5f6af31cd672375a34ba6cda007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c72775_0567a72c",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4405,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T13:02:53Z",
+      "side": 1,
+      "message": "I wouldn\u0027t set this here, but rather require the tests to set it. Otherwise you may hide conflicts with someone explicitly setting --no-turbo-fast-api-calls.",
+      "range": {
+        "startLine": 4405,
+        "startChar": 6,
+        "endLine": 4405,
+        "endChar": 42
+      },
+      "revId": "fddfd2e2634ae5f6af31cd672375a34ba6cda007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9be42849_f22972a0",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T13:02:53Z",
+      "side": 1,
+      "message": "don\u0027t set this to false, but rather do a check for it like the stress_opt/always_opt check below (except after SetFlagsFromCommandLine)",
+      "range": {
+        "startLine": 4406,
+        "startChar": 6,
+        "endLine": 4406,
+        "endChar": 38
+      },
+      "revId": "fddfd2e2634ae5f6af31cd672375a34ba6cda007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
