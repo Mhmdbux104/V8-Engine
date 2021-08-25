@@ -87,6 +87,11 @@ LookupIterator::LookupIterator(Isolate* isolate, Handle<Object> receiver,
         name_ = isolate->factory()->SizeToString(index_);
       }
       name_ = isolate->factory()->InternalizeName(name_);
+    } else if (lookup_start_object_->IsJSModuleNamespace()) {
+      if (name_.is_null()) {
+        name_ = isolate->factory()->SizeToString(index_);
+      }
+      name_ = isolate->factory()->InternalizeName(name_);
     } else if (!name_.is_null() && !name_->IsInternalizedString()) {
       // Maintain the invariant that if name_ is present, it is internalized.
       name_ = Handle<Name>();
