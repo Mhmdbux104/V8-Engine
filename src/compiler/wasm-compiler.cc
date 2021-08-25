@@ -1327,6 +1327,17 @@ Node* WasmGraphBuilder::Select(Node *cond, Node* true_node,
                                Node* false_node, wasm::ValueType type) {
   MachineOperatorBuilder* m = mcgraph()->machine();
   wasm::ValueKind kind = type.kind();
+
+  // Short-circuit when |cond| is a constant.
+  Int32Matcher match(cond);
+  if (match.HasResolvedValue()) {
+    if (match.Is(0)) {
+      return false_node;
+    } else {
+      return true_node;
+    }
+  }
+
   // Lower to select if supported.
   if (kind == wasm::kF32 && m->Float32Select().IsSupported()) {
     return mcgraph()->graph()->NewNode(m->Float32Select().op(), cond,
