@@ -344,7 +344,17 @@ static void GetSharedFunctionInfoBytecodeOrBaseline(MacroAssembler* masm,
                                                     Label* is_baseline) {
   ASM_CODE_COMMENT(masm);
   Label done;
-  __ CompareObjectType(sfi_data, scratch1, scratch1, BASELINE_DATA_TYPE);
+  __ CompareObjectType(sfi_data, scratch1, scratch1, CODE_T_TYPE);
+  if (FLAG_debug_code) {
+    Label done_baseline_check;
+    __ b(ne, &done_baseline_check);
+    // Verify that the code kind is baseline code.
+    __ ldr(scratch1, FieldMemOperand(sfi_data, Code::kFlagsOffset));
+    __ DecodeField<Code::KindField>(scratch1);
+    __ cmp(scratch1, Operand(static_cast<int>(CodeKind::BASELINE)));
+    __ Assert(eq, AbortReason::kExpectedBaselineData);
+    __ bind(&done_baseline_check);
+  }
   __ b(eq, is_baseline);
   __ cmp(scratch1, Operand(INTERPRETER_DATA_TYPE));
   __ b(ne, &done);
@@ -1433,8 +1443,7 @@ void Builtins::Generate_InterpreterEntryTrampoline(MacroAssembler* masm) {
         &has_optimized_code_or_marker);
 
     // Load the baseline code into the closure.
-    __ ldr(r2, FieldMemOperand(kInterpreterBytecodeArrayRegister,
-                               BaselineData::kBaselineCodeOffset));
+    __ mov(r2, kInterpreterBytecodeArrayRegister);
     static_assert(kJavaScriptCallCodeStartRegister == r2, "ABI mismatch");
     ReplaceClosureCodeWithOptimizedCode(masm, r2, closure);
     __ JumpCodeObject(r2);
@@ -1834,7 +1843,8 @@ void OnStackReplacement(MacroAssembler* masm, bool is_interpreter) {
 
   // Load deoptimization data from the code object.
   // <deopt_data> = <code>[#deoptimization_data_offset]
-  __ ldr(r1, FieldMemOperand(r0, Code::kDeoptimizationDataOffset));
+  __ ldr(r1,
+         FieldMemOperand(r0, Code::kDeoptimizationDataOrInterpreterDataOffset));
 
   {
     ConstantPoolUnavailableScope constant_pool_unavailable(masm);
@@ -3528,7 +3538,7 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
   // always have baseline code.
   if (!is_osr) {
     Label start_with_baseline;
-    __ CompareObjectType(code_obj, r3, r3, BASELINE_DATA_TYPE);
+    __ CompareObjectType(code_obj, r3, r3, CODE_T_TYPE);
     __ b(eq, &start_with_baseline);
 
     // Start with bytecode as there is no baseline code.
@@ -3541,13 +3551,17 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
     // Start with baseline code.
     __ bind(&start_with_baseline);
   } else if (FLAG_debug_code) {
-    __ CompareObjectType(code_obj, r3, r3, BASELINE_DATA_TYPE);
+    __ CompareObjectType(code_obj, r3, r3, CODE_T_TYPE);
     __ Assert(eq, AbortReason::kExpectedBaselineData);
   }
 
-  // Load baseline code from baseline data.
-  __ ldr(code_obj,
-         FieldMemOperand(code_obj, BaselineData::kBaselineCodeOffset));
+  if (FLAG_debug_code) {
+    // Verify that the code kind is baseline code.
+    __ ldr(r3, FieldMemOperand(code_obj, Code::kFlagsOffset));
+    __ DecodeField<Code::KindField>(r3);
+    __ cmp(r3, Operand(static_cast<int>(CodeKind::BASELINE)));
+    __ Assert(eq, AbortReason::kExpectedBaselineData);
+  }
 
   // Load the feedback vector.
   Register feedback_vector = r2;
