@@ -50,6 +50,24 @@
       "message": "Should be good to land this now",
       "revId": "1af19efbb37ce00040084e6400700eacf4057b2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0511462c_723e5635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T09:08:09Z",
+      "side": 1,
+      "message": "thanks for the ping.",
+      "parentUuid": "1b816e40_393da9d8",
+      "revId": "1af19efbb37ce00040084e6400700eacf4057b2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
