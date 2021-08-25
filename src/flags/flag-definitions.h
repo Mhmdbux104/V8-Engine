@@ -859,6 +859,11 @@ DEFINE_BOOL(
     stress_gc_during_compilation, false,
     "simulate GC/compiler thread race related to https://crbug.com/v8/8520")
 DEFINE_BOOL(turbo_fast_api_calls, false, "enable fast API calls from TurboFan")
+// The fast API tests initialize an embedder object that never needs to be
+// serialized to the snapshot, so we don't have a
+// SerializeInternalFieldsCallback for it, so they are incompatible with
+// stress_snapshot.
+DEFINE_NEG_IMPLICATION(stress_snapshot, turbo_fast_api_calls)
 DEFINE_INT(reuse_opt_code_count, 0,
            "don't discard optimized code for the specified number of deopts.")
 DEFINE_BOOL(turbo_dynamic_map_checks, false,
