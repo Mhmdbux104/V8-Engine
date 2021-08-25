@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "752ff9d2_7a49f6f6",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-25T08:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29d3c3b3_979d2df4",
+      "range": {
+        "startLine": 3218,
+        "startChar": 13,
+        "endLine": 3218,
+        "endChar": 34
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "442f536b_cdca5fa7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d33872f_387b2f86",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-25T08:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "442f536b_cdca5fa7",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39f7e293_741ca089",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-24T15:07:54Z",
       "side": 1,
       "message": "If you make GetNextSymbolForRegExpLiteral return const AstRawString*, move this into parser-base?",
+      "range": {
+        "startLine": 412,
+        "startChar": 16,
+        "endLine": 412,
+        "endChar": 37
+      },
+      "revId": "e72682e2a0da5cbd1abc06de0107b6ad335d82fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35cdcbb2_b4d5a86b",
+        "filename": "src/parsing/preparser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-25T08:25:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39f7e293_741ca089",
       "range": {
         "startLine": 412,
         "startChar": 16,
