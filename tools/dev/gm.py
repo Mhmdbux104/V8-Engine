@@ -252,7 +252,13 @@ def _Notify(summary, body):
 def _GetMachine():
   # Once we migrate to Python3, this can use os.uname().machine.
   # The index-based access is compatible with all Python versions.
-  return os.uname()[4]
+  try:
+    return os.uname()[4]
+  except AttributeError:
+    if "PROCESSOR_ARCHITEW6432" in os.environ:
+      return os.environ.get("PROCESSOR_ARCHITEW6432", "")
+    else:
+      return os.environ.get("PROCESSOR_ARCHITECTURE", "")
 
 def GetPath(arch, mode):
   subdir = "%s.%s" % (arch, mode)
