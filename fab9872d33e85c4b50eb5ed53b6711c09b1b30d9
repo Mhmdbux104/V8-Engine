@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddd1793_2409e778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-25T17:52:55Z",
+      "side": 1,
+      "message": "Hi Deepti, ptal again, there has been many changes in these files so the merge conflict was quite large, have rebased since then. Thanks!",
+      "revId": "fab9872d33e85c4b50eb5ed53b6711c09b1b30d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
