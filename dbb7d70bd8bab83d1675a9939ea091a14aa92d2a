@@ -16,6 +16,23 @@
       "message": "Georg: PTAL.\nJakob: Please approve instruction-selector-loong64.cc.",
       "revId": "dbb7d70bd8bab83d1675a9939ea091a14aa92d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80bc2fb3_fb4204fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-25T13:51:03Z",
+      "side": 1,
+      "message": "+1 although you don\u0027t need my lgtm for loong64 (not sure why you asked me?)",
+      "revId": "dbb7d70bd8bab83d1675a9939ea091a14aa92d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
