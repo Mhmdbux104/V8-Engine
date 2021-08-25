@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f750622b_3e573fd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-25T11:10:22Z",
+      "side": 1,
+      "message": "ptal, delta in https://chromium-review.googlesource.com/c/v8/v8/+/3114064/1..6 (just cleanups)",
+      "revId": "c30908f8b2a39e967abf8dc1006ed380d8230fee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
