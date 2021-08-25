@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9dbc226_c15739c6",
+        "filename": "src/objects/code.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-25T01:26:34Z",
+      "side": 1,
+      "message": "This CL might cause larger memory overhead with compress pointer disabled.",
+      "revId": "ba7d8b35c5cbf3fe028e13bf8c34c2a528be8bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

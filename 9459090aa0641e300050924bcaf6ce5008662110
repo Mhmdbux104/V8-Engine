@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e910abd_e2225447",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-mac.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-25T01:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f3a740e_86411af3",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea3481e1_03563d3a",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "I think we should keep the \u0027ALIGN 4\u0027 special case for windows, please remove your added comment.",
       "parentUuid": "65a3afd0_3daf4a59",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a565c08_86b7c2c6",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-25T01:26:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da5bb7a_31081a8f",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
