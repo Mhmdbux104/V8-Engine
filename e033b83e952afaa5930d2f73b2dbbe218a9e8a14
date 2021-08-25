@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "794a48d1_a7752571",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1091,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T08:32:08Z",
+      "side": 1,
+      "message": "nit: no need for template \u003c\u003e here, template specialization doesn\u0027t happen for methods so this is method is chosen via overload resolution rather than template specialization.",
+      "range": {
+        "startLine": 1091,
+        "startChar": 2,
+        "endLine": 1091,
+        "endChar": 13
+      },
+      "revId": "e033b83e952afaa5930d2f73b2dbbe218a9e8a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf765383_4629c8b5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T08:32:08Z",
+      "side": 1,
+      "message": "isn\u0027t this an infinite loop in the parser case?",
+      "range": {
+        "startLine": 1095,
+        "startChar": 4,
+        "endLine": 1095,
+        "endChar": 19
+      },
+      "revId": "e033b83e952afaa5930d2f73b2dbbe218a9e8a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba8f813_d1e9b4f2",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T08:32:08Z",
+      "side": 1,
+      "message": "is this needed, now that js_pattern is an AstRawString*?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 32,
+        "endLine": 1459,
+        "endChar": 64
+      },
+      "revId": "e033b83e952afaa5930d2f73b2dbbe218a9e8a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
