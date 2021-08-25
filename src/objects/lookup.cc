@@ -1281,7 +1281,13 @@ LookupIterator::State LookupIterator::LookupInRegularHolder(
       }
     } else  // NOLINT(readability/braces)
 #endif      // V8_ENABLE_WEBASSEMBLY
-    {
+        if (V8_UNLIKELY(holder.IsJSModuleNamespace())) {
+      NameDictionary dict = holder.property_dictionary(isolate_);
+      DCHECK(!name_->is_null());
+      number_ = dict.FindEntry(isolate(), name_);
+      if (number_.is_not_found()) return NotFound(holder);
+      property_details_ = dict.DetailsAt(number_);
+    } else {
       JSObject js_object = JSObject::cast(holder);
       ElementsAccessor* accessor = js_object.GetElementsAccessor(isolate_);
       FixedArrayBase backing_store = js_object.elements(isolate_);

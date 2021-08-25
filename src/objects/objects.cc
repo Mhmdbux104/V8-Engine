@@ -1164,6 +1164,14 @@ MaybeHandle<Object> Object::GetProperty(LookupIterator* it,
         if (it->HasAccess()) break;
         return JSObject::GetPropertyWithFailedAccessCheck(it);
       case LookupIterator::ACCESSOR:
+        if (it->GetHolder<Object>()->IsJSModuleNamespace()) {
+          JSModuleNamespace holder =
+              JSModuleNamespace::cast(*it->GetHolder<Object>());
+          Handle<Name> name = it->GetName();
+          CHECK(name->IsString());
+          Handle<String> key(String::cast(*name), it->isolate());
+          return holder.GetExport(it->isolate(), key);
+        }
         return GetPropertyWithAccessor(it);
       case LookupIterator::INTEGER_INDEXED_EXOTIC:
         return it->isolate()->factory()->undefined_value();
@@ -2518,7 +2526,8 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       }
 
       case LookupIterator::ACCESSOR: {
-        if (it->IsReadOnly()) {
+        if (it->IsReadOnly() ||
+            it->GetHolder<Object>()->IsJSModuleNamespace()) {
           return WriteToReadOnlyProperty(it, value, should_throw);
         }
         Handle<Object> accessors = it->GetAccessors();
