@@ -16,6 +16,29 @@
       "message": "Hi Leszek, could you PTAL? Thanks!",
       "revId": "ebb711cbf4100fa47423b266d4442e4cfbe1b5cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e759fb3a_c8851688",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-25T10:57:03Z",
+      "side": 1,
+      "message": "this is less about --turbo-fast-api-calls itself, and more about the \"FastCAPI\" method exposed to d8, right? Maybe there should be a separate d8 flag for --expose-fast-api that fails if FLAG_stress_snapshot is set? cf. \"Flag --no-always-opt is incompatible with --stress-opt.\" in d8.cc.\n\nOtherwise, you\u0027ll hit issues when enabling turbo_fast_api_calls by default.",
+      "range": {
+        "startLine": 866,
+        "startChar": 40,
+        "endLine": 866,
+        "endChar": 60
+      },
+      "revId": "ebb711cbf4100fa47423b266d4442e4cfbe1b5cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
