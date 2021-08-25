@@ -16,6 +16,23 @@
       "message": "Hi Adam, ptal, tahnks!",
       "revId": "a790ecf7ce86a80b9a14a4b72b06002f40b1fc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec7bd10_d1f4e7b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-25T22:55:16Z",
+      "side": 1,
+      "message": "lgtm code-structure-wise, trusting you \u0026 Marat on the codegen change",
+      "revId": "a790ecf7ce86a80b9a14a4b72b06002f40b1fc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
