@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b074e4ae_376603e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-25T08:07:38Z",
+      "side": 1,
+      "message": "lgtm, I am in parallel looking what the issue is\n\nThe revert can be rolled and the only consequence is a benign race (CF issue) staying open a bit longer",
+      "revId": "95b77cd3754d74fbb710521c2be5317dfed1d979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
