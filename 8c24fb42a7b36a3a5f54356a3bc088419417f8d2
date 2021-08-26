@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ffbe48_1b96d828",
+        "filename": "src/heap/cppgc/memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-26T07:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9fd630_5315d5e1",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 38
+      },
+      "revId": "8c24fb42a7b36a3a5f54356a3bc088419417f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e37513b_5556db3d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-26T07:12:52Z",
       "side": 1,
       "message": "nit: I\u0027d slightly prefer (a % b) \u003d\u003d 0",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 66
+      },
+      "revId": "8c24fb42a7b36a3a5f54356a3bc088419417f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5857b162_16cecd00",
+        "filename": "src/heap/cppgc/platform.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-26T07:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e37513b_5556db3d",
       "range": {
         "startLine": 59,
         "startChar": 10,
