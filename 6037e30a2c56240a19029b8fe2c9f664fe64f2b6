@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57cff6c2_579cc3d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-26T16:41:18Z",
+      "side": 1,
+      "message": "Btw, did we add numfuzz trybots? I thought we did, but I can\u0027t find them...",
+      "revId": "6037e30a2c56240a19029b8fe2c9f664fe64f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "618b5905_2214fa2d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-26T16:41:18Z",
+      "side": 1,
+      "message": "Note that there\u0027s an optimization for memory and speed here. Could you apply the same optimizations as above? I.e. there is OUTCOMES_PASS and OUTCOMES_PASS_OR_TIMEOUT as a special case. Additionally also ensure that we don\u0027t have PASS twice in the list.",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 53
+      },
+      "revId": "6037e30a2c56240a19029b8fe2c9f664fe64f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f29823_a2567b44",
@@ -14,6 +54,30 @@
       "writtenOn": "2021-08-26T00:30:56Z",
       "side": 1,
       "message": "suggestion for a new name? And should the name be changed in the first place? because it already implies that we are allowed to pass the test since it says forgive timeout and not expect timeout.",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 24
+      },
+      "revId": "6037e30a2c56240a19029b8fe2c9f664fe64f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38e24aff_f5bcb190",
+        "filename": "tools/testrunner/testproc/expectation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-26T16:41:18Z",
+      "side": 1,
+      "message": "Maybe let\u0027s make this numfuzz specific and call it NumFuzzProc? Or ExpectationProc since we change expectations?",
+      "parentUuid": "03f29823_a2567b44",
       "range": {
         "startLine": 10,
         "startChar": 6,
