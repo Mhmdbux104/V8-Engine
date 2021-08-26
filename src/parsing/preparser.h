@@ -1019,6 +1019,21 @@ class PreParser : public ParserBase<PreParser> {
       LanguageMode language_mode,
       ZonePtrList<const AstRawString>* arguments_for_wrapped_function);
 
+  Expression ParseClassMethodOrAccessor(Identifier prop_name,
+                                        FunctionKind function_kind,
+                                        int name_token_position) {
+    return ParseFunctionLiteral(
+        prop_name, scanner()->location(), kSkipFunctionNameCheck, function_kind,
+        name_token_position, FunctionSyntaxKind::kAccessorOrMethod,
+        language_mode(), nullptr);
+  }
+
+  Expression ParseClassMemberInitializerAssignment() {
+    return ParseAssignmentExpression();
+  }
+
+  void DeclareClassMemeber();
+
   PreParserExpression InitializeObjectLiteral(PreParserExpression literal) {
     return literal;
   }
@@ -1262,6 +1277,7 @@ class PreParser : public ParserBase<PreParser> {
     }
     if (class_info->has_instance_members) {
       GetNextFunctionLiteralId();
+      scope->set_initializer_scope(class_info->instance_members_scope);
     }
     return PreParserExpression::Default();
   }

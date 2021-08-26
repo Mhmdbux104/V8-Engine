@@ -641,8 +641,11 @@ bool DeclarationScope::Analyze(ParseInfo* info) {
   // 1) top-level code,
   // 2) a function/eval/module on the top-level
   // 3) a function/eval in a scope that was already resolved.
+  // 4) a instance member initialization in a class scope that's not yet
+  //    resolved.
   DCHECK(scope->is_script_scope() || scope->outer_scope()->is_script_scope() ||
-         scope->outer_scope()->already_resolved_);
+         scope->outer_scope()->already_resolved_ ||
+         scope->outer_scope()->IsReparsedClassScope());
 
   // The outer scope is never lazy.
   scope->set_should_eager_compile();
@@ -666,6 +669,13 @@ bool DeclarationScope::Analyze(ParseInfo* info) {
   scope->CheckZones();
 #endif
 
+  if (scope->outer_scope() != nullptr &&
+      scope->outer_scope()->IsReparsedClassScope()) {
+    DCHECK(scope->is_declaration_scope());
+    DCHECK_EQ(scope->AsDeclarationScope()->function_kind(),
+              FunctionKind::kClassMembersInitializerFunction);
+    scope->outer_scope()->AsClassScope()->DoneReparseForInitialization();
+  }
   return true;
 }
 
@@ -1292,13 +1302,22 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
     return false;
   }
 
-  if (!ResolveVariablesRecursively(info->scope())) {
+  DCHECK_EQ(this, info->scope());
+  // Allocate variables for the the class scope too if `scope` is an instance
+  // member function scope being reparsed.
+  bool is_reparsed_instance_initializer_scope =
+      IsReparsedInstanceInitializerScope();
+  Scope* scope = is_reparsed_instance_initializer_scope ? outer_scope() : this;
+
+  if (!scope->ResolveVariablesRecursively(scope)) {
     DCHECK(info->pending_error_handler()->has_pending_error());
     return false;
   }
 
   // Don't allocate variables of preparsed scopes.
-  if (!was_lazily_parsed()) AllocateVariablesRecursively();
+  if (!was_lazily_parsed() || is_reparsed_instance_initializer_scope) {
+    scope->AllocateVariablesRecursively();
+  }
 
   return true;
 }
@@ -1868,6 +1887,8 @@ void Scope::Print(int n) {
     if (scope->needs_private_name_context_chain_recalc()) {
       Indent(n1, "// needs #-name context chain recalc\n");
     }
+    Indent(n1, "// ");
+    PrintF("%s\n", FunctionKind2String(scope->function_kind()));
   }
   if (num_stack_slots_ > 0) {
     Indent(n1, "// ");
@@ -1959,6 +1980,18 @@ void Scope::CheckZones() {
   });
 }
 #endif  // DEBUG
+
+bool Scope::IsReparsedClassScope() const {
+  return is_class_scope() &&
+         AsClassScope()->is_being_reparsed_for_initialization();
+}
+
+bool Scope::IsReparsedInstanceInitializerScope() const {
+  return is_declaration_scope() &&
+         AsDeclarationScope()->function_kind() ==
+             FunctionKind::kClassMembersInitializerFunction &&
+         outer_scope()->IsReparsedClassScope();
+}
 
 Variable* Scope::NonLocal(const AstRawString* name, VariableMode mode) {
   // Declare a new non-local.
@@ -2213,6 +2246,15 @@ void UpdateNeedsHoleCheck(Variable* var, VariableProxy* proxy, Scope* scope) {
   // exporting module itself requires hole checks.
   if (var->location() == VariableLocation::MODULE && !var->IsExport()) {
     return SetNeedsHoleCheck(var, proxy);
+  }
+
+  if (scope->IsReparsedClassScope()) {
+    // We don't have access to the variable source positions during reparsing,
+    // so we will use update the check based on the variable flags.
+    if (var->initialization_flag() == kNeedsInitialization) {
+      SetNeedsHoleCheck(var, proxy);
+    }
+    return;
   }
 
   // Check if the binding really needs an initialization check. The check
@@ -2655,6 +2697,14 @@ bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
     default:
       return false;
   }
+}
+
+void ClassScope::PrepareForReparseForInitialization() {
+  is_being_reparsed_for_initialization_ = true;
+}
+
+void ClassScope::DoneReparseForInitialization() {
+  is_being_reparsed_for_initialization_ = false;
 }
 
 Variable* ClassScope::DeclarePrivateName(const AstRawString* name,
