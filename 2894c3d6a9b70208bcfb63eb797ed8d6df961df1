@@ -24,6 +24,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2812935f_c972300c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T06:29:38Z",
+      "side": 1,
+      "message": "Yes, there are other use sites that pass IdentifierT.",
+      "parentUuid": "29cb0411_e8271214",
+      "range": {
+        "startLine": 1093,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 3
+      },
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f64f91dc_22667437",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T06:29:38Z",
+      "side": 1,
+      "message": "I had to remove the DCHECK(PreParserIdentifier.IsDefault()) again; we call this prior to `Next()` in `ParseRegExpLiteral`, thus `GetIdentifierHelper` looks at the wrong `scanner-\u003ecurrent_token()`.",
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03469d2_181dda76",
@@ -37,6 +78,30 @@
       "writtenOn": "2021-08-25T15:01:29Z",
       "side": 1,
       "message": "no longer impl()",
+      "range": {
+        "startLine": 1795,
+        "startChar": 7,
+        "endLine": 1795,
+        "endChar": 15
+      },
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86106105_637fd095",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1795,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T06:29:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03469d2_181dda76",
       "range": {
         "startLine": 1795,
         "startChar": 7,

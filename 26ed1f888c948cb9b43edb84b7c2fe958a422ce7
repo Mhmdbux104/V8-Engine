@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90e915b9_acd79e61",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T06:29:38Z",
+      "side": 1,
+      "message": "So I tried a few different approaches, and didn\u0027t really like any of them. \n\nMaking the arg1 a first-class citizen: The \u0027max 1 arg\u0027 limitation is not just here but extends to JSMessageObject (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/pending-compilation-error-handler.cc;l\u003d124;drc\u003d2e3b822f787c5c328f9ae7a3140ff04165b11bfa). So while we could extend support in MessageDetails itself, the use remains very limited and only allows a const char* arg1 in errors (not warnings).\n\nExpand kMalformedRegExp into multiple message templates with 1 arg each: It\u0027s possible, but feels useless. The problem is the artificial limitation to \u003c\u003d1 arg in MessageDetails, not that kMalformedRegExp has 2 args.\n\nI think the most pragmatic approach is the one I use currently - allow a 2nd arg just for this special case. If we run into issues here again in the future, we could refactor the whole thing with proper support.\n\nRenamed ArgumentString -\u003e Arg0String.",
+      "parentUuid": "a966cfc8_d5d49c6e",
+      "revId": "26ed1f888c948cb9b43edb84b7c2fe958a422ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d3c9b393_874dca77",
         "filename": "test/mjsunit/regress/regress-crbug-435825.js",
         "patchSetId": 3
