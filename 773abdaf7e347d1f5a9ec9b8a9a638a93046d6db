@@ -33,6 +33,23 @@
       "message": "Ping",
       "revId": "773abdaf7e347d1f5a9ec9b8a9a638a93046d6db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140cb844_50bfb83e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-26T01:00:03Z",
+      "side": 1,
+      "message": "lgtm, thank you for your patience",
+      "revId": "773abdaf7e347d1f5a9ec9b8a9a638a93046d6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
