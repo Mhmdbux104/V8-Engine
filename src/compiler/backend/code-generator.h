@@ -243,6 +243,10 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   // ===========================================================================
   // ============= Architecture-specific code generation methods. ==============
   // ===========================================================================
+#ifdef V8_TARGET_ARCH_ARM64
+  bool ComputeGPAndFPParams(int num_parameters, int& num_gp_params,
+                            int& num_fp_params);
+#endif  // V8_TARGET_ARCH_ARM64
 
   CodeGenResult AssembleArchInstruction(Instruction* instr);
   void AssembleArchJump(RpoNumber target);
