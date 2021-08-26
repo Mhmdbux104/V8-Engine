@@ -1327,6 +1327,7 @@ Node* WasmGraphBuilder::Select(Node *cond, Node* true_node,
                                Node* false_node, wasm::ValueType type) {
   MachineOperatorBuilder* m = mcgraph()->machine();
   wasm::ValueKind kind = type.kind();
+
   // Lower to select if supported.
   if (kind == wasm::kF32 && m->Float32Select().IsSupported()) {
     return mcgraph()->graph()->NewNode(m->Float32Select().op(), cond,
