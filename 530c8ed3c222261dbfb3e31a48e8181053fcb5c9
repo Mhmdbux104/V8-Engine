@@ -34,6 +34,23 @@
       "parentUuid": "caee8407_2da3a82e",
       "revId": "530c8ed3c222261dbfb3e31a48e8181053fcb5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f053458_4cd2040f",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T07:17:44Z",
+      "side": 1,
+      "message": "Could you move this inside next to other arches?\n\n #if defined(USE_SIMULATOR) \u0026\u0026 (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_RISCV64)",
+      "revId": "530c8ed3c222261dbfb3e31a48e8181053fcb5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
