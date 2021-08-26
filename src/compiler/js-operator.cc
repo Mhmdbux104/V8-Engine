@@ -1174,7 +1174,7 @@ const Operator* JSOperatorBuilder::StoreGlobal(LanguageMode language_mode,
   return zone()->New<Operator1<StoreGlobalParameters>>(   // --
       IrOpcode::kJSStoreGlobal, Operator::kNoProperties,  // opcode
       "JSStoreGlobal",                                    // name
-      kArity, 1, 1, 0, 1, 2,                              // counts
+      kArity, 1, 1, 1, 1, 2,                              // counts
       parameters);                                        // parameter
 }
 
