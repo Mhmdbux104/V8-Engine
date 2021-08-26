@@ -28,6 +28,10 @@ Handle<WasmInstanceObject> CompileModule(Zone* zone, Isolate* isolate,
   MaybeHandle<WasmInstanceObject> maybe_instance =
       CompileAndInstantiateForTesting(
           isolate, &thrower, ModuleWireBytes(buffer.begin(), buffer.end()));
+  if (thrower.error()) {
+    // This should not happen. Print an error for debugging and fail.
+    FATAL("%s", thrower.error_msg());
+  }
   return maybe_instance.ToHandleChecked();
 }
 
