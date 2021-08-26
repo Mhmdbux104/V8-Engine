@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fc5418_03d066e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-26T10:29:25Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "c66c3e309cd340588ae5b9cb1a58d57593763e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5dc3d1_11b093a6",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-26T10:29:25Z",
+      "side": 1,
+      "message": "nit: arg0_ for all three here.",
+      "range": {
+        "startLine": 142,
+        "startChar": 26,
+        "endLine": 142,
+        "endChar": 30
+      },
+      "revId": "c66c3e309cd340588ae5b9cb1a58d57593763e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7749a3_b2f01e68",
+        "filename": "src/parsing/pending-compilation-error-handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-26T10:29:25Z",
+      "side": 1,
+      "message": "nit: arg0_type_",
+      "range": {
+        "startLine": 147,
+        "startChar": 9,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "c66c3e309cd340588ae5b9cb1a58d57593763e45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

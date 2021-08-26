@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0da2f1cc_8211c921",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 1098,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-26T10:29:25Z",
+      "side": 1,
+      "message": "I see, in that case minor and optional preference for having ReportMessage call impl()-\u003eReportMessageAt(...), and moving this overload to preparser.h (along with a `using ParserBase::ReportMessageAt` to pull in the other overload).",
+      "parentUuid": "2812935f_c972300c",
+      "range": {
+        "startLine": 1093,
+        "startChar": 0,
+        "endLine": 1098,
+        "endChar": 3
+      },
+      "revId": "2894c3d6a9b70208bcfb63eb797ed8d6df961df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f64f91dc_22667437",
