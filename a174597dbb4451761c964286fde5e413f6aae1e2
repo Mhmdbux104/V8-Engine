@@ -50,6 +50,41 @@
       "message": "I\u0027m not opposed to adding these, but I\u0027m curious if you added this because you care about getting a nicer DCHECK error message, or if it was a lint error that pushed you to it? (Thanks for answering my questions as I spin back up on code reviewing 😊)",
       "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b408592_571096c7",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-26T16:51:56Z",
+      "side": 1,
+      "message": "Without this, the DCHECK_NE in [1] will not compile at all, since DCHECK_NE uses operator !\u003d. And actually, since I only defined !\u003d(Operator, XMMRegisteR), if I flipped the arguments in that DCHECK_NE, it will also not compile.\n\nThe DCHECK needs to handle the case where the template parameter (Op), is an Operand or XMMRegister:\n- on x64, these are completely different things, if we compare them, the are always NE\n- on ia32, an Operand can wrap XMMRegister, so we need to use Operand::is_reg to check them\n\nMy original solution was to create a helper template function to do the comparison, together with an #ifdef IA32 for the Operand::is_reg, but I landed on this approach to reuse DCHECK_NE which I thought was more concise.\n\nThe other workaround is to remove the DCHECK_NE altogether, but I think that DCHECK is actually useful and might have helped caught a bug when I was first implementing.",
+      "parentUuid": "f32e4bb2_e0314f71",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b629a118_2f50c5e6",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-26T16:51:56Z",
+      "side": 1,
+      "message": "[1] this DCHECK_NE",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
