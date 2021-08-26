@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91fc408d_1845a764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-26T16:29:21Z",
+      "side": 1,
+      "message": "Thanks! I have a few comments.",
+      "revId": "1be0e1de3d195354c2718a736c4808b4c1a97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8a5510_e384d294",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-26T16:29:21Z",
+      "side": 1,
+      "message": "You can drop this \u0027if\u0027, calling Generate\u003ckVoid\u003e is fine.",
+      "revId": "1be0e1de3d195354c2718a736c4808b4c1a97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1340451_6fbf19b1",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-26T16:29:21Z",
+      "side": 1,
+      "message": "ref.eq always returns an i32. You should drop this template parameter.",
+      "revId": "1be0e1de3d195354c2718a736c4808b4c1a97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f30752d_8ffc59ae",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-26T16:29:21Z",
+      "side": 1,
+      "message": "ref.as_non_null returns a non-nullable type, so for it to work properly we need to introduce non-nullable types first. Please drop it from this CL and we can implement it later.",
+      "revId": "1be0e1de3d195354c2718a736c4808b4c1a97798",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
