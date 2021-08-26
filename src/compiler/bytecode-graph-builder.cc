@@ -1616,7 +1616,7 @@ void BytecodeGraphBuilder::VisitStaGlobal() {
   const Operator* op = javascript()->StoreGlobal(language_mode, name, feedback);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
   Node* node = NewNode(op, value, feedback_vector_node());
-  environment()->RecordAfterState(node, Environment::kAttachFrameState);
+  environment()->BindAccumulator(node, Environment::kAttachFrameState);
 }
 
 void BytecodeGraphBuilder::VisitStaInArrayLiteral() {
