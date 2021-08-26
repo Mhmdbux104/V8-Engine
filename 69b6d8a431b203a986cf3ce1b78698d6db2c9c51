@@ -259,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "65cdb4e1_13d8ec5f",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:15:43Z",
+      "side": 1,
+      "message": "Yes there\u0027s a 1:1 immutable correspondence between CDC and Code.",
+      "parentUuid": "00d36649_3d2f4088",
+      "range": {
+        "startLine": 191,
+        "startChar": 25,
+        "endLine": 191,
+        "endChar": 34
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "097e7f6f_3c46737c",
