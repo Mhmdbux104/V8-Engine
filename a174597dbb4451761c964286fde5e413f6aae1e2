@@ -108,6 +108,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "70a9562e_a2869f9c",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-26T17:10:19Z",
+      "side": 1,
+      "message": "K, apologies for not being clear about what I was asking! IMHO it might be overkill for a single DCHECK (especially since in this case it\u0027s not a long expression inside). For me, the main advantage of DCHECK_EQ/NE is the error message you get when it fails, but that\u0027s not really an advantage in this case since there\u0027s no printably-interesting thing that you\u0027re checking against.",
+      "parentUuid": "9864a56f_4fe1570e",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b629a118_2f50c5e6",
         "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
         "patchSetId": 1
