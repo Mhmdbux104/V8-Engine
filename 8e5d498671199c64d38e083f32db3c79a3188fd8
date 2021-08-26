@@ -16,6 +16,23 @@
       "message": "patchset 6 adds more complexity for supporting live bytes verification (otherwise it fails due to bytes allocated in prefinalizers).",
       "revId": "8e5d498671199c64d38e083f32db3c79a3188fd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fb1f75_8034b5fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-26T14:33:30Z",
+      "side": 1,
+      "message": "I think we can move ahead with this CL. There were no objections (and only a single response) on the mail thread.",
+      "revId": "8e5d498671199c64d38e083f32db3c79a3188fd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
