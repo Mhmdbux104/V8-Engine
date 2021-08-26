@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4291deb7_c848eb32",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4405,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-26T12:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3c72775_0567a72c",
+      "range": {
+        "startLine": 4405,
+        "startChar": 6,
+        "endLine": 4405,
+        "endChar": 42
+      },
+      "revId": "fddfd2e2634ae5f6af31cd672375a34ba6cda007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9be42849_f22972a0",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-08-25T13:02:53Z",
       "side": 1,
       "message": "don\u0027t set this to false, but rather do a check for it like the stress_opt/always_opt check below (except after SetFlagsFromCommandLine)",
+      "range": {
+        "startLine": 4406,
+        "startChar": 6,
+        "endLine": 4406,
+        "endChar": 38
+      },
+      "revId": "fddfd2e2634ae5f6af31cd672375a34ba6cda007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "890ac957_331f3cf3",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-08-26T12:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9be42849_f22972a0",
       "range": {
         "startLine": 4406,
         "startChar": 6,
