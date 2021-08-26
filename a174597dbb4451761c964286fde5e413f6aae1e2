@@ -126,6 +126,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a7c95b0_8c241176",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-26T17:52:12Z",
+      "side": 1,
+      "message": "Got it. There are a couple of places in code-generator-ia32.cc where we call Operand::is_reg(XMMRegister), we can probably change those to use operator\u003d\u003d.\nFor now I\u0027ll remove operator\u003d\u003d, since we only use operator!\u003d in this change.",
+      "parentUuid": "70a9562e_a2869f9c",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b629a118_2f50c5e6",
         "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
         "patchSetId": 1
