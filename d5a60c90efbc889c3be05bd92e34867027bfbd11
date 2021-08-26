@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "401f7164_7a147fba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-26T13:11:30Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t love the extra bytecode generated but I also didn\u0027t love implicit reliance on StoreGlobalIC behaviour...",
+      "revId": "d5a60c90efbc889c3be05bd92e34867027bfbd11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
