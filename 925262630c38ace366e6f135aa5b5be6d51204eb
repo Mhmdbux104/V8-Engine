@@ -85,6 +85,23 @@
       "message": "Thanks Mythri for all the great work!",
       "revId": "925262630c38ace366e6f135aa5b5be6d51204eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c542b0_7cd2a4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1145189
+      },
+      "writtenOn": "2021-08-26T12:29:42Z",
+      "side": 1,
+      "message": "Thanks all! I am going to miss working on V8 with all of you.",
+      "revId": "925262630c38ace366e6f135aa5b5be6d51204eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
