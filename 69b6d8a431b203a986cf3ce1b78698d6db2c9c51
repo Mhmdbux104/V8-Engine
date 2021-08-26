@@ -172,6 +172,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "702ddc3c_d959a6fc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-26T08:08:17Z",
+      "side": 1,
+      "message": "I\u0027d rather not, at least in the GC parts, as it hides the edge which is what we generally would like to know in this area.",
+      "parentUuid": "97cd1d3a_47cdade1",
+      "range": {
+        "startLine": 2351,
+        "startChar": 22,
+        "endLine": 2351,
+        "endChar": 54
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "efeb19dd_396923cd",
@@ -207,6 +231,52 @@
         "startChar": 27,
         "endLine": 2368,
         "endChar": 44
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00d36649_3d2f4088",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-26T08:08:17Z",
+      "side": 1,
+      "message": "Just to double check (this is what you have asked on chat I think): This edge is immutable, right?\n\nMaybe Igor can also comment here.",
+      "range": {
+        "startLine": 191,
+        "startChar": 25,
+        "endLine": 191,
+        "endChar": 34
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097e7f6f_3c46737c",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-26T08:08:17Z",
+      "side": 1,
+      "message": "TIL, first time I have seen this pattern :)",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 218,
+        "endChar": 55
       },
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
