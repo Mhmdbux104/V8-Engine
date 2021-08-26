@@ -52,6 +52,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3356317f_15558686",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-26T09:48:40Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb037a5_2eed158c",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-26T09:48:40Z",
+      "side": 1,
+      "message": "Looks like it might be worth extracting this code to a helper function.",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34230338_466164ac",
@@ -156,6 +190,30 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "I\u0027d avoid the _t naming since it\u0027s such a common C naming pattern for types.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 12,
+        "endLine": 2350,
+        "endChar": 27
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3f19a3_2501d353",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-26T09:48:40Z",
+      "side": 1,
+      "message": "baseline_codet!",
+      "parentUuid": "8616aaf5_c473c467",
       "range": {
         "startLine": 2350,
         "startChar": 12,
@@ -383,6 +441,23 @@
         "endLine": 286,
         "endChar": 33
       },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790eba02_b12fb96f",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-08-26T09:48:40Z",
+      "side": 1,
+      "message": "While you are here, could you please replace 2 occurrences of `V8_EXTERNAL_CODE_SPACE_BOOL ? CODE_DATA_CONTAINER_TYPE : CODE_TYPE` with `CODE_T_TYPE`?",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
