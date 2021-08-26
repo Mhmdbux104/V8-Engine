@@ -33,6 +33,23 @@
       "message": "Also +Adam for OWNER, Shu for MTV_SF sheriff fyi.",
       "revId": "5ae3ab602c0bec69603abe993e01afbfa6d965f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50bcbcbc_83d2b791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-26T00:08:42Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "5ae3ab602c0bec69603abe993e01afbfa6d965f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
