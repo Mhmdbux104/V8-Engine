@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5f2236b_6d77f614",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Tracking bug?",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "54279f66_4ac3afa2",
@@ -14,6 +31,308 @@
       "writtenOn": "2021-08-25T15:49:09Z",
       "side": 1,
       "message": "Jakob, PTAL overall\nMichael, PTAL visiting/flushing logic in src/heap\nIgor, PTAL uses of CodeT",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34230338_466164ac",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Could we swap rcx/kInterpreterBytecodeArrayRegister below instead of this move? (\u003d make rcx scratch and jump to kInterpreterBytecodeArrayRegister).",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93e8b44_f8b73fe4",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "{} please",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3761786a_97621c72",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Perhaps move this to DiscardAllBaselineCode",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9980e11b_65512a47",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "When, now?",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5c07dd_acc596cd",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "I really wish we had union types for cases like this, that\u0027s one thing torque does well.",
+      "range": {
+        "startLine": 953,
+        "startChar": 11,
+        "endLine": 953,
+        "endChar": 21
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8616aaf5_c473c467",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "I\u0027d avoid the _t naming since it\u0027s such a common C naming pattern for types.",
+      "range": {
+        "startLine": 2350,
+        "startChar": 12,
+        "endLine": 2350,
+        "endChar": 27
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97cd1d3a_47cdade1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Wdyt about adding a SFI::code(AcquireLoadTag) method to wrap this?",
+      "range": {
+        "startLine": 2351,
+        "startChar": 22,
+        "endLine": 2351,
+        "endChar": 54
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efeb19dd_396923cd",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2352,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "👍 to make the atomic tags explicit.",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79306c38_49ab7b71",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Likewise here, a typed set_bytecode_array or so would be great.",
+      "range": {
+        "startLine": 2368,
+        "startChar": 27,
+        "endLine": 2368,
+        "endChar": 44
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f934f41a_e09cf2fc",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "I\u0027d prefer naming this and all related spots interpreter_data_or_bytecode.",
+      "range": {
+        "startLine": 286,
+        "startChar": 17,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4231ec_40d996df",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Please define an accessor for this (it\u0027s a bit unexpected to read directly through the offset).",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c669e12_862694f6",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "Please add the tag here, too",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15570441_61aa8e28",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "FromCodeT doesn\u0027t need the tag?",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3bd14d_7ce000b1",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86539f0b_2bf4e26e",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "And here",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d40814b_abaaba8c",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-26T08:05:08Z",
+      "side": 1,
+      "message": "nit: FlushBaselineCode seems more appropriate",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
