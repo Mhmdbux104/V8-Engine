@@ -16,6 +16,40 @@
       "message": "Hi Adam, ptal, thanks!",
       "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148e6bd5_d4143080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-26T16:29:53Z",
+      "side": 1,
+      "message": "lgtm, non-blocking question below",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32e4bb2_e0314f71",
+        "filename": "src/codegen/ia32/assembler-ia32.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-26T16:29:53Z",
+      "side": 1,
+      "message": "I\u0027m not opposed to adding these, but I\u0027m curious if you added this because you care about getting a nicer DCHECK error message, or if it was a lint error that pushed you to it? (Thanks for answering my questions as I spin back up on code reviewing 😊)",
+      "revId": "a174597dbb4451761c964286fde5e413f6aae1e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
