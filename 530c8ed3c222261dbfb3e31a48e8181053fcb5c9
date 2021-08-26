@@ -69,6 +69,24 @@
       "message": "Could you move this inside next to other arches?\n\n #if defined(USE_SIMULATOR) \u0026\u0026 (V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_ARM || V8_TARGET_ARCH_RISCV64)",
       "revId": "530c8ed3c222261dbfb3e31a48e8181053fcb5c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b5aec39_f42528ad",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-08-26T08:16:36Z",
+      "side": 1,
+      "message": "The bug has been filed at https://bugs.chromium.org/p/v8/issues/detail?id\u003d12144.\nBecause we also captured the same bug on RISCV64 native running, this workaround should be applied to both simulator mode and native mode. It seems ARM only workaround for simulator mode. So I keep this out side of ARM ARCH.",
+      "parentUuid": "9f053458_4cd2040f",
+      "revId": "530c8ed3c222261dbfb3e31a48e8181053fcb5c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
