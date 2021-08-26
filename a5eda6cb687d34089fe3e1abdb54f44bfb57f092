@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d44255e_b06f98ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-26T22:47:27Z",
+      "side": 1,
+      "message": "Ptal, movaps is 1 byte shorter than movapd and does the same thing, thanks!",
+      "revId": "a5eda6cb687d34089fe3e1abdb54f44bfb57f092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
