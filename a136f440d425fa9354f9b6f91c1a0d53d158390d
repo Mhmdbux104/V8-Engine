@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29659e6_ad560ec5",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T12:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9642da15_28f46c62",
+      "range": {
+        "startLine": 457,
+        "startChar": 0,
+        "endLine": 457,
+        "endChar": 10
+      },
+      "revId": "a136f440d425fa9354f9b6f91c1a0d53d158390d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bbd3005_9c4a256c",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-27T03:36:17Z",
       "side": 1,
       "message": "What about \"WriteInitExpressionWithEnd\", similar to \"addBodyWithEnd\" here: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/wasm/wasm-module-builder.js;l\u003d1118;drc\u003dce8812aceba619dbe5c06f7d6261793db490a520",
+      "range": {
+        "startLine": 458,
+        "startChar": 5,
+        "endLine": 458,
+        "endChar": 34
+      },
+      "revId": "a136f440d425fa9354f9b6f91c1a0d53d158390d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90dacc7_6d882ec2",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T12:26:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bbd3005_9c4a256c",
       "range": {
         "startLine": 458,
         "startChar": 5,
