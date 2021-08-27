@@ -206,15 +206,26 @@ CODE_ACCESSORS_CHECKED(relocation_info_or_undefined, HeapObject,
                        kRelocationInfoOffset,
                        value.IsUndefined() || value.IsByteArray())
 
-CODE_ACCESSORS(deoptimization_data, FixedArray, kDeoptimizationDataOffset)
-#define IS_BASELINE() (kind() == CodeKind::BASELINE)
+ACCESSORS_CHECKED2(Code, deoptimization_data, FixedArray,
+                   kDeoptimizationDataOrInterpreterDataOffset,
+                   kind() != CodeKind::BASELINE,
+                   kind() != CodeKind::BASELINE &&
+                       !ObjectInYoungGeneration(value))
+ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data, HeapObject,
+                   kDeoptimizationDataOrInterpreterDataOffset,
+                   kind() == CodeKind::BASELINE,
+                   kind() == CodeKind::BASELINE &&
+                       !ObjectInYoungGeneration(value))
+
 ACCESSORS_CHECKED2(Code, source_position_table, ByteArray, kPositionTableOffset,
-                   !IS_BASELINE(),
-                   !IS_BASELINE() && !ObjectInYoungGeneration(value))
+                   kind() != CodeKind::BASELINE,
+                   kind() != CodeKind::BASELINE &&
+                       !ObjectInYoungGeneration(value))
 ACCESSORS_CHECKED2(Code, bytecode_offset_table, ByteArray, kPositionTableOffset,
-                   IS_BASELINE(),
-                   IS_BASELINE() && !ObjectInYoungGeneration(value))
-#undef IS_BASELINE
+                   kind() == CodeKind::BASELINE,
+                   kind() == CodeKind::BASELINE &&
+                       !ObjectInYoungGeneration(value))
+
 // Concurrent marker needs to access kind specific flags in code data container.
 RELEASE_ACQUIRE_CODE_ACCESSORS(code_data_container, CodeDataContainer,
                                kCodeDataContainerOffset)
@@ -259,6 +270,38 @@ inline Code FromCodeT(CodeT code, RelaxedLoadTag) {
 #endif
 }
 
+inline Code FromCodeT(CodeT code, AcquireLoadTag) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code(kAcquireLoad);
+#else
+  return code;
+#endif
+}
+
+inline Code FromCodeT(CodeT code, PtrComprCageBase cage_base) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code(cage_base);
+#else
+  return code;
+#endif
+}
+
+inline Code FromCodeT(CodeT code, PtrComprCageBase cage_base, RelaxedLoadTag) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code(cage_base, kRelaxedLoad);
+#else
+  return code;
+#endif
+}
+
+inline Code FromCodeT(CodeT code, PtrComprCageBase cage_base, AcquireLoadTag) {
+#if V8_EXTERNAL_CODE_SPACE
+  return code.code(cage_base, kAcquireLoad);
+#else
+  return code;
+#endif
+}
+
 inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code) {
 #if V8_EXTERNAL_CODE_SPACE
   return code;
@@ -269,7 +312,8 @@ inline CodeDataContainer CodeDataContainerFromCodeT(CodeT code) {
 
 void Code::WipeOutHeader() {
   WRITE_FIELD(*this, kRelocationInfoOffset, Smi::FromInt(0));
-  WRITE_FIELD(*this, kDeoptimizationDataOffset, Smi::FromInt(0));
+  WRITE_FIELD(*this, kDeoptimizationDataOrInterpreterDataOffset,
+              Smi::FromInt(0));
   WRITE_FIELD(*this, kPositionTableOffset, Smi::FromInt(0));
   WRITE_FIELD(*this, kCodeDataContainerOffset, Smi::FromInt(0));
 }
