@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df9d48d_42fccae9",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-08-27T12:59:18Z",
+      "side": 1,
+      "message": "I will land this CL as is for now, I can add the refactoring you mentioned in a separate CL in the future if it is helpful or necessary.",
+      "parentUuid": "5c64e39d_aad36da0",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 53
+      },
+      "revId": "6037e30a2c56240a19029b8fe2c9f664fe64f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f29823_a2567b44",
