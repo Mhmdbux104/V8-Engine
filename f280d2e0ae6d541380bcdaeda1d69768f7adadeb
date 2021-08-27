@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e35f9d_8169943d",
+        "filename": "test/mjsunit/temporal/duration-abs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "819a484c_eb7d4d06",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc41087_8ea51380",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-19T03:50:23Z",
       "side": 1,
       "message": "Here too.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5023001_25cc9120",
+        "filename": "test/mjsunit/temporal/duration-constructor.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc41087_8ea51380",
       "range": {
         "startLine": 6,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b659e8b_151a434c",
+        "filename": "test/mjsunit/temporal/duration-from.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1ddba33_dcaedc06",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 1
+      },
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d17e1f0_0383ce64",
@@ -100,6 +172,24 @@
       "writtenOn": "2021-08-19T03:50:23Z",
       "side": 1,
       "message": "Here four.",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e25025_7ec14f4e",
+        "filename": "test/mjsunit/temporal/duration-negated.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d17e1f0_0383ce64",
       "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "567a9312_a1f9f879",
+        "filename": "test/mjsunit/temporal/duration-valueOf.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e24178_322990ec",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa82af0_0585e5e5",
@@ -152,6 +260,24 @@
       "writtenOn": "2021-08-19T03:50:23Z",
       "side": 1,
       "message": "Here five.",
+      "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb692092_22bc3c72",
+        "filename": "test/mjsunit/temporal/duration-with.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-08-27T06:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa82af0_0585e5e5",
       "revId": "f280d2e0ae6d541380bcdaeda1d69768f7adadeb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
