@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7ef15d_cac0fc90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-27T14:18:56Z",
+      "side": 1,
+      "message": "Hi Nico, could you please take a look at the src/objects/code.cc change, thanks.",
+      "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
