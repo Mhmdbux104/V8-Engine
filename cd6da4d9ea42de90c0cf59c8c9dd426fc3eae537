@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7995f278_15df181f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "+leszek for src/interpreter\n\nPTAL when you are available, thanks!",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca17bbd_4f80918e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2770,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Now that the range of initializer function is expanded to the entire class body, we need this to have the correct source positions at the field keys in the error messages of class reinitialization.",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

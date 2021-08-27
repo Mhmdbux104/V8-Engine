@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d47ead57_7225f8d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "I\u0027ve updated the implementation to use a new class scope for the reparsing - I ended up keeping the lazy parsing for the methods, because we still need the function literal IDs to match, and from what I can tell it\u0027s not always possible to retrieve the IDs of inner functions from the SFI and/or PreparseData.",
+      "parentUuid": "83aec488_6dcbe6ee",
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "954b7174_95491491",
@@ -178,6 +196,30 @@
       "side": 1,
       "message": "The AstRawStrings returned to the parsers are all const, so we can\u0027t mutate them from the parser. The AstValueFactory would internalize them by iterating over its private string table, this method allows us to create an internalized copy of an AstRawString on the fly, since the AstValueFactory internalization only happens after the entire thing finishes parsing, but we need to restore the variables as early as the reparsing phase to set up the private_name_var() and computed_name_var() in the literal property AST nodes.",
       "parentUuid": "954b7174_95491491",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4696dec_89f01394",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "cb04d112_81594067",
       "range": {
         "startLine": 71,
         "startChar": 29,
@@ -235,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dceb5101_246c8773",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "1e0ea42e_8f565f75",
+      "range": {
+        "startLine": 901,
+        "startChar": 3,
+        "endLine": 901,
+        "endChar": 4
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd12711e_04ec7d52",
@@ -272,6 +338,30 @@
       "side": 1,
       "message": "Yes, it\u0027s because of the DCHECKs, the checks for already_resolved_ is quite ubiquitous so I figured might as well just flip the bit - maybe it would be better to convert the checks to check the result of a function instead like `DCHECK(already_resolved())` and include is_being_reparsed_for_initialization_ in that result?",
       "parentUuid": "cd12711e_04ec7d52",
+      "range": {
+        "startLine": 2721,
+        "startChar": 0,
+        "endLine": 2722,
+        "endChar": 49
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3006486c_30bef315",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2722,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "02938a18_d3b47eef",
       "range": {
         "startLine": 2721,
         "startChar": 0,
@@ -329,6 +419,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9e67c0_212e84bf",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "8fb376e7_48b08c3d",
+      "range": {
+        "startLine": 2853,
+        "startChar": 9,
+        "endLine": 2853,
+        "endChar": 21
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb0015f2_5413df8f",
@@ -342,6 +456,30 @@
       "writtenOn": "2021-07-01T12:47:08Z",
       "side": 1,
       "message": "Nit: Maybe RestoreHomeObjectVariables ?",
+      "range": {
+        "startLine": 2897,
+        "startChar": 17,
+        "endLine": 2897,
+        "endChar": 37
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f119e6a0_f1e6044f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2897,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "bb0015f2_5413df8f",
       "range": {
         "startLine": 2897,
         "startChar": 17,
@@ -399,6 +537,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49856fad_a591026a",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "5aa52521_7a7f7fa9",
+      "range": {
+        "startLine": 222,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 70
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b7fdfc4_9c09d891",
@@ -446,6 +608,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51f9971_8d9e9773",
+        "filename": "src/ast/scopes.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1563,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Obsolete now that we use a new class scope and no longer need the string internalization.",
+      "parentUuid": "6bf376f5_7805ac86",
+      "range": {
+        "startLine": 1562,
+        "startChar": 2,
+        "endLine": 1563,
+        "endChar": 29
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "124b1cef_c7726221",
@@ -483,6 +669,30 @@
       "side": 1,
       "message": "Ah, yes, didn\u0027t notice that this is just GetDeclarationScope()",
       "parentUuid": "124b1cef_c7726221",
+      "range": {
+        "startLine": 1067,
+        "startChar": 0,
+        "endLine": 1073,
+        "endChar": 3
+      },
+      "revId": "033560de9fe35309643542e0f1f995c82de5d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae5f39f_6fed3986",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-08-27T11:07:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0362a388_655d91c9",
       "range": {
         "startLine": 1067,
         "startChar": 0,
