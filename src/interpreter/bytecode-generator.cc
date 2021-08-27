@@ -2767,6 +2767,7 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
   DCHECK_IMPLIES(property->is_private(),
                  property->kind() == ClassLiteral::Property::FIELD);
 
+  builder()->SetExpressionPosition(property->key());
   if (property->is_computed_name()) {
     DCHECK_EQ(property->kind(), ClassLiteral::Property::FIELD);
     DCHECK(!property->is_private());
