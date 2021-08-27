@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b72f560_99c85205",
+        "filename": "test/cctest/wasm/test-run-wasm-wrappers.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T13:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15dc9367_c334768f",
+      "revId": "95f392d7917798aa5c9b24ec3beafb8ea7ebaab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5073cb85_f02c299a",
@@ -142,6 +160,30 @@
       "side": 1,
       "message": "See above.",
       "parentUuid": "5073cb85_f02c299a",
+      "range": {
+        "startLine": 365,
+        "startChar": 27,
+        "endLine": 365,
+        "endChar": 32
+      },
+      "revId": "95f392d7917798aa5c9b24ec3beafb8ea7ebaab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f25f24_517d6b27",
+        "filename": "test/fuzzer/wasm-fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T13:13:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ccb3b65_9a4f1967",
       "range": {
         "startLine": 365,
         "startChar": 27,
