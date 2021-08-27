@@ -16,6 +16,40 @@
       "message": "Hi Nico, could you please take a look at the src/objects/code.cc change, thanks.",
       "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f439aa_e1b8cea2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-08-27T17:59:33Z",
+      "side": 1,
+      "message": "lg, but not an owner here.\n\nPossible tweaks suggested below, but as-is is fine too, up to you.",
+      "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45e1e7e6_f792d598",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-08-27T17:59:33Z",
+      "side": 1,
+      "message": "Another possible approach here is (but what you have is fine too):\n\n```\n#if defined(PPC)\n  ...\n  return;\n#else\n#if (x64) etc\n  for (...) {\n    ...\n  }\n#else\n#error\n#endif\n  return true;\n#endif // defined(PPC)\n```",
+      "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
