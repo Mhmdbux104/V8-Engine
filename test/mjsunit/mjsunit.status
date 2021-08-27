@@ -48,6 +48,7 @@
   'temporal/calendar*': [FAIL],
   'temporal/zoned*': [FAIL],
   'temporal/instant*': [FAIL],
+  'temporal/time-zone*': [FAIL],
 
   ##############################################################################
   # Open bugs.

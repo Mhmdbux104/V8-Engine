@@ -4,8 +4,6 @@
 // Flags: --harmony-temporal
 
 // https://tc39.es/proposal-temporal/#sec-temporal.calendar
-// 1. If NewTarget is undefined, then
-// a. Throw a TypeError exception.
 assertThrows(() => Temporal.Calendar("iso8601"), TypeError,
     "Constructor Temporal.Calendar requires 'new'");
 
