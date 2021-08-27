@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd6d78d_88db28a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-27T14:24:12Z",
+      "side": 1,
+      "message": "Hi Leszek, newly added test was failing with the following message:\n```\n#\n# Fatal error in ../../src/runtime/runtime-test.cc, line 42\n# Check failed: FLAG_fuzzing.\n```",
+      "revId": "ff612b2d8bf441ec3c98f85693c9f00899a627f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
