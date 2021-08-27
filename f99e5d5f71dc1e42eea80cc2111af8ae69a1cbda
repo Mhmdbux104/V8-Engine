@@ -16,6 +16,24 @@
       "message": "nit: this function will look more obvious if you remove else-after-return. I think that\u0027s also what the style guide recommends. That is, instead of\n\n```\n  if (foo) {\n    ...\n    return;\n  } else {\n    ...\n  }\n```\n\nwrite\n\n```\n  if (foo) {\n    ...\n    return;\n  }\n  ..\n```\n\nThat makes it obvious that the return you\u0027re removing is unreachable.",
       "revId": "f99e5d5f71dc1e42eea80cc2111af8ae69a1cbda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9b4915_82850a59",
+        "filename": "src/execution/ppc/simulator-ppc.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-27T18:33:34Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "67ebf024_2bc06e4a",
+      "revId": "f99e5d5f71dc1e42eea80cc2111af8ae69a1cbda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

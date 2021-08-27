@@ -50,6 +50,24 @@
       "message": "Another possible approach here is (but what you have is fine too):\n\n```\n#if defined(PPC)\n  ...\n  return;\n#else\n#if (x64) etc\n  for (...) {\n    ...\n  }\n#else\n#error\n#endif\n  return true;\n#endif // defined(PPC)\n```",
       "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c04cc17_e58e6818",
+        "filename": "src/objects/code.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-27T18:33:34Z",
+      "side": 1,
+      "message": "Thank you for reviewing, I have made changes according to your suggestions.",
+      "parentUuid": "45e1e7e6_f792d598",
+      "revId": "9e5548230ad2f7e8af6350cb318cc16ca96db56f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
