@@ -576,6 +576,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   void CheckZones();
 #endif
 
+  bool IsReparsedClassScope() const;
+  bool IsReparsedInstanceInitializerScope() const;
+
   // Retrieve `IsSimpleParameterList` of current or outer function.
   bool HasSimpleParameters();
   void set_is_debug_evaluate_scope() { is_debug_evaluate_scope_ = true; }
@@ -1472,6 +1475,14 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
     should_save_class_variable_index_ = true;
   }
 
+  void PrepareForReparseForInitialization();
+  // Called after the class is reparsed for instance member initialization.
+  void DoneReparseForInitialization();
+
+  bool is_being_reparsed_for_initialization() const {
+    return is_being_reparsed_for_initialization_;
+  }
+
  private:
   friend class Scope;
   friend class PrivateNameScopeIterator;
@@ -1517,6 +1528,9 @@ class V8_EXPORT_PRIVATE ClassScope : public Scope {
   // This is only maintained during reparsing, restored from the
   // preparsed data.
   bool should_save_class_variable_index_ = false;
+  // These are only maintained when reparsing the class body for
+  // instance initialization.
+  bool is_being_reparsed_for_initialization_ = false;
 };
 
 // Iterate over the private name scope chain. The iteration proceeds from the
