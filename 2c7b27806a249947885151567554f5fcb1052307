@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558e41e8_6808d407",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-27T16:30:44Z",
+      "side": 1,
+      "message": "Hi Adam, ptal and this cleanup of unused functions, thanks!",
+      "revId": "2c7b27806a249947885151567554f5fcb1052307",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
