@@ -1,6 +1,24 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b231c2_bb900d90",
+        "filename": "../../../../../../../COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "I\u0027ve already closed the sparkplug tracking bug...",
+      "parentUuid": "b5f2236b_6d77f614",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5f2236b_6d77f614",
@@ -86,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83feab73_9bc5c100",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3563,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfb037a5_2eed158c",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34230338_466164ac",
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1661f01f_1e8b0143",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "The issue isn\u0027t ReplaceClosureCodeWithOptimizedCode, it\u0027s JumpCodeTObject which requires the Code to be in rcx for ABI reasons.",
+      "parentUuid": "34230338_466164ac",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93e8b44_f8b73fe4",
@@ -116,6 +170,24 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "{} please",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660a9347_e485a13e",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1407,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93e8b44_f8b73fe4",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +211,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b1378c9_4a573984",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Move what specifically? This comment? It\u0027s relevant to the SharedFunctionInfo::InstallDebugBytecode below",
+      "parentUuid": "3761786a_97621c72",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9980e11b_65512a47",
         "filename": "src/heap/factory.h",
         "patchSetId": 1
@@ -156,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a400f7bf_f3c78951",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Ah, yeah, maybe, it\u0027s the old foo.h vs foo-inl.h problem",
+      "parentUuid": "9980e11b_65512a47",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4d5c07dd_acc596cd",
         "filename": "src/heap/factory.h",
         "patchSetId": 1
@@ -167,6 +275,30 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "I really wish we had union types for cases like this, that\u0027s one thing torque does well.",
+      "range": {
+        "startLine": 953,
+        "startChar": 11,
+        "endLine": 953,
+        "endChar": 21
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988fead1_d69784b6",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Maybe it\u0027s time to revive my old C++ Union type CL...",
+      "parentUuid": "4d5c07dd_acc596cd",
       "range": {
         "startLine": 953,
         "startChar": 11,
@@ -214,6 +346,30 @@
       "side": 1,
       "message": "baseline_codet!",
       "parentUuid": "8616aaf5_c473c467",
+      "range": {
+        "startLine": 2350,
+        "startChar": 12,
+        "endLine": 2350,
+        "endChar": 27
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a26126_add9d3ca",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3f19a3_2501d353",
       "range": {
         "startLine": 2350,
         "startChar": 12,
@@ -273,6 +429,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d388b7b3_bb5690cc",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2351,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "702ddc3c_d959a6fc",
+      "range": {
+        "startLine": 2351,
+        "startChar": 22,
+        "endLine": 2351,
+        "endChar": 54
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efeb19dd_396923cd",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 1
@@ -305,6 +485,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e88fe00_4e2e7459",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2363,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3232cef0_9401f43f",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79306c38_49ab7b71",
@@ -318,6 +516,30 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "Likewise here, a typed set_bytecode_array or so would be great.",
+      "range": {
+        "startLine": 2368,
+        "startChar": 27,
+        "endLine": 2368,
+        "endChar": 44
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8207990_08064822",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2368,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "this can\u0027t be typed (really) because this is either BytecodeArray or InterpreterData",
+      "parentUuid": "79306c38_49ab7b71",
       "range": {
         "startLine": 2368,
         "startChar": 27,
@@ -468,6 +690,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94a773b_4ff99cbe",
+        "filename": "src/objects/code.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "done (as bytecode_or_interpreter_data)",
+      "parentUuid": "f934f41a_e09cf2fc",
+      "range": {
+        "startLine": 286,
+        "startChar": 17,
+        "endLine": 286,
+        "endChar": 33
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "790eba02_b12fb96f",
@@ -481,6 +727,24 @@
       "writtenOn": "2021-08-26T09:48:40Z",
       "side": 1,
       "message": "While you are here, could you please replace 2 occurrences of `V8_EXTERNAL_CODE_SPACE_BOOL ? CODE_DATA_CONTAINER_TYPE : CODE_TYPE` with `CODE_T_TYPE`?",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7488fc69_419889ce",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790eba02_b12fb96f",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -502,6 +766,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df05989a_854f407b",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e4231ec_40d996df",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c669e12_862694f6",
@@ -515,6 +797,24 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "Please add the tag here, too",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c59fc1_52950d3f",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 669,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c669e12_862694f6",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -536,6 +836,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d83fc61_08154417",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "it shouldn\u0027t, the Code\u003c-\u003eCDC pointer should be immutable and only updated within safepoints.",
+      "parentUuid": "15570441_61aa8e28",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3bd14d_7ce000b1",
@@ -549,6 +867,24 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "And here",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e7e896_cb24cac2",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3bd14d_7ce000b1",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -570,6 +906,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997cf0f2_1a3e0196",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "The tag doesn\u0027t make much sense here, since we both acquire and release various fields.",
+      "parentUuid": "86539f0b_2bf4e26e",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d40814b_abaaba8c",
@@ -583,6 +937,24 @@
       "writtenOn": "2021-08-26T08:05:08Z",
       "side": 1,
       "message": "nit: FlushBaselineCode seems more appropriate",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329259fc_6f4790af",
+        "filename": "src/objects/shared-function-info.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-27T15:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d40814b_abaaba8c",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
