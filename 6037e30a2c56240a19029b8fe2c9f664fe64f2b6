@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c64e39d_aad36da0",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-27T08:59:26Z",
+      "side": 1,
+      "message": "Hmm, thinking twice, we probably run into none of these cases. In practice we call these two methods in a row in the expectation proc:\nsubtest.allow_timeouts()\nif self.infra_staging:\n  subtest.allow_pass()\n\nTherefore the end result on infra-staging will typically be:\nPASS -\u003e PASS, TIMEOUT\nFAIL -\u003e FAIL, PASS, TIMEOUT\n\nProbably not worth it to optimize much as the code gets too complicated. Maybe you could add a case for OUTCOMES_FAIL_PASS_OR_TIMEOUT.\n\nMaybe this could be refactored and both methods could be combined? Not sure... if it doesn\u0027t get cleaner, then just let it be...",
+      "parentUuid": "a3f8c9fd_f8a3811d",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 53
+      },
+      "revId": "6037e30a2c56240a19029b8fe2c9f664fe64f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03f29823_a2567b44",
