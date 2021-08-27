@@ -22,6 +22,30 @@
       },
       "revId": "f00cff55e815ae870da63fcc69233a4f21076e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70972d02_c9c8909f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-27T00:11:28Z",
+      "side": 1,
+      "message": "Sg, Clemens also made this comment, so I will change it.\nRe helper, the helper will need to return the new \"src\", so maybe something like:\n\nXMMRegister TurboAssembler::MoveIfAvxUnsupported(XMMRegister dst, XMMRegister src) {\n    if (!CpuFeatures::IsSupported(AVX) \u0026\u0026 dst !\u003d src) {\n      movaps(dst, src);\n      return dst;\n    }\n    return src;\n  }\n  \n  wdyt?",
+      "parentUuid": "0ca8ca58_865db9d6",
+      "range": {
+        "startLine": 2196,
+        "startChar": 40,
+        "endLine": 2196,
+        "endChar": 41
+      },
+      "revId": "f00cff55e815ae870da63fcc69233a4f21076e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
