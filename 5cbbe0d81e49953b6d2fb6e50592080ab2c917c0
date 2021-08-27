@@ -33,6 +33,24 @@
       "message": "This should be EmitU8",
       "revId": "5cbbe0d81e49953b6d2fb6e50592080ab2c917c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e92459e_cd2ad7d8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-08-27T10:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "353158a2_844b0861",
+      "revId": "5cbbe0d81e49953b6d2fb6e50592080ab2c917c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
