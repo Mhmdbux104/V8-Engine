@@ -46,6 +46,30 @@
       },
       "revId": "f00cff55e815ae870da63fcc69233a4f21076e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "981757e7_9ebeae47",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2196,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-08-27T00:22:08Z",
+      "side": 1,
+      "message": "Thanks for typing that out, I think I was right when I said naming would be the hard part 😊. Seeing them side-by-side I prefer the more-explicit (with fewer-parentheses) version that\u0027s already in the CL. But will keep thinking of a name that\u0027d make it crystal clear what\u0027s happening.",
+      "parentUuid": "70972d02_c9c8909f",
+      "range": {
+        "startLine": 2196,
+        "startChar": 40,
+        "endLine": 2196,
+        "endChar": 41
+      },
+      "revId": "f00cff55e815ae870da63fcc69233a4f21076e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
