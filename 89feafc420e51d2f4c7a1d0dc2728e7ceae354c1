@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f946eb80_9ef2f396",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1360,
+      "author": {
+        "id": 1317343
+      },
+      "writtenOn": "2021-08-27T00:51:06Z",
+      "side": 1,
+      "message": "？",
+      "range": {
+        "startLine": 1360,
+        "startChar": 42,
+        "endLine": 1360,
+        "endChar": 47
+      },
+      "revId": "89feafc420e51d2f4c7a1d0dc2728e7ceae354c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
