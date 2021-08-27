@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b0e1b0_00800244",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T10:28:30Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one last comment.",
+      "revId": "5cbbe0d81e49953b6d2fb6e50592080ab2c917c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "353158a2_844b0861",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-27T10:28:30Z",
+      "side": 1,
+      "message": "This should be EmitU8",
+      "revId": "5cbbe0d81e49953b6d2fb6e50592080ab2c917c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
