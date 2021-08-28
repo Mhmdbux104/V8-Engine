@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fb43dc_cb3080c4",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-28T00:48:28Z",
+      "side": 1,
+      "message": "The point of making value a TVARIABLE was so that this processor() call can be done once instead of twice, both here and in the detached label below. It emits inline assembly, and we shouldn\u0027t blow up the code size of this builtin.\n\nSomething like\n\n  {\n    // attached case\n    value \u003d LoadElement;\n    ...\n    Goto(\u0026process)\n  }\n\n  BIND(\u0026detached)\n  {\n    value \u003d undefined;\n    ...\n    Goto(\u0026process);\n  }\n\n  BIND(\u0026process)\n  {\n    a_ \u003d processor(...)\n  }\n\nIs that possible? Can get rid of the done label as well.",
+      "range": {
+        "startLine": 211,
+        "startChar": 15,
+        "endLine": 211,
+        "endChar": 53
+      },
+      "revId": "d04a0b32624b4f2cc6977c64aa86201aecb0f856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
