@@ -69,6 +69,24 @@
       "parentUuid": "d65b86df_c76737bd",
       "revId": "e1b2c03ecda04fade733a686f1a9eadbf18a85e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4455f5_ca1dc423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-08-28T05:11:12Z",
+      "side": 1,
+      "message": "There are 3 levels of error checking:\n\n1. assertThrows with only 1 arg: check that it throws anything\n2. assertThrows with 2 args: check that it throws an instance of the 2nd arg (e.g. TypeError)\n3. assertThrows with 3 args: check that it throws an instance of the 2nd arg (e.g. TypeError), and that the error message matches\n\nUsually 2 is sufficient, unless you want to specifically test what an error message is.",
+      "parentUuid": "0d1043da_e7c75903",
+      "revId": "e1b2c03ecda04fade733a686f1a9eadbf18a85e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
