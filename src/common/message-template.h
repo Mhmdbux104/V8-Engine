@@ -95,8 +95,12 @@ namespace internal {
     "Immutable prototype object '%' cannot have their prototype set")          \
   T(ImportAssertionDuplicateKey, "Import assertion has duplicate key '%'")     \
   T(ImportCallNotNewExpression, "Cannot use new with import")                  \
-  T(ImportOutsideModule, "Cannot use import statement outside a module")       \
-  T(ImportMetaOutsideModule, "Cannot use 'import.meta' outside a module")      \
+  T(ImportOutsideModule,                                                       \
+    "Import statements can only be at the top level of a module. A <script> "  \
+    "can be declared as a module with the attribute: type=\"module\"")         \
+  T(ImportMetaOutsideModule,                                                   \
+    "import.meta can only be at the top level of a module. A <script> "        \
+    "can be declared as a module with the attribute: type=\"module\"")         \
   T(ImportMissingSpecifier, "import() requires a specifier")                   \
   T(IncompatibleMethodReceiver, "Method % called on incompatible receiver %")  \
   T(InstanceofNonobjectProto,                                                  \
