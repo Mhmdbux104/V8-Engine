@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267359f7_eccfbda5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-28T13:29:54Z",
+      "side": 1,
+      "message": "nit: \"on Windows\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "d378051dfeb56a9e0612d6126eb2013a3833d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33ebb8c_3f0f7a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-28T13:29:54Z",
+      "side": 1,
+      "message": "Thanks for jumping on this!\n\nPerusing the Python documentation a bit, it seems a more elegant fix would be to add `import platform` at the top of the file, and then simply implement the function as follows:\n\n  def _GetMachine():\n    return platform.machine()\n\nOr am I overlooking some reason why that wouldn\u0027t work?",
+      "revId": "d378051dfeb56a9e0612d6126eb2013a3833d45e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
