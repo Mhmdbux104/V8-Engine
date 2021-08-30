@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c2d1986a_a6081339",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7284de30_ea297017",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d3043cd6_6716b235",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21d186e_0a720571",
+        "filename": "src/wasm/wasm-module-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Oh this is much better, thanks.",
+      "parentUuid": "487d2c8b_e4d799bd",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1fd505_007dfb98",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "You can use MOVE_ONLY_NO_DEFAULT_CONSTRUCTOR instead of these four declarations. That will make the intend more clear.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 72
+      },
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bac449d_bbbf1069",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1fd505_007dfb98",
       "range": {
         "startLine": 273,
         "startChar": 0,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3697c90_82ce11a5",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5fa3154_e1e8116e",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36bb6b42_7740aa62",
@@ -111,6 +195,24 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "Please split declaration of the enum and the field.",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00a7a0d3_1eace093",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36bb6b42_7740aa62",
       "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +234,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce22dca_d17653a3",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a3b21b_2125dce3",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19a3ea90_dadb6786",
@@ -145,6 +265,24 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "Again, split declaration of enum and field.",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c63850d_6620fe23",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a3ea90_dadb6786",
       "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +304,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a680fc_2e7eb106",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c94e872d_7016a20d",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97ce2d5a_fd1392ba",
@@ -179,6 +335,24 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "Passing parameters as r-value reference is highly unusual, and should only be done in very special circumstances. I would propose to simply pass by value, and use move-semantics at call sites.\n(see style guide for cases where r-value references are ok: https://google.github.io/styleguide/cppguide.html#Rvalue_references).",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6748ca02_a1ae7948",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ce2d5a_fd1392ba",
       "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +380,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d555488d_e2d8a08a",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315460eb_1152a7ba",
+      "range": {
+        "startLine": 319,
+        "startChar": 65,
+        "endLine": 319,
+        "endChar": 70
+      },
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71550db2_60c75e07",
@@ -219,6 +417,24 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "Please add why.",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a92eb2_60c56efc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71550db2_60c75e07",
       "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +456,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14da74c_82fc3e26",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c822b050_e7fe9d6c",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "711b83f1_6f7df964",
@@ -257,6 +491,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d426cf5a_f7b9bcda",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1959,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "This is for ref.func, which is part of reftypes. As reftypes is being shipped this week, we should consider it part of core V8 Wasm.",
+      "parentUuid": "711b83f1_6f7df964",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c17acd33_0cc116a4",
@@ -270,6 +522,24 @@
       "writtenOn": "2021-08-30T13:55:12Z",
       "side": 1,
       "message": "\"which_type\" is a weird name for a boolean. What about \"use_funcref\"?\nAnd then it would be cleaner IMO to add the \"i \u003d\u003d 0\" condition already here.\nI.e.\nbool use_funcref \u003d i \u003d\u003d 0 || (range.get\u003cuint8_t\u003e() % 2) \u003d\u003d 0",
+      "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f0a81b_c3c63389",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1965,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-08-30T16:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c17acd33_0cc116a4",
       "revId": "614137f7fc067c90a321544cbe6bd6c4478923f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
