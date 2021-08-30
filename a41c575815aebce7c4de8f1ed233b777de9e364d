@@ -16,6 +16,23 @@
       "message": "Hello,\nThis CL is fixing a minor compilation issue, would please take a look, thanks.",
       "revId": "a41c575815aebce7c4de8f1ed233b777de9e364d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0905c9_7049c88f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T21:05:59Z",
+      "side": 1,
+      "message": "Thanks for fixing, LGTM. ",
+      "revId": "a41c575815aebce7c4de8f1ed233b777de9e364d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
