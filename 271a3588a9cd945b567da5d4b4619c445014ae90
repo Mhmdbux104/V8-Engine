@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d620b55d_7df4dc1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-30T13:29:16Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "271a3588a9cd945b567da5d4b4619c445014ae90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb93b46_bda6e22c",
+        "filename": "WATCHLISTS",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-30T13:29:16Z",
+      "side": 1,
+      "message": "using this patch and not the more specific test/unittests/heap/cppgc/ so that it also captures changes to the unified heap unittests (even though it might be confusing if we reuse the old mailing list).",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "271a3588a9cd945b567da5d4b4619c445014ae90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
