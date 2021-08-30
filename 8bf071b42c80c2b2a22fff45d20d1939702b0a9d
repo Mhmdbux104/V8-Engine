@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "65ac2456_1e4a185b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T17:15:18Z",
+      "side": 1,
+      "message": "Oh, right, I missed the fact that WasmHeapStubCompilationJob is used for all those stubs. LGTM then.",
+      "parentUuid": "d0f7fb23_20de0a8c",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5bc22422_38ac8ca3",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -49,6 +67,23 @@
       "writtenOn": "2021-08-30T16:17:10Z",
       "side": 1,
       "message": "Hi Clemens, ptal, thanks!",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ba5a91_ad50e442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T17:15:18Z",
+      "side": 1,
+      "message": "Sorry for the noise :) ",
       "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -84,6 +119,24 @@
       "side": 1,
       "message": "I considered that, if we want to put it in wasm-compiler.cc, we have a a few places we need to call logging: CompileWasmToJsWrapper, CompileJSToJSWrapper, CompileCWasmEntry.\n\nThey all use the the same OptimizedCompilationJob, so putting it in pipeline lets us handle all those cases in one place. I can definitely move this if you prefer to log in wasm-compiler.cc though.",
       "parentUuid": "0287e3cc_0f5c7523",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab61c7c0_ba577828",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T17:15:18Z",
+      "side": 1,
+      "message": "Ack, makes sense. LGTM.",
+      "parentUuid": "75d82402_7aaef6c6",
       "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
