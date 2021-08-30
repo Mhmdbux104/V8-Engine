@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af36edbc_62dbac12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-30T17:50:14Z",
+      "side": 1,
+      "message": "Np, thanks for the careful review!",
+      "parentUuid": "54ba5a91_ad50e442",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0287e3cc_0f5c7523",
