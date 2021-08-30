@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6558d1a_2b388e3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-30T13:50:02Z",
+      "side": 1,
+      "message": "I added a build flag for allowing allocations.",
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5df2431_8f1dc770",
+        "filename": "src/heap/cppgc/heap-base.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-30T13:50:02Z",
+      "side": 1,
+      "message": "This method looks nasty if all the #ifs.\nThere are 2 conditions here:\n1) CPPGC_ALLOW_ALLOCATIONS_IN_PREFINALIZERS that set the scope based on whether we allow allocations or not.\n2) CPPGC_VERIFY_HEAP that gates accounting of bytes allocated during prefinalizers.\n\nWe can drop the CPPGC_VERIFY_HEAP #ifs, but I wanted to not account unless we need it.",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 22
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
