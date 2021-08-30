@@ -157,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2302987_40725626",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T08:00:17Z",
+      "side": 1,
+      "message": "Ack, somehow I missed the static assert in the next line.",
+      "parentUuid": "1661f01f_1e8b0143",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f93e8b44_f8b73fe4",
@@ -223,6 +241,24 @@
       "side": 1,
       "message": "Move what specifically? This comment? It\u0027s relevant to the SharedFunctionInfo::InstallDebugBytecode below",
       "parentUuid": "3761786a_97621c72",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd59bbb3_e06d06f9",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T08:00:17Z",
+      "side": 1,
+      "message": "Yeah I meant to move the comment to before L1416, but it\u0027s optional.",
+      "parentUuid": "5b1378c9_4a573984",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
