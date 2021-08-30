@@ -140,6 +140,24 @@
       "parentUuid": "177f2f3e_8ab64af8",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1642c5_3bd79d83",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T12:54:52Z",
+      "side": 1,
+      "message": "Thanks! But it seems that I do not have permission for this link with this account (hao.a.xu@intel.com), could you please paste the output here?",
+      "parentUuid": "b3badd82_044f39a7",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
