@@ -176,6 +176,24 @@
       "parentUuid": "df1642c5_3bd79d83",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959b4c7f_90dfa757",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T13:49:43Z",
+      "side": 1,
+      "message": "The reason should be that this CL does not use 64-byte alignment for embedded blob in Windows when not using MSVC as compiler. \n\nBut it seems that when it uses MSVC as compiler, CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this), IsAligned(InstructionStart(), kCodeAlignment)); would still failed. Do we need to fix this?",
+      "parentUuid": "582c2780_e36a07b5",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
