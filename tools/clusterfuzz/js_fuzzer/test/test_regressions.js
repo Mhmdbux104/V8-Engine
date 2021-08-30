@@ -135,25 +135,4 @@ describe('Regression tests', () => {
         ['regress/numbers/input_indices.js']);
     execFile(file);
   });
-
-  it('create call expression', () => {
-    // TODO(machenbach): Build_db extracts a function expression without
-    // parentheses, re-parsing this later fails in cross-over mutator.
-    assertFuzzWithDbThrows(
-        'test_data/regress/build_db',
-        'destructuring',
-        this.settings,
-        SYNTAX_ERROR_RE);
-  });
-
-  it('create assignment expression', () => {
-    // TODO(machenbach): Build_db extracts some assignment expressions with a
-    // spurious dependency. This leads to an "unknown substitution" error
-    // when applying the template.
-    assertFuzzWithDbThrows(
-        'test_data/regress/build_db',
-        'this',
-        this.settings,
-        /.*Unknown substitution.*/);
-  });
 });
