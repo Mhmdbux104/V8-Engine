@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cde7e0a_1427cf7c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T08:09:10Z",
+      "side": 0,
+      "message": "This is no longer needed, because?",
+      "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
