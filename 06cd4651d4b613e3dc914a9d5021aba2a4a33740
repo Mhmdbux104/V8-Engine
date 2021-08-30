@@ -16,6 +16,24 @@
       "message": "This is no longer needed, because?",
       "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd876440_a56d556c",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-30T10:03:21Z",
+      "side": 0,
+      "message": "We only care about call_code in one of the paths, and there we check the optional result (line 3775).",
+      "parentUuid": "4cde7e0a_1427cf7c",
+      "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
