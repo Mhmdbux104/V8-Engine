@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093c970c_3ca4e778",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Do we need to check if the lines are arranged in increasing order?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8302f97e_8f57c945",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Need to use a same constant?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7879ac8_801ed08b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Is it possible the code range is re-allocated? Where to notify the code range is moved?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bde4137e_3727d1bd",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "VirtualMemoryCage::InitReservation will do extra alignment, do we need to ensure that it does not break the alignment in GetAddressHint?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d83f0084_ef60b496",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Sorry for the late response. I just update CL with the approach to search process layout for a near code range. Please take a look at the codes and the questions I made in comments. Thanks!",
+      "parentUuid": "ef4fa89d_978af5e3",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6011e54_4d25192a",
         "filename": "BUILD.gn",
         "patchSetId": 9
@@ -106,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "257d5c45_6d3494a2",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74b4f5da_03f9de83",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2ab9bbc_4e78a20d",
@@ -125,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c17b47b_b2741003",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Given that we are not using RegionAllocator, do we still need the API to notify where the allocation actually happened? Currently we do it by checking the distance to embedded blob is \u003c 2GB. (such as in NotifyFreedCodeRange)",
+      "parentUuid": "a2ab9bbc_4e78a20d",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "614929d6_37398bc9",
         "filename": "src/heap/code-range.h",
         "patchSetId": 9
@@ -136,6 +190,30 @@
       "writtenOn": "2021-08-19T12:09:31Z",
       "side": 1,
       "message": "Here and everywhere, how about using the following condition to be more precise and to avoid the need to update all the places again once we support more configurations?\n#if defined(V8_SHORT_BUILTIN_CALLS) \u0026\u0026 !defined(V8_COMPRESS_POINTERS)",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ec0fd73_b76377b5",
+        "filename": "src/heap/code-range.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "614929d6_37398bc9",
       "range": {
         "startLine": 15,
         "startChar": 4,

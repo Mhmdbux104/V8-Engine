@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc01e6cc_76349346",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84a6f4b7_64768090",
+      "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ddf7360_a6da228c",
@@ -84,6 +102,24 @@
       "writtenOn": "2021-08-11T12:45:45Z",
       "side": 1,
       "message": "RegionAllocator does not actually reserved the 2GB cage. Should we consider the possibility that other allocations can reserved memory within this cage?",
+      "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e17090_00aad7d1",
+        "filename": "src/heap/code-range.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T08:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ddf7360_a6da228c",
       "revId": "a09c85afbed5d5db6e7b4f4a69ad386e8b286ace",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
