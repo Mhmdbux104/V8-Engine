@@ -39,6 +39,121 @@
       },
       "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595e9426_e90f467b",
+        "filename": "src/heap/cppgc/heap-object-header.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-30T14:08:10Z",
+      "side": 1,
+      "message": "I\u0027d move parts of that comment to the call site and remove it here, as MarkNonAtomic doesn\u0027t actually care about prefinalizers.",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73ac91c_5685d01d",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-30T14:08:10Z",
+      "side": 1,
+      "message": "Can we make the PreFinalizerHandler an explicit dependency of ObjectAllocator?",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 28
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f271ff7_8750a673",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-30T14:08:10Z",
+      "side": 1,
+      "message": "I don\u0027t think we ever use move semantics for primitives.",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963f0c43_576c92ce",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-30T14:08:10Z",
+      "side": 1,
+      "message": "I think we can keep this counter and the return values unconditionally. There\u0027s only very few objects that will fall into this category and the counter update isn\u0027t really expensive.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f201d76_bd672854",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-30T14:08:10Z",
+      "side": 1,
+      "message": "Where is this one reset to 0 after a GC?",
+      "range": {
+        "startLine": 56,
+        "startChar": 9,
+        "endLine": 56,
+        "endChar": 42
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
