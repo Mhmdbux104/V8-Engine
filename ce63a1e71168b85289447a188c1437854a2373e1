@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aeee058_c1cb98c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2021-08-30T14:01:27Z",
+      "side": 1,
+      "message": "What happened to this patch? At some point it looked good to land, but now it\u0027s abandoned and contains a bunch of other stuff. The original patch is still worth landing though, no?",
+      "revId": "ce63a1e71168b85289447a188c1437854a2373e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
