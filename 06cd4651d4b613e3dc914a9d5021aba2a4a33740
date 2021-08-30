@@ -70,6 +70,24 @@
       "parentUuid": "f702866e_1be5878f",
       "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b97ccac_4b94eecd",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-30T11:02:13Z",
+      "side": 0,
+      "message": "Hmm right, I think that DCHECK makes no sense. Removing it.",
+      "parentUuid": "89120a73_f6b92f98",
+      "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
