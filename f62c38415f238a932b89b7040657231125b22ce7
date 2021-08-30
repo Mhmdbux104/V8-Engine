@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d68c2ebf_975cd4df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T16:52:33Z",
+      "side": 1,
+      "message": "nit: missing whitespace.",
+      "range": {
+        "startLine": 17,
+        "startChar": 7,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "f62c38415f238a932b89b7040657231125b22ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0a76f2b7_8f83c71e",
@@ -14,6 +37,40 @@
       "writtenOn": "2021-08-30T16:34:50Z",
       "side": 1,
       "message": "Thanks for the detailed review. I also fixed a memory leak. PTAL.",
+      "revId": "f62c38415f238a932b89b7040657231125b22ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65177d5_76b075b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T16:52:33Z",
+      "side": 1,
+      "message": "Thanks, LGTM with two minor comments.",
+      "revId": "f62c38415f238a932b89b7040657231125b22ce7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3cf9b47_209c3396",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T16:52:33Z",
+      "side": 1,
+      "message": "These names are not very self-explanatory IMO. Can we try to find something better? WDYT about \"kRelativeToImports\" and \"kRelativeToDeclaredFunctions\"?\n(We already have the concept of an index relative to the first declared function, see the {declared_function_index} method, so this would reuse that terminology.)",
       "revId": "f62c38415f238a932b89b7040657231125b22ce7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
