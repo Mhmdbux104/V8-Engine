@@ -105,6 +105,23 @@
       "parentUuid": "6da5bb7a_31081a8f",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "177f2f3e_8ab64af8",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-08-30T12:45:18Z",
+      "side": 1,
+      "message": "@jgruber This CL failed the test of v8/ci-V8 Win64 - debug (https://chromium-review.googlesource.com/c/v8/v8/+/3118005). We tried it in Chrome Win64 but it worked fine. Could you please tell us how we could reproduce this issue to find the cause? Does that related to the bug mention here? Thanks!",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
