@@ -16,6 +16,7 @@
 #include "src/heap/cppgc/memory.h"
 #include "src/heap/cppgc/object-start-bitmap.h"
 #include "src/heap/cppgc/page-memory.h"
+#include "src/heap/cppgc/prefinalizer-handler.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "src/heap/cppgc/sweeper.h"
 
@@ -112,6 +113,18 @@ void* ObjectAllocator::OutOfLineAllocate(NormalPageSpace& space, size_t size,
   void* memory = OutOfLineAllocateImpl(space, size, gcinfo);
   stats_collector_->NotifySafePointForConservativeCollection();
   raw_heap_->heap()->AdvanceIncrementalGarbageCollectionOnAllocationIfNeeded();
+  auto* prefinalizer_handler = raw_heap_->heap()->prefinalizer_handler();
+  if (prefinalizer_handler->IsInvokingPreFinalizers()) {
+    // Objects allocated during pre finalizers should be allocated as black
+    // since marking is already done.
+    HeapObjectHeader::FromObject(memory).MarkNonAtomic();
+    // Resetting the allocation buffer forces all further allocations in pre
+    // finalizers to go through this slow path.
+    ReplaceLinearAllocationBuffer(space, *stats_collector_, nullptr, 0);
+#if CPPGC_VERIFY_HEAP
+    prefinalizer_handler->NotifyAllocationInPrefinalizer(size);
+#endif  // CPPGC_VERIFY_HEAP
+  }
   return memory;
 }
 

@@ -100,10 +100,25 @@ size_t HeapBase::ObjectPayloadSize() const {
 void HeapBase::AdvanceIncrementalGarbageCollectionOnAllocationIfNeeded() {
   if (marker_) marker_->AdvanceMarkingOnAllocation();
 }
-void HeapBase::ExecutePreFinalizers() {
+
+#if !CPPGC_VERIFY_HEAP
+void
+#else
+// Returns amount of bytes allocated while executing prefinalizers.
+size_t
+#endif
+  HeapBase::ExecutePreFinalizers() {
+#ifdef CPPGC_ALLOW_ALLOCATIONS_IN_PREFINALIZERS
+  // Allocations in pre finalizers should not trigger another GC.
+  cppgc::subtle::NoGarbageCollectionScope no_gc_scope(*this);
+#else
   // Pre finalizers are forbidden from allocating objects.
   cppgc::subtle::DisallowGarbageCollectionScope no_gc_scope(*this);
+#endif  // CPPGC_ALLOW_ALLOCATIONS_IN_PREFINALIZERS
   prefinalizer_handler_->InvokePreFinalizers();
+#if CPPGC_VERIFY_HEAP
+  return prefinalizer_handler_->allocated_bytes_in_prefinalizers();
+#endif  // CPPGC_VERIFY_HEAP
 }
 
 void HeapBase::Terminate() {

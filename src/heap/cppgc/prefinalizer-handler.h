@@ -27,6 +27,13 @@ class PreFinalizerHandler final {
 
   bool IsInvokingPreFinalizers() const { return is_invoking_; }
 
+#if CPPGC_VERIFY_HEAP
+  void NotifyAllocationInPrefinalizer(size_t);
+  size_t allocated_bytes_in_prefinalizers() {
+    return std::move(allocated_bytes_in_prefinalizers_);
+  }
+#endif  // CPPGC_VERIFY_HEAP
+
  private:
   // Checks that the current thread is the thread that created the heap.
   bool CurrentThreadIsCreationThread();
@@ -36,12 +43,18 @@ class PreFinalizerHandler final {
   // objects) for an object, by processing the ordered_pre_finalizers_
   // back-to-front.
   std::vector<PreFinalizer> ordered_pre_finalizers_;
+  std::vector<PreFinalizer>* current_ordered_pre_finalizers_;
 
   HeapBase& heap_;
   bool is_invoking_ = false;
 #ifdef DEBUG
   int creation_thread_id_;
 #endif
+
+#if CPPGC_VERIFY_HEAP
+  // Counter of bytes allocated during prefinalizers.
+  size_t allocated_bytes_in_prefinalizers_ = 0u;
+#endif  // CPPGC_VERIFY_HEAP
 };
 
 }  // namespace internal
