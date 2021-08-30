@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7e0519_ca575dc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-30T16:42:06Z",
+      "side": 1,
+      "message": "Thanks, LGTM!\n\nAdded `No-Try: true` because gm.py doesn\u0027t have test coverage anyway.",
+      "revId": "9b3987526b866e9a83e8334d9649dd0936791f48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
