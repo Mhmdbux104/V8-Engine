@@ -16,6 +16,23 @@
       "message": "Hey Anton, could you please given an owner\u0027s LGTM for src/heap, since Dominik is still OOO for a while.\n\nThanks!",
       "revId": "901c5437e0fc1516365550a00509f2bbe55b223d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ff82c5_fae0668e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-30T15:25:30Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "901c5437e0fc1516365550a00509f2bbe55b223d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
