@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f7fb23_20de0a8c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-30T17:10:55Z",
+      "side": 1,
+      "message": "I think they are, see the backtrace in this commit message \"Stub:c-wasm-entry:i:i\", that\u0027s a c-to-wasm stub right? Maybe I\u0027m using the terms wrong.",
+      "parentUuid": "90855ac3_8c94aa46",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5bc22422_38ac8ca3",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-08-30T17:01:35Z",
       "side": 1,
       "message": "Since the pipeline did not do any code creation logging before, WDYT of pushing this to CompileWasmToJSWrapper in wasm-compiler.cc?\n(It would still be the first logging there, but other logging is done in function-compiler.cc, so it would be closer to existing logging...)",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d82402_7aaef6c6",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-08-30T17:10:55Z",
+      "side": 1,
+      "message": "I considered that, if we want to put it in wasm-compiler.cc, we have a a few places we need to call logging: CompileWasmToJsWrapper, CompileJSToJSWrapper, CompileCWasmEntry.\n\nThey all use the the same OptimizedCompilationJob, so putting it in pipeline lets us handle all those cases in one place. I can definitely move this if you prefer to log in wasm-compiler.cc though.",
+      "parentUuid": "0287e3cc_0f5c7523",
       "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
