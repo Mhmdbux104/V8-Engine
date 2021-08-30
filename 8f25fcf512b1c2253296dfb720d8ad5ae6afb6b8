@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "519d7d81_c7b4f68f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 1,
+      "message": "PTAL. Some comments below to ease reviewing.",
+      "revId": "8f25fcf512b1c2253296dfb720d8ad5ae6afb6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d923442d_427b3996",
+        "filename": "tools/clusterfuzz/js_fuzzer/db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 1,
+      "message": "This is minimal code, similar to what the cross-over mutator does. For the template application it is enough to have a Babel identifier. It doesn\u0027t need to belong to any parsed program.",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 3
+      },
+      "revId": "8f25fcf512b1c2253296dfb720d8ad5ae6afb6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd3fbce8_cfb53837",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/crossover_mutator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 1,
+      "message": "This is the bail-out that we\u0027re now avoiding with the new logic. Ideally it won\u0027t go into this code path at all any longer. But I\u0027m leaving it for robustness.",
+      "range": {
+        "startLine": 56,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 9
+      },
+      "revId": "8f25fcf512b1c2253296dfb720d8ad5ae6afb6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757ba2dd_94d48244",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 1,
+      "message": "This just shares code between db and the mutator now.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 67
+      },
+      "revId": "8f25fcf512b1c2253296dfb720d8ad5ae6afb6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a73e3b8_1e0a0127",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 1,
+      "message": "The input here is the same as in the old regression test. Before, the regression test would produce a DB with one expression that then later leads to an error. Now, the DB creation omits this pattern and DB stays empty.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 45
+      },
+      "revId": "8f25fcf512b1c2253296dfb720d8ad5ae6afb6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

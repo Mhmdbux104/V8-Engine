@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e24eeb_6b765865",
+        "filename": "tools/clusterfuzz/js_fuzzer/build_db.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-08-30T11:55:32Z",
+      "side": 0,
+      "message": "Some random dead code.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 32
+      },
+      "revId": "22b039eafbd2d5357443666b73ce1f7175216457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
