@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "90855ac3_8c94aa46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T17:01:35Z",
+      "side": 1,
+      "message": "C-to-wasm stubs are not handled yet, it seems. Should we drop them from the CL description?",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5bc22422_38ac8ca3",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-08-30T16:17:10Z",
       "side": 1,
       "message": "Hi Clemens, ptal, thanks!",
+      "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0287e3cc_0f5c7523",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T17:01:35Z",
+      "side": 1,
+      "message": "Since the pipeline did not do any code creation logging before, WDYT of pushing this to CompileWasmToJSWrapper in wasm-compiler.cc?\n(It would still be the first logging there, but other logging is done in function-compiler.cc, so it would be closer to existing logging...)",
       "revId": "8bf071b42c80c2b2a22fff45d20d1939702b0a9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
