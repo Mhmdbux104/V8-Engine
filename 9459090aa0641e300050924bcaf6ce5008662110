@@ -122,6 +122,24 @@
       "message": "@jgruber This CL failed the test of v8/ci-V8 Win64 - debug (https://chromium-review.googlesource.com/c/v8/v8/+/3118005). We tried it in Chrome Win64 but it worked fine. Could you please tell us how we could reproduce this issue to find the cause? Does that related to the bug mention here? Thanks!",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3badd82_044f39a7",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T12:49:16Z",
+      "side": 1,
+      "message": "https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8837936448361138545/+/u/Check/AccessCheckWithExceptionThrowing... contains the gn args and the command line to run the test.",
+      "parentUuid": "177f2f3e_8ab64af8",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
