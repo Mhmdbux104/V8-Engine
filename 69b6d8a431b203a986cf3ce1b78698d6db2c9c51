@@ -263,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4643dc_6ddbf7cd",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1410,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-30T08:39:09Z",
+      "side": 1,
+      "message": "Ah, mildly confusingly, DeoptimizeFunction also discards baseline code.",
+      "parentUuid": "dd59bbb3_e06d06f9",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9980e11b_65512a47",
@@ -294,6 +312,24 @@
       "side": 1,
       "message": "Ah, yeah, maybe, it\u0027s the old foo.h vs foo-inl.h problem",
       "parentUuid": "9980e11b_65512a47",
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f55d0749_be734009",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-30T08:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a400f7bf_f3c78951",
       "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -670,6 +706,30 @@
       "writtenOn": "2021-08-27T10:11:44Z",
       "side": 1,
       "message": "For posterity after our discussion on chat: I agree this one is even fine as relaxed load, if we the CodeT on the SFI is set using acq/rel and the CodeT pointer is set up before we publish the CodeT using a kReleaseStore.",
+      "range": {
+        "startLine": 191,
+        "startChar": 52,
+        "endLine": 191,
+        "endChar": 64
+      },
+      "revId": "69b6d8a431b203a986cf3ce1b78698d6db2c9c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75215a1_62259fc1",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-08-30T08:39:09Z",
+      "side": 1,
+      "message": "Thanks, made this relaxed and added a comment.",
+      "parentUuid": "45114e08_fcd427a6",
       "range": {
         "startLine": 191,
         "startChar": 52,
