@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0c5f0b2f03ed7c938d58112f2e0fade8f59a8de2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "817f7d90_27c7758e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-08-30T16:53:28Z",
+      "side": 1,
+      "message": "Landing this, you can then also use it for your \"use_funcref\" variable.",
+      "revId": "0c5f0b2f03ed7c938d58112f2e0fade8f59a8de2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
