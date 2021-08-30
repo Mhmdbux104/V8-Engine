@@ -52,6 +52,24 @@
       "parentUuid": "cd876440_a56d556c",
       "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89120a73_f6b92f98",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3641,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T10:14:44Z",
+      "side": 0,
+      "message": "Actually, don\u0027t we also DCHECK in LookupHolderOfExpectedType (line 3670)?",
+      "parentUuid": "f702866e_1be5878f",
+      "revId": "06cd4651d4b613e3dc914a9d5021aba2a4a33740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
