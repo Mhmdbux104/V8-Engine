@@ -263,6 +263,16 @@ class V8_BASE_EXPORT OS {
 
   static void AdjustSchedulingParams();
 
+#ifdef V8_SHORT_BUILTIN_CALLS
+#ifndef V8_COMPRESS_POINTERS
+  using Address = uintptr_t;
+  // Find the gap between existing virtual memory areas that have enough space
+  // to place a region with request_size at (start, end) after alignment
+  static Address GetAddressHintWithin(Address start, Address end,
+                                      size_t request_size, size_t alignment);
+#endif
+#endif
+
   [[noreturn]] static void ExitProcess(int exit_code);
 
  private:

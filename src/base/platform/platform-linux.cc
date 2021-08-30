@@ -155,5 +155,63 @@ void* OS::RemapShared(void* old_address, void* new_address, size_t size) {
   return result;
 }
 
+#ifdef V8_SHORT_BUILTIN_CALLS
+#ifndef V8_COMPRESS_POINTERS
+OS::Address OS::GetAddressHintWithin(OS::Address boundary_start,
+                                     OS::Address boundary_end,
+                                     size_t request_size, size_t alignment) {
+  Address result = 0;
+  // This function assumes that the layout of the file is as follows:
+  // hex_start_addr-hex_end_addr rwxp <unused data> [binary_file_name]
+  // and the lines are arranged in increasing order of address.
+  // If we encounter an unexpected situation we abort scanning further entries.
+  FILE* fp = fopen("/proc/self/maps", "r");
+  if (fp == nullptr) return 0;
+
+  // Search for the gap between existing virtual memory (vm) areas. If the gap
+  // contains enough space for the requested-size range that within the
+  // boundary, return the start address of this space as a hint.
+  uintptr_t gap_start = 0, gap_end = 0;
+  // This loop will terminate once the scanning hits an EOF.
+  while (true) {
+    uintptr_t vm_start, vm_end;
+    // Parse the addresses at the beginning of the line.
+    if (fscanf(fp, "%" V8PRIxPTR "-%" V8PRIxPTR, &vm_start, &vm_end) != 2)
+      break;
+    // Need to check if the lines are arranged in increasing order?
+    // The search will terminate when it reaches the gap at the higher address
+    // to the end of boundary.
+    if (gap_start >= boundary_end) break;
+    // Visit the gap at the lower address to this vm.
+    gap_end = vm_start;
+    // Skip the gaps at the lower address to the start of boundary.
+    if (gap_end > boundary_start) {
+      // The available area is the overlap of the gap and boundary. Return
+      // the address of the overlap if there is enough space.
+      uintptr_t available_start =
+          RoundUp(std::max(gap_start, boundary_start), alignment);
+      uintptr_t available_end = std::min(gap_end, boundary_end);
+      if (available_end - available_start > request_size) {
+        result = available_start;
+        break;
+      }
+    }
+    // Continue to visit the next gap.
+    gap_start = vm_end;
+
+    int c;
+    // Skip characters until we reach the end of the line or EOF.
+    do {
+      c = getc(fp);
+    } while ((c != EOF) && (c != '\n'));
+    if (c == EOF) break;  // EOF: Was unexpected, just exit.
+  }
+
+  fclose(fp);
+  return result;
+}
+#endif
+#endif
+
 }  // namespace base
 }  // namespace v8

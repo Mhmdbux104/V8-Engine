@@ -20,8 +20,12 @@ namespace internal {
 // leaks (see crbug.com/870054).
 class CodeRangeAddressHint {
  public:
-  // Returns the most recently freed code range start address for the given
-  // size. If there is no such entry, then a random address is returned.
+  // When near code range is enabled, an address within
+  // kShortBuiltinCallsBoundary to the embedded blob is returned if
+  // there is enough space. Otherwise a random address is returned.
+  // When near code range is disabled, returns the most recently freed code
+  // range start address for the given size. If there is no such entry, then a
+  // random address is returned.
   V8_EXPORT_PRIVATE Address GetAddressHint(size_t code_range_size);
 
   V8_EXPORT_PRIVATE void NotifyFreedCodeRange(Address code_range_start,
@@ -32,7 +36,9 @@ class CodeRangeAddressHint {
   // A map from code range size to an array of recently freed code range
   // addresses. There should be O(1) different code range sizes.
   // The length of each array is limited by the peak number of code ranges,
-  // which should be also O(1).
+  // which should be also O(1). When near code range is enabled, only
+  // code ranges within kShortBuiltinCallsBoundary to the embedded blob
+  // would be cached.
   std::unordered_map<size_t, std::vector<Address>> recently_freed_;
 };
 

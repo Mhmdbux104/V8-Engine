@@ -3476,7 +3476,9 @@ void Isolate::CreateAndSetEmbeddedBlob() {
 }
 
 void Isolate::MaybeRemapEmbeddedBuiltinsIntoCodeRange() {
-  if (!is_short_builtin_calls_enabled() || !RequiresCodeRange()) return;
+  if (!is_short_builtin_calls_enabled() || V8_ENABLE_NEAR_CODE_RANGE_BOOL ||
+      !RequiresCodeRange())
+    return;
 
   CHECK_NOT_NULL(embedded_blob_code_);
   CHECK_NE(embedded_blob_code_size_, 0);
@@ -3669,6 +3671,23 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
       if (code_range && code_range->embedded_blob_code_copy() != nullptr) {
         is_short_builtin_calls_enabled_ = true;
       }
+    }
+    if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
+      // When enable short builtin calls by near code range, the
+      // code range should be closed (<2GB) to the embedded blob to use
+      // pc-relative calls. Do we need to consider when the code range move?
+      const base::AddressRegion& code_range = this->heap()->code_region();
+      Address embedded_blob_code_start =
+          reinterpret_cast<Address>(this->embedded_blob_code());
+      Address embedded_blob_code_end =
+          embedded_blob_code_start + this->embedded_blob_code_size();
+      size_t distance = kShortBuiltinCallsBoundary;
+      if (embedded_blob_code_end > code_range.begin()) {
+        distance = embedded_blob_code_end - code_range.begin();
+      } else {
+        distance = code_range.end() - embedded_blob_code_start;
+      }
+      is_short_builtin_calls_enabled_ = (distance < kShortBuiltinCallsBoundary);
     }
   }
 

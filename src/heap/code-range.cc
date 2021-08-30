@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/snapshot/embedded/embedded-data.h"
 
 namespace v8 {
 namespace internal {
@@ -26,16 +27,28 @@ base::LazyInstance<std::weak_ptr<CodeRange>>::type process_wide_code_range_ =
 
 DEFINE_LAZY_LEAKY_OBJECT_GETTER(CodeRangeAddressHint, GetCodeRangeAddressHint)
 
-void FunctionInStaticBinaryForAddressHint() {}
 }  // anonymous namespace
 
 Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
+
+  Address result = 0;
   auto it = recently_freed_.find(code_range_size);
   if (it == recently_freed_.end() || it->second.empty()) {
-    return FUNCTION_ADDR(&FunctionInStaticBinaryForAddressHint);
+    if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
+      EmbeddedData d = EmbeddedData::FromBlob();
+      // need to check d.code_size() < kShortBuiltinCallsBoundary?
+      Address start = reinterpret_cast<Address>(d.code()) + d.code_size() -
+                      kShortBuiltinCallsBoundary;
+      Address end =
+          reinterpret_cast<Address>(d.code()) + kShortBuiltinCallsBoundary;
+      result = base::OS::GetAddressHintWithin(start, end, code_range_size,
+                                              kMinExpectedOSPageSize);
+      if (result != 0) return result;
+    }
+    return reinterpret_cast<Address>(GetRandomMmapAddr());
   }
-  Address result = it->second.back();
+  result = it->second.back();
   it->second.pop_back();
   return result;
 }
@@ -43,6 +56,18 @@ Address CodeRangeAddressHint::GetAddressHint(size_t code_range_size) {
 void CodeRangeAddressHint::NotifyFreedCodeRange(Address code_range_start,
                                                 size_t code_range_size) {
   base::MutexGuard guard(&mutex_);
+
+  if (V8_ENABLE_NEAR_CODE_RANGE_BOOL) {
+    EmbeddedData d = EmbeddedData::FromBlob();
+    Address start = reinterpret_cast<Address>(d.code()) + d.code_size() -
+                    kShortBuiltinCallsBoundary;
+    Address end =
+        reinterpret_cast<Address>(d.code()) + kShortBuiltinCallsBoundary;
+    // Does not cache the code ranges out of kShortBuiltinCallsBoundary to
+    // embedded blob.
+    if (start > code_range_start || end < code_range_start + code_range_size)
+      return;
+  }
   recently_freed_[code_range_size].push_back(code_range_start);
 }
 
@@ -73,6 +98,8 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
       VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
   params.base_bias_size = reserved_area;
   params.page_size = MemoryChunk::kPageSize;
+  // need to ensure base_alignment = 1 and base_bias_size = 0 (the alignment
+  // does not changed during InitReservation)
   params.requested_start_hint =
       GetCodeRangeAddressHint()->GetAddressHint(requested);
 
