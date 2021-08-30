@@ -158,6 +158,24 @@
       "parentUuid": "b3badd82_044f39a7",
       "revId": "9459090aa0641e300050924bcaf6ce5008662110",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "582c2780_e36a07b5",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-08-30T13:04:40Z",
+      "side": 1,
+      "message": "It\u0027s a public link, but make sure to include the 3 dots at the end (the link was also included in the revert CL).",
+      "parentUuid": "df1642c5_3bd79d83",
+      "revId": "9459090aa0641e300050924bcaf6ce5008662110",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
