@@ -16,6 +16,24 @@
       "message": "What happened to this patch? At some point it looked good to land, but now it\u0027s abandoned and contains a bunch of other stuff. The original patch is still worth landing though, no?",
       "revId": "ce63a1e71168b85289447a188c1437854a2373e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82c59f52_825584b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-08-30T14:07:51Z",
+      "side": 1,
+      "message": "I created a new CL here: https://chromium-review.googlesource.com/c/v8/v8/+/3129640\nexcluding the code.cc changes (it was fixed by a mips cl). My tree was damaged and it was easier to cherry pick it into a new CL.",
+      "parentUuid": "4aeee058_c1cb98c4",
+      "revId": "ce63a1e71168b85289447a188c1437854a2373e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
