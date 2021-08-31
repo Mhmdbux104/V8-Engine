@@ -87,9 +87,6 @@ class SimInstructionBase : public InstructionBase {
   int32_t operand_;
   Instruction* instr_;
   Type type_;
-
- private:
-  DISALLOW_ASSIGN(SimInstructionBase);
 };
 
 class SimInstruction : public InstructionGetters<SimInstructionBase> {
