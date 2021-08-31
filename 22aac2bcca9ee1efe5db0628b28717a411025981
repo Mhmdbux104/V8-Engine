@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2704892a_a27cc7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-08-31T12:29:34Z",
+      "side": 1,
+      "message": "PTAL. I\u0027 likely that the change to MakeRefAssumeMemoryFence alone is already sufficient but I can\u0027t make a good argument so let\u0027s use acquire-load to be on the safe side.",
+      "revId": "22aac2bcca9ee1efe5db0628b28717a411025981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
