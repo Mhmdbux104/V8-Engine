@@ -16,6 +16,23 @@
       "message": "Is there any pending task we should do before this can get merged? I\u0027m wondering because my previous V8 change got merged as soon as I got one +1.",
       "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf32793_beacff64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-31T07:17:16Z",
+      "side": 1,
+      "message": "Ah sorry, the tool is a bit confusing (the whole +-1 business...). You have two options:\na) either you mark the CL as auto-submit (then if all reviewers +1-ed it will get auto-subumitted)\nb) Manually commit-queue +2 (to land/merge ) it after you got the code-review +1 from all reviewer.",
+      "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
