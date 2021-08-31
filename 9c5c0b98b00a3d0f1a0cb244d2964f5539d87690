@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e21ef0_e6f882c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-08-31T14:47:19Z",
+      "side": 1,
+      "message": "Mathias: PTAL.\n\nMaya: FYI.",
+      "revId": "9c5c0b98b00a3d0f1a0cb244d2964f5539d87690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
