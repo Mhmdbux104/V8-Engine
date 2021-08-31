@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb4741a_022abf10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-31T11:42:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f8e61a5766ade339b47e50481d03183cffb88521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "946ecd09_03d3ad17",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-08-31T10:52:45Z",
       "side": 1,
       "message": "This shouldn\u0027t be technically needed, as locks are ordering for us.",
+      "range": {
+        "startLine": 57,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 51
+      },
+      "revId": "f8e61a5766ade339b47e50481d03183cffb88521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6346eb97_8886ca9f",
+        "filename": "include/cppgc/cross-thread-persistent.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-08-31T11:42:33Z",
+      "side": 1,
+      "message": "I would vote for safety, so lgtm.",
+      "parentUuid": "946ecd09_03d3ad17",
       "range": {
         "startLine": 57,
         "startChar": 35,
