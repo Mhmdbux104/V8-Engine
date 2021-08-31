@@ -1071,7 +1071,7 @@ WasmCode* NativeModule::AddCodeForTesting(Handle<Code> code) {
 
   // Metadata offsets in Code objects are relative to the start of the metadata
   // section, whereas WasmCode expects offsets relative to InstructionStart.
-  const int base_offset = code->raw_instruction_size();
+  const int base_offset = code->raw_instruction_size(kRelaxedLoad);
   // TODO(jgruber,v8:8758): Remove this translation. It exists only because
   // Code objects contains real offsets but WasmCode expects an offset of 0 to
   // mean 'empty'.

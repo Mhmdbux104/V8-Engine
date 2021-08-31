@@ -22,6 +22,7 @@
 #include "src/execution/protectors-inl.h"
 #include "src/heap/basic-memory-chunk.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-write-barrier-inl.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/memory-chunk.h"
@@ -149,11 +150,20 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
     DisallowGarbageCollection no_gc;
 
     if (code_is_on_heap) {
-      heap->NotifyCodeObjectChangeStart(raw_code, no_gc);
+      heap->NotifyCodeObjectChange(raw_code, no_gc);
     }
 
-    raw_code.set_raw_instruction_size(code_desc_.instruction_size());
-    raw_code.set_raw_metadata_size(code_desc_.metadata_size());
+    {
+      // Both stores here are atomic. It is important that metadata size is
+      // written after instruction size. The concurrent marker may currently
+      // read the Code::raw_body_size(), and overapproximate the size of the
+      // Code object, i.e., assume a size >= the real size. Overapproximation is
+      // okay as the sweeper corrects such a delta.
+      raw_code.set_raw_instruction_size(code_desc_.instruction_size(),
+                                        kRelaxedStore);
+      raw_code.set_raw_metadata_size(code_desc_.metadata_size(), kReleaseStore);
+    }
+
     raw_code.initialize_flags(kind_, is_turbofanned_, stack_slots_,
                               kIsNotOffHeapTrampoline);
     raw_code.set_builtin_id(builtin_);
@@ -218,7 +228,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       raw_code.set_relocation_info(*reloc_info, kReleaseStore);
       // Now that object is properly initialized, the GC needs to revisit this
       // object if marking is on.
-      heap->NotifyCodeObjectChangeEnd(raw_code, no_gc);
+      WriteBarrierForCode(raw_code);
     } else {
       raw_code.set_relocation_info(*reloc_info);
     }
@@ -331,8 +341,10 @@ MaybeHandle<Code> Factory::NewEmptyCode(CodeKind kind, int buffer_size) {
 
   Code raw_code = Code::cast(result);
   constexpr bool kIsNotOffHeapTrampoline = false;
-  raw_code.set_raw_instruction_size(0);
-  raw_code.set_raw_metadata_size(buffer_size);
+  {
+    raw_code.set_raw_instruction_size(0, kRelaxedStore);
+    raw_code.set_raw_metadata_size(buffer_size, kReleaseStore);
+  }
   raw_code.set_relocation_info_or_undefined(*undefined_value());
   raw_code.initialize_flags(kind, false, 0, kIsNotOffHeapTrampoline);
   raw_code.set_builtin_id(Builtin::kNoBuiltinId);
@@ -2204,7 +2216,7 @@ Handle<Code> Factory::NewOffHeapTrampolineFor(Handle<Code> code,
 
   // Trampolines may not contain any metadata since all metadata offsets,
   // stored on the Code object, refer to the off-heap metadata area.
-  CHECK_EQ(result->raw_metadata_size(), 0);
+  CHECK_EQ(result->raw_metadata_size(kAcquireLoad), 0);
 
   // The CodeDataContainer should not be modified beyond this point since it's
   // now possibly canonicalized.
