@@ -12,6 +12,7 @@
 #include "src/codegen/compiler.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/common/globals.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/wasm-compiler.h"
 #include "src/objects/objects-inl.h"
@@ -185,7 +186,7 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
       }
 
       std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
-          handles.main_isolate(), code->raw_instruction_size());
+          handles.main_isolate(), code->raw_instruction_size(kRelaxedLoad));
       wasm::WasmCodeRefScope wasm_code_ref_scope;
       byte* code_start =
           module->AddCodeForTesting(code)->instructions().begin();
@@ -282,7 +283,7 @@ void ReturnLastValue(MachineType type) {
                             .ToHandleChecked();
 
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
-        handles.main_isolate(), code->raw_instruction_size());
+        handles.main_isolate(), code->raw_instruction_size(kRelaxedLoad));
     wasm::WasmCodeRefScope wasm_code_ref_scope;
     byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
 
@@ -345,7 +346,7 @@ void ReturnSumOfReturns(MachineType type) {
                             .ToHandleChecked();
 
     std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
-        handles.main_isolate(), code->raw_instruction_size());
+        handles.main_isolate(), code->raw_instruction_size(kRelaxedLoad));
     wasm::WasmCodeRefScope wasm_code_ref_scope;
     byte* code_start = module->AddCodeForTesting(code)->instructions().begin();
 

@@ -11,6 +11,7 @@
 #include "src/codegen/reloc-info.h"
 #include "src/codegen/safepoint-table.h"
 #include "src/codegen/source-position.h"
+#include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-utils.h"
 #include "src/interpreter/bytecode-array-iterator.h"
@@ -89,7 +90,8 @@ void Code::Relocate(intptr_t delta) {
 }
 
 void Code::FlushICache() const {
-  FlushInstructionCache(raw_instruction_start(), raw_instruction_size());
+  FlushInstructionCache(raw_instruction_start(),
+                        raw_instruction_size(kRelaxedLoad));
 }
 
 void Code::CopyFromNoFlush(ByteArray reloc_info, Heap* heap,
@@ -156,7 +158,7 @@ SafepointEntry Code::GetSafepointEntry(Isolate* isolate, Address pc) {
 int Code::OffHeapInstructionSize() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
   EmbeddedData d = EmbeddedData::FromBlob();
   return d.InstructionSizeOfBuiltin(builtin_id());
@@ -193,7 +195,7 @@ inline EmbeddedData EmbeddedDataWithMaybeRemappedEmbeddedBuiltins(Code code) {
 Address Code::OffHeapInstructionStart() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
 
   // TODO(11527): pass Isolate as an argument for getting the EmbeddedData.
@@ -204,7 +206,7 @@ Address Code::OffHeapInstructionStart() const {
 Address Code::OffHeapInstructionEnd() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
 
   // TODO(11527): pass Isolate as an argument for getting the EmbeddedData.
@@ -229,7 +231,7 @@ Address Code::OffHeapInstructionEnd(Isolate* isolate, Address pc) const {
 int Code::OffHeapMetadataSize() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
   EmbeddedData d = EmbeddedData::FromBlob();
   return d.MetadataSizeOfBuiltin(builtin_id());
@@ -238,7 +240,7 @@ int Code::OffHeapMetadataSize() const {
 Address Code::OffHeapMetadataStart() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
   EmbeddedData d = EmbeddedData::FromBlob();
   return d.MetadataStartOfBuiltin(builtin_id());
@@ -247,7 +249,7 @@ Address Code::OffHeapMetadataStart() const {
 Address Code::OffHeapMetadataEnd() const {
   DCHECK(is_off_heap_trampoline());
   if (Isolate::CurrentEmbeddedBlobCode() == nullptr) {
-    return raw_instruction_size();
+    return raw_instruction_size(kRelaxedLoad);
   }
   EmbeddedData d = EmbeddedData::FromBlob();
   return d.MetadataStartOfBuiltin(builtin_id()) +
@@ -525,7 +527,7 @@ void Code::Disassemble(const char* name, std::ostream& os, Isolate* isolate,
   os << "address = " << reinterpret_cast<void*>(ptr()) << "\n\n";
 
   if (is_off_heap_trampoline()) {
-    int trampoline_size = raw_instruction_size();
+    int trampoline_size = raw_instruction_size(kRelaxedLoad);
     os << "Trampoline (size = " << trampoline_size << ")\n";
     DisassembleCodeRange(isolate, os, *this, raw_instruction_start(),
                          trampoline_size, current_pc);
