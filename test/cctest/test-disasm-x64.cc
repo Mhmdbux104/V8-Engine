@@ -667,10 +667,15 @@ TEST(DisasmX64) {
 
       __ vmovdqa(xmm4, xmm5);
       __ vmovdqa(xmm4, Operand(rbx, rcx, times_4, 10000));
+      __ vmovdqa(ymm4, ymm5);
+      __ vmovdqa(xmm4, Operand(rbx, rcx, times_4, 10000));
 
       __ vmovdqu(xmm9, Operand(rbx, rcx, times_4, 10000));
       __ vmovdqu(Operand(rbx, rcx, times_4, 10000), xmm0);
       __ vmovdqu(xmm4, xmm5);
+      __ vmovdqu(ymm9, Operand(rbx, rcx, times_4, 10000));
+      __ vmovdqu(Operand(rbx, rcx, times_4, 10000), ymm0);
+      __ vmovdqu(ymm4, ymm5);
 
       __ vmovhlps(xmm1, xmm3, xmm5);
       __ vmovlps(xmm8, xmm9, Operand(rbx, rcx, times_4, 10000));
@@ -758,14 +763,18 @@ TEST(DisasmX64) {
 
 #define EMIT_SSE_UNOP_AVXINSTR(instruction, notUsed1, notUsed2) \
   __ v##instruction(xmm10, xmm1);                               \
-  __ v##instruction(xmm10, Operand(rbx, rcx, times_4, 10000));
+  __ v##instruction(xmm10, Operand(rbx, rcx, times_4, 10000));  \
+  __ v##instruction(ymm10, ymm1);                               \
+  __ v##instruction(ymm10, Operand(rbx, rcx, times_4, 10000));
 
       SSE_UNOP_INSTRUCTION_LIST(EMIT_SSE_UNOP_AVXINSTR)
 #undef EMIT_SSE_UNOP_AVXINSTR
 
-#define EMIT_SSE_BINOP_AVXINSTR(instruction, notUsed1, notUsed2) \
-  __ v##instruction(xmm10, xmm5, xmm1);                          \
-  __ v##instruction(xmm10, xmm5, Operand(rbx, rcx, times_4, 10000));
+#define EMIT_SSE_BINOP_AVXINSTR(instruction, notUsed1, notUsed2)     \
+  __ v##instruction(xmm10, xmm5, xmm1);                              \
+  __ v##instruction(xmm10, xmm5, Operand(rbx, rcx, times_4, 10000)); \
+  __ v##instruction(ymm10, ymm5, ymm1);                              \
+  __ v##instruction(ymm10, ymm5, Operand(rbx, rcx, times_4, 10000));
 
       SSE_BINOP_INSTRUCTION_LIST(EMIT_SSE_BINOP_AVXINSTR)
 #undef EMIT_SSE_BINOP_AVXINSTR
