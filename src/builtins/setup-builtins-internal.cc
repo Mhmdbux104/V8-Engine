@@ -253,7 +253,7 @@ void SetupIsolateDelegate::ReplacePlaceholders(Isolate* isolate) {
     }
     if (flush_icache) {
       FlushInstructionCache(code.raw_instruction_start(),
-                            code.raw_instruction_size());
+                            code.raw_instruction_size(kRelaxedLoad));
     }
   }
 }
