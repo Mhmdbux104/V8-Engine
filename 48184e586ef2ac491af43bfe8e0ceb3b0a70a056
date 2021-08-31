@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f8e7e2_c97869c5",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-08-31T07:15:10Z",
+      "side": 1,
+      "message": "nit (also for a separate CL, here and other platforms):\n\n  DCHECK(!AreAliased(sfi_data, scratch1));",
+      "revId": "48184e586ef2ac491af43bfe8e0ceb3b0a70a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
