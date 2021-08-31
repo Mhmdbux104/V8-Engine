@@ -50,7 +50,7 @@ CAST_ACCESSOR(DeoptimizationData)
 
 int AbstractCode::raw_instruction_size() {
   if (IsCode()) {
-    return GetCode().raw_instruction_size();
+    return GetCode().raw_instruction_size(kRelaxedLoad);
   } else {
     return GetBytecodeArray().length();
   }
@@ -181,8 +181,8 @@ void DependentCode::copy(int from, int to) {
 OBJECT_CONSTRUCTORS_IMPL(Code, HeapObject)
 NEVER_READ_ONLY_SPACE_IMPL(Code)
 
-INT_ACCESSORS(Code, raw_instruction_size, kInstructionSizeOffset)
-INT_ACCESSORS(Code, raw_metadata_size, kMetadataSizeOffset)
+RELAXED_INT32_ACCESSORS(Code, raw_instruction_size, kInstructionSizeOffset)
+RELEASE_ACQUIRE_INT32_ACCESSORS(Code, raw_metadata_size, kMetadataSizeOffset)
 INT_ACCESSORS(Code, handler_table_offset, kHandlerTableOffsetOffset)
 INT_ACCESSORS(Code, code_comments_offset, kCodeCommentsOffsetOffset)
 INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
@@ -310,12 +310,16 @@ Address Code::raw_body_end() const {
 }
 
 int Code::raw_body_size() const {
-  return raw_instruction_size() + raw_metadata_size();
+  // Metadata size is read/written with acq/rel to get a consistent view on
+  // instruction size for concurrent reads of raw_body_size(). When read
+  // concurrently, raw_body_size() always returns a size >= the actual size.
+  return raw_metadata_size(kAcquireLoad) + raw_instruction_size(kRelaxedLoad);
 }
 
 int Code::InstructionSize() const {
-  return V8_UNLIKELY(is_off_heap_trampoline()) ? OffHeapInstructionSize()
-                                               : raw_instruction_size();
+  return V8_UNLIKELY(is_off_heap_trampoline())
+             ? OffHeapInstructionSize()
+             : raw_instruction_size(kRelaxedLoad);
 }
 
 Address Code::raw_instruction_start() const {
@@ -328,7 +332,7 @@ Address Code::InstructionStart() const {
 }
 
 Address Code::raw_instruction_end() const {
-  return raw_instruction_start() + raw_instruction_size();
+  return raw_instruction_start() + raw_instruction_size(kRelaxedLoad);
 }
 
 Address Code::InstructionEnd() const {
@@ -337,7 +341,7 @@ Address Code::InstructionEnd() const {
 }
 
 Address Code::raw_metadata_start() const {
-  return raw_instruction_start() + raw_instruction_size();
+  return raw_instruction_start() + raw_instruction_size(kRelaxedLoad);
 }
 
 Address Code::InstructionStart(Isolate* isolate, Address pc) const {
@@ -366,7 +370,7 @@ Address Code::MetadataStart() const {
 }
 
 Address Code::raw_metadata_end() const {
-  return raw_metadata_start() + raw_metadata_size();
+  return raw_metadata_start() + raw_metadata_size(kAcquireLoad);
 }
 
 Address Code::MetadataEnd() const {
@@ -375,8 +379,9 @@ Address Code::MetadataEnd() const {
 }
 
 int Code::MetadataSize() const {
-  return V8_UNLIKELY(is_off_heap_trampoline()) ? OffHeapMetadataSize()
-                                               : raw_metadata_size();
+  return V8_UNLIKELY(is_off_heap_trampoline())
+             ? OffHeapMetadataSize()
+             : raw_metadata_size(kAcquireLoad);
 }
 
 int Code::SizeIncludingMetadata() const {

@@ -61,6 +61,10 @@
   inline int32_t name(RelaxedLoadTag) const; \
   inline void set_##name(int32_t value, RelaxedStoreTag);
 
+#define DECL_RELEASE_ACQUIRE_INT32_ACCESSORS(name) \
+  inline int32_t name(AcquireLoadTag) const;       \
+  inline void set_##name(int32_t value, ReleaseStoreTag);
+
 #define DECL_UINT16_ACCESSORS(name) \
   inline uint16_t name() const;     \
   inline void set_##name(int value);
@@ -164,6 +168,14 @@
   }                                                         \
   void holder::set_##name(int32_t value, RelaxedStoreTag) { \
     RELAXED_WRITE_INT32_FIELD(*this, offset, value);        \
+  }
+
+#define RELEASE_ACQUIRE_INT32_ACCESSORS(holder, name, offset) \
+  int32_t holder::name(AcquireLoadTag) const {                \
+    return ACQUIRE_READ_INT32_FIELD(*this, offset);           \
+  }                                                           \
+  void holder::set_##name(int32_t value, ReleaseStoreTag) {   \
+    RELEASE_WRITE_INT32_FIELD(*this, offset, value);          \
   }
 
 #define UINT16_ACCESSORS(holder, name, offset)                          \

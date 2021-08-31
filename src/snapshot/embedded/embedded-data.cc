@@ -7,6 +7,7 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/callable.h"
 #include "src/codegen/interface-descriptors-inl.h"
+#include "src/common/globals.h"
 #include "src/objects/objects-inl.h"
 #include "src/snapshot/snapshot-utils.h"
 #include "src/snapshot/snapshot.h"
@@ -281,8 +282,9 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
     }
 
     uint32_t instruction_size =
-        static_cast<uint32_t>(code.raw_instruction_size());
-    uint32_t metadata_size = static_cast<uint32_t>(code.raw_metadata_size());
+        static_cast<uint32_t>(code.raw_instruction_size(kRelaxedLoad));
+    uint32_t metadata_size =
+        static_cast<uint32_t>(code.raw_metadata_size(kAcquireLoad));
 
     DCHECK_EQ(0, raw_code_size % kCodeAlignment);
     const int builtin_index = static_cast<int>(builtin);
@@ -337,10 +339,11 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
     uint32_t offset =
         layout_descriptions[static_cast<int>(builtin)].metadata_offset;
     uint8_t* dst = raw_metadata_start + offset;
-    DCHECK_LE(RawMetadataOffset() + offset + code.raw_metadata_size(),
-              blob_data_size);
+    DCHECK_LE(
+        RawMetadataOffset() + offset + code.raw_metadata_size(kAcquireLoad),
+        blob_data_size);
     std::memcpy(dst, reinterpret_cast<uint8_t*>(code.raw_metadata_start()),
-                code.raw_metadata_size());
+                code.raw_metadata_size(kAcquireLoad));
   }
 
   // .. and the variable-size code section.
@@ -355,7 +358,7 @@ EmbeddedData EmbeddedData::FromIsolate(Isolate* isolate) {
     DCHECK_LE(RawCodeOffset() + offset + code.raw_instruction_size(),
               blob_code_size);
     std::memcpy(dst, reinterpret_cast<uint8_t*>(code.raw_instruction_start()),
-                code.raw_instruction_size());
+                code.raw_instruction_size(kRelaxedLoad));
   }
 
   EmbeddedData d(blob_code, blob_code_size, blob_data, blob_data_size);
