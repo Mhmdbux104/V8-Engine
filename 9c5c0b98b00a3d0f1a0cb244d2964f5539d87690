@@ -16,6 +16,40 @@
       "message": "Mathias: PTAL.\n\nMaya: FYI.",
       "revId": "9c5c0b98b00a3d0f1a0cb244d2964f5539d87690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30a7722f_9675a65b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-08-31T16:26:49Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "9c5c0b98b00a3d0f1a0cb244d2964f5539d87690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f2229a5_4d6e4d89",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-08-31T16:26:49Z",
+      "side": 1,
+      "message": "This is not a blocker at all, but… Could we use an actual non-ASCII ellipsis, i.e. U+2026 HORIZONTAL ELLIPSIS (presumably with NewStringFromUtf8)?\n\n    …",
+      "revId": "9c5c0b98b00a3d0f1a0cb244d2964f5539d87690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
