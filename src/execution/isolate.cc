@@ -829,6 +829,10 @@ class StackTraceBuilder {
 };
 
 bool GetStackTraceLimit(Isolate* isolate, int* result) {
+  if (FLAG_correctness_fuzzer_suppressions) {
+    *result = 0;
+    return true;
+  }
   Handle<JSObject> error = isolate->error_function();
 
   Handle<String> key = isolate->factory()->stackTraceLimit_string();
