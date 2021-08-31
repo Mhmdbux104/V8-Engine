@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "035429aa_7bc6cdc7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dcf76d7_16250522",
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8e68d90_b4520fee",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0a57fc_1a68476b",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f050f95b_0901bc75",
+      "range": {
+        "startLine": 496,
+        "startChar": 2,
+        "endLine": 496,
+        "endChar": 8
+      },
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef568e6e_30421064",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-08-31T14:27:03Z",
       "side": 1,
       "message": "nit: const",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 8
+      },
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc65f9d5_428201c7",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef568e6e_30421064",
       "range": {
         "startLine": 190,
         "startChar": 2,
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e07253f4_f0b62d56",
+        "filename": "src/heap/cppgc/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b124812_e7cfe3ac",
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c6b9b21_e24332bd",
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5979c19c_83f7984c",
+        "filename": "src/heap/cppgc/object-allocator.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "I\u0027ll do that in a followup.",
+      "parentUuid": "0c6b9b21_e24332bd",
+      "range": {
+        "startLine": 41,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27b7ea77_d921c366",
@@ -134,6 +242,30 @@
       "writtenOn": "2021-08-31T14:27:03Z",
       "side": 1,
       "message": "GetAndClearAllocatedBytes()? It\u0027s very subtle to have a regular getter also clear the counter.",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "990ad97bc28ff90683cd808b1c51a0b57d787fc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c320f79f_6d690787",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "Renamed to ExtractBytesAllocatedInPrefinalizers",
+      "parentUuid": "27b7ea77_d921c366",
       "range": {
         "startLine": 31,
         "startChar": 9,

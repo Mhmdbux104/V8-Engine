@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca70fc7e_6b1ed02b",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-08-31T14:46:42Z",
+      "side": 1,
+      "message": "I thought I saw it somewhere but I was wrong and my tests weren\u0027t enough to catch it. I added a test that would have caught this bug.",
+      "parentUuid": "68e74603_19beee47",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "963f0c43_576c92ce",
