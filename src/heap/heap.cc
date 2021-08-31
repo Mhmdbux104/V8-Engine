@@ -3794,25 +3794,15 @@ void Heap::NotifyObjectLayoutChange(
 #endif
 }
 
-void Heap::NotifyCodeObjectChangeStart(Code code,
-                                       const DisallowGarbageCollection&) {
+void Heap::NotifyCodeObjectChange(Code code, const DisallowGarbageCollection&) {
   // Updating the code object will also trim the object size, this results in
   // free memory which we want to give back to the LAB. Sweeping that object's
   // page will ensure that we don't add that memory to the free list as well.
   EnsureSweepingCompleted(code);
-}
-
-void Heap::NotifyCodeObjectChangeEnd(Code code,
-                                     const DisallowGarbageCollection&) {
-  // Ensure relocation_info is already initialized.
-  DCHECK(code.relocation_info_or_undefined().IsByteArray());
-
-  if (incremental_marking()->IsMarking()) {
-    // Object might have been marked already without relocation_info. Force
-    // revisitation of the object such that we find all pointers in the
-    // instruction stream.
-    incremental_marking()->MarkBlackAndRevisitObject(code);
-  }
+  // There's no need to lock out the marker here as setting the reloc info
+  // is considered a publishing store for visiting the instruction stream. The
+  // object will be revisited at the end of the code object change in case it
+  // was marked in-between.
 }
 
 #ifdef VERIFY_HEAP

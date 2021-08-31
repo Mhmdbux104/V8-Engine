@@ -209,8 +209,8 @@ class Code : public HeapObject {
   // belong to this code.
   inline int GetOffsetFromInstructionStart(Isolate* isolate, Address pc) const;
 
-  inline int raw_instruction_size() const;
-  inline void set_raw_instruction_size(int value);
+  inline int32_t raw_instruction_size() const;
+  inline void set_raw_instruction_size(int32_t value);
   inline int InstructionSize() const;
   V8_EXPORT_PRIVATE int OffHeapInstructionSize() const;
 
@@ -220,8 +220,8 @@ class Code : public HeapObject {
   inline Address raw_metadata_end() const;
   inline Address MetadataEnd() const;
   V8_EXPORT_PRIVATE Address OffHeapMetadataEnd() const;
-  inline int raw_metadata_size() const;
-  inline void set_raw_metadata_size(int value);
+  inline int32_t raw_metadata_size(AcquireLoadTag) const;
+  inline void set_raw_metadata_size(int32_t value, ReleaseStoreTag);
   inline int MetadataSize() const;
   int OffHeapMetadataSize() const;
 
