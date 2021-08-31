@@ -33,6 +33,24 @@
       "message": "nit: add to object-macros-undef.h",
       "revId": "5e4a236b8451cd5571e672b0fc163c92fe665484",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0351e5a_dc9f9da5",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-31T09:18:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2cfe2b_8403ec7e",
+      "revId": "5e4a236b8451cd5571e672b0fc163c92fe665484",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
