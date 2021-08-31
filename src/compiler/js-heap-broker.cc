@@ -615,7 +615,7 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForGlobalAccess(
     int const script_context_index =
         FeedbackNexus::ContextIndexBits::decode(number);
     int const context_slot_index = FeedbackNexus::SlotIndexBits::decode(number);
-    ContextRef context = MakeRef(
+    ContextRef context = MakeRefAssumeMemoryFence(
         this,
         target_native_context().script_context_table().object()->get_context(
             script_context_index));
