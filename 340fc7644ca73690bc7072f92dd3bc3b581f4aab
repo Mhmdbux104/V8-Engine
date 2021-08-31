@@ -208,6 +208,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "68e74603_19beee47",
+        "filename": "src/heap/cppgc/prefinalizer-handler.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-31T14:27:03Z",
+      "side": 1,
+      "message": "std::move should merely do a cast. Where does it say that it also resets?",
+      "parentUuid": "5ec6f3d0_b7532ca3",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 20
+      },
+      "revId": "340fc7644ca73690bc7072f92dd3bc3b581f4aab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "963f0c43_576c92ce",
         "filename": "src/heap/cppgc/prefinalizer-handler.h",
         "patchSetId": 7
