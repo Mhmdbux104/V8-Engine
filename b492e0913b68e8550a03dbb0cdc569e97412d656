@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65bc80e_612ab2cf",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-08-31T19:54:41Z",
+      "side": 1,
+      "message": "Can you help me understand this comment?\n\nEven if AgeTable is not trivially constructible, it may not eagerly commit all memory, no?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "b492e0913b68e8550a03dbb0cdc569e97412d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
