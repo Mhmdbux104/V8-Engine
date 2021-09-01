@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4ab996_29e3c832",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-01T10:21:26Z",
+      "side": 0,
+      "message": "Ha, this was accidentally rewritten by a regular expression during the \"typedef\" -\u003e \"using\" transition: https://chromium-review.googlesource.com/c/v8/v8/+/1631409/5/src/base/compiler-specific.h\n\nThanks for fixing!",
+      "revId": "28d2b323e64d49f38116f1f21e2d1aad9c4276d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

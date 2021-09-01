@@ -16,6 +16,40 @@
       "message": "Clemens ptal at base/. The macro name is up for discussion.",
       "revId": "7e8f3c97be4b0fab95b58df357ebf66615fb55a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b19a3d_cd8308b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-01T10:21:26Z",
+      "side": 1,
+      "message": "LGTM with a naming nit.",
+      "revId": "7e8f3c97be4b0fab95b58df357ebf66615fb55a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4198b1c7_955102d8",
+        "filename": "src/base/compiler-specific.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-01T10:21:26Z",
+      "side": 1,
+      "message": "nit: since this annotation *allows* the definition to be unused (instead of declaring that it\u0027s unused), I would prefer the name \"V8_ALLOW_UNUSED\".",
+      "revId": "7e8f3c97be4b0fab95b58df357ebf66615fb55a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
