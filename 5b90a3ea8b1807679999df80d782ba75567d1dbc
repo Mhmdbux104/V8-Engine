@@ -33,6 +33,46 @@
       "message": "victorgomes@ owners PTAL",
       "revId": "5b90a3ea8b1807679999df80d782ba75567d1dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42724c3_6c974386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-09-01T08:53:48Z",
+      "side": 1,
+      "message": "LGTM. Only a nit/suggestion.",
+      "revId": "5b90a3ea8b1807679999df80d782ba75567d1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53354613_452040f6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-09-01T08:53:48Z",
+      "side": 1,
+      "message": "nit: Why don\u0027t we return false? It will make Isolate::CaptureSimpleStackTrace to return undefined. That should be good enough, no?",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 834,
+        "endChar": 16
+      },
+      "revId": "5b90a3ea8b1807679999df80d782ba75567d1dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
