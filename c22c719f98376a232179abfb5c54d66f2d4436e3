@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6bbd57b_d045a331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-01T16:25:44Z",
+      "side": 1,
+      "message": "The issue might be due to a mismatch in how we check for the feedback vector. In inlining heuristics we use JSFunctionRef::has_feedback_vector, which is actually implemented in an unsafe way by just using JSFunction::has_feedback_vector (which is not a simple getter and might read garbage in the feedback cell). Can we rewrite JSFunctionRef::has_feedback_vector in terms of existing Ref methods?",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "026bf2d0_0a4f4dae",
         "filename": "src/compiler/heap-refs.cc",
         "patchSetId": 3
