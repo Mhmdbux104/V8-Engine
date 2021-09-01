@@ -846,6 +846,50 @@ class WasmGenerator {
   }
 
   template <ValueKind wanted_kind>
+  void table_op(DataRange* data, WasmOpcode opcode) {
+    int num_tables = builder_->builder()->NumTables();
+    if (num_tables == 0) {
+      Generate<wanted_kind>(data);
+      return;
+    }
+    int index = data->get<uint8_t>() % num_tables;
+    if (opcode == kExprTableFill || opcode == kExprTableSet)
+      Generate(kWasmI32, data);
+    if (opcode != kExprTableSize) {
+      GenerateOptRef(builder_->builder()->GetTableType(index).heap_type(),
+                     data);
+      if (opcode != kExprTableSet) Generate(kWasmI32, data);
+    }
+    if (opcode == kExprTableSet)
+      builder_->Emit(opcode);
+    else
+      builder_->EmitWithPrefix(opcode);
+    builder_->EmitU32V(index);
+  }
+  void table_get(HeapType type, DataRange* data) {
+    ValueType needed_type = ValueType::Ref(type, kNullable);
+    int table_size = builder_->builder()->NumTables();
+    ZoneVector<uint32_t> table(builder_->builder()->zone());
+    for (int i = 0; i < table_size; i++) {
+      if (builder_->builder()->GetTableType(i) == needed_type) {
+        table.push_back(i);
+      }
+    }
+    if (table.empty()) {
+      ref_null(type, data);
+      return;
+    }
+    int index = data->get<uint8_t>() % static_cast<int>(table.size());
+    Generate(kWasmI32, data);
+    builder_->Emit(kExprTableGet);
+    builder_->EmitU32V(table[index]);
+  }
+  void table_set(DataRange* data) { table_op<kVoid>(data, kExprTableSet); }
+  void table_size(DataRange* data) { table_op<kI32>(data, kExprTableSize); }
+  void table_grow(DataRange* data) { table_op<kI32>(data, kExprTableGrow); }
+  void table_fill(DataRange* data) { table_op<kVoid>(data, kExprTableFill); }
+
+  template <ValueKind wanted_kind>
   void struct_get(DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> field_index(builder->zone());
@@ -1071,7 +1115,10 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::throw_or_rethrow,
       &WasmGenerator::try_block<kVoid>,
 
-      &WasmGenerator::struct_set};
+      &WasmGenerator::struct_set,
+
+      &WasmGenerator::table_set,
+      &WasmGenerator::table_fill};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1225,7 +1272,10 @@ void WasmGenerator::Generate<kI32>(DataRange* data) {
       &WasmGenerator::struct_get<kI32>,
 
       &WasmGenerator::ref_is_null<kI32>,
-      &WasmGenerator::ref_eq};
+      &WasmGenerator::ref_eq,
+
+      &WasmGenerator::table_size,
+      &WasmGenerator::table_grow};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1791,7 +1841,7 @@ void WasmGenerator::GenerateOptRef(HeapType type, DataRange* data) {
 
   constexpr GenerateFnWithHeap alternatives[] = {
       &WasmGenerator::ref_null, &WasmGenerator::get_local_opt_ref,
-      &WasmGenerator::new_object};
+      &WasmGenerator::new_object, &WasmGenerator::table_get};
 
   GenerateOneOf(alternatives, type, data);
 }
