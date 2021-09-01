@@ -16,6 +16,24 @@
       "message": "Thanks but there\u0027s already a fix in progress here https://chromium-review.googlesource.com/c/v8/v8/+/3133147",
       "revId": "1c69f4a0cde98f9302b13ec3ccc1b846d9aaf099",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad9b952_eac8f4f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-09-01T14:15:34Z",
+      "side": 1,
+      "message": "Thanks for letting me know.",
+      "parentUuid": "55018693_caed573d",
+      "revId": "1c69f4a0cde98f9302b13ec3ccc1b846d9aaf099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
