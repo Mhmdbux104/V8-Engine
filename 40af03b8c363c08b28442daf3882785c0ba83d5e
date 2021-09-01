@@ -16,6 +16,24 @@
       "message": "I think the reason for the revert is not using 64-byte alignment here. But I could not reproduce the break locally with the commands at (https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8837936448361138545/+/u/Check/AccessCheckWithExceptionThrowing...) Maybe it is because there is 50% possibility that the codes is aligned to 64 bytes?\n\nI also tried to update this CL, but when I use \"git cl upload\" it is responded by \"(this CL) has been submitted, new uploads are not allowed\". How could I submit the update and reland it? Thanks!",
       "revId": "40af03b8c363c08b28442daf3882785c0ba83d5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03653b2d_a772b901",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-01T05:10:37Z",
+      "side": 1,
+      "message": "You can reset the associated issue locally through `git-cl issue 0`",
+      "parentUuid": "69100945_51c92492",
+      "revId": "40af03b8c363c08b28442daf3882785c0ba83d5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
