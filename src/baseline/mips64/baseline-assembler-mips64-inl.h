@@ -102,11 +102,15 @@ void BaselineAssembler::JumpIfNotRoot(Register value, RootIndex index,
 }
 void BaselineAssembler::JumpIfSmi(Register value, Label* target,
                                   Label::Distance) {
-  __ JumpIfSmi(value, target);
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireScratch();
+  __ JumpIfSmi(value, target, scratch);
 }
 void BaselineAssembler::JumpIfNotSmi(Register value, Label* target,
                                      Label::Distance) {
-  __ JumpIfNotSmi(value, target);
+  ScratchRegisterScope temps(this);
+  Register scratch = temps.AcquireScratch();
+  __ JumpIfNotSmi(value, target, scratch);
 }
 
 void BaselineAssembler::CallBuiltin(Builtin builtin) {
