@@ -16,6 +16,24 @@
       "message": "Hi Martyn，\nWhy use V4S here, isn\u0027t it used for Simd128Register ?\nAnd how many bits should we store when kind \u003d\u003d kF32 ? X64 always seems to store a 64-bit value but arm64 stores a 32-bit value.",
       "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56afdd35_b4e69465",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1182309
+      },
+      "writtenOn": "2021-09-01T09:30:44Z",
+      "side": 1,
+      "message": "It\u0027s a SIMD register, but only one S-sized element is stored from it. It corresponds to the high half of the D-sized NaN, and is therefore non-zero.\n\nThe header file liftoff-assembler.h says it\u0027s an i32, so maybe the x64 version is wrong.",
+      "parentUuid": "1cfd0b3a_53c5b325",
+      "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
