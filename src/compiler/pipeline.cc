@@ -1328,11 +1328,13 @@ struct GraphBuilderPhase {
     }
 
     JSFunctionRef closure = MakeRef(data->broker(), data->info()->closure());
+    FeedbackCellRef feedback_cell =
+        closure.raw_feedback_cell(data->dependencies());
+    FeedbackVectorRef feedback_vector = feedback_cell.value().value();
     CallFrequency frequency(1.0f);
     BuildGraphFromBytecode(
-        data->broker(), temp_zone, closure.shared(),
-        closure.raw_feedback_cell(data->dependencies()),
-        data->info()->osr_offset(), data->jsgraph(), frequency,
+        data->broker(), temp_zone, closure.shared(), feedback_cell,
+        feedback_vector, data->info()->osr_offset(), data->jsgraph(), frequency,
         data->source_positions(), SourcePosition::kNotInlined,
         data->info()->code_kind(), flags, &data->info()->tick_counter(),
         ObserveNodeInfo{data->observe_node_manager(),
