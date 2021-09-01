@@ -37,6 +37,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66da0497_43d5f332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "Thanks Joyee for reworking this, this already looks a lot nicer separated!\n\nI do have a bunch of questions especially around all the parse-eager/lazy updates that seem unnecessary to me.\n\nI\u0027m also confused about the variable allocation / scope resolution you do on the class scope. That doesn\u0027t seem very nice; and also seems unnecessary because the ScopeInfo already exists. We should just be able to retrieve that information; even if we accidentally partially recreated the scope while parsing the class body for the initializer (I imagine that e.g., parsing a private field automatically creates variables for the private symbols; but we can drop that information and use the ScopeInfo instead at the end).",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5b81742_c2c3d9c0",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "Why is this necessary? Why aren\u0027t variables that end up in the class scope allocated yet and their info known in ScopeInfo of the (outer) class scope info? Presumably this is just about private field/method symbols; and those that aren\u0027t reachable in the scope info just aren\u0027t allocated.",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989b4f02_c6192fb3",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "Why isn\u0027t \"was_lazily_parsed()\" enough?",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e41f6fe_49b6c063",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "Again not sure why we need to do anything here. Presumably if we don\u0027t run AllocateVariables here (because it\u0027s already done) we don\u0027t need to muck with their state here either? Private symbols for methods/fields are never holes, so we never need a check(?).",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "215e483e_a34ee8b4",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2703,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "If we streamline everything else, I kinda hope we can get rid of this too.",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cca17bbd_4f80918e",
         "filename": "src/interpreter/bytecode-generator.cc",
         "patchSetId": 13
@@ -66,6 +151,57 @@
       "side": 1,
       "message": "Seems reasonable, thanks.",
       "parentUuid": "cca17bbd_4f80918e",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f699b7b6_01a09086",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "It\u0027s unclear to me why any of this is changing. ParseFunctionLiteral already lazily parses in the general case when lazy parsing is turned on?",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e6bd2d_4fe6207c",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2798,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "Presumably parse_lazily() could be false when --nolazy but code ageing is on?",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6ecd70_cbe3973a",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-01T11:13:30Z",
+      "side": 1,
+      "message": "If I read the flag flips correctly this will actually make it EAGER again since LAZILY is set after the class_literal_parsing_scope() is created? Why?",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
