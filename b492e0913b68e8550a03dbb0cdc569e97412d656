@@ -87,6 +87,30 @@
       },
       "revId": "b492e0913b68e8550a03dbb0cdc569e97412d656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58f9560c_792449c0",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-09-01T08:54:56Z",
+      "side": 1,
+      "message": "Wait, Reset() anyway already zero-fills the array (and only then discards the pages), so doing this in ctor should also be okay.",
+      "parentUuid": "feb4ce1e_df8459d1",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "b492e0913b68e8550a03dbb0cdc569e97412d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
