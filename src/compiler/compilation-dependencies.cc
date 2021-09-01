@@ -965,7 +965,8 @@ void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
   const Name##Dependency* CompilationDependency::As##Name() const { \
     DCHECK(Is##Name());                                             \
     return static_cast<const Name##Dependency*>(this);              \
-  }
+  }                                                                 \
+  USE(CompilationDependency::As##Name);
 DEPENDENCY_LIST(V)
 #undef V
 #endif  // DEBUG
