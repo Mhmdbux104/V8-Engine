@@ -545,6 +545,12 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
   // Determine the target's feedback vector and its context.
   Node* context;
   FeedbackCellRef feedback_cell = DetermineCallContext(node, &context);
+  base::Optional<FeedbackVectorRef> feedback_vector = feedback_cell.value();
+  if (!feedback_vector.has_value()) {
+    TRACE("Not inlining " << *shared_info << " into " << outer_shared_info
+                          << " because the feedback vector is missing.");
+    return NoChange();
+  }
 
   TRACE("Inlining " << *shared_info << " into " << outer_shared_info
                     << ((exception_target != nullptr) ? " (inside try-block)"
@@ -577,9 +583,10 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     {
       CallFrequency frequency = call.frequency();
       BuildGraphFromBytecode(broker(), zone(), *shared_info, feedback_cell,
-                             BytecodeOffset::None(), jsgraph(), frequency,
-                             source_positions_, inlining_id, info_->code_kind(),
-                             flags, &info_->tick_counter());
+                             feedback_vector.value(), BytecodeOffset::None(),
+                             jsgraph(), frequency, source_positions_,
+                             inlining_id, info_->code_kind(), flags,
+                             &info_->tick_counter());
     }
 
     // Extract the inlinee start/end nodes.
