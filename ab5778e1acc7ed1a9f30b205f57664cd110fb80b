@@ -16,6 +16,52 @@
       "message": "Hi Deepti, ptal, thanks!",
       "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d353709e_0f05bc2d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-09-01T18:27:30Z",
+      "side": 1,
+      "message": "if dst !\u003d src1, dst can be used instead of the tmp",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17da4992_dd41179d",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-09-01T18:27:30Z",
+      "side": 1,
+      "message": "This can be better, with just a single mov:\n\nif dst \u003d\u003d src1:\n  movaps(tmp, src2);\n  mulps(tmp, src3);\n  addps(dst, tmp);\nelif dst \u003d\u003d src2:\n  mulps(src2, src3);  // Doesn\u0027t modify src1 because src2 \u003d\u003d dst !\u003d src1\n  addps(src2, src1);\nelif dst \u003d\u003d src3:\n  mulps(src3, src2);  // Doesn\u0027t modify src1 because src2 \u003d\u003d dst !\u003d src1\n  addps(src3, src1);\nelse:\n  movaps(dst, src2);\n  mulps(dst, src3);\n  addps(dst, src1);",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
