@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "41cecdff26f8324fc177553607540e22e2e05b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4d5d28_edb96a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-09-01T10:50:28Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "41cecdff26f8324fc177553607540e22e2e05b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6013330_948838f5",
+        "filename": "src/heap/base/stack.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-09-01T10:50:28Z",
+      "side": 1,
+      "message": "Hm, maybe src/base/sanitizer/tsan.h would be a better place for others to benefit (even for such a simple thing)?",
+      "revId": "41cecdff26f8324fc177553607540e22e2e05b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
