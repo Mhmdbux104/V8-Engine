@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fbf3d9_57835788",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5030,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-01T11:22:30Z",
+      "side": 1,
+      "message": "Drive-by-comment: I\u0027m afraid that this change might make --predictable for debugging issues less useful.\nI\u0027d rather suggest to remove the --predictable flag from the tests or replace it with respective --no-blah to disable respective features relevant for the tests.",
+      "revId": "0d0e29f30b80766677767034edf1aa9a7880e716",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
