@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6907678_d21798b3",
+        "filename": "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-01T06:47:56Z",
+      "side": 1,
+      "message": "This still violates the CHECK in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/diagnostics/objects-debug.cc;l\u003d1004;drc\u003dcbd69e4c164d09535a9a65d145b2083555d8fd87. I assume it passes CQ because we don\u0027t test MSVC.\n\nPlease change that to\n\n #if !defined(_MSC_VER) || defined(__clang__)\n // See also: PlatformEmbeddedFileWriterWin::AlignToCodeAlignment.\n CHECK_IMPLIES(!ReadOnlyHeap::Contains(*this),\n               IsAligned(InstructionStart(), kCodeAlignment));\n #endif  // !defined(_MSC_VER) || defined(__clang__)",
+      "revId": "6222452663c45528da0acc0fb01db9da846fe9fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
