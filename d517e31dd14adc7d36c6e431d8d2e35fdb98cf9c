@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b8f64b_a60612f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-01T07:29:56Z",
+      "side": 1,
+      "message": "Thanks Camillo!",
+      "revId": "d517e31dd14adc7d36c6e431d8d2e35fdb98cf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89be326e_d52a9997",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "d8 has quite terrible flag support, so I just wanted to make sure we never that it has an actual implication.\n\nWith V8 you can do --no-fuzzy-module-file-extensions or --fuzzy-module-file-extensions for bool flags and both will work, that\u0027s not the case for d8 though :/ \n\n\nIn the end, not really necessary I think. But it would have prevented the previous case where we this option was already enabled by default and the flag had no effect.",
       "parentUuid": "89be326e_d52a9997",
+      "revId": "d517e31dd14adc7d36c6e431d8d2e35fdb98cf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acecc1a9_2ac17e10",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4377,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-01T07:29:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a2529087_370a7f88",
       "revId": "d517e31dd14adc7d36c6e431d8d2e35fdb98cf9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
