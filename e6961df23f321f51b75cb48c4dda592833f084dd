@@ -52,6 +52,24 @@
       "parentUuid": "56afdd35_b4e69465",
       "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e100b05_5189b6de",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-01T10:16:23Z",
+      "side": 1,
+      "message": "I checked x64, and it looks correct to me (storing 32 bits only). Am I missing something?",
+      "parentUuid": "7478fa8f_7acca32e",
+      "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
