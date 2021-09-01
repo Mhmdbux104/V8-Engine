@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75174394_1cd4ae39",
+        "filename": "src/builtins/typed-array-set.tq",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-01T23:28:20Z",
+      "side": 0,
+      "message": "I see that both JSC and SM have fixed this since then, so now we are definitely inconsistent. Thanks for fixing!",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 49
+      },
+      "revId": "4e1baf132babe2d044c306ceed98bd59a7abc8c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
