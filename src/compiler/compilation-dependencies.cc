@@ -961,10 +961,11 @@ void DependOnStablePrototypeChain(CompilationDependencies* deps, MapRef map,
 }  // namespace
 
 #ifdef DEBUG
-#define V(Name)                                                     \
-  const Name##Dependency* CompilationDependency::As##Name() const { \
-    DCHECK(Is##Name());                                             \
-    return static_cast<const Name##Dependency*>(this);              \
+#define V(Name)                                                               \
+  ALLOW_UNUSED_TYPE const Name##Dependency* CompilationDependency::As##Name() \
+      const {                                                                 \
+    DCHECK(Is##Name());                                                       \
+    return static_cast<const Name##Dependency*>(this);                        \
   }
 DEPENDENCY_LIST(V)
 #undef V
