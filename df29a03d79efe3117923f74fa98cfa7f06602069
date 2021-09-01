@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e671098_e8cac0a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-01T15:40:08Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e488b8a4_c5a8292c",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-01T15:40:08Z",
+      "side": 1,
+      "message": "Consider using a regular signature here, and (in wasm-compiler.cc) assemble and pass the parameters in the regular fashion (not on the stack).\nI can see an argument for being consistent with all the other functions in this file; but since the point of this CL is to optimize, I\u0027d suggest to measure whether passing the parameters in registers would be faster, and if so, switch to that.",
+      "range": {
+        "startLine": 548,
+        "startChar": 24,
+        "endLine": 548,
+        "endChar": 36
+      },
+      "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
