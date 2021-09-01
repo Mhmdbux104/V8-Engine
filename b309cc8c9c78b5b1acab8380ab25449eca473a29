@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2108930c_82e1e2d5",
+        "filename": "src/compiler/compilation-dependencies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-01T07:18:07Z",
+      "side": 1,
+      "message": "Since the error was about the function, not a type, maybe use __attribute__((unused)) directly for clarity. (BTW Is it just me or is the description on ALLOW_UNUSED_TYPE in compiler-specific.h super weird?)",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 19
+      },
+      "revId": "b309cc8c9c78b5b1acab8380ab25449eca473a29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
