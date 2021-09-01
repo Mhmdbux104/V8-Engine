@@ -111,6 +111,30 @@
       },
       "revId": "b492e0913b68e8550a03dbb0cdc569e97412d656",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf02a36_a64f24ab",
+        "filename": "src/heap/cppgc/caged-heap-local-data.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-01T08:56:56Z",
+      "side": 1,
+      "message": "Yeah 😊\n\nSo this seems like another place to simplify a bit as we anyways already zero.",
+      "parentUuid": "58f9560c_792449c0",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 74
+      },
+      "revId": "b492e0913b68e8550a03dbb0cdc569e97412d656",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
