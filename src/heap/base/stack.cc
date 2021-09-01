@@ -38,6 +38,11 @@ bool Stack::IsOnStack(void* slot) const {
 
 namespace {
 
+// Stack is walked using relaxed atomic semantics. This is to allow other
+// threads to write onto the stack which is used in e.g. interrupt handling.
+using AtomicWord = std::atomic<void*>;
+STATIC_ASSERT(sizeof(AtomicWord) == sizeof(void*));
+
 #ifdef V8_USE_ADDRESS_SANITIZER
 
 // No ASAN support as accessing fake frames otherwise results in
@@ -61,9 +66,10 @@ void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
       // of this stack.
       if (stack_start >= real_stack_frame && real_stack_frame >= stack_end) {
         // Iterate the fake frame.
-        for (void** current = reinterpret_cast<void**>(fake_frame_begin);
+        for (AtomicWord* current =
+                 reinterpret_cast<AtomicWord * current>(fake_frame_begin);
              current < fake_frame_end; ++current) {
-          void* addr = *current;
+          void* addr = current->load(std::memory_order_relaxed);
           if (addr == nullptr) continue;
           visitor->VisitPointer(addr);
         }
@@ -87,9 +93,9 @@ void IterateSafeStackIfNecessary(StackVisitor* visitor) {
                    (kSafeStackAlignmentBytes - 1));
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(stack_start) &
                    (kSafeStackAlignmentBytes - 1));
-  void** current = reinterpret_cast<void**>(stack_end);
+  AtomicWord* current = reinterpret_cast<AtomicWord*>(stack_end);
   for (; current < stack_start; ++current) {
-    void* address = *current;
+    void* address = current->load(std::memory_order_relaxed);
     if (address == nullptr) continue;
     visitor->VisitPointer(address);
   }
@@ -111,12 +117,12 @@ void IteratePointersImpl(const Stack* stack, StackVisitor* visitor,
   // All supported platforms should have their stack aligned to at least
   // sizeof(void*).
   constexpr size_t kMinStackAlignment = sizeof(void*);
-  void** current = reinterpret_cast<void**>(stack_end);
+  AtomicWord* current = reinterpret_cast<AtomicWord*>(stack_end);
   CHECK_EQ(0u, reinterpret_cast<uintptr_t>(current) & (kMinStackAlignment - 1));
   for (; current < stack->stack_start(); ++current) {
     // MSAN: Instead of unpoisoning the whole stack, the slot's value is copied
     // into a local which is unpoisoned.
-    void* address = *current;
+    void* address = current->load(std::memory_order_relaxed);
     MSAN_MEMORY_IS_INITIALIZED(&address, sizeof(address));
     if (address == nullptr) continue;
     visitor->VisitPointer(address);
