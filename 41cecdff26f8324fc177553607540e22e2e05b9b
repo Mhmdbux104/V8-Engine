@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a8d8f41_9ba7da36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-01T11:22:58Z",
+      "side": 1,
+      "message": "I\u0027m concerned ignoring these races can be used to (probabilistically) hide pointers from the GC and result in a use-after-free.\nCan we instead fix the use cases as they come up?\nHere we could simply make both the write and read relaxed atomic and it should suffice (and I believe without noticeably hindering performance).\nThat way we still have coverage in case someone later decides to overwrite the stack with references to GCed objects.",
+      "revId": "41cecdff26f8324fc177553607540e22e2e05b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6013330_948838f5",
