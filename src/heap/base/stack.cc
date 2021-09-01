@@ -14,6 +14,12 @@
 namespace heap {
 namespace base {
 
+#if defined(THREAD_SANITIZER)
+#define DISABLE_TSAN __attribute__((no_sanitize_thread))
+#else
+#define DISABLE_TSAN
+#endif
+
 using IterateStackCallback = void (*)(const Stack*, StackVisitor*, intptr_t*);
 extern "C" void PushAllRegistersAndIterateStack(const Stack*, StackVisitor*,
                                                 IterateStackCallback);
@@ -43,6 +49,10 @@ namespace {
 // No ASAN support as accessing fake frames otherwise results in
 // "stack-use-after-scope" warnings.
 DISABLE_ASAN
+// No TSAN support as the stack may not be exclusively owned by the current
+// thread, e.g., for interrupt handling. Atomic reads are not enough as the
+// other thread may use a lock to synchronize the access.
+DISABLE_TSAN
 void IterateAsanFakeFrameIfNecessary(StackVisitor* visitor,
                                      void* asan_fake_stack,
                                      const void* stack_start,
@@ -103,6 +113,10 @@ void IterateSafeStackIfNecessary(StackVisitor* visitor) {
 V8_NOINLINE
 // No ASAN support as method accesses redzones while walking the stack.
 DISABLE_ASAN
+// No TSAN support as the stack may not be exclusively owned by the current
+// thread, e.g., for interrupt handling. Atomic reads are not enough as the
+// other thread may use a lock to synchronize the access.
+DISABLE_TSAN
 void IteratePointersImpl(const Stack* stack, StackVisitor* visitor,
                          intptr_t* stack_end) {
 #ifdef V8_USE_ADDRESS_SANITIZER
@@ -141,6 +155,8 @@ void Stack::IteratePointersUnsafe(StackVisitor* visitor,
                                   uintptr_t stack_end) const {
   IteratePointersImpl(this, visitor, reinterpret_cast<intptr_t*>(stack_end));
 }
+
+#undef DISABLE_TSAN
 
 }  // namespace base
 }  // namespace heap
