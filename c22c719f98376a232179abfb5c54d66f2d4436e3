@@ -52,6 +52,60 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba8852a6_8471785e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-02T10:15:58Z",
+      "side": 1,
+      "message": "Discussed offline: the JSFunctionData::has_feedback_vector setup looks safe, it\u0027s protected by acquire loads.",
+      "parentUuid": "1b2f7920_d358cf83",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7d6f5f_1fd9ca3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-02T10:15:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3015b32f_166fc900",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b70535f_a3426004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-02T10:15:58Z",
+      "side": 1,
+      "message": "See other comment.",
+      "parentUuid": "e6bbd57b_d045a331",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "026bf2d0_0a4f4dae",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "044668c9_d8411033",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2179,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-02T10:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "026bf2d0_0a4f4dae",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9f4617a_b9575446",
@@ -82,6 +154,24 @@
       "writtenOn": "2021-09-01T16:12:28Z",
       "side": 1,
       "message": "This check shouldn\u0027t be needed here since we check this when deciding that it\u0027s a candidate in JSInliningHeuristic and it can only change due to bytecode flushing which in turn can\u0027t happend since we hold a handle to the bytecode.",
+      "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86607d0_795a2a5e",
+        "filename": "src/compiler/js-inlining.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-02T10:15:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f4617a_b9575446",
       "revId": "c22c719f98376a232179abfb5c54d66f2d4436e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
