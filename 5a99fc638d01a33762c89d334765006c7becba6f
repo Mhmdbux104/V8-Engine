@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e83b8b7_1dbc2fda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "add: in WasmModuleBuilder",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1382679e_d65f6a9c",
@@ -14,6 +31,108 @@
       "writtenOn": "2021-09-01T18:04:00Z",
       "side": 1,
       "message": "Hey, I added table operations and tried to merge them into one function (table_op). Let me know if it won\u0027t work. Thanks.",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476e1e89_be3eb39c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "Thanks! Looks good generally. I have some minor comments. ",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1a1c56_fa7451df",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "nit: It\u0027s not clear what the options for opcode are. Can you please add\n  DCHECK(opcode \u003d\u003d kExprTableSet || ...)",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8416c2d8_17c5dbcc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "The structure that follows is quite confusing. I would prefer that you pass the argument types you need to generate as an additional parameter to table_op, and then use \n  void Generate(base::Vector\u003cconst ValueType\u003e types, DataRange* data)",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df5e7fe4_d475c008",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "nit: Please add brackets.",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdf2a21_4f92c85a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "nit: Please use brackets unless the statement is in the same line as the \"if\".",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07b01af1_8e3a0a6f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-02T08:13:21Z",
+      "side": 1,
+      "message": "I think we should define more arrays: abstract types do not need new_object (it will always generate null), and table_get is only needed for funcref and externref at the moment.",
       "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
