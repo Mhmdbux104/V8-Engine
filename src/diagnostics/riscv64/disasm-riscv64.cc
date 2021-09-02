@@ -1880,6 +1880,10 @@ const char* NameConverter::NameOfXMMRegister(int reg) const {
   return v8::internal::FPURegisters::Name(reg);
 }
 
+const char* NameConverter::NameOfYMMRegister(int reg) const {
+  UNREACHABLE();  // RISC64 does not have any YMM registers.
+}
+
 const char* NameConverter::NameOfByteCPURegister(int reg) const {
   UNREACHABLE();  // RISC-V does not have the concept of a byte register.
   //return "nobytereg";

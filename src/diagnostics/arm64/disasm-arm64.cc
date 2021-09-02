@@ -4344,6 +4344,10 @@ const char* NameConverter::NameOfXMMRegister(int reg) const {
   UNREACHABLE();  // ARM64 does not have any XMM registers
 }
 
+const char* NameConverter::NameOfYMMRegister(int reg) const {
+  UNREACHABLE();  // ARM64 does not have any YMM registers
+}
+
 const char* NameConverter::NameInCode(byte* addr) const {
   // The default name converter is called for unknown code, so we will not try
   // to access any memory.
