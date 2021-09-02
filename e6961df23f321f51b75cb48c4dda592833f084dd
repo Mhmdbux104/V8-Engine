@@ -70,6 +70,24 @@
       "parentUuid": "7478fa8f_7acca32e",
       "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe20f17_90d0b297",
+        "filename": "src/wasm/baseline/arm64/liftoff-assembler-arm64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 3264,
+      "author": {
+        "id": 1463217
+      },
+      "writtenOn": "2021-09-02T01:17:43Z",
+      "side": 1,
+      "message": "Oh sorry, I mistakenly thought that movl was operating on 64-bit data.",
+      "parentUuid": "1e100b05_5189b6de",
+      "revId": "e6961df23f321f51b75cb48c4dda592833f084dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
