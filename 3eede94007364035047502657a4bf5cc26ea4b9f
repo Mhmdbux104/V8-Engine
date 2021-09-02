@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89f2828_a46b10b9",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-02T08:27:28Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 2905,
+        "startChar": 43,
+        "endLine": 2905,
+        "endChar": 52
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85519c6f_8fd4d01c",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-02T08:27:28Z",
+      "side": 1,
+      "message": "I\u0027m getting big deja vu here, didn\u0027t I review something like this already?",
+      "range": {
+        "startLine": 375,
+        "startChar": 5,
+        "endLine": 375,
+        "endChar": 16
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c3eec5_e89a2eac",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-02T08:27:28Z",
+      "side": 1,
+      "message": "what is it that needs fixing here?",
+      "range": {
+        "startLine": 4134,
+        "startChar": 2,
+        "endLine": 4134,
+        "endChar": 50
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
