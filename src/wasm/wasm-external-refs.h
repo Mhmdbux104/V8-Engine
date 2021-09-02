@@ -111,6 +111,10 @@ int32_t memory_copy_wrapper(Address data);
 // zero-extend the result in the return register.
 int32_t memory_fill_wrapper(Address data);
 
+void array_copy_wrapper(Address raw_instance, uint32_t dst_index,
+                        uint32_t src_index, uint32_t length,
+                        Address raw_dst_array, Address raw_src_array);
+
 using WasmTrapCallbackForTesting = void (*)();
 
 V8_EXPORT_PRIVATE void set_trap_callback_for_testing(
