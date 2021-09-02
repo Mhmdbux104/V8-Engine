@@ -22,6 +22,30 @@
       },
       "revId": "d0dfbfe625cb60cc420d08fb98ea884fc2655fac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2606225_902385e2",
+        "filename": "tools/release/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-02T14:05:19Z",
+      "side": 1,
+      "message": "This is the depot_tools api. I don\u0027t have a docu link handy, but it can be found somewhere I\u0027m sure. Depot tools reads this and calls these hook methods.",
+      "parentUuid": "9f1d428b_161820c7",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "d0dfbfe625cb60cc420d08fb98ea884fc2655fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
