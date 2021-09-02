@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf5b441_76224b86",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-02T06:22:06Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure if something is missed here ？\nPerhaps\n\n else if（i.InputOrZeroRegister(0) ！\u003d zero_reg）{\n      __ Branch(tlabel, cc, i.InputOrZeroRegister(0), Operand(zero_reg));\n}\n\nis better?",
+      "revId": "f15a2490c163c6c80a9ba7b65e32c7044e80315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
