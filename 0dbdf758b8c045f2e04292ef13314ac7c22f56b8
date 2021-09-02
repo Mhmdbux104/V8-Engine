@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640c190c_fc832f7b",
+        "filename": "src/compiler/backend/riscv64/code-generator-riscv64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1955,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-02T07:47:58Z",
+      "side": 1,
+      "message": "If Operand0 is not zero_reg, can we just use i.InputRegister(0) here?",
+      "revId": "0dbdf758b8c045f2e04292ef13314ac7c22f56b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
