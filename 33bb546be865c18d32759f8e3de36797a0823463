@@ -16,6 +16,46 @@
       "message": "Thanks, PTAL at the latest change.",
       "revId": "33bb546be865c18d32759f8e3de36797a0823463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd204408_aef1ce3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-02T16:57:01Z",
+      "side": 1,
+      "message": "Still LGTM, with a question.",
+      "revId": "33bb546be865c18d32759f8e3de36797a0823463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e71ec1c_ec198529",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5987,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-02T16:57:01Z",
+      "side": 1,
+      "message": "Why isn\u0027t this TaggedPointer like the last two parameters?",
+      "range": {
+        "startLine": 5987,
+        "startChar": 19,
+        "endLine": 5987,
+        "endChar": 26
+      },
+      "revId": "33bb546be865c18d32759f8e3de36797a0823463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
