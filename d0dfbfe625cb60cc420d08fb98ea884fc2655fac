@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1d428b_161820c7",
+        "filename": "tools/release/PRESUBMIT.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-09-02T13:11:58Z",
+      "side": 1,
+      "message": "can these be one function (e.g. \"CheckChangeOnCommitAndUpload\") or is there a reason for having two?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "d0dfbfe625cb60cc420d08fb98ea884fc2655fac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
