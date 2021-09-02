@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7f349e_a11d8449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Hey, I tried to follow your suggestions and added additional parameter for table_op, please let me know if anything should be changed. Thanks.",
+      "revId": "085aae0c2653ad7ae5b2244aca0c607b768c2f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

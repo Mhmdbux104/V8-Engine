@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3389e216_308c6016",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "I am not sure if using vector\u003c\u003e is okay or ZoneVector should be used?",
+      "range": {
+        "startLine": 849,
+        "startChar": 16,
+        "endLine": 849,
+        "endChar": 44
+      },
+      "revId": "71fa360aa5da89f50a57f6b7d40bfafcbe6f5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

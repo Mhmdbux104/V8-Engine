@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16089405_6d9f03fa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e83b8b7_1dbc2fda",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1382679e_d65f6a9c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "008449cd_46f2087c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a1a1c56_fa7451df",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8416c2d8_17c5dbcc",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-09-02T08:13:21Z",
       "side": 1,
       "message": "The structure that follows is quite confusing. I would prefer that you pass the argument types you need to generate as an additional parameter to table_op, and then use \n  void Generate(base::Vector\u003cconst ValueType\u003e types, DataRange* data)",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7d110e8_d6fc54c9",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8416c2d8_17c5dbcc",
       "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf3f665_2599913a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 856,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df5e7fe4_d475c008",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fdf2a21_4f92c85a",
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19d48dd_c4d2c587",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fdf2a21_4f92c85a",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07b01af1_8e3a0a6f",
@@ -133,6 +223,24 @@
       "writtenOn": "2021-09-02T08:13:21Z",
       "side": 1,
       "message": "I think we should define more arrays: abstract types do not need new_object (it will always generate null), and table_get is only needed for funcref and externref at the moment.",
+      "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23257c9f_64ffc229",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-02T11:07:42Z",
+      "side": 1,
+      "message": "So, for some specific types we should have separate arrays?",
+      "parentUuid": "07b01af1_8e3a0a6f",
       "revId": "5a99fc638d01a33762c89d334765006c7becba6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
