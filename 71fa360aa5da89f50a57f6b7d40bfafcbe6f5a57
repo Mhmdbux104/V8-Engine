@@ -46,6 +46,30 @@
       },
       "revId": "71fa360aa5da89f50a57f6b7d40bfafcbe6f5a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8d25a0_e06b65f2",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-02T13:53:26Z",
+      "side": 1,
+      "message": "Sorry, I forgot that this vector is modified later to set the correct table type. We can leave the std::vector then.",
+      "parentUuid": "e982922a_4b4136ca",
+      "range": {
+        "startLine": 849,
+        "startChar": 16,
+        "endLine": 849,
+        "endChar": 44
+      },
+      "revId": "71fa360aa5da89f50a57f6b7d40bfafcbe6f5a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
