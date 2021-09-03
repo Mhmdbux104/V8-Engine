@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ef691e_a1231758",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1130,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-03T15:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3f2e34f_66bad545",
+      "range": {
+        "startLine": 1130,
+        "startChar": 11,
+        "endLine": 1130,
+        "endChar": 13
+      },
+      "revId": "af19a04dbcfda0a831bfbce982302621175755f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1150b08c_35b162e8",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-03T14:51:55Z",
       "side": 1,
       "message": "nit: FuncRef? (or AnyFunc)",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "af19a04dbcfda0a831bfbce982302621175755f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e66b25_bafc50cd",
+        "filename": "test/mjsunit/wasm/externref-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-03T15:41:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1150b08c_35b162e8",
       "range": {
         "startLine": 95,
         "startChar": 14,
