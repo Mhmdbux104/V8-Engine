@@ -62,6 +62,30 @@
       },
       "revId": "1f2f01153053a7f22849c47e7c1a59e4acf1630b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a657d873_34726f2c",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-03T08:45:14Z",
+      "side": 1,
+      "message": "No, that was the other CL that we didn\u0027t merge. Thanks for taking a detailed look here.\n\nWe want it to look like on main: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc-js/cpp-snapshot.cc;l\u003d47?q\u003dSetWrapperNode\u0026ss\u003dchromium",
+      "parentUuid": "fd50b159_57c74eac",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 31
+      },
+      "revId": "1f2f01153053a7f22849c47e7c1a59e4acf1630b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
