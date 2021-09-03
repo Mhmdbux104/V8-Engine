@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15bd10b4_4367cbdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T20:52:08Z",
+      "side": 1,
+      "message": "While https://github.com/tc39/ecma262/pull/2154 has consensus, I\u0027d like to wait for it to be merged before implementing the behavior.",
+      "revId": "edbc01e69189f38484640db52ce83f8580f71793",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
