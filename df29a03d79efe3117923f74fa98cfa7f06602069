@@ -152,6 +152,30 @@
       },
       "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548da7d7_95e9e295",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-03T16:04:37Z",
+      "side": 1,
+      "message": "For arrays of size 50, the difference between passing parameters individually vs. in a stack buffer was 20%. We expect to see arrays of up to millions of elements, for which this whole project will be negligible, but I think it is good to optimize for small ones as well.",
+      "parentUuid": "7be9050a_b12596f4",
+      "range": {
+        "startLine": 548,
+        "startChar": 24,
+        "endLine": 548,
+        "endChar": 36
+      },
+      "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

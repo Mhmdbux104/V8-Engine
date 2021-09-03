@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739d2195_7c9db33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-03T16:04:37Z",
+      "side": 1,
+      "message": "Thanks! I also changed the argument order to match the Webassembly instruction.",
+      "revId": "33bb546be865c18d32759f8e3de36797a0823463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e71ec1c_ec198529",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-09-02T16:57:01Z",
       "side": 1,
       "message": "Why isn\u0027t this TaggedPointer like the last two parameters?",
+      "range": {
+        "startLine": 5987,
+        "startChar": 19,
+        "endLine": 5987,
+        "endChar": 26
+      },
+      "revId": "33bb546be865c18d32759f8e3de36797a0823463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864a8ded_a2a0a61c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5987,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-03T16:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e71ec1c_ec198529",
       "range": {
         "startLine": 5987,
         "startChar": 19,
