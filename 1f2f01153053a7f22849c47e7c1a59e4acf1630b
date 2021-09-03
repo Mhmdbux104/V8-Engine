@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6ab8cc_4f08c809",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-03T08:42:31Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1f2f01153053a7f22849c47e7c1a59e4acf1630b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd164ff5_c420c66d",
@@ -19,6 +36,29 @@
         "startChar": 8,
         "endLine": 54,
         "endChar": 15
+      },
+      "revId": "1f2f01153053a7f22849c47e7c1a59e4acf1630b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd50b159_57c74eac",
+        "filename": "src/heap/cppgc-js/cpp-snapshot.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-03T08:42:31Z",
+      "side": 1,
+      "message": "Are you leaving this one behind because it\u0027s a DCHECK and won\u0027t crash on production?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 31
       },
       "revId": "1f2f01153053a7f22849c47e7c1a59e4acf1630b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
