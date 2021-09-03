@@ -104,6 +104,30 @@
       },
       "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95f536dd_4bea36e5",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 548,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-03T10:36:00Z",
+      "side": 1,
+      "message": "Per https://chromium-review.googlesource.com/c/v8/v8/+/3135580/5..6//COMMIT_MSG, we went from 40% improvement to 2x improvement. I\u0027d call that \"measurable\" :-)",
+      "parentUuid": "6558571b_e88f4c30",
+      "range": {
+        "startLine": 548,
+        "startChar": 24,
+        "endLine": 548,
+        "endChar": 36
+      },
+      "revId": "df29a03d79efe3117923f74fa98cfa7f06602069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
