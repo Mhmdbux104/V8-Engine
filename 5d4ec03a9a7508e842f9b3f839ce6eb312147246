@@ -1,0 +1,359 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c17baad_5725339e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "The actual contents lgtm, but would like to ask that, as we discussed offline, to put all the Temporal classes in temporal-objects.tq, .h, and -inl.h. The reasoning being that given how much of the implementation of the functionality is expected to be shared, in practice you\u0027ll end up including all the .h\u0027s anyways.\n\n\nAlso a comment about the future: I\u0027m very worried about memory footprint here for contexts that don\u0027t use Temporal, especially for Android. It doesn\u0027t block implementing it behind a flag, probably... Maybe binary size goes up too much and we need to worry about that too? But it will definitely block shipping. We might need to rearchitecting here to allow globals to be lazily loaded so you only pay for the memory if you use it.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e57aa98_14602e63",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Is this needed for this CL, or is this preemptive? I\u0027d remove if preemptive.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de922e73_c4ce19ef",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "A comment here warning that these sizes may need to be adjusted as the number of builtins fluctuate.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc8b3b3_a3377e64",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Nit: I think CTOR is more commonly used as an abbreviation.",
+      "range": {
+        "startLine": 4618,
+        "startChar": 25,
+        "endLine": 4618,
+        "endChar": 28
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad1a30a_736d3c19",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "NUM_ARGS?",
+      "range": {
+        "startLine": 4618,
+        "startChar": 49,
+        "endLine": 4618,
+        "endChar": 53
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d21e8e3_fe11a92c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4635,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "My style preference here is to call INSTALL_TEMPORAL_FUNC(T, from, From, 1) directly, it doesn\u0027t save that many characters to have another macro here.",
+      "range": {
+        "startLine": 4635,
+        "startChar": 0,
+        "endLine": 4635,
+        "endChar": 77
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "360ce4fb_037f840a",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Similar for the compare.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ed4620_36159d2f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4648,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Nit: Here and below, these lists are more accurately named as TEMPORAL_PLAIN_DATE_GETTER_LIST (or whatever type).\n\nAlso fine to drop the TEMPORAL_ since they\u0027re used in a scoped manner and are undef\u0027d anyhow.",
+      "range": {
+        "startLine": 4648,
+        "startChar": 8,
+        "endLine": 4648,
+        "endChar": 28
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25a34edd_bfa3997a",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Typo: zone",
+      "range": {
+        "startLine": 4844,
+        "startChar": 21,
+        "endLine": 4844,
+        "endChar": 25
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db4252f0_b773f0a1",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4845,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 4845,
+        "startChar": 21,
+        "endLine": 4845,
+        "endChar": 25
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cbe2b20_4e7ba833",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Decided against caching an id_string? Also used for Calendar.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb73074_0863fc24",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "I don\u0027t see any uses for these slots on contexts. Do you need it in a future CL? Please remove if they aren\u0027t needed.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a03633c_f0b47605",
+        "filename": "src/objects/js-temporal-duration.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Kind of weird that the spec says nanoseconds here isn\u0027t a BigInt but is in an Instant.",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ff36f3d_ad23805d",
+        "filename": "src/objects/js-temporal-duration.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Fine for now, though I wonder if we want to unbox these in the future to uint64s.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4943791_4f209019",
+        "filename": "src/objects/js-temporal-plain-date-time.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Here and elsewhere, please name these more descriptive names, like year_month_day, second_parts, etc.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab6f870d_37759f1d",
+        "filename": "src/objects/js-temporal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Please rename these DECLARE_, since they\u0027re not actually defining the methods.",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754cd8d1_f7704c75",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-03T18:43:51Z",
+      "side": 1,
+      "message": "Why are these needed?",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
