@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746ff8fa_a62daffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-03T14:40:11Z",
+      "side": 1,
+      "message": "Georg: PTAL overall.\nJakob: Please approve src/wasm/.",
+      "revId": "aa7c859e73f48e49fe197a9809b1b763535665ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
