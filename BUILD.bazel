@@ -2513,6 +2513,8 @@ filegroup(
         "src/compiler/verifier.cc",
         "src/compiler/verifier.h",
         "src/compiler/write-barrier-kind.h",
+        "src/compiler/wasm-inlining.cc",
+        "src/compiler/wasm-inlining.h",
         "src/compiler/zone-stats.cc",
         "src/compiler/zone-stats.h",
     ] + select({
