@@ -502,6 +502,8 @@ bool V8InspectorImpl::associateExceptionData(v8::Local<v8::Context>,
 
 v8::MaybeLocal<v8::Object> V8InspectorImpl::getAssociatedExceptionData(
     v8::Local<v8::Value> exception) {
+  v8::debug::PostponeInterruptsScope no_api_interrupts(m_isolate);
+
   if (!exception->IsObject()) {
     return v8::MaybeLocal<v8::Object>();
   }

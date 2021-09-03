@@ -9,6 +9,7 @@
 #include "include/v8-primitive.h"
 #include "src/inspector/protocol/Runtime.h"
 #include "src/inspector/string-util.h"
+#include "src/inspector/v8-inspector-impl.h"
 #include "test/cctest/cctest.h"
 
 using v8_inspector::StringBuffer;
@@ -63,6 +64,37 @@ TEST(WrapInsideWrapOnInterrupt) {
                                strlen(object_group));
   isolate->RequestInterrupt(&WrapOnInterrupt, session.get());
   session->wrapObject(env.local(), v8::Null(isolate), object_group_view, false);
+}
+
+TEST(NoInterruptOnGetAssociatedData) {
+  LocalContext env;
+  v8::Isolate* isolate = env->GetIsolate();
+  v8::HandleScope handle_scope(isolate);
+
+  v8_inspector::V8InspectorClient default_client;
+  std::unique_ptr<v8_inspector::V8InspectorImpl> inspector(
+      new v8_inspector::V8InspectorImpl(isolate, &default_client));
+
+  v8::Local<v8::Context> context = env->GetIsolate()->GetCurrentContext();
+  v8::Local<v8::Value> error = v8::Exception::Error(v8_str("custom error"));
+  inspector->associateExceptionData(context, error, v8_str("key"),
+                                    v8_str("value"));
+
+  struct InterruptRecorder {
+    static void handler(v8::Isolate* isolate, void* data) {
+      reinterpret_cast<InterruptRecorder*>(data)->WasInvoked = true;
+    }
+
+    bool WasInvoked = false;
+  } recorder;
+
+  isolate->RequestInterrupt(&InterruptRecorder::handler, &recorder);
+
+  inspector->getAssociatedExceptionData(error);
+  CHECK(!recorder.WasInvoked);
+
+  CompileRun("0");
+  CHECK(recorder.WasInvoked);
 }
 
 TEST(BinaryFromBase64) {
