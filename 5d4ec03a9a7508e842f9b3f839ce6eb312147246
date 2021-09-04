@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b683c4e_e39aca14",
+        "filename": "src/compiler/code-assembler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e57aa98_14602e63",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de922e73_c4ce19ef",
@@ -104,6 +128,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa9bda1_b092bcad",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad1a30a_736d3c19",
+      "range": {
+        "startLine": 4618,
+        "startChar": 49,
+        "endLine": 4618,
+        "endChar": 53
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670b27a5_b05f952c",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc8b3b3_a3377e64",
+      "range": {
+        "startLine": 4618,
+        "startChar": 25,
+        "endLine": 4618,
+        "endChar": 28
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb55895_50f46d46",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4618,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "afc8b3b3_a3377e64",
+      "range": {
+        "startLine": 4618,
+        "startChar": 25,
+        "endLine": 4618,
+        "endChar": 28
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d21e8e3_fe11a92c",
@@ -117,6 +213,30 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "My style preference here is to call INSTALL_TEMPORAL_FUNC(T, from, From, 1) directly, it doesn\u0027t save that many characters to have another macro here.",
+      "range": {
+        "startLine": 4635,
+        "startChar": 0,
+        "endLine": 4635,
+        "endChar": 77
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34f21f12_d9f765a5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4635,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d21e8e3_fe11a92c",
       "range": {
         "startLine": 4635,
         "startChar": 0,
@@ -144,6 +264,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974106d4_08510535",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4638,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "360ce4fb_037f840a",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16ed4620_36159d2f",
@@ -157,6 +295,30 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "Nit: Here and below, these lists are more accurately named as TEMPORAL_PLAIN_DATE_GETTER_LIST (or whatever type).\n\nAlso fine to drop the TEMPORAL_ since they\u0027re used in a scoped manner and are undef\u0027d anyhow.",
+      "range": {
+        "startLine": 4648,
+        "startChar": 8,
+        "endLine": 4648,
+        "endChar": 28
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51f1cd11_a1a38387",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4648,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ed4620_36159d2f",
       "range": {
         "startLine": 4648,
         "startChar": 8,
@@ -190,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9763891_c1d20ce9",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4844,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25a34edd_bfa3997a",
+      "range": {
+        "startLine": 4844,
+        "startChar": 21,
+        "endLine": 4844,
+        "endChar": 25
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db4252f0_b773f0a1",
@@ -203,6 +389,30 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "Typo",
+      "range": {
+        "startLine": 4845,
+        "startChar": 21,
+        "endLine": 4845,
+        "endChar": 25
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "368f2289_4301ebcc",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 4845,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4252f0_b773f0a1",
       "range": {
         "startLine": 4845,
         "startChar": 21,
@@ -230,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8866a89_e1124180",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5137,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cbe2b20_4e7ba833",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fb73074_0863fc24",
@@ -243,6 +471,24 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "I don\u0027t see any uses for these slots on contexts. Do you need it in a future CL? Please remove if they aren\u0027t needed.",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743a5780_c4dd2007",
+        "filename": "src/objects/contexts.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Needed in InstallWithIntrinsicDefaultProto (inside the MACRO \nINSTALL_TEMPORAL_CTR_AND_PROTOTYPE ) in bootstrapper.cc",
+      "parentUuid": "0fb73074_0863fc24",
       "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -295,6 +541,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac554635_92a4c123",
+        "filename": "src/objects/js-temporal-duration.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "I try but 64bit are not supported",
+      "parentUuid": "5ff36f3d_ad23805d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c4943791_4f209019",
         "filename": "src/objects/js-temporal-plain-date-time.tq",
         "patchSetId": 12
@@ -306,6 +576,30 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "Here and elsewhere, please name these more descriptive names, like year_month_day, second_parts, etc.",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 8
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35447716_45ec3d53",
+        "filename": "src/objects/js-temporal-plain-date-time.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4943791_4f209019",
       "range": {
         "startLine": 8,
         "startChar": 2,
@@ -339,6 +633,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1df3e9f_aca04a11",
+        "filename": "src/objects/js-temporal.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab6f870d_37759f1d",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754cd8d1_f7704c75",
@@ -352,6 +670,24 @@
       "writtenOn": "2021-09-03T18:43:51Z",
       "side": 1,
       "message": "Why are these needed?",
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c675f26_59ae9ea1",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 5241,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-04T08:19:56Z",
+      "side": 1,
+      "message": "Needed to build. Otherwise tq generated code won\u0027t compile/build and got incomplete type error",
+      "parentUuid": "754cd8d1_f7704c75",
       "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
