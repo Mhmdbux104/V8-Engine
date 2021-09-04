@@ -5245,6 +5245,16 @@ void ImplementationVisitor::GenerateExportedMacrosAssembler(
     cc_contents << "#include \"src/objects/fixed-array-inl.h\"\n";
     cc_contents << "#include \"src/objects/free-space.h\"\n";
     cc_contents << "#include \"src/objects/js-regexp-string-iterator.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-calendar.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-duration.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-instant.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-plain-date.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-plain-date-time.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-plain-month-day.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-plain-time.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-plain-year-month.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-time-zone.h\"\n";
+    cc_contents << "#include \"src/objects/js-temporal-zoned-date-time.h\"\n";
     cc_contents << "#include \"src/objects/js-weak-refs.h\"\n";
     cc_contents << "#include \"src/objects/ordered-hash-table.h\"\n";
     cc_contents << "#include \"src/objects/property-descriptor-object.h\"\n";

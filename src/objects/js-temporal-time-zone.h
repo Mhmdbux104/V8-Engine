@@ -1,0 +1,92 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#ifndef V8_OBJECTS_JS_TEMPORAL_TIME_ZONE_H_
+#define V8_OBJECTS_JS_TEMPORAL_TIME_ZONE_H_
+
+#include "src/execution/isolate.h"
+#include "src/objects/objects.h"
+
+// Has to be the last include (doesn't have include guards):
+#include "src/objects/object-macros.h"
+
+namespace v8 {
+namespace internal {
+
+#include "torque-generated/src/objects/js-temporal-time-zone-tq.inc"
+
+class JSTemporalTimeZone
+    : public TorqueGeneratedJSTemporalTimeZone<JSTemporalTimeZone, JSObject> {
+ public:
+  // #sec-temporal.now.timezone
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalTimeZone> Now(
+      Isolate* isolate);
+
+  // #sec-temporal.timezone
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalTimeZone> Constructor(
+      Isolate* isolate, Handle<JSFunction> target,
+      Handle<HeapObject> new_target, Handle<Object> identifier);
+
+  // #sec-temporal.timezone.from
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> From(
+      Isolate* isolate, Handle<Object> item);
+
+  // #sec-temporal.timezone.prototype.getoffsetnanosecondsfor
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetOffsetNanosecondsFor(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> instance);
+
+  // #sec-temporal.timezone.prototype.getoffsetstringfor
+  V8_WARN_UNUSED_RESULT static MaybeHandle<String> GetOffsetStringFor(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> instance);
+
+  // #sec-temporal.timezone.prototype.getplaindatetimefor
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalPlainDateTime>
+  GetPlainDateTimeFor(Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+                      Handle<Object> instance, Handle<Object> calendar_like);
+
+  // #sec-temporal.timezone.prototype.getinstantfor
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant> GetInstantFor(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> dateTime, Handle<Object> options);
+
+  // #sec-temporal.timezone.prototype.getpossibleinstantsfor
+  V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> GetPossibleInstantsFor(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> date_time);
+
+  // #sec-temporal.timezone.prototype.getnexttransition
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetNextTransition(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> starting_point);
+
+  // #sec-temporal.timezone.prototype.getprevioustransition
+  V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetPreviousTransition(
+      Isolate* isolate, Handle<JSTemporalTimeZone> time_zone,
+      Handle<Object> starting_point);
+
+  // #sec-temporal.timezone.prototype.tostring
+  static Handle<Object> ToString(Isolate* isolate,
+                                 Handle<JSTemporalTimeZone> time_zone,
+                                 const char* method);
+
+  DECL_PRINTER(JSTemporalTimeZone)
+
+  DEFINE_TORQUE_GENERATED_JS_TEMPORAL_TIME_ZONE_FLAGS()
+
+  DECL_BOOLEAN_ACCESSORS(is_offset)
+  DECL_INT_ACCESSORS(offset_milliseconds_or_time_zone_index)
+
+  int32_t time_zone_index() const;
+  int64_t offset_nanoseconds() const;
+  std::string id() const;
+
+  TQ_OBJECT_CONSTRUCTORS(JSTemporalTimeZone)
+};
+
+}  // namespace internal
+}  // namespace v8
+#include "src/objects/object-macros-undef.h"
+#endif  // V8_OBJECTS_JS_TEMPORAL_TIME_ZONE_H_
