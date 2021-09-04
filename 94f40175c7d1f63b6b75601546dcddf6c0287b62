@@ -1,6 +1,138 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40292103_e353c635",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d731c380_4f5344cf",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "nit: this variable could just be inlined in the next line.",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007dc92d_bb1e23aa",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "How about merging this with the previous loop (line 124)?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 50
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f236d56_8758d4b5",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "Please include in this comment the reason why that\u0027s the right behavior (I guess it\u0027s some sort of non-return-value node?).",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8419c1ce_c0d4c379",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right for Wasm functions: we may well have untagged return values, such as i32. (\"Tagged\" means Smi or HeapObject; for JS it\u0027s an invariant that all function parameters and return values are tagged, but for Wasm it\u0027s not.)",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33c9d1f_193ef44b",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "Isn\u0027t this guaranteed to be the same as {input_count}?",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7680aec_c76e8fa5",
@@ -14,6 +146,52 @@
       "writtenOn": "2021-09-03T17:21:57Z",
       "side": 1,
       "message": "Georg, could you please help here? I am not sure what I should be returning here given the nodes that changed.",
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c742711d_39f802f8",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "Does this handle infinite loops correctly?",
+      "range": {
+        "startLine": 177,
+        "startChar": 36,
+        "endLine": 177,
+        "endChar": 76
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db534b5_7a29e427",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-04T15:46:14Z",
+      "side": 1,
+      "message": "The joys of copy/pasting?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 62
+      },
       "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
