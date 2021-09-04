@@ -364,7 +364,8 @@
   'built-ins/TypedArrayConstructors/ctors/typedarray-arg/out-of-bounds-when-species-retrieved-same-type': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11544
-  'built-ins/Temporal/*': [FAIL],
+  'built-ins/Temporal/Calendar/prototype/fields/long-input': [FAIL],
+  'built-ins/Temporal/Now/plainDateTime/calendar-object': [FAIL], # PR3166
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989
   'built-ins/Realm/constructor': [FAIL],

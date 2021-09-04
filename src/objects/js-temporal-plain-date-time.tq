@@ -1,0 +1,12 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-temporal-plain-date-time.h'
+
+extern class JSTemporalPlainDateTime extends JSObject {
+  flags1: SmiTagged<JSTemporalYearMonthDay>;
+  flags2: SmiTagged<JSTemporalHourMinuteSecond>;
+  flags3: SmiTagged<JSTemporalSecondParts>;
+  calendar: JSReceiver;
+}
