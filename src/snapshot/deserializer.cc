@@ -344,16 +344,20 @@ uint32_t ComputeRawHashField(IsolateT* isolate, String string) {
 }  // namespace
 
 StringTableInsertionKey::StringTableInsertionKey(Isolate* isolate,
-                                                 Handle<String> string)
+                                                 Handle<String> string,
+                                                 bool deserializing_user_code)
     : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
-      string_(string) {
+      string_(string),
+      deserializing_user_code_(deserializing_user_code) {
   DCHECK(string->IsInternalizedString());
 }
 
 StringTableInsertionKey::StringTableInsertionKey(LocalIsolate* isolate,
-                                                 Handle<String> string)
+                                                 Handle<String> string,
+                                                 bool deserializing_user_code)
     : StringTableKey(ComputeRawHashField(isolate, *string), string->length()),
-      string_(string) {
+      string_(string),
+      deserializing_user_code_(deserializing_user_code) {
   DCHECK(string->IsInternalizedString());
 }
 
@@ -396,7 +400,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
       Handle<String> string = Handle<String>::cast(obj);
       string->set_raw_hash_field(String::kEmptyHashField);
       // Rehash strings before read-only space is sealed. Strings outside
-      // read-only space are rehashed lazily. (e.g. when rehashing dictionaries)
+      // read-only space are rehashed lazily. (e.g. when rehashing
+      // dictionaries)
       if (space == SnapshotSpace::kReadOnlyHeap) {
         to_rehash_.push_back(obj);
       }
@@ -408,14 +413,14 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
   if (deserializing_user_code()) {
     if (InstanceTypeChecker::IsInternalizedString(instance_type)) {
       // Canonicalize the internalized string. If it already exists in the
-      // string table, set the string to point to the existing one and patch the
-      // deserialized string handle to point to the existing one.
+      // string table, set the string to point to the existing one and patch
+      // the deserialized string handle to point to the existing one.
       // TODO(leszeks): This handle patching is ugly, consider adding an
-      // explicit internalized string bytecode. Also, the new thin string should
-      // be dead, try immediately freeing it.
+      // explicit internalized string bytecode. Also, the new thin string
+      // should be dead, try immediately freeing it.
       Handle<String> string = Handle<String>::cast(obj);
 
-      StringTableInsertionKey key(isolate(), string);
+      StringTableInsertionKey key(isolate(), string, true);
       Handle<String> result =
           isolate()->string_table()->LookupKey(isolate(), &key);
 
@@ -431,8 +436,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
     } else if (InstanceTypeChecker::IsAllocationSite(instance_type)) {
       // We should link new allocation sites, but we can't do this immediately
       // because |AllocationSite::HasWeakNext()| internally accesses
-      // |Heap::roots_| that may not have been initialized yet. So defer this to
-      // |ObjectDeserializer::CommitPostProcessedObjects()|.
+      // |Heap::roots_| that may not have been initialized yet. So defer this
+      // to |ObjectDeserializer::CommitPostProcessedObjects()|.
       new_allocation_sites_.push_back(Handle<AllocationSite>::cast(obj));
     } else {
       DCHECK(CanBeDeferred(*obj));
@@ -456,8 +461,8 @@ void Deserializer<IsolateT>::PostProcessNewObject(Handle<Map> map,
                                               code_data_container->code());
   } else if (InstanceTypeChecker::IsMap(instance_type)) {
     if (FLAG_log_maps) {
-      // Keep track of all seen Maps to log them later since they might be only
-      // partially initialized at this point.
+      // Keep track of all seen Maps to log them later since they might be
+      // only partially initialized at this point.
       new_maps_.push_back(Handle<Map>::cast(obj));
     }
   } else if (InstanceTypeChecker::IsAccessorInfo(instance_type)) {
@@ -562,6 +567,21 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject() {
   return ret;
 }
 
+namespace {
+AllocationType SpaceToAllocation(SnapshotSpace space) {
+  switch (space) {
+    case SnapshotSpace::kCode:
+      return AllocationType::kCode;
+    case SnapshotSpace::kMap:
+      return AllocationType::kMap;
+    case SnapshotSpace::kOld:
+      return AllocationType::kOld;
+    case SnapshotSpace::kReadOnlyHeap:
+      return AllocationType::kReadOnly;
+  }
+}
+}  // namespace
+
 template <typename IsolateT>
 Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   const int size_in_tagged = source_.GetInt();
@@ -572,6 +592,24 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   // use the kNewMetaMap bytecode.
   DCHECK_NE(source()->Peek(), kRegisterPendingForwardRef);
   Handle<Map> map = Handle<Map>::cast(ReadObject());
+
+  AllocationType allocation = SpaceToAllocation(space);
+
+  // When sharing a string table, all in-place internalizable strings except
+  // internalized strings are allocated in the shared heap. Internalized strings
+  // are allocated in the local heap as an optimization, because they need to be
+  // looked up in the shared string table to get the canonical copy anyway, and
+  // the shared allocation is needless synchronization on the concurrent
+  // allocator.
+  if (FLAG_shared_string_table &&
+      !isolate()->factory()->GetInPlaceInternalizedStringMap(*map).is_null() &&
+      (!InstanceTypeChecker::IsInternalizedString(map->instance_type()) ||
+       deserializing_user_code())) {
+    allocation = isolate()
+                     ->factory()
+                     ->RefineAllocationTypeForInPlaceInternalizableString(
+                         allocation, *map);
+  }
 
   // Filling an object's fields can cause GCs and heap walks, so this object has
   // to be in a 'sufficiently initialised' state by the time the next allocation
@@ -593,7 +631,7 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
   //     - We ensure this is the case by DCHECKing on object allocation that the
   //       previously allocated object has a valid size (see `Allocate`).
   HeapObject raw_obj =
-      Allocate(space, size_in_bytes, HeapObject::RequiredAlignment(*map));
+      Allocate(allocation, size_in_bytes, HeapObject::RequiredAlignment(*map));
   raw_obj.set_map_after_allocation(*map);
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
@@ -651,7 +689,8 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadMetaMap() {
   const int size_in_bytes = Map::kSize;
   const int size_in_tagged = size_in_bytes / kTaggedSize;
 
-  HeapObject raw_obj = Allocate(space, size_in_bytes, kWordAligned);
+  HeapObject raw_obj =
+      Allocate(SpaceToAllocation(space), size_in_bytes, kWordAligned);
   raw_obj.set_map_after_allocation(Map::unchecked_cast(raw_obj));
   MemsetTagged(raw_obj.RawField(kTaggedSize),
                Smi::uninitialized_deserialization_value(), size_in_tagged - 1);
@@ -1191,23 +1230,8 @@ Address Deserializer<IsolateT>::ReadExternalReferenceCase() {
       reference_id);
 }
 
-namespace {
-AllocationType SpaceToType(SnapshotSpace space) {
-  switch (space) {
-    case SnapshotSpace::kCode:
-      return AllocationType::kCode;
-    case SnapshotSpace::kMap:
-      return AllocationType::kMap;
-    case SnapshotSpace::kOld:
-      return AllocationType::kOld;
-    case SnapshotSpace::kReadOnlyHeap:
-      return AllocationType::kReadOnly;
-  }
-}
-}  // namespace
-
 template <typename IsolateT>
-HeapObject Deserializer<IsolateT>::Allocate(SnapshotSpace space, int size,
+HeapObject Deserializer<IsolateT>::Allocate(AllocationType allocation, int size,
                                             AllocationAlignment alignment) {
 #ifdef DEBUG
   if (!previous_allocation_obj_.is_null()) {
@@ -1219,7 +1243,7 @@ HeapObject Deserializer<IsolateT>::Allocate(SnapshotSpace space, int size,
 #endif
 
   HeapObject obj = HeapObject::FromAddress(isolate()->heap()->AllocateRawOrFail(
-      size, SpaceToType(space), AllocationOrigin::kRuntime, alignment));
+      size, allocation, AllocationOrigin::kRuntime, alignment));
 
 #ifdef DEBUG
   previous_allocation_obj_ = handle(obj, isolate());

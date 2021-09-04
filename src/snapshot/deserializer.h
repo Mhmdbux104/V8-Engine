@@ -198,7 +198,7 @@ class Deserializer : public SerializerDeserializer {
   void PostProcessNewObject(Handle<Map> map, Handle<HeapObject> obj,
                             SnapshotSpace space);
 
-  HeapObject Allocate(SnapshotSpace space, int size,
+  HeapObject Allocate(AllocationType allocation, int size,
                       AllocationAlignment alignment);
 
   // Cached current isolate.
@@ -267,20 +267,34 @@ extern template class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
 // Used to insert a deserialized internalized string into the string table.
 class StringTableInsertionKey final : public StringTableKey {
  public:
-  explicit StringTableInsertionKey(Isolate* isolate, Handle<String> string);
-  explicit StringTableInsertionKey(LocalIsolate* isolate,
-                                   Handle<String> string);
+  explicit StringTableInsertionKey(Isolate* isolate, Handle<String> string,
+                                   bool deserializing_user_code);
+  explicit StringTableInsertionKey(LocalIsolate* isolate, Handle<String> string,
+                                   bool deserializing_user_code);
 
   template <typename IsolateT>
   bool IsMatch(IsolateT* isolate, String string);
 
-  template <typename IsolateT>
-  V8_WARN_UNUSED_RESULT Handle<String> AsHandle(IsolateT* isolate) {
+  V8_WARN_UNUSED_RESULT Handle<String> AsHandle(Isolate* isolate) {
+#ifdef DEBUG
+    // When sharing the string table, all string table lookups during snapshot
+    // deserialization are hits.
+    if (FLAG_shared_string_table && !isolate->is_shared() &&
+        !deserializing_user_code_) {
+      UNREACHABLE();
+    }
+#endif
+    return string_;
+  }
+  V8_WARN_UNUSED_RESULT Handle<String> AsHandle(LocalIsolate* isolate) {
     return string_;
   }
 
  private:
   Handle<String> string_;
+#ifdef DEBUG
+  const bool deserializing_user_code_;
+#endif
   DISALLOW_GARBAGE_COLLECTION(no_gc)
 };
 
