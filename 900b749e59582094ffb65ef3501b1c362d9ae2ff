@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72357f5_1620ddee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-09-04T02:20:36Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "900b749e59582094ffb65ef3501b1c362d9ae2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491d4331_e155e4b9",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-09-04T02:20:36Z",
+      "side": 1,
+      "message": "nit: here and elsewhere, I would call this hash or type_info_hash",
+      "range": {
+        "startLine": 851,
+        "startChar": 10,
+        "endLine": 851,
+        "endChar": 35
+      },
+      "revId": "900b749e59582094ffb65ef3501b1c362d9ae2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5589c7_f0fb9fc5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10449,
+      "author": {
+        "id": 1306173
+      },
+      "writtenOn": "2021-09-04T02:20:36Z",
+      "side": 1,
+      "message": "we might not need this indirection now. Could we try explicitly instantiating and exporting the CopyAndConvertArrayToCppBuffer templates here, and then declaring them as extern templates in v8-fast-api-calls.h?",
+      "revId": "900b749e59582094ffb65ef3501b1c362d9ae2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
