@@ -16,6 +16,24 @@
       "message": "Were you able to run the v8 unittests locally?",
       "revId": "de04b020a8880deb4f7953a79aab171ae6f0c0f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb551e18_5bd08de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306504
+      },
+      "writtenOn": "2021-09-06T09:48:24Z",
+      "side": 1,
+      "message": "Yes, the tests passed successfully",
+      "parentUuid": "82999d13_22bdfcc9",
+      "revId": "de04b020a8880deb4f7953a79aab171ae6f0c0f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
