@@ -1,0 +1,329 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d20da2_f5a6fa60",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5584,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Stale comment.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5405107a_aaee524b",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Please use the higher-level NodeProperties::GetValueInput etc here and elsewhere.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a377151_4fbd1aec",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Let\u0027s first CHECK_LT(inlinee_index_, ...functions length...).",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b109eb1_6b2915d3",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "function-\u003esig",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ba58b4_a485e767",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Please use SubgraphScope.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47808430_3b24024b",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "I\u0027d drop this comment, the code says that already.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "586e4e35_90e8bf0f",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Perhaps put a DCHECK(IrOpcode::IsGraphTerminator(input-\u003eopcode())) here as a reminder.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6732ecc0_0672d043",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Can TailCall not occur?",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fb1db0_3bda9ddc",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "input of what? if the phi then value_input_count would be more accurate.",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4fa61ff_e7eb78aa",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "How about DCHECK\u0027ing that.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4a4ae1_6d4cd3ed",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 147,
+        "startChar": 34,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94850d1_5ad3be19",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "An inlinee() method on WasmInliner might be nice.",
+      "range": {
+        "startLine": 149,
+        "startChar": 43,
+        "endLine": 149,
+        "endChar": 80
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32b37c0_a5e21c6a",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "I think ith_values.size() would be clearer here.",
+      "range": {
+        "startLine": 153,
+        "startChar": 61,
+        "endLine": 153,
+        "endChar": 76
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713c77f5_799299cc",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Is it guaranteed that there are projection uses? Even if the outer function  just returns the result of the inner function? I guess so.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9233a32_e75af66f",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Might be something to CHECK, see above.",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f784f76_ba8b0545",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "How about \"enable inlining of wasm functions into wasm functions\" for clarity?",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d59db1a9_9770401a",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "It would be nice to have a way of testing that inlining actually happened. For JS we sometimes assert deoptimization and rely on that only happening when inlinining succeeded. Obviously you can\u0027t do that. Sometimes we also use the %IsBeingInterpreted intrinsic in the inlinee. And sometimes we use %TurboStaticAssert in the outer function on some condition that will only be statically known when inlining happened. Maybe you can do something similar?",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

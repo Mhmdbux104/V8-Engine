@@ -272,6 +272,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8096a37_49026b5c",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T10:25:01Z",
+      "side": 1,
+      "message": "Since the call has already been replaced entirely, it doesn\u0027t matter much. For consistency I think you would normally write \"return Replace(value_output)\", but that doesn\u0027t work for the multiple return values case. I think you could just do \"return Replace(mcgraph()-\u003eDead())\".",
+      "parentUuid": "d7680aec_c76e8fa5",
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c742711d_39f802f8",
         "filename": "src/compiler/wasm-inlining.cc",
         "patchSetId": 6
