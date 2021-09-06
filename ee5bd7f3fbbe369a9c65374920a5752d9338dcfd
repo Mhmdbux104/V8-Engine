@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da167622_2a4bbc97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-06T10:25:10Z",
+      "side": 1,
+      "message": "I am getting some errors with dividing alternatives",
+      "revId": "ee5bd7f3fbbe369a9c65374920a5752d9338dcfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
