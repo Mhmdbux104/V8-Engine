@@ -6,6 +6,10 @@ def ensure_forward_triggering_properties(ctx):
     """
     build_bucket = ctx.output["cr-buildbucket.cfg"]
     for bucket in build_bucket.buckets:
+        multibot_dimensions = ["host_class:multibot"]
+        if 'br' in bucket.name:
+          multibot_dimensions.append("pool:luci.v8.ci")
+        print(bucket.name)
         triggers = dict()
         for builder in bucket.swarming.builders:
             if builder.properties:
@@ -13,12 +17,15 @@ def ensure_forward_triggering_properties(ctx):
                 parent = properties.pop("parent_builder", None)
                 if parent:
                     triggers.setdefault(parent, []).append(builder.name)
+                    builder.dimensions = multibot_dimensions
+                    print(builder.dimensions)
                 builder.properties = json.encode(properties)
         for builder in bucket.swarming.builders:
             tlist = triggers.get(builder.name, [])
             if tlist:
                 properties = json.decode(builder.properties)
                 properties["triggers"] = tlist
+
                 builder.properties = json.encode(properties)
 
 lucicfg.generator(ensure_forward_triggering_properties)
