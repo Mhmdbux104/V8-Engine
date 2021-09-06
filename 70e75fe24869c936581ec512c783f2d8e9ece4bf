@@ -16,6 +16,23 @@
       "message": "PTAL at your convenience.",
       "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91003ea_0eb9cd1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-06T08:52:55Z",
+      "side": 1,
+      "message": "Friendly (bi)weekly ping :-)",
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
