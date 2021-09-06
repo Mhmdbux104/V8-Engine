@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca00d77f_2220498f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516577
+      },
+      "writtenOn": "2021-09-06T11:52:07Z",
+      "side": 1,
+      "message": "Was able to finish separating alternative arrays with a help from Manos. Let me know if anything else should be changed.",
+      "revId": "a58522b15cc42db062d6007a2a1b2bcd4541ccaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
