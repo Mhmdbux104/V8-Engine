@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab81ea98_5b7286b1",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d731c380_4f5344cf",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 25
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "007dc92d_bb1e23aa",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-04T15:46:14Z",
       "side": 1,
       "message": "How about merging this with the previous loop (line 124)?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 50
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c16b1ab_1299617d",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007dc92d_bb1e23aa",
       "range": {
         "startLine": 131,
         "startChar": 4,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca135c5_c604080a",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "It\u0027s the 0 constant that always gets returned as a first return value in wasm functions.",
+      "parentUuid": "8f236d56_8758d4b5",
+      "range": {
+        "startLine": 140,
+        "startChar": 4,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8419c1ce_c0d4c379",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bd4824_17347aa3",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8419c1ce_c0d4c379",
+      "range": {
+        "startLine": 151,
+        "startChar": 24,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33c9d1f_193ef44b",
@@ -123,6 +219,30 @@
       "writtenOn": "2021-09-04T15:46:14Z",
       "side": 1,
       "message": "Isn\u0027t this guaranteed to be the same as {input_count}?",
+      "range": {
+        "startLine": 152,
+        "startChar": 10,
+        "endLine": 152,
+        "endChar": 45
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba775895_73f74a33",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "It is input_count + 1.",
+      "parentUuid": "b33c9d1f_193ef44b",
       "range": {
         "startLine": 152,
         "startChar": 10,
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aaf7c54_c90315c1",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "I think so. Infinite loops will be linked to the inlinee\u0027s end through a Terminate node and no return node. The Terminate itself is handled earlier. In any case I am adding a note to test it.",
+      "parentUuid": "c742711d_39f802f8",
+      "range": {
+        "startLine": 177,
+        "startChar": 36,
+        "endLine": 177,
+        "endChar": 76
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3db534b5_7a29e427",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-09-04T15:46:14Z",
       "side": 1,
       "message": "The joys of copy/pasting?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 62
+      },
+      "revId": "94f40175c7d1f63b6b75601546dcddf6c0287b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "378ed5df_39ad609b",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T10:11:30Z",
+      "side": 1,
+      "message": "Joyful indeed.",
+      "parentUuid": "3db534b5_7a29e427",
       "range": {
         "startLine": 9,
         "startChar": 0,
