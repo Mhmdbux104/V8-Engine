@@ -16,6 +16,24 @@
       "message": "How to handle the case when the CHECK is failed here? Is such case impossible here?\n\nHow about acquire a scratch register and load the immediate to the scratch. Then add it with t6?",
       "revId": "68fa8fdc8660ed6327363c36dc0c6e4d587507c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb4fe1f_b2c0cc68",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-06T10:15:37Z",
+      "side": 1,
+      "message": "There need patch, if we process failed, wo need emit 4 instr. But it is impossible to fail in most cases(it is pc-relative offset).",
+      "parentUuid": "7d1aaa09_3fcf83d3",
+      "revId": "68fa8fdc8660ed6327363c36dc0c6e4d587507c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
