@@ -372,6 +372,8 @@ def fix_args(defaults, **kwargs):
     args["execution_timeout"] = args["execution_timeout"] * time.second
     if args.get("dimensions", {}).get("host_class", "") == "multibot":
         args["caches"] = multibot_caches
+    if args.get("properties", {}).get("parent_builder", None):
+        args["caches"] = multibot_caches
     if args.get("properties", {}).get("triggers", None):
         bucket_name = args["bucket"]
         if bucket_name == "try":
