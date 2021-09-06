@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb863a6_f7966dae",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the API. We can always query the OS::GetAddressHintWithin() every time we want to allocate a code range at new address (when we are not taking the address from the free list).",
+      "parentUuid": "2c17b47b_b2741003",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "614929d6_37398bc9",
         "filename": "src/heap/code-range.h",
         "patchSetId": 9

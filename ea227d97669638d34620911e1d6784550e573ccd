@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51442f52_f0fc94df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Thanks! More answers and comments.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64a943f_8ed881eb",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "I think if we make this function general-purpose enough we can remove these ifdefs.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f1e078_6d59c5e8",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Integrating short builtin calls specific logic into OS API doesn\u0027t seem right.\nI think it would be nicer to have a general-purpose function like\n\nstruct OS::MemoryRange {\n  uintptr_t start, end; // or start,size\n};\nstd::vector\u003cOS::MemoryRange\u003e OS::GetFreeMemoryRangesWithin(\n    OS::Address boundary_start, \n    OS::Address boundary_end,\n    size_t minimum_size);\n    \nand let the caller decide what to do with the results.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "093c970c_3ca4e778",
@@ -20,6 +71,58 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39e3da99_15950151",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "It seems fair to expect these lines in increasing order, however the docs don\u0027t seem to define the order. What about Windows? Does the respective API return sorted regions?\n\nAlternatively, this function could return the occupied regions in the range and let the caller deal with sorting if necessary.",
+      "parentUuid": "093c970c_3ca4e778",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c9748b_c7ac412f",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "#endif  // V8_SHORT_BUILTIN_CALLS",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718faf16_2c5ae3c5",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Just\n  #if defined(V8_SHORT_BUILTIN_CALLS) \u0026\u0026 !defined(V8_COMPRESS_POINTERS)",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8302f97e_8f57c945",
         "filename": "src/common/globals.h",
         "patchSetId": 10
@@ -31,6 +134,41 @@
       "writtenOn": "2021-08-30T08:51:58Z",
       "side": 1,
       "message": "Need to use a same constant?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0679b868_6777847b",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "No, this constant is unrelated.",
+      "parentUuid": "8302f97e_8f57c945",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5a4752_0ca047cb",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Please add a comment.",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +192,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf28851a_dbe60462",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "No, once allocated the code range will stay until it\u0027s no longer used.",
+      "parentUuid": "d7879ac8_801ed08b",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a81920_63f5d569",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "I think it\u0027s fair to add a DCHECK.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4091816_e8dcfcc2",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Inspired by your question below.\nGiven the rounding applied to the hint in VirtualMemoryCage::InitReservation, I think we should at least RoundUp start and RoundDown end to current CommitPageSize, so that the rounded hit will not fall off the +/- 2Gb region.\n\nAnd just in case DCHECK_LT(start, end).",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e216e64_a0a09f91",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "I think this logic is unnecessary. We do want to put the freed code range to the free list regardless of whether it was allocated close enough to the binary or not.\nSee https://crbug.com/870054 for details.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bde4137e_3727d1bd",
         "filename": "src/heap/code-range.cc",
         "patchSetId": 10
@@ -65,6 +272,24 @@
       "writtenOn": "2021-08-30T08:51:58Z",
       "side": 1,
       "message": "VirtualMemoryCage::InitReservation will do extra alignment, do we need to ensure that it does not break the alignment in GetAddressHint?",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d3c2b9_2a2efd44",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-06T12:08:53Z",
+      "side": 1,
+      "message": "Good point! In order to make InitReservation to do the right thing we should\n1) set base_alignment to kAnyBaseAlignment here (which we do)\n2) change InitReservation to NOT subtract params.base_bias_size from the params.requested_start_hint when base_alignment is kAnyBaseAlignment (for the other use case we still need it).\n\nOtherwise we\u0027ll be trying to allocate region outside of the suggested area, then the given hint might not be used for allocation (if that piece of the address space is occupied).\n\nAlso, see comments in CodeRangeAddressHint::GetAddressHint.",
+      "parentUuid": "bde4137e_3727d1bd",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
