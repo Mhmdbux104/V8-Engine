@@ -6,6 +6,10 @@ def ensure_forward_triggering_properties(ctx):
     """
     build_bucket = ctx.output["cr-buildbucket.cfg"]
     for bucket in build_bucket.buckets:
+        multibot_dimensions = ["host_class:multibot"]
+        if 'ci' in bucket.name:
+          # Branch builders in separate buckets share the same pool.
+          multibot_dimensions.append("pool:luci.v8.ci")
         triggers = dict()
         for builder in bucket.swarming.builders:
             if builder.properties:
@@ -13,6 +17,7 @@ def ensure_forward_triggering_properties(ctx):
                 parent = properties.pop("parent_builder", None)
                 if parent:
                     triggers.setdefault(parent, []).append(builder.name)
+                    builder.dimensions = multibot_dimensions
                 builder.properties = json.encode(properties)
         for builder in bucket.swarming.builders:
             tlist = triggers.get(builder.name, [])
