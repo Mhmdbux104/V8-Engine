@@ -188,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1887af_e7571fbc",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T16:35:06Z",
+      "side": 1,
+      "message": "Looks good to me.",
+      "parentUuid": "08676ddd_85b4b0f7",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47808430_3b24024b",
@@ -506,6 +524,30 @@
       "side": 1,
       "message": "Jakob suggested I change this. Changing it back.",
       "parentUuid": "e32b37c0_a5e21c6a",
+      "range": {
+        "startLine": 153,
+        "startChar": 61,
+        "endLine": 153,
+        "endChar": 76
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d18f432_7913d114",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T16:35:06Z",
+      "side": 1,
+      "message": "Ah. My reasoning is: in the lastest version it\u0027s immediately clear that there is no memory safety issue regarding the inputs array. The other property, namely that the return_count parameter matches the inputs size, is already CHECK\u0027d by the graph verifier.",
+      "parentUuid": "13e0643f_e17f7d29",
       "range": {
         "startLine": 153,
         "startChar": 61,
