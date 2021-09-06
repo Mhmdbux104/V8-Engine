@@ -1624,6 +1624,7 @@ void TurboAssembler::li(Register dst, const StringConstantBase* string,
 }
 
 static inline int InstrCountForLiLower32Bit(int64_t value) {
+  CHECK(is_int32(value + 0x800));
   int64_t Hi20 = ((value + 0x800) >> 12);
   int64_t Lo12 = value << 52 >> 52;
   if (Hi20 == 0 || Lo12 == 0) {
@@ -3491,6 +3492,7 @@ void TurboAssembler::LoadAddress(Register dst, Label* target,
                                  RelocInfo::Mode rmode) {
   int32_t offset;
   if (CalculateOffset(target, &offset, OffsetSize::kOffset32)) {
+    CHECK(is_int32(offset + 0x800));
     int32_t Hi20 = (((int32_t)offset + 0x800) >> 12);
     int32_t Lo12 = (int32_t)offset << 20 >> 20;
     auipc(dst, Hi20);
