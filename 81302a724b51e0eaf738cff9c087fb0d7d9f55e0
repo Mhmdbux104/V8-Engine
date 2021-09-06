@@ -33,6 +33,24 @@
       "message": "Note there are more incoming, at least:\n\nhttps://chromium-review.googlesource.com/c/v8/v8/+/3141580\n\nI wonder where we should draw the line with continuing to backmerge.. I suspect we\u0027ll continue to have minor issues incoming over the next weeks.",
       "revId": "81302a724b51e0eaf738cff9c087fb0d7d9f55e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1095d863_cd260ac2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-06T12:27:00Z",
+      "side": 1,
+      "message": "I think we need to backmerge crash fixes like this if we want to ship in 94.",
+      "parentUuid": "9faceec6_78d5e20f",
+      "revId": "81302a724b51e0eaf738cff9c087fb0d7d9f55e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
