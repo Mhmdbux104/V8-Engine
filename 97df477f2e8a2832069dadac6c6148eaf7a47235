@@ -16,6 +16,74 @@
       "message": "PTAL.",
       "revId": "97df477f2e8a2832069dadac6c6148eaf7a47235",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f63e184a_2a876374",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:52:05Z",
+      "side": 1,
+      "message": "LGTM with one minor comment.",
+      "revId": "97df477f2e8a2832069dadac6c6148eaf7a47235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3686cc3_ede6247c",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4268,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:52:05Z",
+      "side": 1,
+      "message": "This is not needed, as it is checked before DecodeGCOpcode is called.",
+      "revId": "97df477f2e8a2832069dadac6c6148eaf7a47235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83e424b_17566a7b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4303,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:52:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "97df477f2e8a2832069dadac6c6148eaf7a47235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d1974b_3cf08aff",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 4372,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:52:05Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "97df477f2e8a2832069dadac6c6148eaf7a47235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
