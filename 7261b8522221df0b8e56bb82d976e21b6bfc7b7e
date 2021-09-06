@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e7ba8c0_ac3e59d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-06T08:23:35Z",
+      "side": 1,
+      "message": "This is needed to fix pdfium trybots that run msvc debug builds. I found this when I manually rolled current v8 into pdfium to test a change: https://pdfium-review.googlesource.com/c/pdfium/+/84750",
+      "revId": "7261b8522221df0b8e56bb82d976e21b6bfc7b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
