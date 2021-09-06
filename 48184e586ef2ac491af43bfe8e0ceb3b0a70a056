@@ -16,6 +16,24 @@
       "message": "nit (also for a separate CL, here and other platforms):\n\n  DCHECK(!AreAliased(sfi_data, scratch1));",
       "revId": "48184e586ef2ac491af43bfe8e0ceb3b0a70a056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5842f96b_527cb871",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-06T11:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79f8e7e2_c97869c5",
+      "revId": "48184e586ef2ac491af43bfe8e0ceb3b0a70a056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
