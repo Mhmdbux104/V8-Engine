@@ -16,6 +16,23 @@
       "message": "This is possible now as https://chromium-review.googlesource.com/c/chromium/src/+/3141443 has landed",
       "revId": "ef8cc7bf5dc6a9a10f486524b8cf64337778b114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e7b9eaf_549e9a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-06T16:25:07Z",
+      "side": 1,
+      "message": "looks like LKGR isn\u0027t yet updated: https://chromium.googlesource.com/chromium/src/+/lkgr/third_party/blink/renderer/core/inspector/v8_inspector_string.h",
+      "revId": "ef8cc7bf5dc6a9a10f486524b8cf64337778b114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
