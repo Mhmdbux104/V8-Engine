@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d1aaa09_3fcf83d3",
+        "filename": "src/baseline/riscv64/baseline-assembler-riscv64-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-06T08:57:35Z",
+      "side": 1,
+      "message": "How to handle the case when the CHECK is failed here? Is such case impossible here?\n\nHow about acquire a scratch register and load the immediate to the scratch. Then add it with t6?",
+      "revId": "68fa8fdc8660ed6327363c36dc0c6e4d587507c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
