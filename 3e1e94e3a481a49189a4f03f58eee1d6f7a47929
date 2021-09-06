@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0df56d2_f355ce7f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5584,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d20da2_f5a6fa60",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5405107a_aaee524b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b75897_2d3af4f1",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5405107a_aaee524b",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a377151_4fbd1aec",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "Let\u0027s first CHECK_LT(inlinee_index_, ...functions length...).",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24979497_d5da743e",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a377151_4fbd1aec",
       "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bd2337_dd099a77",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b109eb1_6b2915d3",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2ba58b4_a485e767",
@@ -88,6 +166,24 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "Please use SubgraphScope.",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08676ddd_85b4b0f7",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done, but I am not sure that the resulting code is cleaner.",
+      "parentUuid": "d2ba58b4_a485e767",
       "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fb755aa_76a37735",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47808430_3b24024b",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "586e4e35_90e8bf0f",
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d328184_4e306b85",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "586e4e35_90e8bf0f",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6732ecc0_0672d043",
@@ -139,6 +271,24 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "Can TailCall not occur?",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447028c5_b3dde8c7",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "It definitely can. Since it is likely to require quite a bit of code and tests, I am leaving it as a TODO and will implement it later.",
+      "parentUuid": "6732ecc0_0672d043",
       "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +316,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa3030f_c760b77e",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "It should be return_count.",
+      "parentUuid": "53fb1db0_3bda9ddc",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 25
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4fa61ff_e7eb78aa",
@@ -183,6 +357,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8142ca_cf95f1da",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4fa61ff_e7eb78aa",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb4a4ae1_6d4cd3ed",
@@ -196,6 +388,30 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 147,
+        "startChar": 34,
+        "endLine": 147,
+        "endChar": 48
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb75ada_cd275cfe",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb4a4ae1_6d4cd3ed",
       "range": {
         "startLine": 147,
         "startChar": 34,
@@ -229,6 +445,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c914a9_60b2394a",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "We will soon change what is inlined to proper heuristics, I think we can skip this for now.",
+      "parentUuid": "b94850d1_5ad3be19",
+      "range": {
+        "startLine": 149,
+        "startChar": 43,
+        "endLine": 149,
+        "endChar": 80
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e32b37c0_a5e21c6a",
@@ -242,6 +482,30 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "I think ith_values.size() would be clearer here.",
+      "range": {
+        "startLine": 153,
+        "startChar": 61,
+        "endLine": 153,
+        "endChar": 76
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e0643f_e17f7d29",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Jakob suggested I change this. Changing it back.",
+      "parentUuid": "e32b37c0_a5e21c6a",
       "range": {
         "startLine": 153,
         "startChar": 61,
@@ -269,6 +533,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0342436e_0a6dd7a1",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "I think so, based on the code in wasm-compiler.cc.",
+      "parentUuid": "713c77f5_799299cc",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9233a32_e75af66f",
@@ -282,6 +564,30 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "Might be something to CHECK, see above.",
+      "range": {
+        "startLine": 172,
+        "startChar": 9,
+        "endLine": 172,
+        "endChar": 58
+      },
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4013d02_eec47bc8",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Instead I restructured the loop above to explicitly go over all value uses.",
+      "parentUuid": "d9233a32_e75af66f",
       "range": {
         "startLine": 172,
         "startChar": 9,
@@ -309,6 +615,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "571c6b76_09068335",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f784f76_ba8b0545",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d59db1a9_9770401a",
@@ -322,6 +646,24 @@
       "writtenOn": "2021-09-06T10:25:01Z",
       "side": 1,
       "message": "It would be nice to have a way of testing that inlining actually happened. For JS we sometimes assert deoptimization and rely on that only happening when inlinining succeeded. Obviously you can\u0027t do that. Sometimes we also use the %IsBeingInterpreted intrinsic in the inlinee. And sometimes we use %TurboStaticAssert in the outer function on some condition that will only be statically known when inlining happened. Maybe you can do something similar?",
+      "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3696a1b3_c96b4e6b",
+        "filename": "test/mjsunit/wasm/inlining.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-06T15:56:48Z",
+      "side": 1,
+      "message": "For now we can inspect function calls happening at runtime with --trace-wasm. We can later set up tests to compare output with the tracing output we want.",
+      "parentUuid": "d59db1a9_9770401a",
       "revId": "3e1e94e3a481a49189a4f03f58eee1d6f7a47929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
