@@ -10448,14 +10448,34 @@ bool ConvertDouble(double d) {
 
 bool CopyAndConvertArrayToCppBufferInt32(Local<Array> src, int32_t* dst,
                                          uint32_t max_length) {
-  return CopyAndConvertArrayToCppBuffer<&v8::kTypeInfoInt32, int32_t>(
-      src, dst, max_length);
+  return CopyAndConvertArrayToCppBuffer<
+      CTypeInfo(CTypeInfo::Type::kInt32, CTypeInfo::SequenceType::kIsSequence)
+          .GetHash(),
+      int32_t>(src, dst, max_length);
+}
+
+bool CopyAndConvertArrayToCppBufferUint32(Local<Array> src, uint32_t* dst,
+                                          uint32_t max_length) {
+  return CopyAndConvertArrayToCppBuffer<
+      CTypeInfo(CTypeInfo::Type::kUint32, CTypeInfo::SequenceType::kIsSequence)
+          .GetHash(),
+      uint32_t>(src, dst, max_length);
+}
+
+bool CopyAndConvertArrayToCppBufferFloat32(Local<Array> src, float* dst,
+                                           uint32_t max_length) {
+  return CopyAndConvertArrayToCppBuffer<
+      CTypeInfo(CTypeInfo::Type::kFloat32, CTypeInfo::SequenceType::kIsSequence)
+          .GetHash(),
+      float>(src, dst, max_length);
 }
 
 bool CopyAndConvertArrayToCppBufferFloat64(Local<Array> src, double* dst,
                                            uint32_t max_length) {
-  return CopyAndConvertArrayToCppBuffer<&v8::kTypeInfoFloat64, double>(
-      src, dst, max_length);
+  return CopyAndConvertArrayToCppBuffer<
+      CTypeInfo(CTypeInfo::Type::kFloat64, CTypeInfo::SequenceType::kIsSequence)
+          .GetHash(),
+      double>(src, dst, max_length);
 }
 
 }  // namespace v8
