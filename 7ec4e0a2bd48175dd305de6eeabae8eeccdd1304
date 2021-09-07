@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "579476fc_ff26aab1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2021-09-07T20:55:36Z",
+      "side": 1,
+      "message": "Tiny CL to add a flag for stack switching",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
