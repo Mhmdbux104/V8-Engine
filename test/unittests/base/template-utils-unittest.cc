@@ -164,6 +164,46 @@ TEST(TemplateUtilsTest, FoldToTuple) {
   DCHECK_EQ(input, result);
 }
 
+TEST(TemplateUtilsTest, ConjunctionEmptyTrue) {
+  constexpr bool val = base::conjunction<>::value;
+  CHECK_EQ(val, true);
+}
+
+TEST(TemplateUtilsTest, ConjunctionOfTruesIsTrue) {
+  constexpr bool val =
+      base::conjunction<std::true_type, std::true_type, std::true_type,
+                        std::true_type, std::true_type, std::true_type>::value;
+  CHECK_EQ(val, true);
+}
+
+TEST(TemplateUtilsTest, ConjunctionOfTruesOneFalseIsFalse) {
+  constexpr bool val =
+      base::conjunction<std::true_type, std::true_type, std::true_type,
+                        std::false_type, std::true_type, std::true_type>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, DisjunctionEmptyFalse) {
+  constexpr bool val = base::disjunction<>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, DisjunctionOfFalsesIsFalse) {
+  constexpr bool val =
+      base::disjunction<std::false_type, std::false_type, std::false_type,
+                        std::false_type, std::false_type,
+                        std::false_type>::value;
+  CHECK_EQ(val, false);
+}
+
+TEST(TemplateUtilsTest, DisjunctionOfTruesOneTrueIsTrue) {
+  constexpr bool val =
+      base::disjunction<std::false_type, std::false_type, std::false_type,
+                        std::true_type, std::false_type,
+                        std::false_type>::value;
+  CHECK_EQ(val, true);
+}
+
 }  // namespace template_utils_unittest
 }  // namespace base
 }  // namespace v8

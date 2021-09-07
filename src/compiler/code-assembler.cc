@@ -31,10 +31,6 @@
 namespace v8 {
 namespace internal {
 
-constexpr MachineType MachineTypeOf<Smi>::value;
-constexpr MachineType MachineTypeOf<Object>::value;
-constexpr MachineType MachineTypeOf<MaybeObject>::value;
-
 namespace compiler {
 
 static_assert(std::is_convertible<TNode<Number>, TNode<Object>>::value,
@@ -44,6 +40,9 @@ static_assert(
     "test subtyping");
 static_assert(
     !std::is_convertible<TNode<UnionT<Smi, HeapObject>>, TNode<Number>>::value,
+    "test subtyping");
+static_assert(
+    std::is_convertible<TNode<Smi>, TNode<UnionT<Smi, HeapObject>>>::value,
     "test subtyping");
 
 CodeAssemblerState::CodeAssemblerState(

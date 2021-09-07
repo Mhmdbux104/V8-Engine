@@ -105,7 +105,31 @@ template <class B>
 struct conjunction<B> : B {};
 template <class B, class... Bn>
 struct conjunction<B, Bn...>
-    : std::conditional_t<bool(B::value), conjunction<Bn...>, B> {};
+    : std::conditional_t<static_cast<bool>(B::value), conjunction<Bn...>, B> {};
+
+// Corresponds to C++17's std::disjunction
+template <class...>
+struct disjunction : std::false_type {};
+template <class B>
+struct disjunction<B> : B {};
+template <class B, class... Bn>
+struct disjunction<B, Bn...>
+    : std::conditional_t<static_cast<bool>(B::value), B, disjunction<Bn...>> {};
+
+// Corresponds to C++17's std::negation
+template <class B>
+struct negation : std::integral_constant<bool, !static_cast<bool>(B::value)> {};
+
+// is_convertible_in_list<T, List...>::value is true if T is convertible to any
+// type in List.
+template <typename T, typename... List>
+using is_convertible_in_list =
+    disjunction<typename std::is_convertible<T, List>...>;
+
+// is_convertible_in_list<T, List...>::value is true if any type in List is
+// convertible to T.
+template <typename T, typename... List>
+using is_convertible_from_list = disjunction<std::is_convertible<List, T>...>;
 
 }  // namespace base
 }  // namespace v8

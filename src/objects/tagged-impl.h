@@ -11,6 +11,31 @@
 namespace v8 {
 namespace internal {
 
+// Most base class for all tagged types.
+template <typename StorageType>
+class RawTagged {
+ public:
+  static_assert(std::is_same<StorageType, Address>::value ||
+                    std::is_same<StorageType, Tagged_t>::value,
+                "StorageType must be either Address or Tagged_t");
+
+  // True for those RawTagged instantiations that represent uncompressed
+  // tagged values and false for RawTagged instantiations that represent
+  // compressed tagged values.
+  static const bool kIsFull = sizeof(StorageType) == kSystemPointerSize;
+
+  constexpr RawTagged() : ptr_{} {}
+  explicit constexpr RawTagged(StorageType ptr) : ptr_(ptr) {}
+
+  constexpr StorageType ptr() const { return ptr_; }
+
+ private:
+  friend class CompressedObjectSlot;
+  friend class FullObjectSlot;
+
+  StorageType ptr_;
+};
+
 // An TaggedImpl is a base class for Object (which is either a Smi or a strong
 // reference to a HeapObject) and MaybeObject (which is either a Smi, a strong
 // reference to a HeapObject, a weak reference to a HeapObject, or a cleared
@@ -20,21 +45,16 @@ namespace internal {
 // account whether the tagged value is expected to be weak reference to a
 // HeapObject or cleared weak reference.
 template <HeapObjectReferenceType kRefType, typename StorageType>
-class TaggedImpl {
+class TaggedImpl : public RawTagged<StorageType> {
  public:
-  static_assert(std::is_same<StorageType, Address>::value ||
-                    std::is_same<StorageType, Tagged_t>::value,
-                "StorageType must be either Address or Tagged_t");
-
-  // True for those TaggedImpl instantiations that represent uncompressed
-  // tagged values and false for TaggedImpl instantiations that represent
-  // compressed tagged values.
-  static const bool kIsFull = sizeof(StorageType) == kSystemPointerSize;
-
+  using RawTagged<StorageType>::kIsFull;
   static const bool kCanBeWeak = kRefType == HeapObjectReferenceType::WEAK;
 
-  constexpr TaggedImpl() : ptr_{} {}
-  explicit constexpr TaggedImpl(StorageType ptr) : ptr_(ptr) {}
+  constexpr TaggedImpl() = default;
+  explicit constexpr TaggedImpl(StorageType ptr)
+      : RawTagged<StorageType>(ptr) {}
+
+  using RawTagged<StorageType>::ptr;
 
   // Make clang on Linux catch what MSVC complains about on Windows:
   operator bool() const = delete;
@@ -44,29 +64,27 @@ class TaggedImpl {
     static_assert(
         std::is_same<U, Address>::value || std::is_same<U, Tagged_t>::value,
         "U must be either Address or Tagged_t");
-    return static_cast<Tagged_t>(ptr_) == static_cast<Tagged_t>(other.ptr());
+    return static_cast<Tagged_t>(ptr()) == static_cast<Tagged_t>(other.ptr());
   }
   template <typename U>
   constexpr bool operator!=(TaggedImpl<kRefType, U> other) const {
     static_assert(
         std::is_same<U, Address>::value || std::is_same<U, Tagged_t>::value,
         "U must be either Address or Tagged_t");
-    return static_cast<Tagged_t>(ptr_) != static_cast<Tagged_t>(other.ptr());
+    return static_cast<Tagged_t>(ptr()) != static_cast<Tagged_t>(other.ptr());
   }
 
   // For using in std::set and std::map.
   constexpr bool operator<(TaggedImpl other) const {
-    return static_cast<Tagged_t>(ptr_) < static_cast<Tagged_t>(other.ptr());
+    return static_cast<Tagged_t>(ptr()) < static_cast<Tagged_t>(other.ptr());
   }
-
-  constexpr StorageType ptr() const { return ptr_; }
 
   // Returns true if this tagged value is a strong pointer to a HeapObject or
   // Smi.
   constexpr inline bool IsObject() const { return !IsWeakOrCleared(); }
 
   // Returns true if this tagged value is a Smi.
-  constexpr bool IsSmi() const { return HAS_SMI_TAG(ptr_); }
+  constexpr bool IsSmi() const { return HAS_SMI_TAG(ptr()); }
   inline bool ToSmi(Smi* value) const;
   inline Smi ToSmi() const;
 
@@ -76,7 +94,7 @@ class TaggedImpl {
   // Returns true if this tagged value is a cleared weak reference.
   constexpr inline bool IsCleared() const {
     return kCanBeWeak &&
-           (static_cast<uint32_t>(ptr_) == kClearedWeakHeapObjectLower32);
+           (static_cast<uint32_t>(ptr()) == kClearedWeakHeapObjectLower32);
   }
 
   // Returns true if this tagged value is a strong or weak pointer to a
@@ -87,8 +105,8 @@ class TaggedImpl {
 
   // Returns true if this tagged value is a strong pointer to a HeapObject.
   constexpr inline bool IsStrong() const {
-    DCHECK(kCanBeWeak || (!IsSmi() == HAS_STRONG_HEAP_OBJECT_TAG(ptr_)));
-    return kCanBeWeak ? HAS_STRONG_HEAP_OBJECT_TAG(ptr_) : !IsSmi();
+    DCHECK(kCanBeWeak || (!IsSmi() == HAS_STRONG_HEAP_OBJECT_TAG(ptr())));
+    return kCanBeWeak ? HAS_STRONG_HEAP_OBJECT_TAG(ptr()) : !IsSmi();
   }
 
   // Returns true if this tagged value is a weak pointer to a HeapObject.
@@ -99,7 +117,7 @@ class TaggedImpl {
   // Returns true if this tagged value is a weak pointer to a HeapObject or
   // cleared weak reference.
   constexpr inline bool IsWeakOrCleared() const {
-    return kCanBeWeak && HAS_WEAK_HEAP_OBJECT_TAG(ptr_);
+    return kCanBeWeak && HAS_WEAK_HEAP_OBJECT_TAG(ptr());
   }
 
   //
@@ -154,8 +172,8 @@ class TaggedImpl {
   template <typename T>
   T cast() const {
     CHECK(kIsFull);
-    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
-    return T::cast(Object(ptr_));
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr()));
+    return T::cast(Object(ptr()));
   }
 
   // Prints this object without details.
@@ -173,12 +191,6 @@ class TaggedImpl {
   void Print() { ShortPrint(); }
   void Print(std::ostream& os) { ShortPrint(os); }
 #endif
-
- private:
-  friend class CompressedObjectSlot;
-  friend class FullObjectSlot;
-
-  StorageType ptr_;
 };
 
 }  // namespace internal

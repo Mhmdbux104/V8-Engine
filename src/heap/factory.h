@@ -888,7 +888,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     }
 
     inline CodeBuilder& set_interpreter_data(
-        Handle<HeapObject> interpreter_data);
+        Handle<BytecodeArrayOrInterpreterData> interpreter_data) {
+      interpreter_data_ = interpreter_data;
+      return *this;
+    }
 
     CodeBuilder& set_is_turbofanned() {
       DCHECK(!CodeKindIsUnoptimizedJSFunction(kind_));
@@ -944,7 +947,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     Handle<ByteArray> position_table_;
     Handle<DeoptimizationData> deoptimization_data_ =
         DeoptimizationData::Empty(isolate_);
-    Handle<HeapObject> interpreter_data_;
+    Handle<BytecodeArrayOrInterpreterData> interpreter_data_;
     BasicBlockProfilerData* profiler_data_ = nullptr;
     bool is_executable_ = true;
     bool read_only_data_container_ = false;

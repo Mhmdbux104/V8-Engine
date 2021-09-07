@@ -16,6 +16,7 @@
 #include "src/objects/objects.h"
 #include "src/objects/shared-function-info.h"
 #include "src/objects/struct.h"
+#include "src/objects/union.h"
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
@@ -27,6 +28,9 @@ class ByteArray;
 class BytecodeArray;
 class CodeDataContainer;
 class CodeDesc;
+
+using BytecodeArrayOrInterpreterData =
+    HeapObjectUnion<BytecodeArray, InterpreterData>;
 
 namespace interpreter {
 class Register;
@@ -284,7 +288,7 @@ class Code : public HeapObject {
   DECL_ACCESSORS(deoptimization_data, FixedArray)
   // [bytecode_or_interpreter_data]: BytecodeArray or InterpreterData for
   // baseline code.
-  DECL_ACCESSORS(bytecode_or_interpreter_data, HeapObject)
+  DECL_ACCESSORS(bytecode_or_interpreter_data, BytecodeArrayOrInterpreterData)
 
   // [source_position_table]: ByteArray for the source positions table for
   // non-baseline code.

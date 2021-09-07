@@ -211,7 +211,8 @@ ACCESSORS_CHECKED2(Code, deoptimization_data, FixedArray,
                    kind() != CodeKind::BASELINE,
                    kind() != CodeKind::BASELINE &&
                        !ObjectInYoungGeneration(value))
-ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data, HeapObject,
+ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data,
+                   BytecodeArrayOrInterpreterData,
                    kDeoptimizationDataOrInterpreterDataOffset,
                    kind() == CodeKind::BASELINE,
                    kind() == CodeKind::BASELINE &&

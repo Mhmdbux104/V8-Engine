@@ -20,7 +20,7 @@ namespace internal {
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
 bool TaggedImpl<kRefType, StorageType>::ToSmi(Smi* value) const {
-  if (HAS_SMI_TAG(ptr_)) {
+  if (HAS_SMI_TAG(ptr())) {
     *value = ToSmi();
     return true;
   }
@@ -29,12 +29,12 @@ bool TaggedImpl<kRefType, StorageType>::ToSmi(Smi* value) const {
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
 Smi TaggedImpl<kRefType, StorageType>::ToSmi() const {
-  DCHECK(HAS_SMI_TAG(ptr_));
+  DCHECK(HAS_SMI_TAG(ptr()));
   if (kIsFull) {
-    return Smi(ptr_);
+    return Smi(ptr());
   }
   // Implementation for compressed pointers.
-  return Smi(DecompressTaggedSigned(static_cast<Tagged_t>(ptr_)));
+  return Smi(DecompressTaggedSigned(static_cast<Tagged_t>(ptr())));
 }
 
 //
@@ -99,7 +99,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
     HeapObject* result) const {
   CHECK(kIsFull);
   if (IsStrong()) {
-    *result = HeapObject::cast(Object(ptr_));
+    *result = HeapObject::cast(Object(ptr()));
     return true;
   }
   return false;
@@ -112,7 +112,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
   // Implementation for compressed pointers.
   if (IsStrong()) {
     *result = HeapObject::cast(
-        Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
+        Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr()))));
     return true;
   }
   return false;
@@ -127,7 +127,7 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeStrong()
     const {
   CHECK(kIsFull);
   DCHECK(IsStrong());
-  return HeapObject::cast(Object(ptr_));
+  return HeapObject::cast(Object(ptr()));
 }
 
 template <HeapObjectReferenceType kRefType, typename StorageType>
@@ -137,7 +137,7 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeStrong(
   // Implementation for compressed pointers.
   DCHECK(IsStrong());
   return HeapObject::cast(
-      Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
+      Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr()))));
 }
 
 //
@@ -155,7 +155,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfWeak(
     }
     return false;
   } else {
-    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr()));
     return false;
   }
 }
@@ -172,7 +172,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfWeak(
     }
     return false;
   } else {
-    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr()));
     return false;
   }
 }
@@ -207,10 +207,10 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject() const {
   DCHECK(!IsSmi());
   if (kCanBeWeak) {
     DCHECK(!IsCleared());
-    return HeapObject::cast(Object(ptr_ & ~kWeakHeapObjectMask));
+    return HeapObject::cast(Object(ptr() & ~kWeakHeapObjectMask));
   } else {
-    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
-    return HeapObject::cast(Object(ptr_));
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr()));
+    return HeapObject::cast(Object(ptr()));
   }
 }
 
@@ -223,11 +223,11 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject(
   if (kCanBeWeak) {
     DCHECK(!IsCleared());
     return HeapObject::cast(Object(DecompressTaggedPointer(
-        isolate, static_cast<Tagged_t>(ptr_) & ~kWeakHeapObjectMask)));
+        isolate, static_cast<Tagged_t>(ptr()) & ~kWeakHeapObjectMask)));
   } else {
-    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
+    DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr()));
     return HeapObject::cast(
-        Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
+        Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr()))));
   }
 }
 
@@ -239,7 +239,7 @@ template <HeapObjectReferenceType kRefType, typename StorageType>
 Object TaggedImpl<kRefType, StorageType>::GetHeapObjectOrSmi() const {
   CHECK(kIsFull);
   if (IsSmi()) {
-    return Object(ptr_);
+    return Object(ptr());
   }
   return GetHeapObject();
 }
@@ -250,7 +250,7 @@ Object TaggedImpl<kRefType, StorageType>::GetHeapObjectOrSmi(
   if (kIsFull) return GetHeapObjectOrSmi();
   // Implementation for compressed pointers.
   if (IsSmi()) {
-    return Object(DecompressTaggedSigned(static_cast<Tagged_t>(ptr_)));
+    return Object(DecompressTaggedSigned(static_cast<Tagged_t>(ptr())));
   }
   return GetHeapObject(isolate);
 }

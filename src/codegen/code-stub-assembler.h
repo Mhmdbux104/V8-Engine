@@ -509,7 +509,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   intptr_t ConstexprWordNot(intptr_t a) { return ~a; }
   uintptr_t ConstexprWordNot(uintptr_t a) { return ~a; }
 
-  TNode<BoolT> TaggedEqual(TNode<AnyTaggedT> a, TNode<AnyTaggedT> b) {
+  TNode<BoolT> TaggedEqual(TNode<RawTagged<Address>> a,
+                           TNode<RawTagged<Address>> b) {
     if (COMPRESS_POINTERS_BOOL) {
       return Word32Equal(ReinterpretCast<Word32T>(a),
                          ReinterpretCast<Word32T>(b));
@@ -518,7 +519,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     }
   }
 
-  TNode<BoolT> TaggedNotEqual(TNode<AnyTaggedT> a, TNode<AnyTaggedT> b) {
+  TNode<BoolT> TaggedNotEqual(TNode<RawTagged<Address>> a,
+                              TNode<RawTagged<Address>> b) {
     return Word32BinaryNot(TaggedEqual(a, b));
   }
 
