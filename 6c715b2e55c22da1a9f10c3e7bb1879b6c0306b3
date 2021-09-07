@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c134555f_24e3bfe9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-09-07T18:42:13Z",
+      "side": 1,
+      "message": "Sorry I missed this, lgtm.",
+      "revId": "6c715b2e55c22da1a9f10c3e7bb1879b6c0306b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
