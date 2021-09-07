@@ -672,6 +672,29 @@ void CodeGenerator::BailoutIfDeoptimized() {
   __ Bind(&not_deoptimized);
 }
 
+bool CodeGenerator::ComputeGPAndFPParams(int num_parameters, int& num_gp_params,
+                                         int& num_fp_params) {
+  if (linkage() && linkage()->GetIncomingDescriptor()) {
+    MachineSignature* signature =
+        linkage()->GetIncomingDescriptor()->GetMachineSignature(zone());
+    CHECK(signature);
+    USE(num_parameters);
+    for (int i = 0; i < static_cast<int>(signature->parameter_count()); ++i) {
+      MachineType type =
+          linkage()->GetIncomingDescriptor()->GetParameterType(i);
+      if (IsFloatingPoint(type.representation())) {
+        ++num_fp_params;
+      } else {
+        ++num_gp_params;
+      }
+    }
+    // printf("GP: %d, FP: %d, total: %d\n", num_gp_params, num_fp_params,
+    //        num_parameters);
+    return true;
+  }
+  return false;
+}
+
 // Assembles an instruction after register allocation, producing machine code.
 CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     Instruction* instr) {
@@ -830,12 +853,23 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+      int num_gp_params = 0, num_fp_params = 0;
       if (instr->InputAt(0)->IsImmediate()) {
         ExternalReference ref = i.InputExternalReference(0);
-        __ CallCFunction(ref, num_parameters, 0);
+        if (ComputeGPAndFPParams(num_parameters, num_gp_params,
+                                 num_fp_params)) {
+          __ CallCFunction(ref, num_gp_params, num_fp_params);
+        } else {
+          __ CallCFunction(ref, num_parameters, 0);
+        }
       } else {
         Register func = i.InputRegister(0);
-        __ CallCFunction(func, num_parameters, 0);
+        if (ComputeGPAndFPParams(num_parameters, num_gp_params,
+                                 num_fp_params)) {
+          __ CallCFunction(func, num_gp_params, num_fp_params);
+        } else {
+          __ CallCFunction(func, num_parameters, 0);
+        }
       }
       __ Bind(&return_location);
 #if V8_ENABLE_WEBASSEMBLY
@@ -1462,7 +1496,8 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
     }
     case kArm64PokePair: {
       int slot = i.InputInt32(2) - 1;
-      if (instr->InputAt(0)->IsFPRegister()) {
+      if (instr->InputAt(0)->IsFPRegister() &&
+          instr->InputAt(1)->IsFPRegister()) {
         __ PokePair(i.InputFloat64Register(1), i.InputFloat64Register(0),
                     slot * kSystemPointerSize);
       } else {

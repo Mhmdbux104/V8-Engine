@@ -201,9 +201,11 @@ const add_all_32bit_int_result_6args = add_all_32bit_int_result_5args +
     let result_5args = fast_c_api.overloaded_add_all_32bit_int(should_fallback,
       add_all_32bit_int_arg1, add_all_32bit_int_arg2, add_all_32bit_int_arg3,
       add_all_32bit_int_arg4, add_all_32bit_int_arg5);
+    print('Before 6 args');
     let result_6args = fast_c_api.overloaded_add_all_32bit_int(should_fallback,
       add_all_32bit_int_arg1, add_all_32bit_int_arg2, add_all_32bit_int_arg3,
       add_all_32bit_int_arg4, add_all_32bit_int_arg5, add_all_32bit_int_arg6);
+    print('After 6 args');
     let result_over = fast_c_api.overloaded_add_all_32bit_int(should_fallback,
       add_all_32bit_int_arg1, add_all_32bit_int_arg2, add_all_32bit_int_arg3,
       add_all_32bit_int_arg4, add_all_32bit_int_arg5, add_all_32bit_int_arg6,

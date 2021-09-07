@@ -17,7 +17,7 @@
 // and resetting these counters.
 
 // Make sure to sync the following with src/compiler/globals.h.
-#if defined(V8_TARGET_ARCH_X64)
+#if defined(V8_TARGET_ARCH_X64) || defined(V8_TARGET_ARCH_ARM64)
 #define V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 #endif
 
@@ -39,6 +39,20 @@ namespace {
 
 class FastCApiObject {
  public:
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  static MixedType AddAllFastCallbackWrapper(
+      MixedType receiver, MixedType should_fallback, MixedType arg_i32,
+      MixedType arg_u32, MixedType arg_i64, MixedType arg_u64,
+      MixedType arg_f32, MixedType arg_f64, MixedType options) {
+    MixedType ret;
+    ret.double_value = AddAllFastCallback(
+        receiver.object_value, should_fallback.bool_value, arg_i32.int32_value,
+        arg_u32.uint32_value, arg_i64.int64_value, arg_u64.uint64_value,
+        arg_f32.float_value, arg_f64.double_value, *(options.options_value));
+    return ret;
+  }
+
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   static double AddAllFastCallback(Local<Object> receiver, bool should_fallback,
                                    int32_t arg_i32, uint32_t arg_u32,
                                    int64_t arg_i64, uint64_t arg_u64,
@@ -51,6 +65,8 @@ class FastCApiObject {
     if (should_fallback) {
       options.fallback = 1;
       return 0;
+    } else {
+      options.fallback = 0;
     }
 
     return static_cast<double>(arg_i32) + static_cast<double>(arg_u32) +
@@ -100,6 +116,24 @@ class FastCApiObject {
   typedef int32_t Type;
 #define type_info kTypeInfoInt32
 #endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  static MixedType AddAllSequenceFastCallbackWrapper(MixedType receiver,
+                                                     MixedType should_fallback,
+                                                     MixedType seq_arg,
+                                                     MixedType options) {
+    MixedType ret;
+#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+    ret.double_value = AddAllSequenceFastCallback(
+        receiver.object_value, should_fallback.bool_value,
+        seq_arg.sequence_value, *(options.options_value));
+#else
+    ret.int32_value = AddAllSequenceFastCallback(
+        receiver.object_value, should_fallback.bool_value,
+        seq_arg.sequence_value, *(options.options_value));
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+    return ret;
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   static Type AddAllSequenceFastCallback(Local<Object> receiver,
                                          bool should_fallback,
                                          Local<Array> seq_arg,
@@ -193,6 +227,48 @@ class FastCApiObject {
     }
     args.GetReturnValue().Set(Number::New(isolate, sum));
   }
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  template <typename T>
+  static const FastApiTypedArray<T>* MixedTypeToTypedArray(MixedType arg);
+
+  template <>
+  const FastApiTypedArray<int32_t>* MixedTypeToTypedArray<int32_t>(
+      MixedType arg) {
+    return arg.int32_ta_value;
+  }
+  template <>
+  const FastApiTypedArray<uint32_t>* MixedTypeToTypedArray<uint32_t>(
+      MixedType arg) {
+    return arg.uint32_ta_value;
+  }
+  template <>
+  const FastApiTypedArray<int64_t>* MixedTypeToTypedArray<int64_t>(
+      MixedType arg) {
+    return arg.int64_ta_value;
+  }
+  template <>
+  const FastApiTypedArray<uint64_t>* MixedTypeToTypedArray<uint64_t>(
+      MixedType arg) {
+    return arg.uint64_ta_value;
+  }
+
+  template <typename T>
+  static MixedType AddAllTypedArrayFastCallbackWrapper(
+      MixedType receiver, MixedType should_fallback, MixedType typed_array_arg,
+      MixedType options) {
+    MixedType ret;
+#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+    ret.double_value = AddAllTypedArrayFastCallback(
+        receiver.object_value, should_fallback.bool_value,
+        *MixedTypeToTypedArray<T>(typed_array_arg), *(options.options_value));
+#else
+    ret.int32_value = AddAllTypedArrayFastCallback(
+        receiver.object_value, should_fallback.bool_value,
+        *MixedTypeToTypedArray<T>(typed_array_arg), *(options.options_value));
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+    return ret;
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   template <typename T>
   static Type AddAllTypedArrayFastCallback(
       Local<Object> receiver, bool should_fallback,
@@ -277,6 +353,20 @@ class FastCApiObject {
     UNREACHABLE();
   }
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  static MixedType Add32BitIntFastCallbackWrapper(MixedType receiver,
+                                                  MixedType should_fallback,
+                                                  MixedType arg_i32,
+                                                  MixedType arg_u32,
+                                                  MixedType options) {
+    MixedType ret;
+    ret.int32_value = Add32BitIntFastCallback(
+        receiver.object_value, should_fallback.bool_value, arg_i32.int32_value,
+        arg_u32.uint32_value, *(options.options_value));
+    return ret;
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
   static int Add32BitIntFastCallback(v8::Local<v8::Object> receiver,
                                      bool should_fallback, int32_t arg_i32,
                                      uint32_t arg_u32,
@@ -312,6 +402,30 @@ class FastCApiObject {
     args.GetReturnValue().Set(Number::New(isolate, sum));
   }
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  static MixedType AddAll32BitIntFastCallback_6ArgsWrapper(
+      MixedType receiver, MixedType should_fallback, MixedType arg1_i32,
+      MixedType arg2_i32, MixedType arg3_i32, MixedType arg4_u32,
+      MixedType arg5_u32, MixedType arg6_u32, MixedType options) {
+    MixedType ret;
+    ret.int32_value = AddAll32BitIntFastCallback_6Args(
+        receiver.object_value, should_fallback.bool_value, arg1_i32.int32_value,
+        arg2_i32.int32_value, arg3_i32.int32_value, arg4_u32.uint32_value,
+        arg5_u32.uint32_value, arg6_u32.uint32_value, *(options.options_value));
+    return ret;
+  }
+  static MixedType AddAll32BitIntFastCallback_5ArgsWrapper(
+      MixedType receiver, MixedType should_fallback, MixedType arg1_i32,
+      MixedType arg2_i32, MixedType arg3_i32, MixedType arg4_u32,
+      MixedType arg5_u32, MixedType options) {
+    MixedType arg6;
+    arg6.uint32_value = 0;
+    return AddAll32BitIntFastCallback_6ArgsWrapper(
+        receiver, should_fallback, arg1_i32, arg2_i32, arg3_i32, arg4_u32,
+        arg5_u32, arg6, options);
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
   static int AddAll32BitIntFastCallback_6Args(
       Local<Object> receiver, bool should_fallback, int32_t arg1_i32,
       int32_t arg2_i32, int32_t arg3_i32, uint32_t arg4_u32, uint32_t arg5_u32,
@@ -319,6 +433,8 @@ class FastCApiObject {
     FastCApiObject* self = UnwrapObject(receiver);
     CHECK_SELF_OR_FALLBACK(0);
     self->fast_call_count_++;
+
+    printf("Arg6: %u\n", arg6_u32);
 
     if (should_fallback) {
       options.fallback = 1;
@@ -329,6 +445,7 @@ class FastCApiObject {
                      arg4_u32 + arg5_u32 + arg6_u32;
     if (result > INT_MAX) return INT_MAX;
     if (result < INT_MIN) return INT_MIN;
+    printf("Returning %ld\n", result);
     return static_cast<int>(result);
   }
   static int AddAll32BitIntFastCallback_5Args(
@@ -522,6 +639,9 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
   {
     CFunction add_all_c_func =
         CFunction::Make(FastCApiObject::AddAllFastCallback);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(&add_all_c_func, FastCApiObject::AddAllFastCallbackWrapper);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all",
         FunctionTemplate::New(isolate, FastCApiObject::AddAllSlowCallback,
@@ -531,6 +651,10 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_all_seq_c_func =
         CFunction::Make(FastCApiObject::AddAllSequenceFastCallback);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(&add_all_seq_c_func,
+                    FastCApiObject::AddAllSequenceFastCallbackWrapper);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_sequence",
         FunctionTemplate::New(
@@ -540,6 +664,12 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_all_int32_typed_array_c_func =
         CFunction::Make(FastCApiObject::AddAllTypedArrayFastCallback<int32_t>);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(
+        &add_all_int32_typed_array_c_func,
+        FastCApiObject::AddAllTypedArrayFastCallbackWrapper<int32_t>);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_int32_typed_array",
         FunctionTemplate::New(
@@ -549,6 +679,11 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_all_int64_typed_array_c_func =
         CFunction::Make(FastCApiObject::AddAllTypedArrayFastCallback<int64_t>);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(
+        &add_all_int64_typed_array_c_func,
+        FastCApiObject::AddAllTypedArrayFastCallbackWrapper<int64_t>);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_int64_typed_array",
         FunctionTemplate::New(
@@ -558,6 +693,11 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_all_uint64_typed_array_c_func =
         CFunction::Make(FastCApiObject::AddAllTypedArrayFastCallback<uint64_t>);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(
+        &add_all_uint64_typed_array_c_func,
+        FastCApiObject::AddAllTypedArrayFastCallbackWrapper<uint64_t>);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_uint64_typed_array",
         FunctionTemplate::New(
@@ -568,6 +708,11 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_all_uint32_typed_array_c_func =
         CFunction::Make(FastCApiObject::AddAllTypedArrayFastCallback<uint32_t>);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(
+        &add_all_uint32_typed_array_c_func,
+        FastCApiObject::AddAllTypedArrayFastCallbackWrapper<uint32_t>);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_uint32_typed_array",
         FunctionTemplate::New(
@@ -604,6 +749,16 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
         CFunction::Make(FastCApiObject::AddAll32BitIntFastCallback_6Args);
     CFunction add_all_32bit_int_5args_c_func =
         CFunction::Make(FastCApiObject::AddAll32BitIntFastCallback_5Args);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(&add_all_32bit_int_6args_c_func,
+                    FastCApiObject::AddAll32BitIntFastCallback_6ArgsWrapper);
+    CFunction::Wrap(&add_all_32bit_int_5args_c_func,
+                    FastCApiObject::AddAll32BitIntFastCallback_5ArgsWrapper);
+    printf("Function for 6 args: %p\n",
+           FastCApiObject::AddAll32BitIntFastCallback_6ArgsWrapper);
+    printf("Function for 5 args: %p\n",
+           FastCApiObject::AddAll32BitIntFastCallback_5ArgsWrapper);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     const CFunction c_function_overloads[] = {add_all_32bit_int_6args_c_func,
                                               add_all_32bit_int_5args_c_func};
     api_obj_ctor->PrototypeTemplate()->Set(
@@ -615,6 +770,10 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
 
     CFunction add_32bit_int_c_func =
         CFunction::Make(FastCApiObject::Add32BitIntFastCallback);
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    CFunction::Wrap(&add_32bit_int_c_func,
+                    FastCApiObject::Add32BitIntFastCallbackWrapper);
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_32bit_int",
         FunctionTemplate::New(

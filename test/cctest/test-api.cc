@@ -27830,6 +27830,81 @@ UNINITIALIZED_TEST(NestedIsolates) {
 #ifndef V8_LITE_MODE
 namespace {
 
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+template <typename Value>
+Value PrimitiveFromMixedType(v8::MixedType argument);
+
+template <>
+bool PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.bool_value;
+}
+template <>
+int32_t PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.int32_value;
+}
+template <>
+uint32_t PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.uint32_value;
+}
+template <>
+int64_t PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.int64_value;
+}
+template <>
+uint64_t PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.uint64_value;
+}
+template <>
+float PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.float_value;
+}
+template <>
+double PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.double_value;
+}
+template <>
+v8::Local<v8::Value> PrimitiveFromMixedType(v8::MixedType argument) {
+  return argument.object_value;
+}
+
+template <typename T>
+v8::MixedType PrimitiveToMixedType(T value) {
+  return v8::MixedType();
+}
+
+template <>
+v8::MixedType PrimitiveToMixedType(bool value) {
+  v8::MixedType ret;
+  ret.bool_value = value;
+  return ret;
+}
+template <>
+v8::MixedType PrimitiveToMixedType(int32_t value) {
+  v8::MixedType ret;
+  ret.int32_value = value;
+  return ret;
+}
+template <>
+v8::MixedType PrimitiveToMixedType(uint32_t value) {
+  v8::MixedType ret;
+  ret.uint32_value = value;
+  return ret;
+}
+template <>
+v8::MixedType PrimitiveToMixedType(float value) {
+  v8::MixedType ret;
+  ret.float_value = value;
+  return ret;
+}
+template <>
+v8::MixedType PrimitiveToMixedType(double value) {
+  v8::MixedType ret;
+  ret.double_value = value;
+  return ret;
+}
+
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
 template <typename Value, typename Impl, typename Ret>
 struct BasicApiChecker {
   static Ret FastCallback(v8::Local<v8::Object> receiver, Value argument,
@@ -27845,6 +27920,7 @@ struct BasicApiChecker {
     v8::FastApiCallbackOptions options = {false, {0}};
     return Impl::FastCallback(receiver, argument, options);
   }
+
   static void SlowCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
     Impl::SlowCallback(info);
   }
@@ -27860,6 +27936,44 @@ struct BasicApiChecker {
  private:
   ApiCheckerResultFlags result_ = ApiCheckerResult::kNotCalled;
 };
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+template <typename Value, typename Impl, typename Ret,
+          typename = std::enable_if_t<!std::is_void<Ret>::value>>
+static v8::MixedType FastCallbackWrapper(v8::MixedType receiver,
+                                         v8::MixedType argument,
+                                         v8::MixedType options) {
+  v8::MixedType ret = PrimitiveToMixedType<Ret>(Impl::FastCallback(
+      receiver.object_value, PrimitiveFromMixedType<Value>(argument),
+      *(options.options_value)));
+  return ret;
+}
+template <typename Value, typename Impl, typename Ret,
+          typename = std::enable_if_t<!std::is_void<Ret>::value>>
+static v8::MixedType FastCallbackNoFallbackWrapper(v8::MixedType receiver,
+                                                   v8::MixedType argument) {
+  v8::FastApiCallbackOptions options = {false, {0}};
+  v8::MixedType ret = PrimitiveToMixedType<Ret>(Impl::FastCallback(
+      receiver.object_value, PrimitiveFromMixedType<Value>(argument), options));
+  return ret;
+}
+template <typename Value, typename Impl, typename Ret,
+          typename = std::enable_if_t<std::is_void<Ret>::value>>
+static void FastCallbackWrapper(v8::MixedType receiver, v8::MixedType argument,
+                                v8::MixedType options) {
+  return Impl::FastCallback(receiver.object_value,
+                            PrimitiveFromMixedType<Value>(argument),
+                            *(options.options_value));
+}
+template <typename Value, typename Impl, typename Ret,
+          typename = std::enable_if_t<std::is_void<Ret>::value>>
+static void FastCallbackNoFallbackWrapper(v8::MixedType receiver,
+                                          v8::MixedType argument) {
+  v8::FastApiCallbackOptions options = {false, {0}};
+  return Impl::FastCallback(receiver.object_value,
+                            PrimitiveFromMixedType<Value>(argument), options);
+}
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
 
 enum class Behavior {
   kNoException,
@@ -28007,10 +28121,19 @@ bool SetupTest(v8::Local<v8::Value> initial_value, LocalContext* env,
   if (supports_fallback) {
     c_func =
         v8::CFunction::Make(BasicApiChecker<Value, Impl, Ret>::FastCallback);
+
   } else {
     c_func = v8::CFunction::Make(
         BasicApiChecker<Value, Impl, Ret>::FastCallbackNoFallback);
   }
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+  if (supports_fallback) {
+    v8::CFunction::Wrap(&c_func, FastCallbackWrapper<Value, Impl, Ret>);
+  } else {
+    v8::CFunction::Wrap(&c_func,
+                        FastCallbackNoFallbackWrapper<Value, Impl, Ret>);
+  }
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
   CHECK_EQ(c_func.ArgumentInfo(0).GetType(), v8::CTypeInfo::Type::kV8Value);
 
   Local<v8::FunctionTemplate> checker_templ = v8::FunctionTemplate::New(
