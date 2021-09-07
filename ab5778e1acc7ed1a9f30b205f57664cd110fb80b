@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d38a3695_b0400302",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1358878
+      },
+      "writtenOn": "2021-09-07T20:58:41Z",
+      "side": 1,
+      "message": "Mainly remove the need to spill tmp if it hold some other value.\nSome older processors also had severe constraints on register file reads per cycle, so reusing the same register helped, but those processors don\u0027t support AVX anyway.",
+      "parentUuid": "d1c3a938_4f9dd836",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17da4992_dd41179d",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
