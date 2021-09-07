@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4e5a64_47f81157",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T18:26:11Z",
+      "side": 1,
+      "message": "We can use V128ConstMatcher from https://source.chromium.org/chromium/chromium/src/+/4b1d972c2cbe2ee5fa22937b0ebb093a1390acb8:v8/src/compiler/node-matchers.h;l\u003d173-174\nand use a std::all_of on the underlying std::array?\n\nauto m \u003d V128ConstMatcher(node);\nif (m.HasResolvedValue() {\n  auto imms \u003d m.ResolvedValue().immediate();\n  return (std::all_of(imms.begin(), imms.end(), std::logical_not())\n}\nreturn node-\u003eopcode() \u003d\u003d IrOpcode::kS128Zero",
+      "range": {
+        "startLine": 3913,
+        "startChar": 5,
+        "endLine": 3913,
+        "endChar": 15
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5abb1733_f98820f4",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T18:26:11Z",
+      "side": 1,
+      "message": "why do we need to check `diff` here?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
