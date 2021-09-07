@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "477e9827_4fa98740",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10454,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-09-07T22:19:19Z",
+      "side": 1,
+      "message": "Should it be SequenceType::kIsSequence or SequenceType::kScalar?\nHere TryCopyAndConvertArrayToCppBuffer is templatized on CTypeInfoBuilder\u003cint32_t\u003e::Build() which uses SequenceType::kScalar; there is still no way to use the builder to create a CTypeInfo for a sequence.",
+      "range": {
+        "startLine": 10454,
+        "startChar": 41,
+        "endLine": 10454,
+        "endChar": 77
+      },
+      "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
