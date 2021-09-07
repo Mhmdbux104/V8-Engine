@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1c3a938_4f9dd836",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T20:55:25Z",
+      "side": 1,
+      "message": "What do we gain by using dst?",
+      "parentUuid": "d353709e_0f05bc2d",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17da4992_dd41179d",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-01T18:27:30Z",
       "side": 1,
       "message": "This can be better, with just a single mov:\n\nif dst \u003d\u003d src1:\n  movaps(tmp, src2);\n  mulps(tmp, src3);\n  addps(dst, tmp);\nelif dst \u003d\u003d src2:\n  mulps(src2, src3);  // Doesn\u0027t modify src1 because src2 \u003d\u003d dst !\u003d src1\n  addps(src2, src1);\nelif dst \u003d\u003d src3:\n  mulps(src3, src2);  // Doesn\u0027t modify src1 because src2 \u003d\u003d dst !\u003d src1\n  addps(src3, src1);\nelse:\n  movaps(dst, src2);\n  mulps(dst, src3);\n  addps(dst, src1);",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 886,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea10783_f2fbf390",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 886,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T20:55:25Z",
+      "side": 1,
+      "message": "Done, I have to split up qfma and qfms.\nI think it could be possible that dst \u003d\u003d src1 \u003d\u003d src2 if they were the same v128 constants, so I\u0027ll add a DCHECK guarding against that case for now.",
+      "parentUuid": "17da4992_dd41179d",
       "range": {
         "startLine": 881,
         "startChar": 0,
