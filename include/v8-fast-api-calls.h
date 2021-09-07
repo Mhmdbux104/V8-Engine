@@ -277,6 +277,17 @@ class CTypeInfo {
       Flags flags = Flags::kNone)
       : type_(type), sequence_type_(sequence_type), flags_(flags) {}
 
+  typedef uint32_t Hash;
+  explicit constexpr CTypeInfo(Hash hash)
+      : CTypeInfo(static_cast<Type>(hash >> 16),
+                  static_cast<SequenceType>((hash >> 8) & 255),
+                  static_cast<Flags>(hash & 255)) {}
+  constexpr Hash GetHash() const {
+    return static_cast<uint8_t>(type_) << 16 |
+           static_cast<uint8_t>(sequence_type_) << 8 |
+           static_cast<uint8_t>(flags_);
+  }
+
   constexpr Type GetType() const { return type_; }
   constexpr SequenceType GetSequenceType() const { return sequence_type_; }
   constexpr Flags GetFlags() const { return flags_; }
@@ -816,8 +827,12 @@ static constexpr CTypeInfo kTypeInfoFloat64 =
  * returns true on success. `type_info` will be used for conversions.
  */
 template <const CTypeInfo* type_info, typename T>
-bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer(
-    Local<Array> src, T* dst, uint32_t max_length);
+V8_DEPRECATE_SOON(
+    "Use TryCopyAndConvertArrayToCppBuffer<CTypeInfo::Hash type_info, typename "
+    "T>()")
+bool V8_EXPORT V8_WARN_UNUSED_RESULT
+    TryCopyAndConvertArrayToCppBuffer(Local<Array> src, T* dst,
+                                      uint32_t max_length);
 
 template <>
 inline bool V8_WARN_UNUSED_RESULT
@@ -832,6 +847,30 @@ TryCopyAndConvertArrayToCppBuffer<&kTypeInfoFloat64, double>(
     Local<Array> src, double* dst, uint32_t max_length) {
   return CopyAndConvertArrayToCppBufferFloat64(src, dst, max_length);
 }
+
+template <CTypeInfo::Hash type_info_hash, typename T>
+bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer(
+    Local<Array> src, T* dst, uint32_t max_length);
+
+template <>
+bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer<
+    internal::CTypeInfoBuilder<int32_t>::Build().GetHash(), int32_t>(
+    Local<Array> src, int32_t* dst, uint32_t max_length);
+
+template <>
+bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer<
+    internal::CTypeInfoBuilder<uint32_t>::Build().GetHash(), uint32_t>(
+    Local<Array> src, uint32_t* dst, uint32_t max_length);
+
+template <>
+bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer<
+    internal::CTypeInfoBuilder<float>::Build().GetHash(), float>(
+    Local<Array> src, float* dst, uint32_t max_length);
+
+template <>
+bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer<
+    internal::CTypeInfoBuilder<double>::Build().GetHash(), double>(
+    Local<Array> src, double* dst, uint32_t max_length);
 
 }  // namespace v8
 
