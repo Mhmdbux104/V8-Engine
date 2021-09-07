@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f51c6dab_41e39bd1",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 879,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T21:32:38Z",
+      "side": 1,
+      "message": "`tmp` should always be a scratch register that is not spilled (i.e. it is not something that register allocator will spill), so I think that\u0027s fine.",
+      "parentUuid": "d38a3695_b0400302",
+      "range": {
+        "startLine": 878,
+        "startChar": 0,
+        "endLine": 879,
+        "endChar": 47
+      },
+      "revId": "ab5778e1acc7ed1a9f30b205f57664cd110fb80b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17da4992_dd41179d",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 3
