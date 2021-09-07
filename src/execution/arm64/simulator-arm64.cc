@@ -14,13 +14,13 @@
 #include <cstdarg>
 #include <type_traits>
 
-#include "src/base/lazy-instance.h"
 #include "src/base/overflowing-math.h"
 #include "src/base/platform/platform.h"
 #include "src/base/platform/wrappers.h"
 #include "src/codegen/arm64/decoder-arm64-inl.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
+#include "src/compiler/linkage.h"
 #include "src/diagnostics/disasm.h"
 #include "src/heap/combined-heap.h"
 #include "src/objects/objects-inl.h"
@@ -499,6 +499,119 @@ void UnsafeDirectGetterCall(int64_t function, int64_t arg0, int64_t arg1) {
   target(arg0, arg1);
 }
 
+using MixedRuntimeCall_0 = MixedType (*)();
+
+#define BRACKETS(ident, N) ident[N]
+
+#define CONCAT(ident, N) ident##N
+
+#define REP_1(a, FMT) FMT(a, 0)
+#define REP_2(a, FMT) FMT(a, 0), FMT(a, 1)
+#define REP_3(a, FMT) FMT(a, 0), FMT(a, 1), FMT(a, 2)
+#define REP_4(a, FMT) FMT(a, 0), FMT(a, 1), FMT(a, 2), FMT(a, 3)
+#define REP_5(a, FMT) FMT(a, 0), FMT(a, 1), FMT(a, 2), FMT(a, 3), FMT(a, 4)
+#define REP_6(a, FMT) \
+  FMT(a, 0), FMT(a, 1), FMT(a, 2), FMT(a, 3), FMT(a, 4), FMT(a, 5)
+#define REP_7(a, FMT) \
+  FMT(a, 0), FMT(a, 1), FMT(a, 2), FMT(a, 3), FMT(a, 4), FMT(a, 5), FMT(a, 6)
+#define REP_8(a, FMT) REP_7(a, FMT), FMT(a, 7)
+#define REP_9(a, FMT) REP_8(a, FMT), FMT(a, 8)
+#define REP_10(a, FMT) REP_9(a, FMT), FMT(a, 9)
+#define REP_11(a, FMT) REP_10(a, FMT), FMT(a, 10)
+#define REP_12(a, FMT) REP_11(a, FMT), FMT(a, 11)
+#define REP_13(a, FMT) REP_12(a, FMT), FMT(a, 12)
+#define REP_14(a, FMT) REP_13(a, FMT), FMT(a, 13)
+#define REP_15(a, FMT) REP_14(a, FMT), FMT(a, 14)
+#define REP_16(a, FMT) REP_15(a, FMT), FMT(a, 15)
+#define REP_17(a, FMT) REP_16(a, FMT), FMT(a, 16)
+#define REP_18(a, FMT) REP_17(a, FMT), FMT(a, 17)
+#define REP_19(a, FMT) REP_18(a, FMT), FMT(a, 18)
+#define REP_20(a, FMT) REP_19(a, FMT), FMT(a, 19)
+
+#define MIXED_RUNTIME_CALL(N) \
+  using MixedRuntimeCall_##N = MixedType (*)(REP_##N(MixedType arg, CONCAT));
+
+#define GEN_MAX_PARAM_COUNT(V) \
+  V(1)                         \
+  V(2)                         \
+  V(3)                         \
+  V(4)                         \
+  V(5)                         \
+  V(6)                         \
+  V(7)                         \
+  V(8)                         \
+  V(9)                         \
+  V(10)                        \
+  V(11)                        \
+  V(12)                        \
+  V(13)                        \
+  V(14)                        \
+  V(15)                        \
+  V(16)                        \
+  V(17)                        \
+  V(18)                        \
+  V(19)                        \
+  V(20)                        \
+  static_assert(               \
+      20 == kMaxCParameters,   \
+      "If you've changed kMaxCParameters, please change the macros here.");
+
+GEN_MAX_PARAM_COUNT(MIXED_RUNTIME_CALL)
+
+#define CALL_ARGS(N) REP_##N(args, BRACKETS)
+
+#define CALL_TARGET_VARARG(N)                             \
+  else if (signature.parameter_count == N) { /* NOLINT */ \
+    MixedRuntimeCall_##N target =                         \
+        reinterpret_cast<MixedRuntimeCall_##N>(external); \
+    result = target(CALL_ARGS(N));                        \
+  }
+
+bool Simulator::CallMixedTypesBuiltin(int64_t external,
+                                      EncodedCSignature signature) {
+  TraceSim("Type: mixed types BUILTIN_CALL\n");
+
+  int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
+  double* double_stack_pointer = reinterpret_cast<double*>(sp());
+  int num_gp_params = 0, num_fp_params = 0, num_stack_params = 0;
+
+  CHECK_LE(signature.parameter_count, kMaxCParameters);
+  std::unique_ptr<MixedType[]> args(new MixedType[signature.parameter_count]);
+  for (int i = 0; i < signature.parameter_count; ++i) {
+    if (signature.IsFloat(i)) {
+      if (num_fp_params < 8) {
+        args[i].double_value = dreg(num_fp_params++);
+      } else {
+        args[i].double_value = double_stack_pointer[num_stack_params++];
+      }
+    } else {
+      if (num_gp_params < 8) {
+        args[i].int64_value = xreg(num_gp_params++);
+      } else {
+        args[i].int64_value = stack_pointer[num_stack_params++];
+      }
+    }
+  }
+  MixedType result;
+  if (signature.parameter_count == 0) {
+    MixedRuntimeCall_0 target = reinterpret_cast<MixedRuntimeCall_0>(external);
+    result = target();
+  }
+  GEN_MAX_PARAM_COUNT(CALL_TARGET_VARARG)  // NOLINT
+
+#ifdef DEBUG
+  CorruptAllCallerSavedCPURegisters();
+#endif
+
+  if (signature.IsReturnFloat()) {
+    set_dreg(0, result.double_value);
+  } else {
+    set_xreg(0, result.int64_value);
+  }
+
+  return true;
+}
+
 void Simulator::DoRuntimeCall(Instruction* instr) {
   Redirection* redirection = Redirection::FromInstruction(instr);
 
@@ -519,6 +632,19 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
     FATAL("ALIGNMENT EXCEPTION");
   }
 
+  Address func_addr =
+      reinterpret_cast<Address>(redirection->external_function());
+  EncodedCSignature signature = GetSignatureForTarget(func_addr);
+  if (signature.IsValid()) {
+    CHECK(redirection->type() == ExternalReference::BUILTIN_CALL);
+    if (CallMixedTypesBuiltin(external, signature)) {
+      set_lr(return_address);
+      set_pc(return_address);
+      return;
+    }
+    // If CallMixedTypesBuiltin didn't handle the call, just continue.
+  }
+
   int64_t* stack_pointer = reinterpret_cast<int64_t*>(sp());
 
   const int64_t arg0 = xreg(0);
@@ -531,7 +657,7 @@ void Simulator::DoRuntimeCall(Instruction* instr) {
   const int64_t arg7 = xreg(7);
   const int64_t arg8 = stack_pointer[0];
   const int64_t arg9 = stack_pointer[1];
-  STATIC_ASSERT(kMaxCParameters == 10);
+  STATIC_ASSERT(kMaxCParameters == 20);
 
   switch (redirection->type()) {
     default:
@@ -6170,6 +6296,64 @@ void Simulator::GlobalMonitor::RemoveProcessor(Processor* processor) {
   }
   processor->prev_ = nullptr;
   processor->next_ = nullptr;
+}
+
+Simulator::EncodedCSignature Simulator::EncodedCSignature::kInvalid = {
+    0, Simulator::EncodedCSignature::kInvalidParamCount};
+
+bool Simulator::EncodedCSignature::IsFloat(int index) const {
+  return (bitfield & (static_cast<uint32_t>(1) << index)) != 0;
+}
+
+void Simulator::EncodedCSignature::SetFloat(int index) {
+  bitfield |= (static_cast<uint32_t>(1) << index);
+}
+
+Simulator::EncodedCSignature Simulator::EncodeSignature(
+    compiler::CallDescriptor* desc) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(desc->ParameterCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (IsFloatingPoint(desc->GetParameterType(i).representation())) {
+      ret.SetFloat(i);
+    }
+  }
+  DCHECK_EQ(1, desc->ReturnCount());
+  if (IsFloatingPoint(desc->GetReturnType(0).representation())) {
+    ret.SetFloat(Simulator::EncodedCSignature::kReturnIndex);
+  }
+  return ret;
+}
+
+Simulator::EncodedCSignature Simulator::EncodeSignature(
+    const CFunctionInfo* signature) {
+  Simulator::EncodedCSignature ret;
+  ret.parameter_count = static_cast<int>(signature->ArgumentCount());
+  for (int i = 0; i < ret.parameter_count; ++i) {
+    if (CTypeInfo::IsFloatingPointType(signature->ArgumentInfo(i).GetType())) {
+      ret.SetFloat(i);
+    }
+  }
+  if (signature->HasOptions()) {
+    ret.parameter_count++;
+  }
+  if (CTypeInfo::IsFloatingPointType(signature->ReturnInfo().GetType())) {
+    ret.SetFloat(Simulator::EncodedCSignature::kReturnIndex);
+  }
+  return ret;
+}
+
+void Simulator::AddSignatureForTarget(Address target,
+                                      EncodedCSignature signature) {
+  target_to_signature_table_[target] = signature;
+}
+
+Simulator::EncodedCSignature Simulator::GetSignatureForTarget(Address target) {
+  auto entry = target_to_signature_table_.find(target);
+  if (entry != target_to_signature_table_.end()) {
+    return entry->second;
+  }
+  return EncodedCSignature::kInvalid;
 }
 
 #undef SScanF
