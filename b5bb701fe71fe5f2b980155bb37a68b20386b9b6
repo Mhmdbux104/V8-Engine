@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "497f8b2a_b2ac37df",
+        "filename": "src/codegen/riscv64/assembler-riscv64.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-07T06:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6780433_d793ed96",
+      "revId": "b5bb701fe71fe5f2b980155bb37a68b20386b9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "046d7223_1ce0ea27",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-07T02:13:37Z",
       "side": 1,
       "message": "Indent seems strange here.",
+      "revId": "b5bb701fe71fe5f2b980155bb37a68b20386b9b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f56730_492a4d9a",
+        "filename": "src/codegen/riscv64/assembler-riscv64.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-07T06:22:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "046d7223_1ce0ea27",
       "revId": "b5bb701fe71fe5f2b980155bb37a68b20386b9b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
