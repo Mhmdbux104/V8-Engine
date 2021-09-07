@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09ac4d88_2f5b5ae3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-07T15:18:32Z",
+      "side": 1,
+      "message": "Looks like the new roll is causing some RAB tests to crash. Could we skip them for now? \n\ncc marja@",
+      "revId": "55e743b238bbac0bd88a3d6865b2d0c20349dd26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
