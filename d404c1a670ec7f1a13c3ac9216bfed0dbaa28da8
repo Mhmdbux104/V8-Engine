@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb17f4d_0457a8d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-07T18:27:07Z",
+      "side": 1,
+      "message": "LGTM, need to skip Tree checks to submit.",
+      "revId": "d404c1a670ec7f1a13c3ac9216bfed0dbaa28da8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
