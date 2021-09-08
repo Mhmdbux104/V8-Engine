@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "688d6e1a_a712c937",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-08T10:20:23Z",
+      "side": 1,
+      "message": "Agreed, and I don\u0027t think we will use this flag yet. We will work on the JS Promise Integration proposal first, we should have a separate flag for that.",
+      "parentUuid": "a9f8fe4e_cfaa6f4d",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8d90588_576cb1e2",
