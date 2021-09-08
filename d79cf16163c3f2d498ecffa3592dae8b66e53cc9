@@ -93,6 +93,30 @@
       },
       "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c6732df_51de5793",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-08T18:03:24Z",
+      "side": 1,
+      "message": "I think this is to handle denormals on ARM (which afiak is the only arch that V8 supports which doesn\u0027t handle denormals). I would think that checking the inputs should be sufficient, and the actual implementation isn\u0027t a subtraction+flags (at least based on reading the pseudocode in the ARM manual.)\nI started a run here: https://chromium-review.googlesource.com/c/v8/v8/+/3149630 but having issues with the ci. Let\u0027s keep this here for now, thanks!",
+      "parentUuid": "a3769edc_6e5dd0f5",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
