@@ -16,6 +16,24 @@
       "message": "Benedikt, this CL illustrates the problem of interrupt coming during reading exception metadata and a fix that simply prevents those interrupts using a postpone-interrupt scope.\n\nIdeally, this scope would be moved to V8ConsoleMessage::reportToFrontend, but I have not managed to write a good regression test that would demonstrate that the fix worked. The problem with the test is that sending the message through the inspector/agent/message machinery requires setting up a large object graph that is tricky to wire together.\n\nFeel free to do whatever you consider appropriate here; the CL exists mostly for illustration.",
       "revId": "8a6fb7a271d27af9a0d63e63520f9823c7e91162",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020d367b_a20653de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2021-09-08T16:29:11Z",
+      "side": 1,
+      "message": "Intercepted interrupts won\u0027t be replayed once the scope is closed, but will be rescheduled for the next stack check/interrupt point, right?\n\nIMO it\u0027s fine to put the postpone-interrupt scope inside of getAssociatedExceptionData. That way, in case there will ever be any additional callers besides reportToFrontend they don\u0027t need to remember that there might be an interrupt here.",
+      "parentUuid": "eaa4a552_8b2f20cc",
+      "revId": "8a6fb7a271d27af9a0d63e63520f9823c7e91162",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
