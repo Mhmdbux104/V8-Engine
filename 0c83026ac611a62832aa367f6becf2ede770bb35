@@ -16,6 +16,63 @@
       "message": "PTAL",
       "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c33176a3_7dd899ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-08T00:52:46Z",
+      "side": 1,
+      "message": "lgtm modulo minor nits and rename comments below. :)",
+      "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039e2a76_2f34db1b",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-08T00:52:46Z",
+      "side": 1,
+      "message": "Typo: buildins -\u003e builtins",
+      "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba479776_c79639d4",
+        "filename": "src/objects/js-temporal.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-08T00:52:46Z",
+      "side": 1,
+      "message": "Please rename this set of files js-temporal-objects.tq, js-temporal-objects.h, and js-temporal-objects-inl.h and rename the ifdefs accordingly.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
