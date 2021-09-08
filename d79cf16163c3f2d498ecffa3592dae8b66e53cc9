@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf421a4_23baa7aa",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3913,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-09-08T12:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd4e5a64_47f81157",
+      "range": {
+        "startLine": 3913,
+        "startChar": 5,
+        "endLine": 3913,
+        "endChar": 15
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abb1733_f98820f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-07T18:26:11Z",
       "side": 1,
       "message": "why do we need to check `diff` here?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3769edc_6e5dd0f5",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1519167
+      },
+      "writtenOn": "2021-09-08T12:18:09Z",
+      "side": 1,
+      "message": "This was written using the RunF32x4CompareOpTest in wasm-simd-utils.cc as a reference.\n\nI assume it is because the comparison is just subtraction that sets some flags, so this check makes sure that the comparison is valid. I could be wrong though.",
+      "parentUuid": "5abb1733_f98820f4",
       "range": {
         "startLine": 383,
         "startChar": 0,
