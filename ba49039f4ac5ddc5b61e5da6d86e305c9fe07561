@@ -16,6 +16,23 @@
       "message": "cbruni@ for main review\n\ndinfuehr@ for heap/ and GC bits\n\nverwaest@ for OWNER stamp on isolate.cc and deserializer.cc",
       "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d352f0f9_83087464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-08T02:38:40Z",
+      "side": 1,
+      "message": "Dominik, is there anything I need to do for tenured strings that should be in the shared space?",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
