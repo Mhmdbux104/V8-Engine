@@ -546,8 +546,6 @@ void RunF32x4CompareOpTest(TestExecutionTier execution_tier, WasmOpcode opcode,
     if (!PlatformCanRepresent(x)) continue;
     FOR_FLOAT32_INPUTS(y) {
       if (!PlatformCanRepresent(y)) continue;
-      float diff = x - y;  // Model comparison as subtraction.
-      if (!PlatformCanRepresent(diff)) continue;
       r.Call(x, y);
       int32_t expected = expected_op(x, y);
       for (int i = 0; i < 4; i++) {
