@@ -117,6 +117,30 @@
       },
       "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94147813_01cc9183",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-08T20:11:54Z",
+      "side": 1,
+      "message": "I tried https://chromium-review.googlesource.com/c/v8/v8/+/3149630 locally and tests still pass, so I think it\u0027s also fine to remove it. Let\u0027s just submit it as it is.",
+      "parentUuid": "0c6732df_51de5793",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 48
+      },
+      "revId": "d79cf16163c3f2d498ecffa3592dae8b66e53cc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
