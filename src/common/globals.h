@@ -834,6 +834,8 @@ enum class AllocationType : uint8_t {
   kSharedOld,  // Regular object allocated in SHARED_OLD_SPACE or
                // SHARED_LO_SPACE
   kSharedMap,  // Map object in SHARED_MAP_SPACE
+
+  kFirstMaybeShared = kReadOnly,
 };
 
 inline size_t hash_value(AllocationType kind) {
