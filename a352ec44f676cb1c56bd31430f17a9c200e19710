@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c106a75_11cbf1c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-08T14:55:05Z",
+      "side": 1,
+      "message": "Done. Something like \"return value #\u003cx\u003e of type \u003ct1\u003e is not a subtype of \u003ct2\u003e\" would be more precise but I think a generic error message is fine for now.",
+      "parentUuid": "07777e47_065e2f13",
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cbff8be_5b67c3ed",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a88217_6f86a99f",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-08T14:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cbff8be_5b67c3ed",
+      "range": {
+        "startLine": 1717,
+        "startChar": 0,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20e57dc0_3ff6e4bf",
@@ -71,6 +113,30 @@
       "writtenOn": "2021-09-08T14:23:36Z",
       "side": 1,
       "message": "And this would be:\nWhat about:\nauto callee_sig \u003d MakeSig::Returns(kWasmExternNonNullableRef);",
+      "range": {
+        "startLine": 1720,
+        "startChar": 0,
+        "endLine": 1721,
+        "endChar": 44
+      },
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acaffa00_41e5f472",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-08T14:55:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20e57dc0_3ff6e4bf",
       "range": {
         "startLine": 1720,
         "startChar": 0,
