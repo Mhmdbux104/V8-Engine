@@ -33,6 +33,92 @@
       "message": "Friendly (bi)weekly ping :-)",
       "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e435a0cf_f1fdafff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-08T13:39:25Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n",
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38852e36_56e35b4b",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-08T13:39:25Z",
+      "side": 1,
+      "message": "Is this the consecutive digit we\u0027re trying to compute? Not sure what would be a better name, but `d` is not so descriptive.",
+      "range": {
+        "startLine": 429,
+        "startChar": 14,
+        "endLine": 429,
+        "endChar": 15
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4621467d_e801db5e",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-08T13:39:25Z",
+      "side": 1,
+      "message": "nit: do you mean a natural number?",
+      "range": {
+        "startLine": 224,
+        "startChar": 41,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12ac77c0_bccbcbc9",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-08T13:39:25Z",
+      "side": 1,
+      "message": "nit: should we DCHECK that part_index is \u003e\u003d 0 here?",
+      "range": {
+        "startLine": 271,
+        "startChar": 24,
+        "endLine": 271,
+        "endChar": 34
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
