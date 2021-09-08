@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acd225b9_818f0bfb",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-08T11:53:18Z",
+      "side": 1,
+      "message": "Handle\u003cString\u003e result(String::cast..., isolate);",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db4ebca2_161ff2e0",
         "filename": "src/snapshot/deserializer.cc",
         "patchSetId": 5
@@ -48,6 +65,57 @@
       "writtenOn": "2021-09-08T05:46:10Z",
       "side": 1,
       "message": "Nit: please revert all these comment indent changes.",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52c468c_c1e7f83f",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-08T11:53:18Z",
+      "side": 1,
+      "message": "I don\u0027t really understand this comment. Only the initial shared snapshot should contain strings; and we shouldn\u0027t re-deserialize internalized strings afterwards? Or even if we do; at least the first native context shouldn\u0027t have entries yet so the lookup shouldn\u0027t hit yet?",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cb702b_a1051e0f",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-08T11:53:18Z",
+      "side": 1,
+      "message": "It\u0027s not exactly clear where this is going. Can\u0027t we simply check that string_ is in the shared isolate if the flag shared_string_table is on? That would allow you to remove \"deserializing_user_code\" above, which is a bit ugly imho (although I see where you\u0027re coming from).",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9c1333c_bcbb639e",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-08T11:53:18Z",
+      "side": 1,
+      "message": "Ugh I see, we\u0027re deserializing the string table once for the SharedHeap and then over and over again for other snapshots? I think we should change our snapshot mechanism to explicitly support strings in the shared heap. Split out another snapshot that contains the string table, and produce an array with N internalized strings that are indexed from the startup snapshot. The regular snapshot points to the startup snapshot in the same way.",
       "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
