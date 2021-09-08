@@ -68,6 +68,24 @@
       "parentUuid": "60560053_56ca2fd0",
       "revId": "c5b27e0eaa575487a713cd9ed76514e04ed666e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa5bdd4f_f2261370",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:28:24Z",
+      "side": 1,
+      "message": "LGTM.",
+      "parentUuid": "787d2d9f_b9cc60d4",
+      "revId": "c5b27e0eaa575487a713cd9ed76514e04ed666e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
