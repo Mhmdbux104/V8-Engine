@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "548635b2_6f29118f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T15:13:36Z",
+      "side": 1,
+      "message": "Nice, LGTM! I added the \"v8_linux_blink_rel\" bot to see if any chromium-side tests check for the exact error message.",
+      "revId": "95b74305abbcb713660023e94513997524ee3593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
