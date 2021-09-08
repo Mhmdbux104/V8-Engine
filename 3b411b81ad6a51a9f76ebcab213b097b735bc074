@@ -16,6 +16,29 @@
       "message": "cbruni@ for main review\n\njkummerow@ for isolate.cc OWNER stamp",
       "revId": "3b411b81ad6a51a9f76ebcab213b097b735bc074",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb0e6aa_e64afc61",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3297,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-08T12:58:42Z",
+      "side": 1,
+      "message": "nit: {} please, unless everything (including the `if` line) fits on one line.",
+      "range": {
+        "startLine": 3297,
+        "startChar": 4,
+        "endLine": 3297,
+        "endChar": 70
+      },
+      "revId": "3b411b81ad6a51a9f76ebcab213b097b735bc074",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
