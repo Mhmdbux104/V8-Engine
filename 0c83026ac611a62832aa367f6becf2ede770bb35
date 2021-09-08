@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad4871b_08e4f991",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-08T01:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "039e2a76_2f34db1b",
+      "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba479776_c79639d4",
@@ -65,6 +83,30 @@
       "writtenOn": "2021-09-08T00:52:46Z",
       "side": 1,
       "message": "Please rename this set of files js-temporal-objects.tq, js-temporal-objects.h, and js-temporal-objects-inl.h and rename the ifdefs accordingly.",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 33
+      },
+      "revId": "0c83026ac611a62832aa367f6becf2ede770bb35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ad2c7d_7ed93846",
+        "filename": "src/objects/js-temporal.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-08T01:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba479776_c79639d4",
       "range": {
         "startLine": 5,
         "startChar": 8,

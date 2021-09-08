@@ -623,6 +623,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc10c56_cd86f91c",
+        "filename": "src/objects/js-temporal-duration.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-08T01:48:21Z",
+      "side": 1,
+      "message": "sure. but what would we change it to?",
+      "parentUuid": "91fed708_7021654d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "5d4ec03a9a7508e842f9b3f839ce6eb312147246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4943791_4f209019",
