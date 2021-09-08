@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07777e47_065e2f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:20:09Z",
+      "side": 1,
+      "message": "Should we also update the error message (\"tail call return types mismatch\") to be more generic? Something like \"tail call typing error\"? Or do you have a better wording?",
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
