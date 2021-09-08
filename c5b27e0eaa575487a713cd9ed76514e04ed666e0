@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "c5b27e0eaa575487a713cd9ed76514e04ed666e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c325dbf_51ede01f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:13:43Z",
+      "side": 1,
+      "message": "LGTM with comment.",
+      "revId": "c5b27e0eaa575487a713cd9ed76514e04ed666e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60560053_56ca2fd0",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:13:43Z",
+      "side": 1,
+      "message": "The \"blocks_.size() - 1\" seems to match what was there before, but I find it hard to see why we only pick a number between 0 and number of blocks - 2. Can you double-check if that\u0027s correct and add a short comment?",
+      "revId": "c5b27e0eaa575487a713cd9ed76514e04ed666e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
