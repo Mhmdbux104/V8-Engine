@@ -33,6 +33,52 @@
       "message": "Should we also update the error message (\"tail call return types mismatch\") to be more generic? Something like \"tail call typing error\"? Or do you have a better wording?",
       "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cbff8be_5b67c3ed",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1718,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:23:36Z",
+      "side": 1,
+      "message": "What about:\nauto sig \u003d MakeSig::Returns(kWasmExternRef);",
+      "range": {
+        "startLine": 1717,
+        "startChar": 0,
+        "endLine": 1718,
+        "endChar": 30
+      },
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e57dc0_3ff6e4bf",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1721,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T14:23:36Z",
+      "side": 1,
+      "message": "And this would be:\nWhat about:\nauto callee_sig \u003d MakeSig::Returns(kWasmExternNonNullableRef);",
+      "range": {
+        "startLine": 1720,
+        "startChar": 0,
+        "endLine": 1721,
+        "endChar": 44
+      },
+      "revId": "a352ec44f676cb1c56bd31430f17a9c200e19710",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
