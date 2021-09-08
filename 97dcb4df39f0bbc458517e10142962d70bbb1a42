@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1074f61_88eede19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-08T21:00:02Z",
+      "side": 1,
+      "message": "Hi Jakob, I saw this TODO in the code base, I couldn\u0027t really tell what\u0027s blocking the implementation here, so I went ahead and follow what x64 does, and ran CI. Does this look reasonable?",
+      "revId": "97dcb4df39f0bbc458517e10142962d70bbb1a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
