@@ -16,6 +16,40 @@
       "message": "Tiny CL to add a flag for stack switching",
       "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f8fe4e_cfaa6f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T10:05:59Z",
+      "side": 1,
+      "message": "LGTM, even though I would prefer to add the flag only when we need it. Is there a follow-up CL to make use of it already? You could also merge this into the follow-up then.\nIf that\u0027s too much hassle now, feel free to land this as-is, but only if the follow-up CL is ready to land as well, to avoid having a dead flag for too long.",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d90588_576cb1e2",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-08T10:05:59Z",
+      "side": 1,
+      "message": "nit: we used commas instead of \"\u0026\" before (see SIMD below).",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
