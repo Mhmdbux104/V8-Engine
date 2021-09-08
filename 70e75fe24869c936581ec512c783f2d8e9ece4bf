@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5be76969_e6ff8fb2",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-08T14:07:48Z",
+      "side": 1,
+      "message": "Added a comment (since I can\u0027t think of a good variable name either; it\u0027d have to be a compromise between being concise and being descriptive).\n\nFWIW, there\u0027s the exact same situation in line 476 below.",
+      "parentUuid": "38852e36_56e35b4b",
+      "range": {
+        "startLine": 429,
+        "startChar": 14,
+        "endLine": 429,
+        "endChar": 15
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4621467d_e801db5e",
@@ -98,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e003c60_2dc226df",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-08T14:07:48Z",
+      "side": 1,
+      "message": "Yes. Changed to \"non-fractional\", which is the key point. (https://en.wikipedia.org/wiki/Whole_number; it\u0027s clear from context that negative values don\u0027t make sense.)",
+      "parentUuid": "4621467d_e801db5e",
+      "range": {
+        "startLine": 224,
+        "startChar": 41,
+        "endLine": 224,
+        "endChar": 46
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "12ac77c0_bccbcbc9",
@@ -111,6 +159,30 @@
       "writtenOn": "2021-09-08T13:39:25Z",
       "side": 1,
       "message": "nit: should we DCHECK that part_index is \u003e\u003d 0 here?",
+      "range": {
+        "startLine": 271,
+        "startChar": 24,
+        "endLine": 271,
+        "endChar": 34
+      },
+      "revId": "70e75fe24869c936581ec512c783f2d8e9ece4bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118fab5c_5dc266ec",
+        "filename": "src/bigint/fromstring.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-08T14:07:48Z",
+      "side": 1,
+      "message": "No need, Digits::operator[] includes such a DCHECK. I\u0027ve added `DCHECK(num_parts \u003e\u003d 1)` at the top though to document this function\u0027s preconditions more clearly.",
+      "parentUuid": "12ac77c0_bccbcbc9",
       "range": {
         "startLine": 271,
         "startChar": 24,
