@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3994fba5_4657b9b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-09T10:48:06Z",
+      "side": 1,
+      "message": "Ready for review when you are. No rush.",
+      "revId": "7dd56ff5c8c045037893799a71ab5507428e15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a54afd_faf51512",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-09T10:48:06Z",
+      "side": 1,
+      "message": "We could have a single `bigint::BitwiseAndResultLength` and `bigint::BitwiseAnd`, and move this dispatching logic into (each of) those functions. Then we\u0027d have a cleaner bigint:: API, but overall code complexity would be no better (fewer functions but duplicated control flow), and execution performance slightly worse because of the duplicated branching. Happy to discuss if you have opinions.\n(Same for Or and Xor below, of course.)",
+      "range": {
+        "startLine": 645,
+        "startChar": 2,
+        "endLine": 645,
+        "endChar": 27
+      },
+      "revId": "7dd56ff5c8c045037893799a71ab5507428e15df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
