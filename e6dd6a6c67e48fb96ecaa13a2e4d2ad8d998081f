@@ -36,6 +36,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9dc4af7_c01b3739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-09T13:06:30Z",
+      "side": 1,
+      "message": "Remanmed the rest.",
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb333dd9_c1806e4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-09T13:06:30Z",
+      "side": 1,
+      "message": "Done.\n\n@liviu: It seems that the dev files in generated are not really generated... Guess that is WAI. I change the master/main stuff in there manually.",
+      "parentUuid": "7fa2a0f9_cff47d8d",
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3191eaa_b3e68361",
@@ -73,6 +108,30 @@
       "side": 1,
       "message": "The poller will emit a new trigger for latest rev on main, which may lead to an extra dup build.\n\nThis won\u0027t in any way affect the console -- it\u0027ll show the first (or the last, don\u0027t remember which one) build matching a specific rev for each builder.",
       "parentUuid": "e3191eaa_b3e68361",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bf321fd_99d5be82",
+        "filename": "gitiles.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-09T13:06:30Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "887af28e_55a943e3",
       "range": {
         "startLine": 11,
         "startChar": 24,
