@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8bb914f4_5f653cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-09T10:37:28Z",
+      "side": 1,
+      "message": "Haha, that\u0027s one way to deal with review comments. Makes me reconsider my \"LGTM with comments\" strategy.\nWas there a particular reason to land this now, instead of following the review advise and letting it sit until it\u0027s needed?",
+      "parentUuid": "6263c313_f0182d00",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8d90588_576cb1e2",
         "filename": "src/wasm/wasm-feature-flags.h",
         "patchSetId": 4
@@ -84,6 +102,24 @@
       "writtenOn": "2021-09-08T10:05:59Z",
       "side": 1,
       "message": "nit: we used commas instead of \"\u0026\" before (see SIMD below).",
+      "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a9321c6_6c2f749a",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-09T10:37:28Z",
+      "side": 1,
+      "message": "This comment is still unaddressed.",
+      "parentUuid": "b8d90588_576cb1e2",
       "revId": "7ec4e0a2bd48175dd305de6eeabae8eeccdd1304",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
