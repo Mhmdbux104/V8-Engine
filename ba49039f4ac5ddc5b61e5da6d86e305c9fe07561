@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "797a40bd_ccd4aa93",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-09T14:40:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db4ebca2_161ff2e0",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e52c468c_c1e7f83f",
@@ -188,6 +206,24 @@
       "side": 1,
       "message": "\u003e Split out a string table snapshot. Is that what you\u0027re calling the \"startup snapshot\"?\n\nWe currently have\n\n* ro snapshot\n* isolate snapshot (this used to be called startup snapshot)\n* context snapshot (used to be called partial snapshot)\n\nand indexable caches for object references between these snapshots (the read_only_object_cache_ and startup_object_cache_ (should renamed to isolate_object_cache_)).\n\nI think the idea is to add a new snapshot and indexable cache for shared space.",
       "parentUuid": "80090972_b089d38f",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c6f42b_8444b18e",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-09T14:40:35Z",
+      "side": 1,
+      "message": "Thanks, that helps. I chatted with Toon offline and have a good idea what to do here, and will do it in a follow up CL (though still planning to land everything together).",
+      "parentUuid": "612cbf11_64200dcb",
       "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
