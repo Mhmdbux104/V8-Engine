@@ -50,6 +50,24 @@
       "message": "I think this happened not because of the builtins additions, but due to the addtl roots. See https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/execution/isolate-data.h;l\u003d153;drc\u003dd86ae469f7f4e03b71d4cb94fe8de045b4624ff0.\n\nI would like to avoid this deopt exit size increase. Please try moving the deopt exit builtins (see https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/deoptimizer/deoptimizer.cc;l\u003d628;drc\u003dd86ae469f7f4e03b71d4cb94fe8de045b4624ff0 and https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/deoptimizer/deoptimizer.cc;l\u003d639;drc\u003dd86ae469f7f4e03b71d4cb94fe8de045b4624ff0) to the top of the builtins list, just before the IF_TSAN builtins.\n\nAnd a comment here would also be useful:\n\n  // These constants should *not* change unless the instruction sequence\n  // of deoptimization exits (CallForDeoptimization) is changed. Changes\n  // due to additional IsolateData fields (e.g. roots, builtins) should\n  // be made s.t. exit sizes remain unchanged.",
       "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b8c9fc_67977e67",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T06:43:38Z",
+      "side": 1,
+      "message": "More context at crbug.com/v8/12203",
+      "parentUuid": "eb4b3bd3_cbb0114a",
+      "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
