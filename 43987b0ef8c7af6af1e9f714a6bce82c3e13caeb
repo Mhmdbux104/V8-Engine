@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "404308c6_c8d171ec",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4832,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02c33c4_716ac387",
+      "range": {
+        "startLine": 4832,
+        "startChar": 43,
+        "endLine": 4832,
+        "endChar": 46
+      },
+      "revId": "43987b0ef8c7af6af1e9f714a6bce82c3e13caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722d8f6e_13729a25",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-09T08:09:09Z",
       "side": 1,
       "message": "is it faster? or just a gut feeling?",
+      "range": {
+        "startLine": 2055,
+        "startChar": 63,
+        "endLine": 2055,
+        "endChar": 76
+      },
+      "revId": "43987b0ef8c7af6af1e9f714a6bce82c3e13caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e61821_af74cdc9",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2055,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T08:37:15Z",
+      "side": 1,
+      "message": "It\u0027s not, I just double-checked. Initially the shared_ptr use showed up on perf profiles, but that was probably the creation of a shared_ptr copy with ref-counter updates. Removed.",
+      "parentUuid": "722d8f6e_13729a25",
       "range": {
         "startLine": 2055,
         "startChar": 63,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30116448_003083a7",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497a86c8_671dad0c",
+      "range": {
+        "startLine": 2062,
+        "startChar": 25,
+        "endLine": 2062,
+        "endChar": 39
+      },
+      "revId": "43987b0ef8c7af6af1e9f714a6bce82c3e13caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0e4835_22536a78",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-09T08:09:09Z",
       "side": 1,
       "message": "nit: initialise with `obj_shared_ptr.get()` instead of passing into the constructor?",
+      "range": {
+        "startLine": 2063,
+        "startChar": 10,
+        "endLine": 2063,
+        "endChar": 34
+      },
+      "revId": "43987b0ef8c7af6af1e9f714a6bce82c3e13caeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd2f259_9d2febf7",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2063,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T08:37:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0e4835_22536a78",
       "range": {
         "startLine": 2063,
         "startChar": 10,
