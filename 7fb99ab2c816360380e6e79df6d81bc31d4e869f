@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c24d2ca0_fdeca0dd",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-09T13:32:52Z",
+      "side": 1,
+      "message": "Mmh what about calling this Identifier or Encoding so, rather than Hash? Hash to me implies that it\u0027s lossy, while it\u0027s really just a different encoding of the same thing.",
+      "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "477e9827_4fa98740",
         "filename": "src/api/api.cc",
         "patchSetId": 3
