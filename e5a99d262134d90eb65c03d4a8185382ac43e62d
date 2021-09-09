@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896da5a3_fbd4f467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-09-09T16:30:56Z",
+      "side": 1,
+      "message": "lgtm (no voting rights tho)",
+      "revId": "e5a99d262134d90eb65c03d4a8185382ac43e62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae541d6e_aa236a54",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1393469
+      },
+      "writtenOn": "2021-09-09T16:30:56Z",
+      "side": 1,
+      "message": "I think this change will result in not displaying historical results. Perhaps we should have both master and main for some period.",
+      "revId": "e5a99d262134d90eb65c03d4a8185382ac43e62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
