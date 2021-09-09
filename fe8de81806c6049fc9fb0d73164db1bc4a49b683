@@ -16,6 +16,23 @@
       "message": "Hi Deepti, ptal, thanks!",
       "revId": "fe8de81806c6049fc9fb0d73164db1bc4a49b683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097a3e23_660f649c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-09-09T17:16:02Z",
+      "side": 1,
+      "message": "Nice cleanup! Lgtm",
+      "revId": "fe8de81806c6049fc9fb0d73164db1bc4a49b683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
