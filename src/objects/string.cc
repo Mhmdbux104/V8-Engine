@@ -862,8 +862,7 @@ bool String::SlowEquals(
     return CompareCharsEqual(str1, str2, len);
   }
 
-  StringComparator comparator;
-  return comparator.Equals(*this, other, access_guard);
+  return StringComparator::Equals(*this, other, access_guard);
 }
 
 // static
