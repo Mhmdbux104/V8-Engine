@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "481a7ead_8c13eed1",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-09T16:05:11Z",
+      "side": 1,
+      "message": "Can\u0027t seem to do that here, `base::VectorOf(name_buffer)` will call name_buffer.data() which returns a `const char`, so we get a `Vector\u003cconst char\u003e` and SNPrintF takes a `Vector\u003cchar\u003e` (and I don\u0027t think we can change SNPrintF to take `const char *` because it will write the null byte to it.",
+      "parentUuid": "d30ad689_fdb3d17e",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55545a35_0fbfdaff",
         "filename": "src/wasm/wasm-code-manager.h",
         "patchSetId": 7
@@ -65,6 +83,24 @@
       "writtenOn": "2021-09-09T10:31:36Z",
       "side": 1,
       "message": "As this is unrelated to the method above, we should put a newline between the declarations.",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68e5ed2_e8d96d3b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-09T16:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55545a35_0fbfdaff",
       "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,24 @@
       "writtenOn": "2021-09-09T10:31:36Z",
       "side": 1,
       "message": "I think \"DebugName\" would be a better name for the method, to make clear that this is a non-spec\u0027ed name only meant to be used for debugging.",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e032834_65e7351b",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-09T16:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6738cbb_c37317f6",
       "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
