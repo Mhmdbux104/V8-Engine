@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "251176b6_69b4bccd",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-09T19:46:36Z",
+      "side": 1,
+      "message": "Yea, I found http://www.open-std.org/jtc1/sc22/wg21/docs/papers/2016/p0272r1.html, and I think it\u0027s only available from C++17 onwards, https://en.cppreference.com/w/cpp/string/basic_string/data.\nI could add a comment here making a note to change this when we adopt c++17.",
+      "parentUuid": "f34763c8_68acb02f",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55545a35_0fbfdaff",
