@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaaa8a7_14f47d54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T13:11:26Z",
+      "side": 1,
+      "message": "Hi Frank, please review from a unicode spec perspective. The CL is still a bit messy and I\u0027ll probably tweak names next week, but I\u0027d appreciate an early look.",
+      "revId": "ca358712851ae6b7c142a2763e2d9b34411422aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30b5662_a13fe909",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-09T13:11:26Z",
+      "side": 1,
+      "message": "PTAL at this assumption in particular, guarding the algorithm in TryFastCompareStrings below.",
+      "revId": "ca358712851ae6b7c142a2763e2d9b34411422aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
