@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f34763c8_68acb02f",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-09T18:05:47Z",
+      "side": 1,
+      "message": "Ah, too bad that `std::string::data()` returns a `const char*` and not a `char*`. Ignore the recommendation then.",
+      "parentUuid": "481a7ead_8c13eed1",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55545a35_0fbfdaff",
