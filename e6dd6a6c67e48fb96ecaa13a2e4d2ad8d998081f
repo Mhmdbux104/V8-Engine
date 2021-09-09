@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fa2a0f9_cff47d8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T12:44:52Z",
+      "side": 1,
+      "message": "yes, this is default, but you probably want to override it for console and you really must change it for CIPD package with recipes (else, you\u0027d get stale results, once \"master\" is deleted, see https://chrome-infra-packages.appspot.com/p/infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build/+/ )",
+      "parentUuid": "0f78f6f4_b088b171",
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3191eaa_b3e68361",
         "filename": "gitiles.star",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-09T11:30:13Z",
       "side": 1,
       "message": "@Andrii: What is actually going to happen after this change? Will the poller seamlessly continue on the last build? How about the console view? Will it wipe all previous builds clean or will we see the history?",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887af28e_55a943e3",
+        "filename": "gitiles.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2021-09-09T12:44:52Z",
+      "side": 1,
+      "message": "The poller will emit a new trigger for latest rev on main, which may lead to an extra dup build.\n\nThis won\u0027t in any way affect the console -- it\u0027ll show the first (or the last, don\u0027t remember which one) build matching a specific rev for each builder.",
+      "parentUuid": "e3191eaa_b3e68361",
       "range": {
         "startLine": 11,
         "startChar": 24,
