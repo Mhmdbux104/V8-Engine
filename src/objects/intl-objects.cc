@@ -26,6 +26,7 @@
 #include "src/objects/objects-inl.h"
 #include "src/objects/property-descriptor.h"
 #include "src/objects/smi.h"
+#include "src/objects/string-iterator.h"
 #include "src/objects/string.h"
 #include "src/strings/string-case.h"
 #include "unicode/basictz.h"
@@ -193,7 +194,7 @@ MaybeHandle<T> New(Isolate* isolate, Handle<JSFunction> constructor,
 const uint8_t* Intl::ToLatin1LowerTable() { return &kToLower[0]; }
 
 icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
-                                            Handle<String> string) {
+                                            Handle<String> string, int offset) {
   DCHECK(string->IsFlat());
   DisallowGarbageCollection no_gc;
   std::unique_ptr<base::uc16[]> sap;
@@ -204,32 +205,17 @@ icu::UnicodeString Intl::ToICUUnicodeString(Isolate* isolate,
   const UChar* uchar_buffer = nullptr;
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
   int32_t length = string->length();
+  DCHECK_LT(offset, length);
   if (flat.IsOneByte() && length <= kShortStringSize) {
     CopyChars(short_string_buffer, flat.ToOneByteVector().begin(), length);
     uchar_buffer = short_string_buffer;
   } else {
     uchar_buffer = GetUCharBufferFromFlat(flat, &sap, length);
   }
-  return icu::UnicodeString(uchar_buffer, length);
+  return icu::UnicodeString(uchar_buffer + offset, length - offset);
 }
 
 namespace {
-icu::StringPiece ToICUStringPiece(Isolate* isolate, Handle<String> string) {
-  DCHECK(string->IsFlat());
-  DisallowGarbageCollection no_gc;
-
-  const String::FlatContent& flat = string->GetFlatContent(no_gc);
-  if (!flat.IsOneByte()) return icu::StringPiece(nullptr, 0);
-
-  int32_t length = string->length();
-  const char* char_buffer =
-      reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
-  if (!String::IsAscii(char_buffer, length)) {
-    return icu::StringPiece(nullptr, 0);
-  }
-
-  return icu::StringPiece(char_buffer, length);
-}
 
 MaybeHandle<String> LocaleConvertCase(Isolate* isolate, Handle<String> s,
                                       bool is_to_upper, const char* lang) {
@@ -1005,8 +991,16 @@ base::Optional<int> Intl::StringLocaleCompare(
   // We only cache the instance when locales is a string/undefined and
   // options is undefined, as that is the only case when the specified
   // side-effects of examining those arguments are unobservable.
-  bool can_cache = (locales->IsString() || locales->IsUndefined(isolate)) &&
-                   options->IsUndefined(isolate);
+  const bool can_cache =
+      (locales->IsString() || locales->IsUndefined(isolate)) &&
+      options->IsUndefined(isolate);
+  // We can take the comparison fast path when the locale is the default
+  // locale, and no options are passed.  TODO(v8:12196): We could be more
+  // permissive.
+  const Intl::CompareStringsQuirks quirks =
+      locales->IsUndefined(isolate) && options->IsUndefined(isolate)
+          ? Intl::CompareStringsQuirks::kDefaultLocaleNoOptions
+          : Intl::CompareStringsQuirks::kNone;
   if (can_cache) {
     // Both locales and options are undefined, check the cache.
     icu::Collator* cached_icu_collator =
@@ -1015,7 +1009,7 @@ base::Optional<int> Intl::StringLocaleCompare(
     // We may use the cached icu::Collator for a fast path.
     if (cached_icu_collator != nullptr) {
       return Intl::CompareStrings(isolate, *cached_icu_collator, string1,
-                                  string2);
+                                  string2, quirks);
     }
   }
 
@@ -1034,32 +1028,300 @@ base::Optional<int> Intl::StringLocaleCompare(
         std::static_pointer_cast<icu::UMemory>(collator->icu_collator().get()));
   }
   icu::Collator* icu_collator = collator->icu_collator().raw();
-  return Intl::CompareStrings(isolate, *icu_collator, string1, string2);
+  return Intl::CompareStrings(isolate, *icu_collator, string1, string2, quirks);
 }
+
+namespace {
+
+// Weights for the Unicode Collation Algorithm for charcodes [0x00,0x7F].
+// https://unicode.org/reports/tr10/.
+//
+// Generated from:
+//
+// $ wget http://www.unicode.org/Public/UCA/latest/allkeys.txt
+// $ cat ~/allkeys.txt | grep '^00[0-7].  ;' | sort | sed 's/[*.]/ /g' |\
+//   sed 's/.*\[ \(.*\)\].*/\1/' | python ~/gen_weights.py
+//
+// Where gen_weights.py does an ordinal rank s.t. weights fit in a uint8_t:
+//
+//   import sys
+//
+//   def to_ordinal(ws):
+//       weight_map = {}
+//       weights_uniq_sorted = sorted(set(ws))
+//       for i in range(0, len(weights_uniq_sorted)):
+//           weight_map[weights_uniq_sorted[i]] = i
+//       return [weight_map[x] for x in ws]
+//
+//   def print_weight_list(array_name, ws):
+//       print("constexpr uint8_t %s[] = {" % array_name, end = "")
+//       i = 0
+//       for w in ws:
+//           if (i % 16) == 0:
+//               print("\n  ", end = "")
+//           print("%3d," % w, end = "")
+//           i += 1
+//       print("\n};\n")
+//
+//   if __name__ == "__main__":
+//       l1s = []
+//       l3s = []
+//       for line in sys.stdin:
+//           weights = line.split()
+//           l1s.append(int(weights[0], 16))
+//           l3s.append(int(weights[2], 16))
+//       print_weight_list("kCollationWeightsL1", to_ordinal(l1s))
+//       print_weight_list("kCollationWeightsL3", to_ordinal(l3s))
+
+// clang-format off
+constexpr uint8_t kCollationWeightsL1[] = {
+    0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  3,  4,  5,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    6, 12, 16, 28, 38, 29, 27, 15, 17, 18, 24, 32,  9,  8, 14, 25,
+   39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 11, 10, 33, 34, 35, 13,
+   23, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+   64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 19, 26, 20, 31,  7,
+   30, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63,
+   64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 21, 36, 22, 37,  0,
+};
+constexpr int kCollationWeightsLength =
+    arraysize(kCollationWeightsL1);
+
+constexpr uint8_t kCollationWeightsL3[] = {
+    0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  1,  0,  0,
+    0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+    1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+    1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+    1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,
+    2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  1,  1,  1,
+    1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,
+    1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,
+};
+STATIC_ASSERT(kCollationWeightsLength == arraysize(kCollationWeightsL3));
+// clang-format on
+
+// Normalize a comparison delta (usually `lhs - rhs`) to UCollationResult
+// values.
+constexpr UCollationResult ToUCollationResult(int delta) {
+  return delta < 0 ? UCollationResult::UCOL_LESS
+                   : (delta > 0 ? UCollationResult::UCOL_GREATER
+                                : UCollationResult::UCOL_EQUAL);
+}
+
+struct FastCompareStringsData {
+  UCollationResult t1_result = UCollationResult::UCOL_EQUAL;
+  UCollationResult t3_result = UCollationResult::UCOL_EQUAL;
+  int processed_until = 0;
+};
+
+template <class CharT>
+constexpr bool CanFastCompare(CharT c) {
+  return c < kCollationWeightsLength && kCollationWeightsL1[c] != 0;
+}
+
+template <class Char1T, class Char2T>
+bool SegmentCmp(const Char1T* lhs, const Char2T* rhs, int to_check,
+                FastCompareStringsData* d) {
+  for (int i = 0; i < to_check; i++) {
+    const Char1T l = lhs[i];
+    const Char2T r = rhs[i];
+    if (!CanFastCompare(l) || !CanFastCompare(r)) {
+      d->processed_until += i;
+      return false;
+    }
+    UCollationResult t1_result =
+        ToUCollationResult(kCollationWeightsL1[l] - kCollationWeightsL1[r]);
+    if (t1_result != UCollationResult::UCOL_EQUAL) {
+      d->t1_result = t1_result;
+      return true;
+    }
+    if (l != r && d->t3_result == UCollationResult::UCOL_EQUAL) {
+      // Collapse the two-pass algorithm into one: if we find a difference in
+      // T1 weights, that is our result. If not, use the first T3 weight
+      // difference.
+      UCollationResult t3_result =
+          ToUCollationResult(kCollationWeightsL3[l] - kCollationWeightsL3[r]);
+      d->t3_result = t3_result;
+    }
+  }
+  d->processed_until += to_check;
+  return true;
+}
+
+// Returns false if an invalid character (see comment on TryFastCompareStrings)
+// is seen.
+bool SegmentCmp(const StringIterator::Segment& lhs,
+                const StringIterator::Segment& rhs, int to_check,
+                FastCompareStringsData* d) {
+  DCHECK_GE(lhs.length, to_check);
+  DCHECK_GE(rhs.length, to_check);
+
+  if (lhs.is_one_byte) {
+    if (rhs.is_one_byte) {
+      return SegmentCmp(lhs.buffer8, rhs.buffer8, to_check, d);
+    } else {
+      return SegmentCmp(lhs.buffer8, rhs.buffer16, to_check, d);
+    }
+  } else {
+    if (rhs.is_one_byte) {
+      return SegmentCmp(lhs.buffer16, rhs.buffer8, to_check, d);
+    } else {
+      return SegmentCmp(lhs.buffer16, rhs.buffer16, to_check, d);
+    }
+  }
+  UNREACHABLE();
+}
+
+bool SegmentCmp(const String::FlatContent& lhs, const String::FlatContent& rhs,
+                int to_check, FastCompareStringsData* d) {
+  if (lhs.IsOneByte()) {
+    base::Vector<const uint8_t> l = lhs.ToOneByteVector();
+    if (rhs.IsOneByte()) {
+      base::Vector<const uint8_t> r = rhs.ToOneByteVector();
+      return SegmentCmp(l.data(), r.data(), to_check, d);
+    } else {
+      base::Vector<const uint16_t> r = rhs.ToUC16Vector();
+      return SegmentCmp(l.data(), r.data(), to_check, d);
+    }
+  } else {
+    base::Vector<const uint16_t> l = lhs.ToUC16Vector();
+    if (rhs.IsOneByte()) {
+      base::Vector<const uint8_t> r = rhs.ToOneByteVector();
+      return SegmentCmp(l.data(), r.data(), to_check, d);
+    } else {
+      base::Vector<const uint16_t> r = rhs.ToUC16Vector();
+      return SegmentCmp(l.data(), r.data(), to_check, d);
+    }
+  }
+  UNREACHABLE();
+}
+
+// Fast comparison is implemented for charcodes for which the L1 collation
+// weight (see kCollactionWeightsL1 above) is not 0.
+//
+// Note it's possible to partially process strings as long as their leading
+// characters all satisfy the above criteria. In that case, we set
+// `processed_until_out` to the first non-processed index.
+base::Optional<UCollationResult> TryFastCompareStrings(
+    Isolate* isolate, Handle<String> string1, Handle<String> string2,
+    int* processed_until_out) {
+  *processed_until_out = 0;
+
+  DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*string1));
+  DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(*string2));
+  const SharedStringAccessGuardIfNeeded& access_guard =
+      SharedStringAccessGuardIfNeeded::NotNeeded();
+
+  const int length1 = string1->length();
+  const int length2 = string2->length();
+  int length = std::min(length1, length2);
+
+  FastCompareStringsData d;
+  if (string1->IsFlat() && string2->IsFlat()) {
+    DisallowGarbageCollection no_gc;
+    const String::FlatContent& flat1 = string1->GetFlatContent(no_gc);
+    const String::FlatContent& flat2 = string2->GetFlatContent(no_gc);
+    if (!SegmentCmp(flat1, flat2, length, &d)) {
+      DCHECK_EQ(d.t1_result, UCollationResult::UCOL_EQUAL);
+      if (d.t3_result == UCollationResult::UCOL_EQUAL) {
+        *processed_until_out = d.processed_until;
+      }
+      return {};
+    }
+
+    if (d.t1_result != UCollationResult::UCOL_EQUAL) {
+      return d.t1_result;
+    }
+  } else {
+    StringIterator it1(*string1, access_guard);
+    StringIterator it2(*string2, access_guard);
+    StringIterator::Segment seg1 = it1.NextSegment();
+    StringIterator::Segment seg2 = it2.NextSegment();
+
+    while (true) {
+      const int to_check = std::min(seg1.length, seg2.length);
+      DCHECK(to_check > 0 && to_check <= length);
+
+      if (!SegmentCmp(seg1, seg2, to_check, &d)) {
+        DCHECK_EQ(d.t1_result, UCollationResult::UCOL_EQUAL);
+        if (d.t3_result == UCollationResult::UCOL_EQUAL) {
+          *processed_until_out = d.processed_until;
+        }
+        return {};
+      }
+
+      if (d.t1_result != UCollationResult::UCOL_EQUAL) {
+        return d.t1_result;
+      }
+
+      length -= to_check;
+      if (length == 0) break;
+
+      seg1 = it1.Advance(to_check, access_guard).NextSegment();
+      seg2 = it2.Advance(to_check, access_guard).NextSegment();
+    }
+  }
+
+  // Strings are T1-equal up to their minimum length, length differences win.
+  UCollationResult length_result = ToUCollationResult(length1 - length2);
+  if (length_result != UCollationResult::UCOL_EQUAL) return length_result;
+
+  // T1-equal and same length, the T3 result wins.
+  return d.t3_result;
+}
+
+icu::StringPiece ToICUStringPiece(Isolate* isolate, Handle<String> string,
+                                  int offset = 0) {
+  DCHECK(string->IsFlat());
+  DisallowGarbageCollection no_gc;
+
+  const String::FlatContent& flat = string->GetFlatContent(no_gc);
+  if (!flat.IsOneByte()) return icu::StringPiece(nullptr, 0);
+
+  int32_t length = string->length();
+  DCHECK_LT(offset, length);
+  const char* char_buffer =
+      reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
+  if (!String::IsAscii(char_buffer, length)) {
+    return icu::StringPiece(nullptr, 0);
+  }
+
+  return icu::StringPiece(char_buffer + offset, length - offset);
+}
+
+}  // namespace
 
 // ecma402/#sec-collator-comparestrings
 int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
-                         Handle<String> string1, Handle<String> string2) {
+                         Handle<String> string1, Handle<String> string2,
+                         CompareStringsQuirks quirks) {
   // Early return for identical strings.
   if (string1.is_identical_to(string2)) {
     return UCollationResult::UCOL_EQUAL;
   }
 
   // Early return for empty strings.
-  if (string1->length() == 0) {
-    return string2->length() == 0 ? UCollationResult::UCOL_EQUAL
-                                  : UCollationResult::UCOL_LESS;
+  if (string1->length() == 0 || string2->length() == 0) {
+    return ToUCollationResult(string1->length() - string2->length());
   }
-  if (string2->length() == 0) return UCollationResult::UCOL_GREATER;
+
+  int processed_until = 0;
+  if (quirks == CompareStringsQuirks::kDefaultLocaleNoOptions) {
+    base::Optional<int> maybe_result =
+        TryFastCompareStrings(isolate, string1, string2, &processed_until);
+    if (maybe_result.has_value()) return maybe_result.value();
+  }
 
   string1 = String::Flatten(isolate, string1);
   string2 = String::Flatten(isolate, string2);
 
   UCollationResult result;
   UErrorCode status = U_ZERO_ERROR;
-  icu::StringPiece string_piece1 = ToICUStringPiece(isolate, string1);
+  icu::StringPiece string_piece1 =
+      ToICUStringPiece(isolate, string1, processed_until);
   if (!string_piece1.empty()) {
-    icu::StringPiece string_piece2 = ToICUStringPiece(isolate, string2);
+    icu::StringPiece string_piece2 =
+        ToICUStringPiece(isolate, string2, processed_until);
     if (!string_piece2.empty()) {
       result = icu_collator.compareUTF8(string_piece1, string_piece2, status);
       DCHECK(U_SUCCESS(status));
@@ -1067,8 +1329,10 @@ int Intl::CompareStrings(Isolate* isolate, const icu::Collator& icu_collator,
     }
   }
 
-  icu::UnicodeString string_val1 = Intl::ToICUUnicodeString(isolate, string1);
-  icu::UnicodeString string_val2 = Intl::ToICUUnicodeString(isolate, string2);
+  icu::UnicodeString string_val1 =
+      Intl::ToICUUnicodeString(isolate, string1, processed_until);
+  icu::UnicodeString string_val2 =
+      Intl::ToICUUnicodeString(isolate, string2, processed_until);
   result = icu_collator.compare(string_val1, string_val2, status);
   DCHECK(U_SUCCESS(status));
   return result;

@@ -162,10 +162,14 @@ class Intl {
       Isolate* isolate, Handle<String> s1, Handle<String> s2,
       Handle<Object> locales, Handle<Object> options, const char* method);
 
-  V8_WARN_UNUSED_RESULT static int CompareStrings(Isolate* isolate,
-                                                  const icu::Collator& collator,
-                                                  Handle<String> s1,
-                                                  Handle<String> s2);
+  enum class CompareStringsQuirks {
+    kNone,
+    kDefaultLocaleNoOptions,
+  };
+  V8_WARN_UNUSED_RESULT static int CompareStrings(
+      Isolate* isolate, const icu::Collator& collator, Handle<String> s1,
+      Handle<String> s2,
+      CompareStringsQuirks quirks = CompareStringsQuirks::kNone);
 
   // ecma402/#sup-properties-of-the-number-prototype-object
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> NumberToLocaleString(
@@ -327,7 +331,8 @@ class Intl {
 
   // Convert a Handle<String> to icu::UnicodeString
   static icu::UnicodeString ToICUUnicodeString(Isolate* isolate,
-                                               Handle<String> string);
+                                               Handle<String> string,
+                                               int offset = 0);
 
   static const uint8_t* ToLatin1LowerTable();
 
