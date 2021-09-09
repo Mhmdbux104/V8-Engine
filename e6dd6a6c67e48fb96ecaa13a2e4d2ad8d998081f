@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f78f6f4_b088b171",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-09T11:30:13Z",
+      "side": 1,
+      "message": "PTAL. The remaining appearances of \"master\" are only in generated files.\n\nI\u0027m not able to find out where this comes from:\nhttps://chromium.googlesource.com/v8/v8/+/1a376b0adc92303fe95ed90c8b3bc4dcabdd81dc/generated/luci-milo-dev.cfg#11\nAnd this:\nhttps://chromium.googlesource.com/v8/v8/+/1a376b0adc92303fe95ed90c8b3bc4dcabdd81dc/generated/cr-buildbucket.cfg#31\n\nMaybe both are some default values from lucicfg?",
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3191eaa_b3e68361",
+        "filename": "gitiles.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-09T11:30:13Z",
+      "side": 1,
+      "message": "@Andrii: What is actually going to happen after this change? Will the poller seamlessly continue on the last build? How about the console view? Will it wipe all previous builds clean or will we see the history?",
+      "range": {
+        "startLine": 11,
+        "startChar": 24,
+        "endLine": 11,
+        "endChar": 28
+      },
+      "revId": "e6dd6a6c67e48fb96ecaa13a2e4d2ad8d998081f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
