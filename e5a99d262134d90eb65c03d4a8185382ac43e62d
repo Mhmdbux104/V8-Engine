@@ -51,6 +51,24 @@
       "parentUuid": "ae541d6e_aa236a54",
       "revId": "e5a99d262134d90eb65c03d4a8185382ac43e62d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9684736_d6468160",
+        "filename": "lib/lib.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-10T09:53:54Z",
+      "side": 1,
+      "message": "Look good everywhere, also on the dev console where I just kept main. So maybe I didn\u0027t need master after all. I\u0027ll soon remove it everywhere...",
+      "parentUuid": "9c07d4b1_668f8ab4",
+      "revId": "e5a99d262134d90eb65c03d4a8185382ac43e62d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
