@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "857b1588_618e9d15",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 26
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-10T00:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea80add5_da82df4b",
+      "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb4b3bd3_cbb0114a",
