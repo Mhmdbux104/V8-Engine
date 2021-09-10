@@ -16,6 +16,23 @@
       "message": "PTAL at this totally random optimization.",
       "revId": "62066931f5643bb291d40ee7dfd979de184cf36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad064f6_6f3bfcc8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-10T17:36:18Z",
+      "side": 1,
+      "message": "LGTM, cool savings! Will be nice to add some tests to test-macro-assembler-arm64.cc to cover this (this is a public method and not tested), but not blocking.",
+      "revId": "62066931f5643bb291d40ee7dfd979de184cf36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
