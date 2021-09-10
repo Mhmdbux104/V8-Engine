@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "610c8715_9be268fe",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-09-10T09:46:14Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "c24d2ca0_fdeca0dd",
+      "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "477e9827_4fa98740",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Constructing a TypeInfoHelper from a v8::Array should give us a SequenceType::kIsSequence - https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-fast-api-calls.h;l\u003d638?q\u003dSequenceType::kIsSequence\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nIs the SequenceType passed here used by `CopyAndConvertArrayToCppBuffer`? I think only the element type matters, but anyway kIsSequence makes sense, AFAICT.",
       "parentUuid": "477e9827_4fa98740",
+      "range": {
+        "startLine": 10454,
+        "startChar": 41,
+        "endLine": 10454,
+        "endChar": 77
+      },
+      "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d70bec_ab4712bc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10454,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-09-10T09:46:14Z",
+      "side": 1,
+      "message": "Ok! However sequences are only supported for void types - https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-fast-api-calls.h;drc\u003dec06bb6ce5641cf65e400ec55b7421f87d04b999;l\u003d699\n\nso we can\u0027t use CTypeInfoBuilder to construct a CTypeInfo for a sequence of ints/floats.",
+      "parentUuid": "961eec00_d9bbfaf6",
       "range": {
         "startLine": 10454,
         "startChar": 41,
