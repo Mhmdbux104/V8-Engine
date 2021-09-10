@@ -16,6 +16,24 @@
       "message": "Well, LGTM % Mac-arm64 failures.",
       "revId": "54b52bd679f7b7c706faaef3d06b0217a12ddb7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20a356b1_78196716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-10T17:25:45Z",
+      "side": 1,
+      "message": "Argh, why do I get a \"passed the CQ dry run\" message if there are failures?\nI fixed this now by excluding the unrelated change to avoid the CHECKs in TestSignalHandler, because they can make the test crash for another reason (and thus pass because we expect a crash). I will try to land this as a separate fix (as it looks like there *is* an issue on M1), but it looks like this needs more adaption.",
+      "parentUuid": "ba705ef2_74df2194",
+      "revId": "54b52bd679f7b7c706faaef3d06b0217a12ddb7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
