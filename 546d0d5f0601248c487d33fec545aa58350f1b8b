@@ -102,6 +102,23 @@
       "message": "Hello, can someone plz land these changes? I\u0027m unable to do it myself",
       "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a748e49_8ab05ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-10T11:20:57Z",
+      "side": 1,
+      "message": "Just saw this CL. Meta-comment: Wouldn\u0027t it be nicer to print to a std::ostream instead? The caller could either pass a std::ofstream or a std::ostringstream. String concatenation is faster via ostringstream anyway, and printing to a file would avoid the temporary string creation.",
+      "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
