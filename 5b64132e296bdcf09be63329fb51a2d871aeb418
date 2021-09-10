@@ -16,6 +16,23 @@
       "message": "So - jgruber- I revert the change to the constants and also add the comments you suggest. But I am not sure would the arm build still break after I move the Temporal builtins macro to the end. I cannot see any content from the links you show me in earlier content and I cannot tell what I should do to fix the breakage (if still happen on arm trybot) from https://bugs.chromium.org/p/v8/issues/detail?id\u003d12203 Please advise.",
       "revId": "5b64132e296bdcf09be63329fb51a2d871aeb418",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8befef_1dfc1b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-10T00:56:28Z",
+      "side": 1,
+      "message": "Looks like once I revert the consts change we back to have the errors I try to fix\n\n# Fatal error in ../../src/codegen/arm/macro-assembler-arm.cc, line 2681\n# Debug check failed: SizeOfCodeGeneratedSince(exit) \u003d\u003d (kind \u003d\u003d DeoptimizeKind::kLazy) ? Deoptimizer::kLazyDeoptExitSize : Deoptimizer::kNonLazyDeoptExitSize (12 vs. 8).\n\nPlease advise how should we fix this other than changing the const\n\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8836520048503345841/+/u/Mjsunit_-_sp_frame_access/array-isarray\n",
+      "revId": "5b64132e296bdcf09be63329fb51a2d871aeb418",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
