@@ -33,6 +33,24 @@
       "message": "Code lgtm. Is there somewhere to put this info so that someone else (or even yourself) don\u0027t try to make the same simplification in the future? At the least, perhaps comments on the affected instructions in code-generator?",
       "revId": "0aac1ac2b501efc7e079bddbe346ecf060ae179b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dddc5570_9cb2d33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-10T21:20:13Z",
+      "side": 1,
+      "message": "Good point, added comments. Btw based on https://chromeperf.appspot.com/group_report?rev\u003d76755 it looks like some other benchmarks see improvements. But I would rather fix this partial regression, as perf impact is not my intention with these cleanups.",
+      "parentUuid": "7eace151_2934a439",
+      "revId": "0aac1ac2b501efc7e079bddbe346ecf060ae179b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
