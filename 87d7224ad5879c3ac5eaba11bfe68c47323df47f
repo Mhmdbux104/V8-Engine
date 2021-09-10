@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9686380_cd1c8d16",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-10T09:34:11Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s worth a TODO. We could also special-case `base::VectorOf` for `std::string`, and add a TODO there to get rid of the specialization.\nBoth is not too important IMO, but I would LGTM it. Both can be done in follow-ups though (and we could look for other uses of `base::VectorOf` for `std::string` and replace them as well).",
+      "parentUuid": "251176b6_69b4bccd",
+      "revId": "87d7224ad5879c3ac5eaba11bfe68c47323df47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55545a35_0fbfdaff",
