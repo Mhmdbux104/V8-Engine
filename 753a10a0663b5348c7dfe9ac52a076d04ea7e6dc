@@ -104,6 +104,24 @@
       "parentUuid": "75b8c9fc_67977e67",
       "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd8cf86b_5e637a8e",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-10T23:08:24Z",
+      "side": 1,
+      "message": "Jakob, I\u0027ve been debugging this as well and it turns out moving the deopt builtins up top isn\u0027t quite enough to get the offset under 4096 (I assume that\u0027s the threshold?).\n\nTwo reasons:\n\n1. All the extra roots from the new objects. RootsTable::kEntriesCount goes from 673 to 729.\n2. All the CPP builtins get added to the ExternalReferenceTable, and ExternalReferenceTable::kSizeInBytes goes from 4208 to 5376.\n\nOne solution here is to move ExternalReferenceTable to be after both builtins tables. Is that table performance sensitive in this root-offset context, Jakob?",
+      "parentUuid": "f7d1b296_505af484",
+      "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
