@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "634056de_75b855f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-09-10T17:36:38Z",
+      "side": 1,
+      "message": "My read is that this CL is also about removing overriding implementations from the x64 assembler that already existed in the shared assembler. In that case, it\u0027s not really \"moving\" in all cases.\n\nIf that\u0027s correct would be good to have the CL description be fully descriptive.",
+      "revId": "1a8d6e7221dc30292ae4bb9a28af91b6bcb92477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34786de7_760d6c1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-09-10T17:36:38Z",
+      "side": 1,
+      "message": "Code looks good but I found the code to mismatch the CL description a little bit, PTAL.",
+      "revId": "1a8d6e7221dc30292ae4bb9a28af91b6bcb92477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
