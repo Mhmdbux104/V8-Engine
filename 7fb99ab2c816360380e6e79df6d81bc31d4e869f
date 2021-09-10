@@ -122,6 +122,30 @@
       },
       "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d42b0571_e03476d0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10454,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-10T11:32:43Z",
+      "side": 1,
+      "message": "Good point, I forgot about that. I\u0027m wondering if it makes sense to keep the static_assert - what you\u0027re implementing here seems like a valid use case. I\u0027d say we could remove it, I can\u0027t really remember why it was important to have such a condition checked.",
+      "parentUuid": "56d70bec_ab4712bc",
+      "range": {
+        "startLine": 10454,
+        "startChar": 41,
+        "endLine": 10454,
+        "endChar": 77
+      },
+      "revId": "7fb99ab2c816360380e6e79df6d81bc31d4e869f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
