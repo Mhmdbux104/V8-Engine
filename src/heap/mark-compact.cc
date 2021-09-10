@@ -1425,6 +1425,9 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
         base->ExecuteMigrationObservers(dest, src, dst, size);
     }
     src.set_map_word(MapWord::FromForwardingAddress(dst), kRelaxedStore);
+    if (FLAG_track_retaining_path) {
+      base->heap_->forwarding_map_[dst] = src;
+    }
   }
 
   EvacuateVisitorBase(Heap* heap, EvacuationAllocator* local_allocator,
@@ -2331,6 +2334,11 @@ void MarkCompactCollector::FlushBytecodeFromSFI(
   // marked.
   DCHECK(non_atomic_marking_state()->IsBlackOrGrey(inferred_name));
   non_atomic_marking_state()->WhiteToBlack(uncompiled_data);
+
+  // Set up the link between these two for the snapshot verifier.
+  if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+    heap()->AddAnyRetainer(uncompiled_data, inferred_name);
+  }
 
   // Use the raw function data setter to avoid validity checks, since we're
   // performing the unusual task of decompiling.

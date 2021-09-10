@@ -117,7 +117,8 @@ class HeapEntry {
   };
 
   HeapEntry(HeapSnapshot* snapshot, int index, Type type, const char* name,
-            SnapshotObjectId id, size_t self_size, unsigned trace_node_id);
+            SnapshotObjectId id, size_t self_size, unsigned trace_node_id,
+            Address heap_address);
 
   HeapSnapshot* snapshot() { return snapshot_; }
   Type type() const { return static_cast<Type>(type_); }
@@ -140,17 +141,20 @@ class HeapEntry {
   }
   uint8_t detachedness() const { return detachedness_; }
 
-  void SetIndexedReference(
-      HeapGraphEdge::Type type, int index, HeapEntry* entry);
-  void SetNamedReference(
-      HeapGraphEdge::Type type, const char* name, HeapEntry* entry);
-  void SetIndexedAutoIndexReference(HeapGraphEdge::Type type,
-                                    HeapEntry* child) {
-    SetIndexedReference(type, children_count_ + 1, child);
+  void VerifyEdge(HeapGraphEdge::Type type, Address to);
+
+  void SetIndexedReference(HeapGraphEdge::Type type, int index,
+                           HeapEntry* entry, bool skip_verify = false);
+  void SetNamedReference(HeapGraphEdge::Type type, const char* name,
+                         HeapEntry* entry, bool skip_verify = false);
+  void SetIndexedAutoIndexReference(HeapGraphEdge::Type type, HeapEntry* child,
+                                    bool skip_verify = false) {
+    SetIndexedReference(type, children_count_ + 1, child, skip_verify);
   }
   void SetNamedAutoIndexReference(HeapGraphEdge::Type type,
                                   const char* description, HeapEntry* child,
-                                  StringsStorage* strings);
+                                  StringsStorage* strings,
+                                  bool skip_verify = false);
 
   V8_EXPORT_PRIVATE void Print(const char* prefix, const char* edge_name,
                                int max_depth, int indent) const;
@@ -179,6 +183,7 @@ class HeapEntry {
   SnapshotObjectId id_;
   // id of allocation stack trace top node
   unsigned trace_node_id_;
+  Address heap_address_;
 };
 
 // HeapSnapshot represents a single heap snapshot. It is stored in
@@ -217,11 +222,9 @@ class HeapSnapshot {
   bool capture_numeric_value() const { return capture_numeric_value_; }
 
   void AddLocation(HeapEntry* entry, int scriptId, int line, int col);
-  HeapEntry* AddEntry(HeapEntry::Type type,
-                      const char* name,
-                      SnapshotObjectId id,
-                      size_t size,
-                      unsigned trace_node_id);
+  HeapEntry* AddEntry(HeapEntry::Type type, const char* name,
+                      SnapshotObjectId id, size_t size, unsigned trace_node_id,
+                      Address heap_address = 0);
   void AddSyntheticRootEntries();
   HeapEntry* GetEntryById(SnapshotObjectId id);
   void FillChildren();
@@ -428,7 +431,8 @@ class V8_EXPORT_PRIVATE V8HeapExplorer : public HeapEntriesAllocator {
                               const char* reference_name, Object child);
   void SetElementReference(HeapEntry* parent_entry, int index, Object child);
   void SetInternalReference(HeapEntry* parent_entry, const char* reference_name,
-                            Object child, int field_offset = -1);
+                            Object child, int field_offset = -1,
+                            bool skip_verify = false);
   void SetInternalReference(HeapEntry* parent_entry, int index, Object child,
                             int field_offset = -1);
   void SetHiddenReference(HeapObject parent_obj, HeapEntry* parent_entry,

@@ -32,6 +32,10 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::MarkObject(
       heap_->AddRetainer(host, object);
     }
   }
+  if (V8_UNLIKELY(concrete_visitor()->retaining_path_mode() ==
+                  TraceRetainingPathMode::kEnabled)) {
+    heap_->AddAnyRetainer(host, object);
+  }
 }
 
 // class template arguments
@@ -111,13 +115,13 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitEmbeddedPointer(
     Code host, RelocInfo* rinfo) {
   DCHECK(RelocInfo::IsEmbeddedObjectMode(rinfo->rmode()));
   HeapObject object = rinfo->target_object();
-  if (!concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
-    if (host.IsWeakObject(object)) {
+  if (host.IsWeakObject(object)) {
+    if (!concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
       weak_objects_->weak_objects_in_code.Push(task_id_,
                                                std::make_pair(object, host));
-    } else {
-      MarkObject(host, object);
     }
+  } else {
+    MarkObject(host, object);
   }
   concrete_visitor()->RecordRelocSlot(host, rinfo, object);
 }

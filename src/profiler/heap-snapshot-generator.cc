@@ -66,7 +66,7 @@ HeapGraphEdge::HeapGraphEdge(Type type, int index, HeapEntry* from,
 
 HeapEntry::HeapEntry(HeapSnapshot* snapshot, int index, Type type,
                      const char* name, SnapshotObjectId id, size_t self_size,
-                     unsigned trace_node_id)
+                     unsigned trace_node_id, Address heap_address)
     : type_(type),
       index_(index),
       children_count_(0),
@@ -74,33 +74,50 @@ HeapEntry::HeapEntry(HeapSnapshot* snapshot, int index, Type type,
       snapshot_(snapshot),
       name_(name),
       id_(id),
-      trace_node_id_(trace_node_id) {
+      trace_node_id_(trace_node_id),
+      heap_address_(heap_address) {
   DCHECK_GE(index, 0);
 }
 
-void HeapEntry::SetNamedReference(HeapGraphEdge::Type type,
-                                  const char* name,
-                                  HeapEntry* entry) {
-  ++children_count_;
-  snapshot_->edges().emplace_back(type, name, this, entry);
+void HeapEntry::VerifyEdge(HeapGraphEdge::Type type, Address to) {
+  if (V8_LIKELY(!FLAG_track_retaining_path || heap_address_ == 0 || to == 0 ||
+                type == HeapGraphEdge::kWeak)) {
+    return;
+  }
+  HeapObject from_obj =
+      HeapObject::cast(Object(heap_address_ + kHeapObjectTag));
+  HeapObject to_obj = HeapObject::cast(Object(to + kHeapObjectTag));
+  if (BasicMemoryChunk::FromHeapObject(from_obj)->InReadOnlySpace() ||
+      BasicMemoryChunk::FromHeapObject(to_obj)->InReadOnlySpace()) {
+    return;
+  }
+  CHECK(isolate()->heap()->HasRetainer(from_obj, to_obj));
 }
 
-void HeapEntry::SetIndexedReference(HeapGraphEdge::Type type,
-                                    int index,
-                                    HeapEntry* entry) {
+void HeapEntry::SetNamedReference(HeapGraphEdge::Type type, const char* name,
+                                  HeapEntry* entry, bool skip_verify) {
+  ++children_count_;
+  snapshot_->edges().emplace_back(type, name, this, entry);
+  if (!skip_verify) VerifyEdge(type, entry->heap_address_);
+}
+
+void HeapEntry::SetIndexedReference(HeapGraphEdge::Type type, int index,
+                                    HeapEntry* entry, bool skip_verify) {
   ++children_count_;
   snapshot_->edges().emplace_back(type, index, this, entry);
+  if (!skip_verify) VerifyEdge(type, entry->heap_address_);
 }
 
 void HeapEntry::SetNamedAutoIndexReference(HeapGraphEdge::Type type,
                                            const char* description,
                                            HeapEntry* child,
-                                           StringsStorage* names) {
+                                           StringsStorage* names,
+                                           bool skip_verify) {
   int index = children_count_ + 1;
   const char* name = description
                          ? names->GetFormatted("%d / %s", index, description)
                          : names->GetName(index);
-  SetNamedReference(type, name, child);
+  SetNamedReference(type, name, child, skip_verify);
 }
 
 void HeapEntry::Print(const char* prefix, const char* edge_name, int max_depth,
@@ -188,16 +205,6 @@ HeapSnapshot::HeapSnapshot(HeapProfiler* profiler, bool global_objects_as_roots,
     : profiler_(profiler),
       treat_global_objects_as_roots_(global_objects_as_roots),
       capture_numeric_value_(capture_numeric_value) {
-  // It is very important to keep objects that form a heap snapshot
-  // as small as possible. Check assumptions about data structure sizes.
-  STATIC_ASSERT(kSystemPointerSize != 4 || sizeof(HeapGraphEdge) == 12);
-  STATIC_ASSERT(kSystemPointerSize != 8 || sizeof(HeapGraphEdge) == 24);
-  STATIC_ASSERT(kSystemPointerSize != 4 || sizeof(HeapEntry) == 32);
-#if V8_CC_MSVC
-  STATIC_ASSERT(kSystemPointerSize != 8 || sizeof(HeapEntry) == 48);
-#else   // !V8_CC_MSVC
-  STATIC_ASSERT(kSystemPointerSize != 8 || sizeof(HeapEntry) == 40);
-#endif  // !V8_CC_MSVC
   memset(&gc_subroot_entries_, 0, sizeof(gc_subroot_entries_));
 }
 
@@ -246,14 +253,13 @@ void HeapSnapshot::AddLocation(HeapEntry* entry, int scriptId, int line,
   locations_.emplace_back(entry->index(), scriptId, line, col);
 }
 
-HeapEntry* HeapSnapshot::AddEntry(HeapEntry::Type type,
-                                  const char* name,
-                                  SnapshotObjectId id,
-                                  size_t size,
-                                  unsigned trace_node_id) {
+HeapEntry* HeapSnapshot::AddEntry(HeapEntry::Type type, const char* name,
+                                  SnapshotObjectId id, size_t size,
+                                  unsigned trace_node_id,
+                                  Address heap_address) {
   DCHECK(!is_complete());
   entries_.emplace_back(this, static_cast<int>(entries_.size()), type, name, id,
-                        size, trace_node_id);
+                        size, trace_node_id, heap_address);
   return &entries_.back();
 }
 
@@ -675,7 +681,8 @@ HeapEntry* V8HeapExplorer::AddEntry(Address address,
     trace_node_id =
         allocation_tracker->address_to_trace()->GetTraceNodeId(address);
   }
-  return snapshot_->AddEntry(type, name, object_id, size, trace_node_id);
+  return snapshot_->AddEntry(type, name, object_id, size, trace_node_id,
+                             address);
 }
 
 const char* V8HeapExplorer::GetSystemEntryName(HeapObject object) {
@@ -933,7 +940,12 @@ void V8HeapExplorer::ExtractJSObjectReferences(HeapEntry* entry,
     TagObject(js_fun.context(), "(context)");
     SetInternalReference(entry, "context", js_fun.context(),
                          JSFunction::kContextOffset);
-    SetInternalReference(entry, "code", js_fun.code(), JSFunction::kCodeOffset);
+    // Just like SFI function_data, it's hard to tell at this point whether the
+    // code was held strongly during marking, because we'd need to know the
+    // order in which the JSFunction and its bytecode were marked and whether
+    // the bytecode's age changed during this iteration of marking.
+    SetInternalReference(entry, "code", js_fun.code(), JSFunction::kCodeOffset,
+                         /*skip_verify=*/true);
   } else if (obj.IsJSGlobalObject()) {
     JSGlobalObject global_obj = JSGlobalObject::cast(obj);
     SetInternalReference(entry, "native_context", global_obj.native_context(),
@@ -1010,10 +1022,14 @@ void V8HeapExplorer::ExtractEphemeronHashTableReferences(
           "part of key (%s @%u) -> value (%s @%u) pair in WeakMap (table @%u)",
           key_entry->name(), key_entry->id(), value_entry->name(),
           value_entry->id(), table_entry->id());
+      // Both the key and the table have to exist to keep the value alive, but
+      // the marking component apparently sets neither.
       key_entry->SetNamedAutoIndexReference(HeapGraphEdge::kInternal, edge_name,
-                                            value_entry, names_);
+                                            value_entry, names_,
+                                            /*skip_verify=*/true);
       table_entry->SetNamedAutoIndexReference(HeapGraphEdge::kInternal,
-                                              edge_name, value_entry, names_);
+                                              edge_name, value_entry, names_,
+                                              /*skip_verify=*/true);
     }
   }
 }
@@ -1173,9 +1189,14 @@ void V8HeapExplorer::ExtractSharedFunctionInfoReferences(
   SetInternalReference(entry, "script_or_debug_info",
                        shared.script_or_debug_info(kAcquireLoad),
                        SharedFunctionInfo::kScriptOrDebugInfoOffset);
-  SetInternalReference(entry, "function_data",
-                       shared.function_data(kAcquireLoad),
-                       SharedFunctionInfo::kFunctionDataOffset);
+  // Sort of a hard case. If the bytecode IsOld, or similar test for baseline
+  // data, and if some other flags are set, then this might be a weak link. Or
+  // it might not. Whether it was weak during the last round of marking depends
+  // on the bytecode age at that time, which might have increased by one since
+  // then.
+  SetInternalReference(
+      entry, "function_data", shared.function_data(kAcquireLoad),
+      SharedFunctionInfo::kFunctionDataOffset, /*skip_verify=*/true);
   SetInternalReference(
       entry, "raw_outer_scope_info_or_feedback_metadata",
       shared.raw_outer_scope_info_or_feedback_metadata(),
@@ -1320,7 +1341,7 @@ void V8HeapExplorer::ExtractJSArrayBufferReferences(HeapEntry* entry,
   HeapEntry* data_entry =
       generator_->FindOrAddEntry(buffer.backing_store(), &allocator);
   entry->SetNamedReference(HeapGraphEdge::kInternal, "backing_store",
-                           data_entry);
+                           data_entry, /*skip_verify=*/true);
 }
 
 void V8HeapExplorer::ExtractJSPromiseReferences(HeapEntry* entry,
@@ -1741,14 +1762,15 @@ void V8HeapExplorer::SetElementReference(HeapEntry* parent_entry, int index,
 
 void V8HeapExplorer::SetInternalReference(HeapEntry* parent_entry,
                                           const char* reference_name,
-                                          Object child_obj, int field_offset) {
+                                          Object child_obj, int field_offset,
+                                          bool skip_verify) {
   if (!IsEssentialObject(child_obj)) {
     return;
   }
   HeapEntry* child_entry = GetEntry(child_obj);
   DCHECK_NOT_NULL(child_entry);
   parent_entry->SetNamedReference(HeapGraphEdge::kInternal, reference_name,
-                                  child_entry);
+                                  child_entry, skip_verify);
   MarkVisitedField(field_offset);
 }
 
@@ -2192,10 +2214,12 @@ bool NativeObjectsExplorer::IterateAndExtractReferences(
       HeapEntry* to = EntryForEmbedderGraphNode(edge.to);
       if (!to) continue;
       if (edge.name == nullptr) {
-        from->SetIndexedAutoIndexReference(HeapGraphEdge::kElement, to);
+        from->SetIndexedAutoIndexReference(HeapGraphEdge::kElement, to,
+                                           /*skip_verify=*/true);
       } else {
         from->SetNamedReference(HeapGraphEdge::kInternal,
-                                names_->GetCopy(edge.name), to);
+                                names_->GetCopy(edge.name), to,
+                                /*skip_verify=*/true);
       }
     }
   }

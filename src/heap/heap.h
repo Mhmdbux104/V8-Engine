@@ -2157,6 +2157,7 @@ class Heap {
   // ===========================================================================
 
   void AddRetainer(HeapObject retainer, HeapObject object);
+  void AddAnyRetainer(HeapObject retainer, HeapObject object);
   void AddEphemeronRetainer(HeapObject retainer, HeapObject object);
   void AddRetainingRoot(Root root, HeapObject object);
   // Returns true if the given object is a target of retaining path tracking.
@@ -2492,6 +2493,22 @@ class Heap {
   // stores the option of the corresponding target.
   std::unordered_map<int, RetainingPathOption> retaining_path_target_option_;
 
+  // For verification of the devtools heap snapshot, this list keeps every
+  // retainer rather than just the first one found as in the maps above.
+  // Not supported during scavenge, but the GC before snapshot is a full mark
+  // and sweep anyway.
+  std::unordered_map<HeapObject, std::unordered_set<HeapObject, Object::Hasher>,
+                     Object::Hasher>
+      all_retainers_;
+
+ public:
+  bool HasRetainer(HeapObject from, HeapObject to, int recursion_limit = 3);
+  std::vector<HeapObject> last_evaluated_retainers_;
+  // Maybe backwarding map would be a better name. For a recently-moved object,
+  // this map shows where it was moved from.
+  std::unordered_map<HeapObject, HeapObject, Object::Hasher> forwarding_map_;
+
+ private:
   std::vector<HeapObjectAllocationTracker*> allocation_trackers_;
 
   bool is_finalization_registry_cleanup_task_posted_ = false;

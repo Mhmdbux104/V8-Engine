@@ -29,6 +29,9 @@ void MarkCompactCollector::MarkObject(HeapObject host, HeapObject obj) {
       heap_->AddRetainer(host, obj);
     }
   }
+  if (V8_UNLIKELY(FLAG_track_retaining_path)) {
+    heap_->AddAnyRetainer(host, obj);
+  }
 }
 
 void MarkCompactCollector::MarkRootObject(Root root, HeapObject obj) {
