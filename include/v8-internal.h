@@ -565,10 +565,13 @@ class BackingStoreBase {};
 
 }  // namespace internal
 
+V8_DEPRECATE_SOON(
+    "Use TryToCopyAndConvertArrayToCppBuffer<CTypeInfo::Identifier, int32_t>()")
 V8_EXPORT bool CopyAndConvertArrayToCppBufferInt32(Local<Array> src,
                                                    int32_t* dst,
                                                    uint32_t max_length);
-
+V8_DEPRECATE_SOON(
+    "Use TryToCopyAndConvertArrayToCppBuffer<CTypeInfo::Identifier, double>()")
 V8_EXPORT bool CopyAndConvertArrayToCppBufferFloat64(Local<Array> src,
                                                      double* dst,
                                                      uint32_t max_length);
