@@ -83,6 +83,17 @@ MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
   return zone->New<MachineSignature>(return_count, param_count, types);
 }
 
+size_t CallDescriptor::FPParameterCount() const {
+  size_t fp_params_count = 0;
+  for (int i = 0; i < static_cast<int>(location_sig_->parameter_count()); ++i) {
+    MachineType type = location_sig_->GetParam(i).GetType();
+    if (IsFloatingPoint(type.representation())) {
+      ++fp_params_count;
+    }
+  }
+  return fp_params_count;
+}
+
 int CallDescriptor::GetStackParameterDelta(
     CallDescriptor const* tail_caller) const {
   // In the IsTailCallForTierUp case, the callee has

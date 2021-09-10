@@ -308,6 +308,16 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // The number of C parameters to this call.
   size_t ParameterCount() const { return location_sig_->parameter_count(); }
 
+  // The number of general purpose C parameters to this call.
+  size_t GPParameterCount() const {
+    size_t fp_param_count = FPParameterCount();
+    DCHECK_GE(ParameterCount(), fp_param_count);
+    return ParameterCount() - fp_param_count;
+  }
+
+  // The number of floating point C parameters to this call.
+  size_t FPParameterCount() const;
+
   // The number of stack parameter slots to the call.
   size_t ParameterSlotCount() const { return param_slot_count_; }
 
