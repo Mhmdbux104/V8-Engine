@@ -16,6 +16,23 @@
       "message": "Backmerge of Georg\u0027s fix. PTAL",
       "revId": "1bfeece1c225cafb78b969748e3c80937366ae2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882a833a_f3468926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123977
+      },
+      "writtenOn": "2021-09-10T15:06:08Z",
+      "side": 1,
+      "message": "rubberstamp lgtm",
+      "revId": "1bfeece1c225cafb78b969748e3c80937366ae2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
