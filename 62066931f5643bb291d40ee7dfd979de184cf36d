@@ -33,6 +33,24 @@
       "message": "LGTM, cool savings! Will be nice to add some tests to test-macro-assembler-arm64.cc to cover this (this is a public method and not tested), but not blocking.",
       "revId": "62066931f5643bb291d40ee7dfd979de184cf36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e056a8_47104b74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-10T17:41:12Z",
+      "side": 1,
+      "message": "Ack, it could be tested, just as other methods like IsImmMovn or IsImmMovz. If they return wrong results, this will manifest as increased code size, or illegal instructions being generated (which happened when I broke the implementation :) ).\nI don\u0027t think I have the time currently to improve test coverage here, so just landing this as-is.",
+      "parentUuid": "9ad064f6_6f3bfcc8",
+      "revId": "62066931f5643bb291d40ee7dfd979de184cf36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
