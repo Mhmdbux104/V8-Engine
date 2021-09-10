@@ -16,6 +16,52 @@
       "message": "PTAL.",
       "revId": "941ef930598ad87d95f364c118ef3f47191503b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fab823_8e1c3807",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-10T13:00:18Z",
+      "side": 1,
+      "message": "nit: could write `uses_pku()` instead.",
+      "range": {
+        "startLine": 101,
+        "startChar": 13,
+        "endLine": 101,
+        "endChar": 66
+      },
+      "revId": "941ef930598ad87d95f364c118ef3f47191503b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e4dfe4_54815188",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-10T13:00:18Z",
+      "side": 1,
+      "message": "You probably meant to set this to `false` at some point? Currently this is an endless loop when uses_mprotect() returns true.",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "941ef930598ad87d95f364c118ef3f47191503b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
