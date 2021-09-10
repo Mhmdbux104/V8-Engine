@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16806f98_50fd8dcf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-09-10T22:51:19Z",
+      "side": 1,
+      "message": "The previous Patchset did not build with MSVC, which did not like having a new template function\n\n  template \u003cCTypeInfo::Identifier type_info_id, typename T\u003e\n  bool V8_EXPORT V8_WARN_UNUSED_RESULT TryCopyAndConvertArrayToCppBuffer(\n      Local\u003cArray\u003e src, T* dst, uint32_t max_length);\n\nwhen there is already another function with the same name and different template parameters:\n\n  template \u003cconst CTypeInfo* type_info, typename T\u003e\n  bool V8_EXPORT V8_WARN_UNUSED_RESULT\n      TryCopyAndConvertArrayToCppBuffer(Local\u003cArray\u003e src, T* dst, uint32_t max_length);\n\nSo I renamed the new function as TryToCopyAndConvertArrayToCppBuffer.",
+      "revId": "ff1688908820a6fdd6662f9ec2c9cb0a73d1d8af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
