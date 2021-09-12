@@ -119,6 +119,24 @@
       "message": "Just saw this CL. Meta-comment: Wouldn\u0027t it be nicer to print to a std::ostream instead? The caller could either pass a std::ofstream or a std::ostringstream. String concatenation is faster via ostringstream anyway, and printing to a file would avoid the temporary string creation.",
       "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5e32de_5ada037f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1460877
+      },
+      "writtenOn": "2021-09-12T15:22:36Z",
+      "side": 1,
+      "message": "Updated to print to a std::ostream, PTAL 😊",
+      "parentUuid": "3a748e49_8ab05ca3",
+      "revId": "546d0d5f0601248c487d33fec545aa58350f1b8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
