@@ -16,6 +16,23 @@
       "message": "Hi Clemens,\n\nThis is a partial backport of https://crrev.com/c/3151959 to beta branch (excludes the SignalHandler changes).",
       "revId": "ee01b34651c40d65eb0aaea895f392606dd0952a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86a544b_2f916b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-13T15:06:39Z",
+      "side": 1,
+      "message": "Lutz, is it OK if we just merge this test fix? Or does this need formal merge approval?",
+      "revId": "ee01b34651c40d65eb0aaea895f392606dd0952a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
