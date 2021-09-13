@@ -33,6 +33,24 @@
       "message": "Nit: All these functions are very similar, do you think it would be worthwhile to use a helper functions or generate using macros?",
       "revId": "e3d7a5c2362b002087b552c8dbe5dd1767cb9340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c3a7461_f86c3b60",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-13T17:58:55Z",
+      "side": 1,
+      "message": "Sg, created a helper function.",
+      "parentUuid": "264f2f11_45d3ec43",
+      "revId": "e3d7a5c2362b002087b552c8dbe5dd1767cb9340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
