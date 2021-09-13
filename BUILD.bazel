@@ -413,6 +413,7 @@ filegroup(
         "include/v8-extension.h",
         "include/v8-external.h",
         "include/v8-fast-api-calls.h",
+        "include/v8-flags.h",
         "include/v8-forward.h",
         "include/v8-function.h",
         "include/v8-function-callback.h",

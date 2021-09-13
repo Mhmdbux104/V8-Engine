@@ -17,6 +17,7 @@
 #include "include/v8-date.h"
 #include "include/v8-extension.h"
 #include "include/v8-fast-api-calls.h"
+#include "include/v8-flags.h"
 #include "include/v8-function.h"
 #include "include/v8-json.h"
 #include "include/v8-locker.h"
@@ -10466,6 +10467,8 @@ bool CopyAndConvertArrayToCppBufferFloat64(Local<Array> src, double* dst,
   return CopyAndConvertArrayToCppBuffer<&v8::kTypeInfoFloat64, double>(
       src, dst, max_length);
 }
+
+bool IsJitless() { return internal::FLAG_jitless; }
 
 }  // namespace v8
 
