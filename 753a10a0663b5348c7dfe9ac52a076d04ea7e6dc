@@ -122,6 +122,24 @@
       "parentUuid": "f7d1b296_505af484",
       "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b0c41c0_d4f9b00c",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-13T06:32:33Z",
+      "side": 1,
+      "message": "Hmm somehow cs generated all broken links for me; they work if you remove the \u0027;drc\u003dfoo\u0027 from the end.\n\nhttps://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/execution/isolate-data.h;l\u003d153\nhttps://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/deoptimizer/deoptimizer.cc;l\u003d628\nhttps://source.chromium.org/chromium/_/chromium/v8/v8.git/+/864e4609f9834ab1e8bdd4acd3a7adc002b4485b:src/deoptimizer/deoptimizer.cc;l\u003d639\n\n\u003e One solution here is to move ExternalReferenceTable to be after both builtins tables. Is that table performance sensitive in this root-offset context, Jakob?\n\nUnfortunately yes, there\u0027s important bits in roots, extrefs, and builtins. I don\u0027t think we\u0027ll get around splitting them all into fast\u0026slow sections for IsolateData purposes, i.e. organizing IsolateData as\n\n roots fast\n extrefs fast\n builtins fast\n builtins slow\n roots slow\n extrefs slow\n \nwhere the \u0027fast\u0027 sections should be as minimal as possible and \u0027slow\u0027 is \u0027all \\ fast\u0027.\n\nLet\u0027s do this in a separate CL, and here change constants as needed, and leave a TODO here pointing at crbug.com/v8/12203.",
+      "parentUuid": "cd8cf86b_5e637a8e",
+      "revId": "753a10a0663b5348c7dfe9ac52a076d04ea7e6dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
