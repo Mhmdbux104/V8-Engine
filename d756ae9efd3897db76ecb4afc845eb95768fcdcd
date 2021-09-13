@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4b0dafc_fdd9a24a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-13T09:20:39Z",
+      "side": 1,
+      "message": "Thanks, looking great now! LGTM from my side as well.\nAs Camillo also LGTMed, setting CQ+2.",
+      "revId": "d756ae9efd3897db76ecb4afc845eb95768fcdcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
