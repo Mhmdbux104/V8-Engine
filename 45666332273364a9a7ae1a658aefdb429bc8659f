@@ -79,6 +79,30 @@
       },
       "revId": "45666332273364a9a7ae1a658aefdb429bc8659f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af528326_78b8d4d1",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1417,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-13T11:00:07Z",
+      "side": 1,
+      "message": "This whole function should really use StringShape too, I\u0027ll change that (and use cage_base for it)",
+      "parentUuid": "bca563af_90be3a8c",
+      "range": {
+        "startLine": 1417,
+        "startChar": 36,
+        "endLine": 1417,
+        "endChar": 38
+      },
+      "revId": "45666332273364a9a7ae1a658aefdb429bc8659f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
