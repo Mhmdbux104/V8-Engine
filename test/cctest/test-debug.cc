@@ -600,8 +600,8 @@ TEST(BreakPointApiIntrinsics) {
     break_point_hit_count = 0;
     v8::Local<v8::debug::WeakMap> weakmap =
         v8::debug::WeakMap::New(env->GetIsolate());
-    CHECK(!weakmap->Set(env.local(), weakmap, v8_num(1)).IsEmpty());
-    CHECK(!weakmap->Get(env.local(), weakmap).IsEmpty());
+    CHECK(!weakmap->Set(env->GetIsolate(), weakmap, v8_num(1)).IsEmpty());
+    CHECK(!weakmap->Get(env->GetIsolate(), weakmap).IsEmpty());
     CHECK_EQ(0, break_point_hit_count);
   }
 
