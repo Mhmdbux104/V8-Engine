@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a208b8cf_bd661520",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6158,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-13T12:49:06Z",
+      "side": 0,
+      "message": "Too bad that this moves the struct far from its only use :( but if that\u0027s more consistent with the style guide that\u0027s fine.",
+      "revId": "6d457a90054db9d88cd69d72c9ca425056a1a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "ed631abc1a64fbb03e2c07df03f686e97c94e1ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b1c069_0789b7ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-13T12:49:06Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ed631abc1a64fbb03e2c07df03f686e97c94e1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
