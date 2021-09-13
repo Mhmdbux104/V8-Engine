@@ -16,6 +16,24 @@
       "message": "Too bad that this moves the struct far from its only use :( but if that\u0027s more consistent with the style guide that\u0027s fine.",
       "revId": "6d457a90054db9d88cd69d72c9ca425056a1a4a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02a9961b_18567ced",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6158,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-13T13:34:56Z",
+      "side": 0,
+      "message": "Agreed, this is the only change I also don\u0027t really like. If you feel the same, let\u0027s move it back to the only use. The style guide is only a recommendation after all.",
+      "parentUuid": "a208b8cf_bd661520",
+      "revId": "6d457a90054db9d88cd69d72c9ca425056a1a4a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
