@@ -33,6 +33,24 @@
       "message": "nit: Please add a comment why we check this way (to avoid side effects in ToInteger).",
       "revId": "285673a2d8c5f08cfcb6800f0576f357111993de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef40e87_5dd2e0eb",
+        "filename": "src/builtins/array-slice.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-13T09:42:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8a0f1b_93f492e6",
+      "revId": "285673a2d8c5f08cfcb6800f0576f357111993de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
