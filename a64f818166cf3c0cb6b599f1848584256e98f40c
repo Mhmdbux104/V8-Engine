@@ -33,6 +33,24 @@
       "message": "Let\u0027s generally pass the {std::ostream} by reference instead of pointer. This matches more what the C++ standard library does, and is also encouraged by the style guide: https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs",
       "revId": "a64f818166cf3c0cb6b599f1848584256e98f40c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e91ca84c_92432641",
+        "filename": "include/v8-message.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1460877
+      },
+      "writtenOn": "2021-09-13T04:23:04Z",
+      "side": 1,
+      "message": "I actually didn\u0027t know that we have a case where we allow passing non-const references. Thanks for the link. Updated to use the same, PTAL.",
+      "parentUuid": "59646c4d_77f31e41",
+      "revId": "a64f818166cf3c0cb6b599f1848584256e98f40c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
