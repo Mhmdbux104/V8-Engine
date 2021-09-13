@@ -51,6 +51,24 @@
       "parentUuid": "264f2f11_45d3ec43",
       "revId": "e3d7a5c2362b002087b552c8dbe5dd1767cb9340",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed67b8c_99fa4a77",
+        "filename": "src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-09-13T18:31:21Z",
+      "side": 1,
+      "message": "Thanks, change still lgtm.",
+      "parentUuid": "8c3a7461_f86c3b60",
+      "revId": "e3d7a5c2362b002087b552c8dbe5dd1767cb9340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
