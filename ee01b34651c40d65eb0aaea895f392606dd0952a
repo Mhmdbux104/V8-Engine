@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b95f78_ecf40f11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-09-13T15:02:50Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nThis is a partial backport of https://crrev.com/c/3151959 to beta branch (excludes the SignalHandler changes).",
+      "revId": "ee01b34651c40d65eb0aaea895f392606dd0952a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
