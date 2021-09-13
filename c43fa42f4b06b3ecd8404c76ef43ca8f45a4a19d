@@ -16,6 +16,24 @@
       "message": "By the way, I had to upload this CL using --bypass-hooks because the C++ linter was giving me problems even though I used git cl format.\n\nI\u0027m not sure what I did wrong.",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef266db_5a615ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1349337
+      },
+      "writtenOn": "2021-09-13T23:06:02Z",
+      "side": 1,
+      "message": "Never mind. It seems like it was an issue with my PATH entry.",
+      "parentUuid": "f1baceb2_c94af2a8",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
