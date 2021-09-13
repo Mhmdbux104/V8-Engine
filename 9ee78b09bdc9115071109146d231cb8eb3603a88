@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c835fa08_22a2ce81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-13T20:12:52Z",
+      "side": 1,
+      "message": "Hi Georg, ptal, the commit message details why I think we can remove load ops from affecting level, lmk if I\u0027m wrong, thanks!\n+Benedikt who reviewed the original change introducing effect levels, fyi.",
+      "revId": "9ee78b09bdc9115071109146d231cb8eb3603a88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
