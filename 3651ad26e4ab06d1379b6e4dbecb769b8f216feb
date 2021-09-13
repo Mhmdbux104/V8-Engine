@@ -16,6 +16,23 @@
       "message": "LGTM",
       "revId": "3651ad26e4ab06d1379b6e4dbecb769b8f216feb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b48698c_39d85205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119605
+      },
+      "writtenOn": "2021-09-13T14:55:17Z",
+      "side": 1,
+      "message": "Sorry for the late reply, I was OOO. LGTM",
+      "revId": "3651ad26e4ab06d1379b6e4dbecb769b8f216feb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
