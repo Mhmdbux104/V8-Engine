@@ -41,6 +41,8 @@ class MarkingBarrier {
   inline bool MarkValue(HeapObject host, HeapObject value);
 
  private:
+  class MarkingObjectVisitor;
+
   using MarkingState = MarkCompactCollector::MarkingState;
 
   inline bool WhiteToGreyAndPush(HeapObject value);

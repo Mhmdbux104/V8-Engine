@@ -4,6 +4,8 @@
 
 #include "src/heap/marking-barrier.h"
 
+#include "src/base/logging.h"
+#include "src/common/globals.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
@@ -15,7 +17,9 @@
 #include "src/heap/marking-worklist-inl.h"
 #include "src/heap/marking-worklist.h"
 #include "src/heap/safepoint.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
+#include "src/objects/visitors.h"
 
 namespace v8 {
 namespace internal {
@@ -71,15 +75,67 @@ void MarkingBarrier::Write(JSArrayBuffer host,
   extension->Mark();
 }
 
+// Marks through strong and weak edges and records slots.
+class MarkingBarrier::MarkingObjectVisitor final : public ObjectVisitor {
+ public:
+  MarkingObjectVisitor(MarkingBarrier* barrier, HeapObject object)
+      : isolate_(barrier->heap_->isolate()),
+        barrier_(barrier),
+        collector_(barrier_->heap_->mark_compact_collector()),
+        object_(object) {}
+
+  void VisitMapPointer(HeapObject object) final {
+    DCHECK(IsReadOnlyHeapObject(object));
+  }
+
+  void VisitPointers(HeapObject host, ObjectSlot start, ObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  void VisitPointers(HeapObject host, MaybeObjectSlot start,
+                     MaybeObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  void VisitCodePointer(HeapObject, CodeObjectSlot) final { UNREACHABLE(); }
+  void VisitCodeTarget(Code, RelocInfo*) final { UNREACHABLE(); }
+  void VisitEmbeddedPointer(Code, RelocInfo*) final { UNREACHABLE(); }
+
+ private:
+  template <typename TSlot>
+  void VisitPointersImpl(HeapObject host, TSlot start, TSlot end) {
+    for (TSlot slot = start; slot < end; ++slot) {
+      typename TSlot::TObject object = slot.Relaxed_Load();
+      HeapObject heap_object;
+      // Mark both, weak and strong edges.
+      if (object.GetHeapObject(isolate_, &heap_object)) {
+        if (barrier_->MarkValue(object_, heap_object) &&
+            barrier_->is_compacting_) {
+          collector_->RecordSlot(object_, HeapObjectSlot(slot), heap_object);
+        }
+      }
+    }
+  }
+
+  Isolate* const isolate_;
+  MarkingBarrier* const barrier_;
+  MarkCompactCollector* const collector_;
+  HeapObject object_;
+};
+
 void MarkingBarrier::Write(DescriptorArray descriptor_array,
                            int number_of_own_descriptors) {
   DCHECK(IsCurrentMarkingBarrier());
-  DCHECK(is_main_thread_barrier_);
-  int16_t raw_marked = descriptor_array.raw_number_of_marked_descriptors();
-  if (NumberOfMarkedDescriptors::decode(collector_->epoch(), raw_marked) <
-      number_of_own_descriptors) {
-    collector_->MarkDescriptorArrayFromWriteBarrier(descriptor_array,
-                                                    number_of_own_descriptors);
+  const int16_t old_marked = NumberOfMarkedDescriptors::decode(
+      collector_->epoch(), descriptor_array.raw_number_of_marked_descriptors());
+  if (old_marked < number_of_own_descriptors) {
+    // Only strongify all slots if the DescriptorArray has already been marked
+    // (and thus has some marked descriptors).
+    MarkingObjectVisitor visitor(this, descriptor_array);
+    Map map = descriptor_array.map();
+    int size = DescriptorArray::BodyDescriptor::SizeOf(map, descriptor_array);
+    DescriptorArray::BodyDescriptor::IterateBody(map, descriptor_array, size,
+                                                 &visitor);
   }
 }
 
