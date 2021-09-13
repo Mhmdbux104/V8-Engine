@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82246917_fe4324ea",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-09-13T18:45:26Z",
+      "side": 1,
+      "message": "Thanks for adding this, I really like the direction of this change. I\u0027m wondering what you think of generating the expected string in a more programmatic manner as well? The broader thought is to make it easier to add more of these tests especially when it comes to handling memory operands etc.",
+      "revId": "252d14f7986bb6ede866f247e9fef33845b1aa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
