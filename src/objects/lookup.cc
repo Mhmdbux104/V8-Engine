@@ -1504,11 +1504,7 @@ ConcurrentLookupIterator::Result ConcurrentLookupIterator::TryGetOwnChar(
   const uint32_t length = static_cast<uint32_t>(string.length());
   if (index >= length) return kGaveUp;
 
-  uint16_t charcode;
-  {
-    SharedStringAccessGuardIfNeeded access_guard(local_isolate);
-    charcode = string.Get(static_cast<int>(index));
-  }
+  uint16_t charcode = string.Get(static_cast<int>(index));
 
   if (charcode > unibrow::Latin1::kMaxChar) return kGaveUp;
 
