@@ -27,6 +27,34 @@
 namespace v8 {
 namespace internal {
 
+void SharedTurboAssembler::Pinsrb(XMMRegister dst, XMMRegister src1,
+                                  Register src2, uint8_t imm8,
+                                  uint32_t* load_pc_offset) {
+  PinsrHelper(this, &Assembler::vpinsrb, &Assembler::pinsrb, dst, src1, src2,
+              imm8, load_pc_offset, {SSE4_1});
+}
+
+void SharedTurboAssembler::Pinsrb(XMMRegister dst, XMMRegister src1,
+                                  Operand src2, uint8_t imm8,
+                                  uint32_t* load_pc_offset) {
+  PinsrHelper(this, &Assembler::vpinsrb, &Assembler::pinsrb, dst, src1, src2,
+              imm8, load_pc_offset, {SSE4_1});
+}
+
+void SharedTurboAssembler::Pinsrw(XMMRegister dst, XMMRegister src1,
+                                  Register src2, uint8_t imm8,
+                                  uint32_t* load_pc_offset) {
+  PinsrHelper(this, &Assembler::vpinsrw, &Assembler::pinsrw, dst, src1, src2,
+              imm8, load_pc_offset);
+}
+
+void SharedTurboAssembler::Pinsrw(XMMRegister dst, XMMRegister src1,
+                                  Operand src2, uint8_t imm8,
+                                  uint32_t* load_pc_offset) {
+  PinsrHelper(this, &Assembler::vpinsrw, &Assembler::pinsrw, dst, src1, src2,
+              imm8, load_pc_offset);
+}
+
 void SharedTurboAssembler::Move(Register dst, uint32_t src) {
   // Helper to paper over the different assembler function names.
 #if V8_TARGET_ARCH_IA32
