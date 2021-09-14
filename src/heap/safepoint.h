@@ -7,6 +7,7 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/local-heap.h"
 #include "src/objects/visitors.h"
@@ -20,15 +21,18 @@ class RootVisitor;
 
 // Used to bring all threads with heap access to a safepoint such that e.g. a
 // garbage collection can be performed.
-class GlobalSafepoint {
+class IsolateSafepoint {
  public:
-  explicit GlobalSafepoint(Heap* heap);
+  explicit IsolateSafepoint(Heap* heap);
 
-  // Wait until unpark operation is safe again
+  // Wait until unpark operation is safe again.
   void WaitInUnpark();
 
-  // Enter the safepoint from a running thread
+  // Enter the safepoint from a running thread.
   void WaitInSafepoint();
+
+  // Waits until safepoint barrier is armed.
+  void WaitUntilArmed(LocalHeap* local_heap);
 
   // Running thread reached a safepoint by parking itself.
   void NotifyPark();
@@ -56,6 +60,7 @@ class GlobalSafepoint {
     base::Mutex mutex_;
     base::ConditionVariable cv_resume_;
     base::ConditionVariable cv_stopped_;
+    base::ConditionVariable cv_armed_;
     bool armed_;
 
     int stopped_ = 0;
@@ -70,14 +75,27 @@ class GlobalSafepoint {
     void WaitUntilRunningThreadsInSafepoint(int running);
 
     void WaitInSafepoint();
+    void WaitUntilArmed(LocalHeap* local_heap);
     void WaitInUnpark();
     void NotifyPark();
   };
 
   enum class StopMainThread { kYes, kNo };
 
-  void EnterSafepointScope(StopMainThread stop_main_thread);
-  void LeaveSafepointScope(StopMainThread stop_main_thread);
+  enum class SafepointKind { kNone, kLocal, kShared };
+
+  void EnterSafepointScope(StopMainThread stop_main_thread, Isolate* initiator);
+  void EnterSafepointScopeWithTracing(StopMainThread stop_main_thread,
+                                      Isolate* initiator);
+  void LeaveSafepointScope(StopMainThread stop_main_thread, Isolate* initiator);
+
+  void StopThreads(StopMainThread stop_main_thread);
+
+  void AcquireToken(SafepointKind collection_kind, Isolate* initiator,
+                    LocalHeap* initiator_local_heap);
+  void ReleaseToken(Isolate* initiator);
+
+  bool SharedCollectionInProgress();
 
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
@@ -118,6 +136,13 @@ class GlobalSafepoint {
 
   int active_safepoint_scopes_;
 
+  base::Mutex token_mutex_;
+  base::ConditionVariable token_cv_;
+  Isolate* token_owner_ = nullptr;
+  int token_scopes_ = 0;
+  SafepointKind token_kind_ = SafepointKind::kNone;
+  bool main_thread_safepoint_requested_ = false;
+
   friend class Heap;
   friend class LocalHeap;
   friend class PersistentHandles;
@@ -126,11 +151,13 @@ class GlobalSafepoint {
 
 class V8_NODISCARD SafepointScope {
  public:
-  V8_EXPORT_PRIVATE explicit SafepointScope(Heap* heap);
+  V8_EXPORT_PRIVATE explicit SafepointScope(Heap* heap,
+                                            Isolate* initiator = nullptr);
   V8_EXPORT_PRIVATE ~SafepointScope();
 
  private:
-  GlobalSafepoint* safepoint_;
+  IsolateSafepoint* safepoint_;
+  Isolate* initiator_;
 };
 
 }  // namespace internal

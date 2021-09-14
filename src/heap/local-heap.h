@@ -200,6 +200,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
 
+  bool SharedCollectionInProgress();
+
   void EnsurePersistentHandles();
 
   void InvokeGCEpilogueCallbacksInSafepoint();
@@ -225,7 +227,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
-  friend class GlobalSafepoint;
+  friend class IsolateSafepoint;
   friend class Heap;
   friend class Isolate;
   friend class ParkedScope;
