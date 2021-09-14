@@ -33,6 +33,23 @@
       "message": "LGTM, how about adding some tests to test-assembler-x64.cc? In AssemblerX64Regmove256bit we check the assembled bytes, maybe we should follow the rest of the test, and actually run the assembled code?\n(Not blocking, we can add tests in subsequent patches)",
       "revId": "f231a48bfd47a268aaf63d846d612a8f3963e5a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b5385a_9528dd7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:53:08Z",
+      "side": 1,
+      "message": "Also, can we add https://bugs.chromium.org/p/v8/issues/detail?id\u003d12228 as a tracking bug? I just filed it to keep track of this work.",
+      "revId": "f231a48bfd47a268aaf63d846d612a8f3963e5a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
