@@ -113,6 +113,17 @@ void WeakObjects::UpdateWeakObjectsInCode(
       });
 }
 
+void WeakObjects::UpdateWeakObjectsInCodeDeoptLiterals(
+    WeakObjectWorklist<OldObjectSlotAndCode>&
+        weak_objects_in_code_deopt_literals) {
+  weak_objects_in_code_deopt_literals.Update(
+      [](OldObjectSlotAndCode slot_in, OldObjectSlotAndCode* slot_out) -> bool {
+        // DeoptimizationLiteralArray is only allocated in old space, so there
+        // is no need to forward the slot address.
+        return false;
+      });
+}
+
 void WeakObjects::UpdateJSWeakRefs(
     WeakObjectWorklist<JSWeakRef>& js_weak_refs) {
   js_weak_refs.Update(

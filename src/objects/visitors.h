@@ -167,6 +167,10 @@ class ObjectVisitor {
   // Visits an off-heap target in the instruction stream.
   virtual void VisitOffHeapTarget(Code host, RelocInfo* rinfo) {}
 
+  // Visits the deoptimization literal array.
+  virtual void VisitDeoptimizationLiteralArrayOwnedByCode(
+      Code host, DeoptimizationLiteralArray literals) {}
+
   // Visits the relocation info using the given iterator.
   void VisitRelocInfo(RelocIterator* it);
 
