@@ -230,10 +230,10 @@ class ParameterizedMemoryProtectionTestWithSignalHandling
       if (uint8_t* write_address = current_handler_scope_->code_address_) {
         // Print to the error output such that we can check against this message
         // in the ASSERT_DEATH_IF_SUPPORTED below.
-        fprintf(stderr, "Writing to %p.\n", write_address);
+        fprintf(stderr, "Writing to code.\n");
         // This write will crash if code is protected.
         *write_address = 0;
-        fprintf(stderr, "Successfully wrote to %p.\n", write_address);
+        fprintf(stderr, "Successfully wrote to code.\n");
       }
     }
 
@@ -313,9 +313,7 @@ TEST_P(ParameterizedMemoryProtectionTestWithSignalHandling, TestSignalHandler) {
           base::OS::Sleep(base::TimeDelta::FromMilliseconds(10));
         } while (uses_mprotect()),  // Only loop for mprotect.
         // Check that the subprocess tried to write, but did not succeed.
-        ::testing::AllOf(
-            ::testing::HasSubstr("Writing to"),
-            ::testing::Not(::testing::HasSubstr("Successfully wrote"))));
+        ::testing::EndsWith("Writing to code.\n"));
   } else {
     base::Optional<CodeSpaceWriteScope> write_scope;
     if (open_write_scope) write_scope.emplace(native_module());
