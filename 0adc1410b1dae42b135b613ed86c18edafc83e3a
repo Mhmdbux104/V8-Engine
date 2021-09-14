@@ -69,6 +69,24 @@
       "parentUuid": "b402332e_02f3f9dc",
       "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17c80825_957a01b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-14T23:29:50Z",
+      "side": 1,
+      "message": "I looked at this failure locally. It\u0027s a symptom of the increase in the deopt exit instruction size due to the increase in # of roots. This particular function has *637* deoptimization_exits_, and I guess the increase in exit instruction size overflowed the max constant table distance.\n\nI\u0027m not an expert in ARM codegen. Jakob, any suggestions here? Check the const pool in the loop here [1]?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/code-generator.cc;l\u003d430-449?q\u003dcode-generator.cc\u0026ss\u003dchromium",
+      "parentUuid": "f8589608_b1e791bd",
+      "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
