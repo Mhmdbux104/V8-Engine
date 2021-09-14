@@ -51,6 +51,24 @@
       "parentUuid": "34bd1977_dd645b61",
       "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e9daeb_f33ba8fa",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T08:17:01Z",
+      "side": 1,
+      "message": "SGTM. As said, I don\u0027t feel strongly, if you want to stick to `WeakMap`.",
+      "parentUuid": "334dda31_a1a70da1",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
