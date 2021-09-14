@@ -86,6 +86,24 @@
       "parentUuid": "eb20a5b3_93911eba",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e6ba7c_c7f28b06",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1349337
+      },
+      "writtenOn": "2021-09-14T16:23:43Z",
+      "side": 1,
+      "message": "\u003e Bringing over V8::SetFlagsFromString() sounds like a good idea.\n\nI\u0027d be happy to handle that in a follow-up if we decide to move forward with this CL. Having looked at the implementation of v8::SetFlagsFromString() and friends, I\u0027m not necessarily sure if it makes sense to have a Flags class because the functions affect global states.\n\n\u003e For one, it\u0027s a mutable flag, so an embedder checking IsJitless() too early might be in for a surprise later.\n\nWhat constitutes \"too early\"? Would it be possible for the value to change after v8::V8::Initialize() is called? If not, I think we can reasonably document that callers should only rely on the value of IsJitless() after initialization.",
+      "parentUuid": "69ea043f_99702d3f",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
