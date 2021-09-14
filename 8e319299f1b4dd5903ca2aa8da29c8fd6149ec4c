@@ -63,6 +63,30 @@
       },
       "revId": "8e319299f1b4dd5903ca2aa8da29c8fd6149ec4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0729b339_5eeeb5ab",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3946,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T19:48:50Z",
+      "side": 1,
+      "message": "Nice, thanks for pointing that out. IIUC that patch changes 3 things, for narrowing ops (store_v8i8_trunc_v8i16 and store_v4i16_trunc_v4i32), the previously used splat of constants, but now they are using v128.const directly, and `convertImplicitDefToConstZero` which sets up a 0 value.\n\nThey don\u0027t cover all other cases of splat with constant (at least in that patch), but I tested locally, and other places (maybe in Binaryen), splat of constant values are converted to v128 const.",
+      "parentUuid": "69bebf86_a447016a",
+      "range": {
+        "startLine": 3946,
+        "startChar": 8,
+        "endLine": 3946,
+        "endChar": 18
+      },
+      "revId": "8e319299f1b4dd5903ca2aa8da29c8fd6149ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
