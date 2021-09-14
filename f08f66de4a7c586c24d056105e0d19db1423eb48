@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10757c8c_7a9ca44b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T12:06:52Z",
+      "side": 1,
+      "message": "Maybe the one character special handling was done especially for base64-SP and removing it hurts us?",
+      "parentUuid": "8ff40bec_54de879f",
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "826c9bda_43e94844",
@@ -72,6 +90,24 @@
       "side": 1,
       "message": "Good question -- tbh I\u0027m not 100% sure if it would still optimise to a single switch if I were to do that.",
       "parentUuid": "b7f3a7cc_df66a27d",
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23009a4e_2537b194",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T12:06:52Z",
+      "side": 1,
+      "message": "Right, probably we would have an additional branch instead of (presumably a single jump table). I would guess that this branch would be pretty well predictable though.\nAll the duplication isn\u0027t that nice IMO and might easily lead to bugs because the two methods are not kept in synd. At the very least I think we should add a comment.",
+      "parentUuid": "598b4f82_f556e690",
       "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
