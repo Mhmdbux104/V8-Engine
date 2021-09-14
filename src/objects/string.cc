@@ -651,6 +651,62 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length) {
                      SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
+namespace {
+template <typename sinkchar>
+V8_INLINE void WriteConsHalfToFlat(
+    String source, sinkchar* sink, int start, int length,
+    PtrComprCageBase cage_base,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
+  DisallowGarbageCollection no_gc;
+  while (true) {
+    DCHECK_LT(0, length);
+    DCHECK_LE(0, start);
+    DCHECK_LE(length, source.length());
+    switch (StringShape(source, cage_base).full_representation_tag()) {
+      case kOneByteStringTag | kExternalStringTag:
+        CopyChars(sink, ExternalOneByteString::cast(source).GetChars() + start,
+                  length);
+        return;
+      case kTwoByteStringTag | kExternalStringTag:
+        CopyChars(sink, ExternalTwoByteString::cast(source).GetChars() + start,
+                  length);
+        return;
+      case kOneByteStringTag | kSeqStringTag:
+        CopyChars(sink,
+                  SeqOneByteString::cast(source).GetChars(no_gc, access_guard) +
+                      start,
+                  length);
+        return;
+      case kTwoByteStringTag | kSeqStringTag:
+        CopyChars(sink,
+                  SeqTwoByteString::cast(source).GetChars(no_gc, access_guard) +
+                      start,
+                  length);
+        return;
+      case kOneByteStringTag | kConsStringTag:
+      case kTwoByteStringTag | kConsStringTag: {
+        String::WriteToFlat(source, sink, start, length, cage_base,
+                            access_guard);
+        return;
+      }
+      case kOneByteStringTag | kSlicedStringTag:
+      case kTwoByteStringTag | kSlicedStringTag: {
+        SlicedString slice = SlicedString::cast(source);
+        unsigned offset = slice.offset();
+        source = slice.parent(cage_base);
+        start += offset;
+        continue;
+      }
+      case kOneByteStringTag | kThinStringTag:
+      case kTwoByteStringTag | kThinStringTag:
+        source = ThinString::cast(source).actual(cage_base);
+        continue;
+    }
+    UNREACHABLE();
+  }
+}
+}  // namespace
+
 // static
 template <typename sinkchar>
 void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
@@ -686,50 +742,49 @@ void String::WriteToFlat(String source, sinkchar* sink, int start, int length,
       case kOneByteStringTag | kConsStringTag:
       case kTwoByteStringTag | kConsStringTag: {
         ConsString cons_string = ConsString::cast(source);
-        String first = cons_string.first(cage_base);
-        int boundary = first.length();
-        int first_length = boundary - start;
-        int second_length = start + length - boundary;
-        if (second_length >= first_length) {
-          // Right hand side is longer.  Recurse over left.
-          if (first_length > 0) {
-            WriteToFlat(first, sink, start, first_length, cage_base,
-                        access_guard);
-            if (start == 0 && cons_string.second(cage_base) == first) {
+        String lhs = cons_string.first(cage_base);
+        int boundary = lhs.length();
+        int lhs_length = boundary - start;
+        int rhs_length = length - lhs_length;
+
+        if (rhs_length >= lhs_length) {
+          // Right hand side is longer. Recurse over left.
+          String rhs = cons_string.second(cage_base);
+          if (lhs_length > 0) {
+            WriteConsHalfToFlat(lhs, sink, start, lhs_length, cage_base,
+                                access_guard);
+            // Fast path copy for the strings that have the same LHS and RHS,
+            // e.g. those created with `x + x`.
+            if (start == 0 && rhs == lhs) {
               CopyChars(sink + boundary, sink, boundary);
               return;
             }
-            sink += boundary - start;
             start = 0;
-            length -= first_length;
+            sink += lhs_length;
+            length -= lhs_length;
           } else {
+            // The start is somewhere inside RHS
             start -= boundary;
           }
-          source = cons_string.second(cage_base);
+          source = rhs;
         } else {
-          // Left hand side is longer.  Recurse over right.
-          if (second_length > 0) {
-            String second = cons_string.second(cage_base);
-            // When repeatedly appending to a string, we get a cons string that
-            // is unbalanced to the left, a list, essentially.  We inline the
-            // common case of sequential one-byte right child.
-            if (second_length == 1) {
-              sink[boundary - start] =
-                  static_cast<sinkchar>(second.Get(0, cage_base, access_guard));
-            } else if (second.IsSeqOneByteString(cage_base)) {
-              CopyChars(
-                  sink + boundary - start,
-                  SeqOneByteString::cast(second).GetChars(no_gc, access_guard),
-                  second_length);
-            } else {
-              WriteToFlat(second, sink + boundary - start, 0, second_length,
-                          cage_base, access_guard);
-            }
-            length -= second_length;
+          // Left hand side is longer. Recurse over right.
+          if (rhs_length > 0) {
+            String rhs = cons_string.second(cage_base);
+            // The LHS is known to be used, so we know we will have to write
+            // lhs_length characters from the end of LHS, and so start at 0 for
+            // the rhs_length characters of the RHS.
+            DCHECK_GT(lhs_length, 0);
+            WriteConsHalfToFlat(rhs, sink + lhs_length, 0, rhs_length,
+                                cage_base, access_guard);
+            length -= rhs_length;
           }
-          source = first;
+          source = lhs;
         }
-        if (length == 0) return;
+        // We did the recursion for the shorter side, and we know that we have
+        // non-zero length overall, so we know that the longer side must have
+        // non-zero length.
+        DCHECK_NE(length, 0);
         continue;
       }
       case kOneByteStringTag | kSlicedStringTag:
