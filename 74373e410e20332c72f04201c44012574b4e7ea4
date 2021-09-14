@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0668fb9_617980bb",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2617,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:46:58Z",
+      "side": 1,
+      "message": "Do we need this 0xff here? Other places that use InputInt8() don\u0027t mask it. Maybe we should move the mask into InputInt8.",
+      "range": {
+        "startLine": 2617,
+        "startChar": 35,
+        "endLine": 2617,
+        "endChar": 41
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e18175be_a40ae924",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3625,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:46:58Z",
+      "side": 1,
+      "message": "const_node seems to be passed down to all these helpers, just to be returned, it isn\u0027t used. Will be nice to restructure a code such that the helpers don\u0027t take a Node* argument.\n\nIt could be too much, but a helper struct:\n\nstruct BicImmResult {\n  BicImmParam p;\n  Node* const_node;\n  Node* other_node;\n}\n\nand change to\nstatic base:Optional\u003cBicImmResult\u003e BicImmHelper() {\n  if (left is 128const)\n    return BicImmResult(p, left, right)\n  ...\n}\n\nwdyt?",
+      "range": {
+        "startLine": 3625,
+        "startChar": 59,
+        "endLine": 3625,
+        "endChar": 69
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd72e524_8591ac77",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3638,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:46:58Z",
+      "side": 1,
+      "message": "IIUC, since these are all defined in an unnamed namespace [0], they have internal linkage, so \"static\" isn\u0027t necessary (or we don\u0027t need the unnamed namespace). Is my understanding correct?\n\n[0] https://en.cppreference.com/w/cpp/language/namespace#Unnamed_namespaces",
+      "range": {
+        "startLine": 3638,
+        "startChar": 0,
+        "endLine": 3638,
+        "endChar": 6
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cb18ec_fd0fe087",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3708,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:46:58Z",
+      "side": 1,
+      "message": "Extract this into a helper (TryEmitS128AndNotImm?) and use it in VisitS128AndNot too?",
+      "range": {
+        "startLine": 3698,
+        "startChar": 0,
+        "endLine": 3708,
+        "endChar": 3
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dc8b31d_8d88b10b",
+        "filename": "test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5675,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T17:46:58Z",
+      "side": 1,
+      "message": "Should we check for s[0]-\u003eInputAt(1) too? (the imm)?",
+      "range": {
+        "startLine": 5675,
+        "startChar": 6,
+        "endLine": 5675,
+        "endChar": 65
+      },
+      "revId": "74373e410e20332c72f04201c44012574b4e7ea4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
