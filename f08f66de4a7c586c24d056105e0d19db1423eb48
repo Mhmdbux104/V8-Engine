@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826c9bda_43e94844",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-14T10:27:56Z",
+      "side": 1,
+      "message": "note: I\u0027m not sure if the sliced and thin cases are worth the extra code...",
+      "range": {
+        "startLine": 692,
+        "startChar": 6,
+        "endLine": 692,
+        "endChar": 10
+      },
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
