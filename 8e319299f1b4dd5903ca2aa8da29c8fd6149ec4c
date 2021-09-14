@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c21aed2_097fef05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T18:09:50Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "8e319299f1b4dd5903ca2aa8da29c8fd6149ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dfb2d9_1e76dc21",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3946,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-14T18:09:50Z",
+      "side": 1,
+      "message": "fyi, i filed a bug about pattern matching https://crbug.com/v8/12229\nright now we match only on s128const nodes, and if the input is a i32x4.splat(0), we will fail to match it.",
+      "range": {
+        "startLine": 3946,
+        "startChar": 8,
+        "endLine": 3946,
+        "endChar": 18
+      },
+      "revId": "8e319299f1b4dd5903ca2aa8da29c8fd6149ec4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
