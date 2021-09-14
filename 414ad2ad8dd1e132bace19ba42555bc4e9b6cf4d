@@ -33,6 +33,24 @@
       "message": "Formatting?",
       "revId": "414ad2ad8dd1e132bace19ba42555bc4e9b6cf4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9b909f7_d2ab9d35",
+        "filename": "src/diagnostics/riscv64/disasm-riscv64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2048,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-14T07:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7326ae94_bd199ec7",
+      "revId": "414ad2ad8dd1e132bace19ba42555bc4e9b6cf4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
