@@ -33,6 +33,24 @@
       "message": "thanks for revert it for me.",
       "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b402332e_02f3f9dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-14T22:34:23Z",
+      "side": 1,
+      "message": "so... I try to reproduce this in the reland CL on https://chromium-review.googlesource.com/c/v8/v8/+/3160324 but I cannot find a \"V8 Linux - arm - sim  \" trybot there. Which tryBot should I try on reland CL? I only find arm sim with Mac, but not linux.",
+      "parentUuid": "00f0e9e7_7803ba5b",
+      "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
