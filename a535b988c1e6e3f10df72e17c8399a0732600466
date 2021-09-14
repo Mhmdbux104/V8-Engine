@@ -33,6 +33,24 @@
       "message": "How about also updating the exported name to `v8::debug::EphemeronHashTable`? I don\u0027t all that strong about it, but it\u0027d make it more obvious that it\u0027s not giving you a JS WeakMap.",
       "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "334dda31_a1a70da1",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-09-14T08:11:48Z",
+      "side": 1,
+      "message": "How about WeakTable, then? I am not a big fan of \u0027ephemeron table\u0027 because almost no one knows what it means.",
+      "parentUuid": "34bd1977_dd645b61",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
