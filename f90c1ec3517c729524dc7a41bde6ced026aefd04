@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650a3543_9de7218a",
+        "filename": "src/codegen/riscv64/assembler-riscv64.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-09-14T02:29:47Z",
+      "side": 0,
+      "message": "Style-wise, it seems like this empty line should not be removed.",
+      "revId": "f90c1ec3517c729524dc7a41bde6ced026aefd04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
