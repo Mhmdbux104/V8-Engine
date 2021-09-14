@@ -16,6 +16,23 @@
       "message": "FYI: It looks like this also broke the arm sim bots: https://ci.chromium.org/p/v8/g/ports/console",
       "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1e8523_7a519ac6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2021-09-14T19:06:33Z",
+      "side": 1,
+      "message": "thanks for revert it for me.",
+      "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
