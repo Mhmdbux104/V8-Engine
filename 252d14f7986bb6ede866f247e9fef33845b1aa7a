@@ -34,6 +34,24 @@
       "parentUuid": "82246917_fe4324ea",
       "revId": "252d14f7986bb6ede866f247e9fef33845b1aa7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00238628_17e45d06",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2021-09-14T17:54:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3a70695e_6211ac74",
+      "revId": "252d14f7986bb6ede866f247e9fef33845b1aa7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
