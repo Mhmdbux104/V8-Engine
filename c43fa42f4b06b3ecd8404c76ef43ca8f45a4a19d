@@ -34,6 +34,40 @@
       "parentUuid": "f1baceb2_c94af2a8",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2267c9_8f75cdfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-14T08:52:54Z",
+      "side": 1,
+      "message": "+Leszek as another API owner as this exposes whether JIT is enabled or not (which the embedder could already track themselves)",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb20a5b3_93911eba",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-14T08:52:54Z",
+      "side": 1,
+      "message": "I wonder if we should also bring over V8::SetFlagsFromString() here and encapsulate this into some Flags class.",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
