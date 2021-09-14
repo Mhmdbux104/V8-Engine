@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86623c29_c21fedd8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-14T13:55:10Z",
+      "side": 1,
+      "message": "nit: maybe create a little helper for this since it\u0027s used in a couple of places.",
+      "range": {
+        "startLine": 219,
+        "startChar": 11,
+        "endLine": 219,
+        "endChar": 61
+      },
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503941e6_588bab35",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-14T13:55:10Z",
+      "side": 1,
+      "message": "nit: set_map_no_write_barrier(value, kRelaxedStore) or default params, since this method is likely going to be inlined anyway.",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 55
+      },
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acd225b9_818f0bfb",
         "filename": "src/objects/string-table.cc",
         "patchSetId": 5
