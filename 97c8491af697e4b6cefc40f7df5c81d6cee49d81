@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a03f49a_eaaf0cff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-14T01:04:45Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/3156585 with the reduction of 2MB address space in this patch,  we can make sure that (offset+0x800) can be properly represented by int32. ",
+      "revId": "97c8491af697e4b6cefc40f7df5c81d6cee49d81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
