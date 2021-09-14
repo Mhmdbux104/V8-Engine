@@ -104,6 +104,30 @@
       },
       "revId": "844f210fec0994fe809f041f747f358d4ecd3e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec4f1b8_5cd807b4",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-09-14T19:12:24Z",
+      "side": 1,
+      "message": "Right, since Benedikt was also worried about the confusion with JS WeakMap, I renamed the class to EphemeronTable. I hope that makes more sense...",
+      "parentUuid": "0c005fe8_72150d0a",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 573,
+        "endChar": 13
+      },
+      "revId": "844f210fec0994fe809f041f747f358d4ecd3e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
