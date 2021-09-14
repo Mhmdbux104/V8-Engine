@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070e2ad5_79247ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-14T15:39:23Z",
+      "side": 1,
+      "message": "Let\u0027s see how it looks like...",
+      "revId": "b25be0f89c16990f66bb8562523614c3cf01f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0628397_9c58e684",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-14T15:39:23Z",
+      "side": 1,
+      "message": "nit: verb missing?",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "b25be0f89c16990f66bb8562523614c3cf01f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "072eb197_31a9976d",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-14T15:39:23Z",
+      "side": 1,
+      "message": "How does milo render long category names? We have very long builder names. If milo doesn\u0027t shorten this and tries to display all of them, then we\u0027d have a very large screen...",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "b25be0f89c16990f66bb8562523614c3cf01f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
