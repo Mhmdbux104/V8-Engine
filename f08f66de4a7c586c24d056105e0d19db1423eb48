@@ -22,6 +22,86 @@
       },
       "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7f3a7cc_df66a27d",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T11:30:33Z",
+      "side": 1,
+      "message": "Couldn\u0027t we get rid of all the code duplication by just handling the ConsString case and calling the (inlined) function (with a different name) afterwards?",
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23028cb9_0fb9fa60",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T11:30:33Z",
+      "side": 1,
+      "message": "nit: Maybe \"Inline left\" is better now.",
+      "range": {
+        "startLine": 751,
+        "startChar": 40,
+        "endLine": 751,
+        "endChar": 52
+      },
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cf53147_e39fd1cc",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T11:30:33Z",
+      "side": 1,
+      "message": "nit: Can you move this to the definition of lhs above (and remove it from line 773)?",
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c069ee_8cd94bd4",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-14T11:30:33Z",
+      "side": 1,
+      "message": "nit: similar to 751, maybe \"Inline right\"",
+      "range": {
+        "startLine": 771,
+        "startChar": 39,
+        "endLine": 771,
+        "endChar": 51
+      },
+      "revId": "f08f66de4a7c586c24d056105e0d19db1423eb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
