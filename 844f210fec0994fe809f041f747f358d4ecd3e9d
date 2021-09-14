@@ -16,6 +16,46 @@
       "message": "Also adding mlippautz@ - Michael, could you take a look at the api.h change, please?",
       "revId": "844f210fec0994fe809f041f747f358d4ecd3e9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73606034_082f153b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-14T14:21:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "844f210fec0994fe809f041f747f358d4ecd3e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d5c21a_934c371b",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-14T14:21:28Z",
+      "side": 1,
+      "message": "Is it important that the new WeakMap implementation doesn\u0027t directly handle IsTerminatingExecution() but expects the user to do so? If yes, please add a comment to the interface.\n\n(It\u0027s slightly different to JS WeakMap which may be worth pointing out.)",
+      "range": {
+        "startLine": 573,
+        "startChar": 6,
+        "endLine": 573,
+        "endChar": 13
+      },
+      "revId": "844f210fec0994fe809f041f747f358d4ecd3e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
