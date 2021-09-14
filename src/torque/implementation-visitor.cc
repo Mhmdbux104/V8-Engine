@@ -4665,7 +4665,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
                      << " TorqueGeneratedFactory<Impl>::" << function_name
                      << "(" << parameters.str() << ") {\n";
 
-        factory_impl << " int size = ";
+        factory_impl << "  int size = ";
         const ClassType* super = type->GetSuperClass();
         std::string gen_name = "TorqueGenerated" + type->name();
         std::string gen_name_T =
@@ -4685,13 +4685,14 @@ void ImplementationVisitor::GenerateClassDefinitions(
 
         factory_impl << ");\n";
         factory_impl << "  Map map = factory()->read_only_roots()."
-                     << SnakeifyString(type->name()) << "_map();";
+                     << SnakeifyString(type->name()) << "_map();\n";
         factory_impl << "  HeapObject result =\n";
-        factory_impl << "    factory()->AllocateRawWithImmortalMap(size, "
+        factory_impl << "      factory()->AllocateRawWithImmortalMap(size, "
                         "allocation_type, map);\n";
-        factory_impl << "    WriteBarrierMode write_barrier_mode =\n"
-                     << "       allocation_type == AllocationType::kYoung\n"
-                     << "       ? SKIP_WRITE_BARRIER : UPDATE_WRITE_BARRIER;\n";
+        factory_impl << "  WriteBarrierMode write_barrier_mode =\n"
+                     << "      allocation_type == AllocationType::kYoung\n"
+                     << "      ? SKIP_WRITE_BARRIER : UPDATE_WRITE_BARRIER;\n";
+        factory_impl << "  USE(write_barrier_mode);\n";
         factory_impl << "  " << type->HandlifiedCppTypeName()
                      << " result_handle(" << type->name()
                      << "::cast(result), factory()->isolate());\n";

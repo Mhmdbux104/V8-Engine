@@ -131,6 +131,34 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodeTarget(
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }
 
+template <typename ConcreteVisitor, typename MarkingState>
+void MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitDeoptimizationLiteralArrayOwnedByCode(
+        Code host, DeoptimizationLiteralArray literals) {
+  // First transition the literals array to grey if it isn't already.
+  concrete_visitor()->marking_state()->WhiteToGrey(literals);
+  // Then transition to black. If it's already black, then there is no need to
+  // do any of the following.
+  if (!concrete_visitor()->ShouldVisit(literals)) return;
+
+  for (int i = 0; i < literals.length(); ++i) {
+    Object maybe_smi = literals.objects(i);
+    if (!maybe_smi.IsHeapObject()) continue;
+    HeapObject object = HeapObject::cast(maybe_smi);
+    if (!concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
+      if (host.IsWeakObject(object)) {
+        HeapObjectSlot slot(literals.address() +
+                            DeoptimizationLiteralArray::kObjectsOffset +
+                            i * kTaggedSize);
+        weak_objects_->weak_objects_in_code_deopt_literals.Push(
+            task_id_, std::make_pair(slot, host));
+      } else {
+        MarkObject(host, object);
+      }
+    }
+  }
+}
+
 // ===========================================================================
 // Object participating in bytecode flushing =================================
 // ===========================================================================
@@ -505,6 +533,21 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   weak_objects_->transition_arrays.Push(task_id_, array);
+  return size;
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitDeoptimizationLiteralArray(Map map,
+                                    DeoptimizationLiteralArray object) {
+  if (!concrete_visitor()->ShouldVisit(object)) return 0;
+  this->VisitMapPointer(object);
+  int size = DeoptimizationLiteralArray::BodyDescriptor::SizeOf(map, object);
+
+  // If this object is visited directly, such as if it is held by a Handle, then
+  // all of its pointers are considered strong.
+  DeoptimizationLiteralArray::BodyDescriptor::IteratePointers(
+      object, DeoptimizationLiteralArray::kObjectsOffset, size, this);
   return size;
 }
 

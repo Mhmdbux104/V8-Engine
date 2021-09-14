@@ -5,6 +5,7 @@
 #include "src/objects/visitors.h"
 
 #include "src/codegen/reloc-info.h"
+#include "src/objects/slots-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -20,6 +21,12 @@ const char* RootVisitor::RootName(Root root) {
       break;
   }
   UNREACHABLE();
+}
+
+void RootVisitor::VisitRunningCode(Code code) {
+  // For most visitors, currently running Code is no different than any other
+  // on-stack pointer.
+  VisitRootPointer(Root::kStackRoots, nullptr, FullObjectSlot(&code));
 }
 
 void ObjectVisitor::VisitRelocInfo(RelocIterator* it) {

@@ -88,6 +88,9 @@ class RootVisitor {
     UNREACHABLE();
   }
 
+  // Visits a single pointer which is Code from the execution stack.
+  V8_EXPORT_PRIVATE virtual void VisitRunningCode(Code code);
+
   // Intended for serialization/deserialization checking: insert, or
   // check for the presence of, a tag at this position in the stream.
   // Also used for marking up GC roots in heap snapshots.
@@ -166,6 +169,10 @@ class ObjectVisitor {
 
   // Visits an off-heap target in the instruction stream.
   virtual void VisitOffHeapTarget(Code host, RelocInfo* rinfo) {}
+
+  // Visits the deoptimization literal array.
+  virtual void VisitDeoptimizationLiteralArrayOwnedByCode(
+      Code host, DeoptimizationLiteralArray literals) {}
 
   // Visits the relocation info using the given iterator.
   void VisitRelocInfo(RelocIterator* it);
