@@ -83,6 +83,17 @@ MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
   return zone->New<MachineSignature>(return_count, param_count, types);
 }
 
+size_t CallDescriptor::FPParameterCount() const {
+  size_t fp_params_count = 0;
+  for (int i = 0; i < static_cast<int>(location_sig_->parameter_count()); ++i) {
+    MachineType type = location_sig_->GetParam(i).GetType();
+    if (IsFloatingPoint(type.representation())) {
+      ++fp_params_count;
+    }
+  }
+  return fp_params_count;
+}
+
 int CallDescriptor::GetStackParameterDelta(
     CallDescriptor const* tail_caller) const {
   // In the IsTailCallForTierUp case, the callee has
@@ -206,6 +217,45 @@ int CallDescriptor::CalculateFixedFrameSize(CodeKind code_kind) const {
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
   UNREACHABLE();
+}
+
+EncodedCSignature EncodedCSignature::kInvalid = {
+    0, EncodedCSignature::kInvalidParamCount};
+
+bool EncodedCSignature::IsFloat(int index) const {
+  return (bitfield_ & (static_cast<uint32_t>(1) << index)) != 0;
+}
+
+void EncodedCSignature::SetFloat(int index) {
+  bitfield_ |= (static_cast<uint32_t>(1) << index);
+}
+
+EncodedCSignature::EncodedCSignature(compiler::CallDescriptor* desc) {
+  parameter_count_ = static_cast<int>(desc->ParameterCount());
+  for (int i = 0; i < parameter_count_; ++i) {
+    if (IsFloatingPoint(desc->GetParameterType(i).representation())) {
+      SetFloat(i);
+    }
+  }
+  DCHECK_EQ(1, desc->ReturnCount());
+  if (IsFloatingPoint(desc->GetReturnType(0).representation())) {
+    SetFloat(EncodedCSignature::kReturnIndex);
+  }
+}
+
+EncodedCSignature::EncodedCSignature(const CFunctionInfo* signature) {
+  parameter_count_ = static_cast<int>(signature->ArgumentCount());
+  for (int i = 0; i < parameter_count_; ++i) {
+    if (CTypeInfo::IsFloatingPointType(signature->ArgumentInfo(i).GetType())) {
+      SetFloat(i);
+    }
+  }
+  if (signature->HasOptions()) {
+    parameter_count_++;
+  }
+  if (CTypeInfo::IsFloatingPointType(signature->ReturnInfo().GetType())) {
+    SetFloat(EncodedCSignature::kReturnIndex);
+  }
 }
 
 CallDescriptor* Linkage::ComputeIncoming(Zone* zone,

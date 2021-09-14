@@ -6698,7 +6698,304 @@ TEST(RunCallCFunction9) {
              m.Call(x));
   }
 }
-#endif  // USE_SIMULATOR
+
+#endif  // !USE_SIMULATOR
+
+#ifdef V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+#define IF_SIMULATOR_ADD_SIGNATURE                      \
+  compiler::EncodedCSignature sig(m.call_descriptor()); \
+  m.main_isolate()                                      \
+      ->CurrentPerIsolateThreadData()                   \
+      ->simulator()                                     \
+      ->AddSignatureForTarget(func_address, sig);
+#else
+#define IF_SIMULATOR_ADD_SIGNATURE
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
+#define EXTERNAL_REF_FROM_FUNC(FUNC)                                   \
+  Address func_address = FUNCTION_ADDR(&FUNC);                         \
+  ExternalReference::Type func_type = ExternalReference::BUILTIN_CALL; \
+  ApiFunction func(func_address);                                      \
+  ExternalReference ref = ExternalReference::Create(&func, func_type);
+
+namespace {
+
+void CheckEqual(double expected, double actual) {
+  if (std::isnan(expected)) {
+    CHECK(std::isnan(actual));
+  } else {
+    CHECK_EQ(actual, expected);
+  }
+}
+
+void CheckLessOrEqual(double actual, double expected) {
+  if (std::isnan(expected)) {
+    CHECK(std::isnan(actual));
+  } else if (std::isnan(actual)) {
+    return;
+  } else {
+    CHECK_LE(actual, expected);
+  }
+}
+
+const double foo_result = 3.14;
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+union MixedType {
+  int64_t int64_value;
+  double double_value;
+};
+
+MixedType double_foo0() {
+  MixedType ret;
+  ret.double_value = foo_result;
+  return ret;
+}
+
+MixedType double_foo1(MixedType x) {
+  MixedType ret;
+  ret.double_value = x.double_value;
+  return ret;
+}
+
+MixedType double_foo2(MixedType x, MixedType y) {
+  MixedType ret;
+  ret.double_value = x.double_value * 10 + y.double_value;
+  return ret;
+}
+
+MixedType double_foo8(MixedType a, MixedType b, MixedType c, MixedType d,
+                      MixedType e, MixedType f, MixedType g, MixedType h) {
+  MixedType ret;
+  ret.double_value = a.double_value + b.double_value + c.double_value +
+                     d.double_value + e.double_value + f.double_value +
+                     g.double_value + h.double_value;
+  return ret;
+}
+
+MixedType double_foo9(MixedType a, MixedType b, MixedType c, MixedType d,
+                      MixedType e, MixedType f, MixedType g, MixedType h,
+                      MixedType i) {
+  MixedType ret;
+  ret.double_value = a.double_value + b.double_value + c.double_value +
+                     d.double_value + e.double_value + f.double_value +
+                     g.double_value + h.double_value + i.double_value;
+  return ret;
+}
+
+MixedType double_foo10(MixedType a, MixedType b, MixedType c, MixedType d,
+                       MixedType e, MixedType f, MixedType g, MixedType h,
+                       MixedType i, MixedType j) {
+  MixedType ret;
+  ret.double_value = a.double_value + b.double_value + c.double_value +
+                     d.double_value + e.double_value + f.double_value +
+                     g.double_value + h.double_value + i.double_value +
+                     j.int64_value;
+  return ret;
+}
+
+MixedType int_foo10(MixedType a, MixedType b, MixedType c, MixedType d,
+                    MixedType e, MixedType f, MixedType g, MixedType h,
+                    MixedType i, MixedType j) {
+  MixedType ret;
+  ret.double_value = a.int64_value + b.int64_value + c.int64_value +
+                     d.int64_value + e.int64_value + f.int64_value +
+                     g.int64_value + h.int64_value + i.int64_value +
+                     j.double_value;
+  return ret;
+}
+#else   // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+double double_foo0() { return foo_result; }
+
+double double_foo1(double x) { return x; }
+
+double double_foo2(double x, double y) { return x * 10 + y; }
+
+double double_foo8(double a, double b, double c, double d, double e, double f,
+                   double g, double h) {
+  return a + b + c + d + e + f + g + h;
+}
+
+double double_foo9(double a, double b, double c, double d, double e, double f,
+                   double g, double h, double i) {
+  return a + b + c + d + e + f + g + h + i;
+}
+
+double double_foo10(double a, double b, double c, double d, double e, double f,
+                    double g, double h, double i, int64_t j) {
+  return a + b + c + d + e + f + g + h + i + j;
+}
+
+double int_foo10(int64_t a, int64_t b, int64_t c, int64_t d, int64_t e,
+                 int64_t f, int64_t g, int64_t h, int64_t i, double j) {
+  return a + b + c + d + e + f + g + h + i + j;
+}
+#endif  // defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+
+}  // namespace
+
+TEST(RunCallDoubleCFunction0) {
+  RawMachineAssemblerTester<double> m;
+  EXTERNAL_REF_FROM_FUNC(double_foo0)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(m.CallCFunction(function, MachineType::Float64()));
+  CheckEqual(foo_result, m.Call());
+}
+
+TEST(RunCallDoubleCFunction1) {
+  RawMachineAssemblerTester<double> m(MachineType::Float64());
+  EXTERNAL_REF_FROM_FUNC(double_foo1)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0))));
+  FOR_FLOAT64_INPUTS(x) { CheckEqual(x, m.Call(x)); }
+}
+
+TEST(RunCallDoubleCFunction2) {
+  RawMachineAssemblerTester<double> m(MachineType::Float64(),
+                                      MachineType::Float64());
+  EXTERNAL_REF_FROM_FUNC(double_foo2)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1))));
+  FOR_FLOAT64_INPUTS(x) {
+    if (std::isnan(x)) continue;
+    FOR_FLOAT64_INPUTS(y) { CheckEqual(x * 10 + y, m.Call(x, y)); }
+  }
+}
+
+TEST(RunCallDoubleCFunction8) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64());
+  EXTERNAL_REF_FROM_FUNC(double_foo8)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(0);
+  m.Return(m.CallCFunction(function, MachineType::Float64(),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param),
+                           std::make_pair(MachineType::Float64(), param)));
+  FOR_FLOAT64_INPUTS(x) {
+    double diff = std::fabs(x * 8.0 - m.Call(x));
+    CheckLessOrEqual(diff, std::numeric_limits<double>::epsilon());
+  }
+}
+
+TEST(RunCallDoubleCFunction9) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64());
+  EXTERNAL_REF_FROM_FUNC(double_foo9)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  Node* param = m.Parameter(0);
+  m.Return(m.CallCFunction(
+      function, MachineType::Float64(),
+      std::make_pair(MachineType::Float64(), param),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(1))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(2))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(3))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(4))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(5))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(6))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(7))),
+      std::make_pair(MachineType::Float64(),
+                     m.Float64Add(param, m.Float64Constant(8)))));
+  FOR_FLOAT64_INPUTS(x) {
+    double diff = x * 9.0 + 36.0 - m.Call(x);
+    CheckLessOrEqual(diff, std::numeric_limits<double>::epsilon());
+  }
+}
+
+TEST(RunCallDoubleCFunction10) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Float64(), MachineType::Float64(), MachineType::Float64(),
+      MachineType::Int64());
+  EXTERNAL_REF_FROM_FUNC(double_foo10)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Float64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(9))));
+  FOR_INT64_INPUTS(x) {
+    double c = m.Call(1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, x);
+    double diff = 45.0 + x - c;
+    CheckLessOrEqual(fabs(diff), std::numeric_limits<double>::epsilon());
+  }
+}
+
+TEST(RunCallIntCFunction10) {
+  RawMachineAssemblerTester<double> m(
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Int64(), MachineType::Int64(), MachineType::Int64(),
+      MachineType::Float64());
+  EXTERNAL_REF_FROM_FUNC(int_foo10)
+  IF_SIMULATOR_ADD_SIGNATURE
+
+  Node* function = m.ExternalConstant(ref);
+  m.Return(
+      m.CallCFunction(function, MachineType::Float64(),
+                      std::make_pair(MachineType::Int64(), m.Parameter(0)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(1)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(2)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(3)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(4)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(5)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(6)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(7)),
+                      std::make_pair(MachineType::Int64(), m.Parameter(8)),
+                      std::make_pair(MachineType::Float64(), m.Parameter(9))));
+  FOR_FLOAT64_INPUTS(x) {
+    double c = m.Call(static_cast<int64_t>(1), static_cast<int64_t>(2),
+                      static_cast<int64_t>(3), static_cast<int64_t>(4),
+                      static_cast<int64_t>(5), static_cast<int64_t>(6),
+                      static_cast<int64_t>(7), static_cast<int64_t>(8),
+                      static_cast<int64_t>(9), x);
+    double diff = 45.0 + x - c;
+    CheckLessOrEqual(fabs(diff), std::numeric_limits<double>::epsilon());
+  }
+}
+#endif  // V8_ENABLE_FP_PARAMS_IN_C_LINKAGE
 
 #if V8_TARGET_ARCH_64_BIT
 // TODO(titzer): run int64 tests on all platforms when supported.
