@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "448b3034_69122e31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-09-14T10:03:26Z",
+      "side": 1,
+      "message": "Not sure how good the console looks, but we have it.\nPTAL\nThanks!",
+      "revId": "065923bd8b598f17a241a222362bdd0c17a29431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
