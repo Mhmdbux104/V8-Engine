@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9440dd59_675a8880",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-14T11:51:13Z",
+      "side": 1,
+      "message": "PTAL (this fixes https://ci.chromium.org/p/v8/builders/ci/V8%20iOS%20-%20sim).",
+      "revId": "ddb5189cb84f76a9e190a067d40ec1fee2eabef0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
