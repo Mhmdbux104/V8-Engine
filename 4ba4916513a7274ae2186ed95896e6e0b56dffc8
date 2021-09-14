@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0951e3e_699d29a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-14T13:22:18Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "4ba4916513a7274ae2186ed95896e6e0b56dffc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2a1a67b_5f3c6117",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-14T13:22:18Z",
+      "side": 1,
+      "message": "It seems that having\n  PtrComprCageBase cage_base(isolate());\nand using cage_base directly would be better for the shared cage case (when isolate !\u003d cage_base).",
+      "revId": "4ba4916513a7274ae2186ed95896e6e0b56dffc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
