@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d920e1e9_2f2d01bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-09-14T08:40:03Z",
+      "side": 1,
+      "message": "I am not sure what implications it would have to plug in another context. Are you sure we would not that invoke some arbitrary JS if the context is manipulated?\n\nUsing a nested hashtable would perhaps make more sense. Let me try that in a follow-up CL.",
+      "parentUuid": "6a909507_f4b10839",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34bd1977_dd645b61",
@@ -67,6 +85,24 @@
       "side": 1,
       "message": "SGTM. As said, I don\u0027t feel strongly, if you want to stick to `WeakMap`.",
       "parentUuid": "334dda31_a1a70da1",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c0f131_8d69f6e9",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1118629
+      },
+      "writtenOn": "2021-09-14T08:40:03Z",
+      "side": 1,
+      "message": "Let us stick to WeakMap.",
+      "parentUuid": "75e9daeb_f33ba8fa",
       "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
