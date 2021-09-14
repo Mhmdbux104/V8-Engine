@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a909507_f4b10839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T07:09:45Z",
+      "side": 1,
+      "message": "LGTM with comments.\n\nWe should really get rid of the exception meta data context ASAP. I think we should require the caller to provide the same context that the exception belongs to, and then use that context to allocate the meta data object. Or if that\u0027s not possible, we should expose a simple ObjectHashTable and use that to store the metadata rather than a full blown v8::Object.",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34bd1977_dd645b61",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T07:09:45Z",
+      "side": 1,
+      "message": "How about also updating the exported name to `v8::debug::EphemeronHashTable`? I don\u0027t all that strong about it, but it\u0027d make it more obvious that it\u0027s not giving you a JS WeakMap.",
+      "revId": "a535b988c1e6e3f10df72e17c8399a0732600466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

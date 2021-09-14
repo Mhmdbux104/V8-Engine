@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f7d5f0f_ac27ffa9",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T07:09:45Z",
+      "side": 1,
+      "message": "We usually stick to `Utils::ToLocal(value)`, which also uses the type mapping declared in the header.",
+      "parentUuid": "dfa553f0_a10d21a7",
+      "range": {
+        "startLine": 1189,
+        "startChar": 9,
+        "endLine": 1189,
+        "endChar": 20
+      },
+      "revId": "7c463b12b3a052f7cb906a2c3a901bae9da3879e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d5e3aca_07ae85c1",
         "filename": "src/debug/debug-interface.cc",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-13T20:36:59Z",
       "side": 1,
       "message": "Note that this changes the signature - looking at implementation of EphemeronHashTable::Put, it looks like it cannot return an empty handle.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 0,
+        "endLine": 1192,
+        "endChar": 18
+      },
+      "revId": "7c463b12b3a052f7cb906a2c3a901bae9da3879e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02aa688_8a3e09dd",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T07:09:45Z",
+      "side": 1,
+      "message": "Yep, this makes sense. It\u0027ll crash on OOM.",
+      "parentUuid": "2d5e3aca_07ae85c1",
       "range": {
         "startLine": 1192,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-13T20:36:59Z",
       "side": 1,
       "message": "While this might look suspicious, this is what JSWeakCollection calls (see https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/5cd74c24306acd5225dc674c97302e31538a5de4:src/objects/objects.cc;l\u003d6393;drc\u003d30f5140fb0c7809ec1bf6f5eac7c61b197b0fc20).",
+      "range": {
+        "startLine": 1209,
+        "startChar": 44,
+        "endLine": 1209,
+        "endChar": 45
+      },
+      "revId": "7c463b12b3a052f7cb906a2c3a901bae9da3879e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ff6d7c_579e0fb3",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-14T07:09:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cff0f146_113b74da",
       "range": {
         "startLine": 1209,
         "startChar": 44,
