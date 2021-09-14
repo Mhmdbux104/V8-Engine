@@ -20,6 +20,7 @@ struct Ephemeron {
 
 using HeapObjectAndSlot = std::pair<HeapObject, HeapObjectSlot>;
 using HeapObjectAndCode = std::pair<HeapObject, Code>;
+using OldObjectSlotAndCode = std::pair<HeapObjectSlot, Code>;
 class EphemeronHashTable;
 class JSFunction;
 class SharedFunctionInfo;
@@ -55,6 +56,8 @@ class TransitionArray;
      Optimize this by adding a different storage for old space. */           \
   F(HeapObjectAndSlot, weak_references, WeakReferences)                      \
   F(HeapObjectAndCode, weak_objects_in_code, WeakObjectsInCode)              \
+  F(OldObjectSlotAndCode, weak_objects_in_code_deopt_literals,               \
+    WeakObjectsInCodeDeoptLiterals)                                          \
   F(JSWeakRef, js_weak_refs, JSWeakRefs)                                     \
   F(WeakCell, weak_cells, WeakCells)                                         \
   F(SharedFunctionInfo, code_flushing_candidates, CodeFlushingCandidates)    \

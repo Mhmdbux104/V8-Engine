@@ -27,3 +27,10 @@ extern class BytecodeArray extends FixedArrayBase {
 }
 
 extern class CodeDataContainer extends HeapObject;
+
+// Just like a fixed array, but the objects array uses custom weakness.
+@export
+class DeoptimizationLiteralArray extends HeapObject {
+  const length: Smi;
+  weak objects[length]: Object;
+}
