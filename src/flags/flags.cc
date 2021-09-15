@@ -373,6 +373,8 @@ struct Flag {
   void AllowOverwriting() { set_by_ = SetBy::kDefault; }
 };
 
+bool g_flags_locked = false;
+
 Flag flags[] = {
 #define FLAG_MODE_META
 #include "src/flags/flag-definitions.h"  // NOLINT(build/include)
@@ -550,6 +552,8 @@ bool TryParseUnsigned(Flag* flag, const char* arg, const char* value,
 // static
 int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
                                       HelpOptions help_options) {
+  if (g_flags_locked) return -1;
+
   int return_code = 0;
   // parse arguments
   for (int i = 1; i < *argc;) {
@@ -714,6 +718,8 @@ static char* SkipBlackSpace(char* p) {
 
 // static
 int FlagList::SetFlagsFromString(const char* str, size_t len) {
+  if (g_flags_locked) return -1;
+
   // make a 0-terminated copy of str
   std::unique_ptr<char[]> copy0{NewArray<char>(len + 1)};
   MemCopy(copy0.get(), str, len);
@@ -745,10 +751,15 @@ int FlagList::SetFlagsFromString(const char* str, size_t len) {
 }
 
 // static
+void FlagList::LockFlags() { g_flags_locked = true; }
+
+// static
 void FlagList::ResetAllFlags() {
   for (size_t i = 0; i < num_flags; ++i) {
     flags[i].Reset();
   }
+
+  g_flags_locked = false;
 }
 
 // static

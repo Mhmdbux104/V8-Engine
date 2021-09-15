@@ -210,5 +210,23 @@ TEST(FlagsJitlessImplications) {
   }
 }
 
+TEST(FlagsLock) {
+  SetFlagsToDefault();
+  FlagList::LockFlags();
+
+  const char* str = "--testing_int_flag=12";
+  CHECK_EQ(-1, FlagList::SetFlagsFromString(str, strlen(str)));
+  CHECK_NE(12, FLAG_testing_int_flag);
+
+  int argc = 3;
+  const char* argv[] = {"TestLock", "--testing_string_flag", "vroom"};
+  CHECK_EQ(-1, FlagList::SetFlagsFromCommandLine(
+                   &argc, const_cast<char**>(argv), true));
+  CHECK_NE(0, strcmp(FLAG_testing_string_flag, "vroom"));
+
+  // The default values should not have been changed.
+  TestDefault();
+}
+
 }  // namespace internal
 }  // namespace v8

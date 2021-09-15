@@ -48,6 +48,7 @@ class V8_EXPORT_PRIVATE FlagList {
   // Set the flag values by parsing the command line. If remove_flags is
   // set, the recognized flags and associated values are removed from (argc,
   // argv) and only unknown arguments remain. Returns 0 if no error occurred.
+  // Returns -1 if flags are being set after having been locked by LockFlags().
   // Otherwise, returns the argv index > 0 for the argument where an error
   // occurred. In that case, (argc, argv) will remain unchanged independent of
   // the remove_flags value, and no assumptions about flag settings should be
@@ -71,6 +72,10 @@ class V8_EXPORT_PRIVATE FlagList {
   // substrings argv[], each of which consisting of non-white-space chars,
   // and then calls SetFlagsFromCommandLine() and returns its result.
   static int SetFlagsFromString(const char* str, size_t len);
+
+  // Prevent any further setting of flags. This is a one-way transition that can
+  // only be reversed by ResetAllFlags().
+  static void LockFlags();
 
   // Reset all flags to their default value.
   static void ResetAllFlags();
