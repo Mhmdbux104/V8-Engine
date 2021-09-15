@@ -16,6 +16,24 @@
       "message": "Can we keep these tests? I think you can still check for invalid types with something like this:\n\n  WebAssembly.Memory.type.apply(invalidInput);",
       "revId": "e0c280f3520ff7b9f5a984694a99f9f269b74f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5098fee_47231156",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-15T15:02:44Z",
+      "side": 0,
+      "message": "Such a test is not only missing for type() but for all API functions. I will take care of it in a separate CL.",
+      "parentUuid": "28f61e44_8858a271",
+      "revId": "e0c280f3520ff7b9f5a984694a99f9f269b74f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
