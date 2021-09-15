@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a310e005_d0768140",
+        "filename": "src/execution/riscv64/simulator-riscv64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-15T01:46:19Z",
+      "side": 1,
+      "message": "VI_CHECK_STORE is not been implement, so i commented it",
+      "parentUuid": "2e436b34_22547324",
+      "revId": "cacac2cb479746807a07897607a8180b8509b2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5c846676_9b8e98bc",
         "filename": "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2021-09-14T08:54:40Z",
       "side": 1,
       "message": "Perhaps using macro definition is better here?",
+      "revId": "cacac2cb479746807a07897607a8180b8509b2d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ba4293_fe75ebd9",
+        "filename": "src/wasm/baseline/riscv64/liftoff-assembler-riscv64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2600,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-15T01:46:19Z",
+      "side": 1,
+      "message": "kNaN just is a temp const variable.So i don\u0027t using macro deginition.",
+      "parentUuid": "5c846676_9b8e98bc",
       "revId": "cacac2cb479746807a07897607a8180b8509b2d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
