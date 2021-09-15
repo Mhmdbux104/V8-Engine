@@ -9,7 +9,6 @@
   'wpt/idlharness': [SKIP],
   # Failing WPT tests
   'wpt/table/type.tentative': [FAIL],
-  'wpt/table/set-reftypes.tentative': [FAIL],
   'wpt/memory/constructor-types.tentative': [FAIL],
   'wpt/prototypes': [FAIL],
   'wpt/table/constructor-types.tentative': [FAIL],
