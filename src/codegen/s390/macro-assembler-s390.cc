@@ -3913,6 +3913,7 @@ void TurboAssembler::StoreV128LE(Simd128Register src, const MemOperand& mem,
 // Vector LE Load and Transform instructions.
 void TurboAssembler::LoadAndSplat8x16LE(Simd128Register dst,
                                         const MemOperand& mem) {
+  CHECK(is_uint12(mem.offset()));
   vlrep(dst, mem, Condition(0));
 }
 #define LOAD_SPLAT_LIST(V) \
@@ -3923,8 +3924,8 @@ void TurboAssembler::LoadAndSplat8x16LE(Simd128Register dst,
 #define LOAD_SPLAT(name, scalar_instr, condition)                      \
   void TurboAssembler::LoadAndSplat##name##LE(Simd128Register dst,     \
                                               const MemOperand& mem) { \
-    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2) &&         \
-        is_uint12(mem.offset())) {                                     \
+    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {         \
+      CHECK(is_uint12(mem.offset()));                                  \
       vlbrrep(dst, mem, Condition(condition));                         \
       return;                                                          \
     }                                                                  \
@@ -3947,8 +3948,8 @@ LOAD_SPLAT_LIST(LOAD_SPLAT)
 #define LOAD_EXTEND(name, unpack_instr, condition)                      \
   void TurboAssembler::LoadAndExtend##name##LE(Simd128Register dst,     \
                                                const MemOperand& mem) { \
-    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2) &&          \
-        is_uint12(mem.offset())) {                                      \
+    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {          \
+      CHECK(is_uint12(mem.offset()));                                   \
       vlebrg(kScratchDoubleReg, mem, Condition(0));                     \
     } else {                                                            \
       LoadU64LE(r1, mem);                                               \
@@ -3964,6 +3965,7 @@ LOAD_EXTEND_LIST(LOAD_EXTEND)
 void TurboAssembler::LoadV32ZeroLE(Simd128Register dst, const MemOperand& mem) {
   vx(dst, dst, dst, Condition(0), Condition(0), Condition(0));
   if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {
+    CHECK(is_uint12(mem.offset()));
     vlebrf(dst, mem, Condition(3));
     return;
   }
@@ -3974,6 +3976,7 @@ void TurboAssembler::LoadV32ZeroLE(Simd128Register dst, const MemOperand& mem) {
 void TurboAssembler::LoadV64ZeroLE(Simd128Register dst, const MemOperand& mem) {
   vx(dst, dst, dst, Condition(0), Condition(0), Condition(0));
   if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {
+    CHECK(is_uint12(mem.offset()));
     vlebrg(dst, mem, Condition(1));
     return;
   }
@@ -3983,6 +3986,7 @@ void TurboAssembler::LoadV64ZeroLE(Simd128Register dst, const MemOperand& mem) {
 
 void TurboAssembler::LoadLane8LE(Simd128Register dst, const MemOperand& mem,
                                  int index) {
+  CHECK(is_uint12(mem.offset()));
   vleb(dst, mem, Condition(index));
 }
 #define LOAD_LANE_LIST(V)     \
@@ -3993,8 +3997,8 @@ void TurboAssembler::LoadLane8LE(Simd128Register dst, const MemOperand& mem,
 #define LOAD_LANE(name, vector_instr, scalar_instr, condition)               \
   void TurboAssembler::LoadLane##name##LE(Simd128Register dst,               \
                                           const MemOperand& mem, int lane) { \
-    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2) &&               \
-        is_uint12(mem.offset())) {                                           \
+    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {               \
+      CHECK(is_uint12(mem.offset()));                                        \
       vector_instr(dst, mem, Condition(lane));                               \
       return;                                                                \
     }                                                                        \
@@ -4007,6 +4011,7 @@ LOAD_LANE_LIST(LOAD_LANE)
 
 void TurboAssembler::StoreLane8LE(Simd128Register src, const MemOperand& mem,
                                   int index) {
+  CHECK(is_uint12(mem.offset()));
   vsteb(src, mem, Condition(index));
 }
 #define STORE_LANE_LIST(V)      \
@@ -4017,8 +4022,8 @@ void TurboAssembler::StoreLane8LE(Simd128Register src, const MemOperand& mem,
 #define STORE_LANE(name, vector_instr, scalar_instr, condition)               \
   void TurboAssembler::StoreLane##name##LE(Simd128Register src,               \
                                            const MemOperand& mem, int lane) { \
-    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2) &&                \
-        is_uint12(mem.offset())) {                                            \
+    if (CpuFeatures::IsSupported(VECTOR_ENHANCE_FACILITY_2)) {                \
+      CHECK(is_uint12(mem.offset()));                                         \
       vector_instr(src, mem, Condition(lane));                                \
       return;                                                                 \
     }                                                                         \
@@ -4111,6 +4116,7 @@ void TurboAssembler::StoreV128LE(Simd128Register src, const MemOperand& mem,
 #define LOAD_SPLAT(name, condition)                                    \
   void TurboAssembler::LoadAndSplat##name##LE(Simd128Register dst,     \
                                               const MemOperand& mem) { \
+    CHECK(is_uint12(mem.offset()));                                    \
     vlrep(dst, mem, Condition(condition));                             \
   }
 LOAD_SPLAT_LIST(LOAD_SPLAT)
@@ -4128,6 +4134,7 @@ LOAD_SPLAT_LIST(LOAD_SPLAT)
 #define LOAD_EXTEND(name, unpack_instr, condition)                      \
   void TurboAssembler::LoadAndExtend##name##LE(Simd128Register dst,     \
                                                const MemOperand& mem) { \
+    CHECK(is_uint12(mem.offset()));                                     \
     vleg(kScratchDoubleReg, mem, Condition(0));                         \
     unpack_instr(dst, kScratchDoubleReg, Condition(0), Condition(0),    \
                  Condition(condition));                                 \
@@ -4137,11 +4144,13 @@ LOAD_EXTEND_LIST(LOAD_EXTEND)
 #undef LOAD_EXTEND
 
 void TurboAssembler::LoadV32ZeroLE(Simd128Register dst, const MemOperand& mem) {
+  CHECK(is_uint12(mem.offset()));
   vx(dst, dst, dst, Condition(0), Condition(0), Condition(0));
   vlef(dst, mem, Condition(3));
 }
 
 void TurboAssembler::LoadV64ZeroLE(Simd128Register dst, const MemOperand& mem) {
+  CHECK(is_uint12(mem.offset()));
   vx(dst, dst, dst, Condition(0), Condition(0), Condition(0));
   vleg(dst, mem, Condition(1));
 }
@@ -4155,7 +4164,7 @@ void TurboAssembler::LoadV64ZeroLE(Simd128Register dst, const MemOperand& mem) {
 #define LOAD_LANE(name, vector_instr)                                        \
   void TurboAssembler::LoadLane##name##LE(Simd128Register dst,               \
                                           const MemOperand& mem, int lane) { \
-    DCHECK(is_uint12(mem.offset()));                                         \
+    CHECK(is_uint12(mem.offset()));                                          \
     vector_instr(dst, mem, Condition(lane));                                 \
   }
 LOAD_LANE_LIST(LOAD_LANE)
@@ -4171,7 +4180,7 @@ LOAD_LANE_LIST(LOAD_LANE)
 #define STORE_LANE(name, vector_instr)                                        \
   void TurboAssembler::StoreLane##name##LE(Simd128Register src,               \
                                            const MemOperand& mem, int lane) { \
-    DCHECK(is_uint12(mem.offset()));                                          \
+    CHECK(is_uint12(mem.offset()));                                           \
     vector_instr(src, mem, Condition(lane));                                  \
   }
 STORE_LANE_LIST(STORE_LANE)

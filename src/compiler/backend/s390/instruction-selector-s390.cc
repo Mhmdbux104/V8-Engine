@@ -2809,15 +2809,15 @@ void InstructionSelector::VisitLoadLane(Node* node) {
   inputs[input_count++] = g.UseRegister(node->InputAt(2));
   inputs[input_count++] = g.UseImmediate(params.laneidx);
 
-  AddressingMode mode =
-      g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
+  AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
+      node, inputs, &input_count, OperandMode::kUint12Imm);
   opcode |= AddressingModeField::encode(mode);
   Emit(opcode, 1, outputs, input_count, inputs);
 }
 
 void InstructionSelector::VisitLoadTransform(Node* node) {
   LoadTransformParameters params = LoadTransformParametersOf(node->op());
-  ArchOpcode opcode;
+  InstructionCode opcode;
   switch (params.transformation) {
     case LoadTransformation::kS128Load8Splat:
       opcode = kS390_S128Load8Splat;
@@ -2858,7 +2858,15 @@ void InstructionSelector::VisitLoadTransform(Node* node) {
     default:
       UNREACHABLE();
   }
-  VisitLoad(node, node, opcode);
+
+  S390OperandGenerator g(this);
+  InstructionOperand outputs[] = {g.DefineAsRegister(node)};
+  InstructionOperand inputs[3];
+  size_t input_count = 0;
+  AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
+      node, inputs, &input_count, OperandMode::kUint12Imm);
+  opcode |= AddressingModeField::encode(mode);
+  Emit(opcode, 1, outputs, input_count, inputs);
 }
 
 void InstructionSelector::VisitStoreLane(Node* node) {
@@ -2884,8 +2892,8 @@ void InstructionSelector::VisitStoreLane(Node* node) {
   inputs[input_count++] = g.UseRegister(node->InputAt(2));
   inputs[input_count++] = g.UseImmediate(params.laneidx);
 
-  AddressingMode mode =
-      g.GetEffectiveAddressMemoryOperand(node, inputs, &input_count);
+  AddressingMode mode = g.GetEffectiveAddressMemoryOperand(
+      node, inputs, &input_count, OperandMode::kUint12Imm);
   opcode |= AddressingModeField::encode(mode);
   Emit(opcode, 1, outputs, input_count, inputs);
 }
