@@ -366,6 +366,7 @@ void PagedSpace::DecreaseLimit(Address new_limit) {
     }
 
     SetTopAndLimit(top(), new_limit);
+    ConcurrentAllocationMutex guard(this);
     Free(new_limit, old_limit - new_limit,
          SpaceAccountingMode::kSpaceAccounted);
     if (heap()->incremental_marking()->black_allocation()) {
