@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6163925_96ad7849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1312815
+      },
+      "writtenOn": "2021-09-15T06:51:38Z",
+      "side": 1,
+      "message": "A simple typo fix I spotted while reading through the code.",
+      "revId": "dcc6ba5deaeae704b0e738b9ce833809ce24b118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
