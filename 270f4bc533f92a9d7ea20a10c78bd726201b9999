@@ -70,6 +70,24 @@
       "parentUuid": "a04f2d20_ebc3d6fb",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31253bc5_68de1bbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-15T14:46:06Z",
+      "side": 1,
+      "message": "I was talking about the const pool, which gets forcibly emitted by this call [1] which is defined in [2], and gets called before emitting deopt exits.\n\nThe crash happens during the emitting of all the deopt exits, which is now +1 instruction per exit due to the extra roots in this CL. Since there are so many in this function, it overflows the 4096 distance. During emitting all the exits [Maybe]CheckConstPool is never called anyway since, I guess, the exits need to be contiguous.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/code-generator.cc;l\u003d395?q\u003dcode-generator.cc\u0026ss\u003dchromium\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/arm/code-generator-arm.cc;l\u003d3917;drc\u003d11c88cd72d68adfbdb88e55a6841724674eac5d3;bpv\u003d1;bpt\u003d1?q\u003dcode-generator.cc\u0026ss\u003dchromium",
+      "parentUuid": "908cfe53_6a2339d7",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
