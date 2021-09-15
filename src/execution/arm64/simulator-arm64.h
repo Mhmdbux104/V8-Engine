@@ -19,6 +19,7 @@
 #include "src/codegen/arm64/assembler-arm64.h"
 #include "src/codegen/arm64/decoder-arm64.h"
 #include "src/codegen/assembler.h"
+#include "src/compiler/linkage.h"
 #include "src/diagnostics/arm64/disasm-arm64.h"
 #include "src/execution/simulator-base.h"
 #include "src/utils/allocation.h"
@@ -1438,6 +1439,15 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
                                            PACKey key, PointerType type);
   V8_EXPORT_PRIVATE static uint64_t StripPAC(uint64_t ptr, PointerType type);
 
+  // The following 2 methods are used to add/query the signature for a given
+  // target function. Adding is supposed to happen whenever one compiles a
+  // builtin function and the query is used by the simulator itself. It comes
+  // with a predefined set of supported signatures, which correspond to
+  // functions from tests (see uses of {AddSignatureForTarget}).
+  void AddSignatureForTarget(Address target,
+                             compiler::EncodedCSignature signature);
+  compiler::EncodedCSignature GetSignatureForTarget(Address target);
+
  protected:
   // Simulation helpers ------------------------------------
   bool ConditionPassed(Condition cond) {
@@ -2449,6 +2459,10 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
 
   V8_EXPORT_PRIVATE void CallImpl(Address entry, CallArgument* args);
 
+  // returns true if it handled the call.
+  bool CallMixedTypesBuiltin(int64_t external,
+                             compiler::EncodedCSignature signature);
+
   // Read floating point return values.
   template <typename T>
   typename std::enable_if<std::is_floating_point<T>::value, T>::type
@@ -2514,6 +2528,10 @@ class Simulator : public DecoderVisitor, public SimulatorBase {
   // Instruction counter only valid if FLAG_stop_sim_at isn't 0.
   int icount_for_stop_sim_at_;
   Isolate* isolate_;
+
+  typedef std::unordered_map<Address, compiler::EncodedCSignature>
+      TargetToSignatureTable;
+  TargetToSignatureTable target_to_signature_table_;
 };
 
 template <>

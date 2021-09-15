@@ -4974,6 +4974,7 @@ MachineType MachineTypeFor(CTypeInfo::Type type) {
     case CTypeInfo::Type::kUint32:
       return MachineType::Uint32();
     case CTypeInfo::Type::kInt64:
+    case CTypeInfo::Type::kMixedType:
       return MachineType::Int64();
     case CTypeInfo::Type::kUint64:
       return MachineType::Uint64();
@@ -5177,7 +5178,8 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
                  stack_slot, 0, node);
 
         Node* target_address = __ ExternalConstant(
-            ExternalReference::Create(c_functions[func_index].address));
+            ExternalReference::Create(c_functions[func_index].address,
+                                      ExternalReference::DIRECT_API_CALL));
         __ Goto(&merge, target_address, stack_slot);
         break;
       }
@@ -5191,7 +5193,8 @@ EffectControlLinearizer::AdaptOverloadedFastCallArgument(
                 overloads_resolution_result.element_type),
             &next);
         Node* target_address = __ ExternalConstant(
-            ExternalReference::Create(c_functions[func_index].address));
+            ExternalReference::Create(c_functions[func_index].address,
+                                      ExternalReference::DIRECT_API_CALL));
         __ Goto(&merge, target_address, stack_slot);
         break;
       }
@@ -5317,7 +5320,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
         StoreRepresentation(MachineRepresentation::kWord32, kNoWriteBarrier),
         stack_slot,
         static_cast<int>(offsetof(v8::FastApiCallbackOptions, fallback)),
-        __ ZeroConstant());
+        __ Int32Constant(0));
     __ Store(StoreRepresentation(MachineType::PointerRepresentation(),
                                  kNoWriteBarrier),
              stack_slot,
@@ -5388,9 +5391,10 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   // If there are multiple overloads the value of this input will be set later
   // with a Phi node created by AdaptOverloadedFastCallArgument.
   inputs[kFastTargetAddressInputIndex] =
-      (c_functions.size() == 1) ? __ ExternalConstant(ExternalReference::Create(
-                                      c_functions[0].address))
-                                : nullptr;
+      (c_functions.size() == 1)
+          ? __ ExternalConstant(ExternalReference::Create(
+                c_functions[0].address, ExternalReference::DIRECT_API_CALL))
+          : nullptr;
 
   for (int i = 0; i < c_arg_count; ++i) {
     Node* value = NodeProperties::GetValueInput(node, i);
@@ -5449,6 +5453,11 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
     case CTypeInfo::Type::kV8Value:
     case CTypeInfo::Type::kApiObject:
       UNREACHABLE();
+    case CTypeInfo::Type::kMixedType:
+      fast_call_result =
+          ChangeFloat64ToTagged(__ ChangeInt64ToFloat64(c_call_result),
+                                CheckForMinusZeroMode::kCheckForMinusZero);
+      break;
   }
 
   if (!c_signature->HasOptions()) return fast_call_result;
@@ -5463,6 +5472,7 @@ Node* EffectControlLinearizer::LowerFastApiCall(Node* node) {
   __ Branch(is_zero, &if_success, &if_error);
 
   __ Bind(&if_success);
+
   __ Goto(&merge, fast_call_result);
 
   // Generate direct slow call.
