@@ -87,6 +87,24 @@
       "parentUuid": "f8589608_b1e791bd",
       "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0607d8d2_d6236a38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-15T12:14:30Z",
+      "side": 1,
+      "message": "\u003e Check the const pool in the loop here [1]?\n\nDeopt exits must be a contiguous section so we can\u0027t intersperse a const pool. Let\u0027s continue on the reland CL where Leszek already commented.",
+      "parentUuid": "17c80825_957a01b8",
+      "revId": "0adc1410b1dae42b135b613ed86c18edafc83e3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
