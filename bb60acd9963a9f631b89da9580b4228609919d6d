@@ -16,6 +16,23 @@
       "message": "added jgruber@ for src/execution",
       "revId": "bb60acd9963a9f631b89da9580b4228609919d6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1354e325_272e54e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-15T15:17:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "bb60acd9963a9f631b89da9580b4228609919d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
