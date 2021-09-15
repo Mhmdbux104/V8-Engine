@@ -122,6 +122,24 @@
       "parentUuid": "f5e6ba7c_c7f28b06",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2370c25_0427551e",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1349337
+      },
+      "writtenOn": "2021-09-15T16:49:57Z",
+      "side": 1,
+      "message": "So V8::SetFlagsFromString() can be reasonably called even after V8::Initialize()? I.e., what would happen if an embedder calls:\n\n V8::SetFlagsFromString(\"--jitless\");\n V8::Initialize();\n\n // Block A: Do some stuff with V8...\n\n V8::SetFlagsFromString(\"--no-jitless\");\n\n // Block B: Do some other stuff with V8...\n \nI know that Block A will execute JIT-lessly. And I know that IsJitless() would return false in Block B.\n\nBut will Block B still truly run JIT-lessly? If not, then I think it would be fine to implement the API as is, because IsJitless() would be accurately tracking the state of JIT-lessness. Otherwise, then there must be another way to store the true JIT-less state after initialization.",
+      "parentUuid": "a3d8a591_460c412b",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
