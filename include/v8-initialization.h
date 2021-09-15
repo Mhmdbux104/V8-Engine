@@ -199,18 +199,19 @@ class V8_EXPORT V8 {
   static bool InitializeVirtualMemoryCage();
 
   /**
-   * Provides access to the data page allocator for the virtual memory cage.
+   * Provides access to the virtual memory cage page allocator.
    *
-   * This allocator allocates pages inside the data cage part of the virtual
-   * memory cage in which data buffers such as ArrayBuffer backing stores must
-   * be allocated. Objects in this region should generally consists purely of
-   * data and not contain any pointers. It should be assumed that an attacker
-   * can corrupt data inside the cage, and so in particular the contents of
-   * pages returned by this allocator, arbitrarily and concurrently.
+   * This allocator allocates pages inside the virtual memory cage. It can for
+   * example be used to obtain virtual memory for ArrayBuffer backing stores,
+   * which must be allocated inside the cage.
    *
-   * The virtual memory cage must have been initialized before.
+   * It should be assumed that an attacker can corrupt data inside the cage,
+   * and so in particular the contents of pages returned by this allocator,
+   * arbitrarily and concurrently.
+   *
+   * The virtual memory cage must be initialized before calling this function.
    */
-  static PageAllocator* GetVirtualMemoryCageDataPageAllocator();
+  static PageAllocator* GetVirtualMemoryCagePageAllocator();
 #endif
 
   /**
