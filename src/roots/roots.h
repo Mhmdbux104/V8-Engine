@@ -177,6 +177,8 @@ class Symbol;
   V(InterceptorInfo, noop_interceptor_info, NoOpInterceptorInfo)               \
   V(WeakFixedArray, empty_weak_fixed_array, EmptyWeakFixedArray)               \
   V(WeakArrayList, empty_weak_array_list, EmptyWeakArrayList)                  \
+  V(DeoptimizationLiteralArray, empty_deoptimization_literal_array,            \
+    EmptyDeoptimizationLiteralArray)                                           \
   /* Special numbers */                                                        \
   V(HeapNumber, nan_value, NanValue)                                           \
   V(HeapNumber, hole_nan_value, HoleNanValue)                                  \

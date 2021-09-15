@@ -28,10 +28,9 @@ using base::ReadUnalignedValue;
 
 namespace internal {
 
-void TranslationArrayPrintSingleFrame(std::ostream& os,
-                                      TranslationArray translation_array,
-                                      int translation_index,
-                                      FixedArray literal_array) {
+void TranslationArrayPrintSingleFrame(
+    std::ostream& os, TranslationArray translation_array, int translation_index,
+    DeoptimizationLiteralArray literal_array) {
   DisallowGarbageCollection gc_oh_noes;
   TranslationArrayIterator iterator(translation_array, translation_index);
   disasm::NameConverter converter;
@@ -62,7 +61,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
         unsigned height = iterator.Next();
         int return_value_offset = iterator.Next();
         int return_value_count = iterator.Next();
-        Object shared_info = literal_array.get(shared_info_id);
+        Object shared_info = literal_array.objects(shared_info_id);
         os << "{bytecode_offset=" << bytecode_offset << ", function="
            << SharedFunctionInfo::cast(shared_info).DebugNameCStr().get()
            << ", height=" << height << ", retval=@" << return_value_offset
@@ -74,7 +73,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
         int bailout_id = iterator.Next();
         int shared_info_id = iterator.Next();
-        Object shared_info = literal_array.get(shared_info_id);
+        Object shared_info = literal_array.objects(shared_info_id);
         unsigned height = iterator.Next();
         os << "{bailout_id=" << bailout_id << ", function="
            << SharedFunctionInfo::cast(shared_info).DebugNameCStr().get()
@@ -89,7 +88,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 3);
         int bailout_id = iterator.Next();
         int shared_info_id = iterator.Next();
-        Object shared_info = literal_array.get(shared_info_id);
+        Object shared_info = literal_array.objects(shared_info_id);
         unsigned height = iterator.Next();
         os << "{bailout_id=" << bailout_id << ", function="
            << SharedFunctionInfo::cast(shared_info).DebugNameCStr().get()
@@ -102,7 +101,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 4);
         int bailout_id = iterator.Next();
         int shared_info_id = iterator.Next();
-        Object shared_info = literal_array.get(shared_info_id);
+        Object shared_info = literal_array.objects(shared_info_id);
         unsigned height = iterator.Next();
         int wasm_return_type = iterator.Next();
         os << "{bailout_id=" << bailout_id << ", function="
@@ -116,7 +115,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
       case TranslationOpcode::ARGUMENTS_ADAPTOR_FRAME: {
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
         int shared_info_id = iterator.Next();
-        Object shared_info = literal_array.get(shared_info_id);
+        Object shared_info = literal_array.objects(shared_info_id);
         unsigned height = iterator.Next();
         os << "{function="
            << SharedFunctionInfo::cast(shared_info).DebugNameCStr().get()
@@ -220,7 +219,7 @@ void TranslationArrayPrintSingleFrame(std::ostream& os,
       case TranslationOpcode::LITERAL: {
         DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 1);
         int literal_index = iterator.Next();
-        Object literal_value = literal_array.get(literal_index);
+        Object literal_value = literal_array.objects(literal_index);
         os << "{literal_id=" << literal_index << " (" << Brief(literal_value)
            << ")}";
         break;
@@ -725,14 +724,14 @@ void TranslatedFrame::Handlify() {
 }
 
 TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
-    TranslationArrayIterator* iterator, FixedArray literal_array, Address fp,
-    FILE* trace_file) {
+    TranslationArrayIterator* iterator,
+    DeoptimizationLiteralArray literal_array, Address fp, FILE* trace_file) {
   TranslationOpcode opcode = TranslationOpcodeFromInt(iterator->Next());
   switch (opcode) {
     case TranslationOpcode::INTERPRETED_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       int return_value_offset = iterator->Next();
       int return_value_count = iterator->Next();
@@ -754,7 +753,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
 
     case TranslationOpcode::ARGUMENTS_ADAPTOR_FRAME: {
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
@@ -767,7 +766,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::CONSTRUCT_STUB_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
@@ -782,7 +781,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
@@ -799,7 +798,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::JS_TO_WASM_BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bailout_id = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       int return_kind_code = iterator->Next();
       base::Optional<wasm::ValueKind> return_kind;
@@ -823,7 +822,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
@@ -839,7 +838,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::JAVA_SCRIPT_BUILTIN_CONTINUATION_WITH_CATCH_FRAME: {
       BytecodeOffset bytecode_offset = BytecodeOffset(iterator->Next());
       SharedFunctionInfo shared_info =
-          SharedFunctionInfo::cast(literal_array.get(iterator->Next()));
+          SharedFunctionInfo::cast(literal_array.objects(iterator->Next()));
       int height = iterator->Next();
       if (trace_file != nullptr) {
         std::unique_ptr<char[]> name = shared_info.DebugNameCStr();
@@ -959,8 +958,8 @@ void TranslatedState::CreateArgumentsElementsTranslatedValues(
 // TranslationArrayIterator.
 int TranslatedState::CreateNextTranslatedValue(
     int frame_index, TranslationArrayIterator* iterator,
-    FixedArray literal_array, Address fp, RegisterValues* registers,
-    FILE* trace_file) {
+    DeoptimizationLiteralArray literal_array, Address fp,
+    RegisterValues* registers, FILE* trace_file) {
   disasm::NameConverter converter;
 
   TranslatedFrame& frame = frames_[frame_index];
@@ -1253,7 +1252,7 @@ int TranslatedState::CreateNextTranslatedValue(
 
     case TranslationOpcode::LITERAL: {
       int literal_index = iterator->Next();
-      Object value = literal_array.get(literal_index);
+      Object value = literal_array.objects(literal_index);
       if (trace_file != nullptr) {
         PrintF(trace_file, V8PRIxPTR_FMT " ; (literal %2d) ", value.ptr(),
                literal_index);
@@ -1299,8 +1298,9 @@ TranslatedState::TranslatedState(const JavaScriptFrame* frame)
 void TranslatedState::Init(Isolate* isolate, Address input_frame_pointer,
                            Address stack_frame_pointer,
                            TranslationArrayIterator* iterator,
-                           FixedArray literal_array, RegisterValues* registers,
-                           FILE* trace_file, int formal_parameter_count,
+                           DeoptimizationLiteralArray literal_array,
+                           RegisterValues* registers, FILE* trace_file,
+                           int formal_parameter_count,
                            int actual_argument_count) {
   DCHECK(frames_.empty());
 
@@ -2118,12 +2118,13 @@ bool TranslatedState::DoUpdateFeedback() {
   return false;
 }
 
-void TranslatedState::ReadUpdateFeedback(TranslationArrayIterator* iterator,
-                                         FixedArray literal_array,
-                                         FILE* trace_file) {
+void TranslatedState::ReadUpdateFeedback(
+    TranslationArrayIterator* iterator,
+    DeoptimizationLiteralArray literal_array, FILE* trace_file) {
   CHECK_EQ(TranslationOpcode::UPDATE_FEEDBACK,
            TranslationOpcodeFromInt(iterator->Next()));
-  feedback_vector_ = FeedbackVector::cast(literal_array.get(iterator->Next()));
+  feedback_vector_ =
+      FeedbackVector::cast(literal_array.objects(iterator->Next()));
   feedback_slot_ = FeedbackSlot(iterator->Next());
   if (trace_file != nullptr) {
     PrintF(trace_file, "  reading FeedbackVector (slot %d)\n",
