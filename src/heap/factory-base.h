@@ -172,6 +172,9 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) FactoryBase
       int slot_count, int create_closure_slot_count,
       AllocationType allocation = AllocationType::kOld);
 
+  // Allocates a DeoptimizationLiteralArray and zeroes the data section.
+  Handle<DeoptimizationLiteralArray> NewDeoptimizationLiteralArray(int length);
+
   Handle<CoverageInfo> NewCoverageInfo(const ZoneVector<SourceRange>& slots);
 
   Handle<String> InternalizeString(const base::Vector<const uint8_t>& string,

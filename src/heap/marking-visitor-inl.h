@@ -131,6 +131,44 @@ void MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitCodeTarget(
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }
 
+template <typename ConcreteVisitor, typename MarkingState>
+void MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitCodeDeoptimizationLiteralArray(Code host) {
+  if (host.kind() == CodeKind::BASELINE) return;
+  DeoptimizationData deopt_data =
+      DeoptimizationData::cast(host.deoptimization_data());
+  if (deopt_data.length() == 0) return;
+  DeoptimizationLiteralArray literals = deopt_data.LiteralArray();
+
+  // First transition the literals array to grey if it isn't already.
+  concrete_visitor()->marking_state()->WhiteToGrey(literals);
+  // Then transition to black. If it's already black, then there is no need to
+  // do any of the following.
+  if (!concrete_visitor()->ShouldVisit(literals)) return;
+
+  for (int i = 0; i < literals.length(); ++i) {
+    Object maybe_smi = literals.objects(i);
+    if (!maybe_smi.IsHeapObject()) continue;
+    HeapObject object = HeapObject::cast(maybe_smi);
+    HeapObjectSlot slot(literals.address() +
+                        DeoptimizationLiteralArray::kObjectsOffset +
+                        i * kTaggedSize);
+    DCHECK_EQ(object, slot.ToHeapObject());
+    if (concrete_visitor()->marking_state()->IsBlackOrGrey(object)) {
+      // The target is already marked, but we must record the slot so that
+      // relocation works.
+      concrete_visitor()->RecordSlot(literals, slot, object);
+    } else if (host.IsWeakObject(object)) {
+      // Once marking is complete, MarkDependentCodeForDeoptimization will
+      // either call RecordSlot or clear this slot as appropriate.
+      weak_objects_->weak_objects_in_code_deopt_literals.Push(
+          task_id_, {host, literals, slot});
+    } else {
+      ProcessStrongHeapObject(literals, slot, object);
+    }
+  }
+}
+
 // ===========================================================================
 // Object participating in bytecode flushing =================================
 // ===========================================================================
@@ -505,6 +543,26 @@ int MarkingVisitorBase<ConcreteVisitor, MarkingState>::VisitTransitionArray(
   int size = TransitionArray::BodyDescriptor::SizeOf(map, array);
   TransitionArray::BodyDescriptor::IterateBody(map, array, size, this);
   weak_objects_->transition_arrays.Push(task_id_, array);
+  return size;
+}
+
+template <typename ConcreteVisitor, typename MarkingState>
+int MarkingVisitorBase<ConcreteVisitor, MarkingState>::
+    VisitDeoptimizationLiteralArray(Map map,
+                                    DeoptimizationLiteralArray object) {
+  // Most of the time, DeoptimizationLiteralArray objects are held only by their
+  // corresponding Code objects, which would result in marking via
+  // VisitCodeDeoptimizationLiteralArray rather than this function. If we've
+  // reached this point, it means that some other retainer is holding the
+  // DeoptimizationLiteralArray or its parent DeoptimizationData. Since we can't
+  // ask the corresponding Code which literals should be treated weakly when we
+  // don't have a pointer to the corresponding Code, just go ahead and mark
+  // everything strongly.
+  if (!concrete_visitor()->ShouldVisit(object)) return 0;
+  this->VisitMapPointer(object);
+  int size = DeoptimizationLiteralArray::BodyDescriptor::SizeOf(map, object);
+  DeoptimizationLiteralArray::BodyDescriptor::IteratePointers(
+      object, DeoptimizationLiteralArray::kObjectsOffset, size, this);
   return size;
 }
 

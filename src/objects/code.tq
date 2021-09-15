@@ -27,3 +27,26 @@ extern class BytecodeArray extends FixedArrayBase {
 }
 
 extern class CodeDataContainer extends HeapObject;
+
+// This class stores a list of objects to be used during deoptimization. It is
+// just like a fixed array, but the objects array uses custom weakness. The
+// rules are as follows:
+// 1. There is a canonical empty DeoptimizationLiteralArray. Any instance with
+//    length zero must be that canonical empty array.
+// 2. Aside from the empty DeoptimizationLiteralArray, each
+//    DeoptimizationLiteralArray can be owned by only a single Code object.
+// 3. DeoptimizationLiteralArray instances are never in new space.
+// 4. If a DeoptimizationLiteralArray is owned by a Code, and if that Code is
+//    not currently running, then Code::IsWeakObject may be used to determine
+//    which literals to treat as weak references. To oversimplify IsWeakObject,
+//    things found in feedback vectors and which might retain large object
+//    graphs, such as JSObjects and Contexts, are generally weak.
+// 5. If any weak reference from this DeoptimizationLiteralArray is cleared,
+//    then the Code is marked for lazy deoptimization. This implies that any
+//    literals used by the lazy deopt at the function entry point must be
+//    strong.
+@export
+class DeoptimizationLiteralArray extends HeapObject {
+  const length: Smi;
+  weak objects[length]: Object;
+}
