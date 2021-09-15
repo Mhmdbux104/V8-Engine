@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6164a2a5_0b71c42e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-15T14:00:04Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a4871f6e49f5345f7ee14bff4ca13eef6ca595a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97c3cc8_5cb1270f",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-15T14:00:04Z",
+      "side": 1,
+      "message": "Should we put it on L361 for verbosity? I assume we only need to protect anything below here but it may be hard to spot actually.",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 29
+      },
+      "revId": "a4871f6e49f5345f7ee14bff4ca13eef6ca595a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
