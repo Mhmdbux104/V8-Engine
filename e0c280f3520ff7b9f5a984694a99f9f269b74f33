@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f61e44_8858a271",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-15T12:35:18Z",
+      "side": 0,
+      "message": "Can we keep these tests? I think you can still check for invalid types with something like this:\n\n  WebAssembly.Memory.type.apply(invalidInput);",
+      "revId": "e0c280f3520ff7b9f5a984694a99f9f269b74f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
