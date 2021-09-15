@@ -39,6 +39,30 @@
       },
       "revId": "a4871f6e49f5345f7ee14bff4ca13eef6ca595a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06ccf9f_e84b9baa",
+        "filename": "src/heap/paged-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-09-15T14:07:32Z",
+      "side": 1,
+      "message": "Good point, what do you think about moving it just before SetTopAndLimit? Then we wouldn\u0027t move it before the other mutex at least and it would be easier to spot as well?",
+      "parentUuid": "d97c3cc8_5cb1270f",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 29
+      },
+      "revId": "a4871f6e49f5345f7ee14bff4ca13eef6ca595a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
