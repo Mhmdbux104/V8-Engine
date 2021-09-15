@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d03deda_a0030428",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-09-15T06:23:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0628397_9c58e684",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 17
+      },
+      "revId": "b25be0f89c16990f66bb8562523614c3cf01f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "072eb197_31a9976d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-14T15:39:23Z",
       "side": 1,
       "message": "How does milo render long category names? We have very long builder names. If milo doesn\u0027t shorten this and tries to display all of them, then we\u0027d have a very large screen...",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "b25be0f89c16990f66bb8562523614c3cf01f77d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4caa02b3_61124ad7",
+        "filename": "generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1368998
+      },
+      "writtenOn": "2021-09-15T06:23:52Z",
+      "side": 1,
+      "message": "I am curious about it also. Maybe we can have a new property on the parent to be used as the category name in this console. Only if the long name is too long. \u0027parent-group-name\u0027 or something.",
+      "parentUuid": "072eb197_31a9976d",
       "range": {
         "startLine": 36,
         "startChar": 37,
