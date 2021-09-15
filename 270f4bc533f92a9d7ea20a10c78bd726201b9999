@@ -16,6 +16,24 @@
       "message": "leszeks - need your help for what I need to do to address the \n\"pc_offset() \u003c\u003d first_const_pool_32_use_ + kMaxDistToIntPool (153040 vs. 153031)\"\nbreakage in the reverted CL \n\nsee\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8836094945235319825/+/u/Check_-_novfp3/math-floor-of-div-nosudiv\n\nWhat changes do I need to take to fix that breakage in this reland CL?",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b053ca2d_8bdf75a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-15T08:27:46Z",
+      "side": 1,
+      "message": "You can update kCheckPoolDeadline to include a larger slack to compensate for the larger BlockConstPoolScope. I would also add some STATIC_ASSERTS that the max size of the CallForDeoptimization BlockConstPoolScope doesn\u0027t exceed this slack (using kEagerWithResumeDeoptExitSize I guess).\n\nSee https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/38c0b55a1bc497992da57fa14e34afc97f0bf282:src/codegen/arm/assembler-arm.h;l\u003d1315;drc\u003d3a422a2f3d4a98de723c293bcf8d3748190f6aef",
+      "parentUuid": "efb5c982_e3d72978",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
