@@ -140,6 +140,24 @@
       "parentUuid": "a3d8a591_460c412b",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccdbb48_9f383dcf",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-15T16:56:18Z",
+      "side": 1,
+      "message": "I would consider changing flags at runtime more an implementation artifact than a feature. A lot of components rely on them being stable throughout certain phases. Some flags can be trivially changed at runtime, others not so much. E.g., I am currently not sure what would happen to code that is actively being jited when this flag is turned off.\n\nI think a reasonable followup would be to only allow SetFlagsFromString() until an Isolate is created (or find a similar safepoint) in production.\n\nIn general, I am okay with exposing as the whole flag can in principle be tracked by the embedder anyways. (gin/ or some other layer could track what flags have been set.)",
+      "parentUuid": "b2370c25_0427551e",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
