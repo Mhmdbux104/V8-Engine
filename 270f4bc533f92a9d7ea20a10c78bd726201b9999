@@ -106,6 +106,24 @@
       "parentUuid": "31253bc5_68de1bbc",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650a0f60_d878af29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-15T18:04:32Z",
+      "side": 1,
+      "message": "Hm, it\u0027s starting to sound like we don\u0027t have a choice but to split extrefs/roots/builtin tables into slow/fast versions so root-relative indexing can stay under offsets of 4096 on ARM...",
+      "parentUuid": "d4f55832_c5fbd743",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
