@@ -16,6 +16,23 @@
       "message": "V8 unittests for this change passed locally.",
       "revId": "5a7c9573a0363c583ffb36b8d1cbc53adef622a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f17af8_772c77c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398886
+      },
+      "writtenOn": "2021-09-15T10:58:04Z",
+      "side": 1,
+      "message": "LGTM once the ticket has been approved. ",
+      "revId": "5a7c9573a0363c583ffb36b8d1cbc53adef622a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
