@@ -52,6 +52,24 @@
       "parentUuid": "b053ca2d_8bdf75a9",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "908cfe53_6a2339d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-15T14:36:19Z",
+      "side": 1,
+      "message": "Are we talking about two different constant pools? You\u0027re talking (I think) about the TF constant pool in the Code object; I\u0027m talking about the veneer constant pool in the arm assembler. In particular, it\u0027s this BlockConstPool that I believe is the issue: https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/38c0b55a1bc497992da57fa14e34afc97f0bf282:src/codegen/arm/macro-assembler-arm.cc;l\u003d2674",
+      "parentUuid": "a04f2d20_ebc3d6fb",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
