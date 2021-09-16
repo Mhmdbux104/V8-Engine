@@ -33,6 +33,23 @@
       "message": "Thanks all, this reland is currently stalled on some build system edge cases, hopefully I\u0027ll be able to resolve them once I have free cycles for it.",
       "revId": "4dce1c1dca04067400e137b0600ed6ee33e9fbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b50582a_36b359c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-16T15:48:38Z",
+      "side": 1,
+      "message": "Leszek, I tried rebasing this change (https://chromium-review.googlesource.com/c/v8/v8/+/3163283, and saw only 2 failures\n\n- node-ci (its DEPS need to be updated to included abseil)\n- v8_mac64_compile_full_dbg (same as this patch) which I think we can ignore, it\u0027s not a builder that runs on the CI afaict (see https://ci.chromium.org/p/v8/builders/try/v8_mac64_compile_full_dbg)",
+      "revId": "4dce1c1dca04067400e137b0600ed6ee33e9fbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
