@@ -767,6 +767,8 @@
   'test-liftoff-for-fuzzing/NondeterminismUnopF32x4OneNaN': [SKIP],
   'test-liftoff-for-fuzzing/NondeterminismUnopF64x2AllNaN': [SKIP],
   'test-liftoff-for-fuzzing/NondeterminismUnopF64x2OneNaN': [SKIP],
+  'test-gc/RunWasmLiftoff_RefTrivialCastsStatic': [SKIP],
+  'test-gc/RunWasmTurbofan_RefTrivialCastsStatic': [SKIP],
 }],  # no_simd_hardware == True
 
 ################################################################################
