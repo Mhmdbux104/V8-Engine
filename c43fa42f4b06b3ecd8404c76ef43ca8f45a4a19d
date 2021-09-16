@@ -158,6 +158,24 @@
       "parentUuid": "b2370c25_0427551e",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "046a8acf_8ab3ce4d",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T09:56:08Z",
+      "side": 1,
+      "message": "I\u0027m (weakly) ok with exposing this flag, I\u0027m just hesitant with the implication that the flag check can be relied on as a security feature. The again, this is tainted by the fact that I\u0027m generally hesitant to consider --jitless a security feature, for various reasons.\n\nForcing V8::SetFlagsFromString to only be called before V8::Initialize sounds reasonable -- that said, I don\u0027t know if it will break any existing code (especially tests).",
+      "parentUuid": "7ccdbb48_9f383dcf",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
