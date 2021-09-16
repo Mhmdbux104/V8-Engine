@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaa48b7_2ec6d20b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-16T16:08:14Z",
+      "side": 1,
+      "message": "Thanks! It seems we forgot to implement the case of a table with explicit initializer (according to the typed-funcref proposal) in module instantiation, so your CL is not breaking anything. It\u0027s fine to leave it for later with a TODO. ",
+      "revId": "c09d949161aebbf1ef4bc125825da7f878baebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4b0b33_e133e5e7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-16T16:08:14Z",
+      "side": 1,
+      "message": "Please add \n  TODO(9495): Initialize with initializer from module if present.",
+      "revId": "c09d949161aebbf1ef4bc125825da7f878baebc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
