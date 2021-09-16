@@ -70,6 +70,24 @@
       "parentUuid": "439ccbf5_9ad05357",
       "revId": "320fc7b4f6ca29c6b378a94893cd5d498de24aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a40b93_3b997bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:29:00Z",
+      "side": 1,
+      "message": "Your .git/config needs:\n\n[remote \"origin\"]\n\turl \u003d https://chromium.googlesource.com/v8/v8.git\n\tfetch \u003d +refs/heads/*:refs/remotes/origin/*\n\tfetch \u003d +refs/branch-heads/*:refs/remotes/branch-heads/*\n\t\nthe last line.",
+      "parentUuid": "6e18f149_6ee431f1",
+      "revId": "320fc7b4f6ca29c6b378a94893cd5d498de24aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
