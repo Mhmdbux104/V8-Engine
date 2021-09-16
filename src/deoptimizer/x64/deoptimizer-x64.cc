@@ -10,9 +10,10 @@ namespace v8 {
 namespace internal {
 
 const bool Deoptimizer::kSupportsFixedDeoptExitSizes = true;
-const int Deoptimizer::kNonLazyDeoptExitSize = 7;
-const int Deoptimizer::kLazyDeoptExitSize = 7;
-const int Deoptimizer::kEagerWithResumeBeforeArgsSize = 12;
+const int Deoptimizer::kNonLazyDeoptExitSize = COMPRESS_POINTERS_BOOL ? 7 : 4;
+const int Deoptimizer::kLazyDeoptExitSize = COMPRESS_POINTERS_BOOL ? 7 : 4;
+const int Deoptimizer::kEagerWithResumeBeforeArgsSize =
+    COMPRESS_POINTERS_BOOL ? 12 : 9;
 const int Deoptimizer::kEagerWithResumeDeoptExitSize =
     kEagerWithResumeBeforeArgsSize + 2 * kSystemPointerSize;
 const int Deoptimizer::kEagerWithResumeImmedArgs1PcOffset = 5;
