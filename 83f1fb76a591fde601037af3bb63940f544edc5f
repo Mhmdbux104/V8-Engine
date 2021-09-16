@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509265fa_a61d48c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-16T10:43:14Z",
+      "side": 1,
+      "message": "Hi jakob~\nThis cl i add RefTrivialCastsStatic into no_simd_hardware.",
+      "revId": "83f1fb76a591fde601037af3bb63940f544edc5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
