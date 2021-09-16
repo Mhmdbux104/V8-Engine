@@ -3871,6 +3871,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/codegen/register-configuration.cc",
     "src/codegen/reloc-info.cc",
     "src/codegen/safepoint-table.cc",
+    "src/codegen/script-details.cc",
     "src/codegen/source-position-table.cc",
     "src/codegen/source-position.cc",
     "src/codegen/string-constants.cc",
