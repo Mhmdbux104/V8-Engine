@@ -16,6 +16,23 @@
       "message": "Deepti for cctest, instruction-selector, Georg for compiler/node-matchers and compiler/machine-operator. Ptal, thanks!",
       "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "447db528_e5634f8b",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-16T06:58:01Z",
+      "side": 1,
+      "message": "This looks undefined and unused.",
+      "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
