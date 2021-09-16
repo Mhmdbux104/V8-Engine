@@ -18,6 +18,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c4280a_36eb702d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-16T11:46:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb16842_d99f6a45",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-16T11:46:20Z",
+      "side": 1,
+      "message": "\"with a marking write barrier\"\n\nThis getter is okay if we only want to know whether a marking wb is needed, independent of Djikstra or Steele. It just doesn\u0027t cover the generation aspects.",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d92ab3f_1edf9e66",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-16T11:46:20Z",
+      "side": 1,
+      "message": "\"which doesn\u0027t\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b44a4864_f492a0ab",
@@ -31,6 +94,30 @@
       "writtenOn": "2021-09-16T11:25:48Z",
       "side": 1,
       "message": "Unfortunately we can\u0027t just pass nullptr as the slot to WriteBarrierTypePolicy::Get since that will result in returning kNone.\nThat\u0027s why we need a new method here.",
+      "range": {
+        "startLine": 366,
+        "startChar": 9,
+        "endLine": 366,
+        "endChar": 36
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6939ad2e_8811bfa4",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-16T11:46:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b44a4864_f492a0ab",
       "range": {
         "startLine": 366,
         "startChar": 9,
