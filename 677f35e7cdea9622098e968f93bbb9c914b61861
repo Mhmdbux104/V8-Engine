@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f5eb89_a2af6f64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-16T13:17:04Z",
+      "side": 1,
+      "message": "Hi Manos,\n\nfor now I defined only simple default value, i.e. null for function refs and undefined for references. I don\u0027t know if we want to extend this already to wasm-gc. Maybe we should do the extension in a separate CL.",
+      "revId": "677f35e7cdea9622098e968f93bbb9c914b61861",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
