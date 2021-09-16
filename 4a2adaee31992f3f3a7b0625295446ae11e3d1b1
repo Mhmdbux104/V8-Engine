@@ -52,6 +52,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f382a91_98f0e82c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T12:58:49Z",
+      "side": 1,
+      "message": "general lgtm with some comments",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2af03a99_7660d3ff",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T12:58:49Z",
+      "side": 1,
+      "message": "is this a clang-format issue, thinking that this is a pointer as opposed to a multiplication?",
+      "range": {
+        "startLine": 25,
+        "startChar": 56,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a354e807_0abeb20c",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T12:58:49Z",
+      "side": 1,
+      "message": "not really this CL\u0027s fault, but wouldn\u0027t it be possible to calculate these with the offsetof macro, rather than relying on matching the IsolateData struct layout?",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e80906_00238722",
