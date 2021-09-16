@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7908bdd5_d1b7252f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-16T13:23:37Z",
+      "side": 1,
+      "message": "PTAL. Note that we don\u0027t have the usual (cherry picked from ...) line because this is cherry pick of a non-committed temporary CL.",
+      "revId": "f6814073f7613f47dd42e001beb00fe66ed141da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
