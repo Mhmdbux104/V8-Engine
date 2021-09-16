@@ -15602,7 +15602,7 @@ static int asm_warning_triggered = 0;
 
 static void AsmJsWarningListener(v8::Local<v8::Message> message,
                                  v8::Local<Value>) {
-  CHECK_EQ(v8::Isolate::kMessageWarning, message->ErrorLevel());
+  CHECK_EQ(v8::kMessageWarning, message->ErrorLevel());
   asm_warning_triggered = 1;
 }
 
@@ -15616,7 +15616,7 @@ TEST(AsmJsWarning) {
 
   asm_warning_triggered = 0;
   isolate->AddMessageListenerWithErrorLevel(AsmJsWarningListener,
-                                            v8::Isolate::kMessageAll);
+                                            v8::kMessageAll);
   CompileRun(
       "function module() {\n"
       "  'use asm';\n"
@@ -15653,12 +15653,14 @@ TEST(ErrorLevelWarning) {
   i::Handle<i::Script> script(i::Script::cast(obj->script()), i_isolate);
 
   int levels[] = {
-      v8::Isolate::kMessageLog, v8::Isolate::kMessageInfo,
-      v8::Isolate::kMessageDebug, v8::Isolate::kMessageWarning,
+      v8::kMessageLog,
+      v8::kMessageInfo,
+      v8::kMessageDebug,
+      v8::kMessageWarning,
   };
   error_level_message_count = 0;
   isolate->AddMessageListenerWithErrorLevel(ErrorLevelListener,
-                                            v8::Isolate::kMessageAll);
+                                            v8::kMessageAll);
   for (size_t i = 0; i < arraysize(levels); i++) {
     i::MessageLocation location(script, 0, 0);
     i::Handle<i::String> msg(i_isolate->factory()->InternalizeString(
@@ -20243,7 +20245,7 @@ TEST(RunMicrotasksIgnoresThrownExceptions) {
   v8::Isolate* isolate = env->GetIsolate();
   v8::HandleScope scope(isolate);
   isolate->AddMessageListenerWithErrorLevel(MicrotaskExceptionHandler,
-                                            v8::Isolate::kMessageAll);
+                                            v8::kMessageAll);
   CompileRun(
       "var exception1Calls = 0;"
       "var exception2Calls = 0;");

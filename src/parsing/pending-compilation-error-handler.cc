@@ -139,7 +139,7 @@ void PendingCompilationErrorHandler::ReportWarnings(
     Handle<JSMessageObject> message =
         MessageHandler::MakeMessageObject(isolate, warning.message(), &location,
                                           argument, Handle<FixedArray>::null());
-    message->set_error_level(v8::Isolate::kMessageWarning);
+    message->set_error_level(v8::kMessageWarning);
     MessageHandler::ReportMessage(isolate, &location, message);
   }
 }

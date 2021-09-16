@@ -6,6 +6,7 @@
 
 #include "include/v8-container.h"
 #include "include/v8-context.h"
+#include "include/v8-enums.h"
 #include "include/v8-inspector.h"
 #include "include/v8-microtask-queue.h"
 #include "include/v8-primitive-object.h"
@@ -470,17 +471,17 @@ std::unique_ptr<V8ConsoleMessage> V8ConsoleMessage::createForConsoleAPI(
         V8ValueStringBuilder::toString(arguments[i], v8Context);
   }
 
-  v8::Isolate::MessageErrorLevel clientLevel = v8::Isolate::kMessageInfo;
+  v8::MessageErrorLevel clientLevel = v8::kMessageInfo;
   if (type == ConsoleAPIType::kDebug || type == ConsoleAPIType::kCount ||
       type == ConsoleAPIType::kTimeEnd) {
-    clientLevel = v8::Isolate::kMessageDebug;
+    clientLevel = v8::kMessageDebug;
   } else if (type == ConsoleAPIType::kError ||
              type == ConsoleAPIType::kAssert) {
-    clientLevel = v8::Isolate::kMessageError;
+    clientLevel = v8::kMessageError;
   } else if (type == ConsoleAPIType::kWarning) {
-    clientLevel = v8::Isolate::kMessageWarning;
+    clientLevel = v8::kMessageWarning;
   } else if (type == ConsoleAPIType::kInfo || type == ConsoleAPIType::kLog) {
-    clientLevel = v8::Isolate::kMessageInfo;
+    clientLevel = v8::kMessageInfo;
   }
 
   if (type != ConsoleAPIType::kClear) {

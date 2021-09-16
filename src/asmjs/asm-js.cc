@@ -117,8 +117,7 @@ bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
 }
 
 void Report(Handle<Script> script, int position, base::Vector<const char> text,
-            MessageTemplate message_template,
-            v8::Isolate::MessageErrorLevel level) {
+            MessageTemplate message_template, v8::MessageErrorLevel level) {
   Isolate* isolate = script->GetIsolate();
   MessageLocation location(script, position, position);
   Handle<String> text_object = isolate->factory()->InternalizeUtf8String(text);
@@ -139,7 +138,7 @@ void ReportCompilationSuccess(Handle<Script> script, int position,
   CHECK_NE(-1, length);
   text.Truncate(length);
   Report(script, position, text, MessageTemplate::kAsmJsCompiled,
-         v8::Isolate::kMessageInfo);
+         v8::kMessageInfo);
 }
 
 // Hook to report failed execution of {AsmJs::CompileAsmViaWasm} phase.
@@ -159,7 +158,7 @@ void ReportInstantiationSuccess(Handle<Script> script, int position,
   CHECK_NE(-1, length);
   text.Truncate(length);
   Report(script, position, text, MessageTemplate::kAsmJsInstantiated,
-         v8::Isolate::kMessageInfo);
+         v8::kMessageInfo);
 }
 
 // Hook to report failed execution of {AsmJs::InstantiateAsmWasm} phase.
@@ -168,7 +167,7 @@ void ReportInstantiationFailure(Handle<Script> script, int position,
   if (FLAG_suppress_asm_messages) return;
   base::Vector<const char> text = base::CStrVector(reason);
   Report(script, position, text, MessageTemplate::kAsmJsLinkingFailed,
-         v8::Isolate::kMessageWarning);
+         v8::kMessageWarning);
 }
 
 }  // namespace
