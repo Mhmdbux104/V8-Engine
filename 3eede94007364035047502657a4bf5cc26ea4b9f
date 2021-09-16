@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2f1727_5f06b6db",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2905,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-16T09:28:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89f2828_a46b10b9",
+      "range": {
+        "startLine": 2905,
+        "startChar": 43,
+        "endLine": 2905,
+        "endChar": 52
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85519c6f_8fd4d01c",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-02T08:27:28Z",
       "side": 1,
       "message": "I\u0027m getting big deja vu here, didn\u0027t I review something like this already?",
+      "range": {
+        "startLine": 375,
+        "startChar": 5,
+        "endLine": 375,
+        "endChar": 16
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5311d0fe_78b7c8f7",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-16T09:28:19Z",
+      "side": 1,
+      "message": "Might be that I abandoned an earlier CL?",
+      "parentUuid": "85519c6f_8fd4d01c",
       "range": {
         "startLine": 375,
         "startChar": 5,
@@ -118,6 +166,30 @@
       "side": 1,
       "message": "oh that was the mismatching string issue;\n- if bot the source string and the script name pointed to the same string things get broken",
       "parentUuid": "b5c3eec5_e89a2eac",
+      "range": {
+        "startLine": 4134,
+        "startChar": 2,
+        "endLine": 4134,
+        "endChar": 50
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90ae623_648f46d5",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-16T09:28:19Z",
+      "side": 1,
+      "message": "... since you handled the source string slightly differently from any other deserialized data and we don\u0027t keep track of multiple reference to it in the deserializer.",
+      "parentUuid": "c6505b1f_9e3d07eb",
       "range": {
         "startLine": 4134,
         "startChar": 2,
