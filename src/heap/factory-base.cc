@@ -307,6 +307,21 @@ FactoryBase<Impl>::NewUncompiledDataWithPreparseData(
 }
 
 template <typename Impl>
+Handle<DeoptimizationLiteralArray>
+FactoryBase<Impl>::NewDeoptimizationLiteralArray(int length) {
+  if (length == 0) return impl()->empty_deoptimization_literal_array();
+  Handle<DeoptimizationLiteralArray> result =
+      TorqueGeneratedFactory<Impl>::NewDeoptimizationLiteralArray(
+          length, AllocationType::kOld);
+  int size = DeoptimizationLiteralArray::SizeFor(length);
+  int data_size = size - DeoptimizationLiteralArray::kObjectsOffset;
+  Address data_start =
+      result->address() + DeoptimizationLiteralArray::kObjectsOffset;
+  memset(reinterpret_cast<byte*>(data_start), 0, data_size);
+  return result;
+}
+
+template <typename Impl>
 Handle<SharedFunctionInfo> FactoryBase<Impl>::NewSharedFunctionInfo(
     MaybeHandle<String> maybe_name, MaybeHandle<HeapObject> maybe_function_data,
     Builtin builtin, FunctionKind kind) {
