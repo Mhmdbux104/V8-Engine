@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad228708_363771a9",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T14:14:48Z",
+      "side": 1,
+      "message": "let\u0027s add a v8::Flags namespace.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb20a5b3_93911eba",
         "filename": "include/v8-flags.h",
         "patchSetId": 1
@@ -174,6 +197,24 @@
       "side": 1,
       "message": "I\u0027m (weakly) ok with exposing this flag, I\u0027m just hesitant with the implication that the flag check can be relied on as a security feature. The again, this is tainted by the fact that I\u0027m generally hesitant to consider --jitless a security feature, for various reasons.\n\nForcing V8::SetFlagsFromString to only be called before V8::Initialize sounds reasonable -- that said, I don\u0027t know if it will break any existing code (especially tests).",
       "parentUuid": "7ccdbb48_9f383dcf",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d7bd37_3f41b394",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T14:14:48Z",
+      "side": 1,
+      "message": "All that said, I see the value in providing this flag as a source of truth for what V8 considers the value of FLAG_jitless to be, rather than trying to track it externally, so overall lgtm.",
+      "parentUuid": "046a8acf_8ab3ce4d",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
