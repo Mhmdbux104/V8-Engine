@@ -142,6 +142,24 @@
       "parentUuid": "650a0f60_d878af29",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d27235_d7f34d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T05:11:24Z",
+      "side": 1,
+      "message": "\u003e Why is it that the exits need to be contiguous?\n\nThe deoptimizer learns the current deopt exit id by looking at the current return address (which points at a deopt exit) and doing `id \u003d (deopt exit offset - deopt exits start) / deopt exit size`. \n\nI agree we should split isolate data into fast/slow soonish.. Although it\u0027ll only move the root problem, we\u0027ll have the same issue there once we reach ~900 deopt exits per function.\n\nAnyways, I don\u0027t think there is a real issue here. Once we emit deopt exits, we no longer need to worry about constant pool distances, since we no longer emit code referencing constants. The fix is probably to block the constant pool without checking for the max distance in this case. I can take a look later today.",
+      "parentUuid": "f20f78de_f1cf4cbe",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
