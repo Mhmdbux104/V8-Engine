@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "709b1d48_5e079502",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-16T12:17:46Z",
+      "side": 1,
+      "message": "Hey Jakob,\n\nThis replaces a raw pointer with a deterministic integer. It does however increase the overhead of BackingStore by 4 byte on 32-bit architectures (on 64-bit architectures it does not increase the size, but simply reduces internal fragmentation). Still worth it, IMHO.\nPlease take a look.\n\nthanks,\nBenedikt",
+      "revId": "4787b9d655c80c92d93be4140e2bb134269fb1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
