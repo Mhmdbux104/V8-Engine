@@ -2128,6 +2128,13 @@ void WasmCodeManager::SetThreadWritable(bool writable) {
   MemoryProtectionKeyPermission permissions =
       writable ? kNoRestrictions : kDisableWrite;
 
+  if (writable) {
+    // When switching to writable we should not already be writable. Otherwise
+    // this points at a problem with counting writers, or with wrong
+    // initialization (globally or per thread).
+    AssertMemoryProtectionKeyWriteDisabled();
+  }
+
   TRACE_HEAP("Setting memory protection key %d to writable: %d.\n",
              memory_protection_key_, writable);
   SetPermissionsForMemoryProtectionKey(memory_protection_key_, permissions);
@@ -2135,6 +2142,10 @@ void WasmCodeManager::SetThreadWritable(bool writable) {
 
 bool WasmCodeManager::HasMemoryProtectionKeySupport() const {
   return memory_protection_key_ != kNoMemoryProtectionKey;
+}
+
+void WasmCodeManager::AssertMemoryProtectionKeyWriteDisabled() const {
+  wasm::AssertMemoryProtectionKeyWriteDisabled(memory_protection_key_);
 }
 
 void WasmCodeManager::InitializeMemoryProtectionKeyForTesting() {

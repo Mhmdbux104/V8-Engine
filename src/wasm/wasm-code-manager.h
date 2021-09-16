@@ -1042,6 +1042,10 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   // Returns true if there is PKU support, false otherwise.
   bool HasMemoryProtectionKeySupport() const;
 
+  // Assert that the protection key is write protected for the current thread.
+  // Can only be called if {HasMemoryProtectionKeySupport()} is {true}.
+  void AssertMemoryProtectionKeyWriteDisabled() const;
+
   // This allocates a memory protection key (if none was allocated before),
   // independent of the --wasm-memory-protection-keys flag.
   void InitializeMemoryProtectionKeyForTesting();

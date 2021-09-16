@@ -53,6 +53,9 @@ class MemoryProtectionTest : public TestWithNativeContext {
     FLAG_wasm_memory_protection_keys = enable_pku;
     if (enable_pku) {
       GetWasmCodeManager()->InitializeMemoryProtectionKeyForTesting();
+      if (GetWasmCodeManager()->HasMemoryProtectionKeySupport()) {
+        GetWasmCodeManager()->AssertMemoryProtectionKeyWriteDisabled();
+      }
     }
 
     bool enable_mprotect =

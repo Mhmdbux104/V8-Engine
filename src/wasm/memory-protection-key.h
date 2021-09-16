@@ -82,6 +82,10 @@ bool SetPermissionsAndMemoryProtectionKey(
 void SetPermissionsForMemoryProtectionKey(
     int key, MemoryProtectionKeyPermission permissions);
 
+// Assert that the protection key {key} is write protected for the current
+// thread.
+void AssertMemoryProtectionKeyWriteDisabled(int key);
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8
