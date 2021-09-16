@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72743b60_54c0d1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-16T14:42:35Z",
+      "side": 1,
+      "message": "ptal.\nLet\u0027s start with this and see the memset crashes are indeed caused by failure to change permissions.",
+      "revId": "d77d2aa5ab89e2475fe672043a9232174358db4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
