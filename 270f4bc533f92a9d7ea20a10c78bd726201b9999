@@ -160,6 +160,24 @@
       "parentUuid": "f20f78de_f1cf4cbe",
       "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45bf4f1b_e70fd148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T06:10:35Z",
+      "side": 1,
+      "message": "I see.. due to the changed adressing mode (which happens because of the larger kRootRegister-to-builtin distance), the deopt exits now themselves emit constants:\n\n\t#0  v8::internal::Assembler::ConstantPoolAddEntry\n\t#1  0xf71de05e in v8::internal::Assembler::Move32BitImmediate\n\t#2  0xf71def2e in v8::internal::Assembler::AddrMode1\n\t#3  0xf71dc933 in v8::internal::Assembler::mov\n\t#4  0xf71dfcb4 in v8::internal::Assembler::AddrMode2\n\t#5  0xf71e6e23 in v8::internal::Assembler::ldr\n\t#6  0xf7217280 in v8::internal::TurboAssembler::CallForDeoptimization\n\nI think the best way to resolve this is to implement the fast/slow split of IsolateData.",
+      "parentUuid": "a6d27235_d7f34d20",
+      "revId": "270f4bc533f92a9d7ea20a10c78bd726201b9999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
