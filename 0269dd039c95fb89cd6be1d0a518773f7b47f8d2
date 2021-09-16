@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a0c7f2_d7ff6f1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-16T11:25:48Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b44a4864_f492a0ab",
+        "filename": "include/cppgc/internal/write-barrier.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-16T11:25:48Z",
+      "side": 1,
+      "message": "Unfortunately we can\u0027t just pass nullptr as the slot to WriteBarrierTypePolicy::Get since that will result in returning kNone.\nThat\u0027s why we need a new method here.",
+      "range": {
+        "startLine": 366,
+        "startChar": 9,
+        "endLine": 366,
+        "endChar": 36
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
