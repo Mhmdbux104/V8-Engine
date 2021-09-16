@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8fe27bd_28acdbea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:12:56Z",
+      "side": 1,
+      "message": "Thanks for the reviews, landing.",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2af03a99_7660d3ff",
@@ -212,6 +229,24 @@
       "side": 1,
       "message": "Definitely fine with me, I was asking since we use the plural in RootsTable but singular in BuiltinTable. This felt a bit inconsistent to me.",
       "parentUuid": "39911d67_12879cf2",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a50e53d7_8bf1644c",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:12:56Z",
+      "side": 1,
+      "message": "Yeah I agree, but don\u0027t feel strongly enough to rename the RootsTable class myself :)",
+      "parentUuid": "3f98bcb3_73b11307",
       "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
