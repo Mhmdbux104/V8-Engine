@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f9d534_10671ab3",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-16T11:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb16842_d99f6a45",
+      "range": {
+        "startLine": 73,
+        "startChar": 58,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d92ab3f_1edf9e66",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-09-16T11:46:20Z",
       "side": 1,
       "message": "\"which doesn\u0027t\"",
+      "range": {
+        "startLine": 74,
+        "startChar": 13,
+        "endLine": 74,
+        "endChar": 25
+      },
+      "revId": "0269dd039c95fb89cd6be1d0a518773f7b47f8d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68dc008_68e479f9",
+        "filename": "include/cppgc/heap-consistency.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-16T11:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d92ab3f_1edf9e66",
       "range": {
         "startLine": 74,
         "startChar": 13,
