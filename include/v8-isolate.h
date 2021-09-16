@@ -18,6 +18,7 @@
 #include "v8-data.h"               // NOLINT(build/include_directory)
 #include "v8-debug.h"              // NOLINT(build/include_directory)
 #include "v8-embedder-heap.h"      // NOLINT(build/include_directory)
+#include "v8-enums.h"              // NOLINT(build/include_directory)
 #include "v8-function-callback.h"  // NOLINT(build/include_directory)
 #include "v8-internal.h"           // NOLINT(build/include_directory)
 #include "v8-local-handle.h"       // NOLINT(build/include_directory)
@@ -525,13 +526,12 @@ class V8_EXPORT Isolate {
   };
 
   enum MessageErrorLevel {
-    kMessageLog = (1 << 0),
-    kMessageDebug = (1 << 1),
-    kMessageInfo = (1 << 2),
-    kMessageError = (1 << 3),
-    kMessageWarning = (1 << 4),
-    kMessageAll = kMessageLog | kMessageDebug | kMessageInfo | kMessageError |
-                  kMessageWarning,
+    kMessageLog = static_cast<int>(v8::kMessageLog),
+    kMessageDebug = static_cast<int>(v8::kMessageDebug),
+    kMessageInfo = static_cast<int>(v8::kMessageInfo),
+    kMessageError = static_cast<int>(v8::kMessageError),
+    kMessageWarning = static_cast<int>(v8::kMessageWarning),
+    kMessageAll = static_cast<int>(v8::kMessageAll),
   };
 
   using UseCounterCallback = void (*)(Isolate* isolate,
