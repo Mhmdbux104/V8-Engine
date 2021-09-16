@@ -16,6 +16,24 @@
       "message": "TODO: Moving the T0 table even closer to the rr will give us the 4 bytes everywhere. I still want to make this change (next week).\n \n 41ff5548           call [r13+0x48]\n \ninstead of\n\n 41ff95c8000000     call [r13+0xc8]",
       "revId": "73f7705ef7122ec033197dbc174c9fb08ab08bda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a607b1ab_41ddc341",
+        "filename": "src/deoptimizer/x64/deoptimizer-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-16T14:31:59Z",
+      "side": 1,
+      "message": "maybe add some static_asserts around the offset of kLastT0 here, so that we know what exactly can go wrong when the max offset value is exceeded.",
+      "parentUuid": "c67521da_6aa7bcd3",
+      "revId": "73f7705ef7122ec033197dbc174c9fb08ab08bda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
