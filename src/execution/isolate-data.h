@@ -63,16 +63,28 @@ class IsolateData final {
   }
 
   // Root-register-relative offset of the builtin entry table.
+  static constexpr int builtin_t0_entry_table_offset() {
+    return kBuiltinT0EntryTableOffset - kIsolateRootBias;
+  }
+
   static constexpr int builtin_entry_table_offset() {
     return kBuiltinEntryTableOffset - kIsolateRootBias;
   }
-  static constexpr int builtin_entry_slot_offset(Builtin builtin) {
+
+  static constexpr int BuiltinEntrySlotOffset(Builtin builtin) {
     DCHECK(Builtins::IsBuiltinId(builtin));
-    return builtin_entry_table_offset() +
-           static_cast<int>(builtin) * kSystemPointerSize;
+    return builtin <= Builtins::kLastT0
+               ? builtin_t0_entry_table_offset() +
+                     static_cast<int>(builtin) * kSystemPointerSize
+               : builtin_entry_table_offset() +
+                     static_cast<int>(builtin) * kSystemPointerSize;
   }
 
   // Root-register-relative offset of the builtins table.
+  static constexpr int builtins_t0_table_offset() {
+    return kBuiltinsT0TableOffset - kIsolateRootBias;
+  }
+
   static constexpr int builtins_table_offset() {
     return kBuiltinsTableOffset - kIsolateRootBias;
   }
@@ -102,14 +114,18 @@ class IsolateData final {
 
   // Root-register-relative offset of the given builtin table entry.
   // TODO(ishell): remove in favour of typified id version.
-  static int builtin_slot_offset(int builtin_index) {
+  static constexpr int builtin_slot_offset(int builtin_index) {
     DCHECK(Builtins::IsBuiltinId(builtin_index));
     return builtins_table_offset() + builtin_index * kSystemPointerSize;
   }
 
   // Root-register-relative offset of the builtin table entry.
-  static int builtin_slot_offset(Builtin id) {
-    return builtins_table_offset() + static_cast<int>(id) * kSystemPointerSize;
+  static constexpr int BuiltinSlotOffset(Builtin id) {
+    return id <= Builtins::kLastT0
+               ? builtins_t0_table_offset() +
+                     static_cast<int>(id) * kSystemPointerSize
+               : builtins_table_offset() +
+                     static_cast<int>(id) * kSystemPointerSize;
   }
 
   // The FP and PC that are saved right before TurboAssembler::CallCFunction.
@@ -140,6 +156,9 @@ class IsolateData final {
   RootsTable& roots() { return roots_; }
   const RootsTable& roots() const { return roots_; }
 
+  Address* builtin_t0_entry_table() { return builtin_t0_entry_table_; }
+  Address* builtins_t0() { return builtins_t0_; }
+
   ExternalReferenceTable* external_reference_table() {
     return &external_reference_table_;
   }
@@ -155,25 +174,29 @@ class IsolateData final {
   // cheaper it is to access them. See also: https://crbug.com/993264.
   // The recommend guideline is to put frequently-accessed fields close to the
   // beginning of IsolateData.
-#define FIELDS(V)                                                             \
-  V(kEmbedderDataOffset, Internals::kNumIsolateDataSlots* kSystemPointerSize) \
-  V(kFastCCallCallerFPOffset, kSystemPointerSize)                             \
-  V(kFastCCallCallerPCOffset, kSystemPointerSize)                             \
-  V(kFastApiCallTargetOffset, kSystemPointerSize)                             \
-  V(kCageBaseOffset, kSystemPointerSize)                                      \
-  V(kLongTaskStatsCounterOffset, kSizetSize)                                  \
-  V(kStackGuardOffset, StackGuard::kSizeInBytes)                              \
-  V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize)         \
-  V(kExternalReferenceTableOffset, ExternalReferenceTable::kSizeInBytes)      \
-  V(kThreadLocalTopOffset, ThreadLocalTop::kSizeInBytes)                      \
-  V(kBuiltinEntryTableOffset, Builtins::kBuiltinCount* kSystemPointerSize)    \
-  V(kBuiltinsTableOffset, Builtins::kBuiltinCount* kSystemPointerSize)        \
-  FIELDS_HEAP_SANDBOX(V)                                                      \
-  V(kStackIsIterableOffset, kUInt8Size)                                       \
-  /* This padding aligns IsolateData size by 8 bytes. */                      \
-  V(kPaddingOffset,                                                           \
-    8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)        \
-  /* Total size. */                                                           \
+#define FIELDS(V)                                                              \
+  V(kEmbedderDataOffset, Internals::kNumIsolateDataSlots* kSystemPointerSize)  \
+  V(kFastCCallCallerFPOffset, kSystemPointerSize)                              \
+  V(kFastCCallCallerPCOffset, kSystemPointerSize)                              \
+  V(kFastApiCallTargetOffset, kSystemPointerSize)                              \
+  V(kCageBaseOffset, kSystemPointerSize)                                       \
+  V(kLongTaskStatsCounterOffset, kSizetSize)                                   \
+  V(kStackGuardOffset, StackGuard::kSizeInBytes)                               \
+  /* Tier 0 tables (small but fast access). */                                 \
+  V(kBuiltinT0EntryTableOffset, Builtins::kBuiltinT0Count* kSystemPointerSize) \
+  V(kBuiltinsT0TableOffset, Builtins::kBuiltinT0Count* kSystemPointerSize)     \
+  /* Full tables (arbitrary size, potentially slower access). */               \
+  V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize)          \
+  V(kExternalReferenceTableOffset, ExternalReferenceTable::kSizeInBytes)       \
+  V(kThreadLocalTopOffset, ThreadLocalTop::kSizeInBytes)                       \
+  V(kBuiltinEntryTableOffset, Builtins::kBuiltinCount* kSystemPointerSize)     \
+  V(kBuiltinsTableOffset, Builtins::kBuiltinCount* kSystemPointerSize)         \
+  FIELDS_HEAP_SANDBOX(V)                                                       \
+  V(kStackIsIterableOffset, kUInt8Size)                                        \
+  /* This padding aligns IsolateData size by 8 bytes. */                       \
+  V(kPaddingOffset,                                                            \
+    8 + RoundUp<8>(static_cast<int>(kPaddingOffset)) - kPaddingOffset)         \
+  /* Total size. */                                                            \
   V(kSize, 0)
 
 #ifdef V8_HEAP_SANDBOX
@@ -188,7 +211,7 @@ class IsolateData final {
 
   // These fields are accessed through the API, offsets must be kept in sync
   // with v8::internal::Internals (in include/v8-internal.h) constants.
-  // The layout consitency is verified in Isolate::CheckIsolateLayout() using
+  // The layout consistency is verified in Isolate::CheckIsolateLayout() using
   // runtime checks.
   void* embedder_data_[Internals::kNumIsolateDataSlots] = {};
 
@@ -210,13 +233,16 @@ class IsolateData final {
   // the stack limit used by stack checks in generated code.
   StackGuard stack_guard_;
 
-  RootsTable roots_;
+  // T0 builtins tables.
+  Address builtin_t0_entry_table_[Builtins::kBuiltinT0Count] = {};
+  Address builtins_t0_[Builtins::kBuiltinT0Count] = {};
 
+  RootsTable roots_;
   ExternalReferenceTable external_reference_table_;
 
   ThreadLocalTop thread_local_top_;
 
-  // The entry points for all builtins. This corresponds to
+  // The entry points for builtins. This corresponds to
   // Code::InstructionStart() for each Code object in the builtins table below.
   // The entry table is in IsolateData for easy access through kRootRegister.
   Address builtin_entry_table_[Builtins::kBuiltinCount] = {};
@@ -259,12 +285,7 @@ void IsolateData::AssertPredictableLayout() {
   STATIC_ASSERT(std::is_standard_layout<ThreadLocalTop>::value);
   STATIC_ASSERT(std::is_standard_layout<ExternalReferenceTable>::value);
   STATIC_ASSERT(std::is_standard_layout<IsolateData>::value);
-  STATIC_ASSERT(offsetof(IsolateData, roots_) == kRootsTableOffset);
-  STATIC_ASSERT(offsetof(IsolateData, external_reference_table_) ==
-                kExternalReferenceTableOffset);
-  STATIC_ASSERT(offsetof(IsolateData, thread_local_top_) ==
-                kThreadLocalTopOffset);
-  STATIC_ASSERT(offsetof(IsolateData, builtins_) == kBuiltinsTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, embedder_data_) == kEmbedderDataOffset);
   STATIC_ASSERT(offsetof(IsolateData, fast_c_call_caller_fp_) ==
                 kFastCCallCallerFPOffset);
   STATIC_ASSERT(offsetof(IsolateData, fast_c_call_caller_pc_) ==
@@ -275,6 +296,17 @@ void IsolateData::AssertPredictableLayout() {
   STATIC_ASSERT(offsetof(IsolateData, long_task_stats_counter_) ==
                 kLongTaskStatsCounterOffset);
   STATIC_ASSERT(offsetof(IsolateData, stack_guard_) == kStackGuardOffset);
+  STATIC_ASSERT(offsetof(IsolateData, builtin_t0_entry_table_) ==
+                kBuiltinT0EntryTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, builtins_t0_) == kBuiltinsT0TableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, roots_) == kRootsTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, external_reference_table_) ==
+                kExternalReferenceTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, thread_local_top_) ==
+                kThreadLocalTopOffset);
+  STATIC_ASSERT(offsetof(IsolateData, builtin_entry_table_) ==
+                kBuiltinEntryTableOffset);
+  STATIC_ASSERT(offsetof(IsolateData, builtins_) == kBuiltinsTableOffset);
 #ifdef V8_HEAP_SANDBOX
   STATIC_ASSERT(offsetof(IsolateData, external_pointer_table_) ==
                 kExternalPointerTableOffset);

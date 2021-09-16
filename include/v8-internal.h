@@ -224,6 +224,9 @@ class Internals {
   static const int kExternalOneByteRepresentationTag = 0x0a;
 
   static const uint32_t kNumIsolateDataSlots = 4;
+  static const int kStackGuardSize = 7 * kApiSystemPointerSize;
+  static const int kBuiltinT0EntryTableSize = 13 * kApiSystemPointerSize;
+  static const int kBuiltinsT0TableSize = 13 * kApiSystemPointerSize;
 
   // IsolateData layout guarantees.
   static const int kIsolateEmbedderDataOffset = 0;
@@ -240,7 +243,8 @@ class Internals {
   static const int kIsolateStackGuardOffset =
       kIsolateLongTaskStatsCounterOffset + kApiSizetSize;
   static const int kIsolateRootsOffset =
-      kIsolateStackGuardOffset + 7 * kApiSystemPointerSize;
+      kIsolateStackGuardOffset + kStackGuardSize + kBuiltinT0EntryTableSize +
+      kBuiltinsT0TableSize;
 
   static const int kExternalPointerTableBufferOffset = 0;
   static const int kExternalPointerTableLengthOffset =

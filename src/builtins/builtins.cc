@@ -294,16 +294,21 @@ bool Builtins::IsIsolateIndependentBuiltin(const Code code) {
 // static
 void Builtins::InitializeBuiltinEntryTable(Isolate* isolate) {
   EmbeddedData d = EmbeddedData::FromBlob(isolate);
-  Address* builtin_entry_table = isolate->builtin_entry_table();
-  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
-       ++builtin) {
-    // TODO(jgruber,chromium:1020986): Remove the CHECK once the linked issue is
-    // resolved.
-    CHECK(
-        Builtins::IsBuiltinId(isolate->heap()->builtin(builtin).builtin_id()));
-    DCHECK(isolate->heap()->builtin(builtin).is_off_heap_trampoline());
-    builtin_entry_table[static_cast<int>(builtin)] =
-        d.InstructionStartOfBuiltin(builtin);
+  Address* t = isolate->builtin_entry_table();
+  for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
+    DCHECK(Builtins::IsBuiltinId(isolate->heap()->builtin(i).builtin_id()));
+    DCHECK(isolate->heap()->builtin(i).is_off_heap_trampoline());
+    t[static_cast<int>(i)] = d.InstructionStartOfBuiltin(i);
+  }
+}
+
+// static
+void Builtins::InitializeT0Tables(Isolate* isolate) {
+  IsolateData* d = isolate->isolate_data();
+  for (Builtin i = Builtins::kFirst; i <= Builtins::kLastT0; ++i) {
+    const int ii = static_cast<int>(i);
+    d->builtin_t0_entry_table()[ii] = d->builtin_entry_table()[ii];
+    d->builtins_t0()[ii] = d->builtins()[ii];
   }
 }
 

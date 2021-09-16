@@ -4664,6 +4664,13 @@ Address Heap::builtin_address(Builtin builtin) {
   return reinterpret_cast<Address>(&isolate()->builtins_table()[index]);
 }
 
+Address Heap::builtin_t0_address(Builtin builtin) {
+  const int index = static_cast<int>(builtin);
+  DCHECK(Builtins::IsBuiltinId(builtin) || index == Builtins::kBuiltinCount);
+  return reinterpret_cast<Address>(
+      &isolate()->isolate_data()->builtins_t0()[index]);
+}
+
 void Heap::set_builtin(Builtin builtin, Code code) {
   DCHECK(Builtins::IsBuiltinId(builtin));
   DCHECK(Internals::HasHeapObjectTag(code.ptr()));
@@ -4898,6 +4905,12 @@ void Heap::IterateBuiltins(RootVisitor* v) {
        ++builtin) {
     v->VisitRootPointer(Root::kBuiltins, Builtins::name(builtin),
                         FullObjectSlot(builtin_address(builtin)));
+  }
+
+  for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLastT0;
+       ++builtin) {
+    v->VisitRootPointer(Root::kBuiltins, Builtins::name(builtin),
+                        FullObjectSlot(builtin_t0_address(builtin)));
   }
 
   // The entry table doesn't need to be updated since all builtins are embedded.
