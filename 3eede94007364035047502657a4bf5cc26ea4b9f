@@ -102,6 +102,30 @@
       },
       "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6505b1f_9e3d07eb",
+        "filename": "test/cctest/test-serialize.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4134,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-16T07:30:19Z",
+      "side": 1,
+      "message": "oh that was the mismatching string issue;\n- if bot the source string and the script name pointed to the same string things get broken",
+      "parentUuid": "b5c3eec5_e89a2eac",
+      "range": {
+        "startLine": 4134,
+        "startChar": 2,
+        "endLine": 4134,
+        "endChar": 50
+      },
+      "revId": "3eede94007364035047502657a4bf5cc26ea4b9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
