@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faaed140_adb3afb2",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:04:44Z",
+      "side": 1,
+      "message": "Unfortunately yes.",
+      "parentUuid": "2af03a99_7660d3ff",
+      "range": {
+        "startLine": 25,
+        "startChar": 56,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a354e807_0abeb20c",
@@ -115,6 +139,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab18f3c7_c3c21a64",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:04:44Z",
+      "side": 1,
+      "message": "\u0027these\u0027 you mean kFooOffset? IsolateData has very strict requirements on layout (especially for cross-compile builds), that\u0027s why we define these manual constants and later verify they match the actual object layout.",
+      "parentUuid": "a354e807_0abeb20c",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e80906_00238722",
@@ -128,6 +176,24 @@
       "writtenOn": "2021-09-16T12:38:25Z",
       "side": 1,
       "message": "Would it make sense to rename this to `root_table` at some point (not in this CL) as well?",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39911d67_12879cf2",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T13:04:44Z",
+      "side": 1,
+      "message": "Possibly, but there\u0027s no clear discrepancy as for builtin tables. Considering the class name is RootsTable \u0027roots_table_\u0027 seems okay.",
+      "parentUuid": "65e80906_00238722",
       "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
