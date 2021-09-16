@@ -50,6 +50,23 @@
       "message": "src/heap LGTM",
       "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e80906_00238722",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-09-16T12:38:25Z",
+      "side": 1,
+      "message": "Would it make sense to rename this to `root_table` at some point (not in this CL) as well?",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
