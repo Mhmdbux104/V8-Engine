@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "7dd8416b609841b6d45172b9424bc46fea309a48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b80117_7c1be7f8",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1341,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T12:02:52Z",
+      "side": 1,
+      "message": "Not your change but this comment is a bit hard to understand.",
+      "revId": "7dd8416b609841b6d45172b9424bc46fea309a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5649cea_ff9fe38f",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5483,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T12:02:52Z",
+      "side": 1,
+      "message": "Please leave a comment explaining the second condition.",
+      "revId": "7dd8416b609841b6d45172b9424bc46fea309a48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

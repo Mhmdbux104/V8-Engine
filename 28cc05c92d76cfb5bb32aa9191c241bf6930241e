@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c6a142_9c2583dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-16T12:02:52Z",
+      "side": 1,
+      "message": "LGTM from my side. Yang please take a good look, I don\u0027t know this part of the code well. Thanks!",
+      "revId": "28cc05c92d76cfb5bb32aa9191c241bf6930241e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
