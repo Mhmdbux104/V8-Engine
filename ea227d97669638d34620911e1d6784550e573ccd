@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08b848a2_8030c9af",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "I made GetFreeMemoryRangesWithin() a general-purpose method in class OS. Currently all platforms except linux will return a empty vector.",
+      "parentUuid": "c64a943f_8ed881eb",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23f1e078_6d59c5e8",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 10
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-06T12:08:53Z",
       "side": 1,
       "message": "Integrating short builtin calls specific logic into OS API doesn\u0027t seem right.\nI think it would be nicer to have a general-purpose function like\n\nstruct OS::MemoryRange {\n  uintptr_t start, end; // or start,size\n};\nstd::vector\u003cOS::MemoryRange\u003e OS::GetFreeMemoryRangesWithin(\n    OS::Address boundary_start, \n    OS::Address boundary_end,\n    size_t minimum_size);\n    \nand let the caller decide what to do with the results.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee7adac_dc13a53f",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23f1e078_6d59c5e8",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9236b3ab_95d35d86",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "For windows, we might need to use different API to search for process\u0027s layout like VirtualQueryEx. Do we need to do it in a same CL?",
+      "parentUuid": "39e3da99_15950151",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82c9748b_c7ac412f",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 10
@@ -100,6 +154,24 @@
       "writtenOn": "2021-09-06T12:08:53Z",
       "side": 1,
       "message": "#endif  // V8_SHORT_BUILTIN_CALLS",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3de0ae21_16ca64cc",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c9748b_c7ac412f",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +189,24 @@
       "writtenOn": "2021-09-06T12:08:53Z",
       "side": 1,
       "message": "Just\n  #if defined(V8_SHORT_BUILTIN_CALLS) \u0026\u0026 !defined(V8_COMPRESS_POINTERS)",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8a46da_1032c942",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "718faf16_2c5ae3c5",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -173,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2198dfb2_a26cd9dd",
+        "filename": "src/common/globals.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a5a4752_0ca047cb",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7879ac8_801ed08b",
@@ -208,6 +316,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad4ec7e6_0936eba7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3678,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf28851a_dbe60462",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a81920_63f5d569",
@@ -221,6 +347,24 @@
       "writtenOn": "2021-09-06T12:08:53Z",
       "side": 1,
       "message": "I think it\u0027s fair to add a DCHECK.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe74ddc_6b03407b",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a81920_63f5d569",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -244,6 +388,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3aaa9c75_241238c5",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Given that we need to add the alignment for every memory range returned by OS::GetFreeMemoryRangesWithin, I did the RoundUp and RoundDown right at OS::GetFreeMemoryRangesWithin.\n\nAnd since VirtualMemoryCage::InitReservation align the address by page_allocator-\u003eAllocatePageSize() rather than CommitPageSize, I also passed that to GetAddressHint() as a paramenter.",
+      "parentUuid": "c4091816_e8dcfcc2",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e216e64_a0a09f91",
         "filename": "src/heap/code-range.cc",
         "patchSetId": 10
@@ -255,6 +417,24 @@
       "writtenOn": "2021-09-06T12:08:53Z",
       "side": 1,
       "message": "I think this logic is unnecessary. We do want to put the freed code range to the free list regardless of whether it was allocated close enough to the binary or not.\nSee https://crbug.com/870054 for details.",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ed9d36_192977ab",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done. I\u0027ve also added a logic trying to reuse near code range first.",
+      "parentUuid": "9e216e64_a0a09f91",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

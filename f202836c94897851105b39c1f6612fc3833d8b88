@@ -107,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00cc3e7b_885b7d0a",
+        "filename": "BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6011e54_4d25192a",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b4f5da_03f9de83",
@@ -191,6 +209,42 @@
       "side": 1,
       "message": "I don\u0027t think we need the API. We can always query the OS::GetAddressHintWithin() every time we want to allocate a code range at new address (when we are not taking the address from the free list).",
       "parentUuid": "2c17b47b_b2741003",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f55957_353fca2f",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb863a6_f7966dae",
+      "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c0a655_68d57271",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-16T12:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d3c2b9_2a2efd44",
       "revId": "f202836c94897851105b39c1f6612fc3833d8b88",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
