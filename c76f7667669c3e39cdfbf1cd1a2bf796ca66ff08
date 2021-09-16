@@ -33,6 +33,24 @@
       "message": "This looks undefined and unused.",
       "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7bf014_697fef7c",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-16T15:55:48Z",
+      "side": 1,
+      "message": "Without this, there is a MSVC compilation error: https://ci.chromium.org/ui/p/v8/builders/try/v8_win64_msvc_compile_rel/b8836002907688202289/overview\n\nThis is used when calling OpParameter of (https://source.chromium.org/chromium/_/chromium/v8/v8.git/+/38c0b55a1bc497992da57fa14e34afc97f0bf282:src/compiler/operator.h;l\u003d213-219;drc\u003da5cea1bfc38ceafc74f4baddd6ab94ea13757ef8) OpEqual (std::equal) requires the \u003d\u003d.",
+      "parentUuid": "447db528_e5634f8b",
+      "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
