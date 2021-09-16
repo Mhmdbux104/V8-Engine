@@ -123,7 +123,7 @@ void Object::ObjectVerify(Isolate* isolate) {
   } else {
     HeapObject::cast(*this).HeapObjectVerify(isolate);
   }
-  CHECK(!IsConstructor() || IsCallable());
+  CHECK(!IsConstructor(isolate) || IsCallable(isolate));
 }
 
 void Object::VerifyPointer(Isolate* isolate, Object p) {
@@ -318,7 +318,7 @@ void HeapObject::VerifyHeapPointer(Isolate* isolate, Object p) {
 void HeapObject::VerifyCodePointer(Isolate* isolate, Object p) {
   CHECK(p.IsHeapObject());
   CHECK(IsValidCodeObject(isolate->heap(), HeapObject::cast(p)));
-  CHECK(HeapObject::cast(p).IsCode());
+  CHECK(HeapObject::cast(p).IsCode(isolate));
 }
 
 void Symbol::SymbolVerify(Isolate* isolate) {

@@ -110,6 +110,8 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
       : local_marking_worklists_(local_marking_worklists),
         weak_objects_(weak_objects),
         heap_(heap),
+        cage_base_(heap_->isolate()->cage_base()),
+        code_cage_base_(heap_->isolate()->code_cage_base()),
         task_id_(task_id),
         mark_compact_epoch_(mark_compact_epoch),
         code_flush_mode_(code_flush_mode),
@@ -137,7 +139,7 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   void VisitMapPointer(HeapObject host) final {
     // Note that we are skipping the recording the slot because map objects
     // can't move, so this is safe (see ProcessStrongHeapObject for comparison)
-    MarkObject(host, HeapObject::cast(host.map()));
+    MarkObject(host, HeapObject::cast(host.map(cage_base_)));
   }
   V8_INLINE void VisitPointer(HeapObject host, ObjectSlot p) final {
     VisitPointersImpl(host, p, p + 1);
@@ -204,6 +206,8 @@ class MarkingVisitorBase : public HeapVisitor<int, ConcreteVisitor> {
   MarkingWorklists::Local* const local_marking_worklists_;
   WeakObjects* const weak_objects_;
   Heap* const heap_;
+  const PtrComprCageBase cage_base_;
+  const PtrComprCageBase code_cage_base_;
   const int task_id_;
   const unsigned mark_compact_epoch_;
   const base::EnumSet<CodeFlushMode> code_flush_mode_;

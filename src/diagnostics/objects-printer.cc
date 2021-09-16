@@ -105,6 +105,10 @@ void HeapObject::PrintHeader(std::ostream& os, const char* id) {
 }
 
 void HeapObject::HeapObjectPrint(std::ostream& os) {
+  if (IsCode()) {
+    Code::cast(*this).CodePrint(os);
+    return;
+  }
   InstanceType instance_type = map().instance_type();
 
   if (instance_type < FIRST_NONSTRING_TYPE) {

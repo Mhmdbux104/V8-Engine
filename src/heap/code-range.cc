@@ -8,6 +8,7 @@
 #include "src/common/globals.h"
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
+#include "src/utils/allocation.h"
 
 namespace v8 {
 namespace internal {
@@ -51,6 +52,9 @@ CodeRange::~CodeRange() { Free(); }
 bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
                                 size_t requested) {
   DCHECK_NE(requested, 0);
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    page_allocator = GetPlatformPageAllocator();
+  }
 
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;
@@ -70,13 +74,22 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   params.page_allocator = page_allocator;
   params.reservation_size = requested;
   params.base_alignment =
-      VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
+      V8_EXTERNAL_CODE_SPACE_BOOL
+          ? requested
+          : VirtualMemoryCage::ReservationParams::kAnyBaseAlignment;
   params.base_bias_size = reserved_area;
   params.page_size = MemoryChunk::kPageSize;
   params.requested_start_hint =
       GetCodeRangeAddressHint()->GetAddressHint(requested);
 
   if (!VirtualMemoryCage::InitReservation(params)) return false;
+
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    Address base = page_allocator_->begin();
+    Address last = base + page_allocator_->size() - 1;
+    CHECK_EQ(GetPtrComprCageBaseAddress(base),
+             GetPtrComprCageBaseAddress(last));
+  }
 
   // On some platforms, specifically Win64, we need to reserve some pages at
   // the beginning of an executable space. See

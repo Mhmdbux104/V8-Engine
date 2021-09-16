@@ -480,12 +480,18 @@ TEST(EmbeddedObj) {
   CcTest::CollectAllGarbage();
   CcTest::CollectAllGarbage();
 
+  PtrComprCageBase code_cage_base(isolate->code_cage_base());
+
   // Test the user-facing reloc interface.
   const int mode_mask = RelocInfo::EmbeddedObjectModeMask();
   for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
     RelocInfo::Mode mode = it.rinfo()->rmode();
     if (RelocInfo::IsCompressedEmbeddedObject(mode)) {
-      CHECK_EQ(*my_array, it.rinfo()->target_object());
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        CHECK_EQ(*my_array, it.rinfo()->target_object_no_host(code_cage_base));
+      } else {
+        CHECK_EQ(*my_array, it.rinfo()->target_object());
+      }
     } else {
       CHECK(RelocInfo::IsFullEmbeddedObject(mode));
       CHECK_EQ(*old_array, it.rinfo()->target_object());

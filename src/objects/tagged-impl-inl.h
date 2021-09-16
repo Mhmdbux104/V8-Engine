@@ -99,7 +99,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
     HeapObject* result) const {
   CHECK(kIsFull);
   if (IsStrong()) {
-    *result = HeapObject::cast(Object(ptr_));
+    *result = HeapObject::unchecked_cast(Object(ptr_));
     return true;
   }
   return false;
@@ -111,7 +111,7 @@ bool TaggedImpl<kRefType, StorageType>::GetHeapObjectIfStrong(
   if (kIsFull) return GetHeapObjectIfStrong(result);
   // Implementation for compressed pointers.
   if (IsStrong()) {
-    *result = HeapObject::cast(
+    *result = HeapObject::unchecked_cast(
         Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
     return true;
   }
@@ -136,7 +136,7 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObjectAssumeStrong(
   if (kIsFull) return GetHeapObjectAssumeStrong();
   // Implementation for compressed pointers.
   DCHECK(IsStrong());
-  return HeapObject::cast(
+  return HeapObject::unchecked_cast(
       Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
 }
 
@@ -207,10 +207,10 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject() const {
   DCHECK(!IsSmi());
   if (kCanBeWeak) {
     DCHECK(!IsCleared());
-    return HeapObject::cast(Object(ptr_ & ~kWeakHeapObjectMask));
+    return HeapObject::unchecked_cast(Object(ptr_ & ~kWeakHeapObjectMask));
   } else {
     DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
-    return HeapObject::cast(Object(ptr_));
+    return HeapObject::unchecked_cast(Object(ptr_));
   }
 }
 
@@ -226,7 +226,7 @@ HeapObject TaggedImpl<kRefType, StorageType>::GetHeapObject(
         isolate, static_cast<Tagged_t>(ptr_) & ~kWeakHeapObjectMask)));
   } else {
     DCHECK(!HAS_WEAK_HEAP_OBJECT_TAG(ptr_));
-    return HeapObject::cast(
+    return HeapObject::unchecked_cast(
         Object(DecompressTaggedPointer(isolate, static_cast<Tagged_t>(ptr_))));
   }
 }
