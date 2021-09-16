@@ -3639,9 +3639,9 @@ void Simulator::ExecuteGeneric(Instruction* instr) {
       int mode = (opcode == FCTIWUZ)
                      ? kRoundToZero
                      : (fp_condition_reg_ & kFPRoundingModeMask);
-      uint64_t frt_val;
-      uint64_t kMinVal = 0;
-      uint64_t kMaxVal = kMinVal - 1;
+      uint32_t frt_val;
+      uint32_t kMinVal = 0;
+      uint32_t kMaxVal = kMinVal - 1;
       bool invalid_convert = false;
 
       if (std::isnan(frb_val)) {
