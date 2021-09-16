@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c221f7_6edcc604",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-16T12:42:40Z",
+      "side": 1,
+      "message": "Seems like this should be a TODO(saelo) instead :)",
+      "revId": "82516713dc417a44b3358b359e1af1585232dd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a06cf1_ab792fd2",
+        "filename": "src/init/vm-cage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-16T12:42:40Z",
+      "side": 1,
+      "message": "I guess this will soon be out-of-date with external code? I\u0027m ok with keeping (roughly) this phrasing though.",
+      "revId": "82516713dc417a44b3358b359e1af1585232dd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
