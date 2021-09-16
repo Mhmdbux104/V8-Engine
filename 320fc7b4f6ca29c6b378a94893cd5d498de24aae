@@ -16,6 +16,24 @@
       "message": "Why not merge the revert only to 95? It seems unnecessarily complex to revert/reland on TOT just for a backmerge.\n\nLGTM if the process forces us to do this but I\u0027d prefer just disabling the flag on 95.",
       "revId": "320fc7b4f6ca29c6b378a94893cd5d498de24aae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a6e8d4_7bd661d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-16T13:20:19Z",
+      "side": 1,
+      "message": "How to do that? I don\u0027t know how to do it from the comman line. Can I use gerrit cherry-pick on this non-landed revert CL? Let me try.",
+      "parentUuid": "c62aac2a_d4ece04a",
+      "revId": "320fc7b4f6ca29c6b378a94893cd5d498de24aae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
