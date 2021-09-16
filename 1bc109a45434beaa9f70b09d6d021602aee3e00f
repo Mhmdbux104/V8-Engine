@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3089756c_eee85e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-16T13:05:54Z",
+      "side": 1,
+      "message": "Jakob G, PTAL @ all\nJakob L, PTAL @ wasm\nDominik, PTAL @ heap",
+      "revId": "1bc109a45434beaa9f70b09d6d021602aee3e00f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
