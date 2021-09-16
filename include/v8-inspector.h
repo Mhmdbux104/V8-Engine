@@ -10,6 +10,7 @@
 #include <cctype>
 #include <memory>
 
+#include "v8-enums.h"         // NOLINT(build/include_directory)
 #include "v8-isolate.h"       // NOLINT(build/include_directory)
 #include "v8-local-handle.h"  // NOLINT(build/include_directory)
 
@@ -213,11 +214,31 @@ class V8_EXPORT V8InspectorClient {
 
   virtual void installAdditionalCommandLineAPI(v8::Local<v8::Context>,
                                                v8::Local<v8::Object>) {}
+  // TODO(v8:12235): Remove v8-isolate.h include when this is removed.
+  V8_DEPRECATE_SOON("Use v8::MessageErrorLevel version instead")
   virtual void consoleAPIMessage(int contextGroupId,
                                  v8::Isolate::MessageErrorLevel level,
                                  const StringView& message,
                                  const StringView& url, unsigned lineNumber,
                                  unsigned columnNumber, V8StackTrace*) {}
+  virtual void consoleAPIMessage(int contextGroupId,
+                                 v8::MessageErrorLevel level,
+                                 const StringView& message,
+                                 const StringView& url, unsigned lineNumber,
+                                 unsigned columnNumber,
+                                 V8StackTrace* stack_trace) {
+#if __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Wdeprecated"
+#endif
+    consoleAPIMessage(contextGroupId,
+                      static_cast<v8::Isolate::MessageErrorLevel>(level),
+                      message, url, lineNumber, columnNumber, stack_trace);
+#if __clang__
+#pragma clang diagnostic pop
+#endif
+  }
+
   virtual v8::MaybeLocal<v8::Value> memoryInfo(v8::Isolate*,
                                                v8::Local<v8::Context>) {
     return v8::MaybeLocal<v8::Value>();
