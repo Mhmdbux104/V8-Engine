@@ -21,25 +21,31 @@ namespace internal {
 class Isolate;
 
 // IsolateData fields, defined as: V(Offset, Size, Name)
-#define ISOLATE_DATA_FIELDS(V)                                                \
-  V(kEmbedderDataOffset, Internals::kNumIsolateDataSlots* kSystemPointerSize, \
-    embedder_data)                                                            \
-  V(kFastCCallCallerFPOffset, kSystemPointerSize, fast_c_call_caller_fp)      \
-  V(kFastCCallCallerPCOffset, kSystemPointerSize, fast_c_call_caller_pc)      \
-  V(kFastApiCallTargetOffset, kSystemPointerSize, fast_api_call_target)       \
-  V(kCageBaseOffset, kSystemPointerSize, cage_base)                           \
-  V(kLongTaskStatsCounterOffset, kSizetSize, long_task_stats_counter)         \
-  V(kStackGuardOffset, StackGuard::kSizeInBytes, stack_guard)                 \
-  V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize,         \
-    roots_table)                                                              \
-  V(kExternalReferenceTableOffset, ExternalReferenceTable::kSizeInBytes,      \
-    external_reference_table)                                                 \
-  V(kThreadLocalTopOffset, ThreadLocalTop::kSizeInBytes, thread_local_top)    \
-  V(kBuiltinEntryTableOffset, Builtins::kBuiltinCount* kSystemPointerSize,    \
-    builtin_entry_table)                                                      \
-  V(kBuiltinTableOffset, Builtins::kBuiltinCount* kSystemPointerSize,         \
-    builtin_table)                                                            \
-  ISOLATE_DATA_FIELDS_HEAP_SANDBOX(V)                                         \
+#define ISOLATE_DATA_FIELDS(V)                                                 \
+  V(kEmbedderDataOffset, Internals::kNumIsolateDataSlots* kSystemPointerSize,  \
+    embedder_data)                                                             \
+  V(kFastCCallCallerFPOffset, kSystemPointerSize, fast_c_call_caller_fp)       \
+  V(kFastCCallCallerPCOffset, kSystemPointerSize, fast_c_call_caller_pc)       \
+  V(kFastApiCallTargetOffset, kSystemPointerSize, fast_api_call_target)        \
+  V(kCageBaseOffset, kSystemPointerSize, cage_base)                            \
+  V(kLongTaskStatsCounterOffset, kSizetSize, long_task_stats_counter)          \
+  V(kStackGuardOffset, StackGuard::kSizeInBytes, stack_guard)                  \
+  /* Tier 0 tables (small but fast access). */                                 \
+  V(kBuiltinT0EntryTableOffset, Builtins::kBuiltinT0Count* kSystemPointerSize, \
+    builtin_t0_entry_table)                                                    \
+  V(kBuiltinsT0TableOffset, Builtins::kBuiltinT0Count* kSystemPointerSize,     \
+    builtin_t0_table)                                                          \
+  /* Full tables (arbitrary size, potentially slower access). */               \
+  V(kRootsTableOffset, RootsTable::kEntriesCount* kSystemPointerSize,          \
+    roots_table)                                                               \
+  V(kExternalReferenceTableOffset, ExternalReferenceTable::kSizeInBytes,       \
+    external_reference_table)                                                  \
+  V(kThreadLocalTopOffset, ThreadLocalTop::kSizeInBytes, thread_local_top)     \
+  V(kBuiltinEntryTableOffset, Builtins::kBuiltinCount* kSystemPointerSize,     \
+    builtin_entry_table)                                                       \
+  V(kBuiltinTableOffset, Builtins::kBuiltinCount* kSystemPointerSize,          \
+    builtin_table)                                                             \
+  ISOLATE_DATA_FIELDS_HEAP_SANDBOX(V)                                          \
   V(kStackIsIterableOffset, kUInt8Size, stack_is_iterable)
 
 #ifdef V8_HEAP_SANDBOX
@@ -79,19 +85,20 @@ class IsolateData final {
     return roots_table_offset() + RootsTable::offset_of(root_index);
   }
 
-  static int builtin_entry_slot_offset(Builtin id) {
-    return builtin_entry_table_offset() +
+  static constexpr int BuiltinEntrySlotOffset(Builtin id) {
+    DCHECK(Builtins::IsBuiltinId(id));
+    return (Builtins::IsT0(id) ? builtin_t0_entry_table_offset()
+                               : builtin_entry_table_offset()) +
            Builtins::ToInt(id) * kSystemPointerSize;
   }
-
   // TODO(ishell): remove in favour of typified id version.
-  static int builtin_slot_offset(int builtin_index) {
-    DCHECK(Builtins::IsBuiltinId(builtin_index));
-    return builtin_table_offset() + builtin_index * kSystemPointerSize;
+  static constexpr int builtin_slot_offset(int builtin_index) {
+    return BuiltinSlotOffset(Builtins::FromInt(builtin_index));
   }
-
-  static int builtin_slot_offset(Builtin id) {
-    return builtin_table_offset() + Builtins::ToInt(id) * kSystemPointerSize;
+  static constexpr int BuiltinSlotOffset(Builtin id) {
+    return (Builtins::IsT0(id) ? builtin_t0_table_offset()
+                               : builtin_table_offset()) +
+           Builtins::ToInt(id) * kSystemPointerSize;
   }
 
 #define V(Offset, Size, Name) \
@@ -105,6 +112,8 @@ class IsolateData final {
   // The value of kPointerCageBaseRegister.
   Address cage_base() const { return cage_base_; }
   StackGuard* stack_guard() { return &stack_guard_; }
+  Address* builtin_t0_entry_table() { return builtin_t0_entry_table_; }
+  Address* builtin_t0_table() { return builtin_t0_table_; }
   RootsTable& roots() { return roots_table_; }
   const RootsTable& roots() const { return roots_table_; }
   ExternalReferenceTable* external_reference_table() {
@@ -172,12 +181,15 @@ class IsolateData final {
   // the stack limit used by stack checks in generated code.
   StackGuard stack_guard_;
 
+  Address builtin_t0_entry_table_[Builtins::kBuiltinT0Count] = {};
+  Address builtin_t0_table_[Builtins::kBuiltinT0Count] = {};
+
   RootsTable roots_table_;
   ExternalReferenceTable external_reference_table_;
 
   ThreadLocalTop thread_local_top_;
 
-  // The entry points for all builtins. This corresponds to
+  // The entry points for builtins. This corresponds to
   // Code::InstructionStart() for each Code object in the builtins table below.
   // The entry table is in IsolateData for easy access through kRootRegister.
   Address builtin_entry_table_[Builtins::kBuiltinCount] = {};
