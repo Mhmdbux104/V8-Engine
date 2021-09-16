@@ -196,6 +196,24 @@
       "parentUuid": "65e80906_00238722",
       "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f98bcb3_73b11307",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-09-16T13:09:25Z",
+      "side": 1,
+      "message": "Definitely fine with me, I was asking since we use the plural in RootsTable but singular in BuiltinTable. This felt a bit inconsistent to me.",
+      "parentUuid": "39911d67_12879cf2",
+      "revId": "4a2adaee31992f3f3a7b0625295446ae11e3d1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
