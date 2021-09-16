@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfae76e1_2e62ac22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-16T09:18:13Z",
+      "side": 1,
+      "message": "nit: I guess Toon meant replacing this usage with e.g. \"encoded value\" as well.",
+      "range": {
+        "startLine": 10,
+        "startChar": 51,
+        "endLine": 10,
+        "endChar": 55
+      },
+      "revId": "3dac3de26de9206642ecde4330cbf179a4fbd01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "12195831_32e79398",
@@ -14,6 +37,23 @@
       "writtenOn": "2021-09-15T17:56:01Z",
       "side": 1,
       "message": "ping... :)",
+      "revId": "3dac3de26de9206642ecde4330cbf179a4fbd01d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26941a47_1a3f1386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-16T09:18:13Z",
+      "side": 1,
+      "message": "Still LGTM, thanks!",
       "revId": "3dac3de26de9206642ecde4330cbf179a4fbd01d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
