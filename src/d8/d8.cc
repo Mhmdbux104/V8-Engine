@@ -3036,14 +3036,14 @@ Local<ObjectTemplate> Shell::CreateD8Template(Isolate* isolate) {
 
 static void PrintMessageCallback(Local<Message> message, Local<Value> error) {
   switch (message->ErrorLevel()) {
-    case v8::Isolate::kMessageWarning:
-    case v8::Isolate::kMessageLog:
-    case v8::Isolate::kMessageInfo:
-    case v8::Isolate::kMessageDebug: {
+    case v8::kMessageWarning:
+    case v8::kMessageLog:
+    case v8::kMessageInfo:
+    case v8::kMessageDebug: {
       break;
     }
 
-    case v8::Isolate::kMessageError: {
+    case v8::kMessageError: {
       Shell::ReportException(message->GetIsolate(), message, error);
       return;
     }
@@ -3115,11 +3115,8 @@ void Shell::Initialize(Isolate* isolate, D8Console* console,
       MapCounters(isolate, i::FLAG_map_counters);
     }
     // Disable default message reporting.
-    isolate->AddMessageListenerWithErrorLevel(
-        PrintMessageCallback,
-        v8::Isolate::kMessageError | v8::Isolate::kMessageWarning |
-            v8::Isolate::kMessageInfo | v8::Isolate::kMessageDebug |
-            v8::Isolate::kMessageLog);
+    isolate->AddMessageListenerWithErrorLevel(PrintMessageCallback,
+                                              v8::kMessageAll);
   }
 
   isolate->SetHostImportModuleDynamicallyCallback(
