@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019bc627_2c52f628",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-16T09:48:17Z",
+      "side": 1,
+      "message": "Hi Nico, PTAL",
+      "revId": "3dc1648bc5fd62412f54817ef383a64bbbecb31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdaf276c_dc38a396",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-16T09:48:17Z",
+      "side": 1,
+      "message": "I added this condition here so that if both operands are 128-bit wide, we don\u0027t just return EqualsCanonicalized in the line below. We should also check for range intersection in this case.\nThis is a bit different from the issue\u0027s repro, where one of the operands is a regular pointer-sized slot of a different machine rep.",
+      "revId": "3dc1648bc5fd62412f54817ef383a64bbbecb31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002c1f7_23ca11b7",
+        "filename": "src/compiler/backend/instruction.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-16T09:48:17Z",
+      "side": 1,
+      "message": "This is just a drive-by: the formula looked incorrect to me since it doesn\u0027t round up for widths that are not a multiple of kSystemPointerSize. I can do that in a separate change if you prefer.",
+      "revId": "3dc1648bc5fd62412f54817ef383a64bbbecb31e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
