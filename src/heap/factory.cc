@@ -3046,7 +3046,7 @@ Handle<JSMessageObject> Factory::NewJSMessageObject(
   }
 
   message_obj.set_stack_frames(*stack_frames, SKIP_WRITE_BARRIER);
-  message_obj.set_error_level(v8::Isolate::kMessageError);
+  message_obj.set_error_level(v8::kMessageError);
   return handle(message_obj, isolate());
 }
 
