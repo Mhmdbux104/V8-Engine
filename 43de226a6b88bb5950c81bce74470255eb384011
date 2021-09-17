@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87683fce_a4f4ebe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T14:12:13Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot",
+      "revId": "43de226a6b88bb5950c81bce74470255eb384011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0fd501_d03c5c48",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T14:12:13Z",
+      "side": 1,
+      "message": "Should we also add a link to \n  https://chromium.googlesource.com/chromium/src/+/main/styleguide/c++/c++11.md\n  \nFor general guidance?",
+      "range": {
+        "startLine": 332,
+        "startChar": 4,
+        "endLine": 332,
+        "endChar": 10
+      },
+      "revId": "43de226a6b88bb5950c81bce74470255eb384011",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
