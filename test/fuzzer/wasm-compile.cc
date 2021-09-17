@@ -908,6 +908,63 @@ class WasmGenerator {
   }
 
   template <ValueKind wanted_kind>
+  void array_op(DataRange* data, WasmOpcode opcode) {
+    DCHECK(opcode == kExprArrayLen || opcode == kExprArrayGet);
+
+    WasmModuleBuilder* builder = builder_->builder();
+    ZoneVector<uint32_t> array_index(builder->zone());
+    for (uint32_t i = 1; i < num_arrays_; i++) {
+      if (builder->GetArrayType(i)->element_type().kind() == wanted_kind) {
+        array_index.push_back(i);
+      }
+    }
+    if (array_index.empty()) {
+      Generate<wanted_kind>(data);
+      return;
+    }
+    int index = data->get<uint8_t>() % static_cast<int>(array_index.size());
+    GenerateOptRef(HeapType(array_index[index]), data);
+
+    if (opcode == kExprArrayGet) {
+      Generate(kWasmI32, data);
+    }
+
+    builder_->EmitWithPrefix(opcode);
+    builder_->EmitU32V(array_index[index]);
+  }
+
+  template <ValueKind wanted_kind>
+  void array_get(DataRange* data) {
+    array_op<wanted_kind>(data, kExprArrayGet);
+  }
+
+  void array_len(DataRange* data) { array_op<kI32>(data, kExprArrayLen); }
+
+  void array_set(DataRange* data) {
+    if (num_arrays_ > 0) {
+      WasmModuleBuilder* builder = builder_->builder();
+      ZoneVector<uint32_t> array_index(builder->zone());
+      for (uint32_t i = 1; i < num_arrays_; i++) {
+        if (builder->GetArrayType(i)->mutability()) {
+          array_index.push_back(i);
+        }
+      }
+
+      if (array_index.empty()) {
+        return;
+      }
+
+      int index = data->get<uint8_t>() % static_cast<int>(array_index.size());
+      GenerateOptRef(HeapType(array_index[index]), data);
+      Generate(kWasmI32, data);
+      Generate(builder->GetArrayType(array_index[index])->element_type(), data);
+
+      builder_->EmitWithPrefix(kExprArraySet);
+      builder_->EmitU32V(array_index[index]);
+    }
+  }
+
+  template <ValueKind wanted_kind>
   void struct_get(DataRange* data) {
     WasmModuleBuilder* builder = builder_->builder();
     ZoneVector<uint32_t> field_index(builder->zone());
@@ -1134,6 +1191,7 @@ void WasmGenerator::Generate<kVoid>(DataRange* data) {
       &WasmGenerator::try_block<kVoid>,
 
       &WasmGenerator::struct_set,
+      &WasmGenerator::array_set,
 
       &WasmGenerator::table_set,
       &WasmGenerator::table_fill};
@@ -1289,6 +1347,8 @@ void WasmGenerator::Generate<kI32>(DataRange* data) {
       &WasmGenerator::try_block<kI32>,
 
       &WasmGenerator::struct_get<kI32>,
+      &WasmGenerator::array_get<kI32>,
+      &WasmGenerator::array_len,
 
       &WasmGenerator::ref_is_null<kI32>,
       &WasmGenerator::ref_eq,
@@ -1412,7 +1472,9 @@ void WasmGenerator::Generate<kI64>(DataRange* data) {
       &WasmGenerator::call_ref<kI64>,
       &WasmGenerator::try_block<kI64>,
 
-      &WasmGenerator::struct_get<kI64>};
+      &WasmGenerator::struct_get<kI64>,
+
+      &WasmGenerator::array_get<kI64>};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1473,7 +1535,8 @@ void WasmGenerator::Generate<kF32>(DataRange* data) {
       &WasmGenerator::call_ref<kF32>,
       &WasmGenerator::try_block<kF32>,
 
-      &WasmGenerator::struct_get<kF32>};
+      &WasmGenerator::struct_get<kF32>,
+      &WasmGenerator::array_get<kF32>};
 
   GenerateOneOf(alternatives, data);
 }
@@ -1534,7 +1597,8 @@ void WasmGenerator::Generate<kF64>(DataRange* data) {
       &WasmGenerator::call_ref<kF64>,
       &WasmGenerator::try_block<kF64>,
 
-      &WasmGenerator::struct_get<kF64>};
+      &WasmGenerator::struct_get<kF64>,
+      &WasmGenerator::array_get<kF64>};
 
   GenerateOneOf(alternatives, data);
 }
