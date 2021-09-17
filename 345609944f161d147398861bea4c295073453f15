@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4d3b0b_71016087",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T12:37:53Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a0c6aa_cbd49509",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5621,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T12:37:53Z",
+      "side": 1,
+      "message": "We could use gasm_-\u003eAllocate() here (similar to WasmGraphBuilder::StructNewWithRtt), but we can also punt on that until we encounter a concrete use case where it matters.",
+      "range": {
+        "startLine": 5621,
+        "startChar": 6,
+        "endLine": 5621,
+        "endChar": 24
+      },
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9f4c84_4df8c337",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5203,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T12:37:53Z",
+      "side": 1,
+      "message": "nit: drop this",
+      "range": {
+        "startLine": 5203,
+        "startChar": 6,
+        "endLine": 5203,
+        "endChar": 25
+      },
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0015b0bb_e43e3b00",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4356,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T12:37:53Z",
+      "side": 1,
+      "message": "I think we also need to add kExprArrayInit{,Static} entries to the switches in {OpcodeLength} and {StackEffect} now.",
+      "range": {
+        "startLine": 4356,
+        "startChar": 11,
+        "endLine": 4356,
+        "endChar": 25
+      },
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
