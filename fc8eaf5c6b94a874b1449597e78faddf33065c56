@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471a08c8_20975bcd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-17T14:11:16Z",
+      "side": 1,
+      "message": "Hi Georg, could you take a look? The CL should be functional already, even though it might need some polishing. Thanks!",
+      "revId": "fc8eaf5c6b94a874b1449597e78faddf33065c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
