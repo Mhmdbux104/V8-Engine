@@ -37,6 +37,9 @@ namespace internal {
 
 class V8_EXPORT_PRIVATE Zone final {
  public:
+  // All pointers returned from New() are 8-byte aligned.
+  static constexpr size_t kAlignmentInBytes = 8;
+
   Zone(AccountingAllocator* allocator, const char* name,
        bool support_compression = false);
   ~Zone();
@@ -188,9 +191,6 @@ class V8_EXPORT_PRIVATE Zone final {
 
   // Deletes all objects and free all memory allocated in the Zone.
   void DeleteAll();
-
-  // All pointers returned from New() are 8-byte aligned.
-  static const size_t kAlignmentInBytes = 8;
 
   // Never allocate segments smaller than this size in bytes.
   static const size_t kMinimumSegmentSize = 8 * KB;
