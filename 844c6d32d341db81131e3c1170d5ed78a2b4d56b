@@ -140,6 +140,30 @@
       },
       "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ce26d9_30f737e3",
+        "filename": "include/v8-enums.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-17T11:18:35Z",
+      "side": 1,
+      "message": "SG, although re-reading my comment it sounds a bit like I was raising the added size as a reason not to do what you proposed, whereas it was more of a full-disclosure thing.",
+      "parentUuid": "8710de68_225b4d5d",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
