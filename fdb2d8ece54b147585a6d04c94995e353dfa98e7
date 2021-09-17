@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "689ba5fe_ffbb37c8",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T11:06:17Z",
+      "side": 1,
+      "message": "Thanks, also fixed in the posix file.",
+      "parentUuid": "c655fecc_9344d497",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 36
+      },
+      "revId": "fdb2d8ece54b147585a6d04c94995e353dfa98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22f724b8_da5ce771",
@@ -71,6 +95,24 @@
       "writtenOn": "2021-09-16T18:19:28Z",
       "side": 1,
       "message": "Nit: wrap line to fit in 80 chars",
+      "revId": "fdb2d8ece54b147585a6d04c94995e353dfa98e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1620968_21c8319b",
+        "filename": "test/unittests/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T11:06:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22f724b8_da5ce771",
       "revId": "fdb2d8ece54b147585a6d04c94995e353dfa98e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
