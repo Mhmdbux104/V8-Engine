@@ -363,10 +363,10 @@ bool Code::Inlines(SharedFunctionInfo sfi) {
       DeoptimizationData::cast(deoptimization_data());
   if (data.length() == 0) return false;
   if (data.SharedFunctionInfo() == sfi) return true;
-  FixedArray const literals = data.LiteralArray();
+  DeoptimizationLiteralArray const literals = data.LiteralArray();
   int const inlined_count = data.InlinedFunctionCount().value();
   for (int i = 0; i < inlined_count; ++i) {
-    if (SharedFunctionInfo::cast(literals.get(i)) == sfi) return true;
+    if (SharedFunctionInfo::cast(literals.objects(i)) == sfi) return true;
   }
   return false;
 }
@@ -418,7 +418,7 @@ SharedFunctionInfo DeoptimizationData::GetInlinedFunction(int index) {
   if (index == -1) {
     return SharedFunctionInfo::cast(SharedFunctionInfo());
   } else {
-    return SharedFunctionInfo::cast(LiteralArray().get(index));
+    return SharedFunctionInfo::cast(LiteralArray().objects(index));
   }
 }
 
@@ -453,7 +453,7 @@ void DeoptimizationData::DeoptimizationDataPrint(std::ostream& os) {
   int const inlined_function_count = InlinedFunctionCount().value();
   os << "Inlined functions (count = " << inlined_function_count << ")\n";
   for (int id = 0; id < inlined_function_count; ++id) {
-    Object info = LiteralArray().get(id);
+    Object info = LiteralArray().objects(id);
     os << " " << Brief(SharedFunctionInfo::cast(info)) << "\n";
   }
   os << "\n";

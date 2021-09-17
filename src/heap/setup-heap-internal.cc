@@ -572,6 +572,16 @@ bool Heap::CreateInitialMaps() {
       ArrayBoilerplateDescription::cast(obj));
 
   {
+    AllocationResult allocation = AllocateRaw(
+        DeoptimizationLiteralArray::SizeFor(0), AllocationType::kReadOnly);
+    if (!allocation.To(&obj)) return false;
+    obj.set_map_after_allocation(roots.deoptimization_literal_array_map(),
+                                 SKIP_WRITE_BARRIER);
+    DeoptimizationLiteralArray::cast(obj).set_length(0);
+  }
+  set_empty_deoptimization_literal_array(DeoptimizationLiteralArray::cast(obj));
+
+  {
     AllocationResult allocation =
         Allocate(roots.boolean_map_handle(), AllocationType::kReadOnly);
     if (!allocation.To(&obj)) return false;

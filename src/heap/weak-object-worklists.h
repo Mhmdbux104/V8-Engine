@@ -7,6 +7,7 @@
 
 #include "src/common/globals.h"
 #include "src/heap/worklist.h"
+#include "src/objects/compressed-slots.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-weak-refs.h"
 
@@ -16,6 +17,12 @@ namespace internal {
 struct Ephemeron {
   HeapObject key;
   HeapObject value;
+};
+
+struct DeoptimizationLiteralSlot {
+  HeapObject code;
+  HeapObject literals;
+  HeapObjectSlot slot;
 };
 
 using HeapObjectAndSlot = std::pair<HeapObject, HeapObjectSlot>;
@@ -55,6 +62,8 @@ class TransitionArray;
      Optimize this by adding a different storage for old space. */           \
   F(HeapObjectAndSlot, weak_references, WeakReferences)                      \
   F(HeapObjectAndCode, weak_objects_in_code, WeakObjectsInCode)              \
+  F(DeoptimizationLiteralSlot, weak_objects_in_code_deopt_literals,          \
+    WeakObjectsInCodeDeoptLiterals)                                          \
   F(JSWeakRef, js_weak_refs, JSWeakRefs)                                     \
   F(WeakCell, weak_cells, WeakCells)                                         \
   F(SharedFunctionInfo, code_flushing_candidates, CodeFlushingCandidates)    \

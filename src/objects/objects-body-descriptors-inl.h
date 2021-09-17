@@ -825,10 +825,17 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
 
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
+    Code code = Code::cast(obj);
+
+    // The deoptimization literal array must be visited in a special way which
+    // gives the marking visitor the opportunity to treat some of its data as
+    // weak and deoptimize the owning Code if any of those weak references get
+    // cleared.
+    v->VisitCodeDeoptimizationLiteralArray(code);
+
     // GC does not visit data/code in the header and in the body directly.
     IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
 
-    Code code = Code::cast(obj);
     HeapObject relocation_info =
         code.synchronized_unchecked_relocation_info_or_undefined();
 

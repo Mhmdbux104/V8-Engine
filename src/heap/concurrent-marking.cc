@@ -536,6 +536,7 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
     weak_objects_->js_weak_refs.FlushToGlobal(task_id);
     weak_objects_->weak_cells.FlushToGlobal(task_id);
     weak_objects_->weak_objects_in_code.FlushToGlobal(task_id);
+    weak_objects_->weak_objects_in_code_deopt_literals.FlushToGlobal(task_id);
     weak_objects_->code_flushing_candidates.FlushToGlobal(task_id);
     weak_objects_->baseline_flushing_candidates.FlushToGlobal(task_id);
     weak_objects_->flushed_js_functions.FlushToGlobal(task_id);
