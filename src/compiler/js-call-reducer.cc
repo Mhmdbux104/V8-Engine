@@ -28,6 +28,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/state-values-utils.h"
 #include "src/compiler/type-cache.h"
+#include "src/execution/simulator.h"
 #include "src/ic/call-optimization.h"
 #include "src/logging/counters.h"
 #include "src/objects/arguments-inl.h"
@@ -956,7 +957,19 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
                                        CallDescriptor::kNeedsFrameState);
     ApiFunction api_function(call_handler_info.callback());
     ExternalReference function_reference = ExternalReference::Create(
-        &api_function, ExternalReference::DIRECT_API_CALL);
+        &api_function, ExternalReference::FAST_C_CALL);
+
+#if defined(USE_SIMULATOR) && defined(V8_TARGET_ARCH_ARM64)
+    for (unsigned i = 0; i < function_template_info_.c_functions().size();
+         ++i) {
+      EncodedCSignature sig(function_template_info_.c_signatures()[i]);
+      isolate()
+          ->CurrentPerIsolateThreadData()
+          ->simulator()
+          ->AddSignatureForTarget(function_template_info_.c_functions()[i],
+                                  sig);
+    }
+#endif
 
     Node* continuation_frame_state =
         CreateGenericLazyDeoptContinuationFrameState(
