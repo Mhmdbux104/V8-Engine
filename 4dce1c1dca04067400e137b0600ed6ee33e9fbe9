@@ -50,6 +50,24 @@
       "message": "Leszek, I tried rebasing this change (https://chromium-review.googlesource.com/c/v8/v8/+/3163283, and saw only 2 failures\n\n- node-ci (its DEPS need to be updated to included abseil)\n- v8_mac64_compile_full_dbg (same as this patch) which I think we can ignore, it\u0027s not a builder that runs on the CI afaict (see https://ci.chromium.org/p/v8/builders/try/v8_mac64_compile_full_dbg)",
       "revId": "4dce1c1dca04067400e137b0600ed6ee33e9fbe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55167764_44d89175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-09-17T08:21:42Z",
+      "side": 1,
+      "message": "Well then let\u0027s give it another shot!",
+      "parentUuid": "6b50582a_36b359c9",
+      "revId": "4dce1c1dca04067400e137b0600ed6ee33e9fbe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
