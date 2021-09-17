@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b409f3ab_90e887c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-17T10:50:42Z",
+      "side": 1,
+      "message": "This shows that v8-inspector.h brings in v8-isolate.h adding 11,011,277 to a build, which is quite significant for a single edge. \n\nhttps://commondatastorage.googleapis.com/chromium-browser-clang/include-analysis.html#view\u003dedges\u0026filter\u003d%5Ev8%2Finclude%2Fv8-inspector%5C.h%24\u0026sort\u003dasize\u0026includer\u003d%5Ev8%2Finclude%2Fv8-inspector%5C.h%24\u0026included\u003d\n\nThe number is:\n\"The size added by this include edge being part of the build. In other words, if this include edge didn\u0027t exist, how much smaller would the build be. Also shown as percentage of the total build size.\"\n\nWhat this means is that if a .cc file includes v8-inspector.h now and nothing else, then that file would see a reduction, whereas if it already included v8-isolate.h either directly or transitively it wouldn\u0027t see any difference. So deleting that edge would give an immediate 11MB benefit (assuming there were no hidden transitive dependencies that required it). We would likely see larger benefits as more and more of the v8.h usages were removed from chrome.",
+      "parentUuid": "9dfad090_32fc7fd4",
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8029952_a7a46f7d",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-17T10:26:05Z",
       "side": 1,
       "message": "Don\u0027t we generally try to cluster by something V8 specific rather than C++ concept?\n\nE.g., why not v8-message-error-level.h?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f8d01ce_75b133c1",
+        "filename": "include/v8-enums.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-17T10:50:42Z",
+      "side": 1,
+      "message": "Right that was my point in the original comment. We could certainly go with v8-message-error-level.h. Every new header adds an overhead due to copyright header/include guards and namespace + include. (Quick estimate would be 360-400 bytes to overall build size per #include with all the caveats in previous comment).\n\nI could see some like Isolate::UseCounterFeature and Isolate::UseCounterCallback making a lot of sense in their own file, so I\u0027m not opposed to this idea.",
+      "parentUuid": "b8029952_a7a46f7d",
       "range": {
         "startLine": 5,
         "startChar": 8,
