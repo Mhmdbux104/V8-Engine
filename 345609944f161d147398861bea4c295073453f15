@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d408d62_ffcfdc15",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5203,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-17T14:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9f4c84_4df8c337",
+      "range": {
+        "startLine": 5203,
+        "startChar": 6,
+        "endLine": 5203,
+        "endChar": 25
+      },
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0015b0bb_e43e3b00",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-17T12:37:53Z",
       "side": 1,
       "message": "I think we also need to add kExprArrayInit{,Static} entries to the switches in {OpcodeLength} and {StackEffect} now.",
+      "range": {
+        "startLine": 4356,
+        "startChar": 11,
+        "endLine": 4356,
+        "endChar": 25
+      },
+      "revId": "345609944f161d147398861bea4c295073453f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f340781d_fa9ebb03",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4356,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-17T14:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0015b0bb_e43e3b00",
       "range": {
         "startLine": 4356,
         "startChar": 11,
