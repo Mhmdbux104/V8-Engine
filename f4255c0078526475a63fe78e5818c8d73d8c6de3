@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6511fea9_0bc240c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-17T12:55:17Z",
+      "side": 1,
+      "message": "LGTM, just a minor suggestion.",
+      "revId": "f4255c0078526475a63fe78e5818c8d73d8c6de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a4588d_437df7a8",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-17T12:55:17Z",
+      "side": 1,
+      "message": "In other places we return without emitting any instructions when the wanted kind is void and we can\u0027t generate the requested instruction (e.g. struct.set). I think either is fine, but let\u0027s just be consistent about it.",
+      "revId": "f4255c0078526475a63fe78e5818c8d73d8c6de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
