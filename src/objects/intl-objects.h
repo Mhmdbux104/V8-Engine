@@ -92,6 +92,15 @@ class Intl {
   V8_WARN_UNUSED_RESULT static MaybeHandle<String> ConvertToLower(
       Isolate* isolate, Handle<String> s);
 
+  // StringLocaleCompare compare according to Collation Order, Collation Order
+  // of printable ASCII is fixed without changing locale and caseFirst of
+  // options, use kLocaleEnUSPrintableAscii2Collation table to compare is much
+  // faster than icu::Collator::compare. If compared character is not printable
+  // ASCII, return LocaleComparisonResult::kUnknown, else return comparison
+  // result according to kLocaleEnUSPrintableAscii2Collation table
+  V8_WARN_UNUSED_RESULT static LocaleComparisonResult FastStringLocaleCompare(
+      Isolate* isolate, Handle<String> x, Handle<String> y);
+
   V8_WARN_UNUSED_RESULT static base::Optional<int> StringLocaleCompare(
       Isolate* isolate, Handle<String> s1, Handle<String> s2,
       Handle<Object> locales, Handle<Object> options, const char* method);
@@ -152,6 +161,8 @@ class Intl {
                          Handle<String> field_type_string, Handle<String> value,
                          Handle<String> additional_property_name,
                          Handle<String> additional_property_value);
+
+  V8_WARN_UNUSED_RESULT static std::string DefaultLocale(Isolate* isolate);
 
   // In ECMA 402 v1, Intl constructors supported a mode of operation
   // where calling them with an existing object as a receiver would
@@ -282,6 +293,24 @@ class Intl {
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSArray> AvailableCalendars(
       Isolate* isolate);
+
+  static inline bool IsPrintableAsciiChar(base::uc16 c) {
+    return (c >= kFirstPrintableAscii) && (c <= kLastPrintableAscii);
+  }
+
+  static inline bool IsLetter(base::uc16 c) {
+    return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z');
+  }
+
+  static inline bool AreCaseInsensitiveSameLetter(base::uc16 char0,
+                                                  base::uc16 char1) {
+    if (IsLetter(char0) && IsLetter(char1))
+      if (abs((int16_t)char0 - (int16_t)char1) == 'a' - 'A') return true;
+    return false;
+  }
+
+  static const uint8_t kFirstPrintableAscii = ' ';
+  static const uint8_t kLastPrintableAscii = '~';
 };
 
 }  // namespace internal

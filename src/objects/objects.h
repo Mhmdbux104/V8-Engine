@@ -251,6 +251,13 @@ enum class ComparisonResult {
   kUndefined     // at least one of x or y was undefined or NaN
 };
 
+enum class LocaleComparisonResult {
+  kUnknown = -2,
+  kLessThan,
+  kEqual,
+  kGreaterThan
+};
+
 // (Returns false whenever {result} is kUndefined.)
 bool ComparisonResultToBool(Operation op, ComparisonResult result);
 

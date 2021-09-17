@@ -61,6 +61,14 @@ namespace internal {
 
 namespace {
 
+// ' '(32, 0x20) ~ '~'(126, 0x7e) are printable ASCII characters
+constexpr uint8_t kLocaleEnUSPrintableAscii2Collation[95] = {
+    0,  6,  10, 22, 32, 23, 21, 9,  11, 12, 18, 26, 3,  2,  8,  19, 33, 34, 35,
+    36, 37, 38, 39, 40, 41, 42, 5,  4,  27, 28, 29, 7,  17, 44, 46, 48, 50, 52,
+    54, 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78, 80, 82, 84, 86, 88, 90,
+    92, 94, 13, 20, 14, 25, 1,  24, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63,
+    65, 67, 69, 71, 73, 75, 77, 79, 81, 83, 85, 87, 89, 91, 93, 15, 30, 16, 31};
+
 constexpr uint8_t kToLower[256] = {
     0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08, 0x09, 0x0A, 0x0B,
     0x0C, 0x0D, 0x0E, 0x0F, 0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
@@ -605,8 +613,7 @@ Maybe<std::string> Intl::ToLanguageTag(const icu::Locale& locale) {
   return Just(res);
 }
 
-namespace {
-std::string DefaultLocale(Isolate* isolate) {
+std::string Intl::DefaultLocale(Isolate* isolate) {
   if (isolate->default_locale().empty()) {
     icu::Locale default_locale;
     // Translate ICU's fallback locale to a well-known locale.
@@ -624,7 +631,6 @@ std::string DefaultLocale(Isolate* isolate) {
   }
   return isolate->default_locale();
 }
-}  // namespace
 
 // See ecma402/#legacy-constructor.
 MaybeHandle<Object> Intl::LegacyUnwrapReceiver(Isolate* isolate,
@@ -922,6 +928,88 @@ MaybeHandle<String> Intl::StringLocaleConvertCase(Isolate* isolate,
     }
     return ConvertToLower(isolate, s);
   }
+}
+
+LocaleComparisonResult Intl::FastStringLocaleCompare(Isolate* isolate,
+                                                     Handle<String> x,
+                                                     Handle<String> y) {
+  LocaleComparisonResult case_result = LocaleComparisonResult::kEqual;
+  if (x.is_identical_to(y)) return LocaleComparisonResult::kEqual;
+  int x_length = x->length();
+  int y_length = y->length();
+
+  // Decide trivial cases without flattening.
+  if (x_length == 0) {
+    if (y_length == 0) return LocaleComparisonResult::kEqual;
+    return LocaleComparisonResult::kLessThan;
+  } else {
+    if (y_length == 0) return LocaleComparisonResult::kGreaterThan;
+  }
+
+  int end = x_length < y_length ? x_length : y_length;
+
+  // No need to flatten if we are going to find the answer on the first
+  // character. At this point we know there is at least one character
+  // in each string, due to the trivial case handling above.
+  base::uc16 x_char0 = x->Get(0);
+  base::uc16 y_char0 = y->Get(0);
+  if (x_char0 != y_char0) {
+    if (IsPrintableAsciiChar(x_char0) && IsPrintableAsciiChar(y_char0)) {
+      if (AreCaseInsensitiveSameLetter(x_char0, y_char0)) {
+        case_result =
+            kLocaleEnUSPrintableAscii2Collation[x_char0 -
+                                                kFirstPrintableAscii] >
+                    kLocaleEnUSPrintableAscii2Collation[y_char0 -
+                                                        kFirstPrintableAscii]
+                ? LocaleComparisonResult::kGreaterThan
+                : LocaleComparisonResult::kLessThan;
+      } else {
+        return kLocaleEnUSPrintableAscii2Collation[x_char0 -
+                                                   kFirstPrintableAscii] >
+                       kLocaleEnUSPrintableAscii2Collation[y_char0 -
+                                                           kFirstPrintableAscii]
+                   ? LocaleComparisonResult::kGreaterThan
+                   : LocaleComparisonResult::kLessThan;
+      }
+    } else {
+      return LocaleComparisonResult::kUnknown;
+    }
+  }
+
+  x = String::Flatten(isolate, x);
+  y = String::Flatten(isolate, y);
+
+  DisallowGarbageCollection no_gc;  // ensure vectors stay valid
+  String::FlatContent flat1 = x->GetFlatContent(no_gc);
+  String::FlatContent flat2 = y->GetFlatContent(no_gc);
+
+  for (int i = 1; i < end; i++) {
+    base::uc16 char1 = flat1.Get(i);
+    base::uc16 char2 = flat2.Get(i);
+    if (char1 != char2) {
+      if (IsPrintableAsciiChar(char1) && IsPrintableAsciiChar(char2)) {
+        if (case_result == LocaleComparisonResult::kEqual &&
+            AreCaseInsensitiveSameLetter(char1, char2)) {
+          case_result = char1 > char2 ? LocaleComparisonResult::kGreaterThan
+                                      : LocaleComparisonResult::kLessThan;
+        } else {
+          return kLocaleEnUSPrintableAscii2Collation[char1 -
+                                                     kFirstPrintableAscii] >
+                         kLocaleEnUSPrintableAscii2Collation
+                             [char2 - kFirstPrintableAscii]
+                     ? LocaleComparisonResult::kGreaterThan
+                     : LocaleComparisonResult::kLessThan;
+        }
+      } else {
+        return LocaleComparisonResult::kUnknown;
+      }
+    }
+  }
+
+  if (x_length == y_length || case_result != LocaleComparisonResult::kEqual)
+    return case_result;
+  return x_length > y_length ? LocaleComparisonResult::kGreaterThan
+                             : LocaleComparisonResult::kLessThan;
 }
 
 base::Optional<int> Intl::StringLocaleCompare(
@@ -1352,7 +1440,7 @@ icu::LocaleMatcher BuildLocaleMatcher(
     Isolate* isolate, const std::set<std::string>& available_locales,
     UErrorCode* status) {
   icu::Locale default_locale =
-      icu::Locale::forLanguageTag(DefaultLocale(isolate), *status);
+      icu::Locale::forLanguageTag(Intl::DefaultLocale(isolate), *status);
   icu::LocaleMatcher::Builder builder;
   if (U_FAILURE(*status)) {
     return builder.build(*status);
@@ -1879,7 +1967,7 @@ std::string LookupMatcher(Isolate* isolate,
   // 3. Let defLocale be DefaultLocale();
   // 4. Set result.[[locale]] to defLocale.
   // 5. Return result.
-  return DefaultLocale(isolate);
+  return Intl::DefaultLocale(isolate);
 }
 
 }  // namespace
