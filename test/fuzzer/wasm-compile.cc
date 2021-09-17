@@ -7,6 +7,7 @@
 #include <stdlib.h>
 
 #include <algorithm>
+#include <cstdint>
 
 #include "src/base/macros.h"
 #include "src/execution/isolate.h"
@@ -905,6 +906,49 @@ class WasmGenerator {
   }
   void table_fill(DataRange* data) {
     table_op<kVoid>({kWasmI32, kWasmFuncRef, kWasmI32}, data, kExprTableFill);
+  }
+
+  template <ValueKind wanted_kind>
+  void array_op(DataRange* data, WasmOpcode opcode) {
+    DCHECK(opcode == kExprArrayLen || opcode == kExprArrayGet);
+
+    WasmModuleBuilder* builder = builder_->builder();
+    ZoneVector<uint32_t> array_index(builder->zone());
+    for (uint32_t i = 0; i < num_arrays_; i++) {
+      DCHECK(builder->IsArrayType(i));
+      if (builder->GetArrayType(i)->element_type().kind() == wanted_kind) {
+        array_index.push_back(i);
+      }
+    }
+    if (array_index.empty()) {
+      Generate<wanted_kind>(data);
+      return;
+    }
+    int index = data->get<uint8_t>() % static_cast<int>(array_index.size());
+    GenerateOptRef(HeapType(array_index[index]), data);
+    builder_->EmitWithPrefix(opcode);
+    builder_->EmitU32V(array_index[index]);
+  }
+
+  template <ValueKind wanted_kind>
+  void array_get(DataRange* data) {
+    array_op<wanted_kind>(data, kExprArrayGet);
+  }
+
+  template <ValueKind wanted_kind>
+  void array_length(DataRange* data) {
+    array_op<wanted_kind>(data, kExprArrayLen);
+  }
+
+  void array_set(DataRange* data) {
+    WasmModuleBuilder* builder = builder_->builder();
+    if (num_arrays_ > 0) {
+      int array_index = data->get<uint8_t>() % num_arrays_;
+      DCHECK(builder->IsArrayType(array_index));
+      GenerateOptRef(HeapType(array_index), data);
+      builder_->EmitWithPrefix(kExprArraySet);
+      builder_->EmitU32V(array_index);
+    }
   }
 
   template <ValueKind wanted_kind>
