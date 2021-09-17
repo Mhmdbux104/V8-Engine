@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "337e54ba_80f15576",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-17T14:40:30Z",
+      "side": 1,
+      "message": "Thanks, LGTM with a nit.",
+      "revId": "f4255c0078526475a63fe78e5818c8d73d8c6de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b481c10e_f2ad6167",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 923,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-17T14:40:30Z",
+      "side": 1,
+      "message": "nit: This sounds like the size of a table. table_count would be better.",
+      "range": {
+        "startLine": 923,
+        "startChar": 8,
+        "endLine": 923,
+        "endChar": 18
+      },
+      "revId": "f4255c0078526475a63fe78e5818c8d73d8c6de3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98a4588d_437df7a8",
