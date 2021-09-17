@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd23edc_008af2a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2021-09-17T09:55:11Z",
+      "side": 1,
+      "message": "Nice, thanks for implementing this! LGTM, but I don\u0027t have +1 permissions.\n\nOnly nit I have: I believe the heap sandbox never worked on arm64, so you could also say \"Implement heap sandbox support on arm64\" for the title if you want :)\n\nI\u0027ll see if we can get bot coverage for the heap sandbox on arm64 once this lands.",
+      "revId": "e247cba2c456beaaaa369374e2123da75a1148bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
