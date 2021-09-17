@@ -50,6 +50,24 @@
       "message": "Is it intended that there is a third argument here? It\u0027s not used right?",
       "revId": "ca6248b3265a9f99d736f921aa8584116e670fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9df1d7_b0af73fa",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-17T12:52:25Z",
+      "side": 1,
+      "message": "As far as I can tell this test was introduced to check that additional parameters just get ignored and don\u0027t cause problems. As we support 2 parameters now, I thought it\u0027s best to move the additional parameter to the third position. I guess it does not matter much. we could also delete the test.",
+      "parentUuid": "99285eb0_c059e26f",
+      "revId": "ca6248b3265a9f99d736f921aa8584116e670fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
