@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ca6248b3265a9f99d736f921aa8584116e670fd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe55dd95_06b823e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-17T12:42:49Z",
+      "side": 1,
+      "message": "LGTM with one question.",
+      "revId": "ca6248b3265a9f99d736f921aa8584116e670fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99285eb0_c059e26f",
+        "filename": "test/mjsunit/wasm/js-api.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-17T12:42:49Z",
+      "side": 1,
+      "message": "Is it intended that there is a third argument here? It\u0027s not used right?",
+      "revId": "ca6248b3265a9f99d736f921aa8584116e670fd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
