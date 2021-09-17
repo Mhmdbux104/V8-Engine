@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acd8f2d_a7a68507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T11:01:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b409f3ab_90e887c7",
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8029952_a7a46f7d",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "Right that was my point in the original comment. We could certainly go with v8-message-error-level.h. Every new header adds an overhead due to copyright header/include guards and namespace + include. (Quick estimate would be 360-400 bytes to overall build size per #include with all the caveats in previous comment).\n\nI could see some like Isolate::UseCounterFeature and Isolate::UseCounterCallback making a lot of sense in their own file, so I\u0027m not opposed to this idea.",
       "parentUuid": "b8029952_a7a46f7d",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8710de68_225b4d5d",
+        "filename": "include/v8-enums.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T11:01:47Z",
+      "side": 1,
+      "message": "mhm, then I\u0027d say we start with v8-enums.h and split further if we see the need? thoughts?",
+      "parentUuid": "4f8d01ce_75b133c1",
       "range": {
         "startLine": 5,
         "startChar": 8,
