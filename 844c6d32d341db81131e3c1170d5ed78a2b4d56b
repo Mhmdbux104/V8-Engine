@@ -16,6 +16,46 @@
       "message": "This has long-term benefits in terms of reducing the amount that v8-isolate.h has to be included, but also introduces a new file v8-enums.h that doesn\u0027t fit with the others since it describes the types of the types it contains rather than the types directly.\n\nThere are quite a few other inner enums that could move here if we created this file, but which would require similar deprecations. Let me know if you think this requires a wider review from other include OWNERS.\n\nOne thing I tried that does work is using \"using MessageErrorLevel \u003d v8::MessageErrorLevel;\" in v8::Isolate. The problem is that create v8::Isolate::MessageErrorLevel but not v8::Isolate::kMessageLog. I tried playing with creating \"constexpr MessageErrorLevel kMessageLog \u003d v8::kMessageLog\", but that fails with link errors because in C++14 (and maybe 17), that creates a symbol declaration that is not satisfied. We could probably create those symbols but I\u0027m not sure it\u0027s worth it especially if the symbols were then actually used rather than just inlining the constants.",
       "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dfad090_32fc7fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T10:26:05Z",
+      "side": 1,
+      "message": "Is this in any way measurable?",
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8029952_a7a46f7d",
+        "filename": "include/v8-enums.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T10:26:05Z",
+      "side": 1,
+      "message": "Don\u0027t we generally try to cluster by something V8 specific rather than C++ concept?\n\nE.g., why not v8-message-error-level.h?",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
