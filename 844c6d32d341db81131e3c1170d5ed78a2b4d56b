@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59de956c_c4f50910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-17T10:14:20Z",
+      "side": 1,
+      "message": "This has long-term benefits in terms of reducing the amount that v8-isolate.h has to be included, but also introduces a new file v8-enums.h that doesn\u0027t fit with the others since it describes the types of the types it contains rather than the types directly.\n\nThere are quite a few other inner enums that could move here if we created this file, but which would require similar deprecations. Let me know if you think this requires a wider review from other include OWNERS.\n\nOne thing I tried that does work is using \"using MessageErrorLevel \u003d v8::MessageErrorLevel;\" in v8::Isolate. The problem is that create v8::Isolate::MessageErrorLevel but not v8::Isolate::kMessageLog. I tried playing with creating \"constexpr MessageErrorLevel kMessageLog \u003d v8::kMessageLog\", but that fails with link errors because in C++14 (and maybe 17), that creates a symbol declaration that is not satisfied. We could probably create those symbols but I\u0027m not sure it\u0027s worth it especially if the symbols were then actually used rather than just inlining the constants.",
+      "revId": "844c6d32d341db81131e3c1170d5ed78a2b4d56b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
