@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6b80c6_2dd18486",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T13:34:49Z",
+      "side": 1,
+      "message": "... at least not in a single allocation. Maybe add that it\u0027s expected that e.g. a push is executed in-between {AllocatedStackSpace}.",
+      "revId": "90a61cc21a31bdafb92204273d5c06cfade2ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b316a130_087a754b",
@@ -14,6 +31,57 @@
       "writtenOn": "2021-09-17T13:24:45Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "90a61cc21a31bdafb92204273d5c06cfade2ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4364b5c_b2d80be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T13:34:49Z",
+      "side": 1,
+      "message": "Thanks, LGTM with nits.",
+      "revId": "90a61cc21a31bdafb92204273d5c06cfade2ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d33d9136_d9e57adb",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T13:34:49Z",
+      "side": 1,
+      "message": "This DCHECK obviously holds; I\u0027d vote for dropping it.",
+      "revId": "90a61cc21a31bdafb92204273d5c06cfade2ab36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9f607a5_412b2c8c",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-17T13:34:49Z",
+      "side": 1,
+      "message": "Same here.",
       "revId": "90a61cc21a31bdafb92204273d5c06cfade2ab36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
