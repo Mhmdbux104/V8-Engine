@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b142df6_f5477d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-17T11:00:04Z",
+      "side": 1,
+      "message": "Nico: PTAL at machine-operator-reducer.cc.\nAndreas: PTAL at the rest.",
+      "revId": "790a406a1c4f9facbeb2830853997da32f7deb4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
