@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324d67bc_f13ab50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-17T09:31:55Z",
+      "side": 1,
+      "message": "Updated after our last offline discussion, ptal",
+      "revId": "9f6e11c93bf5f504fd743d08cb8edfb0490c8d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
