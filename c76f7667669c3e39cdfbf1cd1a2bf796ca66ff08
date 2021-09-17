@@ -69,6 +69,24 @@
       "parentUuid": "4e7bf014_697fef7c",
       "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f8e3be_436c714d",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-17T16:13:28Z",
+      "side": 1,
+      "message": "Ah yes, I should have mentioned that too, thanks!",
+      "parentUuid": "2cb7efc2_089b2a20",
+      "revId": "c76f7667669c3e39cdfbf1cd1a2bf796ca66ff08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
