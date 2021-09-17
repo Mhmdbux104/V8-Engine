@@ -117,6 +117,7 @@ class GeneratedCode {
   }
 
 #ifdef USE_SIMULATOR
+#if !defined(V8_TARGET_ARCH_ARM)
   // Defined in simulator-base.h.
   Return Call(Args... args) {
 // Starboard is a platform abstraction interface that also include Windows
@@ -128,6 +129,12 @@ class GeneratedCode {
     return Simulator::current(isolate_)->template Call<Return>(
         reinterpret_cast<Address>(fn_ptr_), args...);
   }
+#else
+  Return Call(Args... args) {
+    return Simulator::current(isolate_)->template Call<Return>(
+        reinterpret_cast<Address>(fn_ptr_), args...);
+  }
+#endif  //! V8_TARGET_ARCH_ARM
 #else
 
   DISABLE_CFI_ICALL Return Call(Args... args) {
