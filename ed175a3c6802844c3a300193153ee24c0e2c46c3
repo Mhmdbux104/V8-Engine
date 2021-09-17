@@ -33,6 +33,24 @@
       "message": "To avoid duplication, you could refactor this:\n\nif (isolate_root \u003d\u003d no_reg) {\n  DCHECK(root_array_available_);\n  isolate_root \u003d kRootRegister;\n}\nLdr(...);",
       "revId": "ed175a3c6802844c3a300193153ee24c0e2c46c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a2ce8e1_30ac3f5a",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3077,
+      "author": {
+        "id": 1522687
+      },
+      "writtenOn": "2021-09-17T11:57:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3a1bb1c_30123ede",
+      "revId": "ed175a3c6802844c3a300193153ee24c0e2c46c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
