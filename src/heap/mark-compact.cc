@@ -1041,6 +1041,29 @@ class MarkCompactCollector::RootMarkingVisitor final : public RootVisitor {
     }
   }
 
+  void VisitRunningCode(FullObjectSlot p) final {
+    Code code = Code::cast(*p);
+
+    // If Code is currently executing, then we must not remove its
+    // deoptimization literals, which it might need in order to successfully
+    // deoptimize.
+    if (code.kind() != CodeKind::BASELINE) {
+      DeoptimizationData deopt_data =
+          DeoptimizationData::cast(code.deoptimization_data());
+      if (deopt_data.length() > 0) {
+        DeoptimizationLiteralArray literals = deopt_data.LiteralArray();
+        int literals_length = literals.length();
+        for (int i = 0; i < literals_length; ++i) {
+          Object literal = literals.objects(i);
+          MarkObjectByPointer(Root::kStackRoots, FullObjectSlot(&literal));
+        }
+      }
+    }
+
+    // And then mark the Code itself.
+    VisitRootPointer(Root::kStackRoots, nullptr, p);
+  }
+
  private:
   V8_INLINE void MarkObjectByPointer(Root root, FullObjectSlot p) {
     Object object = *p;
@@ -2218,11 +2241,23 @@ void MarkCompactCollector::ClearNonLiveReferences() {
   DCHECK(weak_objects_.transition_arrays.IsEmpty());
   DCHECK(weak_objects_.weak_references.IsEmpty());
   DCHECK(weak_objects_.weak_objects_in_code.IsEmpty());
+  DCHECK(weak_objects_.weak_objects_in_code_deopt_literals.IsEmpty());
   DCHECK(weak_objects_.js_weak_refs.IsEmpty());
   DCHECK(weak_objects_.weak_cells.IsEmpty());
   DCHECK(weak_objects_.code_flushing_candidates.IsEmpty());
   DCHECK(weak_objects_.baseline_flushing_candidates.IsEmpty());
   DCHECK(weak_objects_.flushed_js_functions.IsEmpty());
+}
+
+void MarkCompactCollector::EnsureEmbeddedObjectsCleared(Code code) {
+  if (!code.embedded_objects_cleared()) {
+    if (!code.marked_for_deoptimization()) {
+      code.SetMarkedForDeoptimization("weak objects");
+      have_code_to_deoptimize_ = true;
+    }
+    code.ClearEmbeddedObjects(heap_);
+    DCHECK(code.embedded_objects_cleared());
+  }
 }
 
 void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
@@ -2231,14 +2266,43 @@ void MarkCompactCollector::MarkDependentCodeForDeoptimization() {
                                                 &weak_object_in_code)) {
     HeapObject object = weak_object_in_code.first;
     Code code = weak_object_in_code.second;
-    if (!non_atomic_marking_state()->IsBlackOrGrey(object) &&
-        !code.embedded_objects_cleared()) {
-      if (!code.marked_for_deoptimization()) {
-        code.SetMarkedForDeoptimization("weak objects");
-        have_code_to_deoptimize_ = true;
-      }
-      code.ClearEmbeddedObjects(heap_);
-      DCHECK(code.embedded_objects_cleared());
+    if (!non_atomic_marking_state()->IsBlackOrGrey(object)) {
+      EnsureEmbeddedObjectsCleared(code);
+    }
+  }
+
+  DeoptimizationLiteralSlot deoptimization_literal_slot;
+  while (weak_objects_.weak_objects_in_code_deopt_literals.Pop(
+      kMainThreadTask, &deoptimization_literal_slot)) {
+    Code code = Code::cast(deoptimization_literal_slot.code);
+    DeoptimizationLiteralArray literals =
+        DeoptimizationLiteralArray::cast(deoptimization_literal_slot.literals);
+    HeapObjectSlot slot = deoptimization_literal_slot.slot;
+
+    // It is possible by this point that the code has already deoptimized, which
+    // means that code.deoptimization_data() is empty and thus there is no
+    // longer any connection between `code` and `literals`. However, it's fine
+    // to use the slot from the DeoptimizationLiteralArray directly. If the slot
+    // points to an unreachable object, and the code is already deoptimized,
+    // then there is no further work required to deoptimize the code. An
+    // existing Code object is never attached to a new non-empty
+    // DeoptimizationData after construction, so we don't risk deoptimizing
+    // something we shouldn't.
+
+    // `slot` should be within `literals`.
+    DCHECK_LE(literals.address() + DeoptimizationLiteralArray::kObjectsOffset,
+              slot.address());
+    DCHECK_LT(slot.address(),
+              literals.address() +
+                  DeoptimizationLiteralArray::SizeFor(literals.length()));
+
+    HeapObject object = slot.ToHeapObject();
+    if (non_atomic_marking_state()->IsBlackOrGrey(object)) {
+      RecordSlot(literals, slot, object);
+    } else {
+      EnsureEmbeddedObjectsCleared(code);
+      HeapObject undefined = ReadOnlyRoots(isolate()).undefined_value();
+      slot.StoreHeapObject(undefined);
     }
   }
 }
@@ -2733,6 +2797,7 @@ void MarkCompactCollector::AbortWeakObjects() {
   weak_objects_.discovered_ephemerons.Clear();
   weak_objects_.weak_references.Clear();
   weak_objects_.weak_objects_in_code.Clear();
+  weak_objects_.weak_objects_in_code_deopt_literals.Clear();
   weak_objects_.js_weak_refs.Clear();
   weak_objects_.weak_cells.Clear();
   weak_objects_.code_flushing_candidates.Clear();
