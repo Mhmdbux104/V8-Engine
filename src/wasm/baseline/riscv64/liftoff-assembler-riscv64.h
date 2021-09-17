@@ -1788,16 +1788,24 @@ void LiftoffAssembler::emit_i64x2_ge_s(LiftoffRegister dst, LiftoffRegister lhs,
 
 void LiftoffAssembler::emit_f32x4_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
+<<<<<<< Updated upstream
   VU.set(kScratchReg, E32, m1);
   fmv_x_w(kScratchReg, src.fp());
   vmv_vx(dst.fp().toV(), kScratchReg);
+=======
+  emit_i32x4_splat(dst, src);
+>>>>>>> Stashed changes
 }
 
 void LiftoffAssembler::emit_f64x2_splat(LiftoffRegister dst,
                                         LiftoffRegister src) {
+<<<<<<< Updated upstream
   VU.set(kScratchReg, E64, m1);
   fmv_x_d(kScratchReg, src.fp());
   vmv_vx(dst.fp().toV(), kScratchReg);
+=======
+  emit_i64x2_splat(dst, src);
+>>>>>>> Stashed changes
 }
 
 #define SIMD_BINOP(name1, name2)                                         \
