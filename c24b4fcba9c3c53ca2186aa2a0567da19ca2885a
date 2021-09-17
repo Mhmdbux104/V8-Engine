@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a89b94d_617d6557",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T11:42:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c24b4fcba9c3c53ca2186aa2a0567da19ca2885a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71274ad8_6a9baaed",
+        "filename": "src/wasm/memory-protection-key.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-17T11:42:49Z",
+      "side": 1,
+      "message": "Naming nit: I would have called this Check... rather than Assert... to make it clear that it\u0027s not Debug-only. I don\u0027t feel strongly about it though, as I don\u0027t know of a specific rule that would require this; my bias is probably historical: we used to have ASSERT and CHECK before renaming the former to DCHECK.",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "c24b4fcba9c3c53ca2186aa2a0567da19ca2885a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
