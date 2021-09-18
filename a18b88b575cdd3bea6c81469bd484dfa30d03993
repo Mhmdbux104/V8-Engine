@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8d49a1_ed5e8e2b",
+        "filename": "test/cctest/test-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1234292
+      },
+      "writtenOn": "2021-09-18T01:10:31Z",
+      "side": 1,
+      "message": "We can try to make and actually run a micro case just like other tests in this file when we have more instructions ready.",
+      "revId": "a18b88b575cdd3bea6c81469bd484dfa30d03993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
