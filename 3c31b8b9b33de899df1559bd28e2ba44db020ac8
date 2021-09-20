@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb4ddb3_db8fda9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T13:24:03Z",
+      "side": 1,
+      "message": "Renamed T0 - Tier0 in the latest PS, will land once green.",
+      "revId": "3c31b8b9b33de899df1559bd28e2ba44db020ac8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
