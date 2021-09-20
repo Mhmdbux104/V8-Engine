@@ -16,6 +16,23 @@
       "message": "src/heap LGTM",
       "revId": "69687381c8320ba915e5f78fec84a48dd7d2a36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa575a8_d511560e",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-09-20T07:38:51Z",
+      "side": 1,
+      "message": "Is it worth to add a comment that explains the difference between builtin_t0_entry_table_ and builtin_t0_table_ here as well (we have one for builtin_entry_table already)?",
+      "revId": "69687381c8320ba915e5f78fec84a48dd7d2a36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
