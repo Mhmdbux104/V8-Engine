@@ -8,6 +8,7 @@
 #include "src/base/bit-field.h"
 #include "src/builtins/builtins.h"
 #include "src/codegen/handler-table.h"
+#include "src/common/globals.h"
 #include "src/deoptimizer/translation-array.h"
 #include "src/objects/code-kind.h"
 #include "src/objects/contexts.h"
@@ -47,7 +48,7 @@ class CodeDataContainer : public HeapObject {
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic.
-  inline void clear_padding();
+  inline void clear_padding(Address code_cage_base);
 
   // Back-reference to the Code object.
   // Available only when V8_EXTERNAL_CODE_SPACE is defined.
@@ -77,21 +78,22 @@ class CodeDataContainer : public HeapObject {
   DECL_VERIFIER(CodeDataContainer)
 
 // Layout description.
-#define CODE_DATA_FIELDS(V)                                     \
-  /* Strong pointer fields. */                                  \
-  V(kPointerFieldsStrongEndOffset, 0)                           \
-  /* Weak pointer fields. */                                    \
-  V(kNextCodeLinkOffset, kTaggedSize)                           \
-  V(kPointerFieldsWeakEndOffset, 0)                             \
-  /* Strong Code pointer fields. */                             \
-  V(kCodeOffset, V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0) \
-  V(kCodePointerFieldsStrongEndOffset, 0)                       \
-  /* Raw data fields. */                                        \
-  V(kCodeEntryPointOffset,                                      \
-    V8_EXTERNAL_CODE_SPACE_BOOL ? kExternalPointerSize : 0)     \
-  V(kKindSpecificFlagsOffset, kInt32Size)                       \
-  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))     \
-  /* Total size. */                                             \
+#define CODE_DATA_FIELDS(V)                                       \
+  /* Strong pointer fields. */                                    \
+  V(kPointerFieldsStrongEndOffset, 0)                             \
+  /* Weak pointer fields. */                                      \
+  V(kNextCodeLinkOffset, kTaggedSize)                             \
+  V(kPointerFieldsWeakEndOffset, 0)                               \
+  /* Strong Code pointer fields. */                               \
+  V(kCodeOffset, kTaggedSize)                                     \
+  V(kCodeHiOffset, V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0) \
+  V(kCodePointerFieldsStrongEndOffset, 0)                         \
+  /* Raw data fields. */                                          \
+  V(kCodeEntryPointOffset,                                        \
+    V8_EXTERNAL_CODE_SPACE_BOOL ? kExternalPointerSize : 0)       \
+  V(kKindSpecificFlagsOffset, kInt32Size)                         \
+  V(kUnalignedSize, OBJECT_POINTER_PADDING(kUnalignedSize))       \
+  /* Total size. */                                               \
   V(kSize, 0)
 
   DEFINE_FIELD_OFFSET_CONSTANTS(HeapObject::kHeaderSize, CODE_DATA_FIELDS)
@@ -410,7 +412,7 @@ class Code : public HeapObject {
 
   // Clear uninitialized padding space. This ensures that the snapshot content
   // is deterministic. Depending on the V8 build mode there could be no padding.
-  inline void clear_padding();
+  inline void clear_padding(PtrComprCageBase cage_base);
   // Initialize the flags field. Similar to clear_padding above this ensure that
   // the snapshot content is deterministic.
   inline void initialize_flags(CodeKind kind, bool is_turbofanned,
@@ -518,6 +520,7 @@ class Code : public HeapObject {
   V(kDeoptimizationDataOrInterpreterDataOffset, kTaggedSize)                  \
   V(kPositionTableOffset, kTaggedSize)                                        \
   V(kCodeDataContainerOffset, kTaggedSize)                                    \
+  V(kPtrComprCageBaseHiOffset, V8_EXTERNAL_CODE_SPACE_BOOL ? kTaggedSize : 0) \
   /* Data or code not directly visited by GC directly starts here. */         \
   /* The serializer needs to copy bytes starting from here verbatim. */       \
   /* Objects embedded into code is visited via reloc info. */                 \
@@ -551,7 +554,8 @@ class Code : public HeapObject {
 #elif V8_TARGET_ARCH_LOONG64
   static constexpr int kHeaderPaddingSize = 24;
 #elif V8_TARGET_ARCH_X64
-  static constexpr int kHeaderPaddingSize = COMPRESS_POINTERS_BOOL ? 12 : 56;
+  static constexpr int kHeaderPaddingSize =
+      V8_EXTERNAL_CODE_SPACE_BOOL ? 8 : (COMPRESS_POINTERS_BOOL ? 12 : 24);
 #elif V8_TARGET_ARCH_ARM
   static constexpr int kHeaderPaddingSize = 12;
 #elif V8_TARGET_ARCH_IA32
@@ -618,6 +622,8 @@ class Code : public HeapObject {
 
   bool is_promise_rejection() const;
   bool is_exception_caught() const;
+
+  inline PtrComprCageBase main_cage_base() const;
 
   enum BytecodeToPCPosition {
     kPcAtStartOfBytecode,

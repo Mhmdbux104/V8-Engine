@@ -45,7 +45,10 @@ UNINITIALIZED_TEST(PtrComprCageCodeRange) {
   v8::Isolate* isolate = v8::Isolate::New(create_params);
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
 
-  VirtualMemoryCage* cage = i_isolate->GetPtrComprCage();
+  VirtualMemoryCage* cage = V8_EXTERNAL_CODE_SPACE_BOOL
+                                ? i_isolate->GetPtrComprCodeCageForTesting()
+                                : i_isolate->GetPtrComprCage();
+
   if (i_isolate->RequiresCodeRange()) {
     CHECK(!i_isolate->heap()->code_region().is_empty());
     CHECK(cage->reservation()->InVM(i_isolate->heap()->code_region().begin(),

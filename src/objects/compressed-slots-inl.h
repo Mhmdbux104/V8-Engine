@@ -9,7 +9,7 @@
 
 #include "src/common/ptr-compr-inl.h"
 #include "src/objects/compressed-slots.h"
-#include "src/objects/heap-object-inl.h"
+//#include "src/objects/heap-object-inl.h"
 #include "src/objects/maybe-object-inl.h"
 
 namespace v8 {
@@ -160,7 +160,8 @@ void CompressedHeapObjectSlot::store(HeapObjectReference value) const {
 HeapObject CompressedHeapObjectSlot::ToHeapObject() const {
   Tagged_t value = *location();
   DCHECK_EQ(value & kHeapObjectTagMask, kHeapObjectTag);
-  return HeapObject::cast(Object(DecompressTaggedPointer(address(), value)));
+  return HeapObject::unchecked_cast(
+      Object(DecompressTaggedPointer(address(), value)));
 }
 
 void CompressedHeapObjectSlot::StoreHeapObject(HeapObject value) const {
