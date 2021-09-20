@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a4ee872c_e6c0f81b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7f285b4_29c32aa2",
+      "revId": "0b0c4cc794bb5ae74aa98fc8bf1d1df774f74c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1e573af3_04dbacb9",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11648993_837cacc2",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0249d38_cba074ed",
+      "range": {
+        "startLine": 38,
+        "startChar": 34,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "0b0c4cc794bb5ae74aa98fc8bf1d1df774f74c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f4908c_8e1fb286",
@@ -88,6 +130,30 @@
       "writtenOn": "2021-09-16T14:31:59Z",
       "side": 1,
       "message": "let\u0027s add some static asserts around the maximum this size can be.",
+      "range": {
+        "startLine": 77,
+        "startChar": 23,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "0b0c4cc794bb5ae74aa98fc8bf1d1df774f74c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d073d95_38ffb474",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15f4908c_8e1fb286",
       "range": {
         "startLine": 77,
         "startChar": 23,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f6dbc5_b9acd455",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4661,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099f7f49_e4b82b8c",
+      "range": {
+        "startLine": 4661,
+        "startChar": 14,
+        "endLine": 4661,
+        "endChar": 29
+      },
+      "revId": "0b0c4cc794bb5ae74aa98fc8bf1d1df774f74c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5787e38_8e40fd11",
@@ -134,6 +224,30 @@
       "writtenOn": "2021-09-16T14:31:59Z",
       "side": 1,
       "message": "kFirstT0?",
+      "range": {
+        "startLine": 4909,
+        "startChar": 35,
+        "endLine": 4909,
+        "endChar": 41
+      },
+      "revId": "0b0c4cc794bb5ae74aa98fc8bf1d1df774f74c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93976bb4_70d59c48",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4909,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Since t0 builtins must be a prefix of all builtins I kept just \u0027kFirst\u0027.",
+      "parentUuid": "a5787e38_8e40fd11",
       "range": {
         "startLine": 4909,
         "startChar": 35,

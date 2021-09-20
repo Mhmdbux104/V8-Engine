@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47349629_36e291e8",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ce9a59_9c33d9bd",
+      "revId": "69687381c8320ba915e5f78fec84a48dd7d2a36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa575a8_d511560e",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-20T07:38:51Z",
       "side": 1,
       "message": "Is it worth to add a comment that explains the difference between builtin_t0_entry_table_ and builtin_t0_table_ here as well (we have one for builtin_entry_table already)?",
+      "revId": "69687381c8320ba915e5f78fec84a48dd7d2a36d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b7b0f4c_4d21872f",
+        "filename": "src/execution/isolate-data.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-20T09:27:19Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3aa575a8_d511560e",
       "revId": "69687381c8320ba915e5f78fec84a48dd7d2a36d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
