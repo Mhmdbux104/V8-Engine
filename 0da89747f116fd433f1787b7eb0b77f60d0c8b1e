@@ -63,6 +63,30 @@
       },
       "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d853f3e_0187e9a4",
+        "filename": "WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-20T10:16:17Z",
+      "side": 1,
+      "message": "They\u0027ve applied some patches:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/abseil-cpp/patches/0002-delete-unprefixed-annotations.patch;l\u003d24?q\u003dinternal%2Fthread_annotations.h\u0026ss\u003dchromium%2Fchromium%2Fsrc\n\nIt looks like a similar change has been made internally. I think we should just delete external/com_google_absl/absl/base/internal/thread_annotations.h from the BUILD.bazel file in the chromium copy of absl",
+      "parentUuid": "27cba71e_b2134a68",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
