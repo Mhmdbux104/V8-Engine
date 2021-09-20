@@ -16,6 +16,114 @@
       "message": "Re: PS31 - seems like the linux-rel failures are upstream (fix is coming from the Wasm folks), so please feel free to keep reviewing. Nevertheless, the change in PS31 seems reasonable to me.",
       "revId": "bc87f070c7a592714218ed2e738d93941c671927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da05f8c_e38c5069",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "What is this?",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e000069_d3f564e7",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "Does this actually make a difference?",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4e5cef_7ce47e26",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "Please add a comment along the lines of the others here.",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4bbe6d2_350672b5",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "It would be nice if this happened as part of ExternalReference::Create, just like the redirection for the simulator happens as part of that.",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a42de3_cb5bc730",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "So what about the remaining 10 parameters?",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987be41e_868ca1dd",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T15:56:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 64,
+        "endLine": 1444,
+        "endChar": 22
+      },
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
