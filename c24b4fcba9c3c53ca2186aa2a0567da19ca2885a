@@ -87,6 +87,30 @@
       },
       "revId": "c24b4fcba9c3c53ca2186aa2a0567da19ca2885a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25372cc1_41d90bb8",
+        "filename": "src/wasm/memory-protection-key.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-20T16:22:41Z",
+      "side": 1,
+      "message": "I switched to a getter and standard (D)CHECKs now, as I think that\u0027s nicer overall. Sorry for the back and forth, I hope this is the final version now :)",
+      "parentUuid": "754951d8_7a2f2b06",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 43
+      },
+      "revId": "c24b4fcba9c3c53ca2186aa2a0567da19ca2885a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
