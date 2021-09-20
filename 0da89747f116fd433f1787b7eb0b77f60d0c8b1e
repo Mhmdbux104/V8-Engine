@@ -16,6 +16,29 @@
       "message": "ptal!",
       "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c701420_9900f35b",
+        "filename": "WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-20T09:03:15Z",
+      "side": 1,
+      "message": "Don\u0027t we want a new_local_repository, where gclient handles the syncing?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
