@@ -119,13 +119,13 @@ class Scavenger {
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
 
+  inline Heap* heap() { return heap_; }
+
  private:
   // Number of objects to process before interrupting for potentially waking
   // up other tasks.
   static const int kInterruptThreshold = 128;
   static const int kInitialLocalPretenuringFeedbackCapacity = 256;
-
-  inline Heap* heap() { return heap_; }
 
   inline void PageMemoryFence(MaybeObject object);
 

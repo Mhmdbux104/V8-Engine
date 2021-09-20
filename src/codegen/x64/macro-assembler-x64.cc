@@ -2022,9 +2022,12 @@ void TurboAssembler::LoadCodeDataContainerEntry(
 void TurboAssembler::LoadCodeDataContainerCodeNonBuiltin(
     Register destination, Register code_data_container_object) {
   ASM_CODE_COMMENT(this);
-  LoadTaggedPointerField(
-      destination,
-      FieldOperand(code_data_container_object, CodeDataContainer::kCodeOffset));
+  // LoadTaggedPointerField(
+  //     destination,
+  //     FieldOperand(code_data_container_object,
+  //     CodeDataContainer::kCodeOffset));
+  movq(destination, FieldOperand(code_data_container_object,
+                                 CodeDataContainer::kCodeOffset));
 }
 
 void TurboAssembler::CallCodeDataContainerObject(

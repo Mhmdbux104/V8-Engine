@@ -68,9 +68,14 @@ struct MemoryChunk {
                                                kFlagsOffset);
   }
 
-  V8_INLINE Heap* GetHeap() {
+  V8_INLINE Heap* GetHeapOrNull() {
     Heap* heap = *reinterpret_cast<Heap**>(reinterpret_cast<Address>(this) +
                                            kHeapOffset);
+    return heap;
+  }
+
+  V8_INLINE Heap* GetHeap() {
+    Heap* heap = GetHeapOrNull();
     DCHECK_NOT_NULL(heap);
     return heap;
   }
@@ -116,7 +121,7 @@ inline void GenerationalEphemeronKeyBarrierInternal(EphemeronHashTable table,
 inline void WriteBarrierForCode(Code host, RelocInfo* rinfo, Object value) {
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value.IsHeapObject()) return;
-  WriteBarrierForCode(host, rinfo, HeapObject::cast(value));
+  WriteBarrierForCode(host, rinfo, HeapObject::unchecked_cast(value));
 }
 
 inline void WriteBarrierForCode(Code host, RelocInfo* rinfo, HeapObject value) {
@@ -133,7 +138,7 @@ inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
   if (V8_ENABLE_THIRD_PARTY_HEAP_BOOL) return;
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value.IsHeapObject()) return;
-  GenerationalBarrier(object, slot, HeapObject::cast(value));
+  GenerationalBarrier(object, slot, HeapObject::unchecked_cast(value));
 }
 
 inline void GenerationalBarrier(HeapObject object, ObjectSlot slot,
@@ -156,7 +161,7 @@ inline void GenerationalEphemeronKeyBarrier(EphemeronHashTable table,
   DCHECK(!HasWeakHeapObjectTag(value));
   DCHECK(value.IsHeapObject());
   heap_internals::GenerationalEphemeronKeyBarrierInternal(
-      table, slot.address(), HeapObject::cast(value));
+      table, slot.address(), HeapObject::unchecked_cast(value));
 }
 
 inline void GenerationalBarrier(HeapObject object, MaybeObjectSlot slot,
@@ -193,7 +198,8 @@ inline bool ObjectInYoungGeneration(Object object) {
   // v8_use_third_party_heap.
   if (FLAG_single_generation) return false;
   if (object.IsSmi()) return false;
-  return heap_internals::MemoryChunk::FromHeapObject(HeapObject::cast(object))
+  return heap_internals::MemoryChunk::FromHeapObject(
+             HeapObject::unchecked_cast(object))
       ->InYoungGeneration();
 }
 
@@ -215,7 +221,7 @@ base::Optional<Heap*> WriteBarrier::GetHeapIfMarking(HeapObject object) {
 void WriteBarrier::Marking(HeapObject host, ObjectSlot slot, Object value) {
   DCHECK(!HasWeakHeapObjectTag(value));
   if (!value.IsHeapObject()) return;
-  Marking(host, HeapObjectSlot(slot), HeapObject::cast(value));
+  Marking(host, HeapObjectSlot(slot), HeapObject::unchecked_cast(value));
 }
 
 void WriteBarrier::Marking(HeapObject host, MaybeObjectSlot slot,

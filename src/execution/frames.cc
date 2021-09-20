@@ -1097,11 +1097,30 @@ void CommonFrame::IterateCompiledFrame(RootVisitor* v) const {
       // The spill slot may actually contain weak references so we load/store
       // values using spill_slot.location() in order to avoid dealing with
       // FullMaybeObjectSlots here.
-      Tagged_t compressed_value = static_cast<Tagged_t>(*spill_slot.location());
-      if (!HAS_SMI_TAG(compressed_value)) {
-        // We don't need to update smi values.
-        *spill_slot.location() =
-            DecompressTaggedPointer(isolate(), compressed_value);
+      if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+        // When external code space is enabled the tagged value could be both
+        // Code and non-Code objects, which have different cage bases.
+        // So unconditional decompression of all value will corrupt Code
+        // pointers.
+        Address value = *spill_slot.location();
+        if (!HAS_SMI_TAG(value) && value <= 0xffffffff) {
+          // We don't need to update smi values of full pointers.
+          *spill_slot.location() =
+              DecompressTaggedPointer(isolate(), static_cast<Tagged_t>(value));
+          // TODO(v8:11880): remove this
+          DCHECK(HeapObject::cast(Object(*spill_slot.location()))
+                     .map(isolate())
+                     .IsMap());
+        }
+
+      } else {
+        Tagged_t compressed_value =
+            static_cast<Tagged_t>(*spill_slot.location());
+        if (!HAS_SMI_TAG(compressed_value)) {
+          // We don't need to update smi values.
+          *spill_slot.location() =
+              DecompressTaggedPointer(isolate(), compressed_value);
+        }
       }
 #endif
       v->VisitRootPointer(Root::kStackRoots, nullptr, spill_slot);

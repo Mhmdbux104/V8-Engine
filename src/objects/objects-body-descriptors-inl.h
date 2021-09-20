@@ -799,12 +799,14 @@ class CoverageInfo::BodyDescriptor final : public BodyDescriptorBase {
 
 class Code::BodyDescriptor final : public BodyDescriptorBase {
  public:
+#ifndef V8_EXTERNAL_CODE_SPACE
   STATIC_ASSERT(kRelocationInfoOffset + kTaggedSize ==
                 kDeoptimizationDataOrInterpreterDataOffset);
   STATIC_ASSERT(kDeoptimizationDataOrInterpreterDataOffset + kTaggedSize ==
                 kPositionTableOffset);
   STATIC_ASSERT(kPositionTableOffset + kTaggedSize == kCodeDataContainerOffset);
   STATIC_ASSERT(kCodeDataContainerOffset + kTaggedSize == kDataStart);
+#endif  // V8_EXTERNAL_CODE_SPACE
 
   static bool IsValidSlot(Map map, HeapObject obj, int offset) {
     // Slots in code can't be invalid because we never trim code objects.
@@ -826,8 +828,14 @@ class Code::BodyDescriptor final : public BodyDescriptorBase {
   template <typename ObjectVisitor>
   static inline void IterateBody(Map map, HeapObject obj, ObjectVisitor* v) {
     // GC does not visit data/code in the header and in the body directly.
-    IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
-
+    if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+      IteratePointer(obj, kRelocationInfoOffset, v);
+      IteratePointer(obj, kDeoptimizationDataOrInterpreterDataOffset, v);
+      IteratePointer(obj, kPositionTableOffset, v);
+      IteratePointer(obj, kCodeDataContainerOffset, v);
+    } else {
+      IteratePointers(obj, kRelocationInfoOffset, kDataStart, v);
+    }
     Code code = Code::cast(obj);
     HeapObject relocation_info =
         code.synchronized_unchecked_relocation_info_or_undefined();
@@ -931,7 +939,7 @@ class CodeDataContainer::BodyDescriptor final : public BodyDescriptorBase {
         CodeDataContainer::kPointerFieldsWeakEndOffset, v);
 
     if (V8_EXTERNAL_CODE_SPACE_BOOL) {
-      v->VisitCodePointer(obj, obj.RawField(kCodeOffset));
+      v->VisitCodePointer(obj, obj.RawCodeField(kCodeOffset));
     }
   }
 

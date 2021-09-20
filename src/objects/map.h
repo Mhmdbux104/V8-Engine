@@ -794,6 +794,8 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   void MapPrint(std::ostream& os);
   DECL_VERIFIER(Map)
 
+  DECL_CAST(Map)
+
 #ifdef VERIFY_HEAP
   void DictionaryMapVerify(Isolate* isolate);
 #endif
