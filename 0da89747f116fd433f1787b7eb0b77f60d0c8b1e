@@ -87,6 +87,30 @@
       },
       "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cc56f1_98f52526",
+        "filename": "WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-09-20T13:53:30Z",
+      "side": 1,
+      "message": "For some reason, I did not have rights to create a CL for that. But I\u0027ve asked Danil, one of the abseil-cpp guys, to create a CL for us: https://chromium-review.googlesource.com/c/chromium/src/+/3171157",
+      "parentUuid": "2d853f3e_0187e9a4",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
