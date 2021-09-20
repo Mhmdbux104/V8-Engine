@@ -16,6 +16,24 @@
       "message": "There are some test failures on mac-arm64 sim:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac%20-%20arm64%20-%20sim%20-%20debug/4402/overview",
       "revId": "367f86de7eb9773659ff074f74bc3ae4439e5ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc32eb1b_bf6c1e4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-20T13:40:37Z",
+      "side": 1,
+      "message": "Thanks, I can reproduce locally. The problem is that we are generating the wrong signal in the test (SIGSEGV instead of SIGBUS). I\u0027ll change the test to fix that.",
+      "parentUuid": "81fedd83_3ee1c673",
+      "revId": "367f86de7eb9773659ff074f74bc3ae4439e5ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
