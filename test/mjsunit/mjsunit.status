@@ -1286,7 +1286,6 @@
 ##############################################################################
 # Liftoff is currently only sufficiently implemented on x64, ia32, arm64 and
 # arm.
-# TODO(clemensb): Implement on all other platforms (crbug.com/v8/6600).
 ['arch not in (x64, ia32, arm64, arm)', {
   'wasm/liftoff': [SKIP],
   'wasm/liftoff-debug': [SKIP],
