@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit worried about taking away another bit. If we can move Location/Constness to overlap with PropertyCellType we can win 2 bits and spend 1 on the extended type...",
       "revId": "fcf068a5e17cacee96e7f88a9f80e1136655f4be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fddad5ee_0e8c6a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T14:22:51Z",
+      "side": 1,
+      "message": "Please see the latest patchset, where I\u0027ve moved PropertyLocation to the part specific to fast properties.",
+      "parentUuid": "18e19782_63544687",
+      "revId": "fcf068a5e17cacee96e7f88a9f80e1136655f4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
