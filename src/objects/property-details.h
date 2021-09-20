@@ -242,6 +242,9 @@ enum class PropertyCellType {
   kUndefined,     // The PREMONOMORPHIC of property cells.
   kConstant,      // Cell has been assigned only once.
   kConstantType,  // Cell has been assigned only one type.
+  // Temporary value indicating an ongoing property cell state transition. Only
+  // observable by a background thread.
+  kInTransition,
   // Value for dictionaries not holding cells, must be 0:
   kNoCell = kMutable,
 };
@@ -392,8 +395,8 @@ class PropertyDetails {
       (DONT_ENUM << AttributesField::kShift);
 
   // Bit fields for normalized/dictionary mode objects.
-  using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 2>;
-  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 23>;
+  using PropertyCellTypeField = AttributesField::Next<PropertyCellType, 3>;
+  using DictionaryStorageField = PropertyCellTypeField::Next<uint32_t, 22>;
 
   // Bit fields for fast objects.
   using RepresentationField = AttributesField::Next<uint32_t, 3>;
