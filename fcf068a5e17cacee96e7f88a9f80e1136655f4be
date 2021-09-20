@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18e19782_63544687",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-20T11:10:38Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried about taking away another bit. If we can move Location/Constness to overlap with PropertyCellType we can win 2 bits and spend 1 on the extended type...",
+      "revId": "fcf068a5e17cacee96e7f88a9f80e1136655f4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
