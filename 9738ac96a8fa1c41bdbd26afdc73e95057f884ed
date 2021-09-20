@@ -1,0 +1,318 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd49948f_3a93d298",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Thank you! Overall looks good, mostly nits.\nI\u0027m looking forward to seeing your CL landed!",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e28c4698_885f890d",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "that is within",
+      "range": {
+        "startLine": 170,
+        "startChar": 60,
+        "endLine": 170,
+        "endChar": 61
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd6c429_6670821f",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "to the vector.",
+      "range": {
+        "startLine": 171,
+        "startChar": 48,
+        "endLine": 171,
+        "endChar": 61
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de5638e_c1e814f7",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "I think there might be a false positive here.\nIf the actual gap is small enough then after rounding its boundaries up and down we might already end up in a situation where available_start \u003e available_end.",
+      "range": {
+        "startLine": 192,
+        "startChar": 10,
+        "endLine": 192,
+        "endChar": 56
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b16d175_d6fd7451",
+        "filename": "src/base/platform/platform-macos.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Please remove the second copy.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb79838b_264da18f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Please reformat the comment (move some of these words to the previous line).",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 32
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169a7661_aa1579d1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3677,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "close",
+      "range": {
+        "startLine": 3677,
+        "startChar": 30,
+        "endLine": 3677,
+        "endChar": 36
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80e3ea04_981f41db",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3679,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Just heap_.",
+      "range": {
+        "startLine": 3679,
+        "startChar": 46,
+        "endLine": 3679,
+        "endChar": 60
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9013eeb1_aecae111",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "You can use the Isolate::GetShortBuiltinsCallRegion() here too (see the comments in code-range.cc):\n  is_short_builtin_calls_enabled_ \u003d GetShortBuiltinsCallRegion().contains(heap_.code_range());",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5219e17a_1ed47fe7",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "It\u0027ll not be necessary, see the comments below.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cd40b3c_6af2e156",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Please move the region calculations to a new\n static base::AddressRegion Isolate::GetShortBuiltinsCallRegion();\nwith respective comments and use Isolate::CurrentEmbeddedBlobCode() and Isolate::CurrentEmbeddedBlobCodeSize() directly instead of the EmbeddedBlob.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb38362_8c282552",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Please use Isolate::GetShortBuiltinsCallRegion() here too.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6eba0f_7a42fa57",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb047f92_3cf4b0df",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "When V8_ENABLE_NEAR_CODE_RANGE is enabled ...",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6a80b7_bc7050e3",
+        "filename": "src/heap/code-range.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "This part is outdated.",
+      "range": {
+        "startLine": 40,
+        "startChar": 31,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad15d7c_74ca77aa",
+        "filename": "src/utils/allocation.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Spurious change.",
+      "revId": "9738ac96a8fa1c41bdbd26afdc73e95057f884ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

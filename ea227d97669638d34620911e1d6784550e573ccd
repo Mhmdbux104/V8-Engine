@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef710fb9_3b278e12",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "08b848a2_8030c9af",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23f1e078_6d59c5e8",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "For windows, we might need to use different API to search for process\u0027s layout like VirtualQueryEx. Do we need to do it in a same CL?",
       "parentUuid": "39e3da99_15950151",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a8799b_16fa3f38",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Let\u0027s add Windows support in a follow-up CL.",
+      "parentUuid": "9236b3ab_95d35d86",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -404,6 +440,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "782935ef_79aa0ddd",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3aaa9c75_241238c5",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e216e64_a0a09f91",
@@ -435,6 +489,24 @@
       "side": 1,
       "message": "Done. I\u0027ve also added a logic trying to reuse near code range first.",
       "parentUuid": "9e216e64_a0a09f91",
+      "revId": "ea227d97669638d34620911e1d6784550e573ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c27e09_72522bab",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-20T11:08:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1ed9d36_192977ab",
       "revId": "ea227d97669638d34620911e1d6784550e573ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
