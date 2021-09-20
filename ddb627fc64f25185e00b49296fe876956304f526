@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d11ef5c_976de423",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-20T17:01:18Z",
+      "side": 1,
+      "message": "I think I\u0027ll have to remove the test. If I remove any of the two conflict declarations in variants.py, lots of other tests will run and fail.",
+      "revId": "ddb627fc64f25185e00b49296fe876956304f526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
