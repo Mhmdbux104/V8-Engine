@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ee3fe52_ae7d17aa",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-20T07:26:08Z",
+      "side": 1,
+      "message": "Yeah I\u0027m thinking of somehow using the existing ScopeInfo instead of the variables that were reparsed. Either by attaching the scopeinfo or by swapping the outer scope pointer to the deserialized class scope. The latter makes most sense to me.\n\nIf variables don\u0027t end up resolving properly in that case you\u0027ll have to figure out what\u0027s going on. Perhaps the VariableProxies in the initializer are created in such a way that they can\u0027t simply be resolved with ScopeInfo? We didn\u0027t do it in the past so it might be different from other private variable references.",
+      "parentUuid": "6f6c26d7_2729dbc0",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "989b4f02_c6192fb3",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 13
@@ -210,6 +228,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45a06c00_186b81c9",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2793,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-20T07:26:08Z",
+      "side": 1,
+      "message": "What I mean is that you\u0027re reparsing the class literal eagerly. Whatever is in there (methods) will already be parsed lazily automatically?",
+      "parentUuid": "4a0e61bc_b3b2ed78",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e4e6bd2d_4fe6207c",
         "filename": "src/parsing/parser.cc",
         "patchSetId": 13
@@ -274,6 +310,24 @@
       "side": 1,
       "message": "This is for the initializers, because we need to have their ASTs for generating its code. Other methods and accessors are irrelevant for the code generation of the initializer, so we can just parse them lazily. It\u0027s kind of like this:\n\n```\nclass A {\n  #a \u003d 1; // eager\n  getA() { } // lazy\n  get a() { } // lazy\n  _a \u003d 2; // eager\n}\n```\n\nSo we need to flip the flag accordingly throughout the class parsing.",
       "parentUuid": "cc6ecd70_cbe3973a",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78963bd2_1cce9e92",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-20T07:26:08Z",
+      "side": 1,
+      "message": "As mentioned before, I don\u0027t think you need to do anything here. That behaviour you\u0027re describing is the automatic behaviour of the parser already without any additional changes.",
+      "parentUuid": "29b600c8_0bcf8526",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
