@@ -39,6 +39,30 @@
       },
       "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cba71e_b2134a68",
+        "filename": "WORKSPACE",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2021-09-20T09:44:28Z",
+      "side": 1,
+      "message": "We cannot use new_local_repository. These are used for dependencies that are not build with bazel, so we need to provide a BUILD file.\n\nWe could use local_repository and have the benefits you are mentioning, like so:\n```\nlocal_repository(\n  name \u003d \"com_google_absl\",\n  path \u003d \"third_party/abseil-cpp\",\n)\n```\nbut I get a missing file when I am trying to build:\n\u0027external/com_google_absl/absl/base/internal/thread_annotations.h\u0027\n\nie, the BUILD.bazel file provided by the gclient one mentions this file, but it does not exist.\n\nI think chromium is using a custom-made version of abseil, and no one updates the bazel files.",
+      "parentUuid": "6c701420_9900f35b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "0da89747f116fd433f1787b7eb0b77f60d0c8b1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
