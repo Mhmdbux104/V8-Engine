@@ -97,6 +97,30 @@
       },
       "revId": "5a2cb5c5e6eb9be8b4a916fbbbc28f08ce9471e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e487a9_92d7c55d",
+        "filename": "test/mjsunit/compiler/call-with-arraylike-or-spread-7.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-20T15:01:31Z",
+      "side": 1,
+      "message": "Ack, thanks!",
+      "parentUuid": "6110df46_4b24db1b",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 33
+      },
+      "revId": "5a2cb5c5e6eb9be8b4a916fbbbc28f08ce9471e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
