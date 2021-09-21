@@ -213,7 +213,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       raw_code.CopyFromNoFlush(*reloc_info, heap, code_desc_);
     }
 
-    raw_code.clear_padding();
+    raw_code.clear_padding(isolate_);
 
     if (code_is_on_heap) {
       raw_code.set_relocation_info(*reloc_info, kReleaseStore);
@@ -228,7 +228,7 @@ MaybeHandle<Code> Factory::CodeBuilder::BuildInternal(
       data_container->SetCodeAndEntryPoint(isolate_, raw_code);
     }
 #ifdef VERIFY_HEAP
-    if (FLAG_verify_heap) raw_code.ObjectVerify(isolate_);
+    if (FLAG_verify_heap) HeapObject::VerifyCodePointer(isolate_, raw_code);
 #endif
 
     // Flush the instruction cache before changing the permissions.
@@ -2176,7 +2176,7 @@ Handle<CodeDataContainer> Factory::NewCodeDataContainer(
     data_container.set_raw_code(Smi::zero(), SKIP_WRITE_BARRIER);
     data_container.set_code_entry_point(isolate(), kNullAddress);
   }
-  data_container.clear_padding();
+  data_container.clear_padding(isolate()->code_cage_base());
   return handle(data_container, isolate());
 }
 

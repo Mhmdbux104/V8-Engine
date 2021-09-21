@@ -364,23 +364,24 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
 
     // The first word should be a map, and we expect all map pointers to be
     // in map space or read-only space.
-    Map map = object.map();
-    CHECK(map.IsMap());
+    Map map = object.map(isolate);
+    CHECK(map.IsMap(isolate));
     CHECK(ReadOnlyHeap::Contains(map) || heap()->map_space()->Contains(map));
 
     // We have only the following types in the large object space:
-    if (!(object.IsAbstractCode() || object.IsSeqString() ||
-          object.IsExternalString() || object.IsThinString() ||
-          object.IsFixedArray() || object.IsFixedDoubleArray() ||
-          object.IsWeakFixedArray() || object.IsWeakArrayList() ||
-          object.IsPropertyArray() || object.IsByteArray() ||
-          object.IsFeedbackVector() || object.IsBigInt() ||
-          object.IsFreeSpace() || object.IsFeedbackMetadata() ||
-          object.IsContext() || object.IsUncompiledDataWithoutPreparseData() ||
-          object.IsPreparseData()) &&
+    if (!(object.IsAbstractCode(isolate) || object.IsSeqString(isolate) ||
+          object.IsExternalString(isolate) || object.IsThinString(isolate) ||
+          object.IsFixedArray(isolate) || object.IsFixedDoubleArray(isolate) ||
+          object.IsWeakFixedArray(isolate) || object.IsWeakArrayList(isolate) ||
+          object.IsPropertyArray(isolate) || object.IsByteArray(isolate) ||
+          object.IsFeedbackVector(isolate) || object.IsBigInt(isolate) ||
+          object.IsFreeSpace(isolate) || object.IsFeedbackMetadata(isolate) ||
+          object.IsContext(isolate) ||
+          object.IsUncompiledDataWithoutPreparseData(isolate) ||
+          object.IsPreparseData(isolate)) &&
         !FLAG_young_generation_large_objects) {
       FATAL("Found invalid Object (instance_type=%i) in large object space.",
-            object.map().instance_type());
+            object.map(isolate).instance_type());
     }
 
     // The object itself should look OK.
@@ -391,27 +392,27 @@ void LargeObjectSpace::Verify(Isolate* isolate) {
     }
 
     // Byte arrays and strings don't have interior pointers.
-    if (object.IsAbstractCode()) {
+    if (object.IsAbstractCode(isolate)) {
       VerifyPointersVisitor code_visitor(heap());
       object.IterateBody(map, object.Size(), &code_visitor);
-    } else if (object.IsFixedArray()) {
+    } else if (object.IsFixedArray(isolate)) {
       FixedArray array = FixedArray::cast(object);
       for (int j = 0; j < array.length(); j++) {
         Object element = array.get(j);
         if (element.IsHeapObject()) {
           HeapObject element_object = HeapObject::cast(element);
           CHECK(IsValidHeapObject(heap(), element_object));
-          CHECK(element_object.map().IsMap());
+          CHECK(element_object.map(isolate).IsMap());
         }
       }
-    } else if (object.IsPropertyArray()) {
+    } else if (object.IsPropertyArray(isolate)) {
       PropertyArray array = PropertyArray::cast(object);
       for (int j = 0; j < array.length(); j++) {
         Object property = array.get(j);
         if (property.IsHeapObject()) {
           HeapObject property_object = HeapObject::cast(property);
           CHECK(heap()->Contains(property_object));
-          CHECK(property_object.map().IsMap());
+          CHECK(property_object.map(isolate).IsMap());
         }
       }
     }

@@ -186,18 +186,111 @@ INT_ACCESSORS(Code, raw_metadata_size, kMetadataSizeOffset)
 INT_ACCESSORS(Code, handler_table_offset, kHandlerTableOffsetOffset)
 INT_ACCESSORS(Code, code_comments_offset, kCodeCommentsOffsetOffset)
 INT32_ACCESSORS(Code, unwinding_info_offset, kUnwindingInfoOffsetOffset)
-#define CODE_ACCESSORS(name, type, offset)            \
-  ACCESSORS_CHECKED2(Code, name, type, offset,        \
-                     !ObjectInYoungGeneration(value), \
-                     !ObjectInYoungGeneration(value))
-#define CODE_ACCESSORS_CHECKED(name, type, offset, condition)        \
-  ACCESSORS_CHECKED2(Code, name, type, offset,                       \
-                     !ObjectInYoungGeneration(value) && (condition), \
-                     !ObjectInYoungGeneration(value) && (condition))
-#define RELEASE_ACQUIRE_CODE_ACCESSORS(name, type, offset)            \
-  RELEASE_ACQUIRE_ACCESSORS_CHECKED2(Code, name, type, offset,        \
-                                     !ObjectInYoungGeneration(value), \
-                                     !ObjectInYoungGeneration(value))
+
+PtrComprCageBase Code::main_cage_base() const {
+#ifdef V8_EXTERNAL_CODE_SPACE
+  uint32_t* p =
+      reinterpret_cast<uint32_t*>(address() + kPtrComprCageBaseHiOffset);
+  return PtrComprCageBase(static_cast<Address>(*p) << 32);
+#else
+  return GetPtrComprCageBase(*this);
+#endif
+}
+
+#define FULL_ACCESSORS_CHECKED2(holder, name, type, offset, get_condition, \
+                                set_condition)                             \
+  DEF_GETTER(holder, name, type) {                                         \
+    Address* p = reinterpret_cast<Address*>(address() + offset);           \
+    type value = type::cast(Object(*p));                                   \
+    DCHECK(get_condition);                                                 \
+    return value;                                                          \
+  }                                                                        \
+  void holder::set_##name(type value, WriteBarrierMode mode) {             \
+    DCHECK(set_condition);                                                 \
+    Address* p = reinterpret_cast<Address*>(address() + offset);           \
+    *p = value.ptr();                                                      \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                 \
+  }
+
+#define RELAXED_FULL_ACCESSORS_CHECKED2(holder, name, type, offset,     \
+                                        get_condition, set_condition)   \
+  DEF_RELAXED_GETTER(holder, name, type) {                              \
+    base::AtomicWord* p =                                               \
+        reinterpret_cast<base::AtomicWord*>(address() + offset);        \
+    type value = type::cast(Object(base::Relaxed_Load(p)));             \
+    DCHECK(get_condition);                                              \
+    return value;                                                       \
+  }                                                                     \
+  void holder::set_##name(type value, RelaxedStoreTag,                  \
+                          WriteBarrierMode mode) {                      \
+    DCHECK(set_condition);                                              \
+    base::AtomicWord* p =                                               \
+        reinterpret_cast<base::AtomicWord*>(address() + offset);        \
+    base::Relaxed_Store(p, static_cast<base::AtomicWord>(value.ptr())); \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);              \
+  }
+
+#ifdef V8_EXTERNAL_CODE_SPACE
+
+#define CODE_ACCESSORS_CHECKED2(name, type, offset, get_condition,  \
+                                set_condition)                      \
+  type Code::name() const {                                         \
+    PtrComprCageBase cage_base = main_cage_base();                  \
+    return Code::name(cage_base);                                   \
+  }                                                                 \
+  type Code::name(PtrComprCageBase cage_base) const {               \
+    type value = TaggedField<type, offset>::load(cage_base, *this); \
+    DCHECK(get_condition);                                          \
+    return value;                                                   \
+  }                                                                 \
+  void Code::set_##name(type value, WriteBarrierMode mode) {        \
+    DCHECK(set_condition);                                          \
+    TaggedField<type, offset>::store(*this, value);                 \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);          \
+  }
+
+#define RELEASE_ACQUIRE_CODE_ACCESSORS_CHECKED2(name, type, offset,           \
+                                                get_condition, set_condition) \
+  type Code::name(AcquireLoadTag tag) const {                                 \
+    PtrComprCageBase cage_base = main_cage_base();                            \
+    return Code::name(cage_base, tag);                                        \
+  }                                                                           \
+  type Code::name(PtrComprCageBase cage_base, AcquireLoadTag) const {         \
+    type value = TaggedField<type, offset>::Acquire_Load(cage_base, *this);   \
+    DCHECK(get_condition);                                                    \
+    return value;                                                             \
+  }                                                                           \
+  void Code::set_##name(type value, ReleaseStoreTag, WriteBarrierMode mode) { \
+    DCHECK(set_condition);                                                    \
+    TaggedField<type, offset>::Release_Store(*this, value);                   \
+    CONDITIONAL_WRITE_BARRIER(*this, offset, value, mode);                    \
+  }
+
+#else
+
+#define CODE_ACCESSORS_CHECKED2(name, type, offset, get_condition,       \
+                                set_condition)                           \
+  ACCESSORS_CHECKED2(Code, name, type, offset,                           \
+                     !ObjectInYoungGeneration(value) && (get_condition), \
+                     !ObjectInYoungGeneration(value) && (set_condition))
+
+#define RELEASE_ACQUIRE_CODE_ACCESSORS_CHECKED2(name, type, offset,           \
+                                                get_condition, set_condition) \
+  RELEASE_ACQUIRE_ACCESSORS_CHECKED2(Code, name, type, offset, get_condition, \
+                                     set_condition)
+
+#endif  // V8_EXTERNAL_CODE_SPACE
+
+#define CODE_ACCESSORS(name, type, offset) \
+  CODE_ACCESSORS_CHECKED2(name, type, offset, true, true)
+
+#define CODE_ACCESSORS_CHECKED(name, type, offset, condition) \
+  CODE_ACCESSORS_CHECKED2(name, type, offset, condition, condition)
+
+#define RELEASE_ACQUIRE_CODE_ACCESSORS(name, type, offset)                 \
+  RELEASE_ACQUIRE_CODE_ACCESSORS_CHECKED2(name, type, offset,              \
+                                          !ObjectInYoungGeneration(value), \
+                                          !ObjectInYoungGeneration(value))
 
 CODE_ACCESSORS(relocation_info, ByteArray, kRelocationInfoOffset)
 RELEASE_ACQUIRE_CODE_ACCESSORS(relocation_info, ByteArray,
@@ -206,31 +299,32 @@ CODE_ACCESSORS_CHECKED(relocation_info_or_undefined, HeapObject,
                        kRelocationInfoOffset,
                        value.IsUndefined() || value.IsByteArray())
 
-ACCESSORS_CHECKED2(Code, deoptimization_data, FixedArray,
-                   kDeoptimizationDataOrInterpreterDataOffset,
-                   kind() != CodeKind::BASELINE,
-                   kind() != CodeKind::BASELINE &&
-                       !ObjectInYoungGeneration(value))
-ACCESSORS_CHECKED2(Code, bytecode_or_interpreter_data, HeapObject,
-                   kDeoptimizationDataOrInterpreterDataOffset,
-                   kind() == CodeKind::BASELINE,
-                   kind() == CodeKind::BASELINE &&
-                       !ObjectInYoungGeneration(value))
+CODE_ACCESSORS_CHECKED2(deoptimization_data, FixedArray,
+                        kDeoptimizationDataOrInterpreterDataOffset,
+                        kind() != CodeKind::BASELINE,
+                        kind() != CodeKind::BASELINE &&
+                            !ObjectInYoungGeneration(value))
+CODE_ACCESSORS_CHECKED2(bytecode_or_interpreter_data, HeapObject,
+                        kDeoptimizationDataOrInterpreterDataOffset,
+                        kind() == CodeKind::BASELINE,
+                        kind() == CodeKind::BASELINE &&
+                            !ObjectInYoungGeneration(value))
 
-ACCESSORS_CHECKED2(Code, source_position_table, ByteArray, kPositionTableOffset,
-                   kind() != CodeKind::BASELINE,
-                   kind() != CodeKind::BASELINE &&
-                       !ObjectInYoungGeneration(value))
-ACCESSORS_CHECKED2(Code, bytecode_offset_table, ByteArray, kPositionTableOffset,
-                   kind() == CodeKind::BASELINE,
-                   kind() == CodeKind::BASELINE &&
-                       !ObjectInYoungGeneration(value))
+CODE_ACCESSORS_CHECKED2(source_position_table, ByteArray, kPositionTableOffset,
+                        kind() != CodeKind::BASELINE,
+                        kind() != CodeKind::BASELINE &&
+                            !ObjectInYoungGeneration(value))
+CODE_ACCESSORS_CHECKED2(bytecode_offset_table, ByteArray, kPositionTableOffset,
+                        kind() == CodeKind::BASELINE,
+                        kind() == CodeKind::BASELINE &&
+                            !ObjectInYoungGeneration(value))
 
 // Concurrent marker needs to access kind specific flags in code data container.
 RELEASE_ACQUIRE_CODE_ACCESSORS(code_data_container, CodeDataContainer,
                                kCodeDataContainerOffset)
 #undef CODE_ACCESSORS
 #undef CODE_ACCESSORS_CHECKED
+#undef CODE_ACCESSORS_CHECKED2
 #undef RELEASE_ACQUIRE_CODE_ACCESSORS
 
 CodeDataContainer Code::GCSafeCodeDataContainer(AcquireLoadTag) const {
@@ -284,9 +378,16 @@ void Code::WipeOutHeader() {
               Smi::FromInt(0));
   WRITE_FIELD(*this, kPositionTableOffset, Smi::FromInt(0));
   WRITE_FIELD(*this, kCodeDataContainerOffset, Smi::FromInt(0));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    WRITE_FIELD(*this, kPtrComprCageBaseHiOffset, Smi::FromInt(0));
+  }
 }
 
-void Code::clear_padding() {
+void Code::clear_padding(PtrComprCageBase cage_base) {
+#ifdef V8_EXTERNAL_CODE_SPACE
+  Tagged_t cage_base_hi = static_cast<Tagged_t>(cage_base.address() >> 32);
+  WriteField<Tagged_t>(kPtrComprCageBaseHiOffset, cage_base_hi);
+#endif
   // Clear the padding between the header and `raw_body_start`.
   if (FIELD_SIZE(kOptionalPaddingOffset) != 0) {
     memset(reinterpret_cast<void*>(address() + kOptionalPaddingOffset), 0,
@@ -399,13 +500,13 @@ int Code::SizeIncludingMetadata() const {
 }
 
 ByteArray Code::unchecked_relocation_info() const {
-  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  PtrComprCageBase cage_base = main_cage_base();
   return ByteArray::unchecked_cast(
       TaggedField<HeapObject, kRelocationInfoOffset>::load(cage_base, *this));
 }
 
 HeapObject Code::synchronized_unchecked_relocation_info_or_undefined() const {
-  PtrComprCageBase cage_base = GetPtrComprCageBase(*this);
+  PtrComprCageBase cage_base = main_cage_base();
   return TaggedField<HeapObject, kRelocationInfoOffset>::Acquire_Load(cage_base,
                                                                       *this);
 }
@@ -822,10 +923,14 @@ STATIC_ASSERT(FIELD_SIZE(CodeDataContainer::kKindSpecificFlagsOffset) ==
               kInt32Size);
 RELAXED_INT32_ACCESSORS(CodeDataContainer, kind_specific_flags,
                         kKindSpecificFlagsOffset)
-ACCESSORS_CHECKED(CodeDataContainer, raw_code, Object, kCodeOffset,
-                  V8_EXTERNAL_CODE_SPACE_BOOL)
-RELAXED_ACCESSORS_CHECKED(CodeDataContainer, raw_code, Object, kCodeOffset,
-                          V8_EXTERNAL_CODE_SPACE_BOOL)
+
+FULL_ACCESSORS_CHECKED2(CodeDataContainer, raw_code, Object, kCodeOffset,
+                        V8_EXTERNAL_CODE_SPACE_BOOL,
+                        V8_EXTERNAL_CODE_SPACE_BOOL)
+RELAXED_FULL_ACCESSORS_CHECKED2(CodeDataContainer, raw_code, Object,
+                                kCodeOffset, V8_EXTERNAL_CODE_SPACE_BOOL,
+                                V8_EXTERNAL_CODE_SPACE_BOOL)
+
 ACCESSORS(CodeDataContainer, next_code_link, Object, kNextCodeLinkOffset)
 
 void CodeDataContainer::AllocateExternalPointerEntries(Isolate* isolate) {
@@ -874,7 +979,11 @@ Address CodeDataContainer::InstructionStart() const {
   return code_entry_point();
 }
 
-void CodeDataContainer::clear_padding() {
+void CodeDataContainer::clear_padding(Address code_cage_base) {
+#ifdef V8_EXTERNAL_CODE_SPACE
+  Tagged_t code_cage_base_hi = static_cast<Tagged_t>(code_cage_base >> 32);
+  WriteField<Tagged_t>(kCodeHiOffset, code_cage_base_hi);
+#endif
   memset(reinterpret_cast<void*>(address() + kUnalignedSize), 0,
          kSize - kUnalignedSize);
 }
