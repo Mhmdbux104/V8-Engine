@@ -18,6 +18,7 @@
 #include "src/codegen/constants-arch.h"
 #include "src/common/assert-scope.h"
 #include "src/common/checks.h"
+#include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/flags/flags.h"
 #include "src/objects/elements-kind.h"
@@ -787,6 +788,7 @@ class MapWord {
 
   // View this map word as a forwarding address.
   inline HeapObject ToForwardingAddress();
+  inline HeapObject ToForwardingAddress(PtrComprCageBase cage_base);
 
   inline Address ptr() { return value_; }
 

@@ -126,7 +126,7 @@ void Serializer::SerializeObject(Handle<HeapObject> obj) {
   // indirection and serialize the actual string directly.
   if (obj->IsThinString(isolate())) {
     obj = handle(ThinString::cast(*obj).actual(isolate()), isolate());
-  } else if (obj->IsCodeT()) {
+  } else if (obj->IsCodeT(isolate())) {
     Code code = FromCodeT(CodeT::cast(*obj));
     if (code.kind() == CodeKind::BASELINE) {
       // For now just serialize the BytecodeArray instead of baseline code.
@@ -633,13 +633,13 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
 class V8_NODISCARD UnlinkWeakNextScope {
  public:
   explicit UnlinkWeakNextScope(Heap* heap, Handle<HeapObject> object) {
-    if (object->IsAllocationSite() &&
+    Isolate* isolate = heap->isolate();
+    if (object->IsAllocationSite(isolate) &&
         Handle<AllocationSite>::cast(object)->HasWeakNext()) {
       object_ = object;
-      next_ =
-          handle(AllocationSite::cast(*object).weak_next(), heap->isolate());
+      next_ = handle(AllocationSite::cast(*object).weak_next(), isolate);
       Handle<AllocationSite>::cast(object)->set_weak_next(
-          ReadOnlyRoots(heap).undefined_value());
+          ReadOnlyRoots(isolate).undefined_value());
     }
   }
 
@@ -683,32 +683,32 @@ void Serializer::ObjectSerializer::Serialize() {
     PrintF("\n");
   }
 
-  if (object_->IsExternalString()) {
+  if (object_->IsExternalString(isolate())) {
     SerializeExternalString();
     return;
   } else if (!ReadOnlyHeap::Contains(*object_)) {
     // Only clear padding for strings outside the read-only heap. Read-only heap
     // should have been cleared elsewhere.
-    if (object_->IsSeqOneByteString()) {
+    if (object_->IsSeqOneByteString(isolate())) {
       // Clear padding bytes at the end. Done here to avoid having to do this
       // at allocation sites in generated code.
       Handle<SeqOneByteString>::cast(object_)->clear_padding();
-    } else if (object_->IsSeqTwoByteString()) {
+    } else if (object_->IsSeqTwoByteString(isolate())) {
       Handle<SeqTwoByteString>::cast(object_)->clear_padding();
     }
   }
-  if (object_->IsJSTypedArray()) {
+  if (object_->IsJSTypedArray(isolate())) {
     SerializeJSTypedArray();
     return;
-  } else if (object_->IsJSArrayBuffer()) {
+  } else if (object_->IsJSArrayBuffer(isolate())) {
     SerializeJSArrayBuffer();
     return;
   }
 
   // We don't expect fillers.
-  DCHECK(!object_->IsFreeSpaceOrFiller());
+  DCHECK(!object_->IsFreeSpaceOrFiller(isolate()));
 
-  if (object_->IsScript()) {
+  if (object_->IsScript(isolate())) {
     // Clear cached line ends.
     Oddball undefined = ReadOnlyRoots(isolate()).undefined_value();
     Handle<Script>::cast(object_)->set_line_ends(undefined);
@@ -827,11 +827,12 @@ void Serializer::ObjectSerializer::VisitPointers(HeapObject host,
                                                  MaybeObjectSlot start,
                                                  MaybeObjectSlot end) {
   HandleScope scope(isolate());
+  PtrComprCageBase cage_base(isolate());
   DisallowGarbageCollection no_gc;
 
   MaybeObjectSlot current = start;
   while (current < end) {
-    while (current < end && (*current)->IsSmi()) {
+    while (current < end && current.load(cage_base).IsSmi()) {
       ++current;
     }
     if (current < end) {
@@ -839,15 +840,15 @@ void Serializer::ObjectSerializer::VisitPointers(HeapObject host,
     }
     // TODO(ishell): Revisit this change once we stick to 32-bit compressed
     // tagged values.
-    while (current < end && (*current)->IsCleared()) {
+    while (current < end && current.load(cage_base).IsCleared()) {
       sink_->Put(kClearedWeakReference, "ClearedWeakReference");
       bytes_processed_so_far_ += kTaggedSize;
       ++current;
     }
     HeapObject current_contents;
     HeapObjectReferenceType reference_type;
-    while (current < end &&
-           (*current)->GetHeapObject(&current_contents, &reference_type)) {
+    while (current < end && current.load(cage_base).GetHeapObject(
+                                &current_contents, &reference_type)) {
       // Write a weak prefix if we need it. This has to be done before the
       // potential pending object serialization.
       if (reference_type == HeapObjectReferenceType::WEAK) {
@@ -896,8 +897,11 @@ void Serializer::ObjectSerializer::VisitCodePointer(HeapObject host,
   HandleScope scope(isolate());
   DisallowGarbageCollection no_gc;
 
-  // TODO(v8:11880): support external code space.
-  PtrComprCageBase code_cage_base = GetPtrComprCageBase(host);
+#if V8_EXTERNAL_CODE_SPACE
+  PtrComprCageBase code_cage_base(isolate()->code_cage_base());
+#else
+  PtrComprCageBase code_cage_base(isolate());
+#endif
   Object contents = slot.load(code_cage_base);
   DCHECK(HAS_STRONG_HEAP_OBJECT_TAG(contents.ptr()));
   DCHECK(contents.IsCode());
@@ -1106,13 +1110,13 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
     __msan_check_mem_is_initialized(
         reinterpret_cast<void*>(object_start + base), bytes_to_output);
 #endif  // MEMORY_SANITIZER
-    if (object_->IsBytecodeArray()) {
+    if (object_->IsBytecodeArray(isolate_)) {
       // The bytecode age field can be changed by GC concurrently.
       byte field_value = BytecodeArray::kNoAgeBytecodeAge;
       OutputRawWithCustomField(sink_, object_start, base, bytes_to_output,
                                BytecodeArray::kBytecodeAgeOffset,
                                sizeof(field_value), &field_value);
-    } else if (object_->IsDescriptorArray()) {
+    } else if (object_->IsDescriptorArray(isolate_)) {
       // The number of marked descriptors field can be changed by GC
       // concurrently.
       static byte field_value[2] = {0};
@@ -1120,7 +1124,8 @@ void Serializer::ObjectSerializer::OutputRawData(Address up_to) {
           sink_, object_start, base, bytes_to_output,
           DescriptorArray::kRawNumberOfMarkedDescriptorsOffset,
           sizeof(field_value), field_value);
-    } else if (V8_EXTERNAL_CODE_SPACE_BOOL && object_->IsCodeDataContainer()) {
+    } else if (V8_EXTERNAL_CODE_SPACE_BOOL &&
+               object_->IsCodeDataContainer(isolate_)) {
       // The CodeEntryPoint field is just a cached value which will be
       // recomputed after deserialization, so write zeros to keep the snapshot
       // deterministic.
@@ -1189,8 +1194,22 @@ void Serializer::ObjectSerializer::SerializeCode(Map map, int size) {
   // Manually serialize the code header. We don't use Code::BodyDescriptor
   // here as we don't yet want to walk the RelocInfos.
   DCHECK_EQ(HeapObject::kHeaderSize, bytes_processed_so_far_);
-  VisitPointers(*on_heap_code, on_heap_code->RawField(HeapObject::kHeaderSize),
-                on_heap_code->RawField(Code::kDataStart));
+  if (V8_EXTERNAL_CODE_SPACE_BOOL) {
+    VisitPointer(*on_heap_code,
+                 on_heap_code->RawField(Code::kRelocationInfoOffset));
+    VisitPointer(*on_heap_code,
+                 on_heap_code->RawField(
+                     Code::kDeoptimizationDataOrInterpreterDataOffset));
+    VisitPointer(*on_heap_code,
+                 on_heap_code->RawField(Code::kPositionTableOffset));
+    VisitPointer(*on_heap_code,
+                 on_heap_code->RawField(Code::kCodeDataContainerOffset));
+    OutputRawData(on_heap_code->RawField(Code::kDataStart).address());
+  } else {
+    VisitPointers(*on_heap_code,
+                  on_heap_code->RawField(HeapObject::kHeaderSize),
+                  on_heap_code->RawField(Code::kDataStart));
+  }
   DCHECK_EQ(bytes_processed_so_far_, Code::kDataStart);
 
   // Now serialize RelocInfos. We can't allocate during a RelocInfo walk during

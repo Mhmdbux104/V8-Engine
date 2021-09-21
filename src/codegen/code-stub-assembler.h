@@ -218,6 +218,7 @@ enum class PrimitiveType { kBoolean, kNumber, kString, kSymbol };
   V(wasm_wrapped_object_symbol, wasm_wrapped_object_symbol,                  \
     WasmWrappedObjectSymbol)                                                 \
   V(zero_string, zero_string, ZeroString)                                    \
+  V(WeakFixedArrayMap, weak_fixed_array_map, WeakFixedArrayMap)              \
   UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(                                   \
       UNIQUE_INSTANCE_TYPE_IMMUTABLE_IMMOVABLE_MAP_ADAPTER, V)
 
@@ -802,7 +803,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   TNode<Code> FromCodeT(TNode<CodeT> code) {
 #ifdef V8_EXTERNAL_CODE_SPACE
-    return LoadObjectField<Code>(code, CodeDataContainer::kCodeOffset);
+    //    return LoadObjectField<Code>(code, CodeDataContainer::kCodeOffset);
+    // TNode<Object> o =
+    //     CAST(LoadFromObject(MachineType::MapInHeader(), code,
+    //                         IntPtrConstant(CodeDataContainer::kCodeOffset -
+    //                         kHeapObjectTag)));
+    TNode<Object> o = BitcastWordToTagged(Load<RawPtrT>(
+        code, IntPtrConstant(CodeDataContainer::kCodeOffset - kHeapObjectTag)));
+
+    return CAST(o);
+    // return CAST(LoadFromObject(MachineType::MapInHeader(), code,
+    //             IntPtrConstant(CodeDataContainer::kCodeOffset)));
 #else
     return code;
 #endif
@@ -4254,6 +4265,8 @@ DEFINE_OPERATORS_FOR_FLAGS(CodeStubAssembler::AllocationFlags)
   }
 
 UNIQUE_INSTANCE_TYPE_MAP_LIST_GENERATOR(CLASS_MAP_CONSTANT_ADAPTER, _)
+CLASS_MAP_CONSTANT_ADAPTER(_, WeakFixedArrayMap, weak_fixed_array_map,
+                           WeakFixedArray)
 
 }  // namespace internal
 }  // namespace v8

@@ -1272,11 +1272,10 @@ void PipelineCompilationJob::RegisterWeakObjectsInOptimizedCode(
     int const mode_mask = RelocInfo::EmbeddedObjectModeMask();
     for (RelocIterator it(*code, mode_mask); !it.done(); it.next()) {
       DCHECK(RelocInfo::IsEmbeddedObjectMode(it.rinfo()->rmode()));
-      if (code->IsWeakObjectInOptimizedCode(it.rinfo()->target_object())) {
-        Handle<HeapObject> object(HeapObject::cast(it.rinfo()->target_object()),
-                                  isolate);
-        if (object->IsMap()) {
-          maps.push_back(Handle<Map>::cast(object));
+      HeapObject target_object = it.rinfo()->target_object_no_host(isolate);
+      if (code->IsWeakObjectInOptimizedCode(target_object)) {
+        if (target_object.IsMap()) {
+          maps.push_back(handle(Map::cast(target_object), isolate));
         }
       }
     }
