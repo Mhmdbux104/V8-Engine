@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57573e9b_bbe522df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-21T15:02:12Z",
+      "side": 1,
+      "message": "Hi Nico and Toon,\n\nI\u0027d appreciate your feedback on this change. As written in the CL description, I think that this is one of two ways to make printer generation consistent; the other way is to not generate printers. Please let me know which you prefer. Thanks!",
+      "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
