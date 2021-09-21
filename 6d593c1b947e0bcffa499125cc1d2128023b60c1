@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b1137e3_c5df7158",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-21T21:10:10Z",
+      "side": 1,
+      "message": "LGTM with a nit. (And yes, we\u0027ll fix these properly soon.)",
+      "revId": "6d593c1b947e0bcffa499125cc1d2128023b60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce3448f_2050a819",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-21T21:10:10Z",
+      "side": 1,
+      "message": "nit: `TODO(crbug.com/v8/12245)` or even shorter `TODO(v8:12245)`",
+      "range": {
+        "startLine": 1226,
+        "startChar": 12,
+        "endLine": 1226,
+        "endChar": 20
+      },
+      "revId": "6d593c1b947e0bcffa499125cc1d2128023b60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
