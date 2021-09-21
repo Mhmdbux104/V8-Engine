@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0d8c2c_b8f54f65",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6119,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-21T14:22:47Z",
+      "side": 1,
+      "message": "nit: can you add the unit to the getter? (all the gc metrics helpers are quite explicit about this at the api level).\n\nsee https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-isolate.h;drc\u003d8f95b5eab2797a3e26bba299f3b0df85bfc98bf5;bpv\u003d1;bpt\u003d1;l\u003d142",
+      "range": {
+        "startLine": 6119,
+        "startChar": 15,
+        "endLine": 6119,
+        "endChar": 39
+      },
+      "revId": "66f949a7bd5e439210255e2223384171d6ea0c3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
