@@ -39,6 +39,30 @@
       },
       "revId": "76855598e67f31c01ace78dc0c6151e9ebee4d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67883093_d21a17bf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-21T15:30:11Z",
+      "side": 1,
+      "message": "Excellent catch, thanks a lot!\nLooks like I need to implement another special variant of Negate, maybe called \"Flip\" or something. And we need more tests :)",
+      "parentUuid": "d0c7e1d4_3c68f7a8",
+      "range": {
+        "startLine": 1309,
+        "startChar": 29,
+        "endLine": 1309,
+        "endChar": 47
+      },
+      "revId": "76855598e67f31c01ace78dc0c6151e9ebee4d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
