@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a270100_a2e69da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-21T16:38:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "9d1cd4a70002cb7fdc6b1307724b3bcdbcb6bc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39586427_ef2b0a7e",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-21T16:38:32Z",
+      "side": 1,
+      "message": "I\u0027d add a more generic signature (namewise) as well to avoid using ZoneBackingAllocator in this file.",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "9d1cd4a70002cb7fdc6b1307724b3bcdbcb6bc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
