@@ -286,12 +286,21 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   // eval call.
   inline void RecordEvalCall();
 
-  void RecordInnerScopeEvalCall() {
+  void RecordInnerScopeCallsEval() {
     inner_scope_calls_eval_ = true;
     for (Scope* scope = outer_scope(); scope != nullptr;
          scope = scope->outer_scope()) {
       if (scope->inner_scope_calls_eval_) return;
       scope->inner_scope_calls_eval_ = true;
+    }
+  }
+
+  void RecordInnerScopeCallsDynamicImport() {
+    inner_scope_calls_dynamic_import_ = true;
+    for (Scope* scope = outer_scope(); scope != nullptr;
+         scope = scope->outer_scope()) {
+      if (scope->inner_scope_calls_dynamic_import_) return;
+      scope->inner_scope_calls_dynamic_import_ = true;
     }
   }
 
@@ -386,6 +395,9 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   }
 
   bool inner_scope_calls_eval() const { return inner_scope_calls_eval_; }
+  bool inner_scope_calls_dynamic_import() const {
+    return inner_scope_calls_dynamic_import_;
+  }
   bool private_name_lookup_skips_outer_class() const {
     return private_name_lookup_skips_outer_class_;
   }
@@ -487,11 +499,18 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
   int num_stack_slots() const { return num_stack_slots_; }
   int num_heap_slots() const { return num_heap_slots_; }
 
+  bool NeedsHostDefinedOptions() const {
+    // For dynamic imports we need to provide host-defined options.
+    return inner_scope_calls_eval_ || inner_scope_calls_dynamic_import_;
+  }
+
   bool HasContextExtensionSlot() const {
     switch (scope_type_) {
       case MODULE_SCOPE:
       case WITH_SCOPE:  // DebugEvaluateContext as well
         return true;
+      case SCRIPT_SCOPE:
+        return NeedsHostDefinedOptions();
       default:
         DCHECK_IMPLIES(sloppy_eval_can_extend_vars_,
                        scope_type_ == FUNCTION_SCOPE ||
@@ -808,6 +827,8 @@ class V8_EXPORT_PRIVATE Scope : public NON_EXPORTED_BASE(ZoneObject) {
 
   // True if one of the inner scopes or the scope itself calls eval.
   bool inner_scope_calls_eval_ : 1;
+  // True if the scope or any inner scope calls dynamic import.
+  bool inner_scope_calls_dynamic_import_ : 1;
   bool force_context_allocation_for_parameters_ : 1;
 
   // True if it holds 'var' declarations.
@@ -1336,7 +1357,7 @@ class V8_EXPORT_PRIVATE DeclarationScope : public Scope {
 void Scope::RecordEvalCall() {
   calls_eval_ = true;
   GetDeclarationScope()->RecordDeclarationScopeEvalCall();
-  RecordInnerScopeEvalCall();
+  RecordInnerScopeCallsEval();
   // The eval contents might access "super" (if it's inside a function that
   // binds super).
   DeclarationScope* receiver_scope = GetReceiverScope();

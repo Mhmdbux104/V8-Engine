@@ -36,9 +36,10 @@ struct InvokeParams {
                                   Handle<Object> new_target, int argc,
                                   Handle<Object>* argv);
 
-  static InvokeParams SetUpForCall(Isolate* isolate, Handle<Object> callable,
-                                   Handle<Object> receiver, int argc,
-                                   Handle<Object>* argv);
+  static InvokeParams SetUpForCall(
+      Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
+      int argc, Handle<Object>* argv,
+      MaybeHandle<FixedArray> host_defined_options);
 
   static InvokeParams SetUpForTryCall(
       Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
@@ -50,11 +51,20 @@ struct InvokeParams {
                                             MicrotaskQueue* microtask_queue,
                                             MaybeHandle<Object>* exception_out);
 
+  bool IsScript() const {
+    if (target->IsJSFunction()) {
+      Handle<JSFunction> function = Handle<JSFunction>::cast(target);
+      return function->shared().needs_script_context();
+    }
+    return false;
+  }
+
   Handle<Object> target;
   Handle<Object> receiver;
   int argc;
   Handle<Object>* argv;
   Handle<Object> new_target;
+  Handle<FixedArray> host_defined_options;
 
   MicrotaskQueue* microtask_queue;
 
@@ -74,6 +84,7 @@ InvokeParams InvokeParams::SetUpForNew(Isolate* isolate,
   InvokeParams params;
   params.target = constructor;
   params.receiver = isolate->factory()->undefined_value();
+  params.host_defined_options = isolate->factory()->empty_fixed_array();
   params.argc = argc;
   params.argv = argv;
   params.new_target = new_target;
@@ -83,17 +94,21 @@ InvokeParams InvokeParams::SetUpForNew(Isolate* isolate,
   params.is_construct = true;
   params.execution_target = Execution::Target::kCallable;
   params.reschedule_terminate = true;
+  DCHECK(!params.IsScript());
   return params;
 }
 
 // static
-InvokeParams InvokeParams::SetUpForCall(Isolate* isolate,
-                                        Handle<Object> callable,
-                                        Handle<Object> receiver, int argc,
-                                        Handle<Object>* argv) {
+InvokeParams InvokeParams::SetUpForCall(
+    Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
+    int argc, Handle<Object>* argv,
+    MaybeHandle<FixedArray> host_defined_option) {
   InvokeParams params;
   params.target = callable;
   params.receiver = NormalizeReceiver(isolate, receiver);
+  if (!host_defined_option.ToHandle(&(params.host_defined_options))) {
+    params.host_defined_options = isolate->factory()->empty_fixed_array();
+  }
   params.argc = argc;
   params.argv = argv;
   params.new_target = isolate->factory()->undefined_value();
@@ -114,6 +129,7 @@ InvokeParams InvokeParams::SetUpForTryCall(
   InvokeParams params;
   params.target = callable;
   params.receiver = NormalizeReceiver(isolate, receiver);
+  params.host_defined_options = isolate->factory()->empty_fixed_array();
   params.argc = argc;
   params.argv = argv;
   params.new_target = isolate->factory()->undefined_value();
@@ -134,6 +150,7 @@ InvokeParams InvokeParams::SetUpForRunMicrotasks(
   InvokeParams params;
   params.target = undefined;
   params.receiver = undefined;
+  params.host_defined_options = isolate->factory()->empty_fixed_array();
   params.argc = 0;
   params.argv = nullptr;
   params.new_target = undefined;
@@ -162,7 +179,8 @@ Handle<Code> JSEntry(Isolate* isolate, Execution::Target execution_target,
 }
 
 MaybeHandle<Context> NewScriptContext(Isolate* isolate,
-                                      Handle<JSFunction> function) {
+                                      Handle<JSFunction> function,
+                                      Handle<FixedArray> host_defined_options) {
   // Creating a script context is a side effect, so abort if that's not
   // allowed.
   if (isolate->debug_execution_mode() == DebugInfo::kSideEffects) {
@@ -234,8 +252,8 @@ MaybeHandle<Context> NewScriptContext(Isolate* isolate,
     }
   }
 
-  Handle<Context> result =
-      isolate->factory()->NewScriptContext(native_context, scope_info);
+  Handle<Context> result = isolate->factory()->NewScriptContext(
+      native_context, scope_info, host_defined_options);
 
   result->Initialize(isolate);
 
@@ -299,7 +317,8 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
     // Set up a ScriptContext when running scripts that need it.
     if (function->shared().needs_script_context()) {
       Handle<Context> context;
-      if (!NewScriptContext(isolate, function).ToHandle(&context)) {
+      if (!NewScriptContext(isolate, function, params.host_defined_options)
+               .ToHandle(&context)) {
         if (params.message_handling == Execution::MessageHandling::kReport) {
           isolate->ReportPendingMessages();
         }
@@ -416,6 +435,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> Invoke(Isolate* isolate,
 
 MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
                                        const InvokeParams& params) {
+  DCHECK(!params.IsScript());
   bool is_termination = false;
   MaybeHandle<Object> maybe_result;
   if (params.exception_out != nullptr) {
@@ -464,11 +484,13 @@ MaybeHandle<Object> InvokeWithTryCatch(Isolate* isolate,
 }  // namespace
 
 // static
-MaybeHandle<Object> Execution::Call(Isolate* isolate, Handle<Object> callable,
-                                    Handle<Object> receiver, int argc,
-                                    Handle<Object> argv[]) {
-  return Invoke(isolate, InvokeParams::SetUpForCall(isolate, callable, receiver,
-                                                    argc, argv));
+MaybeHandle<Object> Execution::Call(
+    Isolate* isolate, Handle<Object> callable, Handle<Object> receiver,
+    int argc, Handle<Object> argv[],
+    MaybeHandle<FixedArray> host_defined_options) {
+  return Invoke(isolate,
+                InvokeParams::SetUpForCall(isolate, callable, receiver, argc,
+                                           argv, host_defined_options));
 }
 
 MaybeHandle<Object> Execution::CallBuiltin(Isolate* isolate,
@@ -477,8 +499,9 @@ MaybeHandle<Object> Execution::CallBuiltin(Isolate* isolate,
                                            Handle<Object> argv[]) {
   DCHECK(builtin->code().is_builtin());
   DisableBreak no_break(isolate->debug());
-  return Invoke(isolate, InvokeParams::SetUpForCall(isolate, builtin, receiver,
-                                                    argc, argv));
+  return Invoke(isolate,
+                InvokeParams::SetUpForCall(isolate, builtin, receiver, argc,
+                                           argv, kNullMaybeHandle));
 }
 
 // static
