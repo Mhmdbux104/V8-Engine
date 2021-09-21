@@ -122,7 +122,7 @@ void* Malloced::operator new(size_t size) {
   return result;
 }
 
-void Malloced::operator delete(void* p) { base::Free(p); }
+void Malloced::operator delete(void* p) { pa_no_scan_free(p); }
 
 char* StrDup(const char* str) {
   size_t length = strlen(str);
@@ -144,7 +144,7 @@ char* StrNDup(const char* str, size_t n) {
 void* AllocWithRetry(size_t size) {
   void* result = nullptr;
   for (int i = 0; i < kAllocationTries; ++i) {
-    result = base::Malloc(size);
+    result = NoScanMalloc(size);
     if (result != nullptr) break;
     if (!OnCriticalMemoryPressure(size)) break;
   }

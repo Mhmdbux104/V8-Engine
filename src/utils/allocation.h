@@ -5,12 +5,19 @@
 #ifndef V8_UTILS_ALLOCATION_H_
 #define V8_UTILS_ALLOCATION_H_
 
+#include <type_traits>
+
 #include "include/v8-platform.h"
 #include "src/base/address-region.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/platform/platform.h"
 #include "src/common/globals.h"
 #include "src/init/v8.h"
+
+extern "C" {
+__attribute__((weak)) void* pa_no_scan_malloc(size_t);
+__attribute__((weak)) void pa_no_scan_free(void*);
+}
 
 namespace v8 {
 
@@ -19,6 +26,20 @@ class BoundedPageAllocator;
 }  // namespace base
 
 namespace internal {
+
+inline void* NoScanMalloc(size_t size) {
+  if (pa_no_scan_malloc)
+    return pa_no_scan_malloc(size);
+  else
+    return ::malloc(size);
+}
+
+inline void NoScanFree(void* ptr) {
+  if (pa_no_scan_free)
+    pa_no_scan_free(ptr);
+  else
+    ::free(ptr);
+}
 
 class Isolate;
 
@@ -40,12 +61,13 @@ class V8_EXPORT_PRIVATE Malloced {
 
 template <typename T>
 T* NewArray(size_t size) {
-  T* result = new (std::nothrow) T[size];
+  T* result = static_cast<T*>(NoScanMalloc(sizeof(T) * size));
   if (result == nullptr) {
     V8::GetCurrentPlatform()->OnCriticalMemoryPressure();
-    result = new (std::nothrow) T[size];
+    T* result = static_cast<T*>(NoScanMalloc(sizeof(T) * size));
     if (result == nullptr) FatalProcessOutOfMemory(nullptr, "NewArray");
   }
+  for (size_t i = 0; i < size; ++i) new (result + i) T;
   return result;
 }
 
@@ -59,7 +81,8 @@ T* NewArray(size_t size, T default_val) {
 
 template <typename T>
 void DeleteArray(T* array) {
-  delete[] array;
+  static_assert(std::is_trivially_destructible<T>::value, "");
+  NoScanFree(const_cast<std::remove_const_t<T>*>(array));
 }
 
 template <typename T>
