@@ -45,8 +45,8 @@ enum LiftoffCondition {
   kUnsignedGreaterEqual
 };
 
-inline constexpr LiftoffCondition Negate(LiftoffCondition liftoff_cond) {
-  switch (liftoff_cond) {
+inline constexpr LiftoffCondition Negate(LiftoffCondition cond) {
+  switch (cond) {
     case kEqual:
       return kUnequal;
     case kUnequal:
@@ -68,6 +68,10 @@ inline constexpr LiftoffCondition Negate(LiftoffCondition liftoff_cond) {
     case kUnsignedGreaterThan:
       return kUnsignedLessEqual;
   }
+}
+
+inline constexpr LiftoffCondition NegateInequalities(LiftoffCondition cond) {
+  return cond == kEqual || kUnequal ? cond : Negate(cond);
 }
 
 class LiftoffAssembler : public TurboAssembler {
@@ -977,7 +981,7 @@ class LiftoffAssembler : public TurboAssembler {
 
   inline void emit_cond_jump(LiftoffCondition, Label*, ValueKind value,
                              Register lhs, Register rhs = no_reg);
-  inline void emit_i32_cond_jumpi(LiftoffCondition liftoff_cond, Label* label,
+  inline void emit_i32_cond_jumpi(LiftoffCondition cond, Label* label,
                                   Register lhs, int imm);
   // Set {dst} to 1 if condition holds, 0 otherwise.
   inline void emit_i32_eqz(Register dst, Register src);
