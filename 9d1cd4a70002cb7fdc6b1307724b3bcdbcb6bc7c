@@ -39,6 +39,30 @@
       },
       "revId": "9d1cd4a70002cb7fdc6b1307724b3bcdbcb6bc7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d79665d_9c1ea458",
+        "filename": "src/utils/allocation.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2021-09-21T20:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39586427_ef2b0a7e",
+      "range": {
+        "startLine": 96,
+        "startChar": 21,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "9d1cd4a70002cb7fdc6b1307724b3bcdbcb6bc7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
