@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2429fb_38131074",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-21T18:05:10Z",
+      "side": 1,
+      "message": "Hi Georg, ptal. The change in VisitLoad shouldn\u0027t affect any existing instructions, as all other callers pass VisitLoad(node, node, ...), so `node` and `value` is always the same. This change (to pass value to GetEffectiveAddressMemoryOperand) is similar to what instruction-selector-x64 does.",
+      "revId": "30c7b4e030e95a74ee1321a5b2cd4023e6496081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
