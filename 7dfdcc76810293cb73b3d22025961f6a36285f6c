@@ -56,6 +56,23 @@
       },
       "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8dc9e22_44cb73b4",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-21T22:41:40Z",
+      "side": 1,
+      "message": "Should there be assertions on the filled value, or is this just testing that it doesn\u0027t crash?",
+      "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
