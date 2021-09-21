@@ -342,6 +342,7 @@ void Scope::SetDefaults() {
   is_debug_evaluate_scope_ = false;
 
   inner_scope_calls_eval_ = false;
+  inner_scope_calls_dynamic_import_ = false;
   force_context_allocation_for_parameters_ = false;
 
   is_declaration_scope_ = false;
@@ -788,6 +789,9 @@ Scope* Scope::FinalizeBlockScope() {
   }
 
   if (inner_scope_calls_eval_) outer_scope()->inner_scope_calls_eval_ = true;
+  if (inner_scope_calls_dynamic_import_) {
+    outer_scope()->inner_scope_calls_dynamic_import_ = true;
+  }
 
   // No need to propagate sloppy_eval_can_extend_vars_, since if it was relevant
   // to this scope we would have had to bail out at the top.

@@ -1201,8 +1201,9 @@ Handle<NativeContext> Factory::NewNativeContext() {
   return handle(context, isolate());
 }
 
-Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
-                                          Handle<ScopeInfo> scope_info) {
+Handle<Context> Factory::NewScriptContext(
+    Handle<NativeContext> outer, Handle<ScopeInfo> scope_info,
+    MaybeHandle<FixedArray> maybe_host_defined_options) {
   DCHECK_EQ(scope_info->scope_type(), SCRIPT_SCOPE);
   int variadic_part_length = scope_info->ContextLength();
   Context context =
@@ -1212,6 +1213,14 @@ Handle<Context> Factory::NewScriptContext(Handle<NativeContext> outer,
   DisallowGarbageCollection no_gc;
   context.set_scope_info(*scope_info);
   context.set_previous(*outer);
+  {
+    Handle<FixedArray> host_defined_options;
+    if (maybe_host_defined_options.ToHandle(&host_defined_options)) {
+      context.set_extension(*host_defined_options);
+    } else {
+      DCHECK(!scope_info->HasContextExtensionSlot());
+    }
+  }
   DCHECK(context.IsScriptContext());
   return handle(context, isolate());
 }

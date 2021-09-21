@@ -1220,8 +1220,8 @@ void Genesis::InstallGlobalThisBinding() {
       native_context()->script_context_table(), isolate());
   Handle<ScopeInfo> scope_info =
       ReadOnlyRoots(isolate()).global_this_binding_scope_info_handle();
-  Handle<Context> context =
-      factory()->NewScriptContext(native_context(), scope_info);
+  Handle<Context> context = factory()->NewScriptContext(
+      native_context(), scope_info);
 
   // Go ahead and hook it up while we're at it.
   int slot = scope_info->ReceiverContextSlotIndex();

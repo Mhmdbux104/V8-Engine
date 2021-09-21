@@ -321,8 +321,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<NativeContext> NewNativeContext();
 
   // Create a script context.
-  Handle<Context> NewScriptContext(Handle<NativeContext> outer,
-                                   Handle<ScopeInfo> scope_info);
+  Handle<Context> NewScriptContext(
+      Handle<NativeContext> outer, Handle<ScopeInfo> scope_info,
+      MaybeHandle<FixedArray> maybe_host_defined_options = kNullMaybeHandle);
 
   // Create an empty script context table.
   Handle<ScriptContextTable> NewScriptContextTable();
