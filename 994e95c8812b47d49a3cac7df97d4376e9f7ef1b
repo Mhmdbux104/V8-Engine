@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c79edb9_190bc6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-22T20:00:11Z",
+      "side": 1,
+      "message": "lgtm modulo comments.\n\nThank you for your patience.",
+      "revId": "994e95c8812b47d49a3cac7df97d4376e9f7ef1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94c8509d_2e57e71b",
+        "filename": "src/objects/intl-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-22T20:00:11Z",
+      "side": 1,
+      "message": "Style nit: please {} non-single line if\u0027s.",
+      "revId": "994e95c8812b47d49a3cac7df97d4376e9f7ef1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e751da7_ad05b3b1",
+        "filename": "src/objects/js-display-names.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-22T20:00:11Z",
+      "side": 1,
+      "message": "Does this need to be a field? I only see it used in the constructor.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 25
+      },
+      "revId": "994e95c8812b47d49a3cac7df97d4376e9f7ef1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
