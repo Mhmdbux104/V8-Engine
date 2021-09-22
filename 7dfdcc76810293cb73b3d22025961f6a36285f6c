@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "af70bab6_f2044746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-22T05:54:46Z",
+      "side": 1,
+      "message": "thanks for review!",
+      "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b45bf3ca_600b4e8a",
         "filename": "test/mjsunit/typedarray-helpers.js",
         "patchSetId": 1
@@ -48,6 +65,30 @@
       "writtenOn": "2021-09-21T21:06:15Z",
       "side": 1,
       "message": "FYI, there\u0027s a shorthand that\u0027d be applicable here: an object literal `{foo, bar}` is automatically expanded to `{foo: foo, bar: bar}`. But spelling it out is fine too.",
+      "range": {
+        "startLine": 24,
+        "startChar": 38,
+        "endLine": 24,
+        "endChar": 66
+      },
+      "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca90e592_a923e51b",
+        "filename": "test/mjsunit/typedarray-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-22T05:54:46Z",
+      "side": 1,
+      "message": "Keeping the explicit form here, imo it\u0027s clearer.",
+      "parentUuid": "b45bf3ca_600b4e8a",
       "range": {
         "startLine": 24,
         "startChar": 38,
@@ -71,6 +112,24 @@
       "writtenOn": "2021-09-21T22:41:40Z",
       "side": 1,
       "message": "Should there be assertions on the filled value, or is this just testing that it doesn\u0027t crash?",
+      "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2aa5d8e_9902a662",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer-detach.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-22T05:54:46Z",
+      "side": 1,
+      "message": "The AB is detached, so I can\u0027t read it any more. This test is just testing it doesn\u0027t crash (like it does before the fix).",
+      "parentUuid": "a8dc9e22_44cb73b4",
       "revId": "7dfdcc76810293cb73b3d22025961f6a36285f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
