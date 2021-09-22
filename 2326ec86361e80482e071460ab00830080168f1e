@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4f5c9a_bbaaa9d3",
+        "filename": "src/base/address-region.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done. So the theory is, when address \u003c begin(), offset would be a very large number because it is unsigned, and thus failed the test (offset \u003c size_)?",
+      "parentUuid": "8eacbb7e_3cff7f00",
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cd30a10_08c2a832",
@@ -140,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e13110_6a5cf1f0",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac93dcf4_c76821ed",
+      "range": {
+        "startLine": 193,
+        "startChar": 38,
+        "endLine": 193,
+        "endChar": 39
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44841ca7_7387a292",
@@ -175,6 +217,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6e3dc1_c5273de7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 3495,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f5583fe_4236d226",
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09833c0a_5c9db192",
@@ -188,6 +248,24 @@
       "writtenOn": "2021-09-22T10:42:16Z",
       "side": 1,
       "message": "nit: Add // No recently freed region has been found, try to provide a hint for placing a code region.",
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43c41f0b_6ef586f0",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09833c0a_5c9db192",
       "revId": "2326ec86361e80482e071460ab00830080168f1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fe8079_664787c4",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3203de56_682d6fe6",
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1919ea80_46efc928",
@@ -222,6 +318,30 @@
       "writtenOn": "2021-09-22T10:42:16Z",
       "side": 1,
       "message": "freed_regions_for_size",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 14
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25988a3f_9744e017",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-22T15:21:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1919ea80_46efc928",
       "range": {
         "startLine": 50,
         "startChar": 9,
