@@ -52,6 +52,29 @@
       "parentUuid": "eda967b4_5cea0cce",
       "revId": "08f16d44b300485c34310c8aae76dbea94061f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb83e92_60027cdc",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1303398
+      },
+      "writtenOn": "2021-09-22T03:39:07Z",
+      "side": 1,
+      "message": "I just updated my checkout of chromium to r923710, and my glinux machine seems to be hitting this DCHECK every time I run content_shell - but not chrome. Any ideas?",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "08f16d44b300485c34310c8aae76dbea94061f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
