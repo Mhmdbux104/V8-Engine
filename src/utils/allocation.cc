@@ -333,13 +333,12 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
          IsAligned(params.base_bias_size, allocate_page_size)));
   CHECK_LE(params.base_bias_size, params.reservation_size);
 
-  Address hint = RoundDown(params.requested_start_hint,
-                           RoundUp(params.base_alignment, allocate_page_size)) -
-                 RoundUp(params.base_bias_size, allocate_page_size);
-
   if (params.base_alignment == ReservationParams::kAnyBaseAlignment) {
     // When the base doesn't need to be aligned, the virtual memory reservation
     // fails only due to OOM.
+    Address hint =
+        RoundDown(params.requested_start_hint,
+                  RoundUp(params.base_alignment, allocate_page_size));
     VirtualMemory reservation(params.page_allocator, params.reservation_size,
                               reinterpret_cast<void*>(hint));
     if (!reservation.IsReserved()) return false;
@@ -351,6 +350,10 @@ bool VirtualMemoryCage::InitReservation(const ReservationParams& params) {
     // Otherwise, we need to try harder by first overreserving
     // in hopes of finding a correctly aligned address within the larger
     // reservation.
+    Address hint =
+        RoundDown(params.requested_start_hint,
+                  RoundUp(params.base_alignment, allocate_page_size)) -
+        RoundUp(params.base_bias_size, allocate_page_size);
     const int kMaxAttempts = 4;
     for (int attempt = 0; attempt < kMaxAttempts; ++attempt) {
       // Reserve a region of twice the size so that there is an aligned address
