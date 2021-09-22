@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8eaf5e27_66533f5d",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1307,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-09-22T14:36:26Z",
+      "side": 1,
+      "message": "I think I\u0027ve figured out why simply swapping the scopes doesn\u0027t work - the unresolved private names were tracked and resolved in the newly created class scope, so some additional work needs to be done to swap the unresolved private name lists as well as to update private name scope chain when switching to the deserialized class scope. I\u0027ll try and see if that makes the code simpler or more complex.",
+      "parentUuid": "1ee3fe52_ae7d17aa",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "989b4f02_c6192fb3",
         "filename": "src/ast/scopes.cc",
         "patchSetId": 13
@@ -328,6 +346,24 @@
       "side": 1,
       "message": "As mentioned before, I don\u0027t think you need to do anything here. That behaviour you\u0027re describing is the automatic behaviour of the parser already without any additional changes.",
       "parentUuid": "29b600c8_0bcf8526",
+      "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eac424e6_90fc6227",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2810,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2021-09-22T14:36:26Z",
+      "side": 1,
+      "message": "Ah, makes sense, didn\u0027t realize that it should already work once it\u0027s set to lazy when parsing the class. I\u0027ll remove those.",
+      "parentUuid": "78963bd2_1cce9e92",
       "revId": "cd6da4d9ea42de90c0cf59c8c9dd426fc3eae537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
