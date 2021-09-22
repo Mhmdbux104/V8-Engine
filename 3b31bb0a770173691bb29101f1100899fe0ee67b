@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80454f60_ff59e0d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "nit: The convention is to write commit messages in imperative style (\"Generate (...)\").",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 18
+      },
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adb3371_7941dd72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "Looks pretty good! Just some minor comments below.",
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c8bf5a_2886416c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "I think we should remove this assert and change the line below to allow 0 structs. It\u0027s there for functions so that we have at least one function to execute, but it\u0027s ok to have a module with 0 structs. Same for struct fields and for arrays.",
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1817839b_55542ccc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "Please add a TODO here for the function signature issue, something like:\n  // TODO(v8:11954): Allow GetValueType to generate function signatures.",
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f26884_014c6a38",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "This should also be parameterized by the data, something like:\n  bool mutability \u003d range.get\u003cuint8_t\u003e() \u003c 127;\n  struct_builder.AddField(type, mutability);",
+      "range": {
+        "startLine": 2102,
+        "startChar": 40,
+        "endLine": 2102,
+        "endChar": 44
+      },
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b459bdc_b66589bc",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-22T18:17:06Z",
+      "side": 1,
+      "message": "Same here, let\u0027s generate both mutable and non-mutable arrays by picking this value from the data.",
+      "range": {
+        "startLine": 2110,
+        "startChar": 58,
+        "endLine": 2110,
+        "endChar": 62
+      },
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
