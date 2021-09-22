@@ -22,6 +22,30 @@
       },
       "revId": "0e88f124c3a4d034044943c4a247a9051c69e967",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfd73bea_465eb958",
+        "filename": "cq.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1152444
+      },
+      "writtenOn": "2021-09-22T11:55:33Z",
+      "side": 1,
+      "message": "Ack, switched to linux-blink-rel now.",
+      "parentUuid": "885da58e_0d554118",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 75,
+        "endChar": 51
+      },
+      "revId": "0e88f124c3a4d034044943c4a247a9051c69e967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
