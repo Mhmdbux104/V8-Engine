@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5da7b7c5_5697c17b",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-22T10:54:15Z",
+      "side": 1,
+      "message": "We\u0027ll use this machinery for external code space mode with pointer compression in Chrome too.",
+      "parentUuid": "4cd30a10_08c2a832",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
