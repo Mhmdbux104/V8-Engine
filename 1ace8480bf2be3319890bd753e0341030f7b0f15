@@ -50,6 +50,23 @@
       "message": "Maya, PTAL as owner of codegen/",
       "revId": "1ace8480bf2be3319890bd753e0341030f7b0f15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2673dc27_09a4834f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-22T15:09:02Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "1ace8480bf2be3319890bd753e0341030f7b0f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
