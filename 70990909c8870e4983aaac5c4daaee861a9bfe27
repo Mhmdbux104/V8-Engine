@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "70990909c8870e4983aaac5c4daaee861a9bfe27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f2e36b9_ebf04f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-22T19:51:54Z",
+      "side": 1,
+      "message": "lgtm, nice tests.",
+      "revId": "70990909c8870e4983aaac5c4daaee861a9bfe27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630ec292_406d5809",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-22T19:51:54Z",
+      "side": 1,
+      "message": "Great graphic!",
+      "range": {
+        "startLine": 1425,
+        "startChar": 1,
+        "endLine": 1430,
+        "endChar": 0
+      },
+      "revId": "70990909c8870e4983aaac5c4daaee861a9bfe27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
