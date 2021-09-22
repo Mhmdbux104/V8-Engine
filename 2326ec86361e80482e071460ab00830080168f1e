@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b0b0052_f1aa5600",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-22T15:25:29Z",
+      "side": 1,
+      "message": "Is \u0027/proc/self/maps\u0027 available and does the sandbox allow opening that?",
+      "parentUuid": "5da7b7c5_5697c17b",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
