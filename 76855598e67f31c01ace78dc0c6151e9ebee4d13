@@ -87,6 +87,30 @@
       },
       "revId": "76855598e67f31c01ace78dc0c6151e9ebee4d13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04a2d23_0a604cea",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-22T16:11:07Z",
+      "side": 1,
+      "message": "This is fixed now, and I also added tests. PTAL.",
+      "parentUuid": "6aa71c8f_7b2fd620",
+      "range": {
+        "startLine": 1309,
+        "startChar": 29,
+        "endLine": 1309,
+        "endChar": 47
+      },
+      "revId": "76855598e67f31c01ace78dc0c6151e9ebee4d13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
