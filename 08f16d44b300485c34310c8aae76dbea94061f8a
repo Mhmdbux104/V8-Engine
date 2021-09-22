@@ -75,6 +75,30 @@
       },
       "revId": "08f16d44b300485c34310c8aae76dbea94061f8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5131794_00cc17a1",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001380
+      },
+      "writtenOn": "2021-09-22T06:44:32Z",
+      "side": 1,
+      "message": "Fix was landed on v8 side but hasn\u0027t rolled yet I think. You can just comment this out for now.",
+      "parentUuid": "1eb83e92_60027cdc",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 0
+      },
+      "revId": "08f16d44b300485c34310c8aae76dbea94061f8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
