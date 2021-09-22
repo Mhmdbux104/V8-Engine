@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d29529_3b799795",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-22T19:09:26Z",
+      "side": 1,
+      "message": "I guess you cannot attribute it directly to a perf bug?",
+      "revId": "6897d42749536295981d1eec03d939e200e6b3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495a49b6_222a638d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-22T19:09:26Z",
+      "side": 1,
+      "message": "lgtm to recover a regression. Young generation should then pay for the more expensive barrier as well",
+      "revId": "6897d42749536295981d1eec03d939e200e6b3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
