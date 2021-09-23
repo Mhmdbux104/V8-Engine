@@ -16,6 +16,23 @@
       "message": "Hi Leszek,\n\nabseil is not officially supported on any of IBM platforms (P/Z Linux and AIX),\nI wanted to confirm if this is going to be a permanent dependency of V8 as we need to support this library if that is the case.\n\nI also wanted to ask if it\u0027s possible to add ifdef guards or perhaps have minimal usage until other platforms have added adequate support? We will need to fix a number of test failures as well as compilation/link issues due to unimplemented functions.",
       "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "925ef923_3afe5978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-23T07:45:17Z",
+      "side": 1,
+      "message": "Note this broke gcc debug:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20debug/13542/overview\n\nCan that be fixed or worked around?",
+      "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
