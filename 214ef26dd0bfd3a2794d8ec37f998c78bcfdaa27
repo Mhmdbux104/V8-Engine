@@ -33,6 +33,24 @@
       "message": "Note this broke gcc debug:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20gcc%20-%20debug/13542/overview\n\nCan that be fixed or worked around?",
       "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7421353_75e2f1d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-23T22:57:49Z",
+      "side": 1,
+      "message": "I tried debugging this, but the package manager doesn\u0027t have gcc 7.4.0 which runs on the bots, the oldest one is 8.4.0, and we get different failures with that version. Couldn\u0027t really find open bugs about this too, we might have to patch it locally to disable the test or something.",
+      "parentUuid": "925ef923_3afe5978",
+      "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
