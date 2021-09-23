@@ -209,6 +209,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d23a590_cf5ee6c6",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-23T13:57:21Z",
+      "side": 1,
+      "message": "Well, I think if we want to use this in Chrome the story gets more complicated as I think we need to thread this info through the browser process.\n\nE.g. browser \u003c-mojo-\u003e blink \u003c-API-\u003e V8\n\nYou will likely just get a vector\u003cAddressRange\u003e as a result.\n\nIf Chrome is the major user of this, then I think we should not land this as is but rather start reaching out for proper APIs to browser/security folks.\n\nFor node/d8, we could then implement the same API using the /prof/self/maps file in the default platform.",
+      "parentUuid": "5e474538_ac6c2368",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
