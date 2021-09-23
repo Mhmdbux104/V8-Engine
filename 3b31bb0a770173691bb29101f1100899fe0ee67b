@@ -82,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b69052a_dae8b77e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T08:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c8bf5a_2886416c",
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1817839b_55542ccc",
@@ -99,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8c941c_5f1c108c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T08:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1817839b_55542ccc",
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f26884_014c6a38",
@@ -112,6 +148,30 @@
       "writtenOn": "2021-09-22T18:17:06Z",
       "side": 1,
       "message": "This should also be parameterized by the data, something like:\n  bool mutability \u003d range.get\u003cuint8_t\u003e() \u003c 127;\n  struct_builder.AddField(type, mutability);",
+      "range": {
+        "startLine": 2102,
+        "startChar": 40,
+        "endLine": 2102,
+        "endChar": 44
+      },
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0adabb4_74acd873",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T08:31:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f26884_014c6a38",
       "range": {
         "startLine": 2102,
         "startChar": 40,
