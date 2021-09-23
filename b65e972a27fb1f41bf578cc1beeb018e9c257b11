@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a44315ba_37773e30",
+        "filename": "src/deoptimizer/arm/deoptimizer-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-23T23:39:06Z",
+      "side": 1,
+      "message": "Frank, with jgruber@\u0027s CL landed, the most recent bot failures look like they\u0027re caused by this change increasing the size. I think this should be good to land with this hunk reverted.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 71
+      },
+      "revId": "b65e972a27fb1f41bf578cc1beeb018e9c257b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
