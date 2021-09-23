@@ -215,7 +215,16 @@
   # BUG(v8:12173).
   'compiler/call-with-arraylike-or-spread-7': [PASS, FAIL],
   'ic-migrated-map-add-when-monomorphic': [PASS, FAIL],
-  'es6/map-constructor-entry-side-effect2': [PASS, FAIL]
+  'es6/map-constructor-entry-side-effect2': [PASS, FAIL],
+
+  # Regexp sequence properties support.
+  # crbug.com/v8/11935
+  'harmony/regexp-property-emoji-flag-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-keycap-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-modifier-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-tag-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-zwj-sequence-generated': [FAIL],
+  'harmony/regexp-property-sequence': [FAIL],
 }],  # ALWAYS
 
 ##############################################################################
