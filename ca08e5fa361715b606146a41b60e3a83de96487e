@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd89848b_225c27d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T09:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca74863b_1c5c0532",
+      "range": {
+        "startLine": 7,
+        "startChar": 45,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "ca08e5fa361715b606146a41b60e3a83de96487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1bef870_a490b57e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd36445_8fdba817",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T09:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1bef870_a490b57e",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "ca08e5fa361715b606146a41b60e3a83de96487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb684987_cab81cb7",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-23T09:39:02Z",
       "side": 1,
       "message": "nit: kMaxStructFields",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "ca08e5fa361715b606146a41b60e3a83de96487e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9360f634_788fcd7a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-23T09:53:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb684987_cab81cb7",
       "range": {
         "startLine": 35,
         "startChar": 14,
