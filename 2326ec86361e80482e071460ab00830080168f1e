@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "649b32f1_dd9ffb79",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-23T06:26:13Z",
+      "side": 1,
+      "message": "True, currently the sandbox doesn\u0027t allow opening this file.",
+      "parentUuid": "2b0b0052_f1aa5600",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
