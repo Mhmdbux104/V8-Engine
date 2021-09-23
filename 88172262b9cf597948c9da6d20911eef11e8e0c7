@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "934e5e8c_8fb3b2b0",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T13:50:06Z",
+      "side": 1,
+      "message": "Up to you, but FWIW I’d also be fine with removing these tests. They’re based on outdated Unicode data (Unicode 14 was recently released), and for the new proposal, I will create Test262 tests anyhow.",
+      "revId": "88172262b9cf597948c9da6d20911eef11e8e0c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
