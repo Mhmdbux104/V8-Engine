@@ -4,6 +4,8 @@
 
 #include "src/compiler/linkage.h"
 
+#include <bitset>
+
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/codegen/optimized-compilation-info.h"
@@ -81,6 +83,13 @@ MachineSignature* CallDescriptor::GetMachineSignature(Zone* zone) const {
     types[current++] = GetParameterType(i);
   }
   return zone->New<MachineSignature>(return_count, param_count, types);
+}
+
+size_t CallDescriptor::FPParameterCount() const {
+  if (!encoded_signature_) {
+    encoded_signature_ = EncodedCSignature(this);
+  }
+  return encoded_signature_->FPParameterCount();
 }
 
 int CallDescriptor::GetStackParameterDelta(
@@ -206,6 +215,55 @@ int CallDescriptor::CalculateFixedFrameSize(CodeKind code_kind) const {
 #endif  // V8_ENABLE_WEBASSEMBLY
   }
   UNREACHABLE();
+}
+
+bool EncodedCSignature::IsFloat(int index) const {
+  return (bitfield_ & (static_cast<uint32_t>(1) << index)) != 0;
+}
+
+void EncodedCSignature::SetFloat(int index) {
+  bitfield_ |= (static_cast<uint32_t>(1) << index);
+}
+
+int EncodedCSignature::FPParameterCount() const {
+  CHECK(IsValid());
+  std::bitset<sizeof(bitfield_) * 8> b(bitfield_);
+
+  int fp_returns_count = IsReturnFloat() ? 1 : 0;
+  CHECK_GE(b.count(), fp_returns_count);
+  return static_cast<int>(b.count()) - fp_returns_count;
+}
+
+EncodedCSignature::EncodedCSignature(const compiler::CallDescriptor* desc) {
+  parameter_count_ = static_cast<int>(desc->ParameterCount());
+  CHECK_LT(parameter_count_, kInvalidParamCount);
+
+  for (int i = 0; i < parameter_count_; ++i) {
+    if (IsFloatingPoint(desc->GetParameterType(i).representation())) {
+      SetFloat(i);
+    }
+  }
+  if (desc->ReturnCount() > 0) {
+    DCHECK_EQ(1, desc->ReturnCount());
+    if (IsFloatingPoint(desc->GetReturnType(0).representation())) {
+      SetFloat(EncodedCSignature::kReturnIndex);
+    }
+  }
+}
+
+EncodedCSignature::EncodedCSignature(const CFunctionInfo* signature) {
+  parameter_count_ = static_cast<int>(signature->ArgumentCount());
+  for (int i = 0; i < parameter_count_; ++i) {
+    if (CTypeInfo::IsFloatingPointType(signature->ArgumentInfo(i).GetType())) {
+      SetFloat(i);
+    }
+  }
+  if (signature->HasOptions()) {
+    parameter_count_++;
+  }
+  if (CTypeInfo::IsFloatingPointType(signature->ReturnInfo().GetType())) {
+    SetFloat(EncodedCSignature::kReturnIndex);
+  }
 }
 
 CallDescriptor* Linkage::ComputeIncoming(Zone* zone,
