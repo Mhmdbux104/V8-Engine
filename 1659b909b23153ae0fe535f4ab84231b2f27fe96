@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21291dd2_b47887db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-23T09:00:15Z",
+      "side": 1,
+      "message": "here\u0027s your daily rab / gsab CL, ptal and all that",
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
