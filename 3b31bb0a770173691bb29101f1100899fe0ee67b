@@ -143,6 +143,30 @@
       },
       "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f9b9f9a_f286dda7",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2110,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-23T08:29:25Z",
+      "side": 1,
+      "message": "My bad, arrays can\u0027t be immutable for now so please ignore this comment.",
+      "parentUuid": "3b459bdc_b66589bc",
+      "range": {
+        "startLine": 2110,
+        "startChar": 58,
+        "endLine": 2110,
+        "endChar": 62
+      },
+      "revId": "3b31bb0a770173691bb29101f1100899fe0ee67b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
