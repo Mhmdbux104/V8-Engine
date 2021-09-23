@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce8d4cb_db9b845f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T14:11:26Z",
+      "side": 1,
+      "message": "Excited that this is happening!\n\nLeft some initial comments. PTAL.",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a39f702_07da837f",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T14:11:26Z",
+      "side": 1,
+      "message": "Possible drive-by: this line can now be removed (per resolution of the bug).",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38797523_889a6ee3",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T14:11:26Z",
+      "side": 1,
+      "message": "This is not part of the changes so feel free to ignore, but per spec this applies even without the `u` flag.\n\n    assert(/\\0_/.test(\u0027\\0_\u0027) \u003d\u003d\u003d true);",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d575411_17d61d41",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T14:11:26Z",
+      "side": 1,
+      "message": "\u0027\\\\b\u0027?",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a437e963_8361193b",
+        "filename": "test/mjsunit/regress/regress-v8-10602.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-23T14:11:26Z",
+      "side": 1,
+      "message": "Slightly more readable, perhaps:\n\n    assertThrows(String.raw`/[\\k](?\u003ca\u003e)/.exec()`);",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
