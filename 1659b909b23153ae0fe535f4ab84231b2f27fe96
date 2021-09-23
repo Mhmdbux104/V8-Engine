@@ -16,6 +16,46 @@
       "message": "here\u0027s your daily rab / gsab CL, ptal and all that",
       "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927f18c9_1f07ee0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-23T22:40:48Z",
+      "side": 1,
+      "message": "What\u0027s here lgtm. I think this is just missing a length reload here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-array-gen.cc;l\u003d1325-1326?q\u003dbuiltins-array-gen.cc\u0026ss\u003dchromium",
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3f0b37_2e9d58fe",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-23T22:40:48Z",
+      "side": 1,
+      "message": "Since entries() returns an actual iterator, the TA can resize between each calls to .next(). That case should be tested.",
+      "range": {
+        "startLine": 1621,
+        "startChar": 37,
+        "endLine": 1621,
+        "endChar": 46
+      },
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
