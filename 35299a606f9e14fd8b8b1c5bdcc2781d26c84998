@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2169245b_958289ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-23T08:44:19Z",
+      "side": 1,
+      "message": "LGTM with one last nit, thanks!",
+      "revId": "35299a606f9e14fd8b8b1c5bdcc2781d26c84998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ba3a39_8915ae8b",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2090,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-23T08:44:19Z",
+      "side": 1,
+      "message": "nit: technically this should be \"(kMaxStructs + 1)\" so that the max can actually be reached. Same for arrays and struct fields.",
+      "range": {
+        "startLine": 2090,
+        "startChar": 43,
+        "endLine": 2090,
+        "endChar": 54
+      },
+      "revId": "35299a606f9e14fd8b8b1c5bdcc2781d26c84998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
