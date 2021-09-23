@@ -211,6 +211,15 @@
   'regress/regress-crbug-941743': [PASS, HEAVY],
   'regress/regress-crbug-1191886': [PASS, HEAVY],
   'wasm/externref-globals': [PASS, HEAVY],
+
+  # Regexp sequence properties support.
+  # crbug.com/v8/11935
+  'harmony/regexp-property-emoji-flag-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-keycap-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-modifier-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-tag-sequence-generated': [FAIL],
+  'harmony/regexp-property-emoji-zwj-sequence-generated': [FAIL],
+  'harmony/regexp-property-sequence': [FAIL],
 }],  # ALWAYS
 
 ##############################################################################
