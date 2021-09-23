@@ -56,7 +56,4 @@ extern class Script extends Struct {
 
   // [source_mapping_url]: sourceMappingURL magic comment
   source_mapping_url: Object;
-
-  // [host_defined_options]: Options defined by the embedder.
-  host_defined_options: FixedArray;
 }
