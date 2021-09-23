@@ -18,6 +18,7 @@
 namespace v8 {
 
 class Context;
+class Script;
 
 /**
  * A JavaScript function object (ECMA-262, 15.3).
@@ -87,6 +88,8 @@ class V8_EXPORT Function : public Object {
    * Returns scriptId.
    */
   int ScriptId() const;
+
+  MaybeLocal<Script> GetScript() const;
 
   /**
    * Returns the original function if this function is bound, else returns

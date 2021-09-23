@@ -2098,18 +2098,18 @@ MaybeLocal<Value> Script::Run(Local<Context> context) {
 }
 
 Local<Value> ScriptOrModule::GetResourceName() {
-  i::Handle<i::Script> obj = Utils::OpenHandle(this);
-  i::Isolate* isolate = obj->GetIsolate();
+  i::Handle<i::Tuple2> obj = Utils::OpenHandle(this);
+  i::Isolate* isolate = i::GetIsolateFromWritableObject(*obj);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::Handle<i::Object> val(obj->name(), isolate);
+  i::Handle<i::Object> val(obj->value1(), isolate);
   return ToApiHandle<Value>(val);
 }
 
 Local<PrimitiveArray> ScriptOrModule::GetHostDefinedOptions() {
-  i::Handle<i::Script> obj = Utils::OpenHandle(this);
-  i::Isolate* isolate = obj->GetIsolate();
+  i::Handle<i::Tuple2> obj = Utils::OpenHandle(this);
+  i::Isolate* isolate = i::GetIsolateFromWritableObject(*obj);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::Handle<i::FixedArray> val(obj->host_defined_options(), isolate);
+  i::Handle<i::FixedArray> val(i::FixedArray::cast(obj->value2()), isolate);
   return ToApiHandle<PrimitiveArray>(val);
 }
 
@@ -2557,7 +2557,10 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (!maybe.ToLocal(&unbound)) return MaybeLocal<Module>();
   i::Handle<i::SharedFunctionInfo> shared = Utils::OpenHandle(*unbound);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  return ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(shared));
+  i::Handle<i::FixedArray> host_defined_options =
+      Utils::OpenHandle(*source->host_defined_options);
+  return ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(shared, host_defined_options));
 }
 
 namespace {
@@ -2587,8 +2590,7 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
     Local<Context> v8_context, Source* source, size_t arguments_count,
     Local<String> arguments[], size_t context_extension_count,
     Local<Object> context_extensions[], CompileOptions options,
-    NoCacheReason no_cache_reason,
-    Local<ScriptOrModule>* script_or_module_out) {
+    NoCacheReason no_cache_reason) {
   Local<Function> result;
 
   {
@@ -2650,15 +2652,6 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
     }
     RETURN_ON_FAILED_EXECUTION(Function);
     result = handle_scope.Escape(Utils::CallableToLocal(scoped_result));
-  }
-
-  if (script_or_module_out != nullptr) {
-    i::Handle<i::JSFunction> function =
-        i::Handle<i::JSFunction>::cast(Utils::OpenHandle(*result));
-    i::Isolate* isolate = function->GetIsolate();
-    i::Handle<i::SharedFunctionInfo> shared(function->shared(), isolate);
-    i::Handle<i::Script> script(i::Script::cast(shared->script()), isolate);
-    *script_or_module_out = v8::Utils::ScriptOrModuleToLocal(script);
   }
 
   return result;
@@ -2747,8 +2740,10 @@ MaybeLocal<Module> ScriptCompiler::CompileModule(
   if (has_pending_exception) isolate->ReportPendingMessages();
   RETURN_ON_FAILED_EXECUTION(Module);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  RETURN_ESCAPED(
-      ToApiHandle<Module>(i_isolate->factory()->NewSourceTextModule(sfi)));
+  i::Handle<i::FixedArray> host_defined_options =
+      Utils::OpenHandle(*origin.HostDefinedOptions());
+  RETURN_ESCAPED(ToApiHandle<Module>(
+      i_isolate->factory()->NewSourceTextModule(sfi, host_defined_options)));
 }
 
 uint32_t ScriptCompiler::CachedDataVersionTag() {
@@ -5288,11 +5283,20 @@ int Function::ScriptId() const {
   return i::Script::cast(func.shared().script()).id();
 }
 
+MaybeLocal<Script> Function::GetScript() const {
+  i::Handle<i::JSReceiver> self = Utils::OpenHandle(this);
+  if (self->IsJSFunction()) {
+    auto function = i::Handle<i::JSFunction>::cast(self);
+    return ToApiHandle<Script>(function);
+  }
+  return MaybeLocal<Script>();
+}
+
 Local<v8::Value> Function::GetBoundFunction() const {
   auto self = Utils::OpenHandle(this);
   if (self->IsJSBoundFunction()) {
     auto bound_function = i::Handle<i::JSBoundFunction>::cast(self);
-    auto bound_target_function = i::handle(
+    i::Handle<i::JSReceiver> bound_target_function(
         bound_function->bound_target_function(), bound_function->GetIsolate());
     return Utils::CallableToLocal(bound_target_function);
   }
@@ -8559,12 +8563,6 @@ void Isolate::SetAbortOnUncaughtExceptionCallback(
     AbortOnUncaughtExceptionCallback callback) {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   isolate->SetAbortOnUncaughtExceptionCallback(callback);
-}
-
-void Isolate::SetHostImportModuleDynamicallyCallback(
-    i::Isolate::DeprecatedHostImportModuleDynamicallyCallback callback) {
-  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
-  isolate->SetHostImportModuleDynamicallyCallback(callback);
 }
 
 void Isolate::SetHostImportModuleDynamicallyCallback(
