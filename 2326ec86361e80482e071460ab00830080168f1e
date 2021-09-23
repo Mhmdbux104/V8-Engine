@@ -185,6 +185,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e474538_ac6c2368",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-23T07:53:26Z",
+      "side": 1,
+      "message": "Yes, I tried it with sandbox enable and this file cannot be opened. I think one possible way is to take a snapshot of this file outside of the sandbox or before sandbox is created. Do we need to cover this in this CL or just make it unavailable when sandbox is enabled?",
+      "parentUuid": "649b32f1_dd9ffb79",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
