@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "935aad30_37ca9818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-23T18:39:23Z",
+      "side": 1,
+      "message": "Can you add in the description what changed in this reland v.s. the original patch?",
+      "revId": "3aa41679711605454e0ba721a95eb01df29f0671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
