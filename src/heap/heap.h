@@ -1185,6 +1185,11 @@ class Heap {
   void SetConstructStubInvokeDeoptPCOffset(int pc_offset);
   void SetInterpreterEntryReturnPCOffset(int pc_offset);
 
+  void SetInterpreterEnterAtBytecodeDeoptPCOffset(int pc_offset);
+  void SetBaselineOrInterpreterEnterAtBytecodeDeoptPCOffset(int pc_offset);
+  void SetInterpreterEnterAtNextBytecodeDeoptPCOffset(int pc_offset);
+  void SetBaselineOrInterpreterEnterAtNextBytecodeDeoptPCOffset(int pc_offset);
+
   // Invalidates references in the given {code} object that are referenced
   // transitively from the deoptimization data. Mutates write-protected code.
   void InvalidateCodeDeoptimizationData(Code code);

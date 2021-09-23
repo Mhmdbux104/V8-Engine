@@ -164,6 +164,32 @@ void Heap::SetConstructStubCreateDeoptPCOffset(int pc_offset) {
   set_construct_stub_create_deopt_pc_offset(Smi::FromInt(pc_offset));
 }
 
+void Heap::SetInterpreterEnterAtBytecodeDeoptPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(), interpreter_enter_at_bytecode_deopt_pc_offset());
+  set_interpreter_enter_at_bytecode_deopt_pc_offset(Smi::FromInt(pc_offset));
+}
+
+void Heap::SetBaselineOrInterpreterEnterAtBytecodeDeoptPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(),
+            baseline_or_interpreter_enter_at_bytecode_deopt_pc_offset());
+  set_baseline_or_interpreter_enter_at_bytecode_deopt_pc_offset(
+      Smi::FromInt(pc_offset));
+}
+
+void Heap::SetInterpreterEnterAtNextBytecodeDeoptPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(), interpreter_enter_at_next_bytecode_deopt_pc_offset());
+  set_interpreter_enter_at_next_bytecode_deopt_pc_offset(
+      Smi::FromInt(pc_offset));
+}
+
+void Heap::SetBaselineOrInterpreterEnterAtNextBytecodeDeoptPCOffset(
+    int pc_offset) {
+  DCHECK_EQ(Smi::zero(),
+            baseline_or_interpreter_enter_at_next_bytecode_deopt_pc_offset());
+  set_baseline_or_interpreter_enter_at_next_bytecode_deopt_pc_offset(
+      Smi::FromInt(pc_offset));
+}
+
 void Heap::SetConstructStubInvokeDeoptPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::zero(), construct_stub_invoke_deopt_pc_offset());
   set_construct_stub_invoke_deopt_pc_offset(Smi::FromInt(pc_offset));

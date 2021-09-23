@@ -320,6 +320,14 @@ class Symbol;
     ConstructStubCreateDeoptPCOffset)                                          \
   V(Smi, construct_stub_invoke_deopt_pc_offset,                                \
     ConstructStubInvokeDeoptPCOffset)                                          \
+  V(Smi, interpreter_enter_at_bytecode_deopt_pc_offset,                        \
+    InterpreterEnterAtBytecodeDeoptPCOffset)                                   \
+  V(Smi, baseline_or_interpreter_enter_at_bytecode_deopt_pc_offset,            \
+    BaselineOrInterpreterEnterAtBytecodeDeoptPCOffset)                         \
+  V(Smi, interpreter_enter_at_next_bytecode_deopt_pc_offset,                   \
+    InterpreterEnterAtNextBytecodeDeoptPCOffset)                               \
+  V(Smi, baseline_or_interpreter_enter_at_next_bytecode_deopt_pc_offset,       \
+    BaselineOrInterpreterEnterAtNextBytecodeDeoptPCOffset)                     \
   V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)
 
 // Adapts one INTERNALIZED_STRING_LIST_GENERATOR entry to

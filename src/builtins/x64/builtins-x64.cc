@@ -1651,6 +1651,9 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
+  Label start;
+  __ bind(&start);
+
   // Get bytecode array and bytecode offset from the stack frame.
   __ movq(kInterpreterBytecodeArrayRegister,
           Operand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
@@ -1693,10 +1696,24 @@ void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
   // We should never take the if_return path.
   __ bind(&if_return);
   __ Abort(AbortReason::kInvalidBytecodeAdvance);
+
+  masm->isolate()->heap()->SetInterpreterEnterAtNextBytecodeDeoptPCOffset(
+      masm->pc_offset());
+  __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&start);
 }
 
 void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
+  Label start;
+  __ bind(&start);
   Generate_InterpreterEnterBytecode(masm);
+
+  masm->isolate()->heap()->SetInterpreterEnterAtBytecodeDeoptPCOffset(
+      masm->pc_offset());
+  __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&start);
 }
 
 // static
@@ -2795,6 +2812,30 @@ void Builtins::Generate_BaselineOnStackReplacement(MacroAssembler* masm) {
   __ movq(kContextRegister,
           MemOperand(rbp, BaselineFrameConstants::kContextOffset));
   return OnStackReplacement(masm, false);
+}
+
+void Builtins::Generate_AdaptShadowStack(MacroAssembler* masm) {
+  // for now, just return until the code below is done.
+  __ ret(0);
+
+  Register count_reg = kAdaptShadowStackCountRegister;
+  Label keep_going;
+  __ popq(kScratchRegister);
+  __ decl(count_reg);
+  __ cmpl(count_reg, Immediate(0));
+  __ j(not_equal, &keep_going);
+  __ Jump(BUILTIN_CODE(masm->isolate(), NotifyDeoptimized),
+          RelocInfo::CODE_TARGET);
+
+  __ bind(&keep_going);
+  Register id = kScratchRegister;
+  __ popq(id);
+  // we jump to different builtins based on the id we discovered.
+  __ cmpl(id, Immediate(1));
+  // How do code this in the best way?
+  // __ Jump(BUILTIN_CODE, ...)
+
+  __ int3();  // Should not return.
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -4609,12 +4650,31 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtBytecode(
     MacroAssembler* masm) {
+  Label start;
+  __ bind(&start);
+
   Generate_BaselineOrInterpreterEntry(masm, false);
+
+  masm->isolate()->heap()->SetBaselineOrInterpreterEnterAtBytecodeDeoptPCOffset(
+      masm->pc_offset());
+  __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&start);
 }
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtNextBytecode(
     MacroAssembler* masm) {
+  Label start;
+  __ bind(&start);
   Generate_BaselineOrInterpreterEntry(masm, true);
+
+  masm->isolate()
+      ->heap()
+      ->SetBaselineOrInterpreterEnterAtNextBytecodeDeoptPCOffset(
+          masm->pc_offset());
+  __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+          RelocInfo::CODE_TARGET);
+  __ jmp(&start);
 }
 
 void Builtins::Generate_InterpreterOnStackReplacement_ToBaseline(

@@ -994,13 +994,27 @@ void Deoptimizer::DoComputeOutputFrames() {
 namespace {
 
 // Get the dispatch builtin for unoptimized frames.
-Builtin DispatchBuiltinFor(bool is_baseline, bool advance_bc) {
+Builtin DispatchBuiltinFor(Heap* heap, bool is_baseline, bool advance_bc,
+                           int* pc_offset) {
   if (is_baseline) {
-    return advance_bc ? Builtin::kBaselineOrInterpreterEnterAtNextBytecode
-                      : Builtin::kBaselineOrInterpreterEnterAtBytecode;
+    if (advance_bc) {
+      *pc_offset =
+          heap->baseline_or_interpreter_enter_at_next_bytecode_deopt_pc_offset()
+              .value();
+      return Builtin::kBaselineOrInterpreterEnterAtNextBytecode;
+    }
+    *pc_offset =
+        heap->baseline_or_interpreter_enter_at_bytecode_deopt_pc_offset()
+            .value();
+    return Builtin::kBaselineOrInterpreterEnterAtBytecode;
   } else {
-    return advance_bc ? Builtin::kInterpreterEnterAtNextBytecode
-                      : Builtin::kInterpreterEnterAtBytecode;
+    if (advance_bc) {
+      *pc_offset =
+          heap->interpreter_enter_at_next_bytecode_deopt_pc_offset().value();
+      return Builtin::kInterpreterEnterAtNextBytecode;
+    }
+    *pc_offset = heap->interpreter_enter_at_bytecode_deopt_pc_offset().value();
+    return Builtin::kInterpreterEnterAtBytecode;
   }
 }
 
@@ -1062,9 +1076,10 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
       (!is_topmost || (deopt_kind_ == DeoptimizeKind::kLazy)) &&
       !goto_catch_handler;
   const bool is_baseline = shared.HasBaselineCode();
-  Code dispatch_builtin =
-      builtins->code(DispatchBuiltinFor(is_baseline, advance_bc));
-
+  int pc_offset;
+  Code dispatch_builtin = builtins->code(DispatchBuiltinFor(
+      isolate_->heap(), is_baseline, advance_bc, &pc_offset));
+  CHECK_GT(pc_offset, 0);
   if (verbose_tracing_enabled()) {
     PrintF(trace_scope()->file(), "  translating %s frame ",
            is_baseline ? "baseline" : "interpreted");
@@ -1275,7 +1290,7 @@ void Deoptimizer::DoComputeUnoptimizedFrame(TranslatedFrame* translated_frame,
   CHECK_EQ(0u, frame_writer.top_offset());
 
   const intptr_t pc =
-      static_cast<intptr_t>(dispatch_builtin.InstructionStart());
+      static_cast<intptr_t>(dispatch_builtin.InstructionStart() + pc_offset);
   if (is_topmost) {
     // Only the pc of the topmost frame needs to be signed since it is
     // authenticated at the end of the DeoptimizationEntry builtin.
