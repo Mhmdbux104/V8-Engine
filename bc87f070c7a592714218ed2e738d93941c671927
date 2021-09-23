@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3408400a_98c12c6c",
+        "filename": "include/v8-fast-api-calls.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "Added a comment explaining its purpose, PTAL again.",
+      "parentUuid": "1da05f8c_e38c5069",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e000069_d3f564e7",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 31
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-20T15:56:35Z",
       "side": 1,
       "message": "Does this actually make a difference?",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbedf840_7732c99e",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "I took it from the previous CL. I remember there was some test failing back then, but I double checked now and all seems fine. So I\u0027ll remove it.",
+      "parentUuid": "4e000069_d3f564e7",
       "revId": "bc87f070c7a592714218ed2e738d93941c671927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2021-09-20T15:56:35Z",
       "side": 1,
       "message": "Please add a comment along the lines of the others here.",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260fcf2f_005473a9",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4e5cef_7ce47e26",
       "revId": "bc87f070c7a592714218ed2e738d93941c671927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44e0e188_8f06a19f",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "I see what you mean and how the Redirect is encapsulated. It seems nice indeed, but passing c_functions and c_signatures to the ExternalReference seems a little bit cumbersome to me. I\u0027ll think if it can be done in a good way and let\u0027s discuss it later.",
+      "parentUuid": "d4bbe6d2_350672b5",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4a42de3_cb5bc730",
         "filename": "src/execution/arm/simulator-arm.cc",
         "patchSetId": 31
@@ -99,6 +171,24 @@
       "writtenOn": "2021-09-20T15:56:35Z",
       "side": 1,
       "message": "So what about the remaining 10 parameters?",
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9374b1_1c698ec4",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 1671,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "There are currently no test on 32-bit arm that use them, but you\u0027re right they should be supported, too. I\u0027ll add them, thanks!",
+      "parentUuid": "d4a42de3_cb5bc730",
       "revId": "bc87f070c7a592714218ed2e738d93941c671927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +206,30 @@
       "writtenOn": "2021-09-20T15:56:35Z",
       "side": 1,
       "message": "I don\u0027t understand this comment.",
+      "range": {
+        "startLine": 1443,
+        "startChar": 64,
+        "endLine": 1444,
+        "endChar": 22
+      },
+      "revId": "bc87f070c7a592714218ed2e738d93941c671927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84e5165_0feab374",
+        "filename": "src/execution/arm64/simulator-arm64.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 1444,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-23T08:41:29Z",
+      "side": 1,
+      "message": "Not sure why \"builtin\" is there, my mistake. Moreover, the last sentence is not true anymore with the generic calling mechanism. Rewording the comment, PTAL again.",
+      "parentUuid": "987be41e_868ca1dd",
       "range": {
         "startLine": 1443,
         "startChar": 64,
