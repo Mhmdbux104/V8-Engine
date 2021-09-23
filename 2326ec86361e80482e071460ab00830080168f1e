@@ -233,6 +233,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a0f58d5_31d90100",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-23T14:18:33Z",
+      "side": 1,
+      "message": "At least this patch helps Node.js/d8. And there\u0027s still a chance that the sandbox on Windows allows VirtualQueryEx from the renderer process (we need to check that).\nI\u0027ll try to reach browser/security folks about the options.",
+      "parentUuid": "0d23a590_cf5ee6c6",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
