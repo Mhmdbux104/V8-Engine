@@ -16,6 +16,24 @@
       "message": "Can you add in the description what changed in this reland v.s. the original patch?",
       "revId": "3aa41679711605454e0ba721a95eb01df29f0671",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4670cc_d9fd18b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-23T18:41:01Z",
+      "side": 1,
+      "message": "Oh, the revert was because of a bug in x64 codegen, and this patch adds some tests that revealed that bug, maybe add a note saying that this reland contains no changes, but another bug was fixed, so this can be relanded now.",
+      "parentUuid": "935aad30_37ca9818",
+      "revId": "3aa41679711605454e0ba721a95eb01df29f0671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
