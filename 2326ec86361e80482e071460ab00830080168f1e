@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "637bedf0_0925af4c",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-23T16:37:14Z",
+      "side": 1,
+      "message": "I think even if we do it for V8/d8 only, we should probably consider an API-based approach. Otherwise, we end up with two worlds that are somewhat similar but not the same.\n\nThoughts?",
+      "parentUuid": "5a0f58d5_31d90100",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
