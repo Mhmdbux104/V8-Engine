@@ -281,6 +281,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b526c34a_639c4b08",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-23T17:15:49Z",
+      "side": 1,
+      "message": "Ok. Let me start with figuring out the reasoning behind limitation of access to /proc/self/maps from sandboxed processes on linux.\n\nI\u0027m removing my +1 for now.",
+      "parentUuid": "637bedf0_0925af4c",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
