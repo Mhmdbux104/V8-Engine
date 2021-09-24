@@ -33,6 +33,24 @@
       "message": "is this correct? *cache_scope is a parameter of the function and you are changing it here, turning cache_scope into a modified out variable.",
       "revId": "fef31fb578ce071911a7c23559965463b4009493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01bb96e_40b5c64b",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-09-24T09:52:48Z",
+      "side": 1,
+      "message": "Note I\u0027m not writing *cache_scope \u003d :)",
+      "parentUuid": "415cc623_7528b0cb",
+      "revId": "fef31fb578ce071911a7c23559965463b4009493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
