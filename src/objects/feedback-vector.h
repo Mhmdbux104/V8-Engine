@@ -204,7 +204,7 @@ class FeedbackVector
   DECL_RELEASE_ACQUIRE_WEAK_ACCESSORS(maybe_optimized_code)
 
   static constexpr uint32_t kHasCompileOptimizedOrLogFirstExecutionMarker =
-      kNoneOrInOptimizationQueueMask << OptimizationMarkerBits::kShift;
+      kNoMarkerOrInOptimizationQueueMask << OptimizationMarkerBits::kShift;
   static constexpr uint32_t kHasNoTopTierCodeOrCompileOptimizedMarkerMask =
       kNoneOrMidTierMask << OptimizationTierBits::kShift |
       kHasCompileOptimizedOrLogFirstExecutionMarker;
