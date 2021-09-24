@@ -252,6 +252,24 @@
       "parentUuid": "7ccdbb48_9f383dcf",
       "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1626df5d_b95229e3",
+        "filename": "include/v8-flags.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-24T12:38:20Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t work on V8, but I think it would be reasonable to disable the setting of flags from V8 initialization onwards.\n\u003e \n\u003e I can also make the change as a lead-up instead of a follow-up. I actually have a WIP CL here: crrev.com/c/3163282\n\u003e \n\u003e I think it would be more responsible to land that first, so I\u0027ll try to work through that in the meantime.\n\u003e\n\n\nThanks a lot!\n \n\u003e \u003e the whole flag can in principle be tracked by the embedder anyways\n\u003e \n\u003e Yeah, I originally considered that, but the embedder directly sets the flags through V8; I felt that it would be tedious for the embedder to wrap SetFlagsFromString() just to listen for certain flags.\n\u003e \n\u003e Also, certain flags have implications that are internal to V8 and it would be best for V8 to expose those implications. For example, the fact that jitless implies the disabling of WASM isn\u0027t well documented.",
+      "parentUuid": "d7a351a9_fbbe5782",
+      "revId": "c43fa42f4b06b3ecd8404c76ef43ca8f45a4a19d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
