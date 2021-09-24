@@ -98,6 +98,30 @@
       },
       "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83fd3cf4_862e8435",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T12:22:55Z",
+      "side": 1,
+      "message": "Added some more iteration tests using the iteration testing machinery I already had.",
+      "parentUuid": "27b7d4ca_94742bae",
+      "range": {
+        "startLine": 1621,
+        "startChar": 37,
+        "endLine": 1621,
+        "endChar": 46
+      },
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
