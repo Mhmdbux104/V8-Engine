@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3bb498_93412037",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-24T15:21:08Z",
+      "side": 1,
+      "message": "Ah quite right, I was the one who was confused, I thought that CSA method just loaded the field.",
+      "parentUuid": "41285257_6fad3897",
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f3f0b37_2e9d58fe",
