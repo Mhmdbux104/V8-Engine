@@ -261,7 +261,7 @@ Handle<FeedbackVector> FeedbackVector::New(
   DCHECK_EQ(vector->shared_function_info(), *shared);
   DCHECK_EQ(vector->optimization_marker(),
             FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
-                                     : OptimizationMarker::kNone);
+                                     : OptimizationMarker::kNoMarker);
   DCHECK_EQ(vector->optimization_tier(), OptimizationTier::kNone);
   DCHECK_EQ(vector->invocation_count(), 0);
   DCHECK_EQ(vector->profiler_ticks(), 0);
@@ -406,7 +406,7 @@ void FeedbackVector::SetOptimizedCode(Handle<FeedbackVector> vector,
                                    kReleaseStore);
   int32_t state = vector->flags();
   state = OptimizationTierBits::update(state, GetTierForCodeKind(code->kind()));
-  state = OptimizationMarkerBits::update(state, OptimizationMarker::kNone);
+  state = OptimizationMarkerBits::update(state, OptimizationMarker::kNoMarker);
   vector->set_flags(state);
   // With FLAG_turboprop, we would have an interrupt budget necessary for
   // tiering up to Turboprop code. Once we install turboprop code, set it to a
@@ -445,7 +445,7 @@ void FeedbackVector::ClearOptimizedCode(FeedbackCell feedback_cell) {
 }
 
 void FeedbackVector::ClearOptimizationMarker() {
-  SetOptimizationMarker(OptimizationMarker::kNone);
+  SetOptimizationMarker(OptimizationMarker::kNoMarker);
 }
 
 void FeedbackVector::SetOptimizationMarker(OptimizationMarker marker) {
@@ -469,7 +469,7 @@ void FeedbackVector::InitializeOptimizationState() {
   int32_t state = 0;
   state = OptimizationMarkerBits::update(
       state, FLAG_log_function_events ? OptimizationMarker::kLogFirstExecution
-                                      : OptimizationMarker::kNone);
+                                      : OptimizationMarker::kNoMarker);
   state = OptimizationTierBits::update(state, OptimizationTier::kNone);
   set_flags(state);
 }

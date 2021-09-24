@@ -1609,19 +1609,19 @@ using FileAndLine = std::pair<const char*, int>;
 enum OptimizationMarker : int32_t {
   // These values are set so that it is easy to check if there is a marker where
   // some processing needs to be done.
-  kNone = 0b000,
+  kNoMarker = 0b000,
   kInOptimizationQueue = 0b001,
   kCompileOptimized = 0b010,
   kCompileOptimizedConcurrent = 0b011,
   kLogFirstExecution = 0b100,
   kLastOptimizationMarker = kLogFirstExecution
 };
-// For kNone or kInOptimizationQueue we don't need any special processing.
-// To check both cases using a single mask, we expect the kNone to be 0 and
+// For kNoMarker or kInOptimizationQueue we don't need any special processing.
+// To check both cases using a single mask, we expect the kNoMarker to be 0 and
 // kInOptimizationQueue to be 1 so that we can mask off the lsb for checking.
-STATIC_ASSERT(kNone == 0b000 && kInOptimizationQueue == 0b001);
+STATIC_ASSERT(kNoMarker == 0b000 && kInOptimizationQueue == 0b001);
 STATIC_ASSERT(kLastOptimizationMarker <= 0b111);
-static constexpr uint32_t kNoneOrInOptimizationQueueMask = 0b110;
+static constexpr uint32_t kNoMarkerOrInOptimizationQueueMask = 0b110;
 
 inline bool IsInOptimizationQueueMarker(OptimizationMarker marker) {
   return marker == OptimizationMarker::kInOptimizationQueue;
@@ -1637,7 +1637,7 @@ inline std::ostream& operator<<(std::ostream& os,
   switch (marker) {
     case OptimizationMarker::kLogFirstExecution:
       return os << "OptimizationMarker::kLogFirstExecution";
-    case OptimizationMarker::kNone:
+    case OptimizationMarker::kNoMarker:
       return os << "OptimizationMarker::kNone";
     case OptimizationMarker::kCompileOptimized:
       return os << "OptimizationMarker::kCompileOptimized";
