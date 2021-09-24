@@ -50,6 +50,24 @@
       "message": "LGTM. (I guess we could also have made `Kind` an `enum class`, but it\u0027s fine as is, and I don\u0027t want you to have to touch it all again.)",
       "revId": "d61f4594faafac32020584a62c2af3000887a4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711a62a8_f3d8d78d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-09-24T15:01:45Z",
+      "side": 1,
+      "message": "True. I thought about it for another enum, but there it was not a good idea. After that I did not think about it anymore for this enum. I think kWasmFunction is an appropriate name here.",
+      "parentUuid": "8e578983_1f978595",
+      "revId": "d61f4594faafac32020584a62c2af3000887a4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
