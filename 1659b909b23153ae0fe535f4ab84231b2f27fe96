@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41285257_6fad3897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T07:21:05Z",
+      "side": 1,
+      "message": "I\u0027m confused... \n\n    TNode\u003cUintPtrT\u003e length \u003d\n        LoadJSTypedArrayLengthAndCheckDetached(CAST(array), \u0026detached);\n\n*is* reloading the length.",
+      "parentUuid": "927f18c9_1f07ee0d",
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f3f0b37_2e9d58fe",
         "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-23T22:40:48Z",
       "side": 1,
       "message": "Since entries() returns an actual iterator, the TA can resize between each calls to .next(). That case should be tested.",
+      "range": {
+        "startLine": 1621,
+        "startChar": 37,
+        "endLine": 1621,
+        "endChar": 46
+      },
+      "revId": "1659b909b23153ae0fe535f4ab84231b2f27fe96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27b7d4ca_94742bae",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1621,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T07:21:05Z",
+      "side": 1,
+      "message": "There are iterator tests for these cases here:\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/typedarray-resizablearraybuffer.js;l\u003d742?q\u003dtypedarray-resiza\u0026ss\u003dchromium\n\n-\u003e I\u0027ll add some cases explicitly, though, since I\u0027m anyway adding explicit tests for entries(), keys() \u0026 values().",
+      "parentUuid": "4f3f0b37_2e9d58fe",
       "range": {
         "startLine": 1621,
         "startChar": 37,
