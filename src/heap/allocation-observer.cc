@@ -4,6 +4,9 @@
 
 #include "src/heap/allocation-observer.h"
 
+#include <cstdint>
+#include <numeric>
+
 #include "src/heap/heap.h"
 #include "src/heap/spaces.h"
 
@@ -58,14 +61,17 @@ void AllocationCounter::RemoveAllocationObserver(AllocationObserver* observer) {
   if (observers_.size() == 0) {
     current_counter_ = next_counter_ = 0;
   } else {
-    size_t step_size = 0;
-
-    for (AllocationObserverCounter& observer : observers_) {
-      size_t left_in_step = observer.next_counter_ - current_counter_;
-      DCHECK_GT(left_in_step, 0);
-      step_size = step_size ? std::min(step_size, left_in_step) : left_in_step;
-    }
-
+    // There's at least one observer.
+    const size_t step_size = std::accumulate(
+        observers_.begin(), observers_.end(), SIZE_MAX,
+        [this](size_t step_size,
+               const AllocationObserverCounter& current_observer) {
+          const size_t left_in_step =
+              current_observer.next_counter_ - current_counter_;
+          DCHECK_GT(left_in_step, 0);
+          return std::min(left_in_step, step_size);
+        });
+    DCHECK_NE(step_size, SIZE_MAX);
     next_counter_ = current_counter_ + step_size;
   }
 }
