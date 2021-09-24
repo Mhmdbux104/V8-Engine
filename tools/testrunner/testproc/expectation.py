@@ -9,14 +9,15 @@ from testrunner.outproc import base as outproc
 
 class ExpectationProc(base.TestProcProducer):
   """Test processor passing tests and results through and forgiving timeouts."""
-  def __init__(self, infra_staging):
+  def __init__(self, infra_staging, no_fail):
     super(ExpectationProc, self).__init__('no-timeout')
     self.infra_staging = infra_staging
+    self.no_fail = no_fail
 
   def _next_test(self, test):
     subtest = self._create_subtest(test, 'no_timeout')
     subtest.allow_timeouts()
-    if self.infra_staging:
+    if self.no_fail:
       subtest.allow_pass()
     return self._send_test(subtest)
 
