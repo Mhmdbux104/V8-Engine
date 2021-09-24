@@ -16,6 +16,24 @@
       "message": "srinivassista@, is it ok to submit this backmerge with \"No-Try: true\"?\nThe V8 bots seems to be out of sync with Chromium\u0027s stable branch (checking out the current stable chromium version locally shows that it differs from the version the bots are using), which is causing these build failures. Previous CLs on the branch skipped the CQ as well.\n",
       "revId": "8c246560ab785714133304ca2c9254b408bc01d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eefa925_df28d91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-24T15:36:47Z",
+      "side": 1,
+      "message": "(Asking you in your capacity as a Chrome release manager)",
+      "parentUuid": "01cecb2b_f19810b0",
+      "revId": "8c246560ab785714133304ca2c9254b408bc01d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
