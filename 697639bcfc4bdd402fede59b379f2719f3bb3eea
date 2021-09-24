@@ -16,6 +16,23 @@
       "message": "Hi Nico, would you please take a look when you have a chance? Thanks!",
       "revId": "697639bcfc4bdd402fede59b379f2719f3bb3eea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97643827_a5343806",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-09-24T10:22:09Z",
+      "side": 1,
+      "message": "I like the idea of this change, but there is one thing that still bothers me: When adding a field to a object definition in torque, I might not be aware that this is not verified now as the C++ side doesn\u0027t call into the Torque-generated verifier, so the new field is missed silently. Can we come up with a strategy to fail in this case? E.g. check for the object size or number of fields in the custom verifier (statically)?",
+      "revId": "697639bcfc4bdd402fede59b379f2719f3bb3eea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

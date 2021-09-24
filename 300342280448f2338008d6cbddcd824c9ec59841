@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e86ab2_92b1c3f4",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5184,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-09-24T10:22:09Z",
+      "side": 0,
+      "message": "Why did this case go away?",
+      "range": {
+        "startLine": 5177,
+        "startChar": 5,
+        "endLine": 5184,
+        "endChar": 16
+      },
+      "revId": "300342280448f2338008d6cbddcd824c9ec59841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
