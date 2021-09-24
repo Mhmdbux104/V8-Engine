@@ -353,6 +353,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "09e108f0_059e148c",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-24T09:02:25Z",
+      "side": 1,
+      "message": "Does this means that we don\u0027t need to actually implement OS::GetFreeMemoryRangesWithin() for linux in this CL, but just keep its framework and wait for future calls to some Chrome\u0027s API?",
+      "parentUuid": "eea99eac_337bf5f4",
+      "range": {
+        "startLine": 158,
+        "startChar": 33,
+        "endLine": 158,
+        "endChar": 58
+      },
+      "revId": "2326ec86361e80482e071460ab00830080168f1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac93dcf4_c76821ed",
         "filename": "src/base/platform/platform-linux.cc",
         "patchSetId": 12
