@@ -16,6 +16,23 @@
       "message": "Hi Nico and Toon,\n\nI\u0027d appreciate your feedback on this change. As written in the CL description, I think that this is one of two ways to make printer generation consistent; the other way is to not generate printers. Please let me know which you prefer. Thanks!",
       "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7197499_53d2e0f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-09-24T10:36:15Z",
+      "side": 1,
+      "message": "I agree that we should go for that option, however, I\u0027d prefer to have a way to detect and fail (ideally statically) when we miss adding a new field to the custom printer (same issue as with your other CL removing @noVerifier).",
+      "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
