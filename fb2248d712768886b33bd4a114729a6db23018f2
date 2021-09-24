@@ -16,6 +16,23 @@
       "message": "Thanks Marja, for your review and our offline discussion.",
       "revId": "fb2248d712768886b33bd4a114729a6db23018f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326c0ded_b70635ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-24T12:10:59Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "fb2248d712768886b33bd4a114729a6db23018f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
