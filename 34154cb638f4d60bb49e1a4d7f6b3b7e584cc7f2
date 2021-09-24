@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44297ce_548d6210",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-24T16:41:27Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing this correctness bug.",
+      "revId": "34154cb638f4d60bb49e1a4d7f6b3b7e584cc7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54082dbc_a509b9b9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-24T16:41:27Z",
+      "side": 1,
+      "message": "Could you add a TODO(v8:9888) to use new Define instead of Set ICs for the clone object spread case? It\u0027s too bad we don\u0027t have ICs for the define case case yet, the CL [1] is almost there but got stalled.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/2795831",
+      "range": {
+        "startLine": 3011,
+        "startChar": 6,
+        "endLine": 3011,
+        "endChar": 26
+      },
+      "revId": "34154cb638f4d60bb49e1a4d7f6b3b7e584cc7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
