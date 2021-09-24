@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a13b29330e590826776a395582ea325c357ebdd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f3ece8_c1bc0f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T10:36:56Z",
+      "side": 1,
+      "message": "delegating to ishell since he expressed opinions about this :) ",
+      "revId": "a13b29330e590826776a395582ea325c357ebdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f1dbdd_3f7ff74f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T10:36:56Z",
+      "side": 1,
+      "message": "This DCHECK sounds like it needs updating, since clone_object_spread is never true here. Maybe some more Unreachable()s? Can the property be CONSTANT now?",
+      "range": {
+        "startLine": 3027,
+        "startChar": 17,
+        "endLine": 3027,
+        "endChar": 36
+      },
+      "revId": "a13b29330e590826776a395582ea325c357ebdd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
