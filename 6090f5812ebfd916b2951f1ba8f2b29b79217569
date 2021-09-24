@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b347985_8bb7e4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-24T12:10:39Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "6090f5812ebfd916b2951f1ba8f2b29b79217569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db14e5f5_1b66715f",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-24T12:10:39Z",
+      "side": 1,
+      "message": "Ideally those would be size_t but I guess we can just work around this for now.\n\nThe CHECK/ASSERT macros tell us when the signs are off.",
+      "range": {
+        "startLine": 49,
+        "startChar": 17,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "6090f5812ebfd916b2951f1ba8f2b29b79217569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
