@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af0f97e_90c23148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-24T23:18:55Z",
+      "side": 1,
+      "message": "This is a non-functional change to make PropertyLocation an enum class. It touches a lot of files.",
+      "revId": "dc995a98464268805bfcc72875a039c051d465a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
