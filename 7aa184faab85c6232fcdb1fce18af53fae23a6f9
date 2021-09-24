@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58705ac5_20341b8a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3011,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-24T07:46:47Z",
+      "side": 1,
+      "message": "The diff is not formatted very nicely unfortunately.\nThis if, the comment above and the check in line 3013/3018 are the only things that changed.\nEverything else is just whitespace (dunno why gerrit is not able to show this nicer in this case)",
+      "revId": "7aa184faab85c6232fcdb1fce18af53fae23a6f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
