@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9d6cc8_954cbf5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T09:59:06Z",
+      "side": 1,
+      "message": "counter-ninja review",
+      "revId": "fef31fb578ce071911a7c23559965463b4009493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "415cc623_7528b0cb",
@@ -84,6 +101,24 @@
       "side": 1,
       "message": "stupid me...",
       "parentUuid": "c01bb96e_40b5c64b",
+      "revId": "fef31fb578ce071911a7c23559965463b4009493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdf44e4_d6380f50",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T09:59:06Z",
+      "side": 1,
+      "message": "It\u0027s correct. It\u0027s ok to change the value of a parameter (even if it\u0027s a pointer) and it won\u0027t be visible outside the func. It would only be visible if we did *cache_scope \u003d something.",
+      "parentUuid": "415cc623_7528b0cb",
       "revId": "fef31fb578ce071911a7c23559965463b4009493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
