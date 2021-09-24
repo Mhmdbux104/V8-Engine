@@ -121,6 +121,24 @@
       "parentUuid": "415cc623_7528b0cb",
       "revId": "fef31fb578ce071911a7c23559965463b4009493",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd162af_4ab5b16f",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2065,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-24T09:59:34Z",
+      "side": 1,
+      "message": "Oops, mid-air collision :)",
+      "parentUuid": "8fdf44e4_d6380f50",
+      "revId": "fef31fb578ce071911a7c23559965463b4009493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
