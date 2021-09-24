@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "716a0a3e_77219e94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-24T11:55:51Z",
+      "side": 1,
+      "message": "fyi: I found already plenty of usages of __COUNTER__ in Chromium\u0027s codebase, so I am assuming this is fine (even though non-standard)",
+      "revId": "391db1640a7c2ff410cb8fc90a7eccf40c412ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
