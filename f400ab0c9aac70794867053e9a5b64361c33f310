@@ -16,6 +16,24 @@
       "message": "Hi Hannes\nI have been added into RISCV_OWNER.But i don\u0027t trigger code-review + 1.\nCan you help me to address it ?",
       "revId": "f400ab0c9aac70794867053e9a5b64361c33f310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c328f533_4ec207e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-26T10:20:29Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "fea8d900_5c753412",
+      "revId": "f400ab0c9aac70794867053e9a5b64361c33f310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
