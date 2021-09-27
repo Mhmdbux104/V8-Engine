@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c410c7e5_9788d6f9",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-27T06:54:06Z",
+      "side": 0,
+      "message": "Why just delete? Shouldn\u0027t it become the default now?",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "1e6a8ae0ae68baaf74094892e94e3de9cade0531",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
