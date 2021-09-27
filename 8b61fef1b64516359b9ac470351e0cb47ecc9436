@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d766db3_345e3b2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-27T11:46:37Z",
+      "side": 1,
+      "message": "Thanks, I think the struct.set fix looks good and we should land it, however the rest of the CL is not related and also requires some significant changes (see comment). Could you please split it in 2 CLs so we can land them separately?",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ffe45d_2c544751",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-27T11:46:37Z",
+      "side": 1,
+      "message": "The style guide recommends against this kind of abbreviation, unless it\u0027s a very common one (https://google.github.io/styleguide/cppguide.html#General_Naming_Rules). Please spell out the full word \"index\".",
+      "range": {
+        "startLine": 1040,
+        "startChar": 10,
+        "endLine": 1040,
+        "endChar": 13
+      },
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e4d4d8_c13033cb",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-27T11:46:37Z",
+      "side": 1,
+      "message": "There can be fewer function signatures than there are functions, because multiple functions can share the same signature. FYI they are coalesced here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-module-builder.cc;drc\u003d8ee692da8748f3f39594b339daf6d7570295f275;l\u003d295\nWe don\u0027t know how many function signatures there are until we have generated them.\nSo you will need to move the GenerateSig loop l.2123 here, and check how many types have been generated after the loop. The number of types can be found as \"types_.size()\" in the WasmModuleBuilder object.",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
