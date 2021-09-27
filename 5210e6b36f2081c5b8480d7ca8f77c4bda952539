@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1c5d8d_c2a50685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-27T18:49:17Z",
+      "side": 1,
+      "message": "PTAL. Mostly mechanical changes, happily ended up being line count negative :-)\n\nDropping the \"For historical reasons, ...\"-comments would require manually updating hundreds of lines of .golden files (i.e. without help from `generate-bytecode-expectations`), which I don\u0027t think is worth the effort/churn.",
+      "revId": "5210e6b36f2081c5b8480d7ca8f77c4bda952539",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
