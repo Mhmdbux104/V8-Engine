@@ -33,6 +33,24 @@
       "message": "We can (and imo should) use std::make_unique here (and for all other archs) now.\n\nGeneral Question: Why do we heap alloc MacroAssembler for all architectures but x64?",
       "revId": "c97a08acbf503c05fa0cb09c02b377aac0d0b6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "424858dd_5724e303",
+        "filename": "src/regexp/arm/regexp-macro-assembler-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-27T08:34:40Z",
+      "side": 1,
+      "message": "Done.\n\nI assume at some point we realized the heap allocation was unnecessary but only applied the change on x64. Could be a nice change to make after this lands.",
+      "parentUuid": "8cae9b7d_2b30ca15",
+      "revId": "c97a08acbf503c05fa0cb09c02b377aac0d0b6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
