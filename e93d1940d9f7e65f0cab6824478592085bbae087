@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6fd293c_e3c1ea65",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1752,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-27T18:27:40Z",
+      "side": 1,
+      "message": "I think we should finish before ProcessEphemerons, as otherwise, there\u0027s a chance that the concurrent marker picks up all objects and processes them which makes more_work below return false and bail out (?)",
+      "range": {
+        "startLine": 1752,
+        "startChar": 6,
+        "endLine": 1752,
+        "endChar": 29
+      },
+      "revId": "e93d1940d9f7e65f0cab6824478592085bbae087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
