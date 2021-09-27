@@ -664,7 +664,7 @@ TEST(CompileFunctionInContextScriptOrigin) {
       v8::ScriptCompiler::CompileFunctionInContext(
           env.local(), &script_source, 0, nullptr, 0, nullptr,
           v8::ScriptCompiler::CompileOptions::kNoCompileOptions,
-          v8::ScriptCompiler::NoCacheReason::kNoCacheNoReason, &script)
+          v8::ScriptCompiler::NoCacheReason::kNoCacheNoReason)
           .ToLocalChecked();
   CHECK(!fun.IsEmpty());
   CHECK(!script.IsEmpty());
