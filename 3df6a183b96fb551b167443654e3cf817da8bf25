@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b71636_8e8d1d9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-27T19:00:36Z",
+      "side": 1,
+      "message": "Hello Dominik, would you please take a look at this proposed change? Thanks!",
+      "revId": "3df6a183b96fb551b167443654e3cf817da8bf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
