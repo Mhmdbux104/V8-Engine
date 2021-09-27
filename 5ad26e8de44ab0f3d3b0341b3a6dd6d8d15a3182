@@ -16,6 +16,40 @@
       "message": "LGTM",
       "revId": "5ad26e8de44ab0f3d3b0341b3a6dd6d8d15a3182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4832513_4710ab5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-09-27T12:59:37Z",
+      "side": 1,
+      "message": "Please check the failures. Are these seg faults related to this change?",
+      "revId": "5ad26e8de44ab0f3d3b0341b3a6dd6d8d15a3182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85120fab_a3078257",
+        "filename": "src/codegen/riscv64/macro-assembler-riscv64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1474349
+      },
+      "writtenOn": "2021-09-27T12:59:37Z",
+      "side": 1,
+      "message": "Would be nice to have a comment for AssertSmi, since AssertNoSmi has a comment. I was going to say to just remove the comment because it is obvious from the function name, but the fact that it is enabled by --debug-code is good to mention.",
+      "revId": "5ad26e8de44ab0f3d3b0341b3a6dd6d8d15a3182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
