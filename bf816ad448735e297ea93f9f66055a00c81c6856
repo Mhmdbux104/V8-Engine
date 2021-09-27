@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "bf816ad448735e297ea93f9f66055a00c81c6856",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a88bc7_d89193ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-27T15:39:57Z",
+      "side": 1,
+      "message": "looking good, doing a second pass over the assembler code.",
+      "revId": "bf816ad448735e297ea93f9f66055a00c81c6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648e55b2_fba08804",
+        "filename": "src/objects/instance-type.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-27T15:39:57Z",
+      "side": 1,
+      "message": "Can you also add a STATIC_ASSERT that JS_CLASS_CONSTRUCTOR_TYPE is not in [FIRST_CALLABLE_JS_FUNCTION_TYPE...LAST_CALLABLE_JS_FUNCTION_TYPE] ?",
+      "revId": "bf816ad448735e297ea93f9f66055a00c81c6856",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
