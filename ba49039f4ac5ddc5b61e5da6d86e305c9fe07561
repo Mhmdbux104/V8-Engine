@@ -153,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4482eeca_0289437d",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 769,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-27T22:41:50Z",
+      "side": 1,
+      "message": "Ah, makes sense. Done.",
+      "parentUuid": "cb4eb391_1754eecd",
+      "range": {
+        "startLine": 764,
+        "startChar": 0,
+        "endLine": 769,
+        "endChar": 55
+      },
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acd225b9_818f0bfb",
@@ -293,6 +317,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5a74e90_4872e941",
+        "filename": "src/snapshot/deserializer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-27T22:41:50Z",
+      "side": 1,
+      "message": "Not a problem anymore given the shared snapshot in the follow on CL.",
+      "parentUuid": "89b023f5_e5ff0681",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9c1333c_bcbb639e",
@@ -360,6 +402,24 @@
       "side": 1,
       "message": "Thanks, that helps. I chatted with Toon offline and have a good idea what to do here, and will do it in a follow up CL (though still planning to land everything together).",
       "parentUuid": "612cbf11_64200dcb",
+      "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fdf9e8a_02097193",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-27T22:41:50Z",
+      "side": 1,
+      "message": "Dealt with in follow on CL.",
+      "parentUuid": "87c6f42b_8444b18e",
       "revId": "ba49039f4ac5ddc5b61e5da6d86e305c9fe07561",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
