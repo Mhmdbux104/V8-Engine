@@ -12,7 +12,13 @@ transitioning macro SomeAllElements(implicit context: Context)(
     array: typed_array::AttachedJSTypedArray, callbackfn: Callable,
     thisArg: JSAny): Boolean {
   let witness = typed_array::NewAttachedJSTypedArrayWitness(array);
-  const length: uintptr = witness.Get().length;
+
+  let length : uintptr;
+  try {
+    length = LoadJSTypedArrayLengthAndCheckDetached(array) otherwise IsDetached;
+  } label IsDetached deferred {
+    return False; // FIXME: this must throw
+  }
 
   // 6. Repeat, while k < len
   for (let k: uintptr = 0; k < length; k++) {
