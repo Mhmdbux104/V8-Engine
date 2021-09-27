@@ -111,6 +111,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17e313e7_e0d3654d",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:53:15Z",
+      "side": 1,
+      "message": "I suggested something else. This solution is also good, but then the assumption on order of types would break. This is fine, but we would need a few changes in the fuzzer. I feel my solution is easier, but if we want to keep the deduplication, I am fine with either. Maria and Thibaud, it\u0027s up to you.",
+      "parentUuid": "a9e4d4d8_c13033cb",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ea7acff_bef6aa1a",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
