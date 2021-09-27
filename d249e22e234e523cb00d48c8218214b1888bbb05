@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4273c8fb_04b38041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-09-27T06:54:39Z",
+      "side": 1,
+      "message": "(Gerrit is doing something weird; I was forced to click \"Start a review\" before I was able to CQ this. Pls ignore the noise.)",
+      "revId": "d249e22e234e523cb00d48c8218214b1888bbb05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
