@@ -234,7 +234,10 @@ void SamplingEventsProcessor::SymbolizeAndAddToProfiles(
   profiles_->AddPathToCurrentProfiles(
       record->sample.timestamp, symbolized.stack_trace, symbolized.src_line,
       record->sample.update_stats, record->sample.sampling_interval,
-      reinterpret_cast<Address>(record->sample.context));
+      record->sample.state,
+      record->sample.embedder_state,
+      reinterpret_cast<Address>(record->sample.context),
+      reinterpret_cast<Address>(record->sample.embedder_context));
 }
 
 ProfilerEventsProcessor::SampleProcessingResult

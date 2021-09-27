@@ -15,6 +15,7 @@
 #include "include/v8-callbacks.h"
 #include "include/v8-cppgc.h"
 #include "include/v8-date.h"
+#include "include/v8-embedder-state.h"
 #include "include/v8-extension.h"
 #include "include/v8-fast-api-calls.h"
 #include "include/v8-function.h"
@@ -8198,6 +8199,16 @@ void Isolate::SetIdle(bool is_idle) {
   isolate->SetIdle(is_idle);
 }
 
+void Isolate::SetEmbedderState(EmbedderState* embedder_state) {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  isolate->set_current_embedder_state(embedder_state);
+}
+
+EmbedderState* Isolate::GetEmbedderState() {
+  i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
+  return isolate->current_embedder_state();
+}
+
 ArrayBuffer::Allocator* Isolate::GetArrayBufferAllocator() {
   i::Isolate* isolate = reinterpret_cast<i::Isolate*>(this);
   return isolate->array_buffer_allocator();
@@ -9646,6 +9657,16 @@ int64_t CpuProfile::GetSampleTimestamp(int index) const {
   return profile->sample(index).timestamp.since_origin().InMicroseconds();
 }
 
+StateTag CpuProfile::GetSampleState(int index) const {
+  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  return profile->sample(index).state_tag;
+}
+
+EmbedderStateTag CpuProfile::GetSampleEmbedderState(int index) const {
+  const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
+  return profile->sample(index).embedder_state_tag;
+}
+
 int64_t CpuProfile::GetStartTime() const {
   const i::CpuProfile* profile = reinterpret_cast<const i::CpuProfile*>(this);
   return profile->start_time().since_origin().InMicroseconds();
@@ -10112,6 +10133,31 @@ bool EmbedderHeapTracer::IsRootForNonTracingGC(
 void EmbedderHeapTracer::ResetHandleInNonTracingGC(
     const v8::TracedReference<v8::Value>& handle) {
   UNREACHABLE();
+}
+
+EmbedderState::EmbedderState(Isolate* isolate, Local<v8::Context> context,
+                             EmbedderStateTag tag)
+    : isolate_(isolate),
+      tag_(tag),
+      previous_embedder_state_(isolate_->GetEmbedderState()) {
+  context_.Reset(isolate_, context);
+  if (!context.IsEmpty()) {
+    context_.SetWeak();
+  }
+  isolate_->SetEmbedderState(this);
+}
+
+EmbedderState::~EmbedderState() {
+  isolate_->SetEmbedderState(previous_embedder_state_);
+  context_.Reset();
+}
+
+void* EmbedderState::GetRawEmbedderContext() {
+  if (context_.IsEmpty()) return nullptr;
+  return reinterpret_cast<void*>(
+      i::Context::cast(*Utils::OpenPersistent(context_))
+          .native_context()
+          .ptr());
 }
 
 void TracedReferenceBase::CheckValue() const {

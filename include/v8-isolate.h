@@ -827,6 +827,16 @@ class V8_EXPORT Isolate {
    */
   void SetIdle(bool is_idle);
 
+  /**
+   * Tells the VM whether the embedder state.
+   */
+  void SetEmbedderState(EmbedderState* embedder_state);
+
+  /**
+   * Get the current embedder state
+   */
+  EmbedderState* GetEmbedderState();
+
   /** Returns the ArrayBuffer::Allocator used in this isolate. */
   ArrayBuffer::Allocator* GetArrayBufferAllocator();
 
