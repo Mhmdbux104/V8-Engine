@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0c6373c_1042b300",
+        "filename": "src/regexp/riscv64/regexp-macro-assembler-riscv64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-27T07:25:18Z",
+      "side": 1,
+      "message": "Is \"kStackLocalPadding\" necessary for RV64? Notice that PPC doesn\u0027t pad here.",
+      "revId": "b41d70098c90f104e96b16bbe95c2d07733a8bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdee6a0_a70d197e",
+        "filename": "src/regexp/riscv64/regexp-macro-assembler-riscv64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-27T07:25:18Z",
+      "side": 1,
+      "message": "Here \"kBacktrackCount\" should be \"kStackLocalPadding\" is the padding exist. \nW/o padding,  \"kBacktrackCount\" should be \"kRegExpStackBasePointer\"",
+      "revId": "b41d70098c90f104e96b16bbe95c2d07733a8bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
