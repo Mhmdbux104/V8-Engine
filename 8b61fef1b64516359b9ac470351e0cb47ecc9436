@@ -129,6 +129,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6b91919_dbac0449",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-27T11:56:48Z",
+      "side": 1,
+      "message": "Maria, I suggest you start with Manos\u0027s suggestion since it is indeed simpler, and there does not seem to be a strong reason to keep the de-duplication logic for signatures.",
+      "parentUuid": "17e313e7_e0d3654d",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ea7acff_bef6aa1a",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
