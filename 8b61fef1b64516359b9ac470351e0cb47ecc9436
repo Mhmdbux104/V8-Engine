@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04a28ce0_b05372a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:47:37Z",
+      "side": 1,
+      "message": "Nice! I see one problem.",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c00cb4c3_ec5a5269",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:47:37Z",
+      "side": 1,
+      "message": "nit: This is subjective, but I feel the code is more readable if you inline such simple definitions that you only use once.",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0ffe45d_2c544751",
@@ -43,6 +77,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "021d2397_fafb4f9c",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:47:37Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9e4d4d8_c13033cb",
         "filename": "test/fuzzer/wasm-compile.cc",
         "patchSetId": 2
@@ -54,6 +105,52 @@
       "writtenOn": "2021-09-27T11:46:37Z",
       "side": 1,
       "message": "There can be fewer function signatures than there are functions, because multiple functions can share the same signature. FYI they are coalesced here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-module-builder.cc;drc\u003d8ee692da8748f3f39594b339daf6d7570295f275;l\u003d295\nWe don\u0027t know how many function signatures there are until we have generated them.\nSo you will need to move the GenerateSig loop l.2123 here, and check how many types have been generated after the loop. The number of types can be found as \"types_.size()\" in the WasmModuleBuilder object.",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea7acff_bef6aa1a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:47:37Z",
+      "side": 1,
+      "message": "As Thibaud pointed out to me, there is a problem here: AddSignature will only actually add the signature to the module if it does not already exist. This means that sometimes you will end up with a module with less than num_functions signatures, therefore less types than expected, which in turn will make the code fail with out-of-bounds reference types, or will mistakenly generate types which correspond to exceptions etc.\nI think we should make a CL first where we rename AddSingature to FindOrAddSingature, and add another AddSignature function which does not deduplicate. @Thibaud WDYT?",
+      "range": {
+        "startLine": 2126,
+        "startChar": 41,
+        "endLine": 2126,
+        "endChar": 53
+      },
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef3da194_c5f5e656",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-27T11:47:37Z",
+      "side": 1,
+      "message": "As Thibaud pointed out to me, there is a problem here: AddSignature will only actually add the signature to the module if it does not already exist. This means that sometimes you will end up with a module with less than num_functions signatures, therefore less types than expected, which in turn will make the code fail with out-of-bounds reference types, or will mistakenly generate types which correspond to exceptions etc.\nI think we should make a CL first where we rename AddSingature to FindOrAddSingature, and add another AddSignature function which does not deduplicate. @Thibaud WDYT?",
+      "range": {
+        "startLine": 2126,
+        "startChar": 41,
+        "endLine": 2126,
+        "endChar": 53
+      },
       "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
