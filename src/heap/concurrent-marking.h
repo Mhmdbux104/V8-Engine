@@ -91,10 +91,16 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
 
   size_t TotalMarkedBytes();
 
-  void set_ephemeron_marked(bool ephemeron_marked) {
-    ephemeron_marked_.store(ephemeron_marked);
+  void clear_needs_another_ephemeron_iteration() {
+    needs_another_ephemeron_iteration_.store(false);
   }
-  bool ephemeron_marked() { return ephemeron_marked_.load(); }
+
+  void set_needs_another_ephemeron_iteration() {
+    needs_another_ephemeron_iteration_.store(true);
+  }
+  bool needs_another_ephemeron_iteration() {
+    return needs_another_ephemeron_iteration_.load();
+  }
 
  private:
   struct TaskState {
@@ -115,7 +121,7 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   WeakObjects* const weak_objects_;
   TaskState task_state_[kMaxTasks + 1];
   std::atomic<size_t> total_marked_bytes_{0};
-  std::atomic<bool> ephemeron_marked_{false};
+  std::atomic<bool> needs_another_ephemeron_iteration_{false};
 };
 
 }  // namespace internal

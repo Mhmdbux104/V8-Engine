@@ -6,6 +6,7 @@
 
 #include <unordered_map>
 
+#include "src/base/logging.h"
 #include "src/base/optional.h"
 #include "src/base/utils/random-number-generator.h"
 #include "src/codegen/compilation-cache.h"
@@ -1718,11 +1719,11 @@ void MarkCompactCollector::RevisitObject(HeapObject obj) {
 }
 
 void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
-  bool work_to_do = true;
+  bool more_work = true;
   int iterations = 0;
   int max_iterations = FLAG_ephemeron_fixpoint_iterations;
 
-  while (work_to_do) {
+  while (more_work) {
     PerformWrapperTracing();
 
     if (iterations >= max_iterations) {
@@ -1734,7 +1735,7 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
     // Move ephemerons from next_ephemerons into current_ephemerons to
     // drain them in this iteration.
     weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
-    heap()->concurrent_marking()->set_ephemeron_marked(false);
+    heap()->concurrent_marking()->clear_needs_another_ephemeron_iteration();
 
     {
       TRACE_GC(heap()->tracer(),
@@ -1745,17 +1746,18 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
             TaskPriority::kUserBlocking);
       }
 
-      work_to_do = ProcessEphemerons();
+      more_work = ProcessEphemerons();
       FinishConcurrentMarking();
     }
 
     CHECK(weak_objects_.current_ephemerons.IsEmpty());
     CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
 
-    work_to_do = work_to_do || !local_marking_worklists()->IsEmpty() ||
-                 heap()->concurrent_marking()->ephemeron_marked() ||
-                 !local_marking_worklists()->IsEmbedderEmpty() ||
-                 !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
+    more_work =
+        more_work || !local_marking_worklists()->IsEmpty() ||
+        heap()->concurrent_marking()->needs_another_ephemeron_iteration() ||
+        !local_marking_worklists()->IsEmbedderEmpty() ||
+        !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
     ++iterations;
   }
 
@@ -1766,26 +1768,28 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
 
 bool MarkCompactCollector::ProcessEphemerons() {
   Ephemeron ephemeron;
-  bool ephemeron_marked = false;
+  bool more_work = false;
 
   // Drain current_ephemerons and push ephemerons where key and value are still
   // unreachable into next_ephemerons.
   while (weak_objects_.current_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
     if (ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-      ephemeron_marked = true;
+      more_work = true;
     }
   }
 
   // Drain marking worklist and push discovered ephemerons into
   // discovered_ephemerons.
-  DrainMarkingWorklist();
+  if (DrainMarkingWorklist()) {
+    more_work = true;
+  }
 
   // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
   // before) and push ephemerons where key and value are still unreachable into
   // next_ephemerons.
   while (weak_objects_.discovered_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
     if (ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-      ephemeron_marked = true;
+      more_work = true;
     }
   }
 
@@ -1793,7 +1797,7 @@ bool MarkCompactCollector::ProcessEphemerons() {
   weak_objects_.ephemeron_hash_tables.FlushToGlobal(kMainThreadTask);
   weak_objects_.next_ephemerons.FlushToGlobal(kMainThreadTask);
 
-  return ephemeron_marked;
+  return more_work;
 }
 
 void MarkCompactCollector::ProcessEphemeronsLinear() {
@@ -1897,12 +1901,15 @@ void MarkCompactCollector::PerformWrapperTracing() {
   }
 }
 
-void MarkCompactCollector::DrainMarkingWorklist() { ProcessMarkingWorklist(0); }
+bool MarkCompactCollector::DrainMarkingWorklist() {
+  return ProcessMarkingWorklist(0) > 0;
+}
 
 template <MarkCompactCollector::MarkingWorklistProcessingMode mode>
 size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
   HeapObject object;
   size_t bytes_processed = 0;
+  bool object_processed = 0;
   bool is_per_context_mode = local_marking_worklists()->IsPerContextMode();
   Isolate* isolate = heap()->isolate();
   while (local_marking_worklists()->Pop(&object) ||
@@ -1925,6 +1932,7 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
     DCHECK(object.IsHeapObject());
     DCHECK(heap()->Contains(object));
     DCHECK(!(marking_state()->IsWhite(object)));
+    object_processed = true;
     if (mode == MarkCompactCollector::MarkingWorklistProcessingMode::
                     kTrackNewlyDiscoveredObjects) {
       AddNewlyDiscovered(object);
@@ -1946,6 +1954,7 @@ size_t MarkCompactCollector::ProcessMarkingWorklist(size_t bytes_to_process) {
       break;
     }
   }
+  CHECK_IMPLIES(object_processed, bytes_processed > 0);
   return bytes_processed;
 }
 
@@ -5270,17 +5279,20 @@ void MinorMarkCompactCollector::MarkLiveObjects() {
   }
 }
 
-void MinorMarkCompactCollector::DrainMarkingWorklist() {
+bool MinorMarkCompactCollector::DrainMarkingWorklist() {
   MarkingWorklist::View marking_worklist(worklist(), kMainMarker);
   HeapObject object;
+  bool object_processed = false;
   while (marking_worklist.Pop(&object)) {
     DCHECK(!object.IsFreeSpaceOrFiller());
     DCHECK(object.IsHeapObject());
     DCHECK(heap()->Contains(object));
     DCHECK(non_atomic_marking_state()->IsGrey(object));
     main_marking_visitor()->Visit(object);
+    object_processed = true;
   }
   DCHECK(marking_worklist.IsLocalEmpty());
+  return object_processed;
 }
 
 void MinorMarkCompactCollector::TraceFragmentation() {
