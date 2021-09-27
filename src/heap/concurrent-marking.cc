@@ -148,17 +148,15 @@ class ConcurrentMarkingVisitor final
 
   // Implements ephemeron semantics: Marks value if key is already reachable.
   // Returns true if value was actually marked.
-  bool ProcessEphemeron(HeapObject key, HeapObject value) {
+  void ProcessEphemeron(HeapObject key, HeapObject value) {
     if (marking_state_.IsBlackOrGrey(key)) {
       if (marking_state_.WhiteToGrey(value)) {
         local_marking_worklists_->Push(value);
-        return true;
       }
 
     } else if (marking_state_.IsWhite(value)) {
       weak_objects_->next_ephemerons.Push(task_id_, Ephemeron{key, value});
     }
-    return false;
   }
 
   // HeapVisitor override.
@@ -443,20 +441,10 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
     isolate->PrintWithTimestamp("Starting concurrent marking task %d\n",
                                 task_id);
   }
-  bool ephemeron_marked = false;
 
   {
     TimedScope scope(&time_ms);
 
-    {
-      Ephemeron ephemeron;
-
-      while (weak_objects_->current_ephemerons.Pop(task_id, &ephemeron)) {
-        if (visitor.ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-          ephemeron_marked = true;
-        }
-      }
-    }
     bool is_per_context_mode = local_marking_worklists.IsPerContextMode();
     bool done = false;
     while (!done) {
@@ -519,10 +507,12 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
     if (done) {
       Ephemeron ephemeron;
 
+      while (weak_objects_->current_ephemerons.Pop(task_id, &ephemeron)) {
+        visitor.ProcessEphemeron(ephemeron.key, ephemeron.value);
+      }
+
       while (weak_objects_->discovered_ephemerons.Pop(task_id, &ephemeron)) {
-        if (visitor.ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-          ephemeron_marked = true;
-        }
+        visitor.ProcessEphemeron(ephemeron.key, ephemeron.value);
       }
     }
 
@@ -541,10 +531,6 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
     weak_objects_->flushed_js_functions.FlushToGlobal(task_id);
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_ += marked_bytes;
-
-    if (ephemeron_marked) {
-      set_ephemeron_marked(true);
-    }
   }
   if (FLAG_trace_concurrent_marking) {
     heap_->isolate()->PrintWithTimestamp(

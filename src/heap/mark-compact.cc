@@ -1718,11 +1718,11 @@ void MarkCompactCollector::RevisitObject(HeapObject obj) {
 }
 
 void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
-  bool work_to_do = true;
+  bool more_work = true;
   int iterations = 0;
   int max_iterations = FLAG_ephemeron_fixpoint_iterations;
 
-  while (work_to_do) {
+  while (more_work) {
     PerformWrapperTracing();
 
     if (iterations >= max_iterations) {
@@ -1734,7 +1734,6 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
     // Move ephemerons from next_ephemerons into current_ephemerons to
     // drain them in this iteration.
     weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
-    heap()->concurrent_marking()->set_ephemeron_marked(false);
 
     {
       TRACE_GC(heap()->tracer(),
@@ -1745,17 +1744,20 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
             TaskPriority::kUserBlocking);
       }
 
-      work_to_do = ProcessEphemerons();
+      // Drain marking worklist and push discovered ephemerons into
+      // discovered_ephemerons.
+      DrainMarkingWorklist();
+
+      ProcessEphemerons();
       FinishConcurrentMarking();
     }
 
     CHECK(weak_objects_.current_ephemerons.IsEmpty());
     CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
 
-    work_to_do = work_to_do || !local_marking_worklists()->IsEmpty() ||
-                 heap()->concurrent_marking()->ephemeron_marked() ||
-                 !local_marking_worklists()->IsEmbedderEmpty() ||
-                 !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
+    more_work = !local_marking_worklists()->IsEmpty() ||
+                !local_marking_worklists()->IsEmbedderEmpty() ||
+                !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
     ++iterations;
   }
 
@@ -1764,36 +1766,25 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
   CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
 }
 
-bool MarkCompactCollector::ProcessEphemerons() {
+void MarkCompactCollector::ProcessEphemerons() {
   Ephemeron ephemeron;
-  bool ephemeron_marked = false;
 
   // Drain current_ephemerons and push ephemerons where key and value are still
   // unreachable into next_ephemerons.
   while (weak_objects_.current_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
-    if (ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-      ephemeron_marked = true;
-    }
+    ProcessEphemeron(ephemeron.key, ephemeron.value);
   }
-
-  // Drain marking worklist and push discovered ephemerons into
-  // discovered_ephemerons.
-  DrainMarkingWorklist();
 
   // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
   // before) and push ephemerons where key and value are still unreachable into
   // next_ephemerons.
   while (weak_objects_.discovered_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
-    if (ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-      ephemeron_marked = true;
-    }
+    ProcessEphemeron(ephemeron.key, ephemeron.value);
   }
 
   // Flush local ephemerons for main task to global pool.
   weak_objects_.ephemeron_hash_tables.FlushToGlobal(kMainThreadTask);
   weak_objects_.next_ephemerons.FlushToGlobal(kMainThreadTask);
-
-  return ephemeron_marked;
 }
 
 void MarkCompactCollector::ProcessEphemeronsLinear() {

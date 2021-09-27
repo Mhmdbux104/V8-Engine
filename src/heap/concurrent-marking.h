@@ -91,11 +91,6 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
 
   size_t TotalMarkedBytes();
 
-  void set_ephemeron_marked(bool ephemeron_marked) {
-    ephemeron_marked_.store(ephemeron_marked);
-  }
-  bool ephemeron_marked() { return ephemeron_marked_.load(); }
-
  private:
   struct TaskState {
     size_t marked_bytes = 0;
