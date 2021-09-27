@@ -33,6 +33,24 @@
       "message": "Note: There was a bug in the original CL. Please also incorporate https://crrev.com/c/3185459",
       "revId": "a248c4f2b7b6e138c294058d01d120e7567f36c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2944c66c_d26440af",
+        "filename": "src/regexp/loong64/regexp-macro-assembler-loong64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2021-09-27T09:36:32Z",
+      "side": 1,
+      "message": "Thanks for your quick response, I will fix it in this CL too.",
+      "parentUuid": "4603a051_94b46bd9",
+      "revId": "a248c4f2b7b6e138c294058d01d120e7567f36c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
