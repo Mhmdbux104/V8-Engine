@@ -97,6 +97,38 @@ experiment_builder(
     ],
 )
 
+experiment_builder(
+    name = "V8 Linux64 - builder (goma cache silo)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.CACHE_SILO,
+    to_notify = ["yyanagisawa@google.com"],
+)
+
+experiment_builder(
+    name = "V8 Linux64 - builder (reclient)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.NO,
+    use_rbe = RECLIENT.CACHE_SILO,
+    to_notify = ["yyanagisawa@google.com"],
+)
+
+experiment_builder(
+    name = "V8 Linux64 - builder (reclient compare)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.NO,
+    use_rbe = RECLIENT.COMPARE,
+    to_notify = ["yyanagisawa@google.com"],
+)
+
 experiment_builder_pair(
     name = "V8 Linux64 - cppgc-non-default - debug",
     bucket = "ci",
@@ -107,6 +139,16 @@ experiment_builder_pair(
     to_notify = ["mlippautz@chromium.org"],
 )
 
+experiment_builder(
+    name = "V8 Linux64 - debug - fyi",
+    parent_builder = "V8 Linux64 - debug builder",
+    bucket = "ci",
+    dimensions = {"host_class": "multibot"},
+    execution_timeout = 19800,
+    properties = {"builder_group": "client.v8"},
+    to_notify = ["jgruber@chromium.org"],
+)
+
 experiment_builder_pair(
     name = "V8 Linux64 - debug - perfetto",
     bucket = "ci",
@@ -115,6 +157,30 @@ experiment_builder_pair(
     properties = {"builder_group": "client.v8"},
     use_goma = GOMA.DEFAULT,
     to_notify = ["skyostil@google.com"],
+)
+
+experiment_builder_pair(
+    name = "V8 Linux64 - debug - single generation",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.DEFAULT,
+    to_notify = [
+        "dinfuehr@chromium.org",
+        "v8-waterfall-sheriff@grotations.appspotmail.com",
+        "mtv-sf-v8-sheriff@grotations.appspotmail.com",
+    ],
+)
+
+experiment_builder_pair(
+    name = "V8 Linux64 - dict tracking - debug",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.DEFAULT,
+    to_notify = ["ishell@chromium.org"],
 )
 
 experiment_builder(
@@ -135,6 +201,26 @@ experiment_builder_pair(
     properties = {"builder_group": "client.v8"},
     use_goma = GOMA.DEFAULT,
     to_notify = ["ishell@chromium.org"],
+)
+
+experiment_builder(
+    name = "V8 Linux64 - Fuzzilli",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.DEFAULT,
+    to_notify = ["mvstanton@google.com", "msarm@google.com"],
+)
+
+experiment_builder(
+    name = "V8 Linux64 - fyi",
+    parent_builder = "V8 Linux64 - builder",
+    bucket = "ci",
+    dimensions = {"host_class": "multibot"},
+    execution_timeout = 19800,
+    properties = {"builder_group": "client.v8"},
+    to_notify = ["jgruber@chromium.org"],
 )
 
 experiment_builder(
@@ -164,46 +250,6 @@ experiment_builder(
     ],
 )
 
-experiment_builder(
-    name = "V8 Linux64 - Fuzzilli",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.DEFAULT,
-    to_notify = ["mvstanton@google.com", "msarm@google.com"],
-)
-
-experiment_builder(
-    name = "V8 Linux64 - fyi",
-    parent_builder = "V8 Linux64 - builder",
-    bucket = "ci",
-    dimensions = {"host_class": "multibot"},
-    execution_timeout = 19800,
-    properties = {"builder_group": "client.v8"},
-    to_notify = ["jgruber@chromium.org"],
-)
-
-experiment_builder(
-    name = "V8 Linux64 - debug - fyi",
-    parent_builder = "V8 Linux64 - debug builder",
-    bucket = "ci",
-    dimensions = {"host_class": "multibot"},
-    execution_timeout = 19800,
-    properties = {"builder_group": "client.v8"},
-    to_notify = ["jgruber@chromium.org"],
-)
-
-experiment_builder_pair(
-    name = "V8 Linux64 - dict tracking - debug",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.DEFAULT,
-    to_notify = ["ishell@chromium.org"],
-)
-
 experiment_builder_pair(
     name = "V8 Linux64 - heap sandbox - debug",
     bucket = "ci",
@@ -218,60 +264,14 @@ experiment_builder_pair(
     ],
 )
 
-experiment_builder_pair(
-    name = "V8 Linux64 - debug - single generation",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.DEFAULT,
-    to_notify = [
-        "dinfuehr@chromium.org",
-        "v8-waterfall-sheriff@grotations.appspotmail.com",
-        "mtv-sf-v8-sheriff@grotations.appspotmail.com",
-    ],
-)
-
-experiment_builder_pair(
-    name = "V8 Linux64 - python3",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.DEFAULT,
-    experiments = {"luci.recipes.use_python3": 100},
-    to_notify = ["machenbach@chromium.org"],
-)
-
 experiment_builder(
-    name = "V8 Linux64 - builder (reclient)",
+    name = "V8 Linux64 - node.js integration ng (goma cache silo)",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
+    executable = "recipe:v8/node_integration_ng",
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.NO,
-    use_rbe = RECLIENT.CACHE_SILO,
-    to_notify = ["yyanagisawa@google.com"],
-)
-
-experiment_builder(
-    name = "V8 Linux64 - builder (goma cache silo)",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
+    properties = {"v8_tot": True, "builder_group": "client.v8"},
     use_goma = GOMA.CACHE_SILO,
-    to_notify = ["yyanagisawa@google.com"],
-)
-
-experiment_builder(
-    name = "V8 Linux64 - builder (reclient compare)",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.NO,
-    use_rbe = RECLIENT.COMPARE,
     to_notify = ["yyanagisawa@google.com"],
 )
 
@@ -287,17 +287,6 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Linux64 - node.js integration ng (goma cache silo)",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    executable = "recipe:v8/node_integration_ng",
-    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
-    properties = {"v8_tot": True, "builder_group": "client.v8"},
-    use_goma = GOMA.CACHE_SILO,
-    to_notify = ["yyanagisawa@google.com"],
-)
-
-experiment_builder(
     name = "V8 Linux64 - node.js integration ng (reclient compare)",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
@@ -309,36 +298,15 @@ experiment_builder(
     to_notify = ["yyanagisawa@google.com"],
 )
 
-experiment_builder(
-    name = "V8 Win32 - builder (reclient)",
+experiment_builder_pair(
+    name = "V8 Linux64 - python3",
     bucket = "ci",
     triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.NO,
-    use_rbe = RECLIENT.CACHE_SILO,
-    to_notify = ["yyanagisawa@google.com"],
-)
-
-experiment_builder(
-    name = "V8 Win32 - builder (goma cache silo)",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.CACHE_SILO,
-    to_notify = ["yyanagisawa@google.com"],
-)
-
-experiment_builder(
-    name = "V8 Win32 - builder (reclient compare)",
-    bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
-    properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.NO,
-    use_rbe = RECLIENT.COMPARE,
-    to_notify = ["yyanagisawa@google.com"],
+    use_goma = GOMA.DEFAULT,
+    experiments = {"luci.recipes.use_python3": 100},
+    to_notify = ["machenbach@chromium.org"],
 )
 
 experiment_builder(
@@ -369,14 +337,16 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Mac64 - full debug",
+    name = "V8 Mac - arm64 - debug",
+    parent_builder = "V8 Mac - arm64 - debug builder",
     bucket = "ci",
-    triggered_by = ["v8-trigger"],
-    dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
+    dimensions = {"host_class": "multibot"},
+    execution_timeout = 19800,
     properties = {"builder_group": "client.v8"},
-    use_goma = GOMA.DEFAULT,
-    # infra will be notified until this builder is not broken anymore
-    notifies = ["infra"],
+    to_notify = [
+        "v8-waterfall-sheriff@grotations.appspotmail.com",
+        "mtv-sf-v8-sheriff@grotations.appspotmail.com",
+    ],
 )
 
 experiment_builder(
@@ -393,8 +363,8 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Mac - arm64 - debug",
-    parent_builder = "V8 Mac - arm64 - debug builder",
+    name = "V8 Mac - arm64 - sim - debug",
+    parent_builder = "V8 Mac - arm64 - sim - debug builder",
     bucket = "ci",
     dimensions = {"host_class": "multibot"},
     execution_timeout = 19800,
@@ -419,14 +389,44 @@ experiment_builder(
 )
 
 experiment_builder(
-    name = "V8 Mac - arm64 - sim - debug",
-    parent_builder = "V8 Mac - arm64 - sim - debug builder",
+    name = "V8 Mac64 - full debug",
     bucket = "ci",
-    dimensions = {"host_class": "multibot"},
-    execution_timeout = 19800,
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Mac-10.15", "cpu": "x86-64"},
     properties = {"builder_group": "client.v8"},
-    to_notify = [
-        "v8-waterfall-sheriff@grotations.appspotmail.com",
-        "mtv-sf-v8-sheriff@grotations.appspotmail.com",
-    ],
+    use_goma = GOMA.DEFAULT,
+    # infra will be notified until this builder is not broken anymore
+    notifies = ["infra"],
+)
+
+experiment_builder(
+    name = "V8 Win32 - builder (goma cache silo)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.CACHE_SILO,
+    to_notify = ["yyanagisawa@google.com"],
+)
+
+experiment_builder(
+    name = "V8 Win32 - builder (reclient)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.NO,
+    use_rbe = RECLIENT.CACHE_SILO,
+    to_notify = ["yyanagisawa@google.com"],
+)
+
+experiment_builder(
+    name = "V8 Win32 - builder (reclient compare)",
+    bucket = "ci",
+    triggered_by = ["v8-trigger"],
+    dimensions = {"os": "Windows-10", "cpu": "x86-64"},
+    properties = {"builder_group": "client.v8"},
+    use_goma = GOMA.NO,
+    use_rbe = RECLIENT.COMPARE,
+    to_notify = ["yyanagisawa@google.com"],
 )
