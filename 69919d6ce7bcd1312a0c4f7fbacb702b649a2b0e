@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15fd100_5d36117f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2021-09-28T11:56:59Z",
+      "side": 1,
+      "message": "Thanks for the clarifying comments. LGTM, reads very nicely!\n\nThe TODO at line 705 would be an amazing follow-up.",
+      "revId": "69919d6ce7bcd1312a0c4f7fbacb702b649a2b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
