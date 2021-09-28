@@ -5,9 +5,18 @@
 #include "include/cppgc/allocation.h"
 
 #include "include/cppgc/internal/api-constants.h"
+#include "include/v8config.h"
 #include "src/base/macros.h"
 #include "src/heap/cppgc/globals.h"
 #include "src/heap/cppgc/object-allocator.h"
+
+#if !defined(DEBUG) && V8_HAS_ATTRIBUTE_ALWAYS_INLINE
+#define CPPGC_ALWAYS_INLINE __attribute__((always_inline))
+#elif !defined(DEBUG) && V8_HAS___FORCEINLINE
+#define CPPGC_ALWAYS_INLINE __forceinline
+#else
+#define CPPGC_ALWAYS_INLINE
+#endif
 
 namespace cppgc {
 namespace internal {
@@ -16,13 +25,13 @@ STATIC_ASSERT(api_constants::kLargeObjectSizeThreshold ==
               kLargeObjectSizeThreshold);
 
 // static
-void* MakeGarbageCollectedTraitInternal::Allocate(
+CPPGC_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
     cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index) {
   return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index);
 }
 
 // static
-void* MakeGarbageCollectedTraitInternal::Allocate(
+CPPGC_ALWAYS_INLINE void* MakeGarbageCollectedTraitInternal::Allocate(
     cppgc::AllocationHandle& handle, size_t size, GCInfoIndex index,
     CustomSpaceIndex space_index) {
   return static_cast<ObjectAllocator&>(handle).AllocateObject(size, index,
