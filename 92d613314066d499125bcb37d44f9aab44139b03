@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "182f4509_59fee14a",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1763,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T11:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a39f702_07da837f",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38797523_889a6ee3",
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-23T14:11:26Z",
       "side": 1,
       "message": "This is not part of the changes so feel free to ignore, but per spec this applies even without the `u` flag.\n\n    assert(/\\0_/.test(\u0027\\0_\u0027) \u003d\u003d\u003d true);",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9257ceb1_69c8b07e",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1770,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T11:33:21Z",
+      "side": 1,
+      "message": "Ack, yeah this comment is confusing - I updated it and the logic. Note the logic itself was still correct since \\0 in the non-unicode case was parsed correctly by ParseOctalLiteral.",
+      "parentUuid": "38797523_889a6ee3",
       "revId": "92d613314066d499125bcb37d44f9aab44139b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8f05c5f_784848f4",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1878,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T11:33:21Z",
+      "side": 1,
+      "message": "Nope, it\u0027s actually the \u0027\\b\u0027 (backspace) char.",
+      "parentUuid": "3d575411_17d61d41",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a437e963_8361193b",
@@ -82,6 +136,24 @@
       "writtenOn": "2021-09-23T14:11:26Z",
       "side": 1,
       "message": "Slightly more readable, perhaps:\n\n    assertThrows(String.raw`/[\\k](?\u003ca\u003e)/.exec()`);",
+      "revId": "92d613314066d499125bcb37d44f9aab44139b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2994a2e1_2a795c20",
+        "filename": "test/mjsunit/regress/regress-v8-10602.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T11:33:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a437e963_8361193b",
       "revId": "92d613314066d499125bcb37d44f9aab44139b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
