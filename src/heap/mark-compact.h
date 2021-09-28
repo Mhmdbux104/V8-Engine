@@ -632,7 +632,8 @@ class MarkCompactCollector final : public MarkCompactCollectorBase {
 
   // Marks ephemerons and drains marking worklist iteratively
   // until a fixpoint is reached.
-  void ProcessEphemeronsUntilFixpoint();
+  bool ProcessEphemeronsUntilFixpoint(int* iterations,
+                                      bool use_concurrent_markers);
 
   // Drains ephemeron and marking worklists. Single iteration of the
   // fixpoint iteration.
