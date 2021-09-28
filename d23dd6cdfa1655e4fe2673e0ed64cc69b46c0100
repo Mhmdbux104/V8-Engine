@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08badaf7_5a768b97",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T10:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f20003a_260a063d",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f084b72_5b6f7bb7",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-28T08:53:49Z",
       "side": 1,
       "message": "nit: \"has ever been\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c06fae_3802db8c",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T10:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765dd487_c661e29e",
       "range": {
         "startLine": 125,
         "startChar": 36,
