@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "aeb8e7dc_ca0f24a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T10:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdb4a4f7_8197f655",
+      "revId": "eee6a45192bb53b704a538313fb50d5ab1abb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39ead3e3_a65e534c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2021-09-28T09:43:08Z",
       "side": 1,
       "message": "This newline and the ones below seem randomly placed, please remove them. The style guide recommends using them sparingly: https://google.github.io/styleguide/cppguide.html#Vertical_Whitespace.",
+      "revId": "eee6a45192bb53b704a538313fb50d5ab1abb1bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42807bd0_00f759a6",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T10:01:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3d907b_836b7c6c",
       "revId": "eee6a45192bb53b704a538313fb50d5ab1abb1bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
