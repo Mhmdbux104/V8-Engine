@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6477efd4_83fef32e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1477547
+      },
+      "writtenOn": "2021-09-28T09:04:05Z",
+      "side": 1,
+      "message": " I abandon it because another fix depend on this one.\nSo Yahan and I decide to merge all the 3 ports into one (https://chromium-review.googlesource.com/c/v8/v8/+/3189213).\n",
+      "revId": "56d4310abeed89223fb32363a5107f771c20765d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
