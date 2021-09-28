@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9f3519_127daba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T07:31:34Z",
+      "side": 1,
+      "message": "Thanks Camillo!\nDominik, PTAL as owner of heap/\nJakob, PTAL as owner of compiler/",
+      "revId": "ed0370105939b63c2264e576833cadf7b6147261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41ad26e_634146bd",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-09-28T07:22:31Z",
       "side": 1,
       "message": "potential micro optimisation on x64/arm (separate CL if any):\n- load instance type in separate register\n- reuse in followup ops instead of reloading from the map",
+      "range": {
+        "startLine": 2582,
+        "startChar": 0,
+        "endLine": 2583,
+        "endChar": 58
+      },
+      "revId": "ed0370105939b63c2264e576833cadf7b6147261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "139451a7_3adf0685",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2583,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T07:31:34Z",
+      "side": 1,
+      "message": "Will do in a follow-up. Thanks!",
+      "parentUuid": "a41ad26e_634146bd",
       "range": {
         "startLine": 2582,
         "startChar": 0,
