@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "480c31bb_13e6436e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "What about BUILTIN_FP_CALL etc.? Can we get rid of these once we have simulator support for FAST_C_CALL?",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75219870_ced16ca3",
@@ -14,6 +31,143 @@
       "writtenOn": "2021-09-28T12:49:35Z",
       "side": 1,
       "message": "Hi Georg, here\u0027s the extracted part of the arm64 CL, adding only the hardware support and minimal conditional compilation guards for the simulator. PTAL if you still have some time and I\u0027d be grateful if you could advise me who to continue discussing this with, thanks!",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d8e460_80877f47",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "For clarity it\u0027d be good to have a separate kFPRegisterPassedArguments or similar, even they both happen to be 8.",
+      "range": {
+        "startLine": 1754,
+        "startChar": 27,
+        "endLine": 1754,
+        "endChar": 51
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeba6503_e04a792c",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "This already exists further above. Replace this with an empty line.",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f713ab73_dc4a02ab",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "Not just any call instruction, but a direct call into C.",
+      "range": {
+        "startLine": 346,
+        "startChar": 44,
+        "endLine": 346,
+        "endChar": 60
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ffd032_83a13771",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "FPParamField?",
+      "range": {
+        "startLine": 2924,
+        "startChar": 20,
+        "endLine": 2924,
+        "endChar": 29
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3961050_d9a7d0f6",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "Please make it clear how these new counts relate to ParameterCount().",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c81b915_d4e66227",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "Why is this the right path for FAST_C_CALL?",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0b876b_5965fe4d",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-28T16:17:34Z",
+      "side": 1,
+      "message": "Why is this the right path for FAST_C_CALL?",
       "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
