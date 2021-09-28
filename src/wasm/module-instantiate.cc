@@ -862,7 +862,6 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
   // Perform lookup of the given {import_name} without causing any observable
   // side-effect. We only accept accesses that resolve to data properties,
   // which is indicated by the asm.js spec in section 7 ("Linking") as well.
-  Handle<Object> result;
   PropertyKey key(isolate_, Handle<Name>::cast(import_name));
   LookupIterator it(isolate_, ffi_.ToHandleChecked(), key);
   switch (it.state()) {
@@ -876,14 +875,39 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
     case LookupIterator::NOT_FOUND:
       // Accepting missing properties as undefined does not cause any
       // observable difference from JavaScript semantics, we are lenient.
-      result = isolate_->factory()->undefined_value();
-      break;
-    case LookupIterator::DATA:
-      result = it.GetDataValue();
-      break;
+      return isolate_->factory()->undefined_value();
+    case LookupIterator::DATA: {
+      Handle<Object> value = it.GetDataValue();
+      if (value->IsJSReceiver() &&
+          module_->import_table[index].kind == kExternalGlobal) {
+        // Forbid importing objects that override certain special methods,
+        // because calling them could trigger side effects.
+        ReadOnlyRoots ro_roots{isolate_};
+        for (Name special_method : {Name{ro_roots.to_primitive_symbol()},
+                                    Name{ro_roots.valueOf_string()},
+                                    Name{ro_roots.toString_string()}}) {
+          PropertyKey lookup_key{isolate_, handle(special_method, isolate_)};
+          LookupIterator it{isolate_, value, lookup_key};
+          if (it.state() == LookupIterator::NOT_FOUND) continue;
+          if (it.state() == LookupIterator::DATA) {
+            Handle<Object> value = it.GetDataValue();
+            // Only allow the default functions for "valueOf" and "toString".
+            if (value->IsJSFunction()) {
+              Builtin builtin_id =
+                  Handle<JSFunction>::cast(value)->code().builtin_id();
+              if (builtin_id == Builtin::kObjectPrototypeValueOf ||
+                  builtin_id == Builtin::kFunctionPrototypeToString) {
+                continue;
+              }
+            }
+          }
+          return ReportLinkError("receiver overwrites a special method", index,
+                                 import_name);
+        }
+      }
+      return value;
+    }
   }
-
-  return result;
 }
 
 // Load data segments into the memory.
@@ -1359,9 +1383,8 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     // Accepting {JSFunction} on top of just primitive values here is a
     // workaround to support legacy asm.js code with broken binding. Note
     // that using {NaN} (or Smi::zero()) here is what using the observable
-    // conversion via {ToPrimitive} would produce as well.
-    // TODO(wasm): Still observable if Function.prototype.valueOf or friends
-    // are patched, we might need to check for that as well.
+    // conversion via {ToPrimitive} would produce as well. {LookupImportAsm}
+    // checked that "valueOf" or friends have not been patched.
     if (value->IsJSFunction()) value = isolate_->factory()->nan_value();
     if (value->IsPrimitive()) {
       MaybeHandle<Object> converted = global.type == kWasmI32
