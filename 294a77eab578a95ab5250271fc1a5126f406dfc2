@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93bf3307_94aa5505",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-28T16:17:38Z",
+      "side": 1,
+      "message": "The upstream breakage seems to be the change of reporting RegExpError::kInvalidClassPropertyName instead of RegExpError::kInvalidPropertyName.\n\nIt also looks like RegExpError::kInvalidPropertyName is no longer used after jgruber@\u0027s CL.",
+      "revId": "294a77eab578a95ab5250271fc1a5126f406dfc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
