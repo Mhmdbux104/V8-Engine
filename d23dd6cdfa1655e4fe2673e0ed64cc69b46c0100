@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f20003a_260a063d",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-28T08:53:49Z",
+      "side": 1,
+      "message": "nit: while you here, this should be \"cannot\"",
+      "range": {
+        "startLine": 67,
+        "startChar": 7,
+        "endLine": 67,
+        "endChar": 14
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f084b72_5b6f7bb7",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-28T08:53:49Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me, why anyone would ever want to call this method. Your CL description alludes to it but even still I don\u0027t quite get it. Could you add some explanatory text for that here?",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765dd487_c661e29e",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-28T08:53:49Z",
+      "side": 1,
+      "message": "nit: \"has ever been\"",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 44
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
