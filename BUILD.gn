@@ -1855,19 +1855,21 @@ v8_source_set("torque_generated_definitions") {
   configs = [ ":internal_config" ]
 }
 
-action("generate_bytecode_builtins_list") {
-  script = "tools/run.py"
-  outputs = [ "$target_gen_dir/builtins-generated/bytecodes-builtins-list.h" ]
-  deps = [ ":bytecode_builtins_list_generator($v8_generator_toolchain)" ]
-  args = [
-    "./" + rebase_path(
-            get_label_info(
-                    ":bytecode_builtins_list_generator($v8_generator_toolchain)",
-                    "root_out_dir") + "/bytecode_builtins_list_generator",
-            root_build_dir),
-    rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
-                root_build_dir),
-  ]
+if (!(is_android && is_asan)){
+  action("generate_bytecode_builtins_list") {
+    script = "tools/run.py"
+    outputs = [ "$target_gen_dir/builtins-generated/bytecodes-builtins-list.h" ]
+    deps = [ ":bytecode_builtins_list_generator($v8_generator_toolchain)" ]
+    args = [
+      "./" + rebase_path(
+              get_label_info(
+                      ":bytecode_builtins_list_generator($v8_generator_toolchain)",
+                      "root_out_dir") + "/bytecode_builtins_list_generator",
+              root_build_dir),
+      rebase_path("$target_gen_dir/builtins-generated/bytecodes-builtins-list.h",
+                  root_build_dir),
+    ]
+  }
 }
 
 # Template to generate different V8 snapshots based on different runtime flags.
