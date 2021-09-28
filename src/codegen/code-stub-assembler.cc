@@ -2513,25 +2513,36 @@ TNode<Numeric> CodeStubAssembler::LoadFixedTypedArrayElementAsTagged(
   switch (elements_kind) {
     case UINT8_ELEMENTS: /* fall through */
     case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+    case RAB_GSAB_UINT8_CLAMPED_ELEMENTS:
       return SmiFromInt32(Load<Uint8T>(data_pointer, offset));
     case INT8_ELEMENTS:
+    case RAB_GSAB_INT8_ELEMENTS:
       return SmiFromInt32(Load<Int8T>(data_pointer, offset));
     case UINT16_ELEMENTS:
+    case RAB_GSAB_UINT16_ELEMENTS:
       return SmiFromInt32(Load<Uint16T>(data_pointer, offset));
     case INT16_ELEMENTS:
+    case RAB_GSAB_INT16_ELEMENTS:
       return SmiFromInt32(Load<Int16T>(data_pointer, offset));
     case UINT32_ELEMENTS:
+    case RAB_GSAB_UINT32_ELEMENTS:
       return ChangeUint32ToTagged(Load<Uint32T>(data_pointer, offset));
     case INT32_ELEMENTS:
+    case RAB_GSAB_INT32_ELEMENTS:
       return ChangeInt32ToTagged(Load<Int32T>(data_pointer, offset));
     case FLOAT32_ELEMENTS:
+    case RAB_GSAB_FLOAT32_ELEMENTS:
       return AllocateHeapNumberWithValue(
           ChangeFloat32ToFloat64(Load<Float32T>(data_pointer, offset)));
     case FLOAT64_ELEMENTS:
+    case RAB_GSAB_FLOAT64_ELEMENTS:
       return AllocateHeapNumberWithValue(Load<Float64T>(data_pointer, offset));
     case BIGINT64_ELEMENTS:
+    case RAB_GSAB_BIGINT64_ELEMENTS:
       return LoadFixedBigInt64ArrayElementAsTagged(data_pointer, offset);
     case BIGUINT64_ELEMENTS:
+    case RAB_GSAB_BIGUINT64_ELEMENTS:
       return LoadFixedBigUint64ArrayElementAsTagged(data_pointer, offset);
     default:
       UNREACHABLE();
@@ -10436,16 +10447,25 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
     case UINT8_CLAMPED_ELEMENTS:
     case UINT8_ELEMENTS:
     case INT8_ELEMENTS:
+    case RAB_GSAB_UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+    case RAB_GSAB_INT8_ELEMENTS:
       return MachineRepresentation::kWord8;
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
+    case RAB_GSAB_UINT16_ELEMENTS:
+    case RAB_GSAB_INT16_ELEMENTS:
       return MachineRepresentation::kWord16;
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
+    case RAB_GSAB_UINT32_ELEMENTS:
+    case RAB_GSAB_INT32_ELEMENTS:
       return MachineRepresentation::kWord32;
     case FLOAT32_ELEMENTS:
+    case RAB_GSAB_FLOAT32_ELEMENTS:
       return MachineRepresentation::kFloat32;
     case FLOAT64_ELEMENTS:
+    case RAB_GSAB_FLOAT64_ELEMENTS:
       return MachineRepresentation::kFloat64;
     default:
       UNREACHABLE();
@@ -10516,8 +10536,8 @@ void CodeStubAssembler::StoreElementTypedArrayWord32(TNode<RawPtrT> elements,
   static_assert(std::is_same<TIndex, UintPtrT>::value ||
                     std::is_same<TIndex, IntPtrT>::value,
                 "Only UintPtrT or IntPtrT indices is allowed");
-  DCHECK(IsTypedArrayElementsKind(kind));
-  if (kind == UINT8_CLAMPED_ELEMENTS) {
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
+  if (kind == UINT8_CLAMPED_ELEMENTS || kind == RAB_GSAB_UINT8_CLAMPED_ELEMENTS) {
     CSA_ASSERT(this, Word32Equal(value, Word32And(Int32Constant(0xFF), value)));
   }
   TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, 0);
@@ -10561,7 +10581,7 @@ void CodeStubAssembler::StoreElementTypedArray(TNode<TArray> elements,
                     std::is_same<TValue, Object>::value,
                 "Only Int32T, Float32T, Float64T or object value "
                 "types are allowed");
-  DCHECK(IsTypedArrayElementsKind(kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
   TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, 0);
   // TODO(cbruni): Add OOB check once typed.
   MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
@@ -10577,6 +10597,7 @@ void CodeStubAssembler::StoreElement(TNode<FixedArrayBase> elements,
       "Only Smi or IntPtrT indices are allowed");
   DCHECK(!IsDoubleElementsKind(kind));
   if (IsTypedArrayElementsKind(kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
     StoreElementTypedArray(elements, kind, index, value);
   } else if (IsSmiElementsKind(kind)) {
     TNode<Smi> smi_value = CAST(value);
@@ -10613,7 +10634,7 @@ void CodeStubAssembler::StoreElement(TNode<RawPtrT> elements, ElementsKind kind,
       "Only Int32T, Word32T, Float32T, Float64T or BigInt value types "
       "are allowed");
 
-  DCHECK(IsTypedArrayElementsKind(kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
   StoreElementTypedArray(elements, kind, index, value);
 }
 template V8_EXPORT_PRIVATE void CodeStubAssembler::StoreElement(TNode<RawPtrT>,
@@ -10667,7 +10688,7 @@ TNode<Uint8T> CodeStubAssembler::Float64ToUint8Clamped(
 template <>
 TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
     TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
-  DCHECK(IsTypedArrayElementsKind(elements_kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind));
 
   switch (elements_kind) {
     case UINT8_ELEMENTS:
@@ -10677,6 +10698,13 @@ TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
     case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+    case RAB_GSAB_INT8_ELEMENTS:
+    case RAB_GSAB_UINT16_ELEMENTS:
+    case RAB_GSAB_INT16_ELEMENTS:
+    case RAB_GSAB_UINT32_ELEMENTS:
+    case RAB_GSAB_INT32_ELEMENTS:
+    case RAB_GSAB_UINT8_CLAMPED_ELEMENTS:
       break;
     default:
       UNREACHABLE();
@@ -10735,7 +10763,7 @@ TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
 template <>
 TNode<Float32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float32T>(
     TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
-  DCHECK(IsTypedArrayElementsKind(elements_kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind));
   CHECK_EQ(elements_kind, FLOAT32_ELEMENTS);
 
   TVARIABLE(Float32T, var_result);
@@ -10783,7 +10811,7 @@ TNode<Float32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float32T>(
 template <>
 TNode<Float64T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Float64T>(
     TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
-  DCHECK(IsTypedArrayElementsKind(elements_kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind));
   CHECK_EQ(elements_kind, FLOAT64_ELEMENTS);
 
   TVARIABLE(Float64T, var_result);
@@ -10831,7 +10859,9 @@ template <>
 TNode<BigInt> CodeStubAssembler::PrepareValueForWriteToTypedArray<BigInt>(
     TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
   DCHECK(elements_kind == BIGINT64_ELEMENTS ||
-         elements_kind == BIGUINT64_ELEMENTS);
+         elements_kind == BIGUINT64_ELEMENTS ||
+         elements_kind == RAB_GSAB_BIGINT64_ELEMENTS ||
+         elements_kind == RAB_GSAB_BIGUINT64_ELEMENTS);
   return ToBigInt(context, input);
 }
 
@@ -14228,6 +14258,11 @@ TNode<BoolT> CodeStubAssembler::IsHoleyFastElementsKindForRead(
 TNode<BoolT> CodeStubAssembler::IsElementsKindGreaterThan(
     TNode<Int32T> target_kind, ElementsKind reference_kind) {
   return Int32GreaterThan(target_kind, Int32Constant(reference_kind));
+}
+
+TNode<BoolT> CodeStubAssembler::IsElementsKindGreaterThanOrEqual(
+    TNode<Int32T> target_kind, ElementsKind reference_kind) {
+  return Int32GreaterThanOrEqual(target_kind, Int32Constant(reference_kind));
 }
 
 TNode<BoolT> CodeStubAssembler::IsElementsKindLessThanOrEqual(
