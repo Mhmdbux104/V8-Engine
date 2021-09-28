@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de0c588_070a276a",
+        "filename": "src/builtins/builtins-typed-array-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T09:19:24Z",
+      "side": 1,
+      "message": "The Unreachable() doesn\u0027t seem that useful if we work around it through an `if (true)` that the compiler doesn\u0027t seem smart enough to detect. Since this is all temporary, I\u0027d suggest just removing the Unreachable(); call and leaving a comment:\n\n\n if (IsRabGsabTypedArrayElementsKind(elements_kind)) {\n   // TODO(v8:foo): ...\n   return;\n }",
+      "revId": "7c3b1a036768f2323ff7f13de4bb291bfc58d5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
