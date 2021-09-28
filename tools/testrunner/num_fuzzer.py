@@ -38,6 +38,10 @@ class NumFuzzer(base_runner.BaseTestRunner):
   def framework_name(self):
     return 'num_fuzzer'
 
+  @property
+  def no_fail(self):
+    self.no_fail = True
+
   def _add_parser_options(self, parser):
     parser.add_option("--fuzzer-random-seed", default=0,
                       help="Default seed for initializing fuzzer random "
@@ -124,9 +128,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
   def _runner_flags(self):
     """Extra default flags specific to the test runner implementation."""
-    flags = ['--no-abort-on-contradictory-flags', '--testing-d8-test-runner']
-    if self.infra_staging:
-      flags.append('--no-fail')
+    flags = ['--no-abort-on-contradictory-flags', '--testing-d8-test-runner', '--no-fail']
     return flags
 
   def _get_statusfile_variables(self, options):

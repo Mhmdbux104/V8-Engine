@@ -271,6 +271,7 @@ class BaseTestRunner(object):
     self.build_config = None
     self.mode_options = None
     self.target_os = None
+    self.no_fail = False
     self.infra_staging = False
 
   @property
@@ -354,6 +355,13 @@ class BaseTestRunner(object):
                       help="How long should fuzzer run")
     parser.add_option("--swarming", default=False, action="store_true",
                       help="Indicates running test driver on swarming.")
+    parser.add_option('--no-fail', help='ignore exit code 1',
+                      dest='no_fail', default=None,
+                      action='store_true')
+    parser.add_option('--no-no-fail',
+                      help='Opt out of ignoring exit code 1',
+                      dest='no_fail', default=None,
+                      action='store_false')
     parser.add_option('--infra-staging', help='Use new test runner features',
                       dest='infra_staging', default=None,
                       action='store_true')
