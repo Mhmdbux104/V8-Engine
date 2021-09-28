@@ -122,9 +122,11 @@ class V8_EXPORT Locker {
   static bool IsLocked(Isolate* isolate);
 
   /**
-   * Returns whether v8::Locker is being used by this V8 instance.
+   * Returns whether any v8::Locker has been used in this process.
    */
+  V8_DEPRECATE_SOON("Use WasEverUsed instead")
   static bool IsActive();
+  static bool WasEverUsed();
 
   // Disallow copying and assigning.
   Locker(const Locker&) = delete;
