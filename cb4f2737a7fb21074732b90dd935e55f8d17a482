@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c55d6a_3a614a45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "I think CodeRangeAddressHint::GetAddressHint() should always return value that matches the requested alignment.\nMichael, WDYT?\n\nOtherwise, lgtm from my side",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3f2079d_17db26a5",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "Maybe we should have CHECK(IsAligned(start, alignment)) here too.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d13fe6_6495b590",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "And RoundUp/RoundDown here too to avoid confusion about alignment expectations on the caller side.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cad3a6bd_bca5599d",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "And CHECK(IsAligned(code_range_start, alignment));\nTheoretically, the caller could ask for a different alignment that was originally requested for a block of this size.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b305e86_78bb0c2c",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "And here CHECK(IsAligned(result, alignment)) too.\n\nThere\u0027s a chance that the caller will ask for a different alignment than the one that was used when this region was allocated.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5621e4c_2d2af489",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-09-28T10:12:28Z",
+      "side": 1,
+      "message": "And here CHECK(IsAligned(result, alignment)) too.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
