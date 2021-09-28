@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d33404_3491252d",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T15:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "edb295ce_aedddbeb",
+      "range": {
+        "startLine": 2471,
+        "startChar": 0,
+        "endLine": 2474,
+        "endChar": 30
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c5a326_64ab12ed",
@@ -77,6 +101,30 @@
       "writtenOn": "2021-09-28T12:06:48Z",
       "side": 1,
       "message": "as on x64: a separate helper would likely be more readable",
+      "range": {
+        "startLine": 2657,
+        "startChar": 0,
+        "endLine": 2661,
+        "endChar": 64
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "983032af_2b568aad",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T15:09:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c5a326_64ab12ed",
       "range": {
         "startLine": 2657,
         "startChar": 0,
@@ -123,6 +171,30 @@
       "writtenOn": "2021-09-28T12:06:48Z",
       "side": 1,
       "message": "How about adding a IsInRange helper or so (and use it in CmpInstanceTypeRange as well?)",
+      "range": {
+        "startLine": 2587,
+        "startChar": 0,
+        "endLine": 2590,
+        "endChar": 72
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9997fc_fa194869",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T15:09:59Z",
+      "side": 1,
+      "message": "I went for the same style that was used for arm already (CmpInstanceTypeRange with out parameter for instance type).\nAlso added the suggested helper to be used in CmpInstanceTypeRange and JumpIfIsInRange.",
+      "parentUuid": "4c3ae891_e2f92e5d",
       "range": {
         "startLine": 2587,
         "startChar": 0,
