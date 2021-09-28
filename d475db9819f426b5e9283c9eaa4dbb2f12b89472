@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2e9a28_40c2ecb5",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "This section is not the same as in ProcessEphemerons(). Can we create a helper?",
+      "range": {
+        "startLine": 513,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 7
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255b82c5_0285225c",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1722,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "size_t, since it is never negative",
+      "range": {
+        "startLine": 1722,
+        "startChar": 4,
+        "endLine": 1722,
+        "endChar": 7
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1a048a7_0efe4ceb",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1724,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "Food for thought, maybe for a follow up and not a backmerge: We could restructure this and only pass in \"max_iterations\" which is (FLAG_ephemeron_fixpoint_iterations - current_iterations) where current_iterations is also returned by this function.\n\nOn the caller we would have:\n\n  size_t current_iterations \u003d FLAG_...;\n  current_iterations -\u003d ProcessEphemeronsUntilFixpoint(current_iterations, ...);\n  if (current_iterations \u003d\u003d 0) {\n    // Switch to linear.\n  }",
+      "range": {
+        "startLine": 1724,
+        "startChar": 2,
+        "endLine": 1724,
+        "endChar": 58
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8a343f_dd1eae70",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1726,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "Let\u0027s use a do {} while() loop to reflect that we always have a first iteration here.",
+      "range": {
+        "startLine": 1726,
+        "startChar": 2,
+        "endLine": 1726,
+        "endChar": 9
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c07a57e1_b0ed8c9d",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1993,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "too_many_iterations?",
+      "range": {
+        "startLine": 1993,
+        "startChar": 7,
+        "endLine": 1993,
+        "endChar": 26
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e17da4_3fd9b601",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "Merge with if() below? (as if(cancelled_iteration) {} else {})",
+      "range": {
+        "startLine": 1995,
+        "startChar": 2,
+        "endLine": 1995,
+        "endChar": 29
+      },
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b4ec1d_463cd0bf",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2017,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "#endif  // VERIFY_HEAP",
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4544e175_5cba0b8d",
+        "filename": "src/heap/mark-compact.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-28T11:15:41Z",
+      "side": 1,
+      "message": "// Returns if too many iterations have been tried and the linear approach should be used.",
+      "revId": "d475db9819f426b5e9283c9eaa4dbb2f12b89472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
