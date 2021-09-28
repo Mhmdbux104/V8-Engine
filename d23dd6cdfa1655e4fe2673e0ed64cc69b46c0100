@@ -157,6 +157,30 @@
       },
       "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88fc961f_29bca1bc",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1204345
+      },
+      "writtenOn": "2021-09-28T10:24:44Z",
+      "side": 1,
+      "message": "That sounds bad and makes me even more concerned. It\u0027s still very unclear though how a user could use this API.\n\nFor instance are we expecting users to sprinkle DCHECK(!v8::Locker::WasEverUsed()) all over their code?",
+      "parentUuid": "2b9348ec_23f14bda",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
