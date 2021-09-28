@@ -85,6 +85,24 @@
       "parentUuid": "7a24e359_4fd818f0",
       "revId": "2a9d64badb72619919125764011d660ef5956ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3a5ffa_4245a5f8",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-28T14:26:44Z",
+      "side": 1,
+      "message": "I was thinking about a very ugly\nSTATIC_ASSERT(kSourceIndex \u003d\u003d 1);\nSTATIC_ASSERT(kFlagsIndex \u003d\u003d 2);\n...\n\nBut I guess now that I think about it again, that won\u0027t even make it more robust for modifications.\nIgnore this comment 😊",
+      "parentUuid": "dc7b0b23_00c7395b",
+      "revId": "2a9d64badb72619919125764011d660ef5956ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
