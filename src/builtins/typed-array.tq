@@ -19,6 +19,7 @@ type Float64Elements extends ElementsKind;
 type Uint8ClampedElements extends ElementsKind;
 type BigUint64Elements extends ElementsKind;
 type BigInt64Elements extends ElementsKind;
+type RabGsabUint8Elements extends ElementsKind;
 
 @export
 struct TypedArrayElementsInfo {
@@ -136,7 +137,10 @@ macro GetTypedArrayAccessor<T : type extends ElementsKind>():
 }
 
 macro GetTypedArrayAccessor(elementsKind: ElementsKind): TypedArrayAccessor {
-  if (IsElementsKindGreaterThan(elementsKind, ElementsKind::UINT32_ELEMENTS)) {
+if (elementsKind == ElementsKind::RAB_GSAB_UINT8_ELEMENTS) {
+    return GetTypedArrayAccessor<RabGsabUint8Elements>();
+  }
+    if (IsElementsKindGreaterThan(elementsKind, ElementsKind::UINT32_ELEMENTS)) {
     if (elementsKind == ElementsKind::INT32_ELEMENTS) {
       return GetTypedArrayAccessor<Int32Elements>();
     } else if (elementsKind == ElementsKind::FLOAT32_ELEMENTS) {
@@ -253,6 +257,9 @@ KindForArrayType<BigUint64Elements>(): constexpr ElementsKind {
 }
 KindForArrayType<BigInt64Elements>(): constexpr ElementsKind {
   return ElementsKind::BIGINT64_ELEMENTS;
+}
+KindForArrayType<RabGsabUint8Elements>(): constexpr ElementsKind {
+  return ElementsKind::RAB_GSAB_UINT8_ELEMENTS;
 }
 
 builtin LoadTypedElement<T : type extends ElementsKind>(

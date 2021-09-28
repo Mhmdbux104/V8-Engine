@@ -466,6 +466,7 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
     case INT8_ELEMENTS:
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index, SmiToInt32(CAST(value)));
       break;
     case UINT32_ELEMENTS:
@@ -491,6 +492,164 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
   }
 }
 
+/*
+Try 1:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Unreachable();
+  }
+  TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+  GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+  TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+  StoreElement(data_ptr, elements_kind, index, prepared_value);
+
+
+Try 2:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label end(this);
+    Unreachable();
+    Goto(&end);
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 3:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Unreachable();
+    Goto(if_detached);
+  }
+  TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+  GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+  TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+  StoreElement(data_ptr, elements_kind, index, prepared_value);
+
+Try 4:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Unreachable();
+    Goto(if_detached);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 5:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Unreachable();
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+This works:
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    GotoIf(WordEqual(IntPtrConstant(0), IntPtrConstant(0)), &unreachable);
+    Goto(&end);
+    BIND(&unreachable);
+    Unreachable();
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 6:
+
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    Goto(&unreachable);
+    Goto(&end);
+    BIND(&unreachable);
+    Unreachable();
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 7:
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    Goto(&unreachable);
+    BIND(&unreachable);
+    Unreachable();
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 8:
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    Goto(&unreachable);
+    BIND(&unreachable);
+    Unreachable();
+    Goto(&end);
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+Try 9:
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    Goto(&unreachable);
+    BIND(&unreachable);
+    Unreachable();
+    Goto(&end);
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
+
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
+
+
+*/
+
 template <typename TValue>
 void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
     TNode<Context> context, TNode<JSTypedArray> typed_array,
@@ -504,11 +663,21 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
       "Only Word32T, Float32T, Float64T or BigInt values are allowed");
   // ToNumber/ToBigInt may execute JavaScript code, which could detach
   // the array's buffer.
-  TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
-  GotoIf(IsDetachedBuffer(buffer), if_detached);
+  if (IsRabGsabTypedArrayElementsKind(elements_kind)) {
+    // TODO(v8:11111): Support RAB / GSAB.
+    Label unreachable(this), end(this);
+    Goto(&unreachable);
+    BIND(&unreachable);
+    Unreachable();
+    Goto(&end);
+    BIND(&end);
+  } else {
+    TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
+    GotoIf(IsDetachedBuffer(buffer), if_detached);
 
-  TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
-  StoreElement(data_ptr, elements_kind, index, prepared_value);
+    TNode<RawPtrT> data_ptr = LoadJSTypedArrayDataPtr(typed_array);
+    StoreElement(data_ptr, elements_kind, index, prepared_value);
+  }
 }
 
 void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
@@ -522,7 +691,9 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     case INT16_ELEMENTS:
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
-    case UINT8_CLAMPED_ELEMENTS: {
+    case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+{
       auto prepared_value = PrepareValueForWriteToTypedArray<Word32T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,

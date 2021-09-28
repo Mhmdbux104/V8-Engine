@@ -2513,6 +2513,7 @@ TNode<Numeric> CodeStubAssembler::LoadFixedTypedArrayElementAsTagged(
   switch (elements_kind) {
     case UINT8_ELEMENTS: /* fall through */
     case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
       return SmiFromInt32(Load<Uint8T>(data_pointer, offset));
     case INT8_ELEMENTS:
       return SmiFromInt32(Load<Int8T>(data_pointer, offset));
@@ -10436,6 +10437,7 @@ MachineRepresentation ElementsKindToMachineRepresentation(ElementsKind kind) {
     case UINT8_CLAMPED_ELEMENTS:
     case UINT8_ELEMENTS:
     case INT8_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
       return MachineRepresentation::kWord8;
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
@@ -10516,7 +10518,7 @@ void CodeStubAssembler::StoreElementTypedArrayWord32(TNode<RawPtrT> elements,
   static_assert(std::is_same<TIndex, UintPtrT>::value ||
                     std::is_same<TIndex, IntPtrT>::value,
                 "Only UintPtrT or IntPtrT indices is allowed");
-  DCHECK(IsTypedArrayElementsKind(kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
   if (kind == UINT8_CLAMPED_ELEMENTS) {
     CSA_ASSERT(this, Word32Equal(value, Word32And(Int32Constant(0xFF), value)));
   }
@@ -10561,7 +10563,7 @@ void CodeStubAssembler::StoreElementTypedArray(TNode<TArray> elements,
                     std::is_same<TValue, Object>::value,
                 "Only Int32T, Float32T, Float64T or object value "
                 "types are allowed");
-  DCHECK(IsTypedArrayElementsKind(kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
   TNode<IntPtrT> offset = ElementOffsetFromIndex(index, kind, 0);
   // TODO(cbruni): Add OOB check once typed.
   MachineRepresentation rep = ElementsKindToMachineRepresentation(kind);
@@ -10613,7 +10615,7 @@ void CodeStubAssembler::StoreElement(TNode<RawPtrT> elements, ElementsKind kind,
       "Only Int32T, Word32T, Float32T, Float64T or BigInt value types "
       "are allowed");
 
-  DCHECK(IsTypedArrayElementsKind(kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(kind));
   StoreElementTypedArray(elements, kind, index, value);
 }
 template V8_EXPORT_PRIVATE void CodeStubAssembler::StoreElement(TNode<RawPtrT>,
@@ -10667,7 +10669,7 @@ TNode<Uint8T> CodeStubAssembler::Float64ToUint8Clamped(
 template <>
 TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
     TNode<Object> input, ElementsKind elements_kind, TNode<Context> context) {
-  DCHECK(IsTypedArrayElementsKind(elements_kind));
+  DCHECK(IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind));
 
   switch (elements_kind) {
     case UINT8_ELEMENTS:
@@ -10677,6 +10679,7 @@ TNode<Word32T> CodeStubAssembler::PrepareValueForWriteToTypedArray<Word32T>(
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
     case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
       break;
     default:
       UNREACHABLE();
