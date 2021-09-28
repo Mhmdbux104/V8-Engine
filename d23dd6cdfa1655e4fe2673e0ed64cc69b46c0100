@@ -133,6 +133,30 @@
       },
       "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b9348ec_23f14bda",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T10:21:15Z",
+      "side": 1,
+      "message": "Most likely the method exists since we don\u0027t store the main-thread id somehwere on the isolate and the current v8::Locker implementation doesn\u0027t maintain a chain of to be activated threads.\n\nSo likely this is a catch-all implementation, if anybody were ever to use a Locker, you\u0027re in dangerous hands so better use it everywhere. (I do think this is broken...)",
+      "parentUuid": "3f084b72_5b6f7bb7",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
