@@ -1711,10 +1711,10 @@ void BackgroundDeserializeTask::Run() {
 
 MaybeHandle<SharedFunctionInfo> BackgroundDeserializeTask::Finish(
     Isolate* isolate, Handle<String> source,
-    ScriptOriginOptions origin_options) {
+    const ScriptDetails& script_details) {
   return CodeSerializer::FinishOffThreadDeserialize(
       isolate, std::move(off_thread_data_), &cached_data_, source,
-      origin_options);
+      script_details);
 }
 
 // ----------------------------------------------------------------------------
@@ -2657,10 +2657,8 @@ void SetScriptFieldsFromDetails(Isolate* isolate, Script script,
       script.source_mapping_url(isolate).IsUndefined(isolate)) {
     script.set_source_mapping_url(*source_map_url);
   }
-  Handle<FixedArray> host_defined_options;
-  if (script_details.host_defined_options.ToHandle(&host_defined_options)) {
-    script.set_host_defined_options(*host_defined_options);
-  }
+  script.set_host_defined_options(
+      script_details.GetHostDefinedOptions(isolate));
 }
 
 Handle<Script> NewScript(
@@ -2885,16 +2883,21 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
                    "V8.CompileDeserialize");
       if (deserialize_task) {
         // If there's a cache consume task, finish it.
-        maybe_result = deserialize_task->Finish(isolate, source,
-                                                script_details.origin_options);
+        maybe_result =
+            deserialize_task->Finish(isolate, source, script_details);
       } else {
-        maybe_result = CodeSerializer::Deserialize(
-            isolate, cached_data, source, script_details.origin_options);
+        maybe_result = CodeSerializer::Deserialize(isolate, cached_data, source,
+                                                   script_details);
       }
 
       bool consuming_code_cache_succeeded = false;
       Handle<SharedFunctionInfo> result;
       if (maybe_result.ToHandle(&result)) {
+        // For freshly deserialized SFIs we can overwrite the host-defined
+        // options and avoid potential mismatches.
+        Script::cast(result->script())
+            .set_host_defined_options(
+                script_details.GetHostDefinedOptions(isolate));
         is_compiled_scope = result->is_compiled_scope(isolate);
         if (is_compiled_scope.is_compiled()) {
           consuming_code_cache_succeeded = true;
@@ -2926,14 +2929,11 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
               script_details.origin_options.IsModule() ? ScriptType::kModule
                                                        : ScriptType::kClassic,
               FLAG_lazy);
-
       flags.set_is_eager(compile_options == ScriptCompiler::kEagerCompile);
-
       maybe_result =
           CompileScriptOnMainThread(flags, source, script_details, natives,
                                     extension, isolate, &is_compiled_scope);
     }
-
     // Add the result to the isolate cache.
     Handle<SharedFunctionInfo> result;
     if (use_compilation_cache && maybe_result.ToHandle(&result)) {
@@ -2942,6 +2942,12 @@ MaybeHandle<SharedFunctionInfo> GetSharedFunctionInfoForScriptImpl(
     } else if (maybe_result.is_null() && natives != EXTENSION_CODE) {
       isolate->ReportPendingMessages();
     }
+  }
+
+  if (!maybe_result.is_null()) {
+    // Assert we end up with compatible SFIs.
+    DCHECK(maybe_result.ToHandleChecked()->HasMatchingOrigin(isolate,
+                                                             script_details));
   }
 
   return maybe_result;
@@ -3026,7 +3032,7 @@ MaybeHandle<JSFunction> Compiler::GetWrappedFunction(
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
                  "V8.CompileDeserialize");
     maybe_result = CodeSerializer::Deserialize(isolate, cached_data, source,
-                                               script_details.origin_options);
+                                               script_details);
     if (maybe_result.is_null()) {
       // Deserializer failed. Fall through to compile.
       compile_timer.set_consuming_code_cache_failed();
