@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f865a7fd_886a2549",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-28T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eb836a8_684da85d",
+      "range": {
+        "startLine": 7,
+        "startChar": 22,
+        "endLine": 7,
+        "endChar": 27
+      },
+      "revId": "33d53c81f1516d4d489728416b3614ee292d2a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6800095_02f5b429",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-28T09:56:45Z",
       "side": 1,
       "message": "nit: Add newline after description and before footer.",
+      "range": {
+        "startLine": 10,
+        "startChar": 101,
+        "endLine": 10,
+        "endChar": 107
+      },
+      "revId": "33d53c81f1516d4d489728416b3614ee292d2a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b250cdd6_f6f8403f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-28T11:33:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6800095_02f5b429",
       "range": {
         "startLine": 10,
         "startChar": 101,
