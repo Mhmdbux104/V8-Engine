@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ea7573_858e0a3f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-28T04:56:46Z",
+      "side": 1,
+      "message": "I think this is a little misleading, maybe try\n\n[fuzzer] Only pick mutable fields for struct.set",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 41
+      },
+      "revId": "7327323fc545dd3a675a17fb4f5c48c3fc9651a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ea6192_4ce8c651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-28T04:56:46Z",
+      "side": 1,
+      "message": "Thanks, LGTM apart from the commit message.",
+      "revId": "7327323fc545dd3a675a17fb4f5c48c3fc9651a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
