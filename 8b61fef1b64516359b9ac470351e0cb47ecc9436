@@ -128,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64fa26ab_23894493",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T08:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ffe45d_2c544751",
+      "range": {
+        "startLine": 1040,
+        "startChar": 10,
+        "endLine": 1040,
+        "endChar": 13
+      },
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9e4d4d8_c13033cb",
@@ -181,6 +205,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48719c0b_6d958f25",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2094,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T08:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6b91919_dbac0449",
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ea7acff_bef6aa1a",
@@ -217,6 +259,54 @@
       "writtenOn": "2021-09-27T11:47:37Z",
       "side": 1,
       "message": "As Thibaud pointed out to me, there is a problem here: AddSignature will only actually add the signature to the module if it does not already exist. This means that sometimes you will end up with a module with less than num_functions signatures, therefore less types than expected, which in turn will make the code fail with out-of-bounds reference types, or will mistakenly generate types which correspond to exceptions etc.\nI think we should make a CL first where we rename AddSingature to FindOrAddSingature, and add another AddSignature function which does not deduplicate. @Thibaud WDYT?",
+      "range": {
+        "startLine": 2126,
+        "startChar": 41,
+        "endLine": 2126,
+        "endChar": 53
+      },
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0282d271_bb43350e",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T08:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef3da194_c5f5e656",
+      "range": {
+        "startLine": 2126,
+        "startChar": 41,
+        "endLine": 2126,
+        "endChar": 53
+      },
+      "revId": "8b61fef1b64516359b9ac470351e0cb47ecc9436",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5076340f_afeb2331",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2126,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T08:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ea7acff_bef6aa1a",
       "range": {
         "startLine": 2126,
         "startChar": 41,
