@@ -51,6 +51,24 @@
       "parentUuid": "687281fb_7facbf13",
       "revId": "6b49579e89424bf2c1533b4e91f656054a8bfc57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c29ebc9_41607eea",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-09-28T09:44:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3adab145_ce18319f",
+      "revId": "6b49579e89424bf2c1533b4e91f656054a8bfc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
