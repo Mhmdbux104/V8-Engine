@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188f530d_9567a5e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-28T22:19:53Z",
+      "side": 1,
+      "message": "Hi Nico, here\u0027s another small cleanup opportunity.",
+      "revId": "fce911eb25db649d662cecbb592f0cc4277bfa38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
