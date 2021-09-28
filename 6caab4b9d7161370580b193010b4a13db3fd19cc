@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a3b63c0_92660bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-28T20:50:24Z",
+      "side": 1,
+      "message": "Review ping. With the shared heap snapshot CL finished, this should be ready to go (pending further review). The plan is submit the CL chain together.",
+      "revId": "6caab4b9d7161370580b193010b4a13db3fd19cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
