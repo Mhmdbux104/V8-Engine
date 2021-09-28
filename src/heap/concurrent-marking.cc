@@ -448,15 +448,6 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
   {
     TimedScope scope(&time_ms);
 
-    {
-      Ephemeron ephemeron;
-
-      while (weak_objects_->current_ephemerons.Pop(task_id, &ephemeron)) {
-        if (visitor.ProcessEphemeron(ephemeron.key, ephemeron.value)) {
-          ephemeron_marked = true;
-        }
-      }
-    }
     bool is_per_context_mode = local_marking_worklists.IsPerContextMode();
     bool done = false;
     while (!done) {
@@ -518,6 +509,12 @@ void ConcurrentMarking::Run(JobDelegate* delegate,
 
     if (done) {
       Ephemeron ephemeron;
+
+      while (weak_objects_->current_ephemerons.Pop(task_id, &ephemeron)) {
+        if (visitor.ProcessEphemeron(ephemeron.key, ephemeron.value)) {
+          ephemeron_marked = true;
+        }
+      }
 
       while (weak_objects_->discovered_ephemerons.Pop(task_id, &ephemeron)) {
         if (visitor.ProcessEphemeron(ephemeron.key, ephemeron.value)) {

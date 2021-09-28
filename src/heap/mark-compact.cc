@@ -29,6 +29,7 @@
 #include "src/heap/marking-barrier.h"
 #include "src/heap/marking-visitor-inl.h"
 #include "src/heap/marking-visitor.h"
+#include "src/heap/marking-worklist.h"
 #include "src/heap/memory-measurement-inl.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/object-stats.h"
@@ -1762,11 +1763,25 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
   CHECK(local_marking_worklists()->IsEmpty());
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
   CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
+
+#if DEBUG
+  Ephemeron ephemeron;
+
+  weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
+
+  while (weak_objects_.current_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
+    CHECK(!ProcessEphemeron(ephemeron.key, ephemeron.value));
+  }
+#endif
 }
 
 bool MarkCompactCollector::ProcessEphemerons() {
   Ephemeron ephemeron;
   bool ephemeron_marked = false;
+
+  // Drain marking worklist and push discovered ephemerons into
+  // discovered_ephemerons.
+  DrainMarkingWorklist();
 
   // Drain current_ephemerons and push ephemerons where key and value are still
   // unreachable into next_ephemerons.
@@ -1775,10 +1790,6 @@ bool MarkCompactCollector::ProcessEphemerons() {
       ephemeron_marked = true;
     }
   }
-
-  // Drain marking worklist and push discovered ephemerons into
-  // discovered_ephemerons.
-  DrainMarkingWorklist();
 
   // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
   // before) and push ephemerons where key and value are still unreachable into
