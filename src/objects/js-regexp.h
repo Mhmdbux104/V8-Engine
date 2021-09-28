@@ -161,56 +161,47 @@ class JSRegExp : public TorqueGeneratedJSRegExp<JSRegExp, JSObject> {
   static const int kTagIndex = 0;
   static const int kSourceIndex = kTagIndex + 1;
   static const int kFlagsIndex = kSourceIndex + 1;
-  static const int kDataIndex = kFlagsIndex + 1;
-
-  // TODO(jgruber): Rename kDataIndex to something more appropriate.
-  // There is no 'data' field, kDataIndex is just a marker for the
-  // first non-generic index.
-  static constexpr int kMinDataArrayLength = kDataIndex;
+  static const int kFirstTypeSpecificIndex = kFlagsIndex + 1;
+  static constexpr int kMinDataArrayLength = kFirstTypeSpecificIndex;
 
   // The data fields are used in different ways depending on the
   // value of the tag.
   // Atom regexps (literal strings).
-  static const int kAtomPatternIndex = kDataIndex;
-
+  static const int kAtomPatternIndex = kFirstTypeSpecificIndex;
   static const int kAtomDataSize = kAtomPatternIndex + 1;
 
-  // Irregexp compiled code or trampoline to interpreter for Latin1. If
-  // compilation fails, this fields hold an exception object that should be
-  // thrown if the regexp is used again.
-  static const int kIrregexpLatin1CodeIndex = kDataIndex;
-  // Irregexp compiled code or trampoline to interpreter for UC16.  If
-  // compilation fails, this fields hold an exception object that should be
-  // thrown if the regexp is used again.
-  static const int kIrregexpUC16CodeIndex = kDataIndex + 1;
-  // Bytecode to interpret the regexp for Latin1. Contains kUninitializedValue
-  // if we haven't compiled the regexp yet, regexp are always compiled or if
-  // tier-up has happened (i.e. when kIrregexpLatin1CodeIndex contains native
-  // irregexp code).
-  static const int kIrregexpLatin1BytecodeIndex = kDataIndex + 2;
-  // Bytecode to interpret the regexp for UC16. Contains kUninitializedValue if
-  // we haven't compiled the regxp yet, regexp are always compiled or if tier-up
-  // has happened (i.e. when kIrregexpUC16CodeIndex contains native irregexp
+  // A Code object or a Smi marker value equal to kUninitializedValue.
+  static const int kIrregexpLatin1CodeIndex = kFirstTypeSpecificIndex;
+  static const int kIrregexpUC16CodeIndex = kIrregexpLatin1CodeIndex + 1;
+  // Bytecode to interpret the regexp. Contains kUninitializedValue if we
+  // haven't compiled the regexp yet, regexp are always compiled or if tier-up
+  // has happened (i.e. when kIrregexpLatin1CodeIndex contains native irregexp
   // code).
-  static const int kIrregexpUC16BytecodeIndex = kDataIndex + 3;
+  static const int kIrregexpLatin1BytecodeIndex = kIrregexpUC16CodeIndex + 1;
+  static const int kIrregexpUC16BytecodeIndex =
+      kIrregexpLatin1BytecodeIndex + 1;
   // Maximal number of registers used by either Latin1 or UC16.
   // Only used to check that there is enough stack space
-  static const int kIrregexpMaxRegisterCountIndex = kDataIndex + 4;
+  static const int kIrregexpMaxRegisterCountIndex =
+      kIrregexpUC16BytecodeIndex + 1;
   // Number of captures in the compiled regexp.
-  static const int kIrregexpCaptureCountIndex = kDataIndex + 5;
+  static const int kIrregexpCaptureCountIndex =
+      kIrregexpMaxRegisterCountIndex + 1;
   // Maps names of named capture groups (at indices 2i) to their corresponding
   // (1-based) capture group indices (at indices 2i + 1).
-  static const int kIrregexpCaptureNameMapIndex = kDataIndex + 6;
+  static const int kIrregexpCaptureNameMapIndex =
+      kIrregexpCaptureCountIndex + 1;
   // Tier-up ticks are set to the value of the tier-up ticks flag. The value is
   // decremented on each execution of the bytecode, so that the tier-up
   // happens once the ticks reach zero.
   // This value is ignored if the regexp-tier-up flag isn't turned on.
-  static const int kIrregexpTicksUntilTierUpIndex = kDataIndex + 7;
+  static const int kIrregexpTicksUntilTierUpIndex =
+      kIrregexpCaptureNameMapIndex + 1;
   // A smi containing either the backtracking limit or kNoBacktrackLimit.
   // TODO(jgruber): If needed, this limit could be packed into other fields
   // above to save space.
-  static const int kIrregexpBacktrackLimit = kDataIndex + 8;
-  static const int kIrregexpDataSize = kDataIndex + 9;
+  static const int kIrregexpBacktrackLimit = kIrregexpTicksUntilTierUpIndex + 1;
+  static const int kIrregexpDataSize = kIrregexpBacktrackLimit + 1;
 
   // TODO(mbid,v8:10765): At the moment the EXPERIMENTAL data array conforms
   // to the format of an IRREGEXP data array, with most fields set to some
