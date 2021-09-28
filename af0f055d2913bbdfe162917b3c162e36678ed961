@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666834e7_c6bb056b",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1970,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-28T14:29:04Z",
+      "side": 1,
+      "message": "This one should have been called \"fyi - debug\". Then with this order, the release and debug bots would still be side-by-side...",
+      "range": {
+        "startLine": 1970,
+        "startChar": 52,
+        "endLine": 1970,
+        "endChar": 58
+      },
+      "revId": "af0f055d2913bbdfe162917b3c162e36678ed961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1b462d7_5438f21a",
+        "filename": "generated/luci-milo.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 2034,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-28T14:29:04Z",
+      "side": 1,
+      "message": "Can you maybe create some meaningful subcategories? It is now a bit odd that all the goma/reclient experiment builders are scattered throughout this file. Maybe categories:\n\nMac, Reclient, FYI, Heap Sandbox, Features\n\nReclient gets all reclient and goma builders. Put iOS also to mac. The two fyi bots, all gcc, gcov, bazel and predictable to FYI. The rest are feature builders. Heap sandbox gets its own category as we have 4 builders now.",
+      "range": {
+        "startLine": 2034,
+        "startChar": 71,
+        "endLine": 2034,
+        "endChar": 75
+      },
+      "revId": "af0f055d2913bbdfe162917b3c162e36678ed961",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
