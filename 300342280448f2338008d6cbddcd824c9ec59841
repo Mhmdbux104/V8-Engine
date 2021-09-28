@@ -22,6 +22,30 @@
       },
       "revId": "300342280448f2338008d6cbddcd824c9ec59841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3684a829_77cea05e",
+        "filename": "src/torque/implementation-visitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5184,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-28T20:14:33Z",
+      "side": 0,
+      "message": "With this change, ShouldGenerateVerify for HeapObject becomes false because HeapObject specifies @doNotGenerateCppClass. Thus, this \"if\" case becomes unused.",
+      "parentUuid": "e5e86ab2_92b1c3f4",
+      "range": {
+        "startLine": 5177,
+        "startChar": 5,
+        "endLine": 5184,
+        "endChar": 16
+      },
+      "revId": "300342280448f2338008d6cbddcd824c9ec59841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
