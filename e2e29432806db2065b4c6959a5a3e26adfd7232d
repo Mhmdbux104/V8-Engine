@@ -16,6 +16,23 @@
       "message": "ninja lgtm",
       "revId": "e2e29432806db2065b4c6959a5a3e26adfd7232d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc2de4e_84a0f1dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-28T17:59:56Z",
+      "side": 1,
+      "message": "Thanks Marja!",
+      "revId": "e2e29432806db2065b4c6959a5a3e26adfd7232d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
