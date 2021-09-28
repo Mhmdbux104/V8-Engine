@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "088f4ebb_375e3370",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-28T09:31:30Z",
+      "side": 1,
+      "message": "LGTM with one small comment.",
+      "revId": "6b49579e89424bf2c1533b4e91f656054a8bfc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687281fb_7facbf13",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-28T09:31:30Z",
+      "side": 1,
+      "message": "Is this needed? I think this is an artifact of your IDE.",
+      "revId": "6b49579e89424bf2c1533b4e91f656054a8bfc57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
