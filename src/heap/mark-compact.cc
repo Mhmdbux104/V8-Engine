@@ -29,6 +29,7 @@
 #include "src/heap/marking-barrier.h"
 #include "src/heap/marking-visitor-inl.h"
 #include "src/heap/marking-visitor.h"
+#include "src/heap/marking-worklist.h"
 #include "src/heap/memory-measurement-inl.h"
 #include "src/heap/memory-measurement.h"
 #include "src/heap/object-stats.h"
@@ -1718,11 +1719,13 @@ void MarkCompactCollector::RevisitObject(HeapObject obj) {
 }
 
 void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
-  bool work_to_do = true;
+  bool another_iteration = true;
+  bool use_concurrent_markers = true;
+
   int iterations = 0;
   int max_iterations = FLAG_ephemeron_fixpoint_iterations;
 
-  while (work_to_do) {
+  while (another_iteration) {
     PerformWrapperTracing();
 
     if (iterations >= max_iterations) {
@@ -1736,37 +1739,63 @@ void MarkCompactCollector::ProcessEphemeronsUntilFixpoint() {
     weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
     heap()->concurrent_marking()->set_ephemeron_marked(false);
 
+    bool ephemeron_marked_main_thread;
+
     {
       TRACE_GC(heap()->tracer(),
                GCTracer::Scope::MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING);
 
-      if (FLAG_parallel_marking) {
+      if (FLAG_parallel_marking && use_concurrent_markers) {
         heap_->concurrent_marking()->RescheduleJobIfNeeded(
             TaskPriority::kUserBlocking);
       }
 
-      work_to_do = ProcessEphemerons();
-      FinishConcurrentMarking();
+      ephemeron_marked_main_thread = ProcessEphemerons();
+      if (use_concurrent_markers) FinishConcurrentMarking();
     }
 
     CHECK(weak_objects_.current_ephemerons.IsEmpty());
     CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
 
-    work_to_do = work_to_do || !local_marking_worklists()->IsEmpty() ||
-                 heap()->concurrent_marking()->ephemeron_marked() ||
-                 !local_marking_worklists()->IsEmbedderEmpty() ||
-                 !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
+    another_iteration =
+        ephemeron_marked_main_thread || !local_marking_worklists()->IsEmpty() ||
+        heap()->concurrent_marking()->ephemeron_marked() ||
+        !local_marking_worklists()->IsEmbedderEmpty() ||
+        !heap()->local_embedder_heap_tracer()->IsRemoteTracingDone();
+    if (!another_iteration && use_concurrent_markers) {
+      // We want to run at least one iteration sequentially on the main thread.
+      // With multiple threads it could happen that an object is marked after
+      // ephemerons are processed and we could miss to apply ephemeron semantics
+      // on an object.
+      use_concurrent_markers = false;
+      another_iteration = true;
+    }
     ++iterations;
   }
 
+  DCHECK(!use_concurrent_markers);
   CHECK(local_marking_worklists()->IsEmpty());
   CHECK(weak_objects_.current_ephemerons.IsEmpty());
   CHECK(weak_objects_.discovered_ephemerons.IsEmpty());
+
+#if DEBUG
+  Ephemeron ephemeron;
+
+  weak_objects_.current_ephemerons.Swap(weak_objects_.next_ephemerons);
+
+  while (weak_objects_.current_ephemerons.Pop(kMainThreadTask, &ephemeron)) {
+    CHECK(!ProcessEphemeron(ephemeron.key, ephemeron.value));
+  }
+#endif
 }
 
 bool MarkCompactCollector::ProcessEphemerons() {
   Ephemeron ephemeron;
   bool ephemeron_marked = false;
+
+  // Drain marking worklist and push discovered ephemerons into
+  // discovered_ephemerons.
+  DrainMarkingWorklist();
 
   // Drain current_ephemerons and push ephemerons where key and value are still
   // unreachable into next_ephemerons.
@@ -1775,10 +1804,6 @@ bool MarkCompactCollector::ProcessEphemerons() {
       ephemeron_marked = true;
     }
   }
-
-  // Drain marking worklist and push discovered ephemerons into
-  // discovered_ephemerons.
-  DrainMarkingWorklist();
 
   // Drain discovered_ephemerons (filled in the drain MarkingWorklist-phase
   // before) and push ephemerons where key and value are still unreachable into
