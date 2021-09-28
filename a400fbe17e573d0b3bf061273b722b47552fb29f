@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "503dfcc8_e7d5e602",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-28T08:32:30Z",
+      "side": 1,
+      "message": "The DCHECK is used to ensure that InitReservation() does not break the alignment by GetAddressHint(). And it failed because when near code range is not enabled or could not be found, the returned value of GetAddressHint() would be a random address and that might not be aligned to page size.\n\nThis DCHECK is unnecessary because we already pass page_allocator-\u003eAllocatePageSize() as a parameter to GetAddressHint(), and if it returned a near code range, it should be properly aligned.",
+      "revId": "a400fbe17e573d0b3bf061273b722b47552fb29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
