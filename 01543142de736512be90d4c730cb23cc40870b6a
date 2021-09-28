@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c313b33d_e8036b54",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-28T10:24:44Z",
+      "side": 1,
+      "message": "This is also somewhat misleading, GetValueType can already generate function signatures. Maybe \"Simplify generating function references\"?",
+      "revId": "01543142de736512be90d4c730cb23cc40870b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb56794_80349fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-28T10:24:44Z",
+      "side": 1,
+      "message": "LGTM with a few minor comments.",
+      "revId": "01543142de736512be90d4c730cb23cc40870b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1535ea25_8b073c56",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-28T10:24:44Z",
+      "side": 1,
+      "message": "Can you please add a small comment above the declaration to explain the difference with AddSignature?",
+      "revId": "01543142de736512be90d4c730cb23cc40870b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32225c9f_c0a8173a",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2086,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-09-28T10:24:44Z",
+      "side": 1,
+      "message": "Can be simplified to:\n  num_types +\u003d num_structs + num_arrays;",
+      "revId": "01543142de736512be90d4c730cb23cc40870b6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
