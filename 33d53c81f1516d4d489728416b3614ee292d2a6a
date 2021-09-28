@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d60875_60778299",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2021-09-28T08:37:23Z",
+      "side": 1,
+      "message": "About skip case, i has a question:\nhttps://groups.google.com/g/v8-dev/c/mi518ZezV1k",
+      "revId": "33d53c81f1516d4d489728416b3614ee292d2a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
