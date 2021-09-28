@@ -62,6 +62,75 @@
       },
       "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c5a326_64ab12ed",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2661,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T12:06:48Z",
+      "side": 1,
+      "message": "as on x64: a separate helper would likely be more readable",
+      "range": {
+        "startLine": 2657,
+        "startChar": 0,
+        "endLine": 2661,
+        "endChar": 64
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61b611c3_a099e725",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2674,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T12:06:48Z",
+      "side": 1,
+      "message": "x86 is so brittle :(",
+      "range": {
+        "startLine": 2674,
+        "startChar": 0,
+        "endLine": 2674,
+        "endChar": 26
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3ae891_e2f92e5d",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2590,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-28T12:06:48Z",
+      "side": 1,
+      "message": "How about adding a IsInRange helper or so (and use it in CmpInstanceTypeRange as well?)",
+      "range": {
+        "startLine": 2587,
+        "startChar": 0,
+        "endLine": 2590,
+        "endChar": 72
+      },
+      "revId": "0c2ade76e567dbdd8c9b84b88b18b052f24b4fb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
