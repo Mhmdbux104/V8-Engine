@@ -33,6 +33,24 @@
       "message": "I agree that we should go for that option, however, I\u0027d prefer to have a way to detect and fail (ideally statically) when we miss adding a new field to the custom printer (same issue as with your other CL removing @noVerifier).",
       "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4a26bd_e3cb0a2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-28T20:23:38Z",
+      "side": 1,
+      "message": "Thanks for the advice! I think that static verification of custom printers may be outside the scope of this change though: there is already a requirement that any class which uses DECL_PRINTER needs some upkeep in that custom printer whenever fields are changed. Unlike verifiers, where it is rare to ignore the generated function, the majority of classes still use custom printers, so I\u0027m a little hesitant to scatter static assertions across them all. Also unlike verifiers, nothing dangerous happens if a printer is not updated.",
+      "parentUuid": "d7197499_53d2e0f3",
+      "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
