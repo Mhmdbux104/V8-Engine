@@ -33,6 +33,7 @@ DEFAULT_SUITES = ["mjsunit", "webkit", "benchmarks"]
 class NumFuzzer(base_runner.BaseTestRunner):
   def __init__(self, *args, **kwargs):
     super(NumFuzzer, self).__init__(*args, **kwargs)
+    self.no_fail = True
 
   @property
   def framework_name(self):
@@ -124,9 +125,7 @@ class NumFuzzer(base_runner.BaseTestRunner):
 
   def _runner_flags(self):
     """Extra default flags specific to the test runner implementation."""
-    flags = ['--no-abort-on-contradictory-flags', '--testing-d8-test-runner']
-    if self.infra_staging:
-      flags.append('--no-fail')
+    flags = ['--no-abort-on-contradictory-flags', '--testing-d8-test-runner', '--no-fail']
     return flags
 
   def _get_statusfile_variables(self, options):
