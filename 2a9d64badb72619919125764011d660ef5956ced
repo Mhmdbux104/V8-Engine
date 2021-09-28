@@ -67,6 +67,24 @@
       "message": "nit: Can you maybe add STATIC_ASSERTs for the offsets? I think it is really easy to mess this up when new fields are added or existing ones removed.",
       "revId": "2a9d64badb72619919125764011d660ef5956ced",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7b0b23_00c7395b",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-28T14:15:12Z",
+      "side": 1,
+      "message": "What kind of asserts would you suggest? The rewrite to the \u0027prev + 1\u0027 style was intended to make this more robust for modifications.",
+      "parentUuid": "7a24e359_4fd818f0",
+      "revId": "2a9d64badb72619919125764011d660ef5956ced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
