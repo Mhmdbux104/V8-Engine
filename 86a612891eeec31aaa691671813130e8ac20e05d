@@ -16,6 +16,75 @@
       "message": "Also applied the changes to Construct now.\nSorry the CL is quite a bit larger now, but the additional changes fit nicely.\nCan also create a separate CL though if you prefer.",
       "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9ca86c_8ad5ce0b",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T07:50:26Z",
+      "side": 1,
+      "message": "DCHECK(!AreAliased(argc, target, map, instance_type, flags));",
+      "range": {
+        "startLine": 2608,
+        "startChar": 0,
+        "endLine": 2608,
+        "endChar": 24
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6510d3_f961368d",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T07:50:26Z",
+      "side": 1,
+      "message": "DCHECK(!AreAliased(argc, target, map, instance_type, flags));",
+      "range": {
+        "startLine": 3042,
+        "startChar": 0,
+        "endLine": 3042,
+        "endChar": 24
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cedc7888_4c5d6558",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T07:50:26Z",
+      "side": 1,
+      "message": "Can you also add the DCHECK(!AreAliased(value, scratch)) everywhere?\nI\u0027m picking on this, since it bit me so many times in past due manual register selection :P",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 39
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
