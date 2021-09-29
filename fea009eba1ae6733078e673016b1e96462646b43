@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74ad1c6d_d837a94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T13:26:24Z",
+      "side": 1,
+      "message": "ptal, this is the first step towards prologue/epilogue extraction. For now I just disentangle the code and don\u0027t introduce the actual prologue, that will happen in the followup. ",
+      "revId": "fea009eba1ae6733078e673016b1e96462646b43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
