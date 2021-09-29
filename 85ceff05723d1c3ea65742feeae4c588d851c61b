@@ -16,6 +16,23 @@
       "message": "ping",
       "revId": "85ceff05723d1c3ea65742feeae4c588d851c61b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22756749_6f51d75a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-29T10:28:44Z",
+      "side": 1,
+      "message": "lgtm\n\nDid you try enabling the check on a Blink CL to avoid the reland/revert dance?",
+      "revId": "85ceff05723d1c3ea65742feeae4c588d851c61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
