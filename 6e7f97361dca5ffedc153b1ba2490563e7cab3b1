@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eabac8d_fc325bf1",
+        "filename": "src/codegen/external-reference.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T11:03:40Z",
+      "side": 1,
+      "message": "Added it to the comment, thanks!",
+      "parentUuid": "69a53fd1_4b1b51fc",
+      "revId": "6e7f97361dca5ffedc153b1ba2490563e7cab3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea66eb83_2e4b9dc4",
@@ -48,6 +66,30 @@
       "writtenOn": "2021-09-29T08:58:28Z",
       "side": 1,
       "message": "This already follows from the invariant.",
+      "range": {
+        "startLine": 308,
+        "startChar": 46,
+        "endLine": 309,
+        "endChar": 51
+      },
+      "revId": "6e7f97361dca5ffedc153b1ba2490563e7cab3b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1b6450_6c698a51",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T11:03:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea66eb83_2e4b9dc4",
       "range": {
         "startLine": 308,
         "startChar": 46,

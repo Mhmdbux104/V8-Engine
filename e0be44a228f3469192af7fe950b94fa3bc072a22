@@ -343,6 +343,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a0fa7c9_199027fd",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T11:03:40Z",
+      "side": 1,
+      "message": "At this point I\u0027m not sure how to obtain the FP parameter count, could you give me a hint?",
+      "parentUuid": "8cfe1479_fee01249",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0b876b_5965fe4d",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 4
