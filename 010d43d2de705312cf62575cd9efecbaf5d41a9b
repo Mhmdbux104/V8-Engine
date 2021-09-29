@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071b8c18_3e6854cf",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-29T18:49:34Z",
+      "side": 1,
+      "message": "nit: Not really important... but what I didn\u0027t see was that because of the removed condition, we also don\u0027t need this variable any more... return of list directly is neater...",
+      "range": {
+        "startLine": 132,
+        "startChar": 11,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "010d43d2de705312cf62575cd9efecbaf5d41a9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
