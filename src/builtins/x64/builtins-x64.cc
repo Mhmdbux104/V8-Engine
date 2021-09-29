@@ -232,6 +232,20 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   //  -- Slot 1 / sp[3*kSystemPointerSize]  number of arguments (tagged)
   //  -- Slot 0 / sp[4*kSystemPointerSize]  context
   // -----------------------------------
+
+  // The AdaptShadowStack gadget needs to be here.
+  {
+    Label post_adapt_shadow_stack;
+    __ jmp(&post_adapt_shadow_stack);
+    masm->isolate()
+        ->heap()
+        ->SetConstructStubCreateDeoptAdaptShadowStackPCOffset(
+            masm->pc_offset());
+    __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+            RelocInfo::CODE_TARGET);
+    __ bind(&post_adapt_shadow_stack);
+  }
+
   // Deoptimizer enters here.
   masm->isolate()->heap()->SetConstructStubCreateDeoptPCOffset(
       masm->pc_offset());
@@ -287,6 +301,19 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   //  -- sp[3*kSystemPointerSize]  number of arguments
   //  -- sp[4*kSystemPointerSize]  context
   // -----------------------------------
+
+  // The AdaptShadowStack gadget needs to be here.
+  {
+    Label post_adapt_shadow_stack;
+    __ jmp(&post_adapt_shadow_stack);
+    masm->isolate()
+        ->heap()
+        ->SetConstructStubInvokeDeoptAdaptShadowStackPCOffset(
+            masm->pc_offset());
+    __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+            RelocInfo::CODE_TARGET);
+    __ bind(&post_adapt_shadow_stack);
+  }
 
   // Store offset of return address for deoptimizer.
   masm->isolate()->heap()->SetConstructStubInvokeDeoptPCOffset(
@@ -1650,7 +1677,25 @@ static void Generate_InterpreterEnterBytecode(MacroAssembler* masm) {
   __ jmp(kJavaScriptCallCodeStartRegister);
 }
 
+namespace {
+
+void Generate_CallToAdaptShadowStack(MacroAssembler* masm) {
+  Label post_adapt_shadow_stack;
+  __ jmp(&post_adapt_shadow_stack);
+  masm->isolate()->heap()->SetDeoptHelperAdaptShadowStackPCOffset(
+      masm->pc_offset());
+  __ Call(BUILTIN_CODE(masm->isolate(), AdaptShadowStack),
+          RelocInfo::CODE_TARGET);
+  __ bind(&post_adapt_shadow_stack);
+  masm->isolate()->heap()->SetDeoptHelperPostAdaptShadowStackPCOffset(
+      masm->pc_offset());
+}
+
+}  // namespace
+
 void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
+
   // Get bytecode array and bytecode offset from the stack frame.
   __ movq(kInterpreterBytecodeArrayRegister,
           Operand(rbp, InterpreterFrameConstants::kBytecodeArrayFromFp));
@@ -1696,6 +1741,7 @@ void Builtins::Generate_InterpreterEnterAtNextBytecode(MacroAssembler* masm) {
 }
 
 void Builtins::Generate_InterpreterEnterAtBytecode(MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_InterpreterEnterBytecode(masm);
 }
 
@@ -1902,20 +1948,24 @@ void Generate_ContinueToBuiltinHelper(MacroAssembler* masm,
 }  // namespace
 
 void Builtins::Generate_ContinueToCodeStubBuiltin(MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_ContinueToBuiltinHelper(masm, false, false);
 }
 
 void Builtins::Generate_ContinueToCodeStubBuiltinWithResult(
     MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_ContinueToBuiltinHelper(masm, false, true);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltin(MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_ContinueToBuiltinHelper(masm, true, false);
 }
 
 void Builtins::Generate_ContinueToJavaScriptBuiltinWithResult(
     MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_ContinueToBuiltinHelper(masm, true, true);
 }
 
@@ -2795,6 +2845,55 @@ void Builtins::Generate_BaselineOnStackReplacement(MacroAssembler* masm) {
   __ movq(kContextRegister,
           MemOperand(rbp, BaselineFrameConstants::kContextOffset));
   return OnStackReplacement(masm, false);
+}
+
+void Builtins::Generate_AdaptShadowStack(MacroAssembler* masm) {
+  // for now, just return until the code below is done.
+  // __ ret(0);
+
+  Register count_reg = kAdaptShadowStackCountRegister;
+  Label keep_going;
+  __ popq(kScratchRegister);
+  __ decl(count_reg);
+  // Label AdaptShadowStackDispatch
+  //
+  masm->isolate()->heap()->SetAdaptShadowStackDispatchPCOffset(
+      masm->pc_offset());
+  __ cmpl(count_reg, Immediate(0));
+  __ j(not_equal, &keep_going);
+
+  __ popq(kAdaptShadowStackCountRegister);
+  __ popq(kScratchRegister);
+
+  // Also eliminate the NotifyDeoptimized address sitting on top of
+  // the stack.
+  __ addq(rsp, Immediate(kPCOnStackSize));
+
+  __ jmp(Operand(kRootRegister, IsolateData::BuiltinEntrySlotOffset(
+                                    Builtin::kNotifyDeoptimized)));
+  __ int3();  // Should never reach here.
+
+  __ bind(&keep_going);
+  Register id = kScratchRegister;
+  __ popq(id);
+  // we jump to different builtins based on the id we discovered.
+  const auto builtins =
+      Deoptimizer::GetDeoptimizationHelperEntries(masm->isolate()->heap());
+  // If the number of builtins gets too big, our approach is a poor one.
+  CHECK_LT(builtins.size(), 25);
+  for (unsigned long i = 0; i < builtins.size(); i++) {
+    Label next;
+    __ cmpl(id, Immediate(static_cast<int>(i)));
+    __ j(not_equal, &next);
+    std::pair<Builtin, int> entry = builtins[i];
+    int offset = IsolateData::BuiltinEntrySlotOffset(entry.first);
+    __ movq(id, Operand(kRootRegister, offset));
+    __ addq(id, Immediate(entry.second));
+    __ jmp(id);
+    __ bind(&next);
+  }
+
+  __ int3();  // Should not reach this point.
 }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -4366,6 +4465,7 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   }
   __ popq(rax);
 
+  __ movq(r8, rax);
   __ movq(rsp, Operand(rax, Deoptimizer::caller_frame_top_offset()));
 
   // Replace the current (input) frame with the output frames.
@@ -4403,6 +4503,9 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
   __ PushQuad(Operand(rbx, FrameDescription::pc_offset()));
   __ PushQuad(Operand(rbx, FrameDescription::continuation_offset()));
 
+  // Push things the shadow stack needs.
+  __ pushq(r8);  // The deoptimizer.
+
   // Push the registers from the last output frame.
   for (int i = 0; i < kNumberOfRegisters; i++) {
     int offset =
@@ -4422,12 +4525,53 @@ void Generate_DeoptimizationEntry(MacroAssembler* masm,
     __ popq(r);
   }
 
+  // TODO(mvstanton): I believe this has to move to the end of the stack
+  // discipline fixup process.
   __ movb(__ ExternalReferenceAsOperand(
               ExternalReference::stack_is_iterable_address(isolate)),
           Immediate(1));
 
+  // Now, we need to push the IDs onto the stack for the AdaptShadowStack
+  // gadget to transform into valid return addresses brought into alignment
+  // with the return addresses as copied to the stack in the output frames
+  // above.
+  __ popq(rax);  // Pop the deoptimizer into rax.
+
+  // Save things that will be restored at the end.
+  __ pushq(kScratchRegister);
+  __ pushq(kAdaptShadowStackCountRegister);
+
+  __ movl(kAdaptShadowStackCountRegister,
+          Operand(rax, Deoptimizer::shadow_stack_count_offset()));
+  __ movq(rax, Operand(rax, Deoptimizer::shadow_stack_ids_offset()));
+
+  Label start_pushes, end_pushes;
+  // rax now points to the start of the stack ids array.
+
+  __ movl(kScratchRegister, Immediate(0));
+  __ bind(&start_pushes);
+  __ cmpl(kScratchRegister, kAdaptShadowStackCountRegister);
+  __ j(equal, &end_pushes);
+  __ pushq(Operand(rax, kScratchRegister, times_system_pointer_size, 0));
+  __ addl(kScratchRegister, Immediate(1));
+  __ jmp(&start_pushes);
+  __ bind(&end_pushes);
+
+  // Now, jump to AdaptShadowStack!
+  // Note that the stack has 3 extra words to be popped by AdaptShadowStack:
+  // the kAdaptShadowStackCountRegister
+  // kScratchRegister
+  // the NotifyDeoptimized builtin code start address.
+  int offset = IsolateData::BuiltinEntrySlotOffset(Builtin::kAdaptShadowStack);
+  int small_offset =
+      masm->isolate()->heap()->adapt_shadow_stack_dispatch_pc_offset().value();
+  __ movq(kScratchRegister, Operand(kRootRegister, offset));
+  __ addq(kScratchRegister, Immediate(small_offset));
+  __ jmp(kScratchRegister);
+
   // Return to the continuation point.
-  __ ret(0);
+  __ int3();  // should not reach here anymore.
+  // __ ret(0);
 }
 
 }  // namespace
@@ -4609,11 +4753,13 @@ void Generate_BaselineOrInterpreterEntry(MacroAssembler* masm,
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtBytecode(
     MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_BaselineOrInterpreterEntry(masm, false);
 }
 
 void Builtins::Generate_BaselineOrInterpreterEnterAtNextBytecode(
     MacroAssembler* masm) {
+  Generate_CallToAdaptShadowStack(masm);
   Generate_BaselineOrInterpreterEntry(masm, true);
 }
 

@@ -320,6 +320,16 @@ class Symbol;
     ConstructStubCreateDeoptPCOffset)                                          \
   V(Smi, construct_stub_invoke_deopt_pc_offset,                                \
     ConstructStubInvokeDeoptPCOffset)                                          \
+  V(Smi, deopt_helper_adapt_shadow_stack_pc_offset,                            \
+    DeoptHelperAdaptShadowStackPCOffset)                                       \
+  V(Smi, deopt_helper_post_adapt_shadow_stack_pc_offset,                       \
+    DeoptHelperPostAdaptShadowStackPCOffset)                                   \
+  V(Smi, construct_stub_create_deopt_adapt_shadow_stack_pc_offset,             \
+    ConstructStubCreateDeoptAdaptShadowStackPCOffset)                          \
+  V(Smi, construct_stub_invoke_deopt_adapt_shadow_stack_pc_offset,             \
+    ConstructStubInvokeDeoptAdaptShadowStackPCOffset)                          \
+  V(Smi, adapt_shadow_stack_dispatch_pc_offset,                                \
+    AdaptShadowStackDispatchPCOffset)                                          \
   V(Smi, interpreter_entry_return_pc_offset, InterpreterEntryReturnPCOffset)
 
 // Adapts one INTERNALIZED_STRING_LIST_GENERATOR entry to

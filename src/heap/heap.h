@@ -1185,6 +1185,12 @@ class Heap {
   void SetConstructStubInvokeDeoptPCOffset(int pc_offset);
   void SetInterpreterEntryReturnPCOffset(int pc_offset);
 
+  void SetDeoptHelperAdaptShadowStackPCOffset(int pc_offset);
+  void SetDeoptHelperPostAdaptShadowStackPCOffset(int pc_offset);
+  void SetConstructStubCreateDeoptAdaptShadowStackPCOffset(int pc_offset);
+  void SetConstructStubInvokeDeoptAdaptShadowStackPCOffset(int pc_offset);
+  void SetAdaptShadowStackDispatchPCOffset(int pc_offset);
+
   // Invalidates references in the given {code} object that are referenced
   // transitively from the deoptimization data. Mutates write-protected code.
   void InvalidateCodeDeoptimizationData(Code code);

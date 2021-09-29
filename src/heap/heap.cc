@@ -159,6 +159,41 @@ void Heap_GenerationalEphemeronKeyBarrierSlow(Heap* heap,
   heap->RecordEphemeronKeyWrite(table, slot);
 }
 
+void Heap::SetDeoptHelperAdaptShadowStackPCOffset(int pc_offset) {
+  DCHECK(pc_offset > 0);
+  if (deopt_helper_adapt_shadow_stack_pc_offset().value() > 0) {
+    CHECK_EQ(pc_offset, deopt_helper_adapt_shadow_stack_pc_offset().value());
+    return;
+  }
+  set_deopt_helper_adapt_shadow_stack_pc_offset(Smi::FromInt(pc_offset));
+}
+
+void Heap::SetDeoptHelperPostAdaptShadowStackPCOffset(int pc_offset) {
+  DCHECK(pc_offset > 0);
+  if (deopt_helper_post_adapt_shadow_stack_pc_offset().value() > 0) {
+    CHECK_EQ(pc_offset,
+             deopt_helper_post_adapt_shadow_stack_pc_offset().value());
+    return;
+  }
+  set_deopt_helper_post_adapt_shadow_stack_pc_offset(Smi::FromInt(pc_offset));
+  DCHECK_GT(deopt_helper_post_adapt_shadow_stack_pc_offset().value(),
+            deopt_helper_adapt_shadow_stack_pc_offset().value());
+}
+
+void Heap::SetConstructStubCreateDeoptAdaptShadowStackPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(),
+            construct_stub_create_deopt_adapt_shadow_stack_pc_offset());
+  set_construct_stub_create_deopt_adapt_shadow_stack_pc_offset(
+      Smi::FromInt(pc_offset));
+}
+
+void Heap::SetConstructStubInvokeDeoptAdaptShadowStackPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(),
+            construct_stub_invoke_deopt_adapt_shadow_stack_pc_offset());
+  set_construct_stub_invoke_deopt_adapt_shadow_stack_pc_offset(
+      Smi::FromInt(pc_offset));
+}
+
 void Heap::SetConstructStubCreateDeoptPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::zero(), construct_stub_create_deopt_pc_offset());
   set_construct_stub_create_deopt_pc_offset(Smi::FromInt(pc_offset));
@@ -167,6 +202,11 @@ void Heap::SetConstructStubCreateDeoptPCOffset(int pc_offset) {
 void Heap::SetConstructStubInvokeDeoptPCOffset(int pc_offset) {
   DCHECK_EQ(Smi::zero(), construct_stub_invoke_deopt_pc_offset());
   set_construct_stub_invoke_deopt_pc_offset(Smi::FromInt(pc_offset));
+}
+
+void Heap::SetAdaptShadowStackDispatchPCOffset(int pc_offset) {
+  DCHECK_EQ(Smi::zero(), adapt_shadow_stack_dispatch_pc_offset());
+  set_adapt_shadow_stack_dispatch_pc_offset(Smi::FromInt(pc_offset));
 }
 
 void Heap::SetInterpreterEntryReturnPCOffset(int pc_offset) {
