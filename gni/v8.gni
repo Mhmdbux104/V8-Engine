@@ -93,7 +93,8 @@ declare_args() {
 if (v8_use_external_startup_data == "") {
   # If not specified as a gn arg, use external startup data by default if
   # we're not on ios.
-  v8_use_external_startup_data = !is_ios
+  # TODO(gabylb): zos - temp until Woz is available
+  v8_use_external_startup_data = !is_ios && current_os != "zos"
 }
 
 if (v8_enable_backtrace == "") {
