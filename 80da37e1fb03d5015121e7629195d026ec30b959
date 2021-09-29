@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63f0dbf_9432b80e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:17:44Z",
+      "side": 1,
+      "message": "Nice cleanup, Thanks!",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5a1618_47abc33e",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:17:44Z",
+      "side": 1,
+      "message": "nit: string -\u003e to",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f661272c_9a22927a",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:17:44Z",
+      "side": 1,
+      "message": "nit: This naming is a bit confusing. I would expect to pass in the bytecode *and* the trampoline. Maybe you can add a comment to clarify that the trampoline is implicit (and what it does)?",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3923196_965b08ad",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:17:44Z",
+      "side": 1,
+      "message": "nit: static here is unnecessary",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90394e7_608e2979",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:17:44Z",
+      "side": 1,
+      "message": "nit: static unnecessary.",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
