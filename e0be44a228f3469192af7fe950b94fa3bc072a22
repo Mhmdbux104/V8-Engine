@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57c7c6d_f2c44938",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "I think so, yes. I will leave a TODO in the code.",
+      "parentUuid": "480c31bb_13e6436e",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "75219870_ced16ca3",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22851dc7_752bfb4c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1754,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "19d8e460_80877f47",
+      "range": {
+        "startLine": 1754,
+        "startChar": 27,
+        "endLine": 1754,
+        "endChar": 51
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeba6503_e04a792c",
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "660df6c5_3fe144bc",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeba6503_e04a792c",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f713ab73_dc4a02ab",
@@ -88,6 +148,30 @@
       "writtenOn": "2021-09-28T16:17:34Z",
       "side": 1,
       "message": "Not just any call instruction, but a direct call into C.",
+      "range": {
+        "startLine": 346,
+        "startChar": 44,
+        "endLine": 346,
+        "endChar": 60
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5531b9f6_f0254abd",
+        "filename": "src/compiler/backend/instruction-codes.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f713ab73_dc4a02ab",
       "range": {
         "startLine": 346,
         "startChar": 44,
@@ -121,6 +205,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "238d6b60_b1903419",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ffd032_83a13771",
+      "range": {
+        "startLine": 2924,
+        "startChar": 20,
+        "endLine": 2924,
+        "endChar": 29
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cd4ab7_da956caa",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2924,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ffd032_83a13771",
+      "range": {
+        "startLine": 2924,
+        "startChar": 20,
+        "endLine": 2924,
+        "endChar": 29
+      },
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3961050_d9a7d0f6",
@@ -134,6 +266,24 @@
       "writtenOn": "2021-09-28T16:17:34Z",
       "side": 1,
       "message": "Please make it clear how these new counts relate to ParameterCount().",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc04aec5_dbceeb8a",
+        "filename": "src/compiler/linkage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3961050_d9a7d0f6",
       "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +307,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93e16169_52eb5485",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "We don\u0027t have proper handling of the FP params for now, yet if we omit this case, the mjsunit tests are triggering this failure on arm64 and a similar one on arm:\n\n#\n# Fatal error in ../../src/execution/arm64/simulator-arm64.cc, line 539\n# unreachable code\n#\n\nThe generic BUILTIN_CALL path assumes all parameters are passed in the GP registers, thus supporting calling the slow callback without crashing. The reason for that is that in the mjsunit tests we check the `fast_c_api.supports_fp_params` (which is false on non-simulator builds for arm/arm64), thus we expect that the slow path will be called. And since the slow path passes the arguments as a `const FunctionCallbackInfo\u003cValue\u003e\u0026` (which is a GP argument), the call is made correctly.\nIt seems cumbersome to me to change the code passing a FAST_C_CALL to pass BUILTIN_CALL in cases where FP params are not supported. I could add a comment here and in the simulator-arm64 explaining this.\n\nBottom line: When no direct calls with FP params are supported (which is still the case for the simulator), the tests make sure to use and expect the slow path, which is already supported by this code.",
+      "parentUuid": "2c81b915_d4e66227",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0b876b_5965fe4d",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 4
@@ -168,6 +336,24 @@
       "writtenOn": "2021-09-28T16:17:34Z",
       "side": 1,
       "message": "Why is this the right path for FAST_C_CALL?",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b85cc26_1c0557fc",
+        "filename": "src/execution/arm64/simulator-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T08:04:07Z",
+      "side": 1,
+      "message": "Please see above.",
+      "parentUuid": "7b0b876b_5965fe4d",
       "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
