@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa1f6da_cd266bb6",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T11:38:34Z",
+      "side": 1,
+      "message": "Yes, sounds like a good intern project? :P\n\nSomething along the line of pinning registers during a scope (and making sure we only have runtime overhead in debug builds)",
+      "parentUuid": "77e82536_8c2f1f27",
+      "range": {
+        "startLine": 2608,
+        "startChar": 0,
+        "endLine": 2608,
+        "endChar": 24
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d6510d3_f961368d",
@@ -143,6 +167,24 @@
       "side": 1,
       "message": "Omitted since map is re-assigned in line 2812 below.\nAdding map \u003d noreg here and map \u003d ecx (with potentially another DCHECK(!AreAliased(...)) hurts readability imo and we don\u0027t gain anything in this particular case (even though there is a jump, the flow is pretty linear).",
       "parentUuid": "9dacde95_16c8323f",
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06859e12_a6418920",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T11:38:34Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "dd5794cc_5c35fd1a",
       "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -302,6 +344,30 @@
       "side": 1,
       "message": "For C++ code I agree your suggestion would be nicer to read.\nFor masm however, all modifying functions use out parameters. We can\u0027t just return a register as in your LoadInstanceType example (What register would it be?).\nWe could have\n```\nRegister instance_type \u003d ...;\nLoadInstanceType(map, instance_type);\nIsInRange(instance_type, ...);\n```\nBut I dont\u0027t see any benefit over the current implementation.",
       "parentUuid": "a295c937_cc5148f3",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0657e3_a38b7ef9",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T11:38:34Z",
+      "side": 1,
+      "message": "ugh, yeah you\u0027re right :D",
+      "parentUuid": "19ba5f19_02512630",
       "range": {
         "startLine": 732,
         "startChar": 0,
