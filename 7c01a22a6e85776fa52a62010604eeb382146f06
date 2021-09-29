@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45d7d36c_f47203a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T06:57:59Z",
+      "side": 1,
+      "message": "ptal again, the changes are in ps 1-2.",
+      "revId": "7c01a22a6e85776fa52a62010604eeb382146f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3f61b9_1d05f4a5",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T06:57:59Z",
+      "side": 1,
+      "message": "Minor fix - the kEndMarker may also signal failure if we forget to check for failed(). This can happen basically everywhere since Advance() may set failed_.",
+      "revId": "7c01a22a6e85776fa52a62010604eeb382146f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546b4321_babc2a94",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T06:57:59Z",
+      "side": 1,
+      "message": "This is one such point - the Advance inside HasNamedCaptures may enter the failed state.",
+      "revId": "7c01a22a6e85776fa52a62010604eeb382146f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b13795d_6ccb6256",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1950,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T06:57:59Z",
+      "side": 1,
+      "message": "To preserve old error message behavior (IMO distinguishing kInvalidClassPropertyName isn\u0027t necessary but it\u0027s easier to fix this than to rebaseline tests).",
+      "revId": "7c01a22a6e85776fa52a62010604eeb382146f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec610626_7f121c91",
+        "filename": "src/regexp/regexp-parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2026,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T06:57:59Z",
+      "side": 1,
+      "message": "Just refactoring.",
+      "revId": "7c01a22a6e85776fa52a62010604eeb382146f06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
