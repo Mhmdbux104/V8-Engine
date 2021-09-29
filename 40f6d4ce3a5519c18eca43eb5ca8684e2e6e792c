@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "505905ad_c8a2436c",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-09-29T14:43:29Z",
+      "side": 1,
+      "message": "Done, removed",
+      "parentUuid": "1da3ecc2_68a431bc",
+      "range": {
+        "startLine": 2140,
+        "startChar": 4,
+        "endLine": 2144,
+        "endChar": 6
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d8095dd_78659859",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-29T14:32:38Z",
       "side": 1,
       "message": "900",
+      "range": {
+        "startLine": 2164,
+        "startChar": 43,
+        "endLine": 2164,
+        "endChar": 47
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9eb7080_61e5e9ef",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-09-29T14:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d8095dd_78659859",
       "range": {
         "startLine": 2164,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad5edcb_a62ff2ff",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-09-29T14:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0a3fea_f38207ba",
+      "range": {
+        "startLine": 2217,
+        "startChar": 43,
+        "endLine": 2217,
+        "endChar": 47
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75cf817d_f6a39a02",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-29T14:32:38Z",
       "side": 1,
       "message": "nit: 80 char line exceeded",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 90
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd736930_c49ec8bc",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-09-29T14:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75cf817d_f6a39a02",
       "range": {
         "startLine": 127,
         "startChar": 4,
