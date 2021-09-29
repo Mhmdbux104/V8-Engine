@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbc08ffb_3822ade7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T15:16:31Z",
+      "side": 1,
+      "message": "Thanks! x64 lgtm with nits",
+      "revId": "02ed2349c88393ebaf12c70f299da3d47074cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4117e2_b580c989",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1293,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T15:16:31Z",
+      "side": 1,
+      "message": "nit: DCHECK_LT",
+      "revId": "02ed2349c88393ebaf12c70f299da3d47074cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e80ca8c_b7f7a428",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T15:16:31Z",
+      "side": 1,
+      "message": "nit: DCHECK_LT",
+      "revId": "02ed2349c88393ebaf12c70f299da3d47074cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5141c81_45a688ba",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T15:16:31Z",
+      "side": 1,
+      "message": "nit: Can you move the implementation to the .cc file to keep the header free from implementations?",
+      "revId": "02ed2349c88393ebaf12c70f299da3d47074cfef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
