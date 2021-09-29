@@ -609,6 +609,12 @@ config("libbase_config") {
   include_dirs = [ "$target_gen_dir/include" ]
 }
 
+config("zoslib_config") {
+  if (current_os == "zos") {
+    configs = [ "//third_party/zoslib:zoslib_config" ]
+  }
+}
+
 # Standalone cppgc cannot be built within chrome or with perfetto.
 assert(!cppgc_is_standalone || !build_with_chromium)
 assert(!cppgc_is_standalone || !v8_use_perfetto)
@@ -1772,6 +1778,12 @@ if (v8_verify_torque_generation_invariance) {
 group("v8_maybe_icu") {
   if (v8_enable_i18n_support) {
     public_deps = [ "//third_party/icu" ]
+  }
+}
+
+group("zoslib") {
+  if (current_os == "zos") {
+    deps = [ "//third_party/zoslib" ]
   }
 }
 
@@ -4627,7 +4639,8 @@ v8_source_set("v8_base_without_compiler") {
   if (v8_current_cpu == "mips" || v8_current_cpu == "mipsel" ||
       v8_current_cpu == "mips64" || v8_current_cpu == "mips64el" ||
       v8_current_cpu == "ppc" || v8_current_cpu == "ppc64" ||
-      v8_current_cpu == "s390" || v8_current_cpu == "s390x" ||
+      (current_os != "zos" &&
+      (v8_current_cpu == "s390" || v8_current_cpu == "s390x")) ||
       v8_current_cpu == "riscv64") {
     libs += [ "atomic" ]
   }
@@ -4891,6 +4904,11 @@ v8_component("v8_libbase") {
 
   deps = [ ":v8_config_headers" ]
 
+  if (current_os == "zos") {
+    public_configs += [ ":zoslib_config" ]
+    deps += [ ":zoslib" ]
+  }
+
   data = []
 
   data_deps = []
@@ -4906,7 +4924,7 @@ v8_component("v8_libbase") {
       "src/base/platform/platform-posix.cc",
       "src/base/platform/platform-posix.h",
     ]
-    if (current_os != "aix") {
+    if (current_os != "aix" && current_os != "zos") {
       sources += [
         "src/base/platform/platform-posix-time.cc",
         "src/base/platform/platform-posix-time.h",
@@ -4964,6 +4982,11 @@ v8_component("v8_libbase") {
     sources += [
       "src/base/debug/stack_trace_posix.cc",
       "src/base/platform/platform-macos.cc",
+    ]
+  } else if (current_os == "zos") {
+    sources += [
+      "src/base/debug/stack_trace_posix.cc",
+      "src/base/platform/platform-zos.cc",
     ]
   } else if (is_win) {
     # TODO(jochen): Add support for cygwin.
@@ -5165,6 +5188,8 @@ v8_source_set("v8_cppgc_shared") {
       sources += [ "src/heap/base/asm/arm64/push_registers_asm.cc" ]
     } else if (current_cpu == "ppc64") {
       sources += [ "src/heap/base/asm/ppc/push_registers_asm.cc" ]
+    } else if (current_os == "zos") {
+      sources += [ "src/heap/base/asm/zos/push_registers_asm.cc" ]
     } else if (current_cpu == "s390x") {
       sources += [ "src/heap/base/asm/s390/push_registers_asm.cc" ]
     } else if (current_cpu == "mipsel") {
@@ -5507,6 +5532,8 @@ if (current_toolchain == v8_snapshot_toolchain) {
       "src/snapshot/embedded/platform-embedded-file-writer-mac.h",
       "src/snapshot/embedded/platform-embedded-file-writer-win.cc",
       "src/snapshot/embedded/platform-embedded-file-writer-win.h",
+      "src/snapshot/embedded/platform-embedded-file-writer-zos.cc",
+      "src/snapshot/embedded/platform-embedded-file-writer-zos.h",
       "src/snapshot/mksnapshot.cc",
       "src/snapshot/snapshot-empty.cc",
     ]
