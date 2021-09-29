@@ -30,8 +30,15 @@ bool IsOnStack(const void* address) {
 
 }  // namespace
 
+EnabledCheckingPolicyBase::EnabledCheckingPolicyBase()
+    : creation_thread_id_(v8::base::OS::GetCurrentThreadId()) {}
+
 void EnabledCheckingPolicyBase::CheckPointerImpl(
     const void* ptr, bool points_to_payload, bool check_off_heap_assignments) {
+  // Only CrossThread(Weak)Persistent can be modified off thread, but these
+  // don't use the EnabledCheckingPolicy.
+  DCHECK_EQ(creation_thread_id_, v8::base::OS::GetCurrentThreadId());
+
   // `ptr` must not reside on stack.
   DCHECK(!IsOnStack(ptr));
   auto* base_page = BasePage::FromPayload(ptr);

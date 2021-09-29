@@ -53,10 +53,12 @@ struct NoWriteBarrierPolicy {
 
 class V8_EXPORT EnabledCheckingPolicyBase {
  protected:
+  EnabledCheckingPolicyBase();
   void CheckPointerImpl(const void* ptr, bool points_to_payload,
                         bool check_off_heap_assignments);
 
   const HeapBase* heap_ = nullptr;
+  const int creation_thread_id_;
 };
 
 template <bool kCheckOffHeapAssignments>
