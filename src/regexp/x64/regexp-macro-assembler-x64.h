@@ -62,7 +62,13 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   void IfRegisterEqPos(int reg, Label* if_eq) override;
   IrregexpImplementation Implementation() override;
   void LoadCurrentCharacterUnchecked(int cp_offset,
-                                     int character_count) override;
+                                     int character_count) override {
+    return LoadCurrentCharacterUnchecked(&masm_, mode_ == LATIN1, cp_offset,
+                                         character_count);
+  }
+  static void LoadCurrentCharacterUnchecked(MacroAssembler* masm,
+                                            bool is_one_byte, int cp_offset,
+                                            int character_count);
   void PopCurrentPosition() override;
   void PopRegister(int register_index) override;
   void PushBacktrack(Label* label) override;
@@ -168,11 +174,9 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   // Check whether we are exceeding the stack limit on the backtrack stack.
   void CheckStackLimit();
 
-  // Generate a call to CheckStackGuardState.
-  void CallCheckStackGuardState();
-
   // The rbp-relative location of a regexp register.
   Operand register_location(int register_index);
+  static Operand register_location_unchecked(int register_index);
 
   // The register containing the current character after LoadCurrentCharacter.
   static constexpr Register current_character() { return rdx; }
@@ -224,12 +228,26 @@ class V8_EXPORT_PRIVATE RegExpMacroAssemblerX64
   // Increments the stack pointer (rcx) by a word size.
   inline void Drop();
 
-  void LoadRegExpStackPointerFromMemory(Register dst);
-  void StoreRegExpStackPointerToMemory(Register src, Register scratch);
-  void PushRegExpBasePointer(Register scratch1, Register scratch2);
-  void PopRegExpBasePointer(Register scratch1, Register scratch2);
-
   inline void ReadPositionFromRegister(Register dst, int reg);
+
+  static void LoadRegExpStackPointerFromMemory(MacroAssembler* masm,
+                                               Register dst);
+  static void StoreRegExpStackPointerToMemory(MacroAssembler* masm,
+                                              Register src, Register scratch);
+  static void PushRegExpBasePointer(MacroAssembler* masm, Register scratch1,
+                                    Register scratch2);
+  static void PopRegExpBasePointer(MacroAssembler* masm, Register scratch1,
+                                   Register scratch2);
+
+  static void CallCheckStackGuardState(MacroAssembler* masm);
+
+  static void Generate_IrregexpPrologue(MacroAssembler* masm, bool is_one_byte,
+                                        int num_registers,
+                                        int num_saved_registers);
+  static void Generate_IrregexpInitializeSavedRegisters(
+      MacroAssembler* masm, Register string_start_minus_one,
+      int num_saved_registers);
+  static void Generate_IrregexpReturn(MacroAssembler* masm);
 
   Isolate* isolate() const { return masm_.isolate(); }
 

@@ -89,6 +89,7 @@ namespace internal {
  */
 
 #define __ ACCESS_MASM((&masm_))
+#define ___ ACCESS_MASM(masm)  // For static helpers.
 
 const int RegExpMacroAssemblerX64::kRegExpCodeSize;
 
@@ -661,67 +662,100 @@ void RegExpMacroAssemblerX64::Fail() {
   __ jmp(&exit_label_);
 }
 
-void RegExpMacroAssemblerX64::LoadRegExpStackPointerFromMemory(Register dst) {
+// Just for Generate_Foo helpers.
+
+// static
+void RegExpMacroAssemblerX64::LoadRegExpStackPointerFromMemory(
+    MacroAssembler* masm, Register dst) {
   ExternalReference ref =
-      ExternalReference::address_of_regexp_stack_stack_pointer(isolate());
-  __ movq(dst, __ ExternalReferenceAsOperand(ref, dst));
+      ExternalReference::address_of_regexp_stack_stack_pointer(masm->isolate());
+  ___ movq(dst, ___ ExternalReferenceAsOperand(ref, dst));
 }
 
+// static
 void RegExpMacroAssemblerX64::StoreRegExpStackPointerToMemory(
-    Register src, Register scratch) {
+    MacroAssembler* masm, Register src, Register scratch) {
   ExternalReference ref =
-      ExternalReference::address_of_regexp_stack_stack_pointer(isolate());
-  __ movq(__ ExternalReferenceAsOperand(ref, scratch), src);
+      ExternalReference::address_of_regexp_stack_stack_pointer(masm->isolate());
+  ___ movq(___ ExternalReferenceAsOperand(ref, scratch), src);
 }
 
-void RegExpMacroAssemblerX64::PushRegExpBasePointer(Register stack_pointer,
+// static
+void RegExpMacroAssemblerX64::PushRegExpBasePointer(MacroAssembler* masm,
+                                                    Register stack_pointer,
                                                     Register scratch) {
   ExternalReference ref =
-      ExternalReference::address_of_regexp_stack_memory_top_address(isolate());
-  __ movq(scratch, __ ExternalReferenceAsOperand(ref, scratch));
-  __ subq(scratch, stack_pointer);
-  __ movq(Operand(rbp, kRegExpStackBasePointer), scratch);
+      ExternalReference::address_of_regexp_stack_memory_top_address(
+          masm->isolate());
+  ___ movq(scratch, ___ ExternalReferenceAsOperand(ref, scratch));
+  ___ subq(scratch, stack_pointer);
+  ___ movq(Operand(rbp, kRegExpStackBasePointer), scratch);
 }
 
-void RegExpMacroAssemblerX64::PopRegExpBasePointer(Register stack_pointer_out,
+// static
+void RegExpMacroAssemblerX64::PopRegExpBasePointer(MacroAssembler* masm,
+                                                   Register stack_pointer_out,
                                                    Register scratch) {
   ExternalReference ref =
-      ExternalReference::address_of_regexp_stack_memory_top_address(isolate());
-  __ movq(scratch, Operand(rbp, kRegExpStackBasePointer));
-  __ movq(stack_pointer_out,
-          __ ExternalReferenceAsOperand(ref, stack_pointer_out));
-  __ subq(stack_pointer_out, scratch);
-  StoreRegExpStackPointerToMemory(stack_pointer_out, scratch);
+      ExternalReference::address_of_regexp_stack_memory_top_address(
+          masm->isolate());
+  ___ movq(scratch, Operand(rbp, kRegExpStackBasePointer));
+  ___ movq(stack_pointer_out,
+           ___ ExternalReferenceAsOperand(ref, stack_pointer_out));
+  ___ subq(stack_pointer_out, scratch);
+  StoreRegExpStackPointerToMemory(masm, stack_pointer_out, scratch);
 }
 
-Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
-  Label return_rax;
-  // Finalize code - write the entry point code now we know how many registers
-  // we need.
-  __ bind(&entry_label_);
+// static
+void RegExpMacroAssemblerX64::CallCheckStackGuardState(MacroAssembler* masm) {
+  // This function call preserves no register values. Caller should
+  // store anything volatile in a C call or overwritten by this function.
+  static constexpr int kNumArguments = 3;
+  ___ PrepareCallCFunction(kNumArguments);
+#ifdef V8_TARGET_OS_WIN
+  // Second argument: Code of self. (Do this before overwriting r8).
+  ___ movq(rdx, code_object_pointer());
+  // Third argument: RegExp code frame pointer.
+  ___ movq(r8, rbp);
+  // First argument: Next address on the stack (will be address of
+  // return address).
+  ___ leaq(rcx, Operand(rsp, -kSystemPointerSize));
+#else
+  // Third argument: RegExp code frame pointer.
+  ___ movq(rdx, rbp);
+  // Second argument: Code of self.
+  ___ movq(rsi, code_object_pointer());
+  // First argument: Next address on the stack (will be address of
+  // return address).
+  ___ leaq(rdi, Operand(rsp, -kSystemPointerSize));
+#endif
+  ExternalReference stack_check =
+      ExternalReference::re_check_stack_guard_state(masm->isolate());
+  ___ CallCFunction(stack_check, kNumArguments);
+}
 
-  // Tell the system that we have a stack frame. Because the type is MANUAL, no
-  // physical frame is generated.
-  FrameScope scope(&masm_, StackFrame::MANUAL);
-
+// static
+void RegExpMacroAssemblerX64::Generate_IrregexpPrologue(
+    MacroAssembler* masm, bool is_one_byte, int num_registers,
+    int num_saved_registers) {
   // Actually emit code to start a new stack frame.
-  __ pushq(rbp);
-  __ movq(rbp, rsp);
+  ___ pushq(rbp);
+  ___ movq(rbp, rsp);
 
   // Save parameters and callee-save registers. Order here should correspond
   //  to order of kBackup_ebx etc.
 #ifdef V8_TARGET_OS_WIN
   // MSVC passes arguments in rcx, rdx, r8, r9, with backing stack slots.
   // Store register parameters in pre-allocated stack slots.
-  __ movq(Operand(rbp, kInputString), arg_reg_1);
-  __ movq(Operand(rbp, kStartIndex), arg_reg_2);  // Passed as int32 in edx.
-  __ movq(Operand(rbp, kInputStart), arg_reg_3);
-  __ movq(Operand(rbp, kInputEnd), arg_reg_4);
+  ___ movq(Operand(rbp, kInputString), arg_reg_1);
+  ___ movq(Operand(rbp, kStartIndex), arg_reg_2);  // Passed as int32 in edx.
+  ___ movq(Operand(rbp, kInputStart), arg_reg_3);
+  ___ movq(Operand(rbp, kInputEnd), arg_reg_4);
 
   STATIC_ASSERT(kNumCalleeSaveRegisters == 3);
-  __ pushq(rsi);
-  __ pushq(rdi);
-  __ pushq(rbx);
+  ___ pushq(rsi);
+  ___ pushq(rdi);
+  ___ pushq(rbx);
 #else
   // GCC passes arguments in rdi, rsi, rdx, rcx, r8, r9 (and then on stack).
   // Push register parameters on stack for reference.
@@ -731,133 +765,174 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   DCHECK_EQ(kInputEnd, -4 * kSystemPointerSize);
   DCHECK_EQ(kRegisterOutput, -5 * kSystemPointerSize);
   DCHECK_EQ(kNumOutputRegisters, -6 * kSystemPointerSize);
-  __ pushq(arg_reg_1);
-  __ pushq(arg_reg_2);
-  __ pushq(arg_reg_3);
-  __ pushq(arg_reg_4);
-  __ pushq(r8);
-  __ pushq(r9);
+  ___ pushq(arg_reg_1);
+  ___ pushq(arg_reg_2);
+  ___ pushq(arg_reg_3);
+  ___ pushq(arg_reg_4);
+  ___ pushq(r8);
+  ___ pushq(r9);
 
   STATIC_ASSERT(kNumCalleeSaveRegisters == 1);
-  __ pushq(rbx);
+  ___ pushq(rbx);
 #endif
 
   STATIC_ASSERT(kSuccessfulCaptures ==
                 kLastCalleeSaveRegister - kSystemPointerSize);
-  __ Push(Immediate(0));  // Number of successful matches in a global regexp.
+  ___ Push(Immediate(0));  // Number of successful matches in a global regexp.
   STATIC_ASSERT(kStringStartMinusOne ==
                 kSuccessfulCaptures - kSystemPointerSize);
-  __ Push(Immediate(0));  // Make room for "string start - 1" constant.
+  ___ Push(Immediate(0));  // Make room for "string start - 1" constant.
   STATIC_ASSERT(kBacktrackCount == kStringStartMinusOne - kSystemPointerSize);
-  __ Push(Immediate(0));  // The backtrack counter.
+  ___ Push(Immediate(0));  // The backtrack counter.
   STATIC_ASSERT(kRegExpStackBasePointer ==
                 kBacktrackCount - kSystemPointerSize);
-  __ Push(Immediate(0));  // The regexp stack base ptr.
+  ___ Push(Immediate(0));  // The regexp stack base ptr.
 
   // Initialize backtrack stack pointer.
-  LoadRegExpStackPointerFromMemory(backtrack_stackpointer());
+  LoadRegExpStackPointerFromMemory(masm, backtrack_stackpointer());
 
   // Store the regexp base pointer - we'll later restore it / write it to
   // memory when returning from this irregexp code object.
-  PushRegExpBasePointer(backtrack_stackpointer(), kScratchRegister);
+  PushRegExpBasePointer(masm, backtrack_stackpointer(), kScratchRegister);
 
   {
     // Check if we have space on the stack for registers.
-    Label stack_limit_hit, stack_ok;
+    Label stack_limit_hit, stack_ok, return_rax;
 
     ExternalReference stack_limit =
-        ExternalReference::address_of_jslimit(isolate());
-    __ movq(r9, rsp);
-    __ Move(kScratchRegister, stack_limit);
-    __ subq(r9, Operand(kScratchRegister, 0));
+        ExternalReference::address_of_jslimit(masm->isolate());
+    ___ movq(r9, rsp);
+    ___ Move(kScratchRegister, stack_limit);
+    ___ subq(r9, Operand(kScratchRegister, 0));
     // Handle it if the stack pointer is already below the stack limit.
-    __ j(below_equal, &stack_limit_hit);
+    ___ j(below_equal, &stack_limit_hit);
     // Check if there is room for the variable number of registers above
     // the stack limit.
-    __ cmpq(r9, Immediate(num_registers_ * kSystemPointerSize));
-    __ j(above_equal, &stack_ok);
+    ___ cmpq(r9, Immediate(num_registers * kSystemPointerSize));
+    ___ j(above_equal, &stack_ok);
     // Exit with OutOfMemory exception. There is not enough space on the stack
     // for our working registers.
-    __ Move(rax, EXCEPTION);
-    __ jmp(&return_rax);
+    ___ Move(rax, EXCEPTION);
 
-    __ bind(&stack_limit_hit);
-    __ Move(code_object_pointer(), masm_.CodeObject());
-    __ pushq(backtrack_stackpointer());
-    CallCheckStackGuardState();  // Preserves no registers beside rbp and rsp.
-    __ popq(backtrack_stackpointer());
-    __ testq(rax, rax);
+    ___ bind(&return_rax);
+    Generate_IrregexpReturn(masm);
+
+    ___ bind(&stack_limit_hit);
+    ___ Move(code_object_pointer(), masm->CodeObject());
+    ___ pushq(backtrack_stackpointer());
+    CallCheckStackGuardState(
+        masm);  // Preserves no registers beside rbp and rsp.
+    ___ popq(backtrack_stackpointer());
+    ___ testq(rax, rax);
     // If returned value is non-zero, we exit with the returned value as result.
-    __ j(not_zero, &return_rax);
+    ___ j(not_zero, &return_rax);
 
-    __ bind(&stack_ok);
+    ___ bind(&stack_ok);
   }
 
   // Allocate space on stack for registers.
-  __ AllocateStackSpace(num_registers_ * kSystemPointerSize);
+  ___ AllocateStackSpace(num_registers * kSystemPointerSize);
   // Load string length.
-  __ movq(rsi, Operand(rbp, kInputEnd));
+  ___ movq(rsi, Operand(rbp, kInputEnd));
   // Load input position.
-  __ movq(rdi, Operand(rbp, kInputStart));
+  ___ movq(rdi, Operand(rbp, kInputStart));
   // Set up rdi to be negative offset from string end.
-  __ subq(rdi, rsi);
+  ___ subq(rdi, rsi);
   // Set rax to address of char before start of the string
   // (effectively string position -1).
-  __ movq(rbx, Operand(rbp, kStartIndex));
-  __ negq(rbx);
-  if (mode_ == UC16) {
-    __ leaq(rax, Operand(rdi, rbx, times_2, -char_size()));
+  ___ movq(rbx, Operand(rbp, kStartIndex));
+  ___ negq(rbx);
+  if (is_one_byte) {
+    static constexpr int kCharSize = 1;
+    ___ leaq(rax, Operand(rdi, rbx, times_1, -1 * kCharSize));
   } else {
-    __ leaq(rax, Operand(rdi, rbx, times_1, -char_size()));
+    static constexpr int kCharSize = 2;
+    ___ leaq(rax, Operand(rdi, rbx, times_2, -1 * kCharSize));
   }
   // Store this value in a local variable, for use when clearing
   // position registers.
-  __ movq(Operand(rbp, kStringStartMinusOne), rax);
+  ___ movq(Operand(rbp, kStringStartMinusOne), rax);
+  Generate_IrregexpInitializeSavedRegisters(masm, rax, num_saved_registers);
 
   // Initialize code object pointer.
-  __ Move(code_object_pointer(), masm_.CodeObject());
+  ___ Move(code_object_pointer(), masm->CodeObject());
 
-  Label load_char_start_regexp;  // Execution restarts here for global regexps.
-  {
-    Label start_regexp;
+  // Load newline if index is at start, previous character otherwise.
+  Label load_previous_char, out;
+  ___ cmpl(Operand(rbp, kStartIndex), Immediate(0));
+  ___ j(not_equal, &load_previous_char, Label::kNear);
+  ___ Move(current_character(), '\n');
+  ___ jmp(&out, Label::kNear);
 
-    // Load newline if index is at start, previous character otherwise.
-    __ cmpl(Operand(rbp, kStartIndex), Immediate(0));
-    __ j(not_equal, &load_char_start_regexp, Label::kNear);
-    __ Move(current_character(), '\n');
-    __ jmp(&start_regexp, Label::kNear);
+  ___ bind(&load_previous_char);
+  LoadCurrentCharacterUnchecked(masm, is_one_byte, -1, 1);
 
-    // Global regexp restarts matching here.
-    __ bind(&load_char_start_regexp);
-    // Load previous char as initial value of current character register.
-    LoadCurrentCharacterUnchecked(-1, 1);
+  ___ bind(&out);
+}
 
-    __ bind(&start_regexp);
-  }
+// static
+void RegExpMacroAssemblerX64::Generate_IrregexpInitializeSavedRegisters(
+    MacroAssembler* masm, Register string_start_minus_one,
+    int num_saved_registers) {
+  DCHECK(!AreAliased(string_start_minus_one, r9));
 
-  // Initialize on-stack registers.
-  if (num_saved_registers_ > 0) {
-    // Fill saved registers with initial value = start offset - 1
-    // Fill in stack push order, to avoid accessing across an unwritten
-    // page (a problem on Windows).
-    if (num_saved_registers_ > 8) {
-      __ Move(r9, kRegisterZero);
-      Label init_loop;
-      __ bind(&init_loop);
-      __ movq(Operand(rbp, r9, times_1, 0), rax);
-      __ subq(r9, Immediate(kSystemPointerSize));
-      __ cmpq(r9, Immediate(kRegisterZero -
-                            num_saved_registers_ * kSystemPointerSize));
-      __ j(greater, &init_loop);
-    } else {  // Unroll the loop.
-      for (int i = 0; i < num_saved_registers_; i++) {
-        __ movq(register_location(i), rax);
-      }
+  if (num_saved_registers == 0) return;
+
+  // Fill saved registers with initial value = start offset - 1.
+  // Fill in stack push order, to avoid accessing across an unwritten page (a
+  // problem on Windows).
+  if (num_saved_registers > 8) {
+    ___ Move(r9, kRegisterZero);
+    Label init_loop;
+    ___ bind(&init_loop);
+    ___ movq(Operand(rbp, r9, times_1, 0), string_start_minus_one);
+    ___ subq(r9, Immediate(kSystemPointerSize));
+    ___ cmpq(r9, Immediate(kRegisterZero -
+                           num_saved_registers * kSystemPointerSize));
+    ___ j(greater, &init_loop);
+  } else {  // Unroll the loop.
+    for (int i = 0; i < num_saved_registers; i++) {
+      ___ movq(register_location_unchecked(i), string_start_minus_one);
     }
   }
+}
+
+// static
+void RegExpMacroAssemblerX64::Generate_IrregexpReturn(MacroAssembler* masm) {
+  // Restore the original regexp stack pointer value (effectively, pop the
+  // stored base pointer).
+  PopRegExpBasePointer(masm, backtrack_stackpointer(), kScratchRegister);
+
+#ifdef V8_TARGET_OS_WIN
+  // Restore callee save registers.
+  ___ leaq(rsp, Operand(rbp, kLastCalleeSaveRegister));
+  STATIC_ASSERT(kNumCalleeSaveRegisters == 3);
+  ___ popq(rbx);
+  ___ popq(rdi);
+  ___ popq(rsi);
+  // Stack now at rbp.
+#else
+  // Restore callee save register.
+  STATIC_ASSERT(kNumCalleeSaveRegisters == 1);
+  ___ movq(rbx, Operand(rbp, kBackup_rbx));
+  // Skip rsp to rbp.
+  ___ movq(rsp, rbp);
+#endif
+
+  // Exit function frame, restore previous one.
+  ___ popq(rbp);
+  ___ ret(0);
+}
+
+Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
+  __ bind(&entry_label_);
+  FrameScope scope(&masm_, StackFrame::MANUAL);
+  Generate_IrregexpPrologue(&masm_, mode_ == LATIN1, num_registers_,
+                            num_saved_registers_);
 
   __ jmp(&start_label_);
 
+  // TODO(v8:7194): Extract into a separate builtin.
   // Exit code:
   if (success_label_.is_linked()) {
     // Save captures when successful.
@@ -904,19 +979,17 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
       __ addq(Operand(rbp, kRegisterOutput),
               Immediate(num_saved_registers_ * kIntSize));
 
-      // Prepare rax to initialize registers with its value in the next run.
-      __ movq(rax, Operand(rbp, kStringStartMinusOne));
-
       // Restore the original regexp stack pointer value (effectively, pop the
       // stored base pointer).
-      PopRegExpBasePointer(backtrack_stackpointer(), kScratchRegister);
+      PopRegExpBasePointer(&masm_, backtrack_stackpointer(), kScratchRegister);
 
+      Label load_char_and_restart;
       if (global_with_zero_length_check()) {
         // Special case for zero-length matches.
         // rdx: capture start index
         __ cmpq(rdi, rdx);
         // Not a zero-length match, restart.
-        __ j(not_equal, &load_char_start_regexp);
+        __ j(not_equal, &load_char_and_restart);
         // rdi (offset from the end) is zero if we already reached the end.
         __ testq(rdi, rdi);
         __ j(zero, &exit_label_, Label::kNear);
@@ -931,7 +1004,15 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
         if (global_unicode()) CheckNotInSurrogatePair(0, &advance);
       }
 
-      __ jmp(&load_char_start_regexp);
+      __ bind(&load_char_and_restart);
+      // Load the previous char in preparation for the next iteration.
+      LoadCurrentCharacterUnchecked(-1, 1);
+
+      __ movq(rax, Operand(rbp, kStringStartMinusOne));
+      Generate_IrregexpInitializeSavedRegisters(&masm_, rax,
+                                                num_saved_registers_);
+
+      __ jmp(&start_label_);
     } else {
       __ Move(rax, SUCCESS);
     }
@@ -943,30 +1024,9 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     __ movq(rax, Operand(rbp, kSuccessfulCaptures));
   }
 
+  Label return_rax;
   __ bind(&return_rax);
-  // Restore the original regexp stack pointer value (effectively, pop the
-  // stored base pointer).
-  PopRegExpBasePointer(backtrack_stackpointer(), kScratchRegister);
-
-#ifdef V8_TARGET_OS_WIN
-  // Restore callee save registers.
-  __ leaq(rsp, Operand(rbp, kLastCalleeSaveRegister));
-  STATIC_ASSERT(kNumCalleeSaveRegisters == 3);
-  __ popq(rbx);
-  __ popq(rdi);
-  __ popq(rsi);
-  // Stack now at rbp.
-#else
-  // Restore callee save register.
-  STATIC_ASSERT(kNumCalleeSaveRegisters == 1);
-  __ movq(rbx, Operand(rbp, kBackup_rbx));
-  // Skip rsp to rbp.
-  __ movq(rsp, rbp);
-#endif
-
-  // Exit function frame, restore previous one.
-  __ popq(rbp);
-  __ ret(0);
+  Generate_IrregexpReturn(&masm_);
 
   // Backtrack code (branch target for conditional backtracks).
   if (backtrack_label_.is_linked()) {
@@ -976,15 +1036,17 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
   Label exit_with_exception;
 
-  // Preempt-code
+  // TODO(v8:7194): Extract into a separate builtin.
+  // Preempt-code.
   if (check_preempt_label_.is_linked()) {
     SafeCallTarget(&check_preempt_label_);
 
     __ pushq(rdi);
 
-    StoreRegExpStackPointerToMemory(backtrack_stackpointer(), kScratchRegister);
+    StoreRegExpStackPointerToMemory(&masm_, backtrack_stackpointer(),
+                                    kScratchRegister);
 
-    CallCheckStackGuardState();
+    CallCheckStackGuardState(&masm_);
     __ testq(rax, rax);
     // If returning non-zero, we should end execution with the given
     // result as return value.
@@ -994,13 +1056,14 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
     __ Move(code_object_pointer(), masm_.CodeObject());
     __ popq(rdi);
 
-    LoadRegExpStackPointerFromMemory(backtrack_stackpointer());
+    LoadRegExpStackPointerFromMemory(&masm_, backtrack_stackpointer());
 
     // String might have moved: Reload esi from frame.
     __ movq(rsi, Operand(rbp, kInputEnd));
     SafeReturn();
   }
 
+  // TODO(v8:7194): Extract into a separate builtin.
   // Backtrack stack overflow code.
   if (stack_overflow_label_.is_linked()) {
     SafeCallTarget(&stack_overflow_label_);
@@ -1015,7 +1078,8 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
 
     // Call GrowStack(isolate).
 
-    StoreRegExpStackPointerToMemory(backtrack_stackpointer(), kScratchRegister);
+    StoreRegExpStackPointerToMemory(&masm_, backtrack_stackpointer(),
+                                    kScratchRegister);
 
     static constexpr int kNumArguments = 1;
     __ PrepareCallCFunction(kNumArguments);
@@ -1056,16 +1120,15 @@ Handle<HeapObject> RegExpMacroAssemblerX64::GetCode(Handle<String> source) {
   FixupCodeRelativePositions();
 
   CodeDesc code_desc;
-  Isolate* isolate = this->isolate();
-  masm_.GetCode(isolate, &code_desc);
-  Handle<Code> code = Factory::CodeBuilder(isolate, code_desc, CodeKind::REGEXP)
-                          .set_self_reference(masm_.CodeObject())
-                          .Build();
-  PROFILE(isolate,
+  masm_.GetCode(isolate(), &code_desc);
+  Handle<Code> code =
+      Factory::CodeBuilder(isolate(), code_desc, CodeKind::REGEXP)
+          .set_self_reference(masm_.CodeObject())
+          .Build();
+  PROFILE(isolate(),
           RegExpCodeCreateEvent(Handle<AbstractCode>::cast(code), source));
   return Handle<HeapObject>::cast(code);
 }
-
 
 void RegExpMacroAssemblerX64::GoTo(Label* to) {
   BranchOrBacktrack(no_condition, to);
@@ -1202,36 +1265,6 @@ void RegExpMacroAssemblerX64::ClearRegisters(int reg_from, int reg_to) {
   }
 }
 
-// Private methods:
-
-void RegExpMacroAssemblerX64::CallCheckStackGuardState() {
-  // This function call preserves no register values. Caller should
-  // store anything volatile in a C call or overwritten by this function.
-  static const int num_arguments = 3;
-  __ PrepareCallCFunction(num_arguments);
-#ifdef V8_TARGET_OS_WIN
-  // Second argument: Code of self. (Do this before overwriting r8).
-  __ movq(rdx, code_object_pointer());
-  // Third argument: RegExp code frame pointer.
-  __ movq(r8, rbp);
-  // First argument: Next address on the stack (will be address of
-  // return address).
-  __ leaq(rcx, Operand(rsp, -kSystemPointerSize));
-#else
-  // Third argument: RegExp code frame pointer.
-  __ movq(rdx, rbp);
-  // Second argument: Code of self.
-  __ movq(rsi, code_object_pointer());
-  // First argument: Next address on the stack (will be address of
-  // return address).
-  __ leaq(rdi, Operand(rsp, -kSystemPointerSize));
-#endif
-  ExternalReference stack_check =
-      ExternalReference::re_check_stack_guard_state(isolate());
-  __ CallCFunction(stack_check, num_arguments);
-}
-
-
 // Helper function for reading a value out of a stack frame.
 template <typename T>
 static T& frame_entry(Address re_frame, int frame_offset) {
@@ -1258,15 +1291,20 @@ int RegExpMacroAssemblerX64::CheckStackGuardState(Address* return_address,
       frame_entry_address<const byte*>(re_frame, kInputEnd));
 }
 
-
 Operand RegExpMacroAssemblerX64::register_location(int register_index) {
   DCHECK(register_index < (1<<30));
   if (num_registers_ <= register_index) {
     num_registers_ = register_index + 1;
   }
-  return Operand(rbp, kRegisterZero - register_index * kSystemPointerSize);
+  return register_location_unchecked(register_index);
 }
 
+// static
+Operand RegExpMacroAssemblerX64::register_location_unchecked(
+    int register_index) {
+  DCHECK(register_index < (1 << 30));
+  return Operand(rbp, kRegisterZero - register_index * kSystemPointerSize);
+}
 
 void RegExpMacroAssemblerX64::CheckPosition(int cp_offset,
                                             Label* on_outside_input) {
@@ -1396,32 +1434,32 @@ void RegExpMacroAssemblerX64::CheckStackLimit() {
   __ bind(&no_stack_overflow);
 }
 
-
-void RegExpMacroAssemblerX64::LoadCurrentCharacterUnchecked(int cp_offset,
-                                                            int characters) {
-  if (mode_ == LATIN1) {
+// static
+void RegExpMacroAssemblerX64::LoadCurrentCharacterUnchecked(
+    MacroAssembler* masm, bool is_one_byte, int cp_offset, int characters) {
+  if (is_one_byte) {
     if (characters == 4) {
-      __ movl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
+      ___ movl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
     } else if (characters == 2) {
-      __ movzxwl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
+      ___ movzxwl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
     } else {
       DCHECK_EQ(1, characters);
-      __ movzxbl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
+      ___ movzxbl(current_character(), Operand(rsi, rdi, times_1, cp_offset));
     }
   } else {
-    DCHECK(mode_ == UC16);
     if (characters == 2) {
-      __ movl(current_character(),
-              Operand(rsi, rdi, times_1, cp_offset * sizeof(base::uc16)));
+      ___ movl(current_character(),
+               Operand(rsi, rdi, times_1, cp_offset * sizeof(base::uc16)));
     } else {
       DCHECK_EQ(1, characters);
-      __ movzxwl(current_character(),
-                 Operand(rsi, rdi, times_1, cp_offset * sizeof(base::uc16)));
+      ___ movzxwl(current_character(),
+                  Operand(rsi, rdi, times_1, cp_offset * sizeof(base::uc16)));
     }
   }
 }
 
 #undef __
+#undef ___
 
 }  // namespace internal
 }  // namespace v8
