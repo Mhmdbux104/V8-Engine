@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c644e10_352d8570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2021-09-29T16:24:34Z",
+      "side": 1,
+      "message": "LGTM too. Thanks for the fix!",
+      "revId": "1b63f33d77bf56374f1cd2aabaa3f966ca5ef2a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
