@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77e82536_8c2f1f27",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2608,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:19:42Z",
+      "side": 1,
+      "message": "Done.\nBut not the biggest fan of this tbh.\nBut I agree that manually assigning registers in masm is very error prone.\nMaybe we should think about a major refactoring adding general UsedRegisterScope\u0027s (just thinking out loud)",
+      "parentUuid": "ca9ca86c_8ad5ce0b",
+      "range": {
+        "startLine": 2608,
+        "startChar": 0,
+        "endLine": 2608,
+        "endChar": 24
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d6510d3_f961368d",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-29T07:50:26Z",
       "side": 1,
       "message": "DCHECK(!AreAliased(argc, target, map, instance_type, flags));",
+      "range": {
+        "startLine": 3042,
+        "startChar": 0,
+        "endLine": 3042,
+        "endChar": 24
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71975a91_3a645f1e",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3042,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d6510d3_f961368d",
       "range": {
         "startLine": 3042,
         "startChar": 0,
@@ -83,6 +131,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd5794cc_5c35fd1a",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:19:42Z",
+      "side": 1,
+      "message": "Omitted since map is re-assigned in line 2812 below.\nAdding map \u003d noreg here and map \u003d ecx (with potentially another DCHECK(!AreAliased(...)) hurts readability imo and we don\u0027t gain anything in this particular case (even though there is a jump, the flow is pretty linear).",
+      "parentUuid": "9dacde95_16c8323f",
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f4c3bd9_bf2d9a33",
         "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2021-09-29T08:07:34Z",
       "side": 1,
       "message": "IsInRange might be confusing enough to read in asm to add:\n\n  ASM_CODE_COMMENT(this);",
+      "range": {
+        "startLine": 161,
+        "startChar": 21,
+        "endLine": 161,
+        "endChar": 30
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a2c185_21ba39bb",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f4c3bd9_bf2d9a33",
       "range": {
         "startLine": 161,
         "startChar": 21,
@@ -188,6 +278,30 @@
       "writtenOn": "2021-09-29T08:07:34Z",
       "side": 1,
       "message": "Not too strong opinion, but the out parameter is a bit strange.\nWouldn\u0027t the following be a bit more readable? (We\u0027d need a LoadInstanceType helper though) \n\n Register isntance_type \u003d LoadInstanceType(map);\n IsInRange(instance_type_out, lower_limit, higher_limit, scratch);",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ba5f19_02512630",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T09:19:42Z",
+      "side": 1,
+      "message": "For C++ code I agree your suggestion would be nicer to read.\nFor masm however, all modifying functions use out parameters. We can\u0027t just return a register as in your LoadInstanceType example (What register would it be?).\nWe could have\n```\nRegister instance_type \u003d ...;\nLoadInstanceType(map, instance_type);\nIsInRange(instance_type, ...);\n```\nBut I dont\u0027t see any benefit over the current implementation.",
+      "parentUuid": "a295c937_cc5148f3",
       "range": {
         "startLine": 732,
         "startChar": 0,
