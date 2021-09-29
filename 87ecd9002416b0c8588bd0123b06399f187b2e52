@@ -138,6 +138,24 @@
       "parentUuid": "4bd07162_2e621126",
       "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a39d89d_b9cdf814",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T12:52:50Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion but in general I\u0027d vote for simplicity now over flexibility for possible future uses. If we ever need it we can modify the function.",
+      "parentUuid": "2495f154_d8c2c900",
+      "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
