@@ -21,13 +21,17 @@ class EvacuationAllocator {
   static const int kLabSize = 32 * KB;
   static const int kMaxLabObjectSize = 8 * KB;
 
-  explicit EvacuationAllocator(Heap* heap,
-                               CompactionSpaceKind compaction_space_kind)
+  EvacuationAllocator(Heap* heap, CompactionSpaceKind compaction_space_kind)
       : heap_(heap),
         new_space_(heap->new_space()),
         compaction_spaces_(heap, compaction_space_kind),
         new_space_lab_(LocalAllocationBuffer::InvalidBuffer()),
-        lab_allocation_will_fail_(false) {}
+        lab_allocation_will_fail_(false) {
+    if (Isolate* shared_isolate = heap->isolate()->shared_isolate()) {
+      shared_compaction_spaces_ = std::make_unique<CompactionSpaceCollection>(
+          shared_isolate->heap(), compaction_space_kind);
+    }
+  }
 
   // Needs to be called from the main thread to finalize this
   // EvacuationAllocator.
@@ -35,6 +39,12 @@ class EvacuationAllocator {
     heap_->old_space()->MergeCompactionSpace(compaction_spaces_.Get(OLD_SPACE));
     heap_->code_space()->MergeCompactionSpace(
         compaction_spaces_.Get(CODE_SPACE));
+    if (shared_compaction_spaces_) {
+      // There is nothing shared in CODE_SPACE yet, so it is unused.
+      DCHECK_EQ(0u, shared_compaction_spaces_->Get(CODE_SPACE)->Size());
+      heap_->shared_old_space()->MergeCompactionSpace(
+          shared_compaction_spaces_->Get(OLD_SPACE));
+    }
     // Give back remaining LAB space if this EvacuationAllocator's new space LAB
     // sits right next to new space allocation top.
     const LinearAllocationArea info = new_space_lab_.CloseAndMakeIterable();
@@ -44,6 +54,9 @@ class EvacuationAllocator {
   inline AllocationResult Allocate(AllocationSpace space, int object_size,
                                    AllocationOrigin origin,
                                    AllocationAlignment alignment);
+  inline AllocationResult AllocateShared(AllocationSpace space, int object_size,
+                                         AllocationOrigin origin,
+                                         AllocationAlignment alignment);
   inline void FreeLast(AllocationSpace space, HeapObject object,
                        int object_size);
 
@@ -60,6 +73,7 @@ class EvacuationAllocator {
   Heap* const heap_;
   NewSpace* const new_space_;
   CompactionSpaceCollection compaction_spaces_;
+  std::unique_ptr<CompactionSpaceCollection> shared_compaction_spaces_;
   LocalAllocationBuffer new_space_lab_;
   bool lab_allocation_will_fail_;
 };
