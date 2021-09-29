@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f14e0c19_0f767ac8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-29T02:48:40Z",
+      "side": 1,
+      "message": "dinfuehr@: This CL doesn\u0027t correctly promote young generation in-place internalizable strings into the shared heap. I\u0027ve split that out into a separate CL.",
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
