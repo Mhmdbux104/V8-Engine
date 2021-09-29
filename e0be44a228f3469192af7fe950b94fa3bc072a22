@@ -361,6 +361,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41933eff_1f6b65a6",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-29T11:10:16Z",
+      "side": 1,
+      "message": "I see, we don\u0027t have the information here without the other change.",
+      "parentUuid": "6a0fa7c9_199027fd",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0b876b_5965fe4d",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 4
