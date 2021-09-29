@@ -53,6 +53,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/transitions-inl.h"
 #include "src/objects/visitors.h"
+#include "src/snapshot/shared-heap-serializer.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/tracing/tracing-category-observer.h"
 #include "src/utils/utils-inl.h"
@@ -267,9 +268,11 @@ class FullMarkingVerifier : public MarkingVerifier {
         BasicMemoryChunk::FromHeapObject(heap_object)->InSharedHeap())
       return;
 
-    if (!heap_->isolate()->OwnsStringTable() && heap_object.IsString() &&
-        !Heap::InYoungGeneration(heap_object)) {
-      CHECK(BasicMemoryChunk::FromHeapObject(heap_object)->InSharedHeap());
+    if (!heap_->isolate()->OwnsStringTable() &&
+        !Heap::InYoungGeneration(heap_object) &&
+        SharedHeapSerializer::ShouldBeInSharedHeap(heap_->isolate(),
+                                                   heap_object)) {
+      CHECK(heap_->SharedHeapContains(heap_object));
     }
 
     CHECK(marking_state_->IsBlackOrGrey(heap_object));
@@ -1434,7 +1437,8 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
                       RecordMigratedSlotVisitor* record_visitor)
       : heap_(heap),
         local_allocator_(local_allocator),
-        record_visitor_(record_visitor) {
+        record_visitor_(record_visitor),
+        shared_string_table_(FLAG_shared_string_table) {
     migration_function_ = RawMigrateObject<MigrationMode::kFast>;
   }
 
@@ -1444,8 +1448,12 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
     if (FLAG_verify_heap && AbortCompactionForTesting(object)) return false;
 #endif  // VERIFY_HEAP
     AllocationAlignment alignment = HeapObject::RequiredAlignment(object.map());
-    AllocationResult allocation = local_allocator_->Allocate(
-        target_space, size, AllocationOrigin::kGC, alignment);
+    AllocationResult allocation =
+        ShouldPromoteIntoSharedHeap(object)
+            ? local_allocator_->AllocateShared(target_space, size,
+                                               AllocationOrigin::kGC, alignment)
+            : local_allocator_->Allocate(target_space, size,
+                                         AllocationOrigin::kGC, alignment);
     if (allocation.To(target_object)) {
       MigrateObject(*target_object, object, size, target_space);
       if (target_space == CODE_SPACE)
@@ -1453,6 +1461,13 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
             ->GetCodeObjectRegistry()
             ->RegisterNewlyAllocatedCodeObject((*target_object).address());
       return true;
+    }
+    return false;
+  }
+
+  inline bool ShouldPromoteIntoSharedHeap(HeapObject obj) {
+    if (shared_string_table_) {
+      return String::IsInPlaceInternalizable(obj.map().instance_type());
     }
     return false;
   }
@@ -1493,6 +1508,7 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
   RecordMigratedSlotVisitor* record_visitor_;
   std::vector<MigrationObserver*> observers_;
   MigrateFunction migration_function_;
+  bool shared_string_table_;
 };
 
 class EvacuateNewSpaceVisitor final : public EvacuateVisitorBase {

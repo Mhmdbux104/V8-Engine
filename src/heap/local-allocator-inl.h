@@ -30,6 +30,14 @@ AllocationResult EvacuationAllocator::Allocate(AllocationSpace space,
   }
 }
 
+AllocationResult EvacuationAllocator::AllocateShared(
+    AllocationSpace space, int object_size, AllocationOrigin origin,
+    AllocationAlignment alignment) {
+  DCHECK_NOT_NULL(shared_compaction_spaces_.get());
+  return shared_compaction_spaces_->Get(space)->AllocateRaw(object_size,
+                                                            alignment, origin);
+}
+
 void EvacuationAllocator::FreeLast(AllocationSpace space, HeapObject object,
                                    int object_size) {
   switch (space) {
