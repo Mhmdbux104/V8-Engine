@@ -104,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "14468d57_1d03f669",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T11:57:44Z",
+      "side": 1,
+      "message": "The push/pop is simpler and only happens once per execution.",
+      "parentUuid": "5b05ff7d_d114b821",
+      "revId": "c4fbb89af32c5b9a4e6957cf93a94b7e1e4db63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "704f1306_e5211348",
