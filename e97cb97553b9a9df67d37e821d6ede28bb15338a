@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a12681_632e8217",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-09-29T02:46:58Z",
+      "side": 1,
+      "message": "This should be part of the 2nd CL (Share internalized and in-place internalizable strings), but the way I\u0027ve layered it locally makes this hard to re-layer.",
+      "revId": "e97cb97553b9a9df67d37e821d6ede28bb15338a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
