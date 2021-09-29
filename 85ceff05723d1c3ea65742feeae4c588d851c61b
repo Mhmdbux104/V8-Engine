@@ -33,6 +33,24 @@
       "message": "lgtm\n\nDid you try enabling the check on a Blink CL to avoid the reland/revert dance?",
       "revId": "85ceff05723d1c3ea65742feeae4c588d851c61b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d828be_befc4a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-29T15:23:17Z",
+      "side": 1,
+      "message": "I wasn\u0027t able to override the v8 gn arg through the blink configuration, so I couldn\u0027t check it on a Blink CL. I did try it locally by running the full web_tests suite and didn\u0027t find any related crashes.",
+      "parentUuid": "22756749_6f51d75a",
+      "revId": "85ceff05723d1c3ea65742feeae4c588d851c61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
