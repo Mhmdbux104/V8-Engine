@@ -1341,10 +1341,12 @@ void Heap::GarbageCollectionEpilogue() {
   isolate_->counters()->alive_after_last_gc()->Set(
       static_cast<int>(SizeOfObjects()));
 
-  isolate_->counters()->string_table_capacity()->Set(
-      isolate()->string_table()->Capacity());
-  isolate_->counters()->number_of_symbols()->Set(
-      isolate()->string_table()->NumberOfElements());
+  if (isolate_->OwnsStringTable()) {
+    isolate_->counters()->string_table_capacity()->Set(
+        isolate()->string_table()->Capacity());
+    isolate_->counters()->number_of_symbols()->Set(
+        isolate()->string_table()->NumberOfElements());
+  }
 
   if (CommittedMemory() > 0) {
     isolate_->counters()->external_fragmentation_total()->AddSample(
@@ -2097,6 +2099,7 @@ class StringTableVerifier : public RootVisitor {
 };
 
 static void VerifyStringTable(Isolate* isolate) {
+  if (!isolate->OwnsStringTable()) return;
   StringTableVerifier verifier(isolate);
   isolate->string_table()->IterateElements(&verifier);
 }
@@ -4440,7 +4443,7 @@ void Heap::Verify() {
   lo_space_->Verify(isolate());
   code_lo_space_->Verify(isolate());
   if (new_lo_space_) new_lo_space_->Verify(isolate());
-  if (isolate()->OwnsStringTable()) VerifyStringTable(isolate());
+  VerifyStringTable(isolate());
 }
 
 void Heap::VerifyReadOnlyHeap() {

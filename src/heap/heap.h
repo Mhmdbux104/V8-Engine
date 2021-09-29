@@ -892,6 +892,10 @@ class Heap {
   CodeLargeObjectSpace* code_lo_space() { return code_lo_space_; }
   NewLargeObjectSpace* new_lo_space() { return new_lo_space_; }
   ReadOnlySpace* read_only_space() { return read_only_space_; }
+  OldSpace* shared_old_space() {
+    DCHECK_NOT_NULL(shared_old_space_);
+    return shared_old_space_;
+  }
 
   inline PagedSpace* paged_space(int idx);
   inline Space* space(int idx);
