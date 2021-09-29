@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "278e0d28_6dfdbc9f",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T10:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5a1618_47abc33e",
+      "range": {
+        "startLine": 42,
+        "startChar": 38,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f661272c_9a22927a",
@@ -54,6 +78,24 @@
       "writtenOn": "2021-09-29T09:17:44Z",
       "side": 1,
       "message": "nit: This naming is a bit confusing. I would expect to pass in the bytecode *and* the trampoline. Maybe you can add a comment to clarify that the trampoline is implicit (and what it does)?",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b4821a9_b01fa7e3",
+        "filename": "src/objects/js-regexp.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T10:11:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f661272c_9a22927a",
       "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff647418_65cf2ceb",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T10:11:14Z",
+      "side": 1,
+      "message": "Discussed offline, I had a quick look at godbolt (https://godbolt.org/z/z886arE7x). TLDR -O2 does the right thing irrespective of static/const/constexpr. I\u0027ll leave `static` since it was the common pattern with `static const` locals and it seems like less mental overhead to keep it (rather than have future readers wonder why it\u0027s missing).",
+      "parentUuid": "c3923196_965b08ad",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c90394e7_608e2979",
@@ -88,6 +148,24 @@
       "writtenOn": "2021-09-29T09:17:44Z",
       "side": 1,
       "message": "nit: static unnecessary.",
+      "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0eaa8d1_a8ef2465",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-29T10:11:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c90394e7_608e2979",
       "revId": "80da37e1fb03d5015121e7629195d026ec30b959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
