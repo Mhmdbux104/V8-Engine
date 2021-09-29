@@ -325,6 +325,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cfe1479_fee01249",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-09-29T08:58:28Z",
+      "side": 1,
+      "message": "Can you add a CHECK that if we get there in the FAST_C_CALL case, then the number of FP parameters is zero?",
+      "parentUuid": "93e16169_52eb5485",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b0b876b_5965fe4d",
         "filename": "src/execution/arm64/simulator-arm64.cc",
         "patchSetId": 4
