@@ -229,6 +229,30 @@
       },
       "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6db5faf_412a8cd9",
+        "filename": "include/v8-locker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T08:12:43Z",
+      "side": 1,
+      "message": "Yes exactly. But this seems like a terrible defensive pattern in the first place. \nThe embedder should always know whether the access happens on the same thread or not.",
+      "parentUuid": "3f042e02_dd7bfe13",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "d23dd6cdfa1655e4fe2673e0ed64cc69b46c0100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
