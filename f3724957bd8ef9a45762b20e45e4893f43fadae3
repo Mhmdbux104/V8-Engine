@@ -103,6 +103,23 @@
       "message": "Rubberstamp lgtm for all the code removal. Didn\u0027t look at the torque details.",
       "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c1bcbaa_2162e1cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-09-29T22:24:59Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "f3724957bd8ef9a45762b20e45e4893f43fadae3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
