@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7b62c5_3be85410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T13:28:00Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something here; happy to discuss.",
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263d00b9_623c73bf",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T13:28:00Z",
+      "side": 1,
+      "message": "nit: -Wshadow",
+      "range": {
+        "startLine": 890,
+        "startChar": 25,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393688d2_09dfdfd5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T13:28:00Z",
+      "side": 1,
+      "message": "-Wshadow",
+      "range": {
+        "startLine": 893,
+        "startChar": 27,
+        "endLine": 893,
+        "endChar": 32
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2530dd5b_1bf6b284",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T13:28:00Z",
+      "side": 1,
+      "message": "What about kObjectPrototypeToString? kArrayPrototypeToString? k{BigInt,Boolean,Date,Locale,Number,RegExp,String,Symbol,TypedArray}PrototypeToString? and the corresponding ...ValueOf?\n\nAlso, any list we come up with now will be prone to becoming stale... I wonder if there\u0027s a better solution. Maybe we could reuse Object::NoSideEffectsToMaybeString or something similar?",
+      "range": {
+        "startLine": 899,
+        "startChar": 41,
+        "endLine": 899,
+        "endChar": 67
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
