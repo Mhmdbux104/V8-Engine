@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92791d06_6387d999",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-29T05:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3f2079d_17db26a5",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d13fe6_6495b590",
@@ -66,6 +84,24 @@
       "writtenOn": "2021-09-28T10:12:28Z",
       "side": 1,
       "message": "And RoundUp/RoundDown here too to avoid confusion about alignment expectations on the caller side.",
+      "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029dcc10_7bbd0deb",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-29T05:53:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d13fe6_6495b590",
       "revId": "cb4f2737a7fb21074732b90dd935e55f8d17a482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
