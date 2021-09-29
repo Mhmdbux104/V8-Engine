@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da3ecc2_68a431bc",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2144,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-29T14:32:38Z",
+      "side": 1,
+      "message": "fly-by: trybots should generally not have these low prio attrs. I think they got copied when creating the bots.",
+      "range": {
+        "startLine": 2140,
+        "startChar": 4,
+        "endLine": 2144,
+        "endChar": 6
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d8095dd_78659859",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2164,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-29T14:32:38Z",
+      "side": 1,
+      "message": "900",
+      "range": {
+        "startLine": 2164,
+        "startChar": 43,
+        "endLine": 2164,
+        "endChar": 47
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac0a3fea_f38207ba",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 7
+      },
+      "lineNbr": 2217,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-29T14:32:38Z",
+      "side": 1,
+      "message": "900",
+      "range": {
+        "startLine": 2217,
+        "startChar": 43,
+        "endLine": 2217,
+        "endChar": 47
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75cf817d_f6a39a02",
+        "filename": "tools/testrunner/num_fuzzer.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-09-29T14:32:38Z",
+      "side": 1,
+      "message": "nit: 80 char line exceeded",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 90
+      },
+      "revId": "40f6d4ce3a5519c18eca43eb5ca8684e2e6e792c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
