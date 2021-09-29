@@ -22,14 +22,18 @@ bool CollectionBarrier::WasGCRequested() {
   return collection_requested_.load();
 }
 
-void CollectionBarrier::RequestGC() {
+bool CollectionBarrier::RequestGC() {
   base::MutexGuard guard(&mutex_);
+  if (shutdown_requested_) return false;
+  fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
   bool was_already_requested = collection_requested_.exchange(true);
 
   if (!was_already_requested) {
     CHECK(!timer_.IsStarted());
     timer_.Start();
   }
+
+  return true;
 }
 
 class BackgroundCollectionInterruptTask : public CancelableTask {
@@ -52,6 +56,7 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
 
 void CollectionBarrier::NotifyShutdownRequested() {
   base::MutexGuard guard(&mutex_);
+  fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
   if (timer_.IsStarted()) timer_.Stop();
   shutdown_requested_ = true;
   cv_wakeup_.NotifyAll();
@@ -59,6 +64,7 @@ void CollectionBarrier::NotifyShutdownRequested() {
 
 void CollectionBarrier::ResumeThreadsAwaitingCollection() {
   base::MutexGuard guard(&mutex_);
+  fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
   collection_requested_.store(false);
   block_for_collection_ = false;
   cv_wakeup_.NotifyAll();

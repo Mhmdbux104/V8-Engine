@@ -23,6 +23,8 @@ class Heap;
 class Safepoint;
 class LocalHandles;
 
+enum class AllowLocalCollection { kYes, kNo };
+
 // LocalHeap is used by the GC to track all threads with heap access in order to
 // stop them before performing a collection. LocalHeaps can be either Parked or
 // Running and are in Parked mode when initialized.
@@ -179,26 +181,30 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = kRunning;
-    if (!state_.compare_exchange_strong(expected, kParked)) {
-      ParkSlowPath(expected);
+    if (is_main_thread() ||
+        !state_.compare_exchange_strong(expected, kParked)) {
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = kParked;
-    if (!state_.compare_exchange_strong(expected, kRunning)) {
-      UnparkSlowPath();
+    if (is_main_thread() ||
+        !state_.compare_exchange_strong(expected, kRunning)) {
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath(ThreadState state);
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalCollection allow_local);
+  void UnparkSlowPath(AllowLocalCollection allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
@@ -206,6 +212,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   Heap* heap_;
   bool is_main_thread_;
+  bool shutdown_requested_;
 
   std::atomic<ThreadState> state_;
 
@@ -225,7 +232,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
-  friend class GlobalSafepoint;
+  friend class IsolateSafepoint;
   friend class Heap;
   friend class Isolate;
   friend class ParkedScope;

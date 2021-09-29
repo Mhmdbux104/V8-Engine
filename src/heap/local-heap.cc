@@ -45,6 +45,7 @@ LocalHeap::LocalHeap(Heap* heap, ThreadKind kind,
                      std::unique_ptr<PersistentHandles> persistent_handles)
     : heap_(heap),
       is_main_thread_(kind == ThreadKind::kMain),
+      shutdown_requested_(false),
       state_(kParked),
       allocation_failed_(false),
       main_thread_parked_(false),
@@ -138,43 +139,178 @@ bool LocalHeap::IsParked() {
   return state == kParked || state == kParkedSafepointRequested;
 }
 
-void LocalHeap::ParkSlowPath(ThreadState current_state) {
-  if (is_main_thread()) {
-    while (true) {
-      CHECK_EQ(current_state, kSafepointRequested);
-      heap_->CollectGarbageForBackground(this);
+void LocalHeap::ParkSlowPath(AllowLocalCollection allow_local) {
+  while (true) {
+    ThreadState current_state = kRunning;
 
-      current_state = kRunning;
-      if (state_.compare_exchange_strong(current_state, kParked)) {
-        return;
-      }
+    if (state_.compare_exchange_strong(current_state, kParked)) {
+      fprintf(stderr, "[isolate %p] %s: %s thread %p: kRunning --> kParked\n",
+              heap_->isolate(), __FUNCTION__,
+              is_main_thread() ? "main" : "background", this);
+      return;
     }
-  } else {
+
     CHECK_EQ(current_state, kSafepointRequested);
-    CHECK(state_.compare_exchange_strong(current_state,
-                                         kParkedSafepointRequested));
-    heap_->safepoint()->NotifyPark();
+
+    if (is_main_thread()) {
+      if (heap()->IsSharedGCRequested()) {
+        CHECK_EQ(current_state, kSafepointRequested);
+        CHECK(state_.compare_exchange_strong(current_state,
+                                             kParkedSafepointRequested));
+        fprintf(stderr,
+                "[isolate %p] %s: Invoke NotifyPark() on main thread %p"
+                "(kSafepointRequested --> kParkedSafepointRequested)\n",
+                heap_->isolate(), __FUNCTION__, this);
+        heap_->safepoint()->NotifyPark();
+        return;
+      } else if (heap()->CollectionRequested()) {
+        if (allow_local == AllowLocalCollection::kYes) {
+          fprintf(stderr, "[isolate %p] %s: main thread %p performs GC.\n",
+                  heap_->isolate(), __FUNCTION__, this);
+          heap_->CollectGarbageForBackground(this);
+        } else {
+          CHECK_EQ(current_state, kSafepointRequested);
+          CHECK(state_.compare_exchange_strong(current_state, kParked));
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p state (kSafepointRequested "
+                  "--> kParked) - GC wasn't allowed at this point\n",
+                  heap_->isolate(), __FUNCTION__, this);
+          return;
+        }
+      } else {
+        UNREACHABLE();
+      }
+    } else {
+      CHECK_EQ(current_state, kSafepointRequested);
+      CHECK(state_.compare_exchange_strong(current_state,
+                                           kParkedSafepointRequested));
+      fprintf(stderr,
+              "[isolate %p] Invoke NotifyPark() on background thread %p"
+              "(kSafepointRequested --> kParkedSafepointRequested)\n",
+              heap_->isolate(), this);
+      heap_->safepoint()->NotifyPark();
+      return;
+    }
+
+    current_state = kRunning;
   }
 }
 
-void LocalHeap::UnparkSlowPath() {
-  if (is_main_thread()) {
-    ThreadState expected = kParkedSafepointRequested;
-    CHECK(state_.compare_exchange_strong(expected, kSafepointRequested));
-    heap_->CollectGarbageForBackground(this);
-  } else {
-    while (true) {
-      ThreadState expected = kParked;
-      if (!state_.compare_exchange_strong(expected, kRunning)) {
-        CHECK_EQ(expected, kParkedSafepointRequested);
-        TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
-                  ThreadKind::kBackground);
-        heap_->safepoint()->WaitInUnpark();
-      } else {
-        return;
+void LocalHeap::UnparkSlowPath(AllowLocalCollection allow_local) {
+  int iterations = 0;
+
+  while (true) {
+    ThreadState expected = kParked;
+
+    if (state_.compare_exchange_strong(expected, kRunning)) {
+      if (is_main_thread()) {
+        fprintf(stderr,
+                "[isolate %p] %s: main thread %p state: kParked --> kRunning "
+                "(iteration %d).\n",
+                heap_->isolate(), __FUNCTION__, this, iterations);
       }
+      return;
     }
+
+    CHECK_EQ(expected, kParkedSafepointRequested);
+
+    if (is_main_thread()) {
+      bool shared_gc_requested = false;
+
+      CHECK_EQ(expected, kParkedSafepointRequested);
+      fprintf(stderr,
+              "[isolate %p] %s: main thread state %p was "
+              "kParkedSafepointRequested (iterations=%d).\n",
+              heap_->isolate(), __FUNCTION__, this, iterations);
+
+      if (heap()->IsSharedGCRequested()) {
+        fprintf(stderr,
+                "[isolate %p] %s: main thread %p sleeps in unpark until shared "
+                "GC is finished  (iterations %d).\n",
+                heap_->isolate(), __FUNCTION__, this, iterations);
+        SleepInUnpark();
+        fprintf(stderr,
+                "[isolate %p] %s: main thread %p resumes after shared GC "
+                "(iterations %d).\n",
+                heap_->isolate(), __FUNCTION__, this, iterations);
+        shared_gc_requested = true;
+      } else {
+        fprintf(stderr,
+                "[isolate %p] %s: main thread %p but no shared GC requested "
+                "(iterations=%d).\n",
+                heap_->isolate(), __FUNCTION__, this, iterations);
+      }
+
+      if (heap()->CollectionRequested()) {
+        ThreadState expected = kParkedSafepointRequested;
+        if (!state_.compare_exchange_strong(expected, kRunning)) {
+          fprintf(stderr,
+                  "[isolate %p] %s: CAS kParkedSafepointRequested -> kRunning "
+                  "failed on CollectionRequested(): state was %d, ran shared "
+                  "gc = %s\n",
+                  heap_->isolate(), __FUNCTION__, expected,
+                  shared_gc_requested ? "true" : "false");
+          CHECK(false);
+        }
+
+        if (allow_local == AllowLocalCollection::kYes) {
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p performs local GC "
+                  "(iterations %d).\n",
+                  heap_->isolate(), __FUNCTION__, this, iterations);
+          heap_->CollectGarbageForBackground(this);
+        } else {
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p can't perform local GC "
+                  "because it is forbidden atm (iterations %d).\n",
+                  heap_->isolate(), __FUNCTION__, this, iterations);
+        }
+
+        return;
+      } else {
+        fprintf(stderr,
+                "[isolate %p] %s: main thread %p but no local GC requested "
+                "(iterations=%d).\n",
+                heap_->isolate(), __FUNCTION__, this, iterations);
+      }
+
+      // We can't guarantee that either local or shared GC was initiated. A
+      // parked thread continues running during a GC. So it might observe the
+      // state kParkedSafepointRequested and then get de-scheduled. When it
+      // later continues the GC might already be finished and flags all cleared.
+
+      // if (!run) {
+      //   fprintf(stderr,
+      //           "[isolate %p] %s: Neither shared nor local GC on main "
+      //           "thread %p slow path (iterations=%d, local_heap=%p) read
+      //           state " "again (%d, %d, %d).\n", heap_->isolate(),
+      //           __FUNCTION__, this, iterations, this, state_relaxed(),
+      //           state_relaxed(), state_relaxed());
+      //   CHECK_WITH_MSG(false, "Neither shared nor local GC was requested.");
+      // }
+    } else {
+      SleepInUnpark();
+    }
+
+    iterations++;
   }
+}
+
+void LocalHeap::SleepInUnpark() {
+  GCTracer::Scope::ScopeId scope_id;
+  ThreadKind thread_kind;
+
+  if (is_main_thread()) {
+    scope_id = GCTracer::Scope::UNPARK;
+    thread_kind = ThreadKind::kMain;
+  } else {
+    scope_id = GCTracer::Scope::BACKGROUND_UNPARK;
+    thread_kind = ThreadKind::kBackground;
+  }
+
+  TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
+            ThreadKind::kBackground);
+  heap_->safepoint()->WaitInUnpark();
 }
 
 void LocalHeap::EnsureParkedBeforeDestruction() {
@@ -184,18 +320,57 @@ void LocalHeap::EnsureParkedBeforeDestruction() {
 void LocalHeap::SafepointSlowPath() {
   if (is_main_thread()) {
     CHECK_EQ(kSafepointRequested, state_relaxed());
-    heap_->CollectGarbageForBackground(this);
+    bool run = false;
+
+    if (heap()->CollectionRequested()) {
+      fprintf(stderr, "[isolate %p] %s: main thread %p performs local GC.\n",
+              heap_->isolate(), __FUNCTION__, this);
+      heap_->CollectGarbageForBackground(this);
+      run = true;
+    }
+
+    if (heap()->IsSharedGCRequested()) {
+      fprintf(stderr,
+              "[isolate %p] %s: main thread %p stops in SleepInSafepoint() for "
+              "shared GC.\n",
+              heap_->isolate(), __FUNCTION__, this);
+      SleepInSafepoint();
+      run = true;
+    }
+
+    CHECK(run);
   } else {
-    TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_SAFEPOINT,
-              ThreadKind::kBackground);
-    ThreadState expected = kSafepointRequested;
-    CHECK(state_.compare_exchange_strong(expected, kSafepoint));
-    heap_->safepoint()->WaitInSafepoint();
-    // This might be a bit surprising, GlobalSafepoint transitions the state
-    // from Safepoint (--> Running) --> Parked when returning from the
-    // safepoint.
-    Unpark();
+    SleepInSafepoint();
   }
+}
+
+void LocalHeap::SleepInSafepoint() {
+  GCTracer::Scope::ScopeId scope_id;
+  ThreadKind thread_kind;
+
+  if (is_main_thread()) {
+    scope_id = GCTracer::Scope::SAFEPOINT;
+    thread_kind = ThreadKind::kMain;
+  } else {
+    scope_id = GCTracer::Scope::BACKGROUND_SAFEPOINT;
+    thread_kind = ThreadKind::kBackground;
+  }
+
+  TRACE_GC1(heap_->tracer(), scope_id, thread_kind);
+
+  if (is_main_thread()) {
+    heap_->safepoint()->WaitUntilArmed(this);
+  }
+
+  ThreadState old_state = state_.exchange(kSafepoint);
+  CHECK((is_main_thread() && old_state == kRunning) ||
+        old_state == kSafepointRequested);
+
+  heap_->safepoint()->WaitInSafepoint();
+  // This might be a bit surprising, IsolateSafepoint transitions the state
+  // from Safepoint (--> Running) --> Parked when returning from the
+  // safepoint.
+  Unpark(AllowLocalCollection::kYes);
 }
 
 void LocalHeap::FreeLinearAllocationArea() {
@@ -219,35 +394,76 @@ bool LocalHeap::TryPerformCollection() {
     heap_->CollectGarbageForBackground(this);
     return true;
   } else {
-    heap_->collection_barrier_->RequestGC();
+    if (shutdown_requested_) {
+      return false;
+    }
+
+    bool request_succeeded = heap_->collection_barrier_->RequestGC();
+
+    if (!request_succeeded) {
+      // Isolate is about to shut down, the main thread won't perform a GC
+      // anymore.
+      CHECK(!shutdown_requested_);
+      shutdown_requested_ = true;
+      return false;
+    }
 
     LocalHeap* main_thread = heap_->main_thread_local_heap();
     ThreadState current = main_thread->state_relaxed();
 
     while (true) {
       switch (current) {
-        case kRunning:
+        case kRunning: {
           if (main_thread->state_.compare_exchange_strong(
                   current, kSafepointRequested)) {
-            return heap_->collection_barrier_->AwaitCollectionBackground(this);
+            fprintf(
+                stderr,
+                "[isolate %p] %s: main thread %p switched from kRunning --> "
+                "kSafepointRequested\n",
+                heap_->isolate(), __FUNCTION__, main_thread);
+            bool performed_gc =
+                heap_->collection_barrier_->AwaitCollectionBackground(this);
+            return performed_gc;
           }
           break;
+        }
 
-        case kSafepointRequested:
-          return heap_->collection_barrier_->AwaitCollectionBackground(this);
+        case kSafepointRequested: {
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p is already "
+                  "kSafepointRequested, wait for local GC (local_heap %p)\n",
+                  heap_->isolate(), __FUNCTION__, main_thread, this);
+          bool performed_gc =
+              heap_->collection_barrier_->AwaitCollectionBackground(this);
+          return performed_gc;
+        }
 
         case kParked:
           if (main_thread->state_.compare_exchange_strong(
                   current, kParkedSafepointRequested)) {
+            fprintf(stderr,
+                    "[isolate %p] %s: main thread %p switched from kParked --> "
+                    "kParkedSafepointRequested, CONTINUE local_heap %p\n",
+                    heap_->isolate(), __FUNCTION__, main_thread, this);
             return false;
           }
           break;
 
         case kParkedSafepointRequested:
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p is already "
+                  "kParkedSafepointRequested, CONTINUE (local_heap %p)\n",
+                  heap_->isolate(), __FUNCTION__, main_thread, this);
           return false;
 
         case kSafepoint:
-          UNREACHABLE();
+          // Main thread entered safepoint for shared GC. We cannot do a regular
+          // GC now.
+          fprintf(stderr,
+                  "[isolate %p] %s: main thread %p is already kSafepoint, "
+                  "CONTINUE (local_heap %p)\n",
+                  heap_->isolate(), __FUNCTION__, main_thread, this);
+          return false;
       }
     }
   }

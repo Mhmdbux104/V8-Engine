@@ -7,6 +7,7 @@
 
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
+#include "src/common/globals.h"
 #include "src/handles/persistent-handles.h"
 #include "src/heap/local-heap.h"
 #include "src/objects/visitors.h"
@@ -20,15 +21,18 @@ class RootVisitor;
 
 // Used to bring all threads with heap access to a safepoint such that e.g. a
 // garbage collection can be performed.
-class GlobalSafepoint {
+class IsolateSafepoint {
  public:
-  explicit GlobalSafepoint(Heap* heap);
+  explicit IsolateSafepoint(Heap* heap);
 
-  // Wait until unpark operation is safe again
+  // Wait until unpark operation is safe again.
   void WaitInUnpark();
 
-  // Enter the safepoint from a running thread
+  // Enter the safepoint from a running thread.
   void WaitInSafepoint();
+
+  // Waits until safepoint barrier is armed.
+  void WaitUntilArmed(LocalHeap* local_heap);
 
   // Running thread reached a safepoint by parking itself.
   void NotifyPark();
@@ -49,13 +53,14 @@ class GlobalSafepoint {
     }
   }
 
-  bool IsActive() { return active_safepoint_scopes_ > 0; }
+  bool IsActive();
 
  private:
   class Barrier {
     base::Mutex mutex_;
     base::ConditionVariable cv_resume_;
     base::ConditionVariable cv_stopped_;
+    base::ConditionVariable cv_armed_;
     bool armed_;
 
     int stopped_ = 0;
@@ -70,20 +75,31 @@ class GlobalSafepoint {
     void WaitUntilRunningThreadsInSafepoint(int running);
 
     void WaitInSafepoint();
+    void WaitUntilArmed(LocalHeap* local_heap);
     void WaitInUnpark();
     void NotifyPark();
   };
 
   enum class StopMainThread { kYes, kNo };
 
-  void EnterSafepointScope(StopMainThread stop_main_thread);
-  void LeaveSafepointScope(StopMainThread stop_main_thread);
+  enum class SafepointKind { kNone, kLocal, kShared };
+
+  void EnterSafepointScopeFromExternalThread(Isolate* initiator);
+  void EnterSafepointScope(AllowLocalCollection allow_local);
+  void LeaveSafepointScope();
+  void LeaveSafepointScopeFromExternalThread();
+
+  void LockMutex(LocalHeap* local_heap, AllowLocalCollection allow_local);
+  void UnlockMutex();
+
+  void StopThreads(StopMainThread stop_main_thread, LocalHeap* local_heap);
+  void ResumeThreads(StopMainThread stop_main_thread);
 
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
     // Safepoint holds this lock in order to stop threads from starting or
     // stopping.
-    base::MutexGuard guard(&local_heaps_mutex_);
+    base::RecursiveMutexGuard guard(&local_heaps_mutex_);
 
     // Additional code protected from safepoint
     callback();
@@ -97,7 +113,7 @@ class GlobalSafepoint {
 
   template <typename Callback>
   void RemoveLocalHeap(LocalHeap* local_heap, Callback callback) {
-    base::MutexGuard guard(&local_heaps_mutex_);
+    base::RecursiveMutexGuard guard(&local_heaps_mutex_);
 
     // Additional code protected from safepoint
     callback();
@@ -113,10 +129,10 @@ class GlobalSafepoint {
   Barrier barrier_;
   Heap* heap_;
 
-  base::Mutex local_heaps_mutex_;
+  base::RecursiveMutex local_heaps_mutex_;
   LocalHeap* local_heaps_head_;
 
-  int active_safepoint_scopes_;
+  std::atomic<int> active_safepoint_scopes_;
 
   friend class Heap;
   friend class LocalHeap;
@@ -126,11 +142,13 @@ class GlobalSafepoint {
 
 class V8_NODISCARD SafepointScope {
  public:
-  V8_EXPORT_PRIVATE explicit SafepointScope(Heap* heap);
+  V8_EXPORT_PRIVATE explicit SafepointScope(
+      Heap* heap,
+      AllowLocalCollection allow_local = AllowLocalCollection::kYes);
   V8_EXPORT_PRIVATE ~SafepointScope();
 
  private:
-  GlobalSafepoint* safepoint_;
+  IsolateSafepoint* safepoint_;
 };
 
 }  // namespace internal

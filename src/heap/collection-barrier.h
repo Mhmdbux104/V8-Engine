@@ -28,7 +28,7 @@ class CollectionBarrier {
   bool WasGCRequested();
 
   // Requests a GC from the main thread.
-  void RequestGC();
+  bool RequestGC();
 
   // Resumes all threads waiting for GC when tear down starts.
   void NotifyShutdownRequested();
