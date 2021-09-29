@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a459f5ec_890b0e19",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T17:05:17Z",
+      "side": 1,
+      "message": "Ack, I separately handle all three member now. That\u0027s the most restrictive, i.e. safest, way.",
+      "parentUuid": "a599a772_db186d73",
+      "range": {
+        "startLine": 859,
+        "startChar": 4,
+        "endLine": 859,
+        "endChar": 58
+      },
+      "revId": "aba6243fb43fee5e5142c2a47650622bbf6d0791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b25c0ef_f5a1dde7",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-29T15:22:04Z",
       "side": 1,
       "message": "Please add a comment here, maybe: \"For legacy reasons, we accept functions, but only as long as their Number-conversion is side effect free and returns NaN.\"",
+      "range": {
+        "startLine": 906,
+        "startChar": 6,
+        "endLine": 906,
+        "endChar": 34
+      },
+      "revId": "aba6243fb43fee5e5142c2a47650622bbf6d0791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0f82dc_df8dd586",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T17:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b25c0ef_f5a1dde7",
       "range": {
         "startLine": 906,
         "startChar": 6,
