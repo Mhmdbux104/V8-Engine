@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e29d767a_cdf83ebd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-09-29T20:28:15Z",
+      "side": 1,
+      "message": "This is in addition to the checks for Members and Persistents.\nThose checks already cover most interesting cases.\nThe only uncovered case that I found was that of clearing Persistents that may free a node.\nThe checks here will cover freeing and allocation (allocation is not necessarily needed but makes sense imo opinion if we have checks for freeing).",
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
