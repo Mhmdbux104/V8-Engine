@@ -66,6 +66,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9dacde95_16c8323f",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2804,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T08:07:34Z",
+      "side": 1,
+      "message": "map \u003d noreg; maybe?",
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4c3bd9_bf2d9a33",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T08:07:34Z",
+      "side": 1,
+      "message": "IsInRange might be confusing enough to read in asm to add:\n\n  ASM_CODE_COMMENT(this);",
+      "range": {
+        "startLine": 161,
+        "startChar": 21,
+        "endLine": 161,
+        "endChar": 30
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cedc7888_4c5d6558",
         "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
         "patchSetId": 3
@@ -106,6 +146,29 @@
         "startChar": 0,
         "endLine": 163,
         "endChar": 39
+      },
+      "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a295c937_cc5148f3",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-09-29T08:07:34Z",
+      "side": 1,
+      "message": "Not too strong opinion, but the out parameter is a bit strange.\nWouldn\u0027t the following be a bit more readable? (We\u0027d need a LoadInstanceType helper though) \n\n Register isntance_type \u003d LoadInstanceType(map);\n IsInRange(instance_type_out, lower_limit, higher_limit, scratch);",
+      "range": {
+        "startLine": 732,
+        "startChar": 0,
+        "endLine": 732,
+        "endChar": 55
       },
       "revId": "86a612891eeec31aaa691671813130e8ac20e05d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
