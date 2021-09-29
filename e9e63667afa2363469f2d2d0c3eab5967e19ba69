@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430014b6_90f048d7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T14:58:38Z",
+      "side": 1,
+      "message": "Fixed by putting the checks in a separate function.",
+      "parentUuid": "263d00b9_623c73bf",
+      "range": {
+        "startLine": 890,
+        "startChar": 25,
+        "endLine": 890,
+        "endChar": 27
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "393688d2_09dfdfd5",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8884c47_e97186db",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 893,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T14:58:38Z",
+      "side": 1,
+      "message": "Fixed by putting the checks in a separate function.",
+      "parentUuid": "393688d2_09dfdfd5",
+      "range": {
+        "startLine": 893,
+        "startChar": 27,
+        "endLine": 893,
+        "endChar": 32
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2530dd5b_1bf6b284",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-09-29T13:28:00Z",
       "side": 1,
       "message": "What about kObjectPrototypeToString? kArrayPrototypeToString? k{BigInt,Boolean,Date,Locale,Number,RegExp,String,Symbol,TypedArray}PrototypeToString? and the corresponding ...ValueOf?\n\nAlso, any list we come up with now will be prone to becoming stale... I wonder if there\u0027s a better solution. Maybe we could reuse Object::NoSideEffectsToMaybeString or something similar?",
+      "range": {
+        "startLine": 899,
+        "startChar": 41,
+        "endLine": 899,
+        "endChar": 67
+      },
+      "revId": "e9e63667afa2363469f2d2d0c3eab5967e19ba69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff09d840_1f873964",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 899,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T14:58:38Z",
+      "side": 1,
+      "message": "As discussed offline: I changed this to only check functions, because we handle them specially further down, by just explicitly importing them as NaN. That needs to be supported for legacy reasons, but it\u0027s fine if we reject functions where someone fiddled with the prototype or by overwriting special members.\n\nPTAL at the lastest version which also contains more comments to explain that.",
+      "parentUuid": "2530dd5b_1bf6b284",
       "range": {
         "startLine": 899,
         "startChar": 41,
