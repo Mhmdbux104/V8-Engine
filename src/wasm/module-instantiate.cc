@@ -848,6 +848,30 @@ MaybeHandle<Object> InstanceBuilder::LookupImport(uint32_t index,
   return result;
 }
 
+namespace {
+bool ToNumberMightHaveSideEffects(Isolate* isolate,
+                                  Handle<JSFunction> function) {
+  Handle<Name> special_members[] = {isolate->factory()->to_primitive_symbol(),
+                                    isolate->factory()->valueOf_string(),
+                                    isolate->factory()->toString_string()};
+  for (Handle<Name> special_member : special_members) {
+    LookupIterator it{isolate, function, PropertyKey{isolate, special_member}};
+    if (it.state() == LookupIterator::NOT_FOUND) continue;
+    if (it.state() != LookupIterator::DATA) return true;
+    Handle<Object> value = it.GetDataValue();
+    // Only allow the defaults, which are "ObjectPrototypeValueOf" and
+    // "FunctionPrototypeToString". functions for "valueOf" and "toString".
+    if (!value->IsJSFunction()) return true;
+    Builtin builtin_id = Handle<JSFunction>::cast(value)->code().builtin_id();
+    if (builtin_id != Builtin::kObjectPrototypeValueOf &&
+        builtin_id != Builtin::kFunctionPrototypeToString) {
+      return true;
+    }
+  }
+  return false;
+}
+}  // namespace
+
 // Look up an import value in the {ffi_} object specifically for linking an
 // asm.js module. This only performs non-observable lookups, which allows
 // falling back to JavaScript proper (and hence re-executing all lookups) if
@@ -862,7 +886,6 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
   // Perform lookup of the given {import_name} without causing any observable
   // side-effect. We only accept accesses that resolve to data properties,
   // which is indicated by the asm.js spec in section 7 ("Linking") as well.
-  Handle<Object> result;
   PropertyKey key(isolate_, Handle<Name>::cast(import_name));
   LookupIterator it(isolate_, ffi_.ToHandleChecked(), key);
   switch (it.state()) {
@@ -876,14 +899,19 @@ MaybeHandle<Object> InstanceBuilder::LookupImportAsm(
     case LookupIterator::NOT_FOUND:
       // Accepting missing properties as undefined does not cause any
       // observable difference from JavaScript semantics, we are lenient.
-      result = isolate_->factory()->undefined_value();
-      break;
-    case LookupIterator::DATA:
-      result = it.GetDataValue();
-      break;
+      return isolate_->factory()->undefined_value();
+    case LookupIterator::DATA: {
+      Handle<Object> value = it.GetDataValue();
+      if (value->IsJSFunction() &&
+          module_->import_table[index].kind == kExternalGlobal &&
+          ToNumberMightHaveSideEffects(isolate_,
+                                       Handle<JSFunction>::cast(value))) {
+        return ReportLinkError("function overwrites a special member", index,
+                               import_name);
+      }
+      return value;
+    }
   }
-
-  return result;
 }
 
 // Load data segments into the memory.
@@ -1359,9 +1387,9 @@ bool InstanceBuilder::ProcessImportedGlobal(Handle<WasmInstanceObject> instance,
     // Accepting {JSFunction} on top of just primitive values here is a
     // workaround to support legacy asm.js code with broken binding. Note
     // that using {NaN} (or Smi::zero()) here is what using the observable
-    // conversion via {ToPrimitive} would produce as well.
-    // TODO(wasm): Still observable if Function.prototype.valueOf or friends
-    // are patched, we might need to check for that as well.
+    // conversion via {ToPrimitive} would produce as well. {LookupImportAsm}
+    // checked via {ToNumberMightHaveSideEffects} that "valueOf" or friends have
+    // not been patched.
     if (value->IsJSFunction()) value = isolate_->factory()->nan_value();
     if (value->IsPrimitive()) {
       MaybeHandle<Object> converted = global.type == kWasmI32
