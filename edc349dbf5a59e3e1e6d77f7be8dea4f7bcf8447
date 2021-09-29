@@ -70,6 +70,30 @@
       },
       "revId": "edc349dbf5a59e3e1e6d77f7be8dea4f7bcf8447",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "213be897_cd1a20fb",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-29T17:11:48Z",
+      "side": 1,
+      "message": "Just checked: There is already a CHECK in place to crash if this ever happens. So it\u0027s not an attack vector.\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm/assembler-arm.cc;l\u003d1471;drc\u003d9d70e034c6a4c2b1ed56c94aace3f3c8d2b1f771",
+      "parentUuid": "e3e11901_501a2433",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 73
+      },
+      "revId": "edc349dbf5a59e3e1e6d77f7be8dea4f7bcf8447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
