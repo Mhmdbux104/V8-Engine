@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f052a0f_9be16b1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T15:22:04Z",
+      "side": 1,
+      "message": "LGTM with comments. Thanks for your patience; JS objects are difficult to work with :-)",
+      "revId": "aba6243fb43fee5e5142c2a47650622bbf6d0791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a599a772_db186d73",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 859,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T15:22:04Z",
+      "side": 1,
+      "message": "This case is important for `to_primitive_symbol`, but incorrect for the corner case of not finding `toString_string`. I\u0027d pull the former out of the loop to address that, so that you get the logic:\n\n if (Lookup(to_primitive_symbol).state !\u003d NOT_FOUND) return false;\n for (key of [valueOf_string, toString_string]) {\n   if (Lookup(key).state() !\u003d DATA) return false;\n   if (builtin_id !\u003d kObjectPVO \u0026\u0026 builtin_id !\u003d kFunctionPTS) return false;\n }",
+      "range": {
+        "startLine": 859,
+        "startChar": 4,
+        "endLine": 859,
+        "endChar": 58
+      },
+      "revId": "aba6243fb43fee5e5142c2a47650622bbf6d0791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b25c0ef_f5a1dde7",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-09-29T15:22:04Z",
+      "side": 1,
+      "message": "Please add a comment here, maybe: \"For legacy reasons, we accept functions, but only as long as their Number-conversion is side effect free and returns NaN.\"",
+      "range": {
+        "startLine": 906,
+        "startChar": 6,
+        "endLine": 906,
+        "endChar": 34
+      },
+      "revId": "aba6243fb43fee5e5142c2a47650622bbf6d0791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
