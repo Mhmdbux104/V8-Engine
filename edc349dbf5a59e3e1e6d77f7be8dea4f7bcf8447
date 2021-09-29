@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f732eb6_db428fea",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-09-29T15:18:48Z",
+      "side": 1,
+      "message": "Hello, if the code size is big enough, it would potentially cause a overflow on the offset of the branch, wouldn\u0027t it?",
+      "range": {
+        "startLine": 515,
+        "startChar": 2,
+        "endLine": 515,
+        "endChar": 73
+      },
+      "revId": "edc349dbf5a59e3e1e6d77f7be8dea4f7bcf8447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
