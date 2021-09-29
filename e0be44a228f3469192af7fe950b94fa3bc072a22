@@ -377,6 +377,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee99e98_4ce19faa",
+        "filename": "src/execution/arm/simulator-arm.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1840,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-09-29T11:15:05Z",
+      "side": 1,
+      "message": "Indeed, the EncodedCSignature serves this purpose, and when we add the simulator support, this will anyway go away. Thanks!",
+      "parentUuid": "41933eff_1f6b65a6",
+      "revId": "e0be44a228f3469192af7fe950b94fa3bc072a22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0b876b_5965fe4d",
