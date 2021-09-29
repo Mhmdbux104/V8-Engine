@@ -56,6 +56,11 @@ void EnabledCheckingPolicyBase::CheckPointerImpl(
   // Member references should never mix heaps.
   DCHECK_EQ(heap_, &base_page->heap());
 
+  // Check that Members and Persistents are only created on the same thread that
+  // created the heap. Only CrossThread(Weak)Persistent can be modified off
+  // thread, but these don't use the EnabledCheckingPolicy.
+  DCHECK_EQ(heap_->GetCreationThreadId(), v8::base::OS::GetCurrentThreadId());
+
   // Header checks.
   const HeapObjectHeader* header = nullptr;
   if (points_to_payload) {
