@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcd101cf_26a51b6b",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1877,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T12:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b5b6429_5cd11b29",
+      "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78063e27_1cf204b9",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8115e929_b0755f30",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T12:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78063e27_1cf204b9",
+      "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bd07162_2e621126",
@@ -82,6 +118,24 @@
       "writtenOn": "2021-09-29T11:56:30Z",
       "side": 1,
       "message": "Why separate instance_type_out and scratch if the only user overloads them? IMO it\u0027s simpler to merge them into just scratch. Same for other platforms (rename to \u0027scratch\u0027).",
+      "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2495f154_d8c2c900",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-29T12:47:16Z",
+      "side": 1,
+      "message": "There are multiple users of this function. e.g. builtins-ia32.cc:2658 (in this CL).\nOn other platforms we use kScratchRegister (x64) or UseScratchRegisterScope (arm), preserving both map and instance_type_out that are used later on.\n\nFor current uses we could merge map and scratch, but that just arbitrarily restricts possible future uses (Can merge map and scratch though if you think it is worth it though).",
+      "parentUuid": "4bd07162_2e621126",
       "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
