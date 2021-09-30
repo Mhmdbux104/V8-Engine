@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67fac34c_53ad5755",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-30T14:48:12Z",
+      "side": 1,
+      "message": "Done. Thanks for you help and support in this CL! Once it is landed, I\u0027ll submit another CL for Windows implementation of GetFreeMemoryRangesWithin.",
+      "parentUuid": "c9b588d4_6d9761ec",
+      "revId": "fc76433e5a5dd373206d3e2c2a8b91b57dced789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7313c9e4_82765d55",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-09-30T11:46:14Z",
       "side": 1,
       "message": "Please keep on using the \u0026FunctionInStaticBinaryForAddressHint as a backup instead of random address. It did help on MacOS.",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 64
+      },
+      "revId": "fc76433e5a5dd373206d3e2c2a8b91b57dced789",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "592afbf7_cb733c61",
+        "filename": "src/heap/code-range.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-09-30T14:48:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7313c9e4_82765d55",
       "range": {
         "startLine": 51,
         "startChar": 45,
