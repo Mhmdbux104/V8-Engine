@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d5627ea_511adcd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-09-30T05:33:51Z",
+      "side": 1,
+      "message": "Unfortunately I think this *is* hard to craft - the stack growth happens inside irregexp so we\u0027d have to work with interrupts; and interrupts mean unpredictable timing, we wouldn\u0027t know which iteration we\u0027re in, etc. If you have ideas, happy to hear them, otherwise I\u0027d land this without a test.",
+      "parentUuid": "e37b6bea_7f037dbc",
+      "revId": "c4fbb89af32c5b9a4e6957cf93a94b7e1e4db63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9fea651_7a31ccca",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 1
