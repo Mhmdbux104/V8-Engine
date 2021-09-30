@@ -2615,6 +2615,8 @@ TEST(AssemblerX64FloatingPoint256bit) {
   __ vsqrtps(ymm0, ymm1);
   __ vunpcklps(ymm2, ymm3, ymm14);
   __ vsubps(ymm10, ymm11, ymm12);
+  __ vhaddps(ymm1, ymm2, ymm3);
+  __ vhaddps(ymm0, ymm1, Operand(rbx, rcx, times_4, 10000));
 
   CodeDesc desc;
   masm.GetCode(isolate, &desc);
@@ -2630,7 +2632,11 @@ TEST(AssemblerX64FloatingPoint256bit) {
                      // VUNPCKLPS
                      0xC4, 0xC1, 0x64, 0x14, 0xD6,
                      // VSUBPS
-                     0xC4, 0x41, 0x24, 0x5C, 0xD4};
+                     0xC4, 0x41, 0x24, 0x5C, 0xD4,
+                     // VHADDPS ymm1, ymm2, ymm3
+                     0xC5, 0xEF, 0x7C, 0xCB,
+                     // VHADDPS ymm0, ymm1, YMMWORD PTR [rbx+rcx*4+0x2710]
+                     0xc5, 0xf7, 0x7c, 0x84, 0x8b, 0x10, 0x27, 0x00, 0x00};
   CHECK_EQ(0, memcmp(expected, desc.buffer, sizeof(expected)));
 }
 

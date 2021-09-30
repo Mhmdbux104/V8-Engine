@@ -450,6 +450,8 @@ TEST(DisasmX64) {
       __ vxorps(xmm0, xmm1, Operand(rbx, rcx, times_4, 10000));
       __ vhaddps(xmm0, xmm1, xmm9);
       __ vhaddps(xmm0, xmm1, Operand(rbx, rcx, times_4, 10000));
+      __ vhaddps(ymm0, ymm1, ymm2);
+      __ vhaddps(ymm0, ymm1, Operand(rbx, rcx, times_4, 10000));
 
       __ vpcmpeqd(xmm0, xmm15, xmm5);
       __ vpcmpeqd(xmm15, xmm0, Operand(rbx, rcx, times_4, 10000));
@@ -795,6 +797,13 @@ UNINITIALIZED_TEST(DisasmX64CheckOutput) {
 
   std::string actual, expected;
   int pcoffset = 0;
+
+#ifdef OBJECT_PRINT
+#define PRINT_ACTUAL PrintF("Disassembled buffer: %s\n", actual.c_str());
+#else
+#define PRINT_ACTUAL
+#endif
+
   // Helper macro to compare the disassembly of an assembler function call with
   // the expected disassembly output. We reuse |Assembler|, so we need to keep
   // track of the offset into |buffer| which the Assembler has used, and
@@ -804,6 +813,7 @@ UNINITIALIZED_TEST(DisasmX64CheckOutput) {
   disassembler.InstructionDecode(disasm_buffer, buffer + pcoffset); \
   pcoffset = assm.pc_offset();                                      \
   actual = std::string{disasm_buffer.begin()};                      \
+  PRINT_ACTUAL                                                      \
   expected = str;                                                   \
   CHECK_EQ(expected, actual);
 
@@ -1171,22 +1181,19 @@ UNINITIALIZED_TEST(DisasmX64YMMRegister) {
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   CpuFeatureScope fscope(&assm, AVX);
 
-  __ vmovdqa(ymm0, ymm1);
-
-  base::Vector<char> actual = base::Vector<char>::New(37);
+  base::EmbeddedVector<char, 128> disasm_buffer;
   disasm::NameConverter converter;
   disasm::Disassembler disassembler(converter);
-  disassembler.InstructionDecode(actual, buffer);
-#ifdef OBJECT_PRINT
-  fprintf(stdout, "Disassembled buffer: %s\n", actual.begin());
-#endif
 
-  base::Vector<const char> expected =
-      base::StaticCharVector("c5fd6fc1           vmovdqa ymm0,ymm1\0");
+  std::string actual, expected;
+  int pcoffset = 0;
 
-  CHECK_EQ(expected, actual);
-
-  actual.Dispose();
+  // Short immediate instructions
+  COMPARE("c5fd6fc1           vmovdqa ymm0,ymm1", vmovdqa(ymm0, ymm1));
+  COMPARE("c5f77cc2           vhaddps ymm0,ymm1,ymm2",
+          vhaddps(ymm0, ymm1, ymm2));
+  COMPARE("c5f77c848b10270000 vhaddps ymm0,ymm1,[rbx+rcx*4+0x2710]",
+          vhaddps(ymm0, ymm1, Operand(rbx, rcx, times_4, 10000)));
 }
 
 #undef __
