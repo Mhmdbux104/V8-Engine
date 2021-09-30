@@ -16,6 +16,103 @@
       "message": "This is in addition to the checks for Members and Persistents.\nThose checks already cover most interesting cases.\nThe only uncovered case that I found was that of clearing Persistents that may free a node.\nThe checks here will cover freeing and allocation (allocation is not necessarily needed but makes sense imo opinion if we have checks for freeing).",
       "revId": "df73badaea9359bc727e639683920ff70adc3c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30256e91_93bf81c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-30T07:52:51Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21725ea2_ea8545a0",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-30T07:52:51Z",
+      "side": 1,
+      "message": "thread",
+      "range": {
+        "startLine": 130,
+        "startChar": 31,
+        "endLine": 130,
+        "endChar": 36
+      },
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efce227a_6b7b2407",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-30T07:52:51Z",
+      "side": 1,
+      "message": "nit: // V8_ENABLE_CHECKS",
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4385807_c3f1163a",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-30T07:52:51Z",
+      "side": 1,
+      "message": "nit: CheckIsCreationThread() or CheckIsSameAsCreationThread()?",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 23
+      },
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8141d050_a97a6ea1",
+        "filename": "include/cppgc/internal/persistent-node.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-09-30T07:52:51Z",
+      "side": 1,
+      "message": "nit: // V8_ENABLE_CHECKS",
+      "revId": "df73badaea9359bc727e639683920ff70adc3c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
