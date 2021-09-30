@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eecc80ab_e4507651",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-30T13:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfa43e2c_7d139fc9",
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "88ad1276_7d0fd13e",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7842ce_895071ba",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-30T13:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a443476_640243ae",
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24dbfc3b_de51a26b",
@@ -65,6 +101,30 @@
       "writtenOn": "2021-09-30T12:32:46Z",
       "side": 1,
       "message": "nit: should also be renamed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3a6461_185e1da2",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-30T13:20:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24dbfc3b_de51a26b",
       "range": {
         "startLine": 38,
         "startChar": 27,
