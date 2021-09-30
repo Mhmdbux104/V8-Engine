@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95aa2caf_31e3c884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2021-09-30T17:35:21Z",
+      "side": 1,
+      "message": "Hey Simon,\n\nSame CL except with the condition to skip the test correct this time (patchset 2).\n\ncheers,\nBenedikt",
+      "revId": "9d9025e37507056667c6e7927368a48a83dea6db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
