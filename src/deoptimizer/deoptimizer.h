@@ -101,6 +101,10 @@ class Deoptimizer : public Malloced {
       DeoptimizeReason reason);
 
   V8_EXPORT_PRIVATE static Builtin GetDeoptimizationEntry(DeoptimizeKind kind);
+  static const unsigned long kNumberOfHelperEntries = 10;
+  V8_EXPORT_PRIVATE static const std::array<std::pair<Builtin, int>,
+                                            kNumberOfHelperEntries>
+  GetDeoptimizationHelperEntries(Heap* heap);
 
   // Returns true if {addr} is a deoptimization entry and stores its type in
   // {type_out}. Returns false if {addr} is not a deoptimization entry.
@@ -113,6 +117,12 @@ class Deoptimizer : public Malloced {
     return offsetof(Deoptimizer, output_count_);
   }
   static int output_offset() { return offsetof(Deoptimizer, output_); }
+  static int shadow_stack_ids_offset() {
+    return offsetof(Deoptimizer, shadow_stack_ids_);
+  }
+  static int shadow_stack_count_offset() {
+    return offsetof(Deoptimizer, shadow_stack_count_);
+  }
 
   static int caller_frame_top_offset() {
     return offsetof(Deoptimizer, caller_frame_top_);
@@ -226,6 +236,11 @@ class Deoptimizer : public Malloced {
   int output_count_;
   // Array of output frame descriptions.
   FrameDescription** output_;
+
+  // We expect to find {output_count_} ids at this location mapping to
+  // the output frame pc addresses.
+  uintptr_t* shadow_stack_ids_;
+  size_t shadow_stack_count_;
 
   // Caller frame details computed from input frame.
   intptr_t caller_frame_top_;
