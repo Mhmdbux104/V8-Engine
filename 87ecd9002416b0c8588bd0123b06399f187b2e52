@@ -156,6 +156,24 @@
       "parentUuid": "2495f154_d8c2c900",
       "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389be3d7_41a632d5",
+        "filename": "src/codegen/ia32/macro-assembler-ia32.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2021-09-30T06:20:57Z",
+      "side": 1,
+      "message": "Agree with simplicity over flexibility in general. But I would like to keep as is, because of consistency with other archs (Clobbering any of the arguments just on ia32 requires at least a comment stating that the register is clobbered, lowering simplicity again imo).",
+      "parentUuid": "9a39d89d_b9cdf814",
+      "revId": "87ecd9002416b0c8588bd0123b06399f187b2e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
