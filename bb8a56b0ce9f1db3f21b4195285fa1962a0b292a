@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c10622d_380a173d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2021-09-30T11:58:51Z",
+      "side": 1,
+      "message": "Hi, Zhi\nThis change is ready for review.",
+      "revId": "bb8a56b0ce9f1db3f21b4195285fa1962a0b292a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
