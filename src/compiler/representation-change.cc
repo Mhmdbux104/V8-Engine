@@ -29,7 +29,14 @@ const char* Truncation::description() const {
     case TruncationKind::kWord32:
       return "truncate-to-word32";
     case TruncationKind::kWord64:
-      return "truncate-to-word64";
+      switch (bigint_semantics()) {
+        case BigIntTruncationSemantics::kNone:
+          return "truncate-to-word64";
+        case BigIntTruncationSemantics::kSignedBigInt64:
+          return "truncate-to-word64 (signed bigint64)";
+        case BigIntTruncationSemantics::kUnsignedBigInt64:
+          return "truncate-to-word64 (unsigned bigint64)";
+      }
     case TruncationKind::kOddballAndBigIntToNumber:
       switch (identify_zeros()) {
         case kIdentifyZeros:
@@ -164,8 +171,17 @@ Node* RepresentationChanger::GetRepresentationFor(
   if (output_type.Is(Type::BigInt()) &&
       output_rep == MachineRepresentation::kWord64 &&
       use_info.type_check() != TypeCheckKind::kBigInt) {
-    node =
-        InsertConversion(node, simplified()->ChangeUint64ToBigInt(), use_node);
+    if (output_type.Is(Type::SignedBigInt64())) {
+      node =
+          InsertConversion(node, simplified()->ChangeInt64ToBigInt(), use_node);
+    } else if (output_type.Is(Type::UnsignedBigInt64())) {
+      node = InsertConversion(node, simplified()->ChangeUint64ToBigInt(),
+                              use_node);
+    } else {
+      // We should rather not have this.
+      return TypeError(node, output_rep, output_type,
+                       use_info.representation());
+    }
     output_rep = MachineRepresentation::kTaggedPointer;
   }
 
@@ -448,9 +464,15 @@ Node* RepresentationChanger::GetTaggedPointerRepresentationFor(
       op = machine()->ChangeInt64ToFloat64();
       node = jsgraph()->graph()->NewNode(op, node);
       op = simplified()->ChangeFloat64ToTaggedPointer();
-    } else if (output_type.Is(Type::BigInt()) &&
+    } else if (output_type.Is(Type::SignedBigInt64()) &&
+               use_info.type_check() == TypeCheckKind::kBigInt) {
+      op = simplified()->ChangeInt64ToBigInt();
+    } else if (output_type.Is(Type::UnsignedBigInt64()) &&
                use_info.type_check() == TypeCheckKind::kBigInt) {
       op = simplified()->ChangeUint64ToBigInt();
+      //    } else if (output_type.Is(Type::BigInt()) &&
+      //               use_info.type_check() == TypeCheckKind::kBigInt) {
+      //      op = simplified()->ChangeUint64ToBigInt();
     } else {
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kTaggedPointer);
@@ -566,7 +588,10 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
     } else if (output_type.Is(cache_->kSafeInteger)) {
       // int64 -> tagged
       op = simplified()->ChangeInt64ToTagged();
-    } else if (output_type.Is(Type::BigInt())) {
+    } else if (output_type.Is(Type::SignedBigInt64())) {
+      // int64 -> BigInt
+      op = simplified()->ChangeInt64ToBigInt();
+    } else if (output_type.Is(Type::UnsignedBigInt64())) {
       // uint64 -> BigInt
       op = simplified()->ChangeUint64ToBigInt();
     } else {
@@ -1208,7 +1233,14 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
               output_type.Is(Type::BigInt()))) {
     node = GetTaggedPointerRepresentationFor(node, output_rep, output_type,
                                              use_node, use_info);
-    op = simplified()->TruncateBigIntToUint64();
+    if (use_info.truncation().bigint_semantics() ==
+        BigIntTruncationSemantics::kSignedBigInt64) {
+      op = simplified()->TruncateBigIntToInt64();
+    } else {
+      CHECK_EQ(use_info.truncation().bigint_semantics(),
+               BigIntTruncationSemantics::kUnsignedBigInt64);
+      op = simplified()->TruncateBigIntToUint64();
+    }
   } else if (CanBeTaggedPointer(output_rep)) {
     if (output_type.Is(cache_->kDoubleRepresentableInt64)) {
       op = simplified()->ChangeTaggedToInt64();
@@ -1226,6 +1258,9 @@ Node* RepresentationChanger::GetWord64RepresentationFor(
     }
   } else if (output_rep == MachineRepresentation::kWord64) {
     DCHECK_EQ(use_info.type_check(), TypeCheckKind::kBigInt);
+    // TODO(nicohartmann@): Might have to add checks here for the case where a
+    // word64 represented SignedBigInt64 is provided and we have
+    // UnsignedBigInt64 truncation semantics.
     if (output_type.Is(Type::BigInt())) {
       return node;
     } else {

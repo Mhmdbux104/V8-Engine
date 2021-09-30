@@ -5,6 +5,7 @@
 #ifndef V8_COMPILER_REPRESENTATION_CHANGE_H_
 #define V8_COMPILER_REPRESENTATION_CHANGE_H_
 
+#include "src/codegen/machine-type.h"
 #include "src/compiler/feedback-source.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/simplified-operator.h"
@@ -17,6 +18,12 @@ namespace compiler {
 class TypeCache;
 
 enum IdentifyZeros : uint8_t { kIdentifyZeros, kDistinguishZeros };
+
+enum class BigIntTruncationSemantics : uint8_t {
+  kNone,
+  kSignedBigInt64,
+  kUnsignedBigInt64,
+};
 
 class Truncation final {
  public:
@@ -33,6 +40,14 @@ class Truncation final {
   static Truncation Word64() {
     return Truncation(TruncationKind::kWord64, kIdentifyZeros);
   }
+  static Truncation SignedBigInt64() {
+    return Truncation(TruncationKind::kWord64, kIdentifyZeros,
+                      BigIntTruncationSemantics::kSignedBigInt64);
+  }
+  static Truncation UnsignedBigInt64() {
+    return Truncation(TruncationKind::kWord64, kIdentifyZeros,
+                      BigIntTruncationSemantics::kUnsignedBigInt64);
+  }
   static Truncation OddballAndBigIntToNumber(
       IdentifyZeros identify_zeros = kDistinguishZeros) {
     return Truncation(TruncationKind::kOddballAndBigIntToNumber,
@@ -43,6 +58,15 @@ class Truncation final {
   }
 
   static Truncation Generalize(Truncation t1, Truncation t2) {
+    if (t1.bigint_semantics() != BigIntTruncationSemantics::kNone ||
+        t2.bigint_semantics() != BigIntTruncationSemantics::kNone) {
+      if (t1.bigint_semantics() == t2.bigint_semantics()) {
+        DCHECK_EQ(t1.kind(), t2.kind());
+        DCHECK_EQ(t1.identify_zeros(), t2.identify_zeros());
+        return t1;
+      }
+      return Truncation::Any();
+    }
     return Truncation(
         Generalize(t1.kind(), t2.kind()),
         GeneralizeIdentifyZeros(t1.identify_zeros(), t2.identify_zeros()));
@@ -72,18 +96,32 @@ class Truncation final {
 
   // Operators.
   bool operator==(Truncation other) const {
-    return kind() == other.kind() && identify_zeros() == other.identify_zeros();
+    return kind() == other.kind() &&
+           identify_zeros() == other.identify_zeros() &&
+           bigint_semantics() == other.bigint_semantics();
   }
   bool operator!=(Truncation other) const { return !(*this == other); }
 
   // Debug utilities.
   const char* description() const;
   bool IsLessGeneralThan(Truncation other) {
+    if (bigint_semantics() != BigIntTruncationSemantics::kNone ||
+        other.bigint_semantics() != BigIntTruncationSemantics::kNone) {
+      if (bigint_semantics() == other.bigint_semantics()) {
+        DCHECK_EQ(kind(), other.kind());
+        DCHECK_EQ(identify_zeros(), other.identify_zeros());
+        return true;
+      }
+      return kind() == TruncationKind::kNone;
+    }
     return LessGeneral(kind(), other.kind()) &&
            LessGeneralIdentifyZeros(identify_zeros(), other.identify_zeros());
   }
 
   IdentifyZeros identify_zeros() const { return identify_zeros_; }
+  BigIntTruncationSemantics bigint_semantics() const {
+    return bigint_semantics_;
+  }
 
  private:
   enum class TruncationKind : uint8_t {
@@ -95,16 +133,23 @@ class Truncation final {
     kAny
   };
 
-  explicit Truncation(TruncationKind kind, IdentifyZeros identify_zeros)
-      : kind_(kind), identify_zeros_(identify_zeros) {
+  explicit Truncation(TruncationKind kind, IdentifyZeros identify_zeros,
+                      BigIntTruncationSemantics bigint_semantics =
+                          BigIntTruncationSemantics::kNone)
+      : kind_(kind),
+        identify_zeros_(identify_zeros),
+        bigint_semantics_(bigint_semantics) {
     DCHECK(kind == TruncationKind::kAny ||
            kind == TruncationKind::kOddballAndBigIntToNumber ||
            identify_zeros == kIdentifyZeros);
+    DCHECK_IMPLIES(bigint_semantics_ != BigIntTruncationSemantics::kNone,
+                   kind_ == TruncationKind::kWord64);
   }
   TruncationKind kind() const { return kind_; }
 
   TruncationKind kind_;
   IdentifyZeros identify_zeros_;
+  BigIntTruncationSemantics bigint_semantics_;
 
   static TruncationKind Generalize(TruncationKind rep1, TruncationKind rep2);
   static IdentifyZeros GeneralizeIdentifyZeros(IdentifyZeros i1,
@@ -186,6 +231,17 @@ class UseInfo {
     // type BigInt anyway.
     return UseInfo(MachineRepresentation::kWord64, Truncation::Word64(),
                    TypeCheckKind::kBigInt, feedback);
+  }
+  static UseInfo CheckedBigIntTruncatingSignedBigInt64(
+      const FeedbackSource& feedback) {
+    return UseInfo(MachineRepresentation::kWord64, Truncation::SignedBigInt64(),
+                   TypeCheckKind::kBigInt, feedback);
+  }
+  static UseInfo CheckedBigIntTruncatingUnsignedBigInt64(
+      const FeedbackSource& feedback) {
+    return UseInfo(MachineRepresentation::kWord64,
+                   Truncation::UnsignedBigInt64(), TypeCheckKind::kBigInt,
+                   feedback);
   }
   static UseInfo Word64() {
     return UseInfo(MachineRepresentation::kWord64, Truncation::Any());
