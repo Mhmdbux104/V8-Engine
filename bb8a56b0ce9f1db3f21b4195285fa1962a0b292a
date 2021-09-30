@@ -16,6 +16,75 @@
       "message": "Hi, Zhi\nThis change is ready for review.",
       "revId": "bb8a56b0ce9f1db3f21b4195285fa1962a0b292a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f390a8_81c5384b",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-30T15:44:34Z",
+      "side": 1,
+      "message": "Can we use a template for this? Then we can just define this once.\n\ntemplate\u003ctypename Reg, typename Op\u003e\nvoid vsd(byte op, Reg dst, Reg src1, Op src2) {\n  vinstr(op, dst, src1, src2, kF2, k0F, kWIG,AVX)\n}",
+      "range": {
+        "startLine": 1517,
+        "startChar": 8,
+        "endLine": 1517,
+        "endChar": 11
+      },
+      "revId": "bb8a56b0ce9f1db3f21b4195285fa1962a0b292a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc5ad0f_7aebda3b",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-30T15:44:34Z",
+      "side": 1,
+      "message": "what is this used for? I would prefer not to print any output if the tests pass",
+      "range": {
+        "startLine": 700,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 63
+      },
+      "revId": "bb8a56b0ce9f1db3f21b4195285fa1962a0b292a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47b17fde_dfaf0e80",
+        "filename": "test/cctest/test-disasm-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-09-30T15:44:34Z",
+      "side": 1,
+      "message": "can we name this assm()?",
+      "range": {
+        "startLine": 707,
+        "startChar": 13,
+        "endLine": 707,
+        "endChar": 21
+      },
+      "revId": "bb8a56b0ce9f1db3f21b4195285fa1962a0b292a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
