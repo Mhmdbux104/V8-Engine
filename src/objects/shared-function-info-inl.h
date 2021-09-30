@@ -201,7 +201,10 @@ bool SharedFunctionInfo::is_script() const {
 }
 
 bool SharedFunctionInfo::needs_script_context() const {
-  return is_script() && scope_info(kAcquireLoad).ContextLocalCount() > 0;
+  // TODO(cbruni): be more precise on when to require a context with dynamic
+  // imports.
+  return is_script() && (scope_info(kAcquireLoad).ContextLocalCount() > 0 ||
+                         scope_info(kAcquireLoad).HasContextExtensionSlot());
 }
 
 template <typename IsolateT>
