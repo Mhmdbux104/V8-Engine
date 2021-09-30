@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfa43e2c_7d139fc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-30T12:32:46Z",
+      "side": 1,
+      "message": "Is this an optimization? Or does it prevent crashes?\nPlease extend the description to contain this information.",
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88ad1276_7d0fd13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-30T12:32:46Z",
+      "side": 1,
+      "message": "Looking good, but it\u0027s not clear to me if this is a fix or an optimization. Did the regression test fail before? Why?",
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a443476_640243ae",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1266,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-30T12:32:46Z",
+      "side": 1,
+      "message": "This could also use a little comment to say why we do not emit loop exits for inlined functions.",
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24dbfc3b_de51a26b",
+        "filename": "src/wasm/graph-builder-interface.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-09-30T12:32:46Z",
+      "side": 1,
+      "message": "nit: should also be renamed.",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "d7fc5452568a8e7e812f592745ffe27476b1751f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
