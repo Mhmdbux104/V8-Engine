@@ -16,6 +16,23 @@
       "message": "PTAL: Manos for src/wasm, Michael for src/heap.\n\nThis doesn\u0027t include a regression test because I can\u0027t think of a sufficiently fast and reliable test. I\u0027ve tested locally with a very slow approach: creating a module with a million globals of various sizes. That flakily reproduces the crash, and confirms that the patch fixes it, but I don\u0027t think it\u0027s suitable for checking in. Since (heavy-weight) performance tests have originally found this issue, they will also find it again if it pops up again.",
       "revId": "fdf4a9eb78c4a218e625de7d1e1320964a4110ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0502867a_c0a26b77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-09-30T12:59:55Z",
+      "side": 1,
+      "message": "src/wasm LGTM.",
+      "revId": "fdf4a9eb78c4a218e625de7d1e1320964a4110ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
