@@ -17,6 +17,11 @@ extern class JSBoundFunction extends JSFunctionOrBoundFunction {
   bound_arguments: FixedArray;
 }
 
+extern class JSWrappedFunction extends JSFunctionOrBoundFunction {
+  // The wrapped function object.
+  wrapped_target_function: Callable;
+}
+
 @highestInstanceTypeWithinParentClassRange
 extern class JSFunction extends JSFunctionOrBoundFunction {
   shared_function_info: SharedFunctionInfo;

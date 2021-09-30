@@ -1,0 +1,37 @@
+// Copyright 2021 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+#include 'src/objects/js-shadow-realms.h'
+
+namespace shadowrealm {
+
+transitioning javascript builtin
+ShadowRealmConstructor(
+    js-implicit context: NativeContext, receiver: JSAny, newTarget: JSAny,
+    target: JSFunction)(): JSShadowRealm {
+  // 1. If NewTarget is undefined, throw a TypeError exception.
+  if (newTarget == Undefined) {
+    ThrowTypeError(MessageTemplate::kConstructorNotFunction, 'ShadowRealm');
+  }
+  const map = GetDerivedMap(target, UnsafeCast<JSReceiver>(newTarget));
+
+  const shadowRealm =
+      UnsafeCast<JSShadowRealm>(AllocateFastOrSlowJSObjectFromMap(map));
+  shadowRealm.native_context = context;
+  return shadowRealm;
+}
+
+transitioning javascript builtin
+ShadowRealmPrototypeEvaluate(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  return Undefined;
+}
+
+transitioning javascript builtin
+ShadowRealmPrototypeImportValue(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  return Undefined;
+}
+
+}  // namespace weakrefs

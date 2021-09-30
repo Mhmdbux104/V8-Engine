@@ -315,6 +315,7 @@
   V(_, set_string, "set")                                            \
   V(_, SetIterator_string, "Set Iterator")                           \
   V(_, setPrototypeOf_string, "setPrototypeOf")                      \
+  V(_, ShadowRealm_string, "ShadowRealm")                            \
   V(_, SharedArrayBuffer_string, "SharedArrayBuffer")                \
   V(_, source_string, "source")                                      \
   V(_, sourceText_string, "sourceText")                              \
@@ -354,6 +355,7 @@
   V(_, WeakSet_string, "WeakSet")                                    \
   V(_, week_string, "week")                                          \
   V(_, word_string, "word")                                          \
+  V(_, wrapped_string, "wrapped")                                    \
   V(_, writable_string, "writable")                                  \
   V(_, zero_string, "0")
 
