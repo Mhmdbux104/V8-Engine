@@ -123,6 +123,11 @@ class IA32OperandGenerator final : public OperandGenerator {
     }
   }
 
+  bool ImmediateFitsIn32Bits(Node* node) {
+    DCHECK(CanBeImmediate(node));
+    return ToConstant(node).FitsInInt32();
+  }
+
   AddressingMode GenerateMemoryOperandInputs(
       Node* index, int scale, Node* base, int32_t displacement,
       DisplacementMode displacement_mode, InstructionOperand inputs[],
@@ -918,7 +923,7 @@ static inline void VisitShift(InstructionSelector* selector, Node* node,
   Node* left = node->InputAt(0);
   Node* right = node->InputAt(1);
 
-  if (g.CanBeImmediate(right)) {
+  if (g.CanBeImmediate(right) && g.ImmediateFitsIn32Bits(right)) {
     selector->Emit(opcode, g.DefineSameAsFirst(node), g.UseRegister(left),
                    g.UseImmediate(right));
   } else {

@@ -312,9 +312,6 @@ class OperandGenerator {
   InstructionSequence* sequence() const { return selector()->sequence(); }
   Zone* zone() const { return selector()->instruction_zone(); }
 
- private:
-  int GetVReg(Node* node) const { return selector_->GetVirtualRegister(node); }
-
   static Constant ToConstant(const Node* node) {
     switch (node->opcode()) {
       case IrOpcode::kInt32Constant:
@@ -396,6 +393,9 @@ class OperandGenerator {
     }
     UNREACHABLE();
   }
+
+ private:
+  int GetVReg(Node* node) const { return selector_->GetVirtualRegister(node); }
 
   UnallocatedOperand Define(Node* node, UnallocatedOperand operand) {
     DCHECK_NOT_NULL(node);
