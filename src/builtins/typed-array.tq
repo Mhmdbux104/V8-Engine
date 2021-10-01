@@ -19,6 +19,7 @@ type Float64Elements extends ElementsKind;
 type Uint8ClampedElements extends ElementsKind;
 type BigUint64Elements extends ElementsKind;
 type BigInt64Elements extends ElementsKind;
+type RabGsabUint8Elements extends ElementsKind;
 
 @export
 struct TypedArrayElementsInfo {
@@ -135,7 +136,21 @@ macro GetTypedArrayAccessor<T : type extends ElementsKind>():
   return TypedArrayAccessor{loadNumericFn, storeNumericFn, storeJSAnyFn};
 }
 
-macro GetTypedArrayAccessor(elementsKind: ElementsKind): TypedArrayAccessor {
+macro GetTypedArrayAccessor(elementsKindParam: ElementsKind):
+    TypedArrayAccessor {
+  let elementsKind = elementsKindParam;
+  // Torque doesn't allow duplicate enum values, so we cannot use
+  // ElementsKind::FIRST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND and
+  // ElementsKind::FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND in this computation.
+  if (elementsKind == ElementsKind::RAB_GSAB_UINT8_ELEMENTS) {
+    return GetTypedArrayAccessor<RabGsabUint8Elements>();
+  }
+  if (IsElementsKindGreaterThanOrEqual(
+          elementsKind, ElementsKind::RAB_GSAB_UINT8_ELEMENTS)) {
+    elementsKind = %RawDownCast<ElementsKind>(
+        elementsKind - ElementsKind::RAB_GSAB_UINT8_ELEMENTS +
+        ElementsKind::UINT8_ELEMENTS);
+  }
   if (IsElementsKindGreaterThan(elementsKind, ElementsKind::UINT32_ELEMENTS)) {
     if (elementsKind == ElementsKind::INT32_ELEMENTS) {
       return GetTypedArrayAccessor<Int32Elements>();
@@ -194,9 +209,13 @@ struct AttachedJSTypedArrayWitness {
     return this.stable;
   }
 
-  macro Recheck() labels Detached {
-    if (IsDetachedBuffer(this.stable.buffer)) goto Detached;
-    this.unstable = %RawDownCast<AttachedJSTypedArray>(this.stable);
+  macro Recheck() labels DetachedOrOutOfBounds {
+    try {
+      IsJSTypedArrayDetachedOrOutOfBounds(this.stable)
+          otherwise DetachedOrOutOfBounds, NotDetachedNorOutOfBounds;
+    } label NotDetachedNorOutOfBounds {
+      this.unstable = %RawDownCast<AttachedJSTypedArray>(this.stable);
+    }
   }
 
   macro Load(implicit context: Context)(k: uintptr): JSAny {
@@ -254,9 +273,17 @@ KindForArrayType<BigUint64Elements>(): constexpr ElementsKind {
 KindForArrayType<BigInt64Elements>(): constexpr ElementsKind {
   return ElementsKind::BIGINT64_ELEMENTS;
 }
+KindForArrayType<RabGsabUint8Elements>(): constexpr ElementsKind {
+  // FIXME: Should prob return the non-rab gsab stuff here, no?
+  return ElementsKind::RAB_GSAB_UINT8_ELEMENTS;
+}
+
+// FIXME: does this need to include rab / gsab elements
 
 builtin LoadTypedElement<T : type extends ElementsKind>(
     array: JSTypedArray, index: uintptr): Numeric {
+  Print('LoadTypedElement');
+  // FIXME: is the elements kind dance even needed...
   return LoadFixedTypedArrayElementAsTagged(
       array.data_ptr, index, KindForArrayType<T>());
 }

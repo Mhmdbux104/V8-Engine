@@ -200,6 +200,7 @@ void ArrayBuiltinsAssembler::VisitAllTypedArrayElements(
       list, start, end,
       [&](TNode<UintPtrT> index) {
         TVARIABLE(Object, value);
+        // FIXME: here we don't need the detachedness check..
         Label detached(this, Label::kDeferred);
         Label process(this);
         GotoIf(IsDetachedBuffer(array_buffer), &detached);

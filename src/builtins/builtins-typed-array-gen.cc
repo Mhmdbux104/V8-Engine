@@ -466,23 +466,34 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromNumeric(
     case INT8_ELEMENTS:
     case UINT16_ELEMENTS:
     case INT16_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+    case RAB_GSAB_UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_INT8_ELEMENTS:
+    case RAB_GSAB_UINT16_ELEMENTS:
+    case RAB_GSAB_INT16_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index, SmiToInt32(CAST(value)));
       break;
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
+    case RAB_GSAB_UINT32_ELEMENTS:
+    case RAB_GSAB_INT32_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    TruncateTaggedToWord32(context, value));
       break;
     case FLOAT32_ELEMENTS:
+    case RAB_GSAB_FLOAT32_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    TruncateFloat64ToFloat32(LoadHeapNumberValue(CAST(value))));
       break;
     case FLOAT64_ELEMENTS:
+    case RAB_GSAB_FLOAT64_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    LoadHeapNumberValue(CAST(value)));
       break;
     case BIGUINT64_ELEMENTS:
     case BIGINT64_ELEMENTS:
+    case RAB_GSAB_BIGUINT64_ELEMENTS:
+    case RAB_GSAB_BIGINT64_ELEMENTS:
       StoreElement(data_ptr, elements_kind, index,
                    UncheckedCast<BigInt>(value));
       break;
@@ -502,6 +513,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromPreparedValue(
           std::is_same<TValue, Float64T>::value ||
           std::is_same<TValue, BigInt>::value,
       "Only Word32T, Float32T, Float64T or BigInt values are allowed");
+  // TODO(v8:11111): Support RAB / GSAB.
+  CSA_CHECK(this, Word32BinaryNot(BoolConstant(IsRabGsabTypedArrayElementsKind(elements_kind))));
   // ToNumber/ToBigInt may execute JavaScript code, which could detach
   // the array's buffer.
   TNode<JSArrayBuffer> buffer = LoadJSArrayBufferViewBuffer(typed_array);
@@ -522,7 +535,14 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
     case INT16_ELEMENTS:
     case UINT32_ELEMENTS:
     case INT32_ELEMENTS:
-    case UINT8_CLAMPED_ELEMENTS: {
+    case UINT8_CLAMPED_ELEMENTS:
+    case RAB_GSAB_UINT8_ELEMENTS:
+    case RAB_GSAB_INT8_ELEMENTS:
+    case RAB_GSAB_UINT16_ELEMENTS:
+    case RAB_GSAB_INT16_ELEMENTS:
+    case RAB_GSAB_UINT32_ELEMENTS:
+    case RAB_GSAB_INT32_ELEMENTS:
+    case RAB_GSAB_UINT8_CLAMPED_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<Word32T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
@@ -530,7 +550,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
                                                 if_detached);
       break;
     }
-    case FLOAT32_ELEMENTS: {
+    case FLOAT32_ELEMENTS:
+    case RAB_GSAB_FLOAT32_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<Float32T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
@@ -538,7 +559,8 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
                                                 if_detached);
       break;
     }
-    case FLOAT64_ELEMENTS: {
+    case FLOAT64_ELEMENTS:
+    case RAB_GSAB_FLOAT64_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<Float64T>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
@@ -547,7 +569,9 @@ void TypedArrayBuiltinsAssembler::StoreJSTypedArrayElementFromTagged(
       break;
     }
     case BIGINT64_ELEMENTS:
-    case BIGUINT64_ELEMENTS: {
+    case BIGUINT64_ELEMENTS:
+    case RAB_GSAB_BIGINT64_ELEMENTS:
+    case RAB_GSAB_BIGUINT64_ELEMENTS: {
       auto prepared_value = PrepareValueForWriteToTypedArray<BigInt>(
           value, elements_kind, context);
       StoreJSTypedArrayElementFromPreparedValue(context, typed_array, index,
