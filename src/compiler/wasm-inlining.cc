@@ -40,9 +40,19 @@ Reduction WasmInliner::ReduceCall(Node* call) {
   if (callee->opcode() != reloc_opcode) return NoChange();
   auto info = OpParameter<RelocatablePtrConstantInfo>(callee->op());
   uint32_t inlinee_index = static_cast<uint32_t>(info.value());
+  if (FLAG_trace_wasm_speculative_inlining) {
+    PrintF("[considering call to %d...]\n", inlinee_index);
+  }
+  if (info.rmode() != RelocInfo::WASM_CALL) return NoChange();
+  if (inlinee_index < module()->num_imported_functions) return NoChange();
+  if (inlinee_index >= module()->functions.size()) return NoChange();
+
   if (!heuristics_->DoInline(source_positions_->GetSourcePosition(call),
                              inlinee_index)) {
     return NoChange();
+  }
+  if (FLAG_trace_wasm_speculative_inlining) {
+    PrintF("[inlining call to %d]\n", inlinee_index);
   }
 
   CHECK_LT(inlinee_index, module()->functions.size());
