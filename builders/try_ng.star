@@ -13,7 +13,7 @@ load(
 )
 
 #TODO(almuthanna): get rid of kwargs and specify default values
-def try_ng_pair(name, use_cas = False, **kwargs):
+def try_ng_pair(name, **kwargs):
     triggered_timeout = kwargs.pop("triggered_timeout", None)
     cq = kwargs.pop("cq_properties", None)
     cq_tg = dict(cq)
