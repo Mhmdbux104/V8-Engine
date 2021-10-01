@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c8bb5bb_cbae2509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T11:38:33Z",
+      "side": 1,
+      "message": "ptal.",
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b97bbd4_5979adbf",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T11:38:33Z",
+      "side": 1,
+      "message": "Drive-by: no need to reprocess all worklists if there are CTPs.\n(Found this because it made my new unittest not crash when I expected it to. I could get the unittest to crash by replacing the Persistent with a CTP.)",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 73
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
