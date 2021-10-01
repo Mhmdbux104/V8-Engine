@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcaea18_69d0a14a",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1384634
+      },
+      "writtenOn": "2021-10-01T08:19:52Z",
+      "side": 1,
+      "message": "after this builder the CQ.BLOCK has includable_only. Maybe because we used the struct it now modifies it in the try_ng_pair method",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "46c8307dbc68a72db75f50e8eb50750722fcec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
