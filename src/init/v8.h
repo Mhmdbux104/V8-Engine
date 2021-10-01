@@ -21,6 +21,7 @@ class V8 : public AllStatic {
   // Global actions.
 
   static bool Initialize();
+  static bool IsInitialized() { return V8::is_initialized_; }
   static void TearDown();
 
   // Report process out of memory. Implementation found in api.cc.
@@ -42,12 +43,19 @@ class V8 : public AllStatic {
 
   static void SetSnapshotBlob(StartupData* snapshot_blob);
 
+  // Set flags on an uninitalized V8 instance.
+  static void SetFlagsFromString(const char* str, size_t length);
+  // Change flags on an initialized V8 instance. Use with care, as many flags
+  // cannot be changed at runtime.
+  static void ChangeFlagsFromString(const char* str, size_t length);
+
  private:
   static void InitializeOncePerProcessImpl();
   static void InitializeOncePerProcess();
 
   // v8::Platform to use.
   static v8::Platform* platform_;
+  static bool is_initialized_;
 };
 
 }  // namespace internal
