@@ -39,6 +39,169 @@
       },
       "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6645ec9_2478e1b9",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "Ack, maybe this should still go in separately from a fix though as `VisitCrossThreadPersistentsIfNeeded()` is not present in M94 or M95, so a backmerge gets more complicated.",
+      "parentUuid": "3b97bbd4_5979adbf",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 73
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9958bbeb_e75ca059",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b97bbd4_5979adbf",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 73
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9def7b6e_0f8cde68",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "nit: \u0027saved_did_discover_new_ephemeron_pairs\u0027?",
+      "range": {
+        "startLine": 435,
+        "startChar": 7,
+        "endLine": 435,
+        "endChar": 39
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99e919a9_85c093af",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "Couldn\u0027t this also go into the branch below?",
+      "range": {
+        "startLine": 437,
+        "startChar": 27,
+        "endLine": 437,
+        "endChar": 60
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd31445_518de8fd",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "You always read the value below from the actual value, so I don\u0027t think this needs to be reset here.",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 45
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54126fc6_79142894",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb20f095_37ec87fb",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T12:06:17Z",
+      "side": 1,
+      "message": "nit: // ProcessEphemeron is not expected to find new ephemerons recursively, which would break the main marking loop.",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 8
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
