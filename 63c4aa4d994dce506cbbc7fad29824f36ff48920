@@ -16,6 +16,23 @@
       "message": "Most recent change is just a rebase, PTAL, thanks.",
       "revId": "63c4aa4d994dce506cbbc7fad29824f36ff48920",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c97213f_6bf74ad5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-01T17:47:03Z",
+      "side": 1,
+      "message": "LGTM, thanks for clarifying this reland in the commit message!",
+      "revId": "63c4aa4d994dce506cbbc7fad29824f36ff48920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
