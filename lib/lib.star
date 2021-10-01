@@ -83,6 +83,21 @@ branch_descriptors = [
     ),
 ]
 
+def cq_on_files(regexp_list):
+  return { "cancel_stale": False, "location_regexp": regexp_list }
+
+CQ = struct(
+    BLOCK = { "cancel_stale": False },
+    EXP_5_PERCENT = { "experiment_percentage": 5, "cancel_stale": False },
+    EXP_50_PERCENT = { "experiment_percentage": 50, "cancel_stale": False },
+    EXP_100_PERCENT = { "experiment_percentage": 100, "cancel_stale": False },
+    OPTIONAL = {
+        "cancel_stale": False,
+        "includable_only": "true",
+    },
+    on_files = cq_on_files,
+)
+
 waterfall_acls = [
     acl.entry(
         roles = acl.BUILDBUCKET_TRIGGERER,
