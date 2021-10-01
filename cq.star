@@ -34,7 +34,6 @@ luci.cq_group(
         repo = "https://chromium.googlesource.com/v8/v8",
         refs = [
             "refs/heads/main",
-            "refs/branch-heads/.+",
         ],
     ),
     tree_status_host = "v8-status.appspot.com",
@@ -80,5 +79,26 @@ luci.cq_group(
             "node-ci:try/node_ci_linux64_rel",
             cancel_stale = False,
         ),
+    ],
+)
+
+luci.cq_group(
+    name = "v8-branch-cq",
+    watch = cq.refset(
+        repo = "https://chromium.googlesource.com/v8/v8",
+        refs = [
+            "refs/branch-heads/.+",
+        ],
+    ),
+    tree_status_host = "v8-status.appspot.com",
+    retry_config = cq.retry_config(
+        single_quota = 2,
+        global_quota = 4,
+        failure_weight = 2,
+        transient_failure_weight = 1,
+        timeout_weight = 4,
+    ),
+    verifiers = [
+
     ],
 )
