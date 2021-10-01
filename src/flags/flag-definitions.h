@@ -204,7 +204,7 @@ struct MaybeBoolFlag {
 #define ENABLE_SPARKPLUG false
 #endif
 
-#if ENABLE_SPARKPLUG && !defined(ANDROID)
+#if ENABLE_SPARKPLUG
 // Enable Sparkplug by default on desktop-only.
 #define ENABLE_SPARKPLUG_BY_DEFAULT true
 #else
