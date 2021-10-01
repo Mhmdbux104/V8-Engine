@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4b09e3f_8106ffb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:08:01Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c3e36bb7d46b9679d31364e1e6d6c52da23a9010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a223b32b_a5e06998",
+        "filename": "test/unittests/heap/cppgc/marker-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:08:01Z",
+      "side": 1,
+      "message": "final",
+      "revId": "c3e36bb7d46b9679d31364e1e6d6c52da23a9010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e253359b_82155d54",
+        "filename": "test/unittests/heap/cppgc/marker-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:08:01Z",
+      "side": 1,
+      "message": "final",
+      "revId": "c3e36bb7d46b9679d31364e1e6d6c52da23a9010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c1f5867_e16a5c75",
+        "filename": "test/unittests/heap/cppgc/marker-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:08:01Z",
+      "side": 1,
+      "message": "..., as it merely continues the same loop for regular objects. \n\n(is this correct?)",
+      "revId": "c3e36bb7d46b9679d31364e1e6d6c52da23a9010",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

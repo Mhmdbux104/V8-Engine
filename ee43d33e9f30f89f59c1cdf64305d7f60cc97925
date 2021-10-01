@@ -207,6 +207,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de460fb6_d6ecd0c6",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:08:01Z",
+      "side": 1,
+      "message": "Ack, what I missed is that for incremental marking we allow a fall through the loop even though we are not finished.",
+      "parentUuid": "fe72cd2e_8339df18",
+      "range": {
+        "startLine": 437,
+        "startChar": 27,
+        "endLine": 437,
+        "endChar": 60
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd31445_518de8fd",
