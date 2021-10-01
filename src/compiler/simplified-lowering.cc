@@ -797,6 +797,27 @@ class RepresentationSelector {
     ChangeOp(node, dead_value);
   }
 
+  // This function can be used to replace a node that is part of the effect and
+  // control chain by a pure node.
+  void ReplaceWithPureNode(Node* node, Node* pure_node) {
+    DCHECK(pure_node->op()->HasProperty(Operator::kPure));
+    if (node->op()->EffectInputCount() > 0) {
+      DCHECK_LT(0, node->op()->ControlInputCount());
+      Node* control = NodeProperties::GetControlInput(node);
+      Node* effect = NodeProperties::GetEffectInput(node);
+      if (TypeOf(node).IsNone()) {
+        ChangeToDeadValue(node, effect, control);
+        return;
+      }
+      // Rewire the effect and control chains.
+      //      node->TrimInputCount(new_op->ValueInputCount());
+      ReplaceEffectControlUses(node, effect, control);
+    } else {
+      DCHECK_EQ(0, node->op()->ControlInputCount());
+    }
+    DeferReplacement(node, pure_node);
+  }
+
   void ChangeToPureOp(Node* node, const Operator* new_op) {
     DCHECK(new_op->HasProperty(Operator::kPure));
     DCHECK_EQ(new_op->ValueInputCount(), node->op()->ValueInputCount());
@@ -2848,14 +2869,47 @@ class RepresentationSelector {
         }
         return;
       }
-      case IrOpcode::kSpeculativeBigIntAsUintN: {
-        const auto p = SpeculativeBigIntAsUintNParametersOf(node->op());
+      case IrOpcode::kSpeculativeBigIntAsIntN: {
+        const auto p = SpeculativeBigIntAsNParametersOf(node->op());
         DCHECK_LE(0, p.bits());
         DCHECK_LE(p.bits(), 64);
 
         ProcessInput<T>(node, 0,
                         UseInfo::CheckedBigIntTruncatingWord64(p.feedback()));
-        SetOutput<T>(node, MachineRepresentation::kWord64, Type::BigInt());
+        SetOutput<T>(node, MachineRepresentation::kWord64,
+                     Type::SignedBigInt64());
+        if (lower<T>()) {
+          if (p.bits() == 0) {
+            DeferReplacement(node, jsgraph_->ZeroConstant());
+          } else if (p.bits() == 64) {
+            DeferReplacement(node, node->InputAt(0));
+          } else {
+            const uint64_t mask = (1ULL << p.bits()) - 1ULL;
+            const uint64_t shift = 64 - p.bits();
+            Node* masked = graph()->NewNode(lowering->machine()->Word64And(),
+                                            node->InputAt(0),
+                                            jsgraph_->Int64Constant(mask));
+            Node* shifted =
+                graph()->NewNode(lowering->machine()->Word64Shl(), masked,
+                                 jsgraph_->Int64Constant(shift));
+            Node* unshifted =
+                graph()->NewNode(lowering->machine()->Word64Sar(), shifted,
+                                 jsgraph_->Int64Constant(shift));
+
+            ReplaceWithPureNode(node, unshifted);
+          }
+        }
+        return;
+      }
+      case IrOpcode::kSpeculativeBigIntAsUintN: {
+        const auto p = SpeculativeBigIntAsNParametersOf(node->op());
+        DCHECK_LE(0, p.bits());
+        DCHECK_LE(p.bits(), 64);
+
+        ProcessInput<T>(node, 0,
+                        UseInfo::CheckedBigIntTruncatingWord64(p.feedback()));
+        SetOutput<T>(node, MachineRepresentation::kWord64,
+                     Type::UnsignedBigInt64());
         if (lower<T>()) {
           if (p.bits() == 0) {
             DeferReplacement(node, jsgraph_->ZeroConstant());
