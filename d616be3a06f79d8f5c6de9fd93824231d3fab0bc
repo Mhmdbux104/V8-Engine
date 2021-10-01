@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279c6bd0_6110d2c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2021-10-01T13:07:26Z",
+      "side": 1,
+      "message": "Thanks Zhi for the comments. I\u0027ve updated the patch.",
+      "revId": "d616be3a06f79d8f5c6de9fd93824231d3fab0bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
