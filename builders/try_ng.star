@@ -13,7 +13,7 @@ load(
 )
 
 #TODO(almuthanna): get rid of kwargs and specify default values
-def try_ng_pair(name, use_cas = False, **kwargs):
+def try_ng_pair(name, **kwargs):
     triggered_timeout = kwargs.pop("triggered_timeout", None)
     cq = kwargs.pop("cq_properties", None)
     cq_tg = dict(cq)
@@ -218,8 +218,8 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux64_tsan_no_cm_rel",
-    cq_properties = CQ.on_files([".+/[+]/src/compiler/js-heap-broker.(h|cc)",
-                                 ".+/[+]/src/compiler/heap-refs.(h|cc)"]),
+    cq_properties = CQ.on_files(".+/[+]/src/compiler/js-heap-broker.(h|cc)",
+                                ".+/[+]/src/compiler/heap-refs.(h|cc)"),
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     execution_timeout = 3600,
     use_goma = GOMA.DEFAULT,
@@ -340,7 +340,7 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux_noi18n_rel",
-    cq_properties = CQ.on_files([".+/[+]/.*intl.*", ".+/[+]/.*test262.*"]),
+    cq_properties = CQ.on_files(".+/[+]/.*intl.*", ".+/[+]/.*test262.*"),
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     execution_timeout = 3600,
     use_goma = GOMA.DEFAULT,
@@ -357,13 +357,13 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux_optional_rel",
-    cq_properties = CQ.on_files([
+    cq_properties = CQ.on_files(
         ".+/[+]/src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.(h|cc)",
         ".+/[+]/src/codegen/x64/(macro-)?assembler-x64.(h|cc)",
         ".+/[+]/src/codegen/x64/sse-instr.h",
         ".+/[+]/src/compiler/backend/x64/code-generator-x64.cc",
         ".+/[+]/src/wasm/baseline/x64/liftoff-assembler-x64.h",
-    ]),
+    ),
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     use_goma = GOMA.DEFAULT,
 )
