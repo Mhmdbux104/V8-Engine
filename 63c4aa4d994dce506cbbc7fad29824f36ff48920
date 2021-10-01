@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7466c75_afdc58d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1311345
+      },
+      "writtenOn": "2021-10-01T10:01:16Z",
+      "side": 1,
+      "message": "Most recent change is just a rebase, PTAL, thanks.",
+      "revId": "63c4aa4d994dce506cbbc7fad29824f36ff48920",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
