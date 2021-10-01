@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcb43512_b06df274",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-01T14:38:00Z",
+      "side": 1,
+      "message": "Does this affect 32-bit architectures as well? Is there a design doc you could link here?",
+      "range": {
+        "startLine": 10,
+        "startChar": 50,
+        "endLine": 10,
+        "endChar": 69
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d95f7fe5_f205d5bc",
@@ -14,6 +37,46 @@
       "writtenOn": "2021-10-01T14:29:20Z",
       "side": 1,
       "message": "PTAL, thanks",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76069867_089abaae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-01T14:38:00Z",
+      "side": 1,
+      "message": "Looking, first two nits.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5438658_cb324841",
+        "filename": "test/mjsunit/compiler/bigint-asintn.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-01T14:38:00Z",
+      "side": 1,
+      "message": "nit: I guess this should be asIntN here and in the next comment?",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 17
+      },
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
