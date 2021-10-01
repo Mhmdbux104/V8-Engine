@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae2a8ec_04daacaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-01T13:00:24Z",
+      "side": 1,
+      "message": "ptal\n\nI will split off trivial refactorings around debugging (tracing) but wanted to give an overview already",
+      "revId": "74745d6099bc5e553efe2fe43c4d1a215ed844b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
