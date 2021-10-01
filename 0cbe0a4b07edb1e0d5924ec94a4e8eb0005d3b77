@@ -16,6 +16,23 @@
       "message": "Hi Toon, PTAL at this small addition, the motivation came from a discussion with Blink folks offline and here:\nhttps://docs.google.com/document/d/1agkWB6dArWrx6KjxT1Qi9UNdYl4zgDbCmzVi-njrw30/edit?resourcekey\u003d0-sbfRAVC2UkLImi8uH0TOVA#bookmark\u003did.kpsion438zt4",
       "revId": "0cbe0a4b07edb1e0d5924ec94a4e8eb0005d3b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb242d6_6c3dc4a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-01T09:17:22Z",
+      "side": 1,
+      "message": "Thanks, Toon! Submitting.",
+      "revId": "0cbe0a4b07edb1e0d5924ec94a4e8eb0005d3b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
