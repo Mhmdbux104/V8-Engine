@@ -12,6 +12,10 @@ CQ = struct(
     BLOCK = { "cancel_stale": False },
 )
 
+def cq_on_files(regexp_list):
+  return { "cancel_stale": False, "location_regexp": regexp_list }
+
+
 #TODO(almuthanna): get rid of kwargs and specify default values
 def try_ng_pair(name, use_cas = False, experimental = False, **kwargs):
     triggered_timeout = kwargs.pop("triggered_timeout", None)
@@ -178,8 +182,7 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux64_single_generation_dbg",
-    cq_properties_trigger = {"cancel_stale": False, "includable_only": "true"},
-    cq_properties_triggered = {"cancel_stale": False, "includable_only": "true"},
+    cq_properties = CQ.OPTIONAL,
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     use_goma = GOMA.DEFAULT,
 )
@@ -207,8 +210,7 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux64_tsan_rel",
-    cq_properties_trigger = {"cancel_stale": False},
-    cq_properties_triggered = {"cancel_stale": False},
+    cq_properties = CQ.BLOCK,
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     execution_timeout = 3600,
     use_goma = GOMA.DEFAULT,
@@ -339,8 +341,7 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_linux_noi18n_rel",
-    cq_properties_trigger = {"location_regexp": [".+/[+]/.*intl.*", ".+/[+]/.*test262.*"], "cancel_stale": False},
-    cq_properties_triggered = {"location_regexp": [".+/[+]/.*intl.*", ".+/[+]/.*test262.*"], "cancel_stale": False},
+    cq_properties = cq_on_files([".+/[+]/.*intl.*", ".+/[+]/.*test262.*"]),
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     execution_timeout = 3600,
     use_goma = GOMA.DEFAULT,
@@ -355,21 +356,15 @@ try_ng_pair(
     use_goma = GOMA.DEFAULT,
 )
 
-optional_rel_cq_properties = {
-    "location_regexp": [
+try_ng_pair(
+    name = "v8_linux_optional_rel",
+    cq_properties = cq_on_files([
         ".+/[+]/src/codegen/shared-ia32-x64/macro-assembler-shared-ia32-x64.(h|cc)",
         ".+/[+]/src/codegen/x64/(macro-)?assembler-x64.(h|cc)",
         ".+/[+]/src/codegen/x64/sse-instr.h",
         ".+/[+]/src/compiler/backend/x64/code-generator-x64.cc",
         ".+/[+]/src/wasm/baseline/x64/liftoff-assembler-x64.h",
-    ],
-    "cancel_stale": False,
-}
-
-try_ng_pair(
-    name = "v8_linux_optional_rel",
-    cq_properties_trigger = optional_rel_cq_properties,
-    cq_properties_triggered = optional_rel_cq_properties,
+    ]),
     dimensions = {"os": "Ubuntu-18.04", "cpu": "x86-64"},
     use_goma = GOMA.DEFAULT,
 )
@@ -528,8 +523,7 @@ try_ng_pair(
 
 try_ng_pair(
     name = "v8_win_rel",
-    cq_properties_trigger = {"cancel_stale": False, "includable_only": "true"},
-    cq_properties_triggered = {"cancel_stale": False, "includable_only": "true"},
+    cq_properties = CQ.OPTIONAL,
     dimensions = {"os": "Windows-10", "cpu": "x86-64"},
     use_goma = GOMA.ATS,
 )
