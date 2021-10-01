@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4820a7e_5bdf27b1",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d6645ec9_2478e1b9",
+      "range": {
+        "startLine": 361,
+        "startChar": 9,
+        "endLine": 361,
+        "endChar": 73
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9def7b6e_0f8cde68",
@@ -102,6 +126,30 @@
       "writtenOn": "2021-10-01T12:06:17Z",
       "side": 1,
       "message": "nit: \u0027saved_did_discover_new_ephemeron_pairs\u0027?",
+      "range": {
+        "startLine": 435,
+        "startChar": 7,
+        "endLine": 435,
+        "endChar": 39
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35c443ae_6be43a04",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9def7b6e_0f8cde68",
       "range": {
         "startLine": 435,
         "startChar": 7,
@@ -135,6 +183,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe72cd2e_8339df18",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "We need to reset it everytime because we need to know if the current iteration discovered new ephemerons.\n\nAssume we are in incremental marking. We recorded some ephemerons, so the dirty flag is set. However, we didn\u0027t mark enough bytes for schedule_.ShouldFlushEphemeronPairs() to return true, so we don\u0027t flush discovered pairs and don\u0027t reset the flag.\nIf we finish all processing all other worklists, we will read the flag as true and do another iteration. In the next iteration we still don\u0027t reset, the flag remains set and we find ourselves in an infinite loop.",
+      "parentUuid": "99e919a9_85c093af",
+      "range": {
+        "startLine": 437,
+        "startChar": 27,
+        "endLine": 437,
+        "endChar": 60
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd31445_518de8fd",
@@ -148,6 +220,30 @@
       "writtenOn": "2021-10-01T12:06:17Z",
       "side": 1,
       "message": "You always read the value below from the actual value, so I don\u0027t think this needs to be reset here.",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 438,
+        "endChar": 45
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59ef428_be3b159a",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cd31445_518de8fd",
       "range": {
         "startLine": 438,
         "startChar": 4,
@@ -181,6 +277,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82a4f56_74466559",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54126fc6_79142894",
+      "range": {
+        "startLine": 118,
+        "startChar": 38,
+        "endLine": 118,
+        "endChar": 39
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb20f095_37ec87fb",
@@ -194,6 +314,30 @@
       "writtenOn": "2021-10-01T12:06:17Z",
       "side": 1,
       "message": "nit: // ProcessEphemeron is not expected to find new ephemerons recursively, which would break the main marking loop.",
+      "range": {
+        "startLine": 299,
+        "startChar": 2,
+        "endLine": 299,
+        "endChar": 8
+      },
+      "revId": "ee43d33e9f30f89f59c1cdf64305d7f60cc97925",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66761fd_685d5588",
+        "filename": "src/heap/cppgc/marking-state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-01T12:59:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb20f095_37ec87fb",
       "range": {
         "startLine": 299,
         "startChar": 2,
