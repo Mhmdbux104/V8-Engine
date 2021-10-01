@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdfabcc9_0178a583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-01T12:09:25Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1621b4cd1f99c5fd8a5c87e4a1851dd5e089456c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a1d76bd_6d8d0cce",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-01T12:09:25Z",
+      "side": 1,
+      "message": "We don\u0027t support the case yet to make a paired branch trybot experimental, while the main trybot is not...",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "1621b4cd1f99c5fd8a5c87e4a1851dd5e089456c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
