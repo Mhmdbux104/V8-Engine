@@ -22,6 +22,30 @@
       },
       "revId": "46c8307dbc68a72db75f50e8eb50750722fcec78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da9e796f_89945be9",
+        "filename": "builders/try_ng.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-01T09:09:15Z",
+      "side": 1,
+      "message": "That was it indeed. I made them more secure now...",
+      "parentUuid": "1fcaea18_69d0a14a",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 24
+      },
+      "revId": "46c8307dbc68a72db75f50e8eb50750722fcec78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
