@@ -16,6 +16,115 @@
       "message": "dinfuehr@: This CL doesn\u0027t correctly promote young generation in-place internalizable strings into the shared heap. I\u0027ve split that out into a separate CL.",
       "revId": "eda934c7356d32e429724017a890744b6b61f0be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f082aa21_c359b1d3",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-01T16:59:56Z",
+      "side": 1,
+      "message": "nit: I don\u0027t fully parse this 😊",
+      "range": {
+        "startLine": 1957,
+        "startChar": 57,
+        "endLine": 1957,
+        "endChar": 79
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89aeb6b9_b7e5d4ab",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-01T16:59:56Z",
+      "side": 1,
+      "message": "just realized... memory accounting will become even more fun now :P",
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b18d5d_8cc9d1a0",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-01T16:59:56Z",
+      "side": 1,
+      "message": "not sure about the conversion logic here but the following seems more strict: \n\n  !InstanceTypeChecker::IsInternalizedString(string_map.instance_type()).is_null()",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 75
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee158444_7819612c",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-01T16:59:56Z",
+      "side": 1,
+      "message": "perf-nit: This pair is also in Deserializer::ReadObject, maybe change GetInPlaceInternalizedStringMap to take the instance type instead to avoid an additional deref (mostly in Deserializer::ReadObject since we use Handle\u003cMap\u003e there)",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 62
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d04acc1_2a6a9814",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-01T16:59:56Z",
+      "side": 1,
+      "message": "nit: maybe add the following checks, although covered in the first test already:\n\n  CHECK(old_one_byte_seq1-\u003eInSharedHeap());\n  CHECK(old_two_byte_seq1-\u003eInSharedHeap());",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 52
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
