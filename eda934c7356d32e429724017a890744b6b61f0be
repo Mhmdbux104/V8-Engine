@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6589dd_dad61ac6",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Reworded to \"This must be set before Heap is constructed, as Heap\u0027s constructor consults it.\"",
+      "parentUuid": "f082aa21_c359b1d3",
+      "range": {
+        "startLine": 1957,
+        "startChar": 57,
+        "endLine": 1957,
+        "endChar": 79
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "89aeb6b9_b7e5d4ab",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02a8ff3d_bc9622c8",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 950,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Not sure I follow the suggestion. InstanceTypeChecker::IsInternalizedString() returns a bool, so calling is_null() on the result doesn\u0027t make sense.\n\nThis DCHECK is checking that the string that we\u0027re deciding to put in the shared heap must be either already internalized (the InstanceTypeChecker::IsInternalizedString check) or in-place-internaliz*able* (the GetInPlaceInternalizedStringMap().is_null() check).",
+      "parentUuid": "c4b18d5d_8cc9d1a0",
+      "range": {
+        "startLine": 950,
+        "startChar": 6,
+        "endLine": 950,
+        "endChar": 75
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee158444_7819612c",
         "filename": "src/heap/factory-base.cc",
         "patchSetId": 8
@@ -94,6 +142,30 @@
       "writtenOn": "2021-10-01T16:59:56Z",
       "side": 1,
       "message": "perf-nit: This pair is also in Deserializer::ReadObject, maybe change GetInPlaceInternalizedStringMap to take the instance type instead to avoid an additional deref (mostly in Deserializer::ReadObject since we use Handle\u003cMap\u003e there)",
+      "range": {
+        "startLine": 950,
+        "startChar": 0,
+        "endLine": 951,
+        "endChar": 62
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d4f240a_51523561",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 951,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Seems like the same confusion as above. The GetInPlaceInternalizedStringMap is kind of a confusing name. Maybe we can rename it to GetInternalizedStringMapForInPlaceInternalizableString? That\u0027s pretty long though.",
+      "parentUuid": "ee158444_7819612c",
       "range": {
         "startLine": 950,
         "startChar": 0,
@@ -152,6 +224,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceb347dc_91fdd7dd",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Good question. You prompted me to reason through this again, and I think the answer is actually nowhere. I think I originally thought it\u0027d be needed for GC, but the map change here doesn\u0027t change any of the slot representations, so that doesn\u0027t matter.\n\nI\u0027ve added a test to stress test concurrent internalizations of the same in-place internalizable strings, which reveals that this CL is still horribly buggy. Name::EnsureHash() is racy which makes concurrent internalization difficult, as well as that heap verification verifies object layout changes by setting and re-setting the map, which creates races. I\u0027ll need to think harder about how to fix and will upload a fix next week.",
+      "parentUuid": "4fc63d7e_63136734",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 61
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ecfed24_87d3a338",
         "filename": "src/objects/string.cc",
         "patchSetId": 8
@@ -163,6 +259,30 @@
       "writtenOn": "2021-10-01T17:15:08Z",
       "side": 1,
       "message": "This is untested no? (LGTM though)",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 60
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81f50ba3_b3b8baeb",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Good catch, this is unused. I\u0027ll remove it from this CL and add it when a future CL needs it.",
+      "parentUuid": "1ecfed24_87d3a338",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -186,6 +306,30 @@
       "writtenOn": "2021-10-01T16:59:56Z",
       "side": 1,
       "message": "nit: maybe add the following checks, although covered in the first test already:\n\n  CHECK(old_one_byte_seq1-\u003eInSharedHeap());\n  CHECK(old_two_byte_seq1-\u003eInSharedHeap());",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 52
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e215d7bc_421a8fac",
+        "filename": "test/cctest/test-shared-strings.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-02T00:52:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d04acc1_2a6a9814",
       "range": {
         "startLine": 140,
         "startChar": 0,
