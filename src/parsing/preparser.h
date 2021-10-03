@@ -68,6 +68,7 @@ class PreParserIdentifier {
   bool IsAwait() const { return type_ == kAwaitIdentifier; }
   bool IsName() const { return type_ == kNameIdentifier; }
   bool IsPrivateName() const { return type_ == kPrivateNameIdentifier; }
+  const AstRawString* string() const { return string_; }
 
  private:
   enum Type : uint8_t {

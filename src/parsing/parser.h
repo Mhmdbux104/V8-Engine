@@ -709,6 +709,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
     return arg;
   }
 
+  const AstRawString* PreParserIdentifierToAstRawString(
+      const PreParserIdentifier& arg) {
+    return arg.string();
+  }
+
   IterationStatement* AsIterationStatement(BreakableStatement* s) {
     return s->AsIterationStatement();
   }
