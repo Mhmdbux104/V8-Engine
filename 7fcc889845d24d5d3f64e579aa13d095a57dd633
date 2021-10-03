@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5728d132_9d8ea0e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1522473
+      },
+      "writtenOn": "2021-10-03T12:54:16Z",
+      "side": 1,
+      "message": "Hi, I tried another way as a solution for the task.\nLet me know what you think of it.\nI\u0027ll change the description of the CL once I start the work on Monday.",
+      "revId": "7fcc889845d24d5d3f64e579aa13d095a57dd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
