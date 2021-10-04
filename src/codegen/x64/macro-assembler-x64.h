@@ -726,7 +726,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // Invoke the JavaScript function code by either calling or jumping.
   void InvokeFunctionCode(Register function, Register new_target,
                           Register expected_parameter_count,
-                          Register actual_parameter_count, InvokeType type);
+                          Register actual_parameter_count, InvokeType type,
+                          InvokeArgumentAdaption adapt_arguments =
+                              InvokeArgumentAdaption::kAdaptIfNeeded);
 
   // On function call, call into the debugger.
   void CallDebugOnFunctionCall(Register fun, Register new_target,
@@ -736,11 +738,15 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
   // Invoke the JavaScript function in the given register. Changes the
   // current context to the context in the function before invoking.
   void InvokeFunction(Register function, Register new_target,
-                      Register actual_parameter_count, InvokeType type);
+                      Register actual_parameter_count, InvokeType type,
+                      InvokeArgumentAdaption adapt_arguments =
+                          InvokeArgumentAdaption::kAdaptIfNeeded);
 
   void InvokeFunction(Register function, Register new_target,
                       Register expected_parameter_count,
-                      Register actual_parameter_count, InvokeType type);
+                      Register actual_parameter_count, InvokeType type,
+                      InvokeArgumentAdaption adapt_arguments =
+                          InvokeArgumentAdaption::kAdaptIfNeeded);
 
   // ---------------------------------------------------------------------------
   // Macro instructions.
@@ -895,8 +901,7 @@ class V8_EXPORT_PRIVATE MacroAssembler : public TurboAssembler {
  private:
   // Helper functions for generating invokes.
   void InvokePrologue(Register expected_parameter_count,
-                      Register actual_parameter_count, Label* done,
-                      InvokeType type);
+                      Register actual_parameter_count, InvokeType type);
 
   void EnterExitFramePrologue(Register saved_rax_reg,
                               StackFrame::Type frame_type);

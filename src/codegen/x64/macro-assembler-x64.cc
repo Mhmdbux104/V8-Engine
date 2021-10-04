@@ -2513,31 +2513,34 @@ void MacroAssembler::EmitDecrementCounter(StatsCounter* counter, int value) {
 
 void MacroAssembler::InvokeFunction(Register function, Register new_target,
                                     Register actual_parameter_count,
-                                    InvokeType type) {
+                                    InvokeType type,
+                                    InvokeArgumentAdaption adapt_arguments) {
   ASM_CODE_COMMENT(this);
   LoadTaggedPointerField(
       rbx, FieldOperand(function, JSFunction::kSharedFunctionInfoOffset));
   movzxwq(rbx,
           FieldOperand(rbx, SharedFunctionInfo::kFormalParameterCountOffset));
 
-  InvokeFunction(function, new_target, rbx, actual_parameter_count, type);
+  InvokeFunction(function, new_target, rbx, actual_parameter_count, type,
+                 adapt_arguments);
 }
 
 void MacroAssembler::InvokeFunction(Register function, Register new_target,
                                     Register expected_parameter_count,
                                     Register actual_parameter_count,
-                                    InvokeType type) {
+                                    InvokeType type,
+                                    InvokeArgumentAdaption adapt_arguments) {
   DCHECK_EQ(function, rdi);
   LoadTaggedPointerField(rsi,
                          FieldOperand(function, JSFunction::kContextOffset));
   InvokeFunctionCode(rdi, new_target, expected_parameter_count,
-                     actual_parameter_count, type);
+                     actual_parameter_count, type, adapt_arguments);
 }
 
-void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
-                                        Register expected_parameter_count,
-                                        Register actual_parameter_count,
-                                        InvokeType type) {
+void MacroAssembler::InvokeFunctionCode(
+    Register function, Register new_target, Register expected_parameter_count,
+    Register actual_parameter_count, InvokeType type,
+    InvokeArgumentAdaption adapt_arguments) {
   ASM_CODE_COMMENT(this);
   // You can't call a function without a valid frame.
   DCHECK_IMPLIES(type == InvokeType::kCall, has_frame());
@@ -2561,8 +2564,10 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
     LoadRoot(rdx, RootIndex::kUndefinedValue);
   }
 
-  Label done;
-  InvokePrologue(expected_parameter_count, actual_parameter_count, &done, type);
+  if (adapt_arguments == InvokeArgumentAdaption::kAdaptIfNeeded) {
+    InvokePrologue(expected_parameter_count, actual_parameter_count, type);
+  }
+  DCHECK_EQ(actual_parameter_count, rax);
   // We call indirectly through the code field in the function to
   // allow recompilation to take effect without changing any of the
   // call sites.
@@ -2576,6 +2581,7 @@ void MacroAssembler::InvokeFunctionCode(Register function, Register new_target,
       JumpCodeTObject(rcx);
       break;
   }
+  Label done;
   jmp(&done, Label::kNear);
 
   // Deferred debug hook.
@@ -2627,77 +2633,72 @@ void MacroAssembler::StackOverflowCheck(
 
 void MacroAssembler::InvokePrologue(Register expected_parameter_count,
                                     Register actual_parameter_count,
-                                    Label* done, InvokeType type) {
-    ASM_CODE_COMMENT(this);
-    if (expected_parameter_count == actual_parameter_count) {
-      Move(rax, actual_parameter_count);
-      return;
-    }
-    Label regular_invoke;
-    // If the expected parameter count is equal to the adaptor sentinel, no need
-    // to push undefined value as arguments.
-    if (kDontAdaptArgumentsSentinel != 0) {
-      cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
-      j(equal, &regular_invoke, Label::kFar);
-    }
+                                    InvokeType type) {
+  ASM_CODE_COMMENT(this);
+  Label regular_invoke;
+  // If the expected parameter count is equal to the adaptor sentinel, no need
+  // to push undefined value as arguments.
+  if (kDontAdaptArgumentsSentinel != 0) {
+    cmpl(expected_parameter_count, Immediate(kDontAdaptArgumentsSentinel));
+    j(equal, &regular_invoke, Label::kFar);
+  }
 
-    // If overapplication or if the actual argument count is equal to the
-    // formal parameter count, no need to push extra undefined values.
-    subq(expected_parameter_count, actual_parameter_count);
-    j(less_equal, &regular_invoke, Label::kFar);
+  // If overapplication or if the actual argument count is equal to the
+  // formal parameter count, no need to push extra undefined values.
+  subq(expected_parameter_count, actual_parameter_count);
+  j(less_equal, &regular_invoke, Label::kFar);
 
-    Label stack_overflow;
-    StackOverflowCheck(expected_parameter_count, &stack_overflow);
+  Label stack_overflow;
+  StackOverflowCheck(expected_parameter_count, &stack_overflow);
 
-    // Underapplication. Move the arguments already in the stack, including the
-    // receiver and the return address.
-    {
-      Label copy, check;
-      Register src = r8, dest = rsp, num = r9, current = r11;
-      movq(src, rsp);
-      leaq(kScratchRegister,
-           Operand(expected_parameter_count, times_system_pointer_size, 0));
-      AllocateStackSpace(kScratchRegister);
-      // Extra words are the receiver (if not already included in argc) and the
-      // return address (if a jump).
-      int extra_words =
-          type == InvokeType::kCall ? 0 : kReturnAddressStackSlotCount;
-      if (!kJSArgcIncludesReceiver) extra_words++;
+  // Underapplication. Move the arguments already in the stack, including the
+  // receiver and the return address.
+  {
+    Label copy, check;
+    Register src = r8, dest = rsp, num = r9, current = r11;
+    movq(src, rsp);
+    leaq(kScratchRegister,
+         Operand(expected_parameter_count, times_system_pointer_size, 0));
+    AllocateStackSpace(kScratchRegister);
+    // Extra words are the receiver (if not already included in argc) and the
+    // return address (if a jump).
+    int extra_words =
+        type == InvokeType::kCall ? 0 : kReturnAddressStackSlotCount;
+    if (!kJSArgcIncludesReceiver) extra_words++;
 
-      leaq(num, Operand(rax, extra_words));  // Number of words to copy.
-      Move(current, 0);
-      // Fall-through to the loop body because there are non-zero words to copy.
-      bind(&copy);
-      movq(kScratchRegister,
-           Operand(src, current, times_system_pointer_size, 0));
-      movq(Operand(dest, current, times_system_pointer_size, 0),
-           kScratchRegister);
-      incq(current);
-      bind(&check);
-      cmpq(current, num);
-      j(less, &copy);
-      leaq(r8, Operand(rsp, num, times_system_pointer_size, 0));
-    }
-    // Fill remaining expected arguments with undefined values.
-    LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
-    {
-      Label loop;
-      bind(&loop);
-      decq(expected_parameter_count);
-      movq(Operand(r8, expected_parameter_count, times_system_pointer_size, 0),
-           kScratchRegister);
-      j(greater, &loop, Label::kNear);
-    }
-    jmp(&regular_invoke);
+    leaq(num, Operand(rax, extra_words));  // Number of words to copy.
+    Move(current, 0);
+    // Fall-through to the loop body because there are non-zero words to copy.
+    bind(&copy);
+    movq(kScratchRegister, Operand(src, current, times_system_pointer_size, 0));
+    movq(Operand(dest, current, times_system_pointer_size, 0),
+         kScratchRegister);
+    incq(current);
+    bind(&check);
+    cmpq(current, num);
+    j(less, &copy);
+    leaq(r8, Operand(rsp, num, times_system_pointer_size, 0));
+  }
+  // Fill remaining expected arguments with undefined values.
+  LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
+  {
+    Label loop;
+    bind(&loop);
+    decq(expected_parameter_count);
+    movq(Operand(r8, expected_parameter_count, times_system_pointer_size, 0),
+         kScratchRegister);
+    j(greater, &loop, Label::kNear);
+  }
+  jmp(&regular_invoke);
 
-    bind(&stack_overflow);
-    {
-      FrameScope frame(
-          this, has_frame() ? StackFrame::NO_FRAME_TYPE : StackFrame::INTERNAL);
-      CallRuntime(Runtime::kThrowStackOverflow);
-      int3();  // This should be unreachable.
-    }
-    bind(&regular_invoke);
+  bind(&stack_overflow);
+  {
+    FrameScope frame(
+        this, has_frame() ? StackFrame::NO_FRAME_TYPE : StackFrame::INTERNAL);
+    CallRuntime(Runtime::kThrowStackOverflow);
+    int3();  // This should be unreachable.
+  }
+  bind(&regular_invoke);
 }
 
 void MacroAssembler::CallDebugOnFunctionCall(Register fun, Register new_target,

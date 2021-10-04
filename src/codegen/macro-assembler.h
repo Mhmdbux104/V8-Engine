@@ -11,6 +11,7 @@
 
 // Helper types to make boolean flag easier to read at call-site.
 enum class InvokeType { kCall, kJump };
+enum class InvokeArgumentAdaption { kDontAdapt, kAdaptIfNeeded };
 
 // Flags used for the AllocateInNewSpace functions.
 enum AllocationFlags {

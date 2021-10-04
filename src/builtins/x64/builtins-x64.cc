@@ -112,6 +112,24 @@ void Generate_PushArguments(MacroAssembler* masm, Register array, Register argc,
   __ j(greater_equal, &loop, Label::kNear);
 }
 
+void Generate_HandleUnderApplication(MacroAssembler* masm, Register argc,
+                                     Register scratch) {
+  __ LoadTaggedPointerField(
+      scratch, FieldOperand(rdi, JSFunction::kSharedFunctionInfoOffset));
+  __ movzxwq(
+      scratch,
+      FieldOperand(scratch, SharedFunctionInfo::kFormalParameterCountOffset));
+  Label loop, done;
+  __ subq(scratch, argc);
+  __ j(less_equal, &done, Label::kNear);
+  __ LoadRoot(kScratchRegister, RootIndex::kUndefinedValue);
+  __ bind(&loop);
+  __ Push(kScratchRegister);
+  __ decq(scratch);
+  __ j(greater, &loop, Label::kNear);
+  __ bind(&done);
+}
+
 void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- rax: number of arguments
@@ -132,10 +150,8 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     __ Push(rsi);
     __ Push(rcx);
 
-    // TODO(victorgomes): When the arguments adaptor is completely removed, we
-    // should get the formal parameter count and copy the arguments in its
-    // correct position (including any undefined), instead of delaying this to
-    // InvokeFunction.
+    // TODO(pthier): Check for stack overflow.
+    Generate_HandleUnderApplication(masm, rax, r8);
 
     // Set up pointer to first argument (skip receiver).
     __ leaq(rbx, Operand(rbp, StandardFrameConstants::kCallerSPOffset +
@@ -151,7 +167,8 @@ void Generate_JSBuiltinsConstructStubHelper(MacroAssembler* masm) {
     // rax: number of arguments (untagged)
     // rdi: constructor function
     // rdx: new target
-    __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall);
+    __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall,
+                      InvokeArgumentAdaption::kDontAdapt);
 
     // Restore smi-tagged arguments count from the frame.
     __ movq(rbx, Operand(rbp, ConstructFrameConstants::kLengthOffset));
@@ -263,10 +280,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   Label stack_overflow;
   __ StackOverflowCheck(rax, &stack_overflow);
 
-  // TODO(victorgomes): When the arguments adaptor is completely removed, we
-  // should get the formal parameter count and copy the arguments in its
-  // correct position (including any undefined), instead of delaying this to
-  // InvokeFunction.
+  // TODO(pthier): Check for stack overflow.
+  Generate_HandleUnderApplication(masm, rax, r9);
 
   // Copy arguments to the expression stack.
   // rbx: Pointer to start of arguments.
@@ -277,7 +292,8 @@ void Builtins::Generate_JSConstructStubGeneric(MacroAssembler* masm) {
   __ Push(r8);
 
   // Call the function.
-  __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall);
+  __ InvokeFunction(rdi, rdx, rax, InvokeType::kCall,
+                    InvokeArgumentAdaption::kDontAdapt);
 
   // ----------- S t a t e -------------
   //  -- rax                 constructor result
