@@ -1673,6 +1673,8 @@ filegroup(
         "src/objects/string-comparator.cc",
         "src/objects/string-comparator.h",
         "src/objects/string-inl.h",
+        "src/objects/string-iterator.cc",
+        "src/objects/string-iterator.h",
         "src/objects/string-set-inl.h",
         "src/objects/string-set.h",
         "src/objects/string-table-inl.h",
