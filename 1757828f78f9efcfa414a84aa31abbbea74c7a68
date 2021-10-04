@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "263d0cf0_892f8bdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-10-04T18:04:54Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nWe have recently reverted this CL https://crrev.com/c/3155302 to investigate a flaky test on PPC related to `parallel_compilation.js`. As a result liftoff is essentially disabled and we need to temporarily skip its related tests.",
+      "revId": "1757828f78f9efcfa414a84aa31abbbea74c7a68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
