@@ -69,6 +69,24 @@
       "parentUuid": "a7421353_75e2f1d4",
       "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c2e75a_a9848cb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-04T07:27:05Z",
+      "side": 1,
+      "message": "The idea was to make it a permanent dependency, yes, to avoid having to maintain various core classes (like base::Optional). How large an effort would it be to add support on IBM platforms? I\u0027ve added you to the design doc if you want to comment.",
+      "parentUuid": "d89deda9_55572558",
+      "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
