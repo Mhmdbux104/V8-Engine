@@ -16,6 +16,23 @@
       "message": "rab / gsab stuff again, ptal",
       "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "729984b3_048b91b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-04T23:57:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
