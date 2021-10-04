@@ -105,6 +105,24 @@
       "parentUuid": "45c2e75a_a9848cb7",
       "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebde43e_9895adfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-04T12:43:11Z",
+      "side": 1,
+      "message": "Thanks for the update. FWIW we\u0027re only expecting to use the \"pure C++\" parts of absl -- that is, avoid the platform-specific stuff like threading or locking. We\u0027re mostly looking at using ports of \u003e\u003dC++17 features like optional, and swiss tables.",
+      "parentUuid": "e9510a48_b2cddcfb",
+      "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
