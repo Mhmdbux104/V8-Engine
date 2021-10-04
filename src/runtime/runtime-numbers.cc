@@ -55,8 +55,15 @@ RUNTIME_FUNCTION(Runtime_StringParseFloat) {
   DCHECK_EQ(1, args.length());
   CONVERT_ARG_HANDLE_CHECKED(String, subject, 0);
 
-  double value = StringToDouble(isolate, subject, ALLOW_TRAILING_JUNK,
-                                std::numeric_limits<double>::quiet_NaN());
+  double value;
+
+  if (FLAG_fast_string_to_double) {
+    value = FastStringToDouble(isolate, subject, ALLOW_TRAILING_JUNK,
+                               std::numeric_limits<double>::quiet_NaN());
+  } else {
+    value = StringToDouble(isolate, subject, ALLOW_TRAILING_JUNK,
+                           std::numeric_limits<double>::quiet_NaN());
+  }
 
   return *isolate->factory()->NewNumber(value);
 }

@@ -92,6 +92,10 @@ double StringToDouble(base::Vector<const uint8_t> str, int flags,
                       double empty_string_val = 0);
 double StringToDouble(base::Vector<const base::uc16> str, int flags,
                       double empty_string_val = 0);
+double FastStringToDouble(base::Vector<const uint8_t> str, int flags,
+                          double empty_string_val = 0);
+double FastStringToDouble(base::Vector<const base::uc16> str, int flags,
+                          double empty_string_val = 0);
 // This version expects a zero-terminated character array.
 double V8_EXPORT_PRIVATE StringToDouble(const char* str, int flags,
                                         double empty_string_val = 0);
@@ -166,6 +170,8 @@ inline uint64_t PositiveNumberToUint64(Object number);
 
 double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
                       double empty_string_val = 0.0);
+double FastStringToDouble(Isolate* isolate, Handle<String> string, int flags,
+                          double empty_string_val = 0.0);
 
 // String to double helper without heap allocation.
 // Returns base::nullopt if the string is longer than

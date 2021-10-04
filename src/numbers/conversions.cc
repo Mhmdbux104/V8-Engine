@@ -16,6 +16,7 @@
 #include "src/common/assert-scope.h"
 #include "src/handles/handles.h"
 #include "src/heap/factory.h"
+#include "src/numbers/fast_float/fast_float.h"
 #include "src/objects/bigint.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-inl.h"
@@ -627,6 +628,14 @@ void NumberParseIntHelper::HandleGenericCase(Char current, Char end) {
   return set_state(State::kDone);
 }
 
+// Check for valid character for a double string.
+template <class Iterator>
+bool isValidDoubleStringCharacter(Iterator current) {
+  return (*current >= '0' && *current <= '9') || (*current == 'e') ||
+         (*current == 'E') || (*current == '+') || (*current == '-') ||
+         (*current == '.');
+}
+
 // Converts a string to a double value. Assumes the Iterator supports
 // the following operations:
 // 1. current == end (other ops are not allowed), current != end.
@@ -645,6 +654,28 @@ double InternalStringToDouble(Iterator current, EndMark end, int flags,
   // 5. Code before 'parsing_done' may rely on 'current != end'.
   if (!AdvanceToNonspace(&current, end)) {
     return empty_string_val;
+  }
+
+  // Use fast_float to convert string to double only for
+  // Runtime_StringParseFloat using hack: flags == ALLOW_TRAILING_JUNK.
+  const int kMaxFastFloatDigits = 20;
+  if (flags == ALLOW_TRAILING_JUNK && end - current <= kMaxFastFloatDigits) {
+    char fast_float_buffer[kMaxFastFloatDigits];
+    int fast_float_buffer_pos = 0;
+    Iterator temp{current};
+    while (temp != end && isValidDoubleStringCharacter(temp)) {
+      fast_float_buffer[fast_float_buffer_pos++] = static_cast<char>(*temp);
+      ++temp;
+    }
+    // Valid common string only.
+    if (temp == end) {
+      double result;
+      auto answer = fast_float::from_chars(
+          fast_float_buffer, fast_float_buffer + fast_float_buffer_pos, result);
+      if (answer.ec == std::errc()) {
+        return result;
+      }
+    }
   }
 
   const bool allow_trailing_junk = (flags & ALLOW_TRAILING_JUNK) != 0;
@@ -891,6 +922,38 @@ parsing_done:
   return (sign == Sign::kNegative) ? -converted : converted;
 }
 
+template <class Iterator, class EndMark>
+double InternalFastStringToDouble(Iterator current, EndMark end, int flags,
+                                  double empty_string_val) {
+  if (!AdvanceToNonspace(&current, end)) {
+    return empty_string_val;
+  }
+
+  // Use fast_float to convert string to double only for
+  // Runtime_StringParseFloat using hack: flags == ALLOW_TRAILING_JUNK.
+  const int kMaxFastFloatDigits = 20;
+  if (flags == ALLOW_TRAILING_JUNK && end - current <= kMaxFastFloatDigits) {
+    char fast_float_buffer[kMaxFastFloatDigits];
+    int fast_float_buffer_pos = 0;
+    Iterator temp{current};
+    while (temp != end && isValidDoubleStringCharacter(temp)) {
+      fast_float_buffer[fast_float_buffer_pos++] = static_cast<char>(*temp);
+      ++temp;
+    }
+    // Valid common string only.
+    if (temp == end) {
+      double result;
+      auto answer = fast_float::from_chars(
+          fast_float_buffer, fast_float_buffer + fast_float_buffer_pos, result);
+      if (answer.ec == std::errc()) {
+        return result;
+      }
+    }
+  }
+  // Fall back to slow path
+  return InternalStringToDouble(current, end, flags, empty_string_val);
+}
+
 double StringToDouble(const char* str, int flags, double empty_string_val) {
   // We use {base::OneByteVector} instead of {base::CStrVector} to avoid
   // instantiating the InternalStringToDouble() template for {const char*} as
@@ -908,6 +971,18 @@ double StringToDouble(base::Vector<const base::uc16> str, int flags,
                       double empty_string_val) {
   const base::uc16* end = str.begin() + str.length();
   return InternalStringToDouble(str.begin(), end, flags, empty_string_val);
+}
+
+double FastStringToDouble(base::Vector<const uint8_t> str, int flags,
+                          double empty_string_val) {
+  return InternalFastStringToDouble(str.begin(), str.end(), flags,
+                                    empty_string_val);
+}
+
+double FastStringToDouble(base::Vector<const base::uc16> str, int flags,
+                          double empty_string_val) {
+  const base::uc16* end = str.begin() + str.length();
+  return InternalFastStringToDouble(str.begin(), end, flags, empty_string_val);
 }
 
 double StringToInt(Isolate* isolate, Handle<String> string, int radix) {
@@ -1410,6 +1485,22 @@ double StringToDouble(Isolate* isolate, Handle<String> string, int flags,
       return StringToDouble(flat.ToOneByteVector(), flags, empty_string_val);
     } else {
       return StringToDouble(flat.ToUC16Vector(), flags, empty_string_val);
+    }
+  }
+}
+
+double FastStringToDouble(Isolate* isolate, Handle<String> string, int flags,
+                          double empty_string_val) {
+  Handle<String> flattened = String::Flatten(isolate, string);
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent flat = flattened->GetFlatContent(no_gc);
+    DCHECK(flat.IsFlat());
+    if (flat.IsOneByte()) {
+      return FastStringToDouble(flat.ToOneByteVector(), flags,
+                                empty_string_val);
+    } else {
+      return FastStringToDouble(flat.ToUC16Vector(), flags, empty_string_val);
     }
   }
 }

@@ -2170,6 +2170,10 @@ DEFINE_INT(dump_allocations_digest_at_alloc, -1,
 DEFINE_BOOL(enable_embedded_constant_pool, V8_EMBEDDED_CONSTANT_POOL,
             "enable use of embedded constant pools (PPC only)")
 
+// runtime-numbers.cc
+DEFINE_BOOL(fast_string_to_double, true,
+            "enable fast string to double by using fast_float")
+
 // Cleanup...
 #undef FLAG_FULL
 #undef FLAG_READONLY
