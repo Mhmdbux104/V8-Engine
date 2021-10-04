@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee16b132_98a2d1f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-04T23:31:55Z",
+      "side": 1,
+      "message": "Please PS8 -\u003e PS9 for changes to support concurrent internalization.\n\nI am not 100% sure on the claim I make about ComputeAndSetHash being threadsafe, so please double check me!",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
