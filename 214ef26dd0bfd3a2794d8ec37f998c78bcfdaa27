@@ -87,6 +87,24 @@
       "parentUuid": "d89deda9_55572558",
       "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9510a48_b2cddcfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2021-10-04T12:40:48Z",
+      "side": 1,
+      "message": "Thank you for giving me access to the document.\nIt should take a few weeks to add full support and make sure all the tests are passing, we have already started the work on AIX and Linux on S390.\n\nOne point worth adding to the document is support of other ports and platforms (IBM, MIPS, risv etc.). Abseil also only supports libc/libc++ and other implementations such as musl are untested (although may not be a an issue right now if no one is using it).",
+      "parentUuid": "45c2e75a_a9848cb7",
+      "revId": "214ef26dd0bfd3a2794d8ec37f998c78bcfdaa27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
