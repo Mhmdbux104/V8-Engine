@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45813bdb_fb2da6b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-04T08:50:27Z",
+      "side": 1,
+      "message": "ptal - I\u0027m adding a 2nd use for the string iterator in a followup.",
+      "revId": "4d7547364af554ecb40a6c756f394f4ebac8b63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
