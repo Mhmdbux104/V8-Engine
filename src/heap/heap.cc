@@ -878,6 +878,38 @@ void Heap::AddRetainer(HeapObject retainer, HeapObject object) {
   }
 }
 
+void Heap::AddAnyRetainer(HeapObject retainer, HeapObject object) {
+  all_retainers_[retainer].insert(object);
+}
+
+bool Heap::HasRetainer(HeapObject from, HeapObject to, int recursion_limit) {
+  // Check whether either the from or to object was moved from elsewhere after
+  // marking. If so, we want the old location not the current one.
+  auto fw = forwarding_map_.find(from);
+  if (fw != forwarding_map_.end()) from = fw->second;
+  fw = forwarding_map_.find(to);
+  if (fw != forwarding_map_.end()) to = fw->second;
+
+  // last_evaluated_retainers is just so things are easier to see in the
+  // debugger.
+  if (recursion_limit == 3) last_evaluated_retainers_.clear();
+
+  auto it = all_retainers_.find(from);
+  if (it == all_retainers_.end()) return false;
+  if (it->second.find(to) != it->second.end()) return true;
+
+  // It's common for the heap snapshot to include links that bypass one or two
+  // edges, such as "__proto__" on an object pointing directly to its map's
+  // prototype.
+  if (recursion_limit == 0) return false;
+  --recursion_limit;
+  for (const auto& next : it->second) {
+    if (recursion_limit == 2) last_evaluated_retainers_.push_back(next);
+    if (HasRetainer(next, to, recursion_limit)) return true;
+  }
+  return false;
+}
+
 void Heap::AddEphemeronRetainer(HeapObject retainer, HeapObject object) {
   if (ephemeron_retainer_.count(object)) return;
   ephemeron_retainer_[object] = retainer;
@@ -935,6 +967,8 @@ void Heap::GarbageCollectionPrologue() {
     retainer_.clear();
     ephemeron_retainer_.clear();
     retaining_root_.clear();
+    all_retainers_.clear();
+    forwarding_map_.clear();
   }
   memory_allocator()->unmapper()->PrepareForGC();
 }
