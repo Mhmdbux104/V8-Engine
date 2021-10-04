@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee1f35a_18f3bdc7",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-04T15:37:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db34c8e_36187eb8",
+      "range": {
+        "startLine": 1438,
+        "startChar": 8,
+        "endLine": 1438,
+        "endChar": 30
+      },
+      "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1ef508_ebeea78b",
