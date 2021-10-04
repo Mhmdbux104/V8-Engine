@@ -63,6 +63,24 @@
       "message": "We might want to rename this method, got the following warning:\n\nYou might be calling functions intended only for testing from\nproduction code.  It is OK to ignore this warning if you know what\nyou are doing, as the heuristics used to detect the situation are\nnot perfect.  The commit queue will not block on this warning.\n  src/heap/mark-compact.cc:1438\n    if (FLAG_stress_compaction \u0026\u0026 AbortCompactionForTesting(object))",
       "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4523251d_dca4f8ec",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-04T15:58:38Z",
+      "side": 1,
+      "message": "Well, we do compile it into a production binary, so the warning is okay.\n\nDo you also get it if you put it behind #idef DEBUG?",
+      "parentUuid": "cc1ef508_ebeea78b",
+      "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
