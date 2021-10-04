@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973eacb9_b3574e82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-04T11:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459298a6_28815313",
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9a2639_cce233c0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c160c9e2_bf3fa1b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-04T11:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9a2639_cce233c0",
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2d3bc07_c65679e5",
@@ -48,6 +84,30 @@
       "writtenOn": "2021-10-04T11:01:10Z",
       "side": 1,
       "message": "These are leftover footers from the original CL, please remove them.\nThe \"cherry picked from ...\" needs to stay.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11d03aa3_f825d0dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-04T11:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d3bc07_c65679e5",
       "range": {
         "startLine": 19,
         "startChar": 0,
