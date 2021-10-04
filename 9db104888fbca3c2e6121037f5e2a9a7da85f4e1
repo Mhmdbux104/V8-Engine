@@ -16,6 +16,23 @@
       "message": "Hi Jakob, these two are handled in 1 CL because of similar reasoning and same file.",
       "revId": "9db104888fbca3c2e6121037f5e2a9a7da85f4e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7297334b_e9df576b",
+        "filename": "src/compiler/js-heap-broker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-04T09:18:13Z",
+      "side": 1,
+      "message": "Please add comments here and below why it\u0027s safe to use AssumeMemoryFence.",
+      "revId": "9db104888fbca3c2e6121037f5e2a9a7da85f4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
