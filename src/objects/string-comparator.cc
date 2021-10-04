@@ -5,72 +5,59 @@
 #include "src/objects/string-comparator.h"
 
 #include "src/objects/string-inl.h"
+#include "src/objects/string-iterator.h"
 
 namespace v8 {
 namespace internal {
 
-void StringComparator::State::Init(
-    String string, const SharedStringAccessGuardIfNeeded& access_guard) {
-  ConsString cons_string = String::VisitFlat(this, string, 0, access_guard);
-  iter_.Reset(cons_string);
-  if (!cons_string.is_null()) {
-    int offset;
-    string = iter_.Next(&offset);
-    String::VisitFlat(this, string, offset, access_guard);
-  }
-}
+namespace {
 
-void StringComparator::State::Advance(
-    int consumed, const SharedStringAccessGuardIfNeeded& access_guard) {
-  DCHECK(consumed <= length_);
-  // Still in buffer.
-  if (length_ != consumed) {
-    if (is_one_byte_) {
-      buffer8_ += consumed;
+bool SegmentEquals(const StringIterator::Segment& a,
+                   const StringIterator::Segment& b, int to_check) {
+  DCHECK_GE(a.length, to_check);
+  DCHECK_GE(b.length, to_check);
+
+  if (a.is_one_byte) {
+    if (b.is_one_byte) {
+      if (!CompareCharsEqual(a.buffer8, b.buffer8, to_check)) return false;
     } else {
-      buffer16_ += consumed;
+      if (!CompareCharsEqual(a.buffer8, b.buffer16, to_check)) return false;
     }
-    length_ -= consumed;
-    return;
+  } else {
+    if (b.is_one_byte) {
+      if (!CompareCharsEqual(a.buffer16, b.buffer8, to_check)) return false;
+    } else {
+      if (!CompareCharsEqual(a.buffer16, b.buffer16, to_check)) return false;
+    }
   }
-  // Advance state.
-  int offset;
-  String next = iter_.Next(&offset);
-  DCHECK_EQ(0, offset);
-  DCHECK(!next.is_null());
-  String::VisitFlat(this, next, 0, access_guard);
+  return true;
 }
 
+}  // namespace
+
+// static
 bool StringComparator::Equals(
     String string_1, String string_2,
     const SharedStringAccessGuardIfNeeded& access_guard) {
   int length = string_1.length();
-  state_1_.Init(string_1, access_guard);
-  state_2_.Init(string_2, access_guard);
+  if (string_2.length() != length) return false;
+
+  StringIterator it1(string_1, access_guard);
+  StringIterator it2(string_2, access_guard);
+  StringIterator::Segment seg1 = it1.NextSegment();
+  StringIterator::Segment seg2 = it2.NextSegment();
+
   while (true) {
-    int to_check = std::min(state_1_.length_, state_2_.length_);
+    int to_check = std::min(seg1.length, seg2.length);
     DCHECK(to_check > 0 && to_check <= length);
-    bool is_equal;
-    if (state_1_.is_one_byte_) {
-      if (state_2_.is_one_byte_) {
-        is_equal = Equals<uint8_t, uint8_t>(&state_1_, &state_2_, to_check);
-      } else {
-        is_equal = Equals<uint8_t, uint16_t>(&state_1_, &state_2_, to_check);
-      }
-    } else {
-      if (state_2_.is_one_byte_) {
-        is_equal = Equals<uint16_t, uint8_t>(&state_1_, &state_2_, to_check);
-      } else {
-        is_equal = Equals<uint16_t, uint16_t>(&state_1_, &state_2_, to_check);
-      }
-    }
-    // Looping done.
-    if (!is_equal) return false;
-    length -= to_check;
-    // Exit condition. Strings are equal.
-    if (length == 0) return true;
-    state_1_.Advance(to_check, access_guard);
-    state_2_.Advance(to_check, access_guard);
+
+    if (!SegmentEquals(seg1, seg2, to_check)) return false;
+
+    length -= to_check;            // Looping done.
+    if (length == 0) return true;  // Exit condition. Strings are equal.
+
+    seg1 = it1.Advance(to_check, access_guard).NextSegment();
+    seg2 = it2.Advance(to_check, access_guard).NextSegment();
   }
 }
 
