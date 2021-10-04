@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "0b4c8385616997a5575c8cf268cd9c7eccef80b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21fe5032_be4328dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-04T06:04:21Z",
+      "side": 1,
+      "message": "Thanks! Landing this since fuzzers keep finding crashes.",
+      "revId": "0b4c8385616997a5575c8cf268cd9c7eccef80b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
