@@ -16,6 +16,69 @@
       "message": "Hi, I tried another way as a solution for the task.\nLet me know what you think of it.\nI\u0027ll change the description of the CL once I start the work on Monday.",
       "revId": "7fcc889845d24d5d3f64e579aa13d095a57dd633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c43fe1b5_5a66ffda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-04T06:57:16Z",
+      "side": 1,
+      "message": "Nice! Just a couple of comments.",
+      "revId": "7fcc889845d24d5d3f64e579aa13d095a57dd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb1b421_7497a652",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 948,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-04T06:57:16Z",
+      "side": 1,
+      "message": "This can all be simplified to \n  if (builder-\u003eGetArrayType(i)-\u003eelement_type() \u003d\u003d value_type)",
+      "range": {
+        "startLine": 945,
+        "startChar": 0,
+        "endLine": 948,
+        "endChar": 63
+      },
+      "revId": "7fcc889845d24d5d3f64e579aa13d095a57dd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2819ffc9_3c4b029f",
+        "filename": "test/fuzzer/wasm-compile.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-04T06:57:16Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 1024,
+        "startChar": 0,
+        "endLine": 1027,
+        "endChar": 65
+      },
+      "revId": "7fcc889845d24d5d3f64e579aa13d095a57dd633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
