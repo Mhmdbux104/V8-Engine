@@ -60,6 +60,91 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fe3738e_bc8e9bbb",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-04T08:03:18Z",
+      "side": 1,
+      "message": "Please assert here and below that N is between 0 and 64.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201db50a_e8f869dc",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1242,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-04T08:03:18Z",
+      "side": 1,
+      "message": "Please figure this out.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eac85aa_b333f1a3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-04T08:03:18Z",
+      "side": 1,
+      "message": "The AND operation seems unnecessary.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8b0da4_93a2f02f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2923,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-04T08:03:18Z",
+      "side": 1,
+      "message": "This shares a lot of code with the new case. Maybe merge them somehow.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfc842f_eb91014f",
+        "filename": "test/mjsunit/compiler/bigint-asintn.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1119597
+      },
+      "writtenOn": "2021-10-04T08:03:18Z",
+      "side": 1,
+      "message": "Please add more tests, especially for something like N\u003d64, 65...\n\nE.g. like here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/compiler/bigint-int64-lowered.js?q\u003dBigInt.asUintN\u0026ss\u003dchromium\u0026start\u003d1",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5438658_cb324841",
         "filename": "test/mjsunit/compiler/bigint-asintn.js",
         "patchSetId": 8
