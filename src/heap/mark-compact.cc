@@ -526,7 +526,9 @@ bool MarkCompactCollector::StartCompaction() {
 
     CollectEvacuationCandidates(heap()->old_space());
 
-    if (FLAG_compact_code_space) {
+    if (FLAG_compact_code_space ||
+        (heap()->IsGCWithoutStack() ||
+         !FLAG_never_compact_code_space_with_stack)) {
       CollectEvacuationCandidates(heap()->code_space());
     } else if (FLAG_trace_fragmentation) {
       TraceFragmentation(heap()->code_space());
@@ -910,7 +912,9 @@ void MarkCompactCollector::Prepare() {
       heap_->local_embedder_heap_tracer()->TracePrologue(
           heap_->flags_for_embedder_tracer());
     }
-    if (!FLAG_never_compact) {
+    const bool should_compact =
+        heap()->IsGCWithoutStack() || !FLAG_never_compact_with_stack;
+    if (!FLAG_never_compact && should_compact) {
       StartCompaction();
     }
     StartMarking();
@@ -3512,7 +3516,28 @@ void MarkCompactCollector::EvacuatePagesInParallel() {
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
   }
 
+  if (!heap()->IsGCWithoutStack()) {
+    if (FLAG_never_compact_with_stack ||
+        FLAG_never_compact_code_space_with_stack) {
+      using AbortFunction = bool(Page*);
+      AbortFunction* should_abort =
+          FLAG_never_compact_with_stack
+              ? [](Page*) { return true; }
+              : [](Page* page) { return page->owner_identity() == CODE_SPACE; };
+      for (Page* page : old_space_evacuation_pages_) {
+        if (should_abort(page)) {
+          ReportAbortedEvacuationCandidate(page->area_start(), page);
+          // Set this flag early on in this case to allow filtering such pages
+          // below.
+          page->SetFlag(Page::COMPACTION_WAS_ABORTED);
+        }
+      }
+    }
+  }
+
   for (Page* page : old_space_evacuation_pages_) {
+    if (page->IsFlagSet(Page::COMPACTION_WAS_ABORTED)) continue;
+
     live_bytes += non_atomic_marking_state()->live_bytes(page);
     evacuation_items.emplace_back(ParallelWorkItem{}, page);
   }
