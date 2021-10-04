@@ -608,13 +608,25 @@ base::Optional<std::pair<Address, size_t>> PagedSpace::RawRefillLabBackground(
     }
   }
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap) &&
-      heap()->CanExpandOldGenerationBackground(local_heap, AreaSize())) {
+  bool should_expand;
+  bool can_expand = false;
+
+  if ((should_expand =
+           heap()->ShouldExpandOldGenerationOnSlowAllocation(local_heap)) &&
+      (can_expand =
+           heap()->CanExpandOldGenerationBackground(local_heap, AreaSize()))) {
     result = ExpandBackground(local_heap, max_size_in_bytes);
     if (result) {
       DCHECK_EQ(Heap::GetFillToAlign(result->first, alignment), 0);
       return result;
+    } else {
+      fprintf(stderr, "[isolate %p] %s: TryExpand() failed\n",
+              heap()->isolate(), __FUNCTION__);
     }
+  } else {
+    fprintf(stderr, "[isolate %p] %s: should_expand=%s can_expand=%s\n",
+            heap()->isolate(), __FUNCTION__, should_expand ? "true" : "false",
+            can_expand ? "true" : "false");
   }
 
   if (collector->sweeping_in_progress()) {
@@ -624,10 +636,15 @@ base::Optional<std::pair<Address, size_t>> PagedSpace::RawRefillLabBackground(
     RefillFreeList();
 
     // Last try to acquire memory from free list.
-    return TryAllocationFromFreeListBackground(
+    result = TryAllocationFromFreeListBackground(
         local_heap, min_size_in_bytes, max_size_in_bytes, alignment, origin);
+
+    if (result) return result;
+    fprintf(stderr, "[isolate %p] %s: no memory from sweeping\n",
+            heap()->isolate(), __FUNCTION__);
   }
 
+  fprintf(stderr, "[isolate %p] %s FAILED\n", heap()->isolate(), __FUNCTION__);
   return {};
 }
 
@@ -915,11 +932,21 @@ bool PagedSpace::RawRefillLabMain(int size_in_bytes, AllocationOrigin origin) {
     }
   }
 
-  if (heap()->ShouldExpandOldGenerationOnSlowAllocation() &&
-      heap()->CanExpandOldGeneration(AreaSize())) {
+  bool should_expand;
+  bool can_expand = false;
+
+  if ((should_expand = heap()->ShouldExpandOldGenerationOnSlowAllocation()) &&
+      (can_expand = heap()->CanExpandOldGeneration(AreaSize()))) {
     if (TryExpand(size_in_bytes, origin)) {
       return true;
+    } else {
+      fprintf(stderr, "[isolate %p] %s: TryExpand() failed\n",
+              heap()->isolate(), __FUNCTION__);
     }
+  } else {
+    fprintf(stderr, "[isolate %p] %s: should_expand=%s can_expand=%s\n",
+            heap()->isolate(), __FUNCTION__, should_expand ? "true" : "false",
+            can_expand ? "true" : "false");
   }
 
   // Try sweeping all pages.
@@ -932,6 +959,9 @@ bool PagedSpace::RawRefillLabMain(int size_in_bytes, AllocationOrigin origin) {
     // GC and give it a chance to increase the heap limit.
     return TryExpand(size_in_bytes, origin);
   }
+
+  fprintf(stderr, "[isolate %p] %s: RawRefillLabMain\n", heap()->isolate(),
+          __FUNCTION__);
   return false;
 }
 

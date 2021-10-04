@@ -22,14 +22,18 @@ bool CollectionBarrier::WasGCRequested() {
   return collection_requested_.load();
 }
 
-void CollectionBarrier::RequestGC() {
+bool CollectionBarrier::RequestGC() {
   base::MutexGuard guard(&mutex_);
+  if (shutdown_requested_) return false;
+  // fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
   bool was_already_requested = collection_requested_.exchange(true);
 
   if (!was_already_requested) {
     CHECK(!timer_.IsStarted());
     timer_.Start();
   }
+
+  return true;
 }
 
 class BackgroundCollectionInterruptTask : public CancelableTask {
@@ -52,6 +56,7 @@ class BackgroundCollectionInterruptTask : public CancelableTask {
 
 void CollectionBarrier::NotifyShutdownRequested() {
   base::MutexGuard guard(&mutex_);
+  // fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
   if (timer_.IsStarted()) timer_.Stop();
   shutdown_requested_ = true;
   cv_wakeup_.NotifyAll();
@@ -59,8 +64,21 @@ void CollectionBarrier::NotifyShutdownRequested() {
 
 void CollectionBarrier::ResumeThreadsAwaitingCollection() {
   base::MutexGuard guard(&mutex_);
+  fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
+  DCHECK(!timer_.IsStarted());
   collection_requested_.store(false);
   block_for_collection_ = false;
+  collection_performed_ = true;
+  cv_wakeup_.NotifyAll();
+}
+
+void CollectionBarrier::CancelCollectionAndResumeThreads() {
+  base::MutexGuard guard(&mutex_);
+  fprintf(stderr, "[isolate %p] %s\n", heap_->isolate(), __FUNCTION__);
+  if (timer_.IsStarted()) timer_.Stop();
+  collection_requested_.store(false);
+  block_for_collection_ = false;
+  collection_performed_ = false;
   cv_wakeup_.NotifyAll();
 }
 
@@ -71,6 +89,8 @@ bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
     // Update flag before parking this thread, this guarantees that the flag is
     // set before the next GC.
     base::MutexGuard guard(&mutex_);
+    fprintf(stderr, "[isolate %p] %s: Initial\n", heap_->isolate(),
+            __FUNCTION__);
     if (shutdown_requested_) return false;
     first_thread = !block_for_collection_;
     block_for_collection_ = true;
@@ -88,7 +108,10 @@ bool CollectionBarrier::AwaitCollectionBackground(LocalHeap* local_heap) {
     cv_wakeup_.Wait(&mutex_);
   }
 
-  return true;
+  fprintf(stderr, "[isolate %p] %s: Resume (collection_performed_=%s)\n",
+          heap_->isolate(), __FUNCTION__,
+          collection_performed_ ? "true" : "false");
+  return collection_performed_;
 }
 
 void CollectionBarrier::ActivateStackGuardAndPostTask() {
