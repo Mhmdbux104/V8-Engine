@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2c464b_b4dfab4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118564
+      },
+      "writtenOn": "2021-10-04T09:16:41Z",
+      "side": 1,
+      "message": "Hi Jakob, these two are handled in 1 CL because of similar reasoning and same file.",
+      "revId": "9db104888fbca3c2e6121037f5e2a9a7da85f4e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
