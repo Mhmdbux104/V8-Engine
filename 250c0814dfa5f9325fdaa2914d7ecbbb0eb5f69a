@@ -1,6 +1,63 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "459298a6_28815313",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-04T11:01:10Z",
+      "side": 1,
+      "message": "nit: space after \"Bug:\", and also this needs to be in the footer I think (no newline between this line and the end of the comment).",
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9a2639_cce233c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-04T11:01:10Z",
+      "side": 1,
+      "message": "New syntax for this is \"No-Try: true\", \"No-Presubmit: true\" and \"No-Tree-Checks: true\". And it also needs to be in the footer.",
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2d3bc07_c65679e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-04T11:01:10Z",
+      "side": 1,
+      "message": "These are leftover footers from the original CL, please remove them.\nThe \"cherry picked from ...\" needs to stay.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2046725b_5d46e764",
@@ -14,6 +71,23 @@
       "writtenOn": "2021-10-04T07:06:59Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0300056_3f8c6f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-04T11:01:10Z",
+      "side": 1,
+      "message": "LGTM, but the CL description needs some cleanup.",
       "revId": "250c0814dfa5f9325fdaa2914d7ecbbb0eb5f69a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
