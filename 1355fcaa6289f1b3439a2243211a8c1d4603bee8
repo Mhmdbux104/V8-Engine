@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1ef508_ebeea78b",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-04T15:31:57Z",
+      "side": 1,
+      "message": "We might want to rename this method, got the following warning:\n\nYou might be calling functions intended only for testing from\nproduction code.  It is OK to ignore this warning if you know what\nyou are doing, as the heuristics used to detect the situation are\nnot perfect.  The commit queue will not block on this warning.\n  src/heap/mark-compact.cc:1438\n    if (FLAG_stress_compaction \u0026\u0026 AbortCompactionForTesting(object))",
+      "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
