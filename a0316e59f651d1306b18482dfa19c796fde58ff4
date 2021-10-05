@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02971438_ea9dc16b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:24:29Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20bcec4d_ed0f4397",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:24:29Z",
+      "side": 1,
+      "message": "Is there a reason to deviate from the style above? In particular, using \u0027bool\u0027 as underlying type allows to just use the enum value like a boolean (if you assign {true} and {false} correctly, like in RuntimeExceptionSupport).",
+      "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

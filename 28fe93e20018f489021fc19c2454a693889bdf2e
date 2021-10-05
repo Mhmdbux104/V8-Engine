@@ -168,6 +168,24 @@
       "parentUuid": "9a4070fb_69be9f21",
       "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0b0575_92874be4",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:24:29Z",
+      "side": 1,
+      "message": "The creation is cheap, but adding the first handle will cause a heap allocation if no cached block is available (cache size is 1).\nBut as I don\u0027t see an elegant way around that, the current solution LGTM.",
+      "parentUuid": "d14199af_902a3450",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
