@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99baa125_bd8d43c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T15:01:27Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec203bd7_60a2d00b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T15:01:27Z",
+      "side": 1,
+      "message": "Question: Took me some time to realize that this is actually compressed, even though it obviously has to be. Would `MapSlot` not make more sense at this point? (not for this CL).",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 18
+      },
+      "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
