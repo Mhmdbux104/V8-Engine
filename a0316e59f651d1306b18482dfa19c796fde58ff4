@@ -67,6 +67,24 @@
       "message": "Is there a reason to deviate from the style above? In particular, using \u0027bool\u0027 as underlying type allows to just use the enum value like a boolean (if you assign {true} and {false} correctly, like in RuntimeExceptionSupport).",
       "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31d582c_d27609fe",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T21:55:11Z",
+      "side": 1,
+      "message": "After the variable shadowing cleanup I did not want to use an enum but an enum class. But for the enum class it did not work to use \u0027bool\u0027 as an underlying type and use it like a boolean. Maybe I got it wrong though.",
+      "parentUuid": "20bcec4d_ed0f4397",
+      "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
