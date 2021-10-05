@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d92a268_eceadf8a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "I think we can adjust the threshold over time. I\u0027m not sure if there is even need to cache a small module. It would probably compile fast with TurboFan as well. And for a big module, we we add scaling and there is lots of rarely executed code, then we would not do any caching even if we should. In essence I agree that the threshold is quite rough at the moment, but it\u0027s not obvious to me what threshold would just work better. With the current value we trigger code caching for Google Earth about 4 times.",
+      "parentUuid": "8c320f8f_83a6c9d7",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a8f4854_8a5c8825",
@@ -65,6 +83,24 @@
       "writtenOn": "2021-10-05T13:46:19Z",
       "side": 1,
       "message": "Since the cache is implemented in the embedder (hence outside of our control), should we rename this to something line \"code_bytes_in_last_chunk\" or something? So it matches up better with kFinishedCompilationChunk?\n\nAlso see the note below, it might make sense to make this relative, i.e. \"bytes_since_last_chunk\", or \"bytes_until_next_chunk\".",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5b913b_d5cfff34",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a8f4854_8a5c8825",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01b86180_f1df34a5",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "Does this code not preserve the existing behavior if FLAG_wasm_dynamic_tiering is disabled, and ignore the CompilationEvent::kFinishedTopTierCompilation case when FLAG_wasm_dynamic_tiering is enabled?",
+      "parentUuid": "4178b35b_4a6f9020",
+      "range": {
+        "startLine": 3164,
+        "startChar": 5,
+        "endLine": 3165,
+        "endChar": 79
+      },
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17fcc693_be1c53a4",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -105,6 +165,24 @@
       "writtenOn": "2021-10-05T13:46:19Z",
       "side": 1,
       "message": "unused?",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c9b1ed_8cf8f5d6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17fcc693_be1c53a4",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff4c22f_02b017e0",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "I like the idea of an \"uncached\" counter, because then I only need one counter instead of two. I prefer though to count up and not down, because that makes it easier to initialize the counter initially.",
+      "parentUuid": "a18538c9_2db8fc64",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dbec120_7d39ad00",
@@ -139,6 +235,42 @@
       "writtenOn": "2021-10-05T13:46:19Z",
       "side": 1,
       "message": "This is problematic. If I remember correctly, the callback can keep quite some stuff alive, i.e. the whole context.\nThis is all triggered from here I think:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_wasm_response_extensions.cc;l\u003d397;drc\u003d0f7b26dc2dcf3aa5098a852fc2c02329b25ad98d",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac59c40_d0037d6b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "I remember, we had the problem that the context was kept alive. But now the handle is only stored in a weak handle, so it is fine.",
+      "parentUuid": "6dbec120_7d39ad00",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef73e7c_9701fd6e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "I remember, we had the problem that the context was kept alive. But now the handle is only stored in a weak handle, so it is fine.",
+      "parentUuid": "6dbec120_7d39ad00",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +292,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d4f725_bd92fa5d",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07f3b4e8_c54721d8",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d4c82a2_c3ed9347",
@@ -173,6 +323,24 @@
       "writtenOn": "2021-10-05T13:46:19Z",
       "side": 1,
       "message": "Is this because the module is never garbage-collected?",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fae05c_668b57a7",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T14:49:05Z",
+      "side": 1,
+      "message": "I assumed so. The functions are already compiled with TurboFan at the first CHECK that the functions are initially only compiled with Liftoff. I did not check though if this happens at the first execution of the test. I assumed that \u0027stress\u0027 means that the test gets executed repeatedly.",
+      "parentUuid": "5d4c82a2_c3ed9347",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
