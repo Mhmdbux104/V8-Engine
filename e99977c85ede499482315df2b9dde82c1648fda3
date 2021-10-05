@@ -16,6 +16,24 @@
       "message": "Given that we check for VT_I4, I think a nicer fix is to `*value \u003d variant.lVal` instead. (On little-endian, I think both have the same effect, but it seems nicer.)",
       "revId": "e99977c85ede499482315df2b9dde82c1648fda3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9bb0406_9d4052a4",
+        "filename": "tools/v8windbg/base/utilities.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1249724
+      },
+      "writtenOn": "2021-10-05T23:08:06Z",
+      "side": 1,
+      "message": "Thanks! Fixed.",
+      "parentUuid": "62dcb21b_bff98eac",
+      "revId": "e99977c85ede499482315df2b9dde82c1648fda3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
