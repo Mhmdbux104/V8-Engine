@@ -16,6 +16,23 @@
       "message": "back merge to M95",
       "revId": "dab8858bc2f85638ab59943148f18c367b4bb86b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c066f33f_93edadd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T07:50:03Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dab8858bc2f85638ab59943148f18c367b4bb86b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
