@@ -58,6 +58,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6339db68_c6d63401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "Mostly nits, still have to look at the test and ECL. Otherwise looking good, in general linking to a design doc and/or some online documentation for the conversions performed would be really nice.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a491d294_04b20553",
+        "filename": "src/compiler/js-call-reducer.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "nit: Also not sure what \"AsN\" means - is it the common part of IntN/UintN? Then could it be something like \"AsNBits\"?\n[edit] I see that the \"AsN\" is used for the simplified operator as well, so maybe just add a comment there what the N stands for.",
+      "range": {
+        "startLine": 219,
+        "startChar": 24,
+        "endLine": 219,
+        "endChar": 27
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe3738e_bc8e9bbb",
@@ -71,6 +111,47 @@
       "writtenOn": "2021-10-04T08:03:18Z",
       "side": 1,
       "message": "Please assert here and below that N is between 0 and 64.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a575571b_24b3908b",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "Not sure what is N here, I thought it\u0027s only part of the function name?",
+      "parentUuid": "7fe3738e_bc8e9bbb",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6169ea89_761baefc",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "Please add a check that output_type.Is(Type::SignedBigInt64()).",
+      "range": {
+        "startLine": 170,
+        "startChar": 11,
+        "endLine": 170,
+        "endChar": 12
+      },
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -94,6 +175,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "010c0d65_c49409e3",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "nit: The contents of the if block could be refactored out in a separate function (same below).",
+      "range": {
+        "startLine": 2880,
+        "startChar": 8,
+        "endLine": 2880,
+        "endChar": 25
+      },
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2eac85aa_b333f1a3",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 8
@@ -111,6 +215,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f15019f1_cb10b25d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "Could you add a comment here pointing to some place documenting the maths? Otherwise I\u0027m unsure, but I tend to agree with Georg.",
+      "parentUuid": "2eac85aa_b333f1a3",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f8b0da4_93a2f02f",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 8
@@ -122,6 +244,29 @@
       "writtenOn": "2021-10-04T08:03:18Z",
       "side": 1,
       "message": "This shares a lot of code with the new case. Maybe merge them somehow.",
+      "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f2c6e65_296aba3f",
+        "filename": "src/compiler/types.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1283477
+      },
+      "writtenOn": "2021-10-05T16:49:13Z",
+      "side": 1,
+      "message": "nit: What does the \"other\" part here mean and could we give it a more precise name?",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 9
+      },
       "revId": "f2483bf0f18b228aadbe1a55e976384f52ac26f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
