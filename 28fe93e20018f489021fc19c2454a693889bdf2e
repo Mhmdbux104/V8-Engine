@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87164423_aead9aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T16:09:01Z",
+      "side": 1,
+      "message": "adamk@, please take a look at the API changes, and the changes to isolate.*",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f87df0d_732fe0c2",
@@ -18,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3dbd64a_735cce26",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f87df0d_732fe0c2",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7159827c_9ac0172d",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-10-05T13:58:56Z",
       "side": 1,
       "message": "You can make it const, to enforce that the value never changes. Also, no default value is required here, since it\u0027s always initialized in the constructor. This will also be enforced by the compiler if you skip the default value.",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e403cc6c_a937a999",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7159827c_9ac0172d",
       "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97db00ae_d1e0f847",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T16:09:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7808b03b_bb57714f",
+      "range": {
+        "startLine": 949,
+        "startChar": 0,
+        "endLine": 952,
+        "endChar": 30
+      },
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4070fb_69be9f21",
@@ -71,6 +148,24 @@
       "writtenOn": "2021-10-05T13:58:56Z",
       "side": 1,
       "message": "Puh, this seems excessive. It would probably be faster to create a GlobalHandle isntead of a whole HandleScope for this one handle.\nDo you think it would help if we do not pass the context here, and get it inside IsWasmDynamicTieringEnabled only if the callback is set? Or do you have other ideas how to avoid this?",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14199af_902a3450",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-05T16:09:01Z",
+      "side": 1,
+      "message": "Creating and closing a HandleScope consists only of a handful of instructions. I don\u0027t think this is a problem if we do this once when we create a new NativeModule. I put it now behind the callback check, as you suggested.",
+      "parentUuid": "9a4070fb_69be9f21",
       "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
