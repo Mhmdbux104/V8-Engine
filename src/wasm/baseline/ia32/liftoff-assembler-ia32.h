@@ -51,6 +51,7 @@ inline constexpr Condition ToCondition(LiftoffCondition liftoff_cond) {
 
 // ebp-4 holds the stack marker, ebp-8 is the instance parameter.
 constexpr int kInstanceOffset = 8;
+constexpr int kFeedbackVectorOffset = 12;  // ebp-12 is the feedback vector.
 
 inline Operand GetStackSlot(int offset) { return Operand(ebp, -offset); }
 
@@ -62,6 +63,9 @@ inline MemOperand GetHalfStackSlot(int offset, RegPairHalf half) {
 
 // TODO(clemensb): Make this a constexpr variable once Operand is constexpr.
 inline Operand GetInstanceOperand() { return GetStackSlot(kInstanceOffset); }
+inline Operand GetFeedbackVectorOperand() {
+  return GetStackSlot(kFeedbackVectorOffset);
+}
 
 static constexpr LiftoffRegList kByteRegs =
     LiftoffRegList::FromBits<Register::ListOf(eax, ecx, edx)>();
@@ -95,9 +99,8 @@ inline void Load(LiftoffAssembler* assm, LiftoffRegister dst, Register base,
   }
 }
 
-inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
-                  LiftoffRegister src, ValueKind kind) {
-  Operand dst(base, offset);
+inline void Store(LiftoffAssembler* assm, Operand dst, LiftoffRegister src,
+                  ValueKind kind) {
   switch (kind) {
     case kI32:
     case kOptRef:
@@ -107,8 +110,7 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
       assm->mov(dst, src.gp());
       break;
     case kI64:
-      assm->mov(dst, src.low_gp());
-      assm->mov(Operand(base, offset + 4), src.high_gp());
+      // Unsupported by this implementation; use the base/offset overload!
       break;
     case kF32:
       assm->movss(dst, src.fp());
@@ -121,6 +123,17 @@ inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
       break;
     default:
       UNREACHABLE();
+  }
+}
+
+inline void Store(LiftoffAssembler* assm, Register base, int32_t offset,
+                  LiftoffRegister src, ValueKind kind) {
+  Operand dst(base, offset);
+  if (kind == kI64) {
+    assm->mov(dst, src.low_gp());
+    assm->mov(Operand(base, offset + 4), src.high_gp());
+  } else {
+    Store(assm, dst, src, kind);
   }
 }
 
@@ -307,7 +320,7 @@ void LiftoffAssembler::AbortCompilation() {}
 
 // static
 constexpr int LiftoffAssembler::StaticStackFrameSize() {
-  return liftoff::kInstanceOffset;
+  return liftoff::kFeedbackVectorOffset;
 }
 
 int LiftoffAssembler::SlotSizeForType(ValueKind kind) {
