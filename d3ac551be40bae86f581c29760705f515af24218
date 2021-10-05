@@ -154,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfffc444_2231d8e1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T17:23:01Z",
+      "side": 1,
+      "message": "If dynamic tiering is enabled, we never expect a \"top tier finished\" event, right? That follows from your change in CompilationStateImpl::TriggerCallbacks, and makes sense. So I think the original code here was just fine.",
+      "parentUuid": "01b86180_f1df34a5",
+      "range": {
+        "startLine": 3164,
+        "startChar": 5,
+        "endLine": 3165,
+        "endChar": 79
+      },
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17fcc693_be1c53a4",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -277,6 +301,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16e0a567_efb92c2f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T17:23:01Z",
+      "side": 1,
+      "message": "Ah, right, we at least do not keep whole contexts alive any more. I am still not convinced that this will just be fine. I see two problematic scenarios:\n\n1. We have multiple places where we add callbacks that are expected to be short-lived, in particular for debugging (where we wait for tier-up or tier-down). Those are typically small (holding mostly a semaphore), but they can accumulate.\n\n2. Also the few long-living callbacks hold quite some data alive. E.g. WasmStreamingImpl::SetClient adds a callback that keeps a shared pointer to both the Client and the StreamingDecoder. The client is provided by the embedder, and the AsyncStreamingDecoder again holds quite some data, like an owned vector of bytes, and the AsyncStreamingProcessor, which again has quite some data.\n\nSo I think this needs a TODO here with a separate tracking bug to find a solution for releasing all this data once we do not need it any more. For example by having \"execute-once callbacks\", or making callbacks return a value which indicates whether they can be removed.",
+      "parentUuid": "eef73e7c_9701fd6e",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "07f3b4e8_c54721d8",
         "filename": "src/wasm/streaming-decoder.cc",
         "patchSetId": 2
@@ -341,6 +383,24 @@
       "side": 1,
       "message": "I assumed so. The functions are already compiled with TurboFan at the first CHECK that the functions are initially only compiled with Liftoff. I did not check though if this happens at the first execution of the test. I assumed that \u0027stress\u0027 means that the test gets executed repeatedly.",
       "parentUuid": "5d4c82a2_c3ed9347",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de1bbce0_29d8afe6",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T17:23:01Z",
+      "side": 1,
+      "message": "Ack, I checked, and the \u0027stress\u0027 variants sets the \u0027--stress-opt\u0027 d8 flag, which executes 2 runs in debug mode and 5 runs in release mode. Hence the module will be cached between runs. Please extend the comment to mention that this is the problem.",
+      "parentUuid": "c7fae05c_668b57a7",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

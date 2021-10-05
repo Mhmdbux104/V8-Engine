@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d424d3e6_561d5be6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T17:23:01Z",
+      "side": 1,
+      "message": "Ack, we should. This event can only happen after baseline compilation finished, or as the very first event, right?",
+      "revId": "f592293cbe576c487258ac8aebdfb9305c2139ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742693c8_64f11691",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T17:23:01Z",
+      "side": 1,
+      "message": "And this change is not needed, I think. \"top tier finished\" should never follow a \"compilation chunk finished\", since the former is only triggered if dynamic compilation is off and the latter only if it\u0027s on.",
+      "revId": "f592293cbe576c487258ac8aebdfb9305c2139ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
