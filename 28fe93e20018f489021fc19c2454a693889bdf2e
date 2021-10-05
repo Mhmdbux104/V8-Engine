@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f87df0d_732fe0c2",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:58:56Z",
+      "side": 1,
+      "message": "I think an enum would improve readability (similar to the other fields).",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7159827c_9ac0172d",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:58:56Z",
+      "side": 1,
+      "message": "You can make it const, to enforce that the value never changes. Also, no default value is required here, since it\u0027s always initialized in the constructor. This will also be enforced by the compiler if you skip the default value.",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7808b03b_bb57714f",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:58:56Z",
+      "side": 1,
+      "message": "This is hard to read. What about:\nbool dynamic_tiering \u003d Impl(...)-\u003edynamic_tiering_enabled();\nbool tier_up \u003d !dynamic_tiering \u0026\u0026 FLAG_wasm_tier_up;",
+      "range": {
+        "startLine": 949,
+        "startChar": 0,
+        "endLine": 952,
+        "endChar": 30
+      },
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4070fb_69be9f21",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:58:56Z",
+      "side": 1,
+      "message": "Puh, this seems excessive. It would probably be faster to create a GlobalHandle isntead of a whole HandleScope for this one handle.\nDo you think it would help if we do not pass the context here, and get it inside IsWasmDynamicTieringEnabled only if the callback is set? Or do you have other ideas how to avoid this?",
+      "revId": "28fe93e20018f489021fc19c2454a693889bdf2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
