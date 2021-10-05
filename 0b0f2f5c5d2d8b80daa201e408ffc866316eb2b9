@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f75f7bd1_139ea5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-05T18:13:57Z",
+      "side": 1,
+      "message": "thanks! landing",
+      "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec203bd7_60a2d00b",
@@ -48,6 +65,30 @@
       "writtenOn": "2021-10-05T15:01:27Z",
       "side": 1,
       "message": "Question: Took me some time to realize that this is actually compressed, even though it obviously has to be. Would `MapSlot` not make more sense at this point? (not for this CL).",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 18
+      },
+      "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "564f3127_73c84833",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2021-10-05T18:13:57Z",
+      "side": 1,
+      "message": "I think it\u0027s fine as it is.\nI think of MapWord as of a speculatively decompressed value while the MapSlot is a pointer to the location where this value lives. When the value is not a forwarding pointer OR when the pointer lives in the main pointer compression cage then nothing else have to be done.\n\nMaybe it would be more strict to split OffHeapObject from HeapObject with the difference that the former would have OffHeapMapWord which has only ToForwardingAddress(PtrComprCageBase host_cage_base) variant while the latter would have only the ToForwardingAddress(). But I\u0027m afraid that\u0027ll enforce one more layer of template magic in GC code with all the consequences.",
+      "parentUuid": "ec203bd7_60a2d00b",
       "range": {
         "startLine": 690,
         "startChar": 11,
