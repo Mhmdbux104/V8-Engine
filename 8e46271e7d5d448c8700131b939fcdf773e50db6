@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e711ffd_05216e5d",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "I can do that, but it\u0027s not much more robust than using UINT8_ELEMENTS directly (since if somebody changes that on the C++ side, so that UINT8_ELMEENTS is not the first one any more, this won\u0027t get auto-updated).\n\n-\u003e Did that but kept the TODO.",
+      "parentUuid": "3de4813c_8a9e9cec",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c991e4c1_9283459d",
@@ -88,6 +112,30 @@
       "writtenOn": "2021-10-05T12:08:27Z",
       "side": 1,
       "message": "This function looks like an exact copy of the function above. Am I missing something? If it\u0027s meant to be different, it should have a unique name (or no name at all.)",
+      "range": {
+        "startLine": 1231,
+        "startChar": 10,
+        "endLine": 1231,
+        "endChar": 19
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a58b4b7_95be5d41",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "Oops",
+      "parentUuid": "c991e4c1_9283459d",
       "range": {
         "startLine": 1231,
         "startChar": 10,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "455f4857_3a02cae8",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2ec2b28_9e0c4d14",
+      "range": {
+        "startLine": 1335,
+        "startChar": 12,
+        "endLine": 1335,
+        "endChar": 17
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe35498c_ea03c766",
@@ -134,6 +206,30 @@
       "writtenOn": "2021-10-05T12:08:27Z",
       "side": 1,
       "message": "nit: if you wanted to make these tests a little more concise, you could drop {gsab} and assign to {gsabToGrow} (maybe renamed to \"gsab\") directly.\n(Same for {rab}/{rabToResize}/{rabToDetach} in the other files.)\nJust a suggestion; I\u0027m also fine with keeping it as-is.",
+      "range": {
+        "startLine": 1352,
+        "startChar": 4,
+        "endLine": 1352,
+        "endChar": 16
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4be1c7a_0baba953",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe35498c_ea03c766",
       "range": {
         "startLine": 1352,
         "startChar": 4,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fe0e3e_ec2ecc0f",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70617ab3_8f1f98b3",
+      "range": {
+        "startLine": 1404,
+        "startChar": 43,
+        "endLine": 1404,
+        "endChar": 49
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33d6b9bb_ea83f0f9",
@@ -180,6 +300,30 @@
       "writtenOn": "2021-10-05T12:08:27Z",
       "side": 1,
       "message": "nit: unnecessary",
+      "range": {
+        "startLine": 2142,
+        "startChar": 12,
+        "endLine": 2142,
+        "endChar": 17
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc04a06_775ebb9b",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2021-10-05T13:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33d6b9bb_ea83f0f9",
       "range": {
         "startLine": 2142,
         "startChar": 12,
