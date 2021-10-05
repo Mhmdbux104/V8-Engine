@@ -33,6 +33,161 @@
       "message": "lgtm",
       "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ae7fcd4_6eabeddc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4813c_8a9e9cec",
+        "filename": "src/builtins/base.tq",
+        "patchSetId": 10
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "What if you simply put global variables outside the enum?\n\n  const FIRST_FIXED_TYPED_ARRAY_ELEMENTS_KIND: ElementsKind \u003d ElementsKind::UINT8_ELEMENTS;",
+      "range": {
+        "startLine": 311,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 43
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c991e4c1_9283459d",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "This function looks like an exact copy of the function above. Am I missing something? If it\u0027s meant to be different, it should have a unique name (or no name at all.)",
+      "range": {
+        "startLine": 1231,
+        "startChar": 10,
+        "endLine": 1231,
+        "endChar": 19
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ec2b28_9e0c4d14",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 1335,
+        "startChar": 12,
+        "endLine": 1335,
+        "endChar": 17
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe35498c_ea03c766",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1352,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "nit: if you wanted to make these tests a little more concise, you could drop {gsab} and assign to {gsabToGrow} (maybe renamed to \"gsab\") directly.\n(Same for {rab}/{rabToResize}/{rabToDetach} in the other files.)\nJust a suggestion; I\u0027m also fine with keeping it as-is.",
+      "range": {
+        "startLine": 1352,
+        "startChar": 4,
+        "endLine": 1352,
+        "endChar": 16
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70617ab3_8f1f98b3",
+        "filename": "test/mjsunit/typedarray-growablesharedarraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 1404,
+        "startChar": 43,
+        "endLine": 1404,
+        "endChar": 49
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d6b9bb_ea83f0f9",
+        "filename": "test/mjsunit/typedarray-resizablearraybuffer.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-05T12:08:27Z",
+      "side": 1,
+      "message": "nit: unnecessary",
+      "range": {
+        "startLine": 2142,
+        "startChar": 12,
+        "endLine": 2142,
+        "endChar": 17
+      },
+      "revId": "8e46271e7d5d448c8700131b939fcdf773e50db6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
