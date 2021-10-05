@@ -16,6 +16,165 @@
       "message": "ptal",
       "revId": "d3ac551be40bae86f581c29760705f515af24218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49180180_d9ab5ce8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "Left some comments, from high-level to low-level nits :) \nCan you share the design doc to maybe discuss things like the caching threshold there?",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c320f8f_83a6c9d7",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "I think it would scale better if we make this a ratio (with some absolute offset) instead of a total amount. Otherwise small modules will never hit it, and bit modules hit it unnecessarily often.",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8f4854_8a5c8825",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "Since the cache is implemented in the embedder (hence outside of our control), should we rename this to something line \"code_bytes_in_last_chunk\" or something? So it matches up better with kFinishedCompilationChunk?\n\nAlso see the note below, it might make sense to make this relative, i.e. \"bytes_since_last_chunk\", or \"bytes_until_next_chunk\".",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4178b35b_4a6f9020",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3165,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "Can this ever happen? I thought we do not trigger \"top tier finished\" when dynamic tiering is on.",
+      "range": {
+        "startLine": 3164,
+        "startChar": 5,
+        "endLine": 3165,
+        "endChar": 79
+      },
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17fcc693_be1c53a4",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "unused?",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18538c9_2db8fc64",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3381,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "side note: depending on how we implement this (ratio instead of absolute change), it might be simpler to store \"uncached_code_in_bytes\", and/or count down instead of up, triggering the event when the counter reaches zero.",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbec120_7d39ad00",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3424,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "This is problematic. If I remember correctly, the callback can keep quite some stuff alive, i.e. the whole context.\nThis is all triggered from here I think:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/v8_wasm_response_extensions.cc;l\u003d397;drc\u003d0f7b26dc2dcf3aa5098a852fc2c02329b25ad98d",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f3b4e8_c54721d8",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "This should be renamed.",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d4c82a2_c3ed9347",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1230,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T13:46:19Z",
+      "side": 1,
+      "message": "Is this because the module is never garbage-collected?",
+      "revId": "d3ac551be40bae86f581c29760705f515af24218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
