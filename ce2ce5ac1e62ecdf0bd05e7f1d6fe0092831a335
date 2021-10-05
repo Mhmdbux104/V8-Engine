@@ -16,6 +16,24 @@
       "message": "PTAL.\n\nIs there a better way to read/write a stack slot? I was surprised to find that we don\u0027t yet have a platform-independent way to do that from liftoff-compiler.cc. There\u0027s LiftoffAssembler::Load/Store, but it requires an unsigned offset, plus it\u0027d need manual specification of what\u0027s encapsulated in GetFeedbackVectorOperand, so that doesn\u0027t seem ideal either. (This patch only writes to the slot; the follow-up will also read it. I\u0027m already preparing the latter here because it\u0027s so symmetric.)\n\nThis CL in itself doesn\u0027t do anything useful: it reserves a stack slot and writes 0 into it. The reason I\u0027m splitting it out of its follow-up is to isolate any (performance or correctness) impact it might have.",
       "revId": "ce2ce5ac1e62ecdf0bd05e7f1d6fe0092831a335",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c5fd5c8_862e62f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "This field will eventually be visited by the GC, right? So TurboFan needs to also allocate that slot, and the GC needs to visit it?\n\nRegarding your question: Is LiftoffAssembler:Spill the method you were looking for?",
+      "parentUuid": "7b421ac2_30005f25",
+      "revId": "ce2ce5ac1e62ecdf0bd05e7f1d6fe0092831a335",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18e2960_6a8325ad",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "Please double-check: Is this true for all of WASM_TO_JS, WASM, and WASM_COMPILE_LAZY?",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a8f7fc_a1e901d8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "Two questions:\n1. Shouldn\u0027t TurboFan do the same, so that stack frames stay compatible?\n2. Should we do this in TurboAssembler::EnterFrame, via \"push\" instead of \"mov\"? Or maybe outside of EnterFrame, but still via \"push [\u003cinstance_reg\u003e+offset]\"?",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae55e498_5077eee6",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-05T16:50:45Z",
+      "side": 1,
+      "message": "This looks like it should be a new LiftoffAssembler method instead of a \"free-floating\" function that needs to exist on all platform.",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
