@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0b82d97_056c1d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2021-10-05T18:44:54Z",
+      "side": 1,
+      "message": "Adding vahl@ since this is an API change right before branch cut, so normally making an API change here would not be allowed.",
+      "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20bcec4d_ed0f4397",
