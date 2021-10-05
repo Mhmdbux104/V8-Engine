@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3cf6b5_2a97a69b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T12:28:26Z",
+      "side": 1,
+      "message": "Pretty cool already! Had two comments.",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1629c281_daa47708",
+        "filename": "src/heap/local-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T12:28:26Z",
+      "side": 1,
+      "message": "I suspect the CompactionSpace isn\u0027t the right abstraction to use here. The CompactionSpace removes pages from the old_space, which I guess could be problematic with other threads allocation on that shared space in parallel. Oh, and I think accesses to the free list are not protected by a mutex atm (but that should be easily fixable).\n\nWhat about using the ConcurrentAllocator instead? I think it is more correct to use that one since for the shared heap our local client GC is just a regular allocation indistinguishable from a regular JS program. Like CompactionSpace it doesn\u0027t cause a GC either. We might want to add an AlwaysAllocateScope for the shared isolate as well to make the Allocate method more likely to succeed.",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec4e0f0_0b0829ce",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T12:28:26Z",
+      "side": 1,
+      "message": "Should we let AllocateShared fall through to the regular Allocate method in case the allocation in the shared heap fails?\n\nThe other thing I was wondering about is that certain flags we have in the current client isolate are not set in the shared isolate. E.g. the GC state that is checked in the allocation (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/paged-spaces.cc;l\u003d930;drc\u003d0f7b26dc2dcf3aa5098a852fc2c02329b25ad98d;bpv\u003d1;bpt\u003d1) and might cause allocation to fail a bit sooner than usual. We use the AlwaysAllocateScope during mark-compact, should we use that scope also there for the shared heap? But OTOH that would allow us to get over any limit we have.",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
