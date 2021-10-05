@@ -99,6 +99,24 @@
       "parentUuid": "4523251d_dca4f8ec",
       "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24146bf_bc17e993",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1466,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T08:58:14Z",
+      "side": 1,
+      "message": "Why not put behind #ifdef DEBUG? After all, it\u0027s only used in that mode.\n\nEven without, we can ignore the warning. The warning is useful to remind us that we don\u0027t execute ForTesting() code in production paths.",
+      "parentUuid": "5d371e90_eb452043",
+      "revId": "1355fcaa6289f1b3439a2243211a8c1d4603bee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
