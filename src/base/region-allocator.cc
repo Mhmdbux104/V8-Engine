@@ -126,7 +126,10 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   DCHECK(IsAligned(size, page_size_));
 
   Region* region = FreeListFindRegion(size);
-  if (region == nullptr) return kAllocationFailure;
+  if (region == nullptr) {
+    fprintf(stderr, "AllocateRegion failed: free_size = %zu\n", free_size());
+    return kAllocationFailure;
+  }
 
   if (region->size() != size) {
     Split(region, size);
@@ -137,6 +140,7 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   // Mark region as used.
   FreeListRemoveRegion(region);
   region->set_state(RegionState::kAllocated);
+  fprintf(stderr, "AllocateRegion success: new free_size = %zu\n", free_size());
   return region->begin();
 }
 

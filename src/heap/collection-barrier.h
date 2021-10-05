@@ -28,7 +28,7 @@ class CollectionBarrier {
   bool WasGCRequested();
 
   // Requests a GC from the main thread.
-  void RequestGC();
+  bool RequestGC();
 
   // Resumes all threads waiting for GC when tear down starts.
   void NotifyShutdownRequested();
@@ -38,6 +38,9 @@ class CollectionBarrier {
 
   // Resumes threads waiting for collection.
   void ResumeThreadsAwaitingCollection();
+
+  // Cancels collection and resumes threads waiting for GC.
+  void CancelCollectionAndResumeThreads();
 
   // This is the method use by background threads to request and wait for GC.
   bool AwaitCollectionBackground(LocalHeap* local_heap);
@@ -52,6 +55,7 @@ class CollectionBarrier {
   base::ElapsedTimer timer_;
   std::atomic<bool> collection_requested_{false};
   bool block_for_collection_ = false;
+  bool collection_performed_ = false;
   bool shutdown_requested_ = false;
 };
 
