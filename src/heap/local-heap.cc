@@ -125,8 +125,7 @@ bool LocalHeap::IsHandleDereferenceAllowed() {
 #ifdef DEBUG
   VerifyCurrent();
 #endif
-  ThreadState state = state_relaxed();
-  return state == kRunning || state == kSafepointRequested;
+  return IsRunning(state_relaxed());
 }
 #endif
 
@@ -134,47 +133,113 @@ bool LocalHeap::IsParked() {
 #ifdef DEBUG
   VerifyCurrent();
 #endif
-  ThreadState state = state_relaxed();
-  return state == kParked || state == kParkedSafepointRequested;
+  return IsParked(state_relaxed());
 }
 
-void LocalHeap::ParkSlowPath(ThreadState current_state) {
-  if (is_main_thread()) {
-    while (true) {
-      CHECK_EQ(current_state, kSafepointRequested);
-      heap_->CollectGarbageForBackground(this);
+void LocalHeap::ParkSlowPath(AllowLocalCollection allow_local) {
+  while (true) {
+    ThreadState current_state = kRunning;
 
-      current_state = kRunning;
-      if (state_.compare_exchange_strong(current_state, kParked)) {
-        return;
-      }
+    if (state_.compare_exchange_strong(current_state, kParked)) {
+      return;
     }
-  } else {
-    CHECK_EQ(current_state, kSafepointRequested);
-    CHECK(state_.compare_exchange_strong(current_state,
-                                         kParkedSafepointRequested));
-    heap_->safepoint()->NotifyPark();
+
+    DCHECK(LocalHeap::IsRunning(current_state));
+    DCHECK(current_state & kSafepointRequested ||
+           (current_state & kCollectionRequested && is_main_thread()));
+
+    if (is_main_thread()) {
+      if (current_state & kSafepointRequested) {
+        if (state_.compare_exchange_strong(current_state,
+                                           ToParked(current_state))) {
+          heap_->safepoint()->NotifyPark();
+          if (current_state & kCollectionRequested)
+            heap_->collection_barrier_->CancelCollectionAndResumeThreads();
+          return;
+        } else {
+          continue;
+        }
+      }
+
+      if (current_state & kCollectionRequested) {
+        if (allow_local == AllowLocalCollection::kYes)
+          heap_->CollectGarbageForBackground(this);
+
+        if (state_.compare_exchange_strong(current_state,
+                                           ToParked(current_state))) {
+          if (allow_local == AllowLocalCollection::kNo)
+            heap_->collection_barrier_->CancelCollectionAndResumeThreads();
+
+          return;
+        } else {
+          continue;
+        }
+      }
+    } else {
+      CHECK_EQ(current_state, kRunning | kSafepointRequested);
+      CHECK(state_.compare_exchange_strong(current_state,
+                                           kParked | kSafepointRequested));
+      heap_->safepoint()->NotifyPark();
+      return;
+    }
+
+    current_state = kRunning;
   }
 }
 
-void LocalHeap::UnparkSlowPath() {
-  if (is_main_thread()) {
-    ThreadState expected = kParkedSafepointRequested;
-    CHECK(state_.compare_exchange_strong(expected, kSafepointRequested));
-    heap_->CollectGarbageForBackground(this);
-  } else {
-    while (true) {
-      ThreadState expected = kParked;
-      if (!state_.compare_exchange_strong(expected, kRunning)) {
-        CHECK_EQ(expected, kParkedSafepointRequested);
-        TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
-                  ThreadKind::kBackground);
-        heap_->safepoint()->WaitInUnpark();
-      } else {
+void LocalHeap::UnparkSlowPath(AllowLocalCollection allow_local) {
+  int iterations = 0;
+
+  while (true) {
+    ThreadState current_state = kParked;
+
+    if (state_.compare_exchange_strong(current_state, kRunning)) {
+      return;
+    }
+
+    DCHECK(LocalHeap::IsParked(current_state));
+    DCHECK(current_state & kSafepointRequested ||
+           (current_state & kCollectionRequested && is_main_thread()));
+
+    if (is_main_thread()) {
+      if (current_state & kSafepointRequested) {
+        SleepInUnpark();
+      }
+
+      if (current_state & kCollectionRequested) {
+        if (!state_.compare_exchange_strong(current_state,
+                                            ToRunning(current_state)))
+          continue;
+
+        if (allow_local == AllowLocalCollection::kYes) {
+          heap_->CollectGarbageForBackground(this);
+        }
+
         return;
       }
+    } else {
+      SleepInUnpark();
     }
+
+    iterations++;
   }
+}
+
+void LocalHeap::SleepInUnpark() {
+  GCTracer::Scope::ScopeId scope_id;
+  ThreadKind thread_kind;
+
+  if (is_main_thread()) {
+    scope_id = GCTracer::Scope::UNPARK;
+    thread_kind = ThreadKind::kMain;
+  } else {
+    scope_id = GCTracer::Scope::BACKGROUND_UNPARK;
+    thread_kind = ThreadKind::kBackground;
+  }
+
+  TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_UNPARK,
+            ThreadKind::kBackground);
+  heap_->safepoint()->WaitInUnpark();
 }
 
 void LocalHeap::EnsureParkedBeforeDestruction() {
@@ -183,19 +248,46 @@ void LocalHeap::EnsureParkedBeforeDestruction() {
 
 void LocalHeap::SafepointSlowPath() {
   if (is_main_thread()) {
-    CHECK_EQ(kSafepointRequested, state_relaxed());
-    heap_->CollectGarbageForBackground(this);
+    ThreadState current_state = state_relaxed();
+    DCHECK(current_state & kSafepointRequested ||
+           (current_state & kCollectionRequested && is_main_thread()));
+
+    if (current_state & kCollectionRequested) {
+      heap_->CollectGarbageForBackground(this);
+    }
+
+    if (current_state & kSafepointRequested) {
+      SleepInSafepoint();
+    }
   } else {
-    TRACE_GC1(heap_->tracer(), GCTracer::Scope::BACKGROUND_SAFEPOINT,
-              ThreadKind::kBackground);
-    ThreadState expected = kSafepointRequested;
-    CHECK(state_.compare_exchange_strong(expected, kSafepoint));
-    heap_->safepoint()->WaitInSafepoint();
-    // This might be a bit surprising, GlobalSafepoint transitions the state
-    // from Safepoint (--> Running) --> Parked when returning from the
-    // safepoint.
-    Unpark();
+    SleepInSafepoint();
   }
+}
+
+void LocalHeap::SleepInSafepoint() {
+  GCTracer::Scope::ScopeId scope_id;
+  ThreadKind thread_kind;
+
+  if (is_main_thread()) {
+    scope_id = GCTracer::Scope::SAFEPOINT;
+    thread_kind = ThreadKind::kMain;
+  } else {
+    scope_id = GCTracer::Scope::BACKGROUND_SAFEPOINT;
+    thread_kind = ThreadKind::kBackground;
+  }
+
+  TRACE_GC1(heap_->tracer(), scope_id, thread_kind);
+
+  // Parking the running thread here is an optimization. It means we do not need
+  // to wake up this thread before the next safepoint.
+  ThreadState old_state = state_.fetch_or(kParked);
+  CHECK(IsRunning(old_state));
+  CHECK(old_state & kSafepointRequested);
+  CHECK_IMPLIES(old_state & kCollectionRequested, is_main_thread());
+
+  heap_->safepoint()->WaitInSafepoint();
+
+  Unpark(AllowLocalCollection::kYes);
 }
 
 void LocalHeap::FreeLinearAllocationArea() {
@@ -219,36 +311,26 @@ bool LocalHeap::TryPerformCollection() {
     heap_->CollectGarbageForBackground(this);
     return true;
   } else {
-    heap_->collection_barrier_->RequestGC();
+    DCHECK(IsRunning(state_relaxed()));
+    bool request_succeeded = heap_->collection_barrier_->RequestGC();
+
+    if (!request_succeeded) {
+      // Isolate is about to shut down, the main thread won't perform a GC
+      // anymore.
+      return false;
+    }
 
     LocalHeap* main_thread = heap_->main_thread_local_heap();
-    ThreadState current = main_thread->state_relaxed();
 
-    while (true) {
-      switch (current) {
-        case kRunning:
-          if (main_thread->state_.compare_exchange_strong(
-                  current, kSafepointRequested)) {
-            return heap_->collection_barrier_->AwaitCollectionBackground(this);
-          }
-          break;
+    ThreadState old_state = main_thread->state_.fetch_or(kCollectionRequested);
 
-        case kSafepointRequested:
-          return heap_->collection_barrier_->AwaitCollectionBackground(this);
-
-        case kParked:
-          if (main_thread->state_.compare_exchange_strong(
-                  current, kParkedSafepointRequested)) {
-            return false;
-          }
-          break;
-
-        case kParkedSafepointRequested:
-          return false;
-
-        case kSafepoint:
-          UNREACHABLE();
-      }
+    if (IsRunning(old_state)) {
+      bool performed_gc =
+          heap_->collection_barrier_->AwaitCollectionBackground(this);
+      return performed_gc;
+    } else {
+      DCHECK(IsParked(old_state));
+      return false;
     }
   }
 }
