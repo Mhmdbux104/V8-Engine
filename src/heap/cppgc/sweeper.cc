@@ -703,13 +703,32 @@ class Sweeper::SweeperImpl final {
     // allocate new memory.
     if (is_sweeping_on_mutator_thread_) return false;
 
-    StatsCollector::EnabledScope stats_scope(stats_collector_,
-                                             StatsCollector::kIncrementalSweep);
-    StatsCollector::EnabledScope inner_scope(
-        stats_collector_, StatsCollector::kSweepOnAllocation);
-    MutatorThreadSweepingScope sweeping_in_progresss(*this);
-
     SpaceState& space_state = space_states_[space->index()];
+
+    // Bail out early in case there's no relevant work to do. This avoids
+    // emitting scopes and reporting of the sweeping step below.
+    if (unswept_pages_was_empty_ &&
+        space_state.swept_unfinalized_pages.IsEmpty()) {
+      // In case the concurrent sweeper is not active anymore finishing sweeping
+      // should be fast. There's a time window between checking the
+      // `swept_unfinalized_pages` work list and checking the sweeper handle
+      // that allows for pushing more work for the main thread. This is
+      // considered a negligible corner case: Additional work is processed in
+      // `FinishIfRunning()` below and will not be available for immediate
+      // allocation.
+      if (!concurrent_sweeper_handle_ ||
+          !(concurrent_sweeper_handle_->IsValid() &&
+            concurrent_sweeper_handle_->IsActive())) {
+        FinishIfRunning();
+      }
+      return false;
+    }
+
+    StatsCollector::EnabledScope incremental_sweeping_scope(
+        stats_collector_, StatsCollector::kIncrementalSweep);
+    StatsCollector::EnabledScope sweep_on_allocation_scope(
+        stats_collector_, StatsCollector::kSweepOnAllocation);
+    MutatorThreadSweepingScope mutator_sweeping_scope(*this);
 
     {
       // First, process unfinalized pages as finalizing a page is faster than
@@ -729,6 +748,7 @@ class Sweeper::SweeperImpl final {
         sweeper.SweepPage(**page);
         if (size <= sweeper.largest_new_free_list_entry()) return true;
       }
+      unswept_pages_was_empty_ = true;
     }
 
     return false;
@@ -778,6 +798,7 @@ class Sweeper::SweeperImpl final {
     SynchronizeAndFinalizeConcurrentSweeping();
     platform_ = nullptr;
     is_in_progress_ = false;
+    unswept_pages_was_empty_ = false;
     notify_done_pending_ = true;
   }
 
@@ -927,6 +948,7 @@ class Sweeper::SweeperImpl final {
   // Indicates whether whether the sweeper (or its finalization) is currently
   // running on the main thread.
   bool is_sweeping_on_mutator_thread_ = false;
+  bool unswept_pages_was_empty_ = false;
 };
 
 Sweeper::Sweeper(HeapBase& heap)
