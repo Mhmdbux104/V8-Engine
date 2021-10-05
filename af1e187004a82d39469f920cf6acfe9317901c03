@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e21bf8_922c50a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "lgtm % comments\n\nIs there a way to follow the discussion to get this up for Chromium w/ sandbox?",
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc085534_3ecb4002",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "I\u0027d rewrite\n\n  uintptr_t vm_start;\n  uintptr_t vm_end;\n  while ((fscanf() !\u003d 2) \u0026\u0026 gap_start \u003e\u003d boundary_end) {\n     ...\n  }",
+      "range": {
+        "startLine": 174,
+        "startChar": 9,
+        "endLine": 174,
+        "endChar": 13
+      },
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c63ac1_3028141d",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "const uintptr_t",
+      "range": {
+        "startLine": 188,
+        "startChar": 6,
+        "endLine": 188,
+        "endChar": 15
+      },
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21773afe_ec05b950",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "const uintptr_t",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75b90d84_d6ab6393",
+        "filename": "src/base/platform/platform-linux.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this comment",
+      "range": {
+        "startLine": 205,
+        "startChar": 26,
+        "endLine": 205,
+        "endChar": 60
+      },
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a5f54d_6de2a7e9",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T14:04:42Z",
+      "side": 1,
+      "message": "Spell out:\n\n  uintptr_t start \u003d 0;\n  uintptr_t end \u003d 0;",
+      "range": {
+        "startLine": 280,
+        "startChar": 4,
+        "endLine": 280,
+        "endChar": 13
+      },
+      "revId": "af1e187004a82d39469f920cf6acfe9317901c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
