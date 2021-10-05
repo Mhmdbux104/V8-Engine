@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbd3bf1a_b246aa1e",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T12:49:44Z",
+      "side": 1,
+      "message": "(Maybe separately) Can we jave a StringTable::UpdateCounters()?",
+      "range": {
+        "startLine": 1344,
+        "startChar": 1,
+        "endLine": 1350,
+        "endChar": 0
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c76519_15dda0af",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T12:49:44Z",
+      "side": 1,
+      "message": "(Maybe separately) Can we implement this as StringTable::StringTableVerify in objects-debug.cc?",
+      "range": {
+        "startLine": 2101,
+        "startChar": 12,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1629c281_daa47708",
         "filename": "src/heap/local-allocator.h",
         "patchSetId": 4
@@ -49,6 +95,29 @@
       "side": 1,
       "message": "I think I would keep the EvacuationAllocator untouched and add the ConcurrentAllocators in mark-compact.cc.",
       "parentUuid": "1629c281_daa47708",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ab0eb9_f070cc4a",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-05T12:49:44Z",
+      "side": 1,
+      "message": "Wouldn\u0027t `ShouldBeInSharedOldSpace` a better name? These strings actually may reside in the specific heaps as long as they are in the young generation.",
+      "range": {
+        "startLine": 273,
+        "startChar": 30,
+        "endLine": 273,
+        "endChar": 50
+      },
       "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
