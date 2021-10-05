@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60c534e9_ba65f796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-05T13:46:40Z",
+      "side": 1,
+      "message": "Mainly looked at snapshot and execution.",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c778be54_48c8e10b",
@@ -116,6 +133,40 @@
       "writtenOn": "2021-10-05T11:51:51Z",
       "side": 1,
       "message": "I see that you added a DCHECK for this, can we add one for flatten as well?",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158ef443_3e9b8c4e",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-05T13:46:40Z",
+      "side": 1,
+      "message": "Please add an enum class for this flag so it\u0027s clear what \"true\" means.",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b4013d_4dd68af0",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-05T13:46:40Z",
+      "side": 1,
+      "message": "Presumably MakeThin isn\u0027t necessary anymore?",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
