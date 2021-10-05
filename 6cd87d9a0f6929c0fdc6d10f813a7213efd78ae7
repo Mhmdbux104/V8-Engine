@@ -33,6 +33,91 @@
       "message": "Darn, String::MakeThin also needs to be made threadsafe for shared strings, which I had missed but is obvious in retrospect. Stay tuned...",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2095139e_89d27690",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T11:51:51Z",
+      "side": 1,
+      "message": "Very cool! LGTM",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c778be54_48c8e10b",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T11:51:51Z",
+      "side": 1,
+      "message": "Thanks for catching this!",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d2339e_41310c1c",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T11:51:51Z",
+      "side": 1,
+      "message": "Nit: mapreturn",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d361fda_c947aeb9",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T11:51:51Z",
+      "side": 1,
+      "message": "Nit: and but",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ad7b937_049c8840",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-05T11:51:51Z",
+      "side": 1,
+      "message": "I see that you added a DCHECK for this, can we add one for flatten as well?",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
