@@ -263,6 +263,24 @@
       "parentUuid": "ce5eeeb2_92d20457",
       "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5eda7a9_3d386741",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-06T07:41:49Z",
+      "side": 1,
+      "message": "When promotion fails we also crash in our current config right away indeed (FLAG_always_promote_young_mc is enabled). Thinking about this again, I think that simply using the AlwaysAllocateScope for the shared heap should give us the same behavior as in the client heap already.\n\nAh, good to know that this is actually an invariant (I assumed this was an opportunistic optimization). So this TryEvacuateObject is actually only about promotions from young to old to ensure that invariant holds always? I suppose in this case we probably need to handle this in the scavenger (and minor MC) as well. (This is probably on your roadmap already, just wanted to make sure I understand correctly). AFAICS we only DCHECK the target_space, could we also DCHECK that the object that we are going to copy resides in the young space? IMHO this would be nice for documentation as well.",
+      "parentUuid": "6b098d03_70e49df3",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

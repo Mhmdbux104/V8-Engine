@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51590939_19c8e8d8",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-06T07:41:49Z",
+      "side": 1,
+      "message": "The ConcurrentAllocator isn\u0027t going to perform a GC in any case. However, allocation might also fail way before we reach our heap limit (e.g. because the GC heuristics decide to perform the next full GC when reaching let\u0027s say 4M in the shared heap/isolate). AlwaysAllocateScope prevents this by allowing the allocator to allocate more pages.",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54917351_d6fb4a64",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-06T07:41:49Z",
+      "side": 1,
+      "message": "The ConcurrentAllocator wouldn\u0027t perform a shared GC in any case but it might fail to allocate way before we reach the heap limit. Simply because the GC heuristics decide that the next full GC should happen when we reach a heap size of e.g. 4M. AlwaysAllocateScope prevents this.",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21598a31_bb33ee27",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2021-10-06T07:41:49Z",
+      "side": 1,
+      "message": "We could move this into Heap::MarkCompact where we also enable the AlwaysAllocateScope for the client heap. AlwaysAllocateScope updates an atomic counter so might not be super cheap here.",
+      "revId": "e45345e1f6f82d5d9696a938d98511c605699b9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
