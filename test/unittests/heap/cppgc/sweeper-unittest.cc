@@ -5,6 +5,7 @@
 #include "src/heap/cppgc/sweeper.h"
 
 #include <algorithm>
+#include <memory>
 
 #include "include/cppgc/allocation.h"
 #include "include/cppgc/cross-thread-persistent.h"
@@ -14,6 +15,7 @@
 #include "src/heap/cppgc/heap-page.h"
 #include "src/heap/cppgc/heap-visitor.h"
 #include "src/heap/cppgc/heap.h"
+#include "src/heap/cppgc/metric-recorder.h"
 #include "src/heap/cppgc/page-memory.h"
 #include "src/heap/cppgc/stats-collector.h"
 #include "test/unittests/heap/cppgc/tests.h"
@@ -41,7 +43,7 @@ class SweeperTest : public testing::TestWithHeap {
  public:
   SweeperTest() { g_destructor_callcount = 0; }
 
-  void Sweep() {
+  void StartSweep(Sweeper::SweepingConfig::SweepingType type) {
     Heap* heap = Heap::From(GetHeap());
     ResetLinearAllocationBuffers();
     Sweeper& sweeper = heap->sweeper();
@@ -52,10 +54,13 @@ class SweeperTest : public testing::TestWithHeap {
         GarbageCollector::Config::IsForcedGC::kNotForced);
     heap->stats_collector()->NotifyMarkingCompleted(0);
     const Sweeper::SweepingConfig sweeping_config{
-        Sweeper::SweepingConfig::SweepingType::kAtomic,
-        Sweeper::SweepingConfig::CompactableSpaceHandling::kSweep};
+        type, Sweeper::SweepingConfig::CompactableSpaceHandling::kSweep};
     sweeper.Start(sweeping_config);
-    sweeper.FinishIfRunning();
+  }
+
+  void Sweep() {
+    StartSweep(Sweeper::SweepingConfig::SweepingType::kAtomic);
+    sweeper().FinishIfRunning();
   }
 
   void MarkObject(void* payload) {
@@ -64,6 +69,7 @@ class SweeperTest : public testing::TestWithHeap {
   }
 
   PageBackend* GetBackend() { return Heap::From(GetHeap())->page_backend(); }
+  Sweeper& sweeper() const { return Heap::From(GetHeap())->sweeper(); }
 };
 
 }  // namespace
@@ -488,6 +494,61 @@ TEST_F(SweeperTest, WeakCrossThreadPersistentCanBeClearedFromOtherThread) {
   // state.
   Heap::From(GetHeap())->sweeper().FinishIfRunning();
   EXPECT_EQ(1u, Holder::destructor_callcount);
+}
+
+namespace {
+
+class SweepRecorder final : public MetricRecorder {
+ public:
+  void AddMainThreadEvent(const MainThreadIncrementalSweep& event) final {
+    sweep_count_++;
+  }
+
+  size_t sweep_count() const { return sweep_count_; }
+
+ private:
+  size_t sweep_count_ = 0;
+};
+
+constexpr size_t kDummySweepSize = 32;
+
+NormalPageSpace* SpaceToSweep(Heap& heap) {
+  return &NormalPageSpace::From(
+      *heap.raw_heap().Space(RawHeap::RegularSpaceType::kNormal1));
+}
+
+}  // namespace
+
+TEST_F(SweeperTest, SweepForAllocationDoesBailOutWhenNoWork) {
+  testing::TestPlatform::DisableBackgroundTasksScope no_concurrent_sweep_scope(
+      GetPlatformHandle().get());
+  auto recorder_holder = std::make_unique<SweepRecorder>();
+  auto* raw_recorder = recorder_holder.get();
+  auto& heap = *Heap::From(GetHeap());
+  heap.stats_collector()->SetMetricRecorder(std::move(recorder_holder));
+  EXPECT_EQ(0u, raw_recorder->sweep_count());
+  StartSweep(Sweeper::SweepingConfig::SweepingType::kIncrementalAndConcurrent);
+  for (size_t i = 0; i < 100; ++i) {
+    sweeper().SweepForAllocationIfRunning(SpaceToSweep(heap), kDummySweepSize);
+  }
+  // 2 records: One for a step, and an additional one for finishing sweeping.
+  EXPECT_EQ(2u, raw_recorder->sweep_count());
+  sweeper().FinishIfRunning();
+}
+
+TEST_F(SweeperTest,
+       SweepForAllocationFinishesSweepingWhenNoBackgroundJobIsRunning) {
+  testing::TestPlatform::DisableBackgroundTasksScope no_concurrent_sweep_scope(
+      GetPlatformHandle().get());
+  StartSweep(Sweeper::SweepingConfig::SweepingType::kIncrementalAndConcurrent);
+  EXPECT_TRUE(sweeper().IsSweepingInProgress());
+  auto& heap = *Heap::From(GetHeap());
+  // Call advances through sweeping list and caches sweeping state as done.
+  sweeper().SweepForAllocationIfRunning(SpaceToSweep(heap), kDummySweepSize);
+  EXPECT_TRUE(sweeper().IsSweepingInProgress());
+  // Second call should finish sweeping.
+  sweeper().SweepForAllocationIfRunning(SpaceToSweep(heap), kDummySweepSize);
+  EXPECT_FALSE(sweeper().IsSweepingInProgress());
 }
 
 }  // namespace internal
