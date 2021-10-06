@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/sweeper.h"
 
+#include <algorithm>
 #include <atomic>
 #include <memory>
 #include <vector>
@@ -157,6 +158,8 @@ class ThreadSafeStack {
     return vector_.empty();
   }
 
+  bool IsEmptyUnsafe() const { return vector_.empty(); }
+
  private:
   std::vector<T> vector_;
   mutable v8::base::Mutex mutex_;
@@ -174,6 +177,7 @@ struct SpaceState {
 
   ThreadSafeStack<BasePage*> unswept_pages;
   ThreadSafeStack<SweptPageState> swept_unfinalized_pages;
+  bool unswept_pages_was_empty = false;
 };
 
 using SpaceStates = std::vector<SpaceState>;
@@ -475,6 +479,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
       }
       page_count++;
     }
+    state->unswept_pages_was_empty = true;
 
     return true;
   }
@@ -639,8 +644,9 @@ class PrepareForSweepVisitor final
  private:
   void ExtractPages(BaseSpace& space) {
     BaseSpace::Pages space_pages = space.RemoveAllPages();
-    (*states_)[space.index()].unswept_pages.Insert(space_pages.begin(),
-                                                   space_pages.end());
+    auto& space_state = (*states_)[space.index()];
+    space_state.unswept_pages_was_empty = false;
+    space_state.unswept_pages.Insert(space_pages.begin(), space_pages.end());
   }
 
   SpaceStates* states_;
@@ -703,13 +709,49 @@ class Sweeper::SweeperImpl final {
     // allocate new memory.
     if (is_sweeping_on_mutator_thread_) return false;
 
-    StatsCollector::EnabledScope stats_scope(stats_collector_,
-                                             StatsCollector::kIncrementalSweep);
-    StatsCollector::EnabledScope inner_scope(
-        stats_collector_, StatsCollector::kSweepOnAllocation);
-    MutatorThreadSweepingScope sweeping_in_progresss(*this);
-
     SpaceState& space_state = space_states_[space->index()];
+
+    // Bail out early in case there's no relevant work to do. This avoids
+    // emitting scopes and reporting of the sweeping step below.
+    if (space_state.unswept_pages_was_empty &&
+        space_state.swept_unfinalized_pages.IsEmpty()) {
+      bool finish_sweeping_is_fast = false;
+      // At this point we know that the current space is fully swept.
+      if (concurrent_sweeper_handle_) {
+        if (!(concurrent_sweeper_handle_->IsValid() &&
+              concurrent_sweeper_handle_->IsActive())) {
+          // The concurrent sweeper has been running and is already finished, we
+          // know that there's no unswept pages left.
+          DCHECK(std::all_of(space_states_.begin(), space_states_.end(),
+                             [](const SpaceState& space_state) {
+                               return space_state.unswept_pages.IsEmptyUnsafe();
+                             }));
+          finish_sweeping_is_fast = std::all_of(
+              space_states_.begin(), space_states_.end(),
+              [](const SpaceState& space_state) {
+                return space_state.swept_unfinalized_pages.IsEmptyUnsafe();
+              });
+        }
+      } else {
+        // No concurrent sweeper was running.
+        finish_sweeping_is_fast = std::all_of(
+            space_states_.begin(), space_states_.end(),
+            [](const SpaceState& space_state) {
+              return space_state.swept_unfinalized_pages.IsEmptyUnsafe() &&
+                     space_state.unswept_pages.IsEmptyUnsafe();
+            });
+      }
+      if (finish_sweeping_is_fast) {
+        FinishIfRunning();
+      }
+      return false;
+    }
+
+    StatsCollector::EnabledScope incremental_sweeping_scope(
+        stats_collector_, StatsCollector::kIncrementalSweep);
+    StatsCollector::EnabledScope sweep_on_allocation_scope(
+        stats_collector_, StatsCollector::kSweepOnAllocation);
+    MutatorThreadSweepingScope mutator_sweeping_scope(*this);
 
     {
       // First, process unfinalized pages as finalizing a page is faster than
@@ -729,6 +771,7 @@ class Sweeper::SweeperImpl final {
         sweeper.SweepPage(**page);
         if (size <= sweeper.largest_new_free_list_entry()) return true;
       }
+      space_state.unswept_pages_was_empty = true;
     }
 
     return false;
