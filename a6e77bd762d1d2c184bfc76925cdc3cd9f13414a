@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7c70cd2_9da948e7",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1048,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T08:53:42Z",
+      "side": 1,
+      "message": "Yes, the computation of {has_wasm_feedback_slot} above does the right thing.",
+      "parentUuid": "c18e2960_6a8325ad",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a8f7fc_a1e901d8",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b0c4eec_80913b0a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T08:53:42Z",
+      "side": 1,
+      "message": "Re 1: I don\u0027t think we should make TF less efficient for this. After the instance register, stack frames are different between the compilers anyway, and this extra slot is easy enough to handle in stack iteration.\n\nRe 2: The full version is more complicated than that: see https://chromium-review.googlesource.com/c/v8/v8/+/3205902/1/src/wasm/baseline/liftoff-compiler.cc",
+      "parentUuid": "44a8f7fc_a1e901d8",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae55e498_5077eee6",
@@ -48,6 +84,24 @@
       "writtenOn": "2021-10-05T16:50:45Z",
       "side": 1,
       "message": "This looks like it should be a new LiftoffAssembler method instead of a \"free-floating\" function that needs to exist on all platform.",
+      "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a0eda8_a2112046",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T08:53:42Z",
+      "side": 1,
+      "message": "The existing LiftoffAssembler::Spill is a great fit, thanks for the suggestion.",
+      "parentUuid": "ae55e498_5077eee6",
       "revId": "a6e77bd762d1d2c184bfc76925cdc3cd9f13414a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
