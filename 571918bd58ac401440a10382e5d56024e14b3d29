@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d78c5e3_f97df497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T09:52:53Z",
+      "side": 1,
+      "message": "back merging to M95 for resolving the Pdfium issue with a virtual prefinalizer.",
+      "revId": "571918bd58ac401440a10382e5d56024e14b3d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
