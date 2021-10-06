@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b95fdb_ca2409ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396536
+      },
+      "writtenOn": "2021-10-06T11:30:41Z",
+      "side": 1,
+      "message": "LGTM to land during API freeze, as this is a new API",
+      "revId": "6daebd21aaa1d78e4dfa9151e2588c4eba13dd8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
