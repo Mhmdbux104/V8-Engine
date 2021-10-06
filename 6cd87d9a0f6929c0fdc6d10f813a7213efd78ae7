@@ -69,6 +69,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf07549_e78de5c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "With the discovery that String::MakeThin needs to be made threadsafe, the plan is to land this CL chain and support that in a followup. Specifically, this means that --shared-string-table doesn\u0027t yet work.\n\nDetails:\n\n1. Tighten the DCHECK in String::MakeThin to require the transitioning string to be on the same thread as the shared isolate. This makes concurrent internalizations crash with --shared-string-table.\n\n2. Try to implement the idea Santiago came up with in https://docs.google.com/document/d/1Drzigf17t4ofy0evDmaIL5p0MDZuAl95c9fSeX-QjVg/edit?usp\u003dsharing",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c778be54_48c8e10b",
@@ -82,6 +99,24 @@
       "writtenOn": "2021-10-05T11:51:51Z",
       "side": 1,
       "message": "Thanks for catching this!",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "507ebc21_c1e58d32",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "c778be54_48c8e10b",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6dca080_30581fde",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56d2339e_41310c1c",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d361fda_c947aeb9",
@@ -116,6 +169,24 @@
       "writtenOn": "2021-10-05T11:51:51Z",
       "side": 1,
       "message": "Nit: and but",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7a9e11_d3aec515",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d361fda_c947aeb9",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +208,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acae0149_254b2e1f",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ad7b937_049c8840",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158ef443_3e9b8c4e",
@@ -154,6 +243,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f855689_5f2e49c4",
+        "filename": "src/snapshot/deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158ef443_3e9b8c4e",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74b4013d_4dd68af0",
@@ -167,6 +274,24 @@
       "writtenOn": "2021-10-05T13:46:40Z",
       "side": 1,
       "message": "Presumably MakeThin isn\u0027t necessary anymore?",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60005cad_bea582ac",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:00:32Z",
+      "side": 1,
+      "message": "It\u0027s removed in the followup CL. I could remove it here as well but it\u0027ll make the bots red in the interim. I plan to submit all the CLs together.",
+      "parentUuid": "74b4013d_4dd68af0",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
