@@ -281,6 +281,24 @@
       "parentUuid": "6b098d03_70e49df3",
       "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d58900_f9bf3215",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T14:43:04Z",
+      "side": 1,
+      "message": "Thanks for pointing out the Scavenger stuff. I simply missed it, I thought this was the only place where we promote young -\u003e old.\n\nWill also add a DCHECK that the source object is in young space.",
+      "parentUuid": "b5eda7a9_3d386741",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
