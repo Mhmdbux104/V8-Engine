@@ -204,17 +204,18 @@ BackingStore::~BackingStore() {
     return;
   }
 
-  PageAllocator* page_allocator = GetPlatformPageAllocator();
+  // Selects the right page allocator for freeing the backing buffer.
   // TODO(saelo) here and elsewhere in this file, replace with
   // GetArrayBufferPageAllocator once the fallback to the platform page
   // allocator is no longer allowed.
+  auto page_allocator = [&] {
 #ifdef V8_VIRTUAL_MEMORY_CAGE
-  if (GetProcessWideVirtualMemoryCage()->Contains(buffer_start_)) {
-    page_allocator = GetVirtualMemoryCagePageAllocator();
-  } else {
-    DCHECK(kAllowBackingStoresOutsideCage);
-  }
+    if (GetProcessWideVirtualMemoryCage()->Contains(buffer_start_)) {
+      return GetVirtualMemoryCagePageAllocator();
+    }
 #endif
+    return GetPlatformPageAllocator();
+  };
 
 #if V8_ENABLE_WEBASSEMBLY
   if (is_wasm_memory_) {
@@ -240,7 +241,7 @@ BackingStore::~BackingStore() {
 
     bool pages_were_freed =
         region.size() == 0 /* no need to free any pages */ ||
-        FreePages(page_allocator, reinterpret_cast<void*>(region.begin()),
+        FreePages(page_allocator(), reinterpret_cast<void*>(region.begin()),
                   region.size());
     CHECK(pages_were_freed);
     Clear();
@@ -256,7 +257,7 @@ BackingStore::~BackingStore() {
 
     bool pages_were_freed =
         region.size() == 0 /* no need to free any pages */ ||
-        FreePages(page_allocator, reinterpret_cast<void*>(region.begin()),
+        FreePages(page_allocator(), reinterpret_cast<void*>(region.begin()),
                   region.size());
     CHECK(pages_were_freed);
     Clear();
