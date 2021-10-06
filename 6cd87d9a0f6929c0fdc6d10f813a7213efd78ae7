@@ -294,6 +294,24 @@
       "parentUuid": "74b4013d_4dd68af0",
       "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dee4ccd_13243e26",
+        "filename": "src/snapshot/startup-deserializer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2021-10-06T12:13:39Z",
+      "side": 1,
+      "message": "Sounds good :) Just wanted to doublecheck it\u0027s not actually needed anymore, because that would likely blow up. (It won\u0027t blow up if it\u0027s essentially a noop :))",
+      "parentUuid": "60005cad_bea582ac",
+      "revId": "6cd87d9a0f6929c0fdc6d10f813a7213efd78ae7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
