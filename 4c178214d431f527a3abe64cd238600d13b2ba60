@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6e959df0_a995d0bf",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1350,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T01:14:11Z",
+      "side": 1,
+      "message": "Ran out of time today, will do tomorrow.",
+      "parentUuid": "dbd3bf1a_b246aa1e",
+      "range": {
+        "startLine": 1344,
+        "startChar": 1,
+        "endLine": 1350,
+        "endChar": 0
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d6c76519_15dda0af",
         "filename": "src/heap/heap.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-10-05T12:49:44Z",
       "side": 1,
       "message": "(Maybe separately) Can we implement this as StringTable::StringTableVerify in objects-debug.cc?",
+      "range": {
+        "startLine": 2101,
+        "startChar": 12,
+        "endLine": 2101,
+        "endChar": 29
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05b37f5_d931f53a",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2101,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T01:14:11Z",
+      "side": 1,
+      "message": "Ran out of time today, will do tomorrow.",
+      "parentUuid": "d6c76519_15dda0af",
       "range": {
         "startLine": 2101,
         "startChar": 12,
@@ -101,6 +149,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca7eee80_e8366043",
+        "filename": "src/heap/local-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T01:14:11Z",
+      "side": 1,
+      "message": "Thanks for the explanation and catching the unsafeness around using the compaction spaces.\n\nWill switch to using ConcurrentAllocator.",
+      "parentUuid": "a747186a_3e8bc2bc",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8ab0eb9_f070cc4a",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 4
@@ -112,6 +178,30 @@
       "writtenOn": "2021-10-05T12:49:44Z",
       "side": 1,
       "message": "Wouldn\u0027t `ShouldBeInSharedOldSpace` a better name? These strings actually may reside in the specific heaps as long as they are in the young generation.",
+      "range": {
+        "startLine": 273,
+        "startChar": 30,
+        "endLine": 273,
+        "endChar": 50
+      },
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4724590_7bbc2455",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T01:14:11Z",
+      "side": 1,
+      "message": "Fair enough, will updated name in previous CL and rebase here.",
+      "parentUuid": "e8ab0eb9_f070cc4a",
       "range": {
         "startLine": 273,
         "startChar": 30,
@@ -153,6 +243,24 @@
       "side": 1,
       "message": "I guess we need to use the AlwaysAllocateScope for the shared heap because we need to avoid starting the shared GC while a local GC is running.",
       "parentUuid": "fec4e0f0_0b0829ce",
+      "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b098d03_70e49df3",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1453,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T01:14:11Z",
+      "side": 1,
+      "message": "What happens right now if all promotion allocations fail? Do we panic or does the object stay in the young generation?\n\nFor strings, having a fallback is more complexity so I\u0027d like to avoid that. Specifically, the current intended invariant is that all internalized and old-generation flat strings are in the shared heap. If, due to promotion allocation failure, old-generation flat strings can be in either the shared heap or a local heap, that makes the code around internalization more complex.\n\n\nThanks for the heads up about AlwaysAllocateScope, I added one.",
+      "parentUuid": "ce5eeeb2_92d20457",
       "revId": "4c178214d431f527a3abe64cd238600d13b2ba60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
