@@ -16,6 +16,115 @@
       "message": "I adjusted the condition after our meeting as I think we should only finalize when we know it is relatively fast.",
       "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f04fccf_4f335b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T11:44:19Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a113ac0e_ae0a9727",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T11:44:19Z",
+      "side": 1,
+      "message": "nit nit: If you split this into 2 conditions, the bottom one can be a simple else.",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 718,
+        "endChar": 52
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a99d73e_c2aa1437",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T11:44:19Z",
+      "side": 1,
+      "message": "Can we add an unsafe version of IsEmpty and use it here and above?\nIf we\u0027re guaranteed to have no concurrent markers in the background, we don\u0027t need to take the lock (per each call to IsEmpty).",
+      "range": {
+        "startLine": 735,
+        "startChar": 61,
+        "endLine": 735,
+        "endChar": 68
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b44ebe_0d4d7f3b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T11:44:19Z",
+      "side": 1,
+      "message": "PerformSweepOnMutatorThread should also set this flag imo.\nI don\u0027t think it needs to check the flag though.",
+      "range": {
+        "startLine": 768,
+        "startChar": 6,
+        "endLine": 768,
+        "endChar": 30
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8f67cf_8da66128",
+        "filename": "test/unittests/heap/cppgc/concurrent-sweeper-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2021-10-06T11:44:19Z",
+      "side": 1,
+      "message": "Duplicate test?",
+      "range": {
+        "startLine": 356,
+        "startChar": 7,
+        "endLine": 356,
+        "endChar": 64
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
