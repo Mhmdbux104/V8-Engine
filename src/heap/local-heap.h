@@ -8,6 +8,7 @@
 #include <atomic>
 #include <memory>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/mutex.h"
@@ -22,6 +23,8 @@ namespace internal {
 class Heap;
 class Safepoint;
 class LocalHandles;
+
+enum class AllowLocalCollection { kYes, kNo };
 
 // LocalHeap is used by the GC to track all threads with heap access in order to
 // stop them before performing a collection. LocalHeaps can be either Parked or
@@ -151,24 +154,49 @@ class V8_EXPORT_PRIVATE LocalHeap {
   void RemoveGCEpilogueCallback(GCEpilogueCallback* callback, void* data);
 
  private:
-  enum ThreadState {
-    // Threads in this state are allowed to access the heap.
-    kRunning,
-    // Thread was parked, which means that the thread is not allowed to access
-    // or manipulate the heap in any way. This is considered to be a safepoint.
-    kParked,
+  using ThreadState = int;
+  static constexpr ThreadState kRunning = 0;
+  static constexpr ThreadState kParked = 1;
+  static constexpr ThreadState kSafepointRequested = 2;
+  static constexpr ThreadState kCollectionRequested = 4;
 
-    // SafepointRequested is used for Running threads to force Safepoint() and
-    // Park() into the slow path.
-    kSafepointRequested,
-    // A thread transitions into this state from SafepointRequested when it
-    // enters a safepoint.
-    kSafepoint,
-    // This state is used for Parked background threads and forces Unpark() into
-    // the slow path. It prevents Unpark() to succeed before the safepoint
-    // operation is finished.
-    kParkedSafepointRequested,
-  };
+  // enum ThreadState {
+  //   // Threads in this state are allowed to access the heap.
+  //   kRunning = 0,
+  //   // Thread was parked, which means that the thread is not allowed to
+  //   access
+  //   // or manipulate the heap in any way. This is considered to be a
+  //   safepoint. kParked = 1,
+
+  //   // SafepointRequested is used for Running threads to force Safepoint()
+  //   and
+  //   // Park() into the slow path.
+  //   kSafepointRequested = 2,
+  //   kCollectionRequested = 4,
+  // };
+
+  static bool IsParked(ThreadState state) { return (state & 1) == kParked; }
+  static bool IsRunning(ThreadState state) { return (state & 1) == kRunning; }
+  static ThreadState ToParked(ThreadState state) {
+    return (ThreadState)(state | kParked);
+  }
+  static ThreadState ToRunning(ThreadState state) {
+    return (ThreadState)(state & ~1);
+  }
+
+  static const char* ToName(ThreadState state) {
+    if (state == kRunning) return "R";
+    if (state == (kRunning | kSafepointRequested)) return "RS";
+    if (state == (kRunning | kSafepointRequested | kCollectionRequested))
+      return "RSC";
+    if (state == (kRunning | kCollectionRequested)) return "RC";
+    if (state == kParked) return "P";
+    if (state == (kParked | kSafepointRequested)) return "PS";
+    if (state == (kParked | kSafepointRequested | kCollectionRequested))
+      return "PSC";
+    if (state == (kParked | kCollectionRequested)) return "PC";
+    UNREACHABLE();
+  }
 
   ThreadState state_relaxed() { return state_.load(std::memory_order_relaxed); }
 
@@ -179,26 +207,28 @@ class V8_EXPORT_PRIVATE LocalHeap {
                                             AllocationOrigin origin,
                                             AllocationAlignment alignment);
 
-  void Park() {
+  void Park(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = kRunning;
-    if (!state_.compare_exchange_strong(expected, kParked)) {
-      ParkSlowPath(expected);
+    if (!state_.compare_exchange_weak(expected, kParked)) {
+      ParkSlowPath(allow_local);
     }
   }
 
-  void Unpark() {
+  void Unpark(AllowLocalCollection allow_local) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     ThreadState expected = kParked;
-    if (!state_.compare_exchange_strong(expected, kRunning)) {
-      UnparkSlowPath();
+    if (!state_.compare_exchange_weak(expected, kRunning)) {
+      UnparkSlowPath(allow_local);
     }
   }
 
-  void ParkSlowPath(ThreadState state);
-  void UnparkSlowPath();
+  void ParkSlowPath(AllowLocalCollection allow_local);
+  void UnparkSlowPath(AllowLocalCollection allow_local);
   void EnsureParkedBeforeDestruction();
   void SafepointSlowPath();
+  void SleepInSafepoint();
+  void SleepInUnpark();
 
   void EnsurePersistentHandles();
 
@@ -225,7 +255,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   friend class CollectionBarrier;
   friend class ConcurrentAllocator;
-  friend class GlobalSafepoint;
+  friend class IsolateSafepoint;
   friend class Heap;
   friend class Isolate;
   friend class ParkedScope;
