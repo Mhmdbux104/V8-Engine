@@ -16,6 +16,69 @@
       "message": "PTAL.",
       "revId": "b385a9850ef2ccc05cc3d629f51c3bf665d78737",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179629ca_3ff5d700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T13:46:36Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "b385a9850ef2ccc05cc3d629f51c3bf665d78737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556e27a1_603390f0",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T13:46:36Z",
+      "side": 1,
+      "message": "Did you mean to use this for {kFunc}?",
+      "range": {
+        "startLine": 362,
+        "startChar": 14,
+        "endLine": 362,
+        "endChar": 21
+      },
+      "revId": "b385a9850ef2ccc05cc3d629f51c3bf665d78737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6af7d4a_769d1e60",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2021-10-06T13:46:36Z",
+      "side": 1,
+      "message": "...and then instead of this, you can use `tester.GetResultObject(...)` and check that we actually get `null` back from a function that claims to return a non-nullable reference :-)",
+      "range": {
+        "startLine": 371,
+        "startChar": 60,
+        "endLine": 372,
+        "endChar": 21
+      },
+      "revId": "b385a9850ef2ccc05cc3d629f51c3bf665d78737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
