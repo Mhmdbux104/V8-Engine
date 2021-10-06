@@ -16,16 +16,21 @@ namespace internal {
 // creation of handles.
 class V8_NODISCARD ParkedScope {
  public:
-  explicit ParkedScope(LocalIsolate* local_isolate)
-      : ParkedScope(local_isolate->heap()) {}
-  explicit ParkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
-    local_heap_->Park();
+  explicit ParkedScope(
+      LocalIsolate* local_isolate,
+      AllowLocalCollection allow_local = AllowLocalCollection::kYes)
+      : ParkedScope(local_isolate->heap(), allow_local) {}
+  explicit ParkedScope(LocalHeap* local_heap, AllowLocalCollection allow_local =
+                                                  AllowLocalCollection::kYes)
+      : local_heap_(local_heap), allow_local_(allow_local) {
+    local_heap_->Park(allow_local_);
   }
 
-  ~ParkedScope() { local_heap_->Unpark(); }
+  ~ParkedScope() { local_heap_->Unpark(allow_local_); }
 
  private:
   LocalHeap* const local_heap_;
+  const AllowLocalCollection allow_local_;
 };
 
 // Scope that explicitly unparks a thread, allowing access to the heap and the
@@ -35,10 +40,10 @@ class V8_NODISCARD UnparkedScope {
   explicit UnparkedScope(LocalIsolate* local_isolate)
       : UnparkedScope(local_isolate->heap()) {}
   explicit UnparkedScope(LocalHeap* local_heap) : local_heap_(local_heap) {
-    local_heap_->Unpark();
+    local_heap_->Unpark(AllowLocalCollection::kYes);
   }
 
-  ~UnparkedScope() { local_heap_->Park(); }
+  ~UnparkedScope() { local_heap_->Park(AllowLocalCollection::kYes); }
 
  private:
   LocalHeap* const local_heap_;
@@ -46,13 +51,17 @@ class V8_NODISCARD UnparkedScope {
 
 class V8_NODISCARD ParkedMutexGuard {
  public:
-  explicit ParkedMutexGuard(LocalIsolate* local_isolate, base::Mutex* mutex)
-      : ParkedMutexGuard(local_isolate->heap(), mutex) {}
-  explicit ParkedMutexGuard(LocalHeap* local_heap, base::Mutex* mutex)
+  explicit ParkedMutexGuard(
+      LocalIsolate* local_isolate, base::Mutex* mutex,
+      AllowLocalCollection allow_local = AllowLocalCollection::kYes)
+      : ParkedMutexGuard(local_isolate->heap(), mutex, allow_local) {}
+  explicit ParkedMutexGuard(
+      LocalHeap* local_heap, base::Mutex* mutex,
+      AllowLocalCollection allow_local = AllowLocalCollection::kYes)
       : mutex_(mutex) {
     DCHECK(AllowGarbageCollection::IsAllowed());
     if (!mutex_->TryLock()) {
-      ParkedScope scope(local_heap);
+      ParkedScope scope(local_heap, allow_local);
       mutex_->Lock();
     }
   }
