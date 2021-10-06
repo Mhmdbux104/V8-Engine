@@ -16,6 +16,23 @@
       "message": "Thanks a lot!",
       "revId": "abac44556689cf7cf0db58a94f64fb513098c4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e3d31c1_1984fe14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T13:40:29Z",
+      "side": 1,
+      "message": "I missed that we call finish sweeping after a single unsuccesul attempt to SweepForAllocationIfRunning(), see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/object-allocator.cc;l\u003d175?q\u003dobject-allocator.cc\u0026ss\u003dchromium\n\nPutting this on hold now.",
+      "revId": "abac44556689cf7cf0db58a94f64fb513098c4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
