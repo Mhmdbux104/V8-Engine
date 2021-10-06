@@ -16,6 +16,24 @@
       "message": "I\u0027ll take the liberty to +1 this to attempt recovering the MSVC bots. @Seth, still PTAL.\nLGTM, thanks Zhi!",
       "revId": "eb117cd0097d112c78f7506850cafba9d09e654d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb74db4_54f66d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2021-10-06T16:00:01Z",
+      "side": 1,
+      "message": "LGTM, thanks.",
+      "parentUuid": "9d8af00d_c1e884fb",
+      "revId": "eb117cd0097d112c78f7506850cafba9d09e654d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
