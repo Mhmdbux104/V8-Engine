@@ -14442,7 +14442,7 @@ TNode<RawPtrT> CodeStubAssembler::GetCodeEntry(TNode<CodeT> code) {
       cdc, IntPtrConstant(CodeDataContainer::kCodeEntryPointOffset),
       kCodeEntryPointTag);
 #else
-  TNode<IntPtrT> object = BitcastTaggedToWord(code);
+  TNode<IntPtrT> object = ReinterpretCast<IntPtrT>(code);
   return ReinterpretCast<RawPtrT>(
       IntPtrAdd(object, IntPtrConstant(Code::kHeaderSize - kHeapObjectTag)));
 #endif
