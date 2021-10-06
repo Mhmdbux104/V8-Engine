@@ -85,6 +85,24 @@
       "parentUuid": "20bcec4d_ed0f4397",
       "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470addf0_56262228",
+        "filename": "src/wasm/compilation-environment.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2021-10-06T09:53:32Z",
+      "side": 1,
+      "message": "It seems like in this case an enum class complicates things unnecessarily. The style guide allows both, so I don\u0027t see a reason to use an enum class, in particular since all other enums are just standard enums.",
+      "parentUuid": "e31d582c_d27609fe",
+      "revId": "a0316e59f651d1306b18482dfa19c796fde58ff4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
