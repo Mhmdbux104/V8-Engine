@@ -352,5 +352,22 @@ TEST_F(ConcurrentSweeperTest, IncrementalSweeping) {
   FinishSweeping();
 }
 
+TEST_F(ConcurrentSweeperTest,
+       SweepForAllocationFinishesSweepingWhenBackgroundJobIsDone) {
+  Heap* heap = Heap::From(GetHeap());
+  Sweeper& sweeper = heap->sweeper();
+  StartSweeping();
+  EXPECT_TRUE(sweeper.IsSweepingInProgress());
+  auto& space = NormalPageSpace::From(*Heap::From(GetHeap())->raw_heap().Space(
+      RawHeap::RegularSpaceType::kNormal1));
+  // Call advances through sweeping list and caches sweeping state as done.
+  sweeper.SweepForAllocationIfRunning(&space, 32);
+  EXPECT_TRUE(sweeper.IsSweepingInProgress());
+  // Wait for concurrent sweeping to finish.
+  WaitForConcurrentSweeping();
+  sweeper.SweepForAllocationIfRunning(&space, 32);
+  EXPECT_FALSE(sweeper.IsSweepingInProgress());
+}
+
 }  // namespace internal
 }  // namespace cppgc
