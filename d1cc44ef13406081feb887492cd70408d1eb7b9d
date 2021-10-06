@@ -16,6 +16,23 @@
       "message": "PTAL, thanks.",
       "revId": "d1cc44ef13406081feb887492cd70408d1eb7b9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "020aaffa_94afd4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2021-10-06T08:47:09Z",
+      "side": 1,
+      "message": "Thanks for this quick response. In general we could have a flag to be more relaxed about syntax errors (like this) to be used only for CodeSearch indexing, that would allow us to still have CS support but provide strict syntax errors for developers.\n\nIn some cases (like this) it might be okay to have a \u0027deprecated\u0027 state for some features for some time to make developers aware that this has changed and sometimes it can make it easier if you are told that something you are trying to do is now deprecated and you should change it instead of just getting syntax errors for the same thing that worked fine yesterday.",
+      "revId": "d1cc44ef13406081feb887492cd70408d1eb7b9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
