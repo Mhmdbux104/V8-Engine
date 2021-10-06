@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1f4119_44b744a6",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 718,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T12:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a113ac0e_ae0a9727",
+      "range": {
+        "startLine": 716,
+        "startChar": 6,
+        "endLine": 718,
+        "endChar": 52
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a99d73e_c2aa1437",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-06T11:44:19Z",
       "side": 1,
       "message": "Can we add an unsafe version of IsEmpty and use it here and above?\nIf we\u0027re guaranteed to have no concurrent markers in the background, we don\u0027t need to take the lock (per each call to IsEmpty).",
+      "range": {
+        "startLine": 735,
+        "startChar": 61,
+        "endLine": 735,
+        "endChar": 68
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6549fadc_20aa5b3f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T12:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a99d73e_c2aa1437",
       "range": {
         "startLine": 735,
         "startChar": 61,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c14ced_f4aea4dc",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T12:36:27Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. I initially wanted to set the flag there but thought it\u0027s not a good place (and it doesn\u0027t matter too much) as we cannot reference the SweeperImpl from there.\n\nYour comment made me realize that the flag should be on SpaceState though as it\u0027s not a global per-heap flag. Changed the location of the flag and set it properly from PerformSweepOnMutatorThread.",
+      "parentUuid": "d9b44ebe_0d4d7f3b",
+      "range": {
+        "startLine": 768,
+        "startChar": 6,
+        "endLine": 768,
+        "endChar": 30
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c8f67cf_8da66128",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-10-06T11:44:19Z",
       "side": 1,
       "message": "Duplicate test?",
+      "range": {
+        "startLine": 356,
+        "startChar": 7,
+        "endLine": 356,
+        "endChar": 64
+      },
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "301f4c61_87e86ea1",
+        "filename": "test/unittests/heap/cppgc/concurrent-sweeper-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T12:36:27Z",
+      "side": 1,
+      "message": "There\u0027s a difference between not having a job or having a job that is done which is what this test is about.\n\nUnfortuantely, we currently lack infra to pause background jobs on start which would be needed to write a test for the remaining case (does not finalize while concurrent task is running) as well.",
+      "parentUuid": "7c8f67cf_8da66128",
       "range": {
         "startLine": 356,
         "startChar": 7,
