@@ -21,6 +21,7 @@ ASSERT_OFFSET(Builtin::kDeoptimizationEntry_Bailout);
 #undef ASSERT_OFFSET
 
 const bool Deoptimizer::kSupportsFixedDeoptExitSizes = true;
+
 const int Deoptimizer::kNonLazyDeoptExitSize = 2 * kInstrSize;
 const int Deoptimizer::kLazyDeoptExitSize = 2 * kInstrSize;
 const int Deoptimizer::kEagerWithResumeBeforeArgsSize = 3 * kInstrSize;
