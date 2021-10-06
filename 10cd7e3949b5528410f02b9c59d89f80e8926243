@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a8c944_a4f27046",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T09:58:33Z",
+      "side": 1,
+      "message": "I adjusted the condition after our meeting as I think we should only finalize when we know it is relatively fast.",
+      "revId": "10cd7e3949b5528410f02b9c59d89f80e8926243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
