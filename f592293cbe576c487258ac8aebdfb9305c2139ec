@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83107101_5f92de27",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2102,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-06T06:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d424d3e6_561d5be6",
+      "revId": "f592293cbe576c487258ac8aebdfb9305c2139ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "742693c8_64f11691",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-10-05T17:23:01Z",
       "side": 1,
       "message": "And this change is not needed, I think. \"top tier finished\" should never follow a \"compilation chunk finished\", since the former is only triggered if dynamic compilation is off and the latter only if it\u0027s on.",
+      "revId": "f592293cbe576c487258ac8aebdfb9305c2139ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c8b610_a6f6cf94",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2106,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2021-10-06T06:23:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "742693c8_64f11691",
       "revId": "f592293cbe576c487258ac8aebdfb9305c2139ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
