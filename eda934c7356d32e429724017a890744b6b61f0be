@@ -67,6 +67,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a119cb76_bf8b4e86",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1957,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6589dd_dad61ac6",
+      "range": {
+        "startLine": 1957,
+        "startChar": 57,
+        "endLine": 1957,
+        "endChar": 79
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "89aeb6b9_b7e5d4ab",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 8
@@ -236,6 +260,30 @@
       "side": 1,
       "message": "Good question. You prompted me to reason through this again, and I think the answer is actually nowhere. I think I originally thought it\u0027d be needed for GC, but the map change here doesn\u0027t change any of the slot representations, so that doesn\u0027t matter.\n\nI\u0027ve added a test to stress test concurrent internalizations of the same in-place internalizable strings, which reveals that this CL is still horribly buggy. Name::EnsureHash() is racy which makes concurrent internalization difficult, as well as that heap verification verifies object layout changes by setting and re-setting the map, which creates races. I\u0027ll need to think harder about how to fix and will upload a fix next week.",
       "parentUuid": "4fc63d7e_63136734",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 372,
+        "endChar": 61
+      },
+      "revId": "eda934c7356d32e429724017a890744b6b61f0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7639e7_3563be0e",
+        "filename": "src/objects/string-table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2021-10-06T00:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceb347dc_91fdd7dd",
       "range": {
         "startLine": 372,
         "startChar": 0,
