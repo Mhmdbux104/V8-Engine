@@ -4,6 +4,7 @@
 
 #include "src/heap/cppgc/sweeper.h"
 
+#include <algorithm>
 #include <atomic>
 #include <memory>
 #include <vector>
@@ -703,13 +704,48 @@ class Sweeper::SweeperImpl final {
     // allocate new memory.
     if (is_sweeping_on_mutator_thread_) return false;
 
-    StatsCollector::EnabledScope stats_scope(stats_collector_,
-                                             StatsCollector::kIncrementalSweep);
-    StatsCollector::EnabledScope inner_scope(
-        stats_collector_, StatsCollector::kSweepOnAllocation);
-    MutatorThreadSweepingScope sweeping_in_progresss(*this);
-
     SpaceState& space_state = space_states_[space->index()];
+
+    // Bail out early in case there's no relevant work to do. This avoids
+    // emitting scopes and reporting of the sweeping step below.
+    if (unswept_pages_was_empty_ &&
+        space_state.swept_unfinalized_pages.IsEmpty()) {
+      // At this point we know that the current space is fully swept. In case
+      // the concurrent sweeper has been running and is already finished, we
+      // know that there's no unswept pages left.
+      if (concurrent_sweeper_handle_ &&
+          !(concurrent_sweeper_handle_->IsValid() &&
+            concurrent_sweeper_handle_->IsActive())) {
+        DCHECK(std::all_of(space_states_.begin(), space_states_.end(),
+                           [](const SpaceState& space_state) {
+                             return space_state.unswept_pages.IsEmpty();
+                           }));
+        // Check if there are not swept unfinalized pages left in other spaces
+        // which would allow us to finish sweeping in a fast way here.
+        if (std::all_of(space_states_.begin(), space_states_.end(),
+                        [](const SpaceState& space_state) {
+                          return space_state.swept_unfinalized_pages.IsEmpty();
+                        })) {
+          FinishIfRunning();
+        }
+      } else if (!concurrent_sweeper_handle_) {
+        if (std::all_of(
+                space_states_.begin(), space_states_.end(),
+                [](const SpaceState& space_state) {
+                  return space_state.swept_unfinalized_pages.IsEmpty() &&
+                         space_state.unswept_pages.IsEmpty();
+                })) {
+          FinishIfRunning();
+        }
+      }
+      return false;
+    }
+
+    StatsCollector::EnabledScope incremental_sweeping_scope(
+        stats_collector_, StatsCollector::kIncrementalSweep);
+    StatsCollector::EnabledScope sweep_on_allocation_scope(
+        stats_collector_, StatsCollector::kSweepOnAllocation);
+    MutatorThreadSweepingScope mutator_sweeping_scope(*this);
 
     {
       // First, process unfinalized pages as finalizing a page is faster than
@@ -729,6 +765,7 @@ class Sweeper::SweeperImpl final {
         sweeper.SweepPage(**page);
         if (size <= sweeper.largest_new_free_list_entry()) return true;
       }
+      unswept_pages_was_empty_ = true;
     }
 
     return false;
@@ -778,6 +815,7 @@ class Sweeper::SweeperImpl final {
     SynchronizeAndFinalizeConcurrentSweeping();
     platform_ = nullptr;
     is_in_progress_ = false;
+    unswept_pages_was_empty_ = false;
     notify_done_pending_ = true;
   }
 
@@ -927,6 +965,7 @@ class Sweeper::SweeperImpl final {
   // Indicates whether whether the sweeper (or its finalization) is currently
   // running on the main thread.
   bool is_sweeping_on_mutator_thread_ = false;
+  bool unswept_pages_was_empty_ = false;
 };
 
 Sweeper::Sweeper(HeapBase& heap)
