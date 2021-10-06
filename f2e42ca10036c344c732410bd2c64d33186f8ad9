@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2dff71_9505c001",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-06T09:25:10Z",
+      "side": 1,
+      "message": "Please explain what\u0027s fixed and how in the message.",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "eb52dc93_12939725",
@@ -14,6 +31,23 @@
       "writtenOn": "2021-10-05T14:14:10Z",
       "side": 1,
       "message": "Jakob, PTAL, I have the feeling this should never happen.",
+      "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748329b8_a12c6263",
+        "filename": "src/parsing/parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2021-10-06T09:25:10Z",
+      "side": 1,
+      "message": "AFAICT this method is only needed due to some MSVC oddity that instantiates the method despite it being unused.\n\nI\u0027d suggest to add that as a comment here and remove the string() call:\n\n // This method definition is only needed due to an MSVC oddity that\n // instantiates the method despite it being unused. See crbug.com/v8/12266.\n UNREACHABLE();",
       "revId": "f2e42ca10036c344c732410bd2c64d33186f8ad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
