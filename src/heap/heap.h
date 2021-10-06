@@ -2518,6 +2518,7 @@ class Heap {
   friend class ArrayBufferCollector;
   friend class ArrayBufferSweeper;
   friend class ConcurrentMarking;
+  friend class EvacuateVisitorBase;
   friend class GCCallbacksScope;
   friend class GCTracer;
   friend class HeapObjectIterator;
@@ -2606,6 +2607,7 @@ class V8_NODISCARD AlwaysAllocateScope {
  private:
   friend class AlwaysAllocateScopeForTesting;
   friend class Evacuator;
+  friend class EvacuateVisitorBase;
   friend class Heap;
   friend class Isolate;
 
