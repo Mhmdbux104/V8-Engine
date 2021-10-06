@@ -115,7 +115,9 @@ bool BoundedPageAllocator::FreePages(void* raw_address, size_t size) {
   // BoundedPageAllocator must be zero-initialized, as some of the additional
   // clients expect them to. Decommitting them during FreePages ensures that
   // while also changing the access permissions to kNoAccess.
-  CHECK(page_allocator_->DecommitPages(raw_address, size));
+  // CHECK(page_allocator_->DecommitPages(raw_address, size));
+  CHECK(page_allocator_->SetPermissions(raw_address, size,
+                                        PageAllocator::kNoAccess));
 #else
   CHECK(page_allocator_->SetPermissions(raw_address, size,
                                         PageAllocator::kNoAccess));
@@ -154,8 +156,11 @@ bool BoundedPageAllocator::ReleasePages(void* raw_address, size_t size,
   size_t free_size = size - new_size;
 #ifdef V8_VIRTUAL_MEMORY_CAGE
   // See comment in FreePages().
-  return page_allocator_->DecommitPages(reinterpret_cast<void*>(free_address),
-                                        free_size);
+  // return
+  // page_allocator_->DecommitPages(reinterpret_cast<void*>(free_address),
+  //                                      free_size);
+  return page_allocator_->SetPermissions(raw_address, size,
+                                         PageAllocator::kNoAccess);
 #else
   return page_allocator_->SetPermissions(reinterpret_cast<void*>(free_address),
                                          free_size, PageAllocator::kNoAccess);
