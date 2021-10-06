@@ -97,6 +97,30 @@
       },
       "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffb3f0f0_06407202",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-06T07:56:47Z",
+      "side": 1,
+      "message": "Unrelated to this CL:\n\nIt\u0027s not really a slot, true. But then again, it\u0027s also not a \"Word\" as it\u0027s stored compressed?",
+      "parentUuid": "564f3127_73c84833",
+      "range": {
+        "startLine": 690,
+        "startChar": 11,
+        "endLine": 690,
+        "endChar": 18
+      },
+      "revId": "0b0f2f5c5d2d8b80daa201e408ffc866316eb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
