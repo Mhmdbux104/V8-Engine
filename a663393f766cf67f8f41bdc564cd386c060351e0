@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0936e5_8604add3",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-07T14:14:03Z",
+      "side": 1,
+      "message": "ContextVerify is already guarded by this: \nsee https://source.chromium.org/chromium/chromium/src/+/main:out/Debug/gen/v8/torque-generated/src/objects/contexts-tq.inc;l\u003d56?q\u003dContextVerify",
+      "parentUuid": "86f18c77_c55b25be",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 56
+      },
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba7f39ec_efd344c8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee8af6a_a83bcd7c",
+        "filename": "src/objects/contexts-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-07T14:14:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba7f39ec_efd344c8",
+      "range": {
+        "startLine": 146,
+        "startChar": 7,
+        "endLine": 146,
+        "endChar": 12
+      },
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab87554f_b705d550",
@@ -77,6 +125,30 @@
       "writtenOn": "2021-10-07T12:24:29Z",
       "side": 1,
       "message": "Do we need that? Is this fixing a bug?\nMaybe add this to the CL comment.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 34
+      },
+      "revId": "a663393f766cf67f8f41bdc564cd386c060351e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16dbb5ee_bde37991",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2021-10-07T14:14:03Z",
+      "side": 1,
+      "message": "removed, let me do this in a separate CL.",
+      "parentUuid": "ab87554f_b705d550",
       "range": {
         "startLine": 115,
         "startChar": 2,
