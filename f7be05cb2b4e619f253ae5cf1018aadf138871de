@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7acf9c9_3df00d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-07T15:40:39Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f7be05cb2b4e619f253ae5cf1018aadf138871de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6098dfc4_8b7f5411",
+        "filename": "src/base/sanitizer/lsan-page-allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-07T15:40:39Z",
+      "side": 1,
+      "message": "That\u0027s also part of the other change? I guess this will merge? :)",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 20
+      },
+      "revId": "f7be05cb2b4e619f253ae5cf1018aadf138871de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
