@@ -33,6 +33,23 @@
       "message": "Lutz, can you check if the branch is correct, and confirm that this can be merged?",
       "revId": "fe2cb17d66fb0ccbf896d11a98f901b4cdf3ebaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fce7de_5c676228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396747
+      },
+      "writtenOn": "2021-10-07T10:53:17Z",
+      "side": 1,
+      "message": "Unfortunately not, please adjust branch to refs/branch-heads/9.6",
+      "revId": "fe2cb17d66fb0ccbf896d11a98f901b4cdf3ebaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
