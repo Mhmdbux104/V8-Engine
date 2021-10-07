@@ -18,6 +18,7 @@
 namespace v8 {
 
 class Context;
+class Script;
 
 /**
  * A JavaScript function object (ECMA-262, 15.3).
