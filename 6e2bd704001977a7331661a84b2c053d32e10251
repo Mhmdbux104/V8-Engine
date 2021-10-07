@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d60d018_ffddf668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-10-07T19:57:59Z",
+      "side": 1,
+      "message": "Hey Joran, this is hot code patching for the jump table. Would you please take a look? Thanks.",
+      "revId": "6e2bd704001977a7331661a84b2c053d32e10251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
