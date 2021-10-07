@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a18bae2b_2ded647c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2021-10-07T14:56:36Z",
+      "side": 1,
+      "message": "This is the implementation of OS::GetFreeMemoryRangesWithin() in Windows. We use VirtualQuery to get all the memory ranges in current process (free, reserved or committed) within the +/- 2GB boundary and pick the free ones with enough space.\nhttps://docs.microsoft.com/en-us/windows/win32/api/memoryapi/nf-memoryapi-virtualquery\n\nHowever, VirtualQuery is also blocked by chromium sandbox.",
+      "revId": "820a8452c847d189af0398f6694d06e06b438ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
