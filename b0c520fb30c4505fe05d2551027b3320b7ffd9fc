@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2275774_7a0e971d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2021-10-07T15:30:44Z",
+      "side": 1,
+      "message": "lgtm \n\n+Omer: Did you notice any benchmark regressions when you landed this fix that could improve now? ",
+      "revId": "b0c520fb30c4505fe05d2551027b3320b7ffd9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
