@@ -169,8 +169,8 @@ static ScriptOrigin GetScriptOriginForScript(i::Isolate* isolate,
                                              i::Handle<i::Script> script) {
   i::Handle<i::Object> scriptName(script->GetNameOrSourceURL(), isolate);
   i::Handle<i::Object> source_map_url(script->source_mapping_url(), isolate);
-  i::Handle<i::FixedArray> host_defined_options(script->host_defined_options(),
-                                                isolate);
+  i::Handle<i::FixedArray> host_defined_options =
+      isolate->factory()->empty_fixed_array();
   ScriptOriginOptions options(script->origin_options());
   bool is_wasm = false;
 #if V8_ENABLE_WEBASSEMBLY
@@ -2097,18 +2097,18 @@ MaybeLocal<Value> Script::Run(Local<Context> context) {
 }
 
 Local<Value> ScriptOrModule::GetResourceName() {
-  i::Handle<i::Script> obj = Utils::OpenHandle(this);
-  i::Isolate* isolate = obj->GetIsolate();
+  i::Handle<i::Tuple2> obj = Utils::OpenHandle(this);
+  i::Isolate* isolate = i::GetIsolateFromWritableObject(*obj);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::Handle<i::Object> val(obj->name(), isolate);
+  i::Handle<i::Object> val(obj->value1(), isolate);
   return ToApiHandle<Value>(val);
 }
 
 Local<PrimitiveArray> ScriptOrModule::GetHostDefinedOptions() {
-  i::Handle<i::Script> obj = Utils::OpenHandle(this);
-  i::Isolate* isolate = obj->GetIsolate();
+  i::Handle<i::Tuple2> obj = Utils::OpenHandle(this);
+  i::Isolate* isolate = i::GetIsolateFromWritableObject(*obj);
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(isolate);
-  i::Handle<i::FixedArray> val(obj->host_defined_options(), isolate);
+  i::Handle<i::FixedArray> val(i::FixedArray::cast(obj->value2()), isolate);
   return ToApiHandle<PrimitiveArray>(val);
 }
 
@@ -2449,10 +2449,6 @@ i::ScriptDetails GetScriptDetails(i::Isolate* isolate,
                                   origin_options);
   script_details.line_offset = resource_line_offset;
   script_details.column_offset = resource_column_offset;
-  script_details.host_defined_options =
-      host_defined_options.IsEmpty()
-          ? isolate->factory()->empty_fixed_array()
-          : Utils::OpenHandle(*(host_defined_options));
   if (!source_map_url.IsEmpty()) {
     script_details.source_map_url = Utils::OpenHandle(*(source_map_url));
   }
@@ -2650,16 +2646,22 @@ MaybeLocal<Function> ScriptCompiler::CompileFunctionInContext(
     RETURN_ON_FAILED_EXECUTION(Function);
     result = handle_scope.Escape(Utils::CallableToLocal(scoped_result));
   }
-
+  // TODO(cbruni): remove script_or_module_out paramater
   if (script_or_module_out != nullptr) {
     i::Handle<i::JSFunction> function =
         i::Handle<i::JSFunction>::cast(Utils::OpenHandle(*result));
     i::Isolate* isolate = function->GetIsolate();
     i::Handle<i::SharedFunctionInfo> shared(function->shared(), isolate);
     i::Handle<i::Script> script(i::Script::cast(shared->script()), isolate);
-    *script_or_module_out = v8::Utils::ScriptOrModuleToLocal(script);
+    i::Handle<i::FixedArray> host_defined_options =
+        source->host_defined_options.IsEmpty()
+            ? isolate->factory()->empty_fixed_array()
+            : Utils::OpenHandle(*source->host_defined_options);
+    i::Handle<i::Tuple2> script_or_module = isolate->factory()->NewTuple2(
+        handle(script->name(), isolate), host_defined_options,
+        i::AllocationType::kYoung);
+    *script_or_module_out = v8::Utils::ScriptOrModuleToLocal(script_or_module);
   }
-
   return result;
 }
 
