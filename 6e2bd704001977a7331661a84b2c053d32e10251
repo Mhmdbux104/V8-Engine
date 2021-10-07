@@ -33,6 +33,24 @@
       "message": "I think you can probably combine the LARL and LG into a single LGRL, and save 8 bytes per slot (LG + nop).  LGRL is supported z10 and newer, which I believe is older than our min arch level?",
       "revId": "6e2bd704001977a7331661a84b2c053d32e10251",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259fb9ff_d2e9aa3b",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2021-10-07T20:14:38Z",
+      "side": 1,
+      "message": "our min level is ez12 I think. Yeah, that makes sense.",
+      "parentUuid": "b2d0902b_ee15a08b",
+      "revId": "6e2bd704001977a7331661a84b2c053d32e10251",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
