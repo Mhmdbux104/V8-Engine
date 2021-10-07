@@ -16,6 +16,23 @@
       "message": "Thibaud: PTAL.\nMaria: FYI.",
       "revId": "8fcdcb88faa78c32ed2d8f58df773e93e45bb86f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac0f9c61_40eb9e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2021-10-07T15:57:36Z",
+      "side": 1,
+      "message": "LGTM, good idea!",
+      "revId": "8fcdcb88faa78c32ed2d8f58df773e93e45bb86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
