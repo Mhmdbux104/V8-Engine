@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcba308e_7522dd5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2021-10-07T10:18:28Z",
+      "side": 1,
+      "message": "Thibaud: PTAL.\nMaria: FYI.",
+      "revId": "8fcdcb88faa78c32ed2d8f58df773e93e45bb86f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
