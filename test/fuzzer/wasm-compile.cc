@@ -104,25 +104,45 @@ bool DataRange::get() {
 }
 
 ValueType GetValueType(DataRange* data, bool liftoff_as_reference,
-                       uint32_t num_types) {
+                       uint32_t num_types, bool include_packed_types) {
   constexpr ValueType types[] = {
+      kWasmI8,      kWasmI16,
       kWasmI32,     kWasmI64,
       kWasmF32,     kWasmF64,
       kWasmS128,    kWasmExternRef,
       kWasmFuncRef, kWasmEqRef,
       kWasmAnyRef,  ValueType::Ref(HeapType(HeapType::kData), kNullable)};
+
   constexpr int kLiftoffOnlyTypeCount = 3;  // at the end of {types}.
+  constexpr int kPackedOnlyTypeCount = 2;   // at the begining of {types}.
 
   if (liftoff_as_reference) {
-    uint32_t id = data->get<uint8_t>() % (arraysize(types) + num_types);
+    uint32_t id;
+    if (include_packed_types) {
+      id = data->get<uint8_t>() % (arraysize(types) + num_types);
+    } else {
+      id = kPackedOnlyTypeCount +
+           (data->get<uint8_t>() %
+            (arraysize(types) + num_types - kPackedOnlyTypeCount));
+    }
     if (id >= arraysize(types)) {
       return ValueType::Ref(id - arraysize(types), kNullable);
     }
     return types[id];
   }
+  if (include_packed_types) {
+    return types[data->get<uint8_t>() %
+                 (arraysize(types) - kLiftoffOnlyTypeCount)];
+  }
+  return types[kPackedOnlyTypeCount +
+               (data->get<uint8_t>() %
+                (arraysize(types) - kPackedOnlyTypeCount -
+                 kLiftoffOnlyTypeCount))];
+}
 
-  return types[data->get<uint8_t>() %
-               (arraysize(types) - kLiftoffOnlyTypeCount)];
+ValueType GetValueType(DataRange* data, bool liftoff_as_reference,
+                       uint32_t num_types) {
+  return GetValueType(data, liftoff_as_reference, num_types, false);
 }
 
 class WasmGenerator {
@@ -820,7 +840,7 @@ class WasmGenerator {
         StructType* struct_gen = builder_->builder()->GetStructType(index);
         int field_count = struct_gen->field_count();
         for (int i = 0; i < field_count; i++) {
-          Generate(struct_gen->field(i), data);
+          Generate(struct_gen->field(i).Unpacked(), data);
         }
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
@@ -835,8 +855,9 @@ class WasmGenerator {
         builder_->EmitWithPrefix(kExprArrayNewDefaultWithRtt);
         builder_->EmitU32V(index);
       } else {
-        Generate(builder_->builder()->GetArrayType(index)->element_type(),
-                 data);
+        Generate(
+            builder_->builder()->GetArrayType(index)->element_type().Unpacked(),
+            data);
         Generate(kWasmI32, data);
         builder_->EmitWithPrefix(kExprRttCanon);
         builder_->EmitU32V(index);
@@ -2135,7 +2156,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
         uint8_t num_fields = range.get<uint8_t>() % (kMaxStructFields + 1);
         StructType::Builder struct_builder(zone, num_fields);
         for (int field_index = 0; field_index < num_fields; field_index++) {
-          ValueType type = GetValueType(&range, true, num_types);
+          ValueType type = GetValueType(&range, true, num_types, true);
           bool mutability = range.get<uint8_t>() < 127;
           struct_builder.AddField(type, mutability);
         }
@@ -2144,7 +2165,7 @@ class WasmCompileFuzzer : public WasmExecutionFuzzer {
       }
 
       for (int array_index = 0; array_index < num_arrays; array_index++) {
-        ValueType type = GetValueType(&range, true, num_types);
+        ValueType type = GetValueType(&range, true, num_types, true);
         ArrayType* array_fuz = zone->New<ArrayType>(type, true);
         builder.AddArrayType(array_fuz);
       }
