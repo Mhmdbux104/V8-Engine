@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "086c985a_41c461ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-07T16:36:22Z",
+      "side": 1,
+      "message": "For transparency I paste here what I asked in chat\nI can see the branch is here: https://chromium.googlesource.com/v8/v8/+log/660d3d23b21fe647ebbbb81eec148d6f144df597 - but I can also see that on the original there was a cherry pick: https://chromium.googlesource.com/v8/v8/+log/9.6.180.1 - did that cherry pick ever land in Chrome and would it be important? Should it be picked onto the created branch?",
+      "revId": "660d3d23b21fe647ebbbb81eec148d6f144df597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
