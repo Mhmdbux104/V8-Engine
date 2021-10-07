@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affdd4e0_073ed81a",
+        "filename": "infra/mb/mb_config.pyl",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2021-10-07T07:46:33Z",
+      "side": 1,
+      "message": "Please see the detail in http://shortn/_USnAE3kVJR about the lame \"debug builder\" naming convention. Let\u0027s stick to it or change all of them.",
+      "range": {
+        "startLine": 185,
+        "startChar": 42,
+        "endLine": 185,
+        "endChar": 45
+      },
+      "revId": "b5c2dc0c54ee73274fb582ab99ec41e8893e5516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
