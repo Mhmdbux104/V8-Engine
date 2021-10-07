@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "596521be_6f9eef0f",
+        "filename": "src/baseline/baseline-batch-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2021-10-07T12:46:02Z",
+      "side": 1,
+      "message": "the job shouldn\u0027t be posted when we start compilation; it should be posted immediately with a queue shared between the batch compiler and the compilation job, and JobHandle::NotifyConcurrencyIncrease should be called when adding to the queue.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 67
+      },
+      "revId": "ddb21ddde0c685ff99d29adf7622cafd76f0bd82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
