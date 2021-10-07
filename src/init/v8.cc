@@ -47,6 +47,9 @@ V8_DECLARE_ONCE(init_snapshot_once);
 #endif
 
 v8::Platform* V8::platform_ = nullptr;
+bool V8::is_initialized_ = false;
+
+bool is_initialized_;
 
 bool V8::Initialize() {
   InitializeOncePerProcess();
@@ -75,6 +78,7 @@ void V8::TearDown() {
 
 void V8::InitializeOncePerProcessImpl() {
   CHECK(platform_);
+  CHECK(!is_initialized_);
 
 #ifdef V8_VIRTUAL_MEMORY_CAGE
   if (!GetProcessWideVirtualMemoryCage()->is_initialized()) {
@@ -201,6 +205,8 @@ void V8::InitializeOncePerProcessImpl() {
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   ExternalReferenceTable::InitializeOncePerProcess();
+
+  is_initialized_ = true;
 }
 
 void V8::InitializeOncePerProcess() {
@@ -208,6 +214,7 @@ void V8::InitializeOncePerProcess() {
 }
 
 void V8::InitializePlatform(v8::Platform* platform) {
+  CHECK(!is_initialized_);
   CHECK(!platform_);
   CHECK(platform);
   platform_ = platform;
@@ -268,6 +275,20 @@ void V8::SetSnapshotBlob(StartupData* snapshot_blob) {
   UNREACHABLE();
 #endif
 }
+
+// static
+void V8::SetFlagsFromString(const char* str, size_t length) {
+  CHECK(!V8::IsInitialized());
+  FlagList::SetFlagsFromString(str, length);
+}
+
+// static
+void V8::ChangeFlagsFromString(const char* str, size_t length) {
+  CHECK(IsInitialized());
+  FlagList::SetFlagsFromString(str, length);
+  FlagList::EnforceFlagImplications();
+}
+
 }  // namespace internal
 
 // static
